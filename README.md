@@ -1,5 +1,9 @@
 # The Riemann Hypothesis via the Alpöge–Claude Method (Papers I–V)
 
+> [!WARNING]
+> **Verification Notice:** This monograph is an AI-assisted mathematical exposition prepared in collaboration with Claude Opus 5.5 and Gemini 4 Neon. Although it has undergone automated LaTeX build checks and iterative AI-assisted auditing, it has **not yet been completely verified or independently peer-reviewed by human mathematicians**. Please treat the text as a working draft and verify critical steps directly against the Lean 4 formalization ([`grh-lean`](https://github.com/lsernau/grh-lean)).
+
+
 A self-contained, strictly acyclic five-paper mathematical monograph (661 pages total) presenting the complete human-readable proof of the **Generalized Riemann Hypothesis (GRH)** and the **Riemann Hypothesis (RH)** via the Alpöge–Claude method, faithfully translated from and cross-indexed to the Lean 4 formalization [`grh-lean`](https://github.com/lsernau/grh-lean) (commit `72fead10`, published 25 November 2026; Lean `v4.35.0`, Mathlib `56a00585`).
 
 - **Author:** Joowon Seo
