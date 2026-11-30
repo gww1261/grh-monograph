@@ -1,0 +1,106 @@
+\section{The seesaw identity}\label{sec:seesaw}
+
+\subsection{The lower chain and the Poincar\'e map}
+We recall the graded spaces $Y_k = X_k \oplus J_{s_k}$ ($s_k = m - 1 - k$, $m = 2\varrho + 2$), Bessel subgroups $R_k = U_k \rtimes U(X_k)$, string maps $T_k$, Poincar\'e map $\mathcal P = \mathcal P_{g,t}$, lower chain $\Theta_\vartheta = \iota_{m-1}\circ\dots\circ\iota_0$, and descents $\iota_j^*$ introduced at the start of Section~\ref{sec:seesawinputs}.
+
+\subsection{Inputs}
+\begin{itemize}
+\item[(S1)] (Proposition~\ref{prop:S1}.) $\int_{[G_{j+1}]}z\cdot\iota_jf=\int_{[G_j]}\iota_j^*z\cdot f$; the
+descent is the theta integral $\iota_j^*z(g)=[J^\circ:J_\vartheta(Y_j)]\int_{[G_{j+1}]}z(h)\,\theta(\omega(g,h)\Phi_{Y})\,dh$ and has level $J_\vartheta(Y_j)$; conjugate forms
+on $Y_{j+1}$, $j<m$, are rapidly decreasing.
+\item[(S2)] (Proposition~\ref{prop:S2}; \emph{One unfolding step}.) There are functions $\mathcal W_{k}$ on $U(Y_k)(\mathbb A)$, depending on
+$\vartheta,t,\varphi$ and outer variables $g_i=(\xi_i,y_i)\in U(Y_i)(\mathbb A)$, $i<k$, with $\mathcal W_0|_{R_0}=\mathcal W_\varphi$, equivariant for $\psi_U$ and left invariant under
+$R_k(F)$, such that
+\[
+\int_{[R_k]}\mathcal W_k(rg_k)\,\iota_k^*z(rg_k)\,dr=[J^\circ:J_\vartheta(Y_k)]\;\Xi_{k+1}(z),\qquad \Xi_{k+1}(z)=\int_{R_{k+1}(F)\backslash U(Y_{k+1})(\mathbb A)}\mathcal W_{k+1}\,z.
+\]
+$\mathcal W_{k+1}$ is obtained by inserting the theta integral of (S1) and taking the constant term of the datum along the string map $T_k$;
+the integral converges absolutely.
+\item[(S3)] (Lemma~\ref{lem:stage-cut}, Theorem~\ref{thm:support}, Proposition~\ref{prop:cut-integral}; \emph{Cuts}.) For each $j$ there is a finite set
+$\Omega_j$ of classes modulo $J_\vartheta(Y_j)$ ($\Omega_0$: the classes of $J_M$), stable under $R_j\cap J^\circ$, of points integral away from $q=\mathrm{Nm}\,Q(\vartheta)$, whose
+multiplicities $\mu_j$ (the number of $R_j/(R_j\cap J^\circ)$-translates of $\Omega_j$ containing a class) divide powers of $q$ and are non-zero on every point whose
+$R_j$-orbit meets the lattice bounds $\bar q^j\Lambda^-\subset\Lambda'^-\subset q^{-j}\Lambda^-$. If $\varphi$ is ramified and $y_0\in J_M$, the support of $\mathcal W_j$ lies in such
+orbits (\emph{support lemma}). Consequently an integral over $R_j(F)\backslash U(Y_j)(\mathbb A)$ of a function whose Bessel periods factor as $[J^\circ:J]\,a(\xi)\,b(y)$ equals
+$\kappa\sum_{c\in\Omega_j}b(c)/\mu_j(c)$.
+\item[(S4)] (Proposition~\ref{prop:S4}; \emph{Double steps}.) For archimedean $\xi$ there is a linear form $l_\xi$, independent of $\vartheta,\varphi,y$, such that
+for $y_m=1$ and $k\in U(Y_m)$, $\mathcal W_m(\mathrm{incl}\,k)$ is the coefficient at $l_\xi$ of $\bigl(\Theta^{\rm up}_{\varphi_y}\varphi\bigr)(\mathrm{diag}(k,1))$, where $\Theta^{\rm up}_{\varphi_y}$ is the
+chain of $\varrho+1$ double lifts $X_{2i}\to X_{2i+1}\to X_{2i+2}$ with the \emph{evaluated data} $\varphi_y=\bigotimes_i\mathrm{ev}_i(y)$. Idea: two
+unfolding steps give a product of two constant terms; the stacked map $(T^*,T'):Y_{2i+1}\to Y_{2i}^-\oplus Y_{2i+2}$ is isotropic, the part of grade zero of $Y_{2i}^-\oplus Y_{2i+2}$ is $X_{2i}^-\oplus X_{2i+2}$ plus hyperbolic planes, and the zero term
+along the splitting turns the two integrals over unipotent groups into a double theta integral over $U(X_{2i})\times U(X_{2i+1})$ of a real vector times the
+finite evaluation $\mathrm{ev}_i$; by (F1) this is a coefficient of the double lift.
+\item[(S5)] (Proposition~\ref{prop:S5}; \emph{Top}.) For every linear form $l$ there is $C(l)$ such that if $F(\mathrm{incl}\,k)=l(\psi(\mathrm{diag}(k,1)))$ on
+$U(Y_m)$ for a form $\psi$ on $X_m$, then $\int_{[G_m]}F\,\bar x=C(l)\,\langle x,\mathrm{res}_{Y_m}\psi\rangle$ for every form $x$ on $Y_m$ (Schur orthogonality on the definite
+group; the Bessel group of $Y_m$ is all of $U(Y_m)$).
+\item[(S6)] (Proposition~\ref{prop:S6}; \emph{Admissibility}.) There is $C\in\C$ such that for $y$ integral away from
+$q$, the tensor $\varphi_y$ is a combination $\sum_xr_x\,C\cdot\mathrm{glued}(x)$ of glued translated vacua, over translations with denominator $\bar\pi_M$ away from $q$, with
+$B^{2m}r_x$ integral away from $q$, $B=M^{fn_m^2}$, and $\sum_x\|\sigma(r_x)\|\le1$ for all $\sigma\in\mathrm{Aut}(\C)$ if $Q(\vartheta)=\emptyset$. Idea: the finite evaluation of a
+translate of the vacuum is $0$ or a root of unity times a translate of the zero term of the vacuum; the image of $L\cap I^\perp$ in $I^\perp/I$
+is the \emph{neighbour lattice}, whose vacuum is the sum of the translates of the vacuum over its representatives,
+and these sums are the glued translates.
+\end{itemize}
+
+\subsection{The outer integrals}
+For a function $S$ of tuples of classes let $\Sigma_{\mathrm{cut}}(S)=\sum_{c_0\in\Omega_0}\cdots\sum_{c_k\in\Omega_k}S(c)\prod_j\mu_j(c_j)^{-1}$.
+
+\begin{lemma}\label{lem:seesaw-first}
+For every conjugate form $z$ on $Y_1$,
+\[
+\int_{[G_1]} z\cdot\iota_0(\mathcal P\varphi)\;=\;[J^\circ:J_M]\sum_{c\in\Omega_0}\Xi_1(z)\big|_{g_0=(g,c)}.
+\]
+\end{lemma}
+\begin{proof}
+By (S1), the left side is $\int_{[G_0]}\iota_0^*z\cdot\mathcal P\varphi$, which by the defining property of $\mathcal P$ is the Bessel period $\int_{[R_0]}\mathcal W_\varphi\,\iota_0^*z$ at
+$(g,1)$. Since $\iota_0^*z$ has level $J_\vartheta(Y_0)\subset J_M$ and $\mathcal P\varphi$ has level $J_M$, averaging over $\Omega_0=J_M/J_\vartheta(Y_0)$ divides by $[J_M:J_\vartheta(Y_0)]$; applying (S2) with $k=0$ at each $c$ (the period depending only on the class) contributes $[J^\circ:J_\vartheta(Y_0)]$, giving the factor $[J^\circ:J_\vartheta(Y_0)]/[J_M:J_\vartheta(Y_0)]=[J^\circ:J_M]$.
+\end{proof}
+
+\begin{theorem}[Outer integrals]\label{thm:outer}
+Let $k\le m-1$ and $a(\xi)$ a function of the archimedean outer variables. There is $c$ such that for all $\vartheta$, ramified $\varphi$, conjugate forms $z$ on $Y_{k+1}$, and
+functions $S$ of classes: if $\Xi_{k+1}(z)=a(\xi)\,S(\bar y)$ whenever $y_0\in J_M$ and $y_m=1$, then $\int_{[G_{k+1}]} z\cdot\iota_k\circ\dots\circ\iota_0(\mathcal P\varphi)=c\cdot\Sigma_{\mathrm{cut}}(S)$.
+\end{theorem}
+\begin{proof}
+Induction on $k$, for all $a$, $S$. For $k=0$ this is Lemma~\ref{lem:seesaw-first}, the multiplicities on $\Omega_0$ being $1$. For the step, descend $z$ by (S1): the integral for $k+1$
+is the integral for $k$ against $z'=\iota_{k+1}^*z$. By (S2), the Bessel period $\int_{[R_{k+1}]}\mathcal W_{k+1}(r g_{k+1})\,z'(r g_{k+1})\,dr$ at the outer variable $g_{k+1}=(\xi_{k+1},y_{k+1})$ equals $[J^\circ:J_\vartheta(Y_{k+1})]\,\Xi_{k+2}(z)=[J^\circ:J_\vartheta(Y_{k+1})]\,a(\xi)\,S(\bar y)$. Integrating over $R_{k+1}(F)\backslash U(Y_{k+1})(\mathbb A)$ via (S3) (support lemma and cut, where $\mathrm{vol}(J_\vartheta(Y_{k+1}))=[J^\circ:J_\vartheta(Y_{k+1})]^{-1}$ cancels the index factor) yields $\Xi_{k+1}(z')=\kappa\cdot a'(\xi)\sum_{c\in\Omega_{k+1}}S(\ldots,c)/\mu_{k+1}(c)$, where $a'$ collects the archimedean integral of index $k+1$. Apply the induction hypothesis to $a'$ and to the
+weighted sum of $S$ over $\Omega_{k+1}$.
+\end{proof}
+
+\begin{definition}
+The \emph{seesaw datum} is $\varphi_\vartheta=\Sigma_{\mathrm{cut}}\bigl(c\mapsto\varphi_{c}\bigr)$, the weighted sum over $\Omega_0\times\dots\times\Omega_{m-1}$ of the evaluated tensors at
+representatives of the classes.
+\end{definition}
+
+\begin{lemma}\label{lem:seesaw-invariant}
+$\varphi_\vartheta$ is jointly invariant: fixed by every tuple $b$ with $b_j\in\mathrm{level}(X_j)$ and $b_m=1$.
+\end{lemma}
+\begin{proof}
+The embeddings $X_j\hookrightarrow Y_j$ map the levels of $X_j$ into $J_M$ and into $R_j\cap J^\circ$; translating every cut variable by the image of $b_j$
+permutes $\Omega_j$ and preserves multiplicities ((S3): stability), so it does not change the weighted sum. The evaluation is equivariant, turning this translation into the joint action of $b$ on the evaluated tensors.
+\end{proof}
+
+\begin{theorem}\label{thm:lower-upper}
+There is $c_0$ such that for all $\vartheta$ and ramified $\varphi$, $\Theta_\vartheta(\mathcal P\varphi)=c_0\cdot\mathrm{res}_{Y_m}\bigl(\Theta^{\rm up}_{\varphi_\vartheta}\varphi\bigr)$.
+\end{theorem}
+\begin{proof}
+Pair both sides with an arbitrary form $x$ on $Y_m$ (the forms on the definite group $Y_m$ form a finite-dimensional Hilbert space, so this suffices). Let
+$L(\Phi)=\langle x,\mathrm{res}_{Y_m}\Theta^{\rm up}_\Phi\varphi\rangle$, linear in the tensor $\Phi$. By (S4) and (S5), for $y_m=1$ the top period is
+$\Xi_m(\bar x)=C(l_\xi)\,L(\varphi_y)$. Theorem~\ref{thm:outer} with $k=m-1$, $a=C\circ l$ and $S(c)=L(\varphi_c)$ gives
+$\langle x,\Theta_\vartheta\mathcal P\varphi\rangle=c_0\,\Sigma_{\mathrm{cut}}(L(\varphi_\cdot))=c_0\,L(\varphi_\vartheta)$ by linearity.
+\end{proof}
+
+\begin{proposition}[Seesaw identity; cf.\ {\cite[Ch.~IV]{Kudla1996}}]\label{prop:seesaw}
+There is $c_{\rm ss}\in\C^\times$ such that for every twist $\vartheta$ there is a chain datum $\Psi_\vartheta$ with
+$\Theta_\vartheta\bigl(c_{\rm ss}^{-1}\mathcal P\varphi\bigr)=B_{\vartheta,\Psi_\vartheta}\varphi$ for all ramified source forms $\varphi$.
+\end{proposition}
+
+\begin{proof}[Proof of Proposition~\ref{prop:seesaw}]
+By (S6) and the admissibility of weighted cut sums ($\mu_j$ divides a power of $q$; the number of terms and the denominators are controlled), $\varphi_\vartheta$ is an admissible
+combination $\sum_xr_x\,C\cdot\mathrm{glued}(x)$ with denominator $B^{2m}$ away from $q$ and size $B^{2\varrho+2}$ if $Q(\vartheta)=\emptyset$.
+Let $u\in\C^\times$ be $(c_0C/B^{2m})^{-1}$ if $c_0C\ne0$ and $1$ otherwise. Then $u\,c_0\,\varphi_\vartheta$ is an admissible combination of glued vacua with denominator $1$ away from $q$ and
+size $B^{2m}B^{2\varrho+2}=M^{3fmn_m^2}$; replacing each translation by a supported one with the same glued vacuum it is the glued
+tensor of a function $\Psi$ with admissible support. By Lemma~\ref{lem:seesaw-invariant} the glued tensor is jointly invariant, so $\Psi$ is a chain datum (Section~\ref{sec:composite}).
+Theorem~\ref{thm:lower-upper} multiplied by $u$ gives $\Theta_\vartheta(u\,\mathcal P\varphi)=B_{\vartheta,\Psi}\varphi$. Put $c_{\rm ss}=u^{-1}$; it does not
+depend on $\vartheta$.
+\end{proof}
+
+\begin{remark}[Nonvanishing of $c_0 C$]\label{rem:seesaw-nonzero}
+The piecewise definition of $u$ above guarantees $c_{\rm ss}\in\C^\times$ unconditionally within Paper~I (which is strictly acyclic and does not invoke Paper~III). In the global assembly, Theorem~B (Paper~III) establishes that the projected Poincar\'e series $\mathcal P\varphi$ spans a near-full subspace of target forms (in particular $\Theta_\vartheta(\mathcal P\varphi)\neq 0$), which rules out the degenerate branch $c_0 C = 0$ a posteriori.
+\end{remark}

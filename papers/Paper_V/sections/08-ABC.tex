@@ -1,0 +1,47 @@
+\section{Global architecture and acyclic dependency verification}\label{sec:ABC}
+
+To conclude the five-paper monograph series, we record the complete logical architecture linking Papers~I--V and verify that the entire deduction of $\mathrm{GRH}$ and $\mathrm{RH}$ is strictly acyclic.
+
+\subsection{The two chains and the seesaw identity (Paper~I)}
+
+For admissible data $D$ attached to parameters $P = (q_0, d)$, Paper~I~\cite{PaperI} constructs two chains of unitary theta lifts over the CM field $E$. The \emph{lower chain} $\Theta_\vartheta : \mathcal T = \mathcal A_{\mathrm{good}}(Y_0) \to \mathcal F(Y_m)$ lifts good discrete-series forms on the indefinite Hermitian space $Y_0 = X_0 \oplus J_{m-1}$ (of rank $r = k + m - 1$, with $m = 2\varrho + 2$, containing $\varrho$ hyperbolic planes and one negative line) through the tower $Y_0 \to Y_1 \to \dots \to Y_m$, where $Y_j = X_j \oplus J_{m-1-j}$ for $0 \le j \le m - 1$ increases the definite part $X_j$ by rank $t + 1$ while shrinking the indefinite string $J_{m-1-j}$ by rank $1$ (a net rank increase of $t = 5r$ per step) until the string vanishes at the definite space $Y_m \subset X_m$ of rank $r + mt$. The \emph{upper chain} lifts ramified source forms $\phi \in \mathcal S$ through the definite spaces $X_0 \to X_1 \to \dots \to X_m$ and restricts to $Y_m \subset X_m$. Unfolding the Bessel period one lift at a time establishes the \emph{seesaw identity} (Paper~I~\cite{PaperI}):
+\[
+\Theta_\vartheta(\mathcal P \phi) = c_{\mathrm{ss}}\,B_\vartheta(\phi),
+\]
+where $\mathcal P$ is the Poincar\'e series operator, $c_{\mathrm{ss}} \neq 0$ is independent of the $m$-fold twist $\vartheta$, and $B_\vartheta$ is a finite combination of glued upper chains restricted to $Y_m$ and scaled by powers of $\overline{\pi}_N$.
+
+\subsection{Theorem~A: jet divisibility against archimedean size (Paper~I)}
+
+Paper~I~\cite{PaperI} proves Theorem~A without citing any subsequent paper in the series:
+\begin{itemize}
+\item \emph{Local jet divisibility.} The values of $B_\vartheta(\phi)$ are combinations of jets $Q(\partial)F(0)$ of theta functions on powers of a CM elliptic curve over $\mathcal O_K$ along products of minors $Q$. At each prime $p$ inert in $K$, the formal group has height $2$~\cite{LT}; scaling by $\varpi$ with $\varpi^{p^2-1} = p$ (up to a unit) places the Taylor series in normal form, and subtracting $v_p(\varpi) = 1/(p^2-1)$ from Legendre's valuation bound $1/(p-1)$ gives a credit $\gamma_p = p/(p^2-1) = \sum_{e\text{ odd}} p^{-e}$ per diagram box, matching $\Lambda_K(p^e) = 2\log p$. Collisions at exceptional primes are recovered via scaled Hecke operators controlled by a Stepanov-type root lemma~\cite{Bombieri}.
+\item \emph{Archimedean size and assembly.} Derivatives of order $j$ are bounded via the Chowla--Selberg period $\Omega$~\cite{ShimuraCM}. Multiplying by the gain factor $c_B = \prod_\ell \ell^{-\lfloor \mathrm{gain}_\ell - \mathrm{err}_\ell\rfloor}$ preserves integrality while cancelling $2\sum_\ell \mathrm{gain}_\ell\log\ell$, yielding both the short-form spanning bound Theorem~A(a) and the colength-based index bound Theorem~A(b).
+\end{itemize}
+
+\subsection{Local harmonic analysis and Theorem~B (Papers~II and~III)}
+
+Paper~II~\cite{PaperII} (depending only on Paper~I) establishes the local harmonic analysis at archimedean and finite places: Gaussian localization and Laplace asymptotics for discrete-series matrix coefficients, real Bessel systems and open-cell contractions, and floor-and-shell sieve gauges.
+
+Paper~III~\cite{PaperIII} (depending only on Papers~I and~II) proves Theorem~B by a second-moment argument on the Hilbert--Schmidt norms of $\mathcal P^* g \mathcal P$ ($g \in \overline{G}$): one-sided Poisson summation and Kloosterman bounds evaluate the main term, the floor-and-shell sieve bounds the off-diagonal terms, Green's character theory of $\mathrm{GL}_r(\mathbb F_q)$~\cite{Green} controls the idempotent $e_0$, and unitary base change~\cite{Labesse,Shin} matches multiplicities. Iterating a finite-frame spreading lemma $O(d_T\log b / \dim_{\C}\mathcal S)$ times yields Theorem~B.
+
+\subsection{Regular families of twists (Paper~IV)}
+
+Paper~IV~\cite{PaperIV} (depending only on Paper~I) proves Theorem~\ref{thm:regular} (the existence of a regular family $(\xi_\iota)_{\iota \in \mathcal I}$ of $m$-fold twists) using Galois representations attached to conjugate self-dual automorphic forms~\cite{Labesse,Shin}, Ribet's level-raising method~\cite{Ribet}, Taylor--Wiles primes~\cite{Wiles}, Bloch--Kato Selmer control~\cite{BK}, and Kisin's crystalline comparison bounds~\cite{Kisin}.
+
+\subsection{Theorem~C and the unconditional deduction of GRH and RH (Paper~V)}
+
+Part~I of the present paper proves Theorem~C (Theorem~\ref{thm:C-standalone}) in bottom-up order from Papers~I--IV:
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Adelic heights and twisted lattices} (Section~\ref{sec:heights}): we establish the self-contained adelic height calculus, product formula, and twisted-lattice comparison theorem (Theorem~\ref{thm:cov-index}).
+\item \emph{Exchange theorem and chain determinant} (Sections~\ref{sec:exchange}, \ref{sec:chaininputs}, \ref{sec:chaindet}): using Weil's representation~\cite{Weil}, Rallis's inner product formula~\cite{Rallis}, and the regularized Siegel--Weil formula~\cite{KR}, we prove the exchange identity (Theorem~\ref{thm:exchange}) and factor the chain determinant $Z(\vartheta)/Z(1)$ into $\mathrm{quot}_{i,j}(\vartheta)$ and single-lift determinants $Z_j(\vartheta)/Z_j(1)$ (Theorem~\ref{thm:chaindet}).
+\item \emph{Deep-level vanishing and auxiliary forms} (Sections~\ref{sec:deeplevel-and-gaps}, \ref{sec:auxinputs}, \ref{sec:aux}): combining discrete-series Laplace bounds from Paper~II~\cite{PaperII} with grid-path induction, we construct spanning auxiliary forms of controlled archimedean size and turn-ratio denominators (Theorem~\ref{thm:aux}).
+\item \emph{Cost of one lift} (Sections~\ref{sec:false-lifts}, \ref{sec:onelift-full}, \ref{sec:onelift-constituents}, \ref{sec:oneliftinputs}, \ref{sec:onelift}): false-lift period vanishing, three exchanges, glued-lattice spanning, and rank-one Hecke $L$-value heights establish the single-lift height bound $d_T(f a L^4/m - k h_{\mathrm{dir}})$ (Theorem~\ref{thm:onelift}).
+\item \emph{Assembly of Theorem~C} (Section~\ref{sec:thmC}): inserting Theorems~\ref{thm:chaindet}, \ref{thm:aux}, \ref{thm:onelift}, and~\ref{thm:regular} into the twisted-lattice comparison theorem (Theorem~\ref{thm:cov-index}) yields $d_T(\main - 3 f a L^4) \le c + 2\delta$.
+\end{enumerate}
+
+Finally, Part~II of the present paper combines Theorems~A, B, and~C in Theorem~\ref{thm:star} to obtain $m\,\rem \le f a L^5$, deduces the unconditional one-sided prime remainder bound $R_{q_0}(y) \le y^{-1/2+\varepsilon}$ (Theorem~\ref{thm:onesided}), and applies Landau's lemma (Proposition~\ref{prop:landau}) and the quadratic-twist zero-density theorem (Proposition~\ref{prop:choice-d}) via Theorem~\ref{thm:criterion} to prove $\mathrm{GRH}_{>1/2}$ (Theorem~\ref{thm:grh}), $\mathrm{GRH}$ (Proposition~\ref{prop:zeros-on-line}), and $\mathrm{RH}$ (Proposition~\ref{prop:zeta-on-line}). Every cross-reference in the five-paper series flows strictly forward along the acyclic dependency graph:
+\begin{align*}
+\text{Paper~I} &\longrightarrow \{\text{Paper~II},\ \text{Paper~IV}\}, \\
+\{\text{Paper~I},\ \text{Paper~II}\} &\longrightarrow \text{Paper~III}, \\
+\{\text{Papers~I--IV}\} &\longrightarrow \text{Paper~V}.
+\end{align*}

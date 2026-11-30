@@ -1,0 +1,1098 @@
+\section{The one-lift comparison operator}\label{sec:onelift-full}
+
+This section develops the complete theory of the comparison operator for a single theta lift in Paper~V, establishing the algebraic, $p$-adic, and archimedean properties needed to compare twisted and untwisted theta lifts on the unitary spaces $W_j$ ($1 \le j \le m$) attached to admissible data $\mathcal{D}$ as in \cite{PaperI,PaperIII,PaperIV}. The construction proceeds in six stages:
+\begin{enumerate}[label=(\roman*)]
+\item chaining the exchange identity of Section~\ref{sec:exchange} along a direct-sum decomposition and unfolding full-level class sums to row stabilizers;
+\item assembling the carrier form $\varphi^\circ$ on $U(2m,m)$, the critical exchange pairs, the separation weights, and the stacked determinant polynomial map $\zeta$ with its Weyl norm, degree, and denominator bounds;
+\item proving that the first factors $\varphi''_{\vartheta,i}$ are integral away from the conductor $Q$ of the twist $\vartheta$ and have bounded Galois conjugates when $Q = \emptyset$, and carrying out the three exchanges that isolate the twist into a scalar $c'_\vartheta$ controlled by Hecke $L$-values;
+\item constructing divided splittings $V_j = V'' \oplus V^\circ$ and glued lattices $L_\Lambda$, computing the descent of product forms, and proving the $p$-adic gauge bound for Cartan products;
+\item establishing Fock Heisenberg matrix-coefficient decay, sparse theta approximation away from cusps, and holomorphic discrete-series isolation to prove that products span; and
+\item constructing the gluing maps $\operatorname{glue}_\vartheta$ and the twist-independent period lift $\Theta^\circ$, verifying integrality, archimedean norm bounds, orthogonality to false lifts, the seesaw identity $c'_\vartheta \operatorname{glue}_\vartheta^* \Theta_{j,\vartheta} = \Theta^\circ$, injectivity of $\Theta^\circ$, and nonvanishing of $c'_\vartheta$.
+\end{enumerate}
+Throughout, $E$ is a CM field with totally real subfield $E^+$, ring of integers $\mathcal{O}_E$, adele ring $\mathbb{A}_E = \mathbb{A}_{E,\infty} \times \mathbb{A}_{E,f}$, integral finite adeles $\widehat{\mathcal{O}}_E$, and infinite places $\Phi = \Sigma_\infty(E)$ of cardinality $f = |\Phi|$, equipped with a fixed CM type $\{\Phi_\tau : E \hookrightarrow \C\}_{\tau \in \Phi}$ and global Weil data $(\upsilon, j_0, \alpha_0)$ as in \cite{Weil,PaperI}, where $\upsilon$ is the splitting character on $[U(1)] = \mathbb{A}_E^1 / E^1$ of weight~$1$ and trivial tame part, $j_0 \in E^\times$ satisfies $\bar j_0 = -j_0$ and $\im(\Phi_\tau(j_0)) > 0$ for all $\tau \in \Phi$, and $\alpha_0 \in \mathbb{A}_{E,f}^\times$ makes $\widehat{\mathcal{O}}_E$ self-dual for the pairing $\psi_f(j_0 \alpha_0 \bar\alpha_0 z z')$. For a finite index set $n$ and sign vector $s : n \to \{\pm 1\}$, we write $I_n = E^n$ for the standard positive-definite Hermitian space, $I_n^-$ for its negation, $G_s = U(W)(\mathbb{A}_E) = G_{\infty,s} \times G_{f,n}$ for the adelic unitary group of a space $W$ of signature $s$, $K_0(n) \subset G_{f,n}$ for the stabilizer of $\widehat{\mathcal{O}}_E^n$, and
+\[
+\mathcal{S}_K(f) = \sum_{[h] \in \Gamma_f \backslash G_{f,n} / K} \frac{f(h)}{|\Gamma_f \cap h K h^{-1}|}
+\]
+for the class sum of a $\Gamma_f$-left-invariant and $K$-right-invariant function $f$ on $G_{f,n}$ at an open compact level $K \subset G_{f,n}$ \cite{Gross}. For a modulus $\mathfrak{m}$ of $\mathcal{O}_E$ (a nonzero ideal coprime to $\bar{\mathfrak{m}}$), write $R_{\mathfrak{m}} = \mathcal{O}_E / \mathfrak{m}$, and write $\theta_{S,T}^{\alpha,\beta}[\Psi, P](g, h)$ for the theta kernel of the dual pair $(S,T)$ with twisting characters $\alpha, \beta$ on $[U(1)]$, finite datum $\Psi$ modulo $\mathfrak{m}$, and Fock polynomial $P$ \cite{Weil,Rallis}. When $T = I_b$ is the standard definite space and the archimedean component of $h$ is $1$, we write $\theta_{S,I_b}^{\alpha,\beta}[\Psi, P](g, h)$ for $h \in G_{f,b}$.
+
+\subsection{One exchange, row stabilizers, and the data of the three exchanges}\label{subsec:onelift-exchanges-full}
+
+We begin by isolating the algebraic mechanism that chains the exchange identity of Section~\ref{sec:exchange} and unfolds a full-level class sum to the level of a row stabilizer.
+
+\begin{definition}\label{def:row-stabilizer}
+Let $R$ and $S$ be commutative rings, $\varphi : R \to S$ a ring homomorphism, $e : r \hookrightarrow N$ an injection of finite index sets, and $w \in M_{c \times N}(S)$. Denote by $\iota_e \in M_{N \times r}(R)$ the inclusion matrix whose $j$-th column is the standard basis vector $e_{e(j)}$, so that $\iota_e^T \iota_e = 1_r$.
+\begin{enumerate}[label=(\alph*)]
+\item A square matrix $z \in M_{N \times N}(R)$ \emph{fixes columns off $e$} if
+\[
+z\bigl(1_N - \iota_e \iota_e^T\bigr) = 1_N - \iota_e \iota_e^T.
+\]
+\item The \emph{row stabilizer} $H(\varphi, w, e) \subset GL_N(R)$ is the subgroup
+\[
+H(\varphi, w, e) = \bigl\{A \in GL_N(R) : A \text{ fixes columns off } e \text{ and } w\,\varphi(A) = w\bigr\}.
+\]
+\item For a multiplicative character $\chi : R \to \C$ (vanishing off $R^\times$), the \emph{column datum} $\Phi_{\mathrm{col}}(\chi, \varphi, w, e; \cdot) : M_{N \times r}(R) \to \C$ is defined by
+\[
+\Phi_{\mathrm{col}}(\chi, \varphi, w, e; \sigma) =
+\begin{cases}
+\chi\bigl(\det(\sigma_{e,\cdot})\bigr) & \text{if } w\,\varphi(\sigma) = w\,\iota_e, \\
+0 & \text{otherwise},
+\end{cases}
+\]
+where $\sigma_{e,\cdot} = \iota_e^T \sigma \in M_{r \times r}(R)$ is the submatrix of rows indexed by $e$.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[Product factorization on a row stabilizer]\label{lem:column-datum-product}
+Let $H = H(\varphi, w, e) \subset GL_N(R)$ and let $F : M_{N \times a}(R) \to \C$ be left-invariant under $H$, meaning $F(A y) = F(y)$ for all $A \in H$ and $y \in M_{N \times a}(R)$. Then for every $y \in M_{N \times a}(R)$ and $z \in M_{N \times N}(R)$,
+\begin{multline*}
+\Phi_{\mathrm{col}}(\chi, \varphi, w, e; z_{\cdot, e}) \cdot \mathbf{1}_{\{\text{$z$ fixes columns off $e$}\}} F(y) \\
+= \mathbf{1}_{z \in H}\,\chi(\det z)\,F(z^{-1} y),
+\end{multline*}
+where $z_{\cdot, e} = z\,\iota_e \in M_{N \times r}(R)$ consists of the columns indexed by $e$.
+\end{lemma}
+
+\begin{proof}
+Suppose first that $z$ does not fix columns off $e$. Then $z \notin H$, so both sides vanish. Assume henceforth that $z$ fixes columns off $e$. Setting $u = (z - 1_N)\iota_e \in M_{N \times r}(R)$, the defining equation $(z - 1_N)(1_N - \iota_e \iota_e^T) = 0$ rearranges to $z = 1_N + u \iota_e^T$. Multiplying on the right by $\iota_e$ and using $\iota_e^T \iota_e = 1_r$ yields $z_{\cdot, e} = \iota_e + u$. By Sylvester's determinant identity $\det(1_N + u \iota_e^T) = \det(1_r + \iota_e^T u)$, we obtain
+\[
+\det\bigl((z_{\cdot, e})_{e,\cdot}\bigr) = \det\bigl(\iota_e^T(\iota_e + u)\bigr) = \det(1_r + \iota_e^T u) = \det z.
+\]
+Moreover, $w\,\varphi(z_{\cdot, e}) = w\,\iota_e$ holds if and only if $w\,\varphi(u) = 0$, and $w\,\varphi(z) = w$ holds if and only if $w\,\varphi(u)\iota_e^T = 0$; multiplying on the right by $\iota_e$ shows that $w\,\varphi(u)\iota_e^T = 0$ is equivalent to $w\,\varphi(u) = 0$. Therefore
+\[
+\Phi_{\mathrm{col}}(\chi, \varphi, w, e; z_{\cdot, e}) =
+\begin{cases}
+\chi(\det z) & \text{if } w\,\varphi(z) = w, \\
+0 & \text{otherwise}.
+\end{cases}
+\]
+If $z \in H$, then $w\,\varphi(z) = w$ and $z^{-1} \in H$, so $F(z^{-1}y) = F(y)$ by left-invariance, giving equality. If $z \notin H$ yet $w\,\varphi(z) = w$, then $z \notin GL_N(R)$, so $\det z \notin R^\times$ and hence $\chi(\det z) = 0$, making both sides vanish.
+\end{proof}
+
+\begin{lemma}[Rapid decay and matched block data]\label{lem:rapid-and-matched}
+Let $\mathfrak{m} \neq (1)$ be a modulus of $E$ and $\chi : R_{\mathfrak{m}} \to \C$ a multiplicative character.
+\begin{enumerate}[label=(\alph*)]
+\item Let $S$ and $V$ be Hermitian spaces over $E$ of signatures $s$ and $t$, $\alpha, \beta$ automorphic characters of $[U(1)]$, and $P$ a complex polynomial in the Fock variables of $\operatorname{Hom}(S,V)_\infty$. If $\Psi : M_{b \times n}(R_{\mathfrak{m}}) \to \C$ is supported on matrices possessing a left inverse, then $g \mapsto \theta_{S,V}^{\alpha,\beta}[\Psi, P](g, h)$ is rapidly decreasing on $U(S)(\mathbb{A}_E)$ for every $h \in U(V)(\mathbb{A}_E)$.
+\item Any block matrix $y = \binom{y'}{y''} \in M_{(b \sqcup n) \times b}(R_{\mathfrak{m}})$ with $\det y' \in R_{\mathfrak{m}}^\times$ has a left inverse, namely $(y'^{-1}, 0)$.
+\item Let $\Psi' : M_{n \times b}(R_{\mathfrak{m}}) \to \C$ be right-invariant under $GL_b(R_{\mathfrak{m}})$. Then the functions
+\[
+\Phi(x', x'') = \chi(\det x'')\,\Psi'(x''^{-1} x'), \qquad
+\Psi\!\begin{pmatrix} y' \\ y'' \end{pmatrix} = \chi(\det y')\,\Psi'(y'')
+\]
+on $M_{n \times (b \sqcup n)}(R_{\mathfrak{m}})$ and $M_{(b \sqcup n) \times b}(R_{\mathfrak{m}})$ are matched for $\chi^{-1}$ in the sense of Section~\ref{sec:exchange}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For each $M \ge 0$, the theta-kernel decay estimate of \cite{PaperI,Weil} provides constants $B, N, C > 0$ such that $|\theta_{S,V}^{\alpha,\beta}[\Psi, P](g,h)|\,\hgt(g)^M \le C\,M_N(v_P)\,\hgt(h)^B$ for all $g$, where $M_N(v_P) < \infty$ is the $N$-th Fock moment of the polynomial vector $v_P$.
+
+(b) Direct block multiplication gives $(y'^{-1}, 0)\binom{y'}{y''} = y'^{-1} y' + 0 = 1_b$.
+
+(c) By the standard block matching identity of Section~\ref{sec:exchange}, $\Phi$ is matched for $\chi^{-1}$ with the function $\binom{y'}{y''} \mapsto \chi(\det y')\,\Psi'(-y'' y'^{-1})$ (interpreted as $0$ when $\det y' \notin R_{\mathfrak{m}}^\times$). When $\det y' \in R_{\mathfrak{m}}^\times$, the matrix $-y'^{-1}$ lies in $GL_b(R_{\mathfrak{m}})$, so right-invariance of $\Psi'$ gives $\Psi'(-y'' y'^{-1}) = \Psi'(y'')$. When $\det y' \notin R_{\mathfrak{m}}^\times$, $\chi(\det y') = 0$ and both sides vanish.
+\end{proof}
+
+\begin{proposition}[Chaining one exchange]\label{prop:one-exchange}
+Let $V'$ and $W'$ be Hermitian spaces over $E$ with index sets $b$ and $n$ and signatures $t$ and $s$, and let $W = I_b \oplus W'$. Let $\mathfrak{m} \neq (1)$ be a modulus, $\chi : R_{\mathfrak{m}} \to \C$ a multiplicative character, $\alpha, \beta, \beta'$ automorphic characters of $[U(1)]$, and $\Psi' : M_{n \times b}(R_{\mathfrak{m}}) \to \C$ right-invariant under $GL_b(R_{\mathfrak{m}})$. Suppose that for every matched pair $(\Phi, \Psi)$ for $\chi^{-1}$, every $h' \in G_{f,b}$, and a fixed $g \in G_s$, a family of functions $K(\Phi, h', \cdot)$ on $G_{f,n}$ and a scalar $c \in \C$ satisfy the exchange identity
+\[
+c\,\mathcal{S}_{K_0(n)}\bigl(K(\Phi, h', \cdot)\bigr)
+  = \int_{[U(V')]} \theta_{V', W}^{\alpha, \beta\beta'}[\Psi, \tilde P]\bigl(x, ((1, h'), g)\bigr)\,dx,
+\]
+where $\tilde P$ is a Fock polynomial $P$ on $(V', W')$ placed in the variables of $W'$.
+\begin{enumerate}[label=(\alph*)]
+\item For each $h' \in G_{f,b}$, the product $x \mapsto \theta_{V', I_b}^{\alpha,\beta}[\chi \circ \det, 1](x, h')\,\theta_{V', W'}^{\alpha, \beta'}[\Psi', P](x, g)$ is integrable on $[U(V')]$, and with $\Phi(x', x'') = \chi(\det x'')\,\Psi'(x''^{-1}x')$,
+\[
+c\,\mathcal{S}_{K_0(n)}\bigl(K(\Phi, h', \cdot)\bigr)
+  = \int_{[U(V')]} \theta_{V', I_b}^{\alpha,\beta}[\chi \circ \det, 1](x, h')\,\theta_{V', W'}^{\alpha, \beta'}[\Psi', P](x, g)\,dx.
+\]
+\item If in addition $c_0 \in \C$, $\operatorname{coef} : G_{f,b} \to \C$, and $F : G_t \to \C$ satisfy
+\[
+c_0\,\mathcal{S}_{K_0(b)}\!\left(h' \mapsto \operatorname{coef}(h')\,\theta_{V', I_b}^{\alpha,\beta}[\chi \circ \det, 1](x, h')\right) = F(x)
+\]
+for all $x \in G_t$, then
+\[
+c\,c_0\,\mathcal{S}_{K_0(b)}\!\left(h' \mapsto \operatorname{coef}(h')\,\mathcal{S}_{K_0(n)}\bigl(K(\Phi, h', \cdot)\bigr)\right)
+  = \int_{[U(V')]} F(x)\,\theta_{V', W'}^{\alpha, \beta'}[\Psi', P](x, g)\,dx.
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Set $\Psi\binom{y'}{y''} = \chi(\det y')\,\Psi'(y'')$. By Lemma~\ref{lem:rapid-and-matched}(c), $(\Phi, \Psi)$ is matched for $\chi^{-1}$. Because $\Psi$ factors as a product on the two summands of $W = I_b \oplus W'$ and $\tilde P$ uses only the variables of $W'$, the theta kernel factors pointwise as
+\[
+\theta_{V', W}^{\alpha, \beta\beta'}[\Psi, \tilde P]\bigl(x, ((1, h'), g)\bigr)
+  = \theta_{V', I_b}^{\alpha,\beta}[\chi \circ \det, 1](x, h')\,\theta_{V', W'}^{\alpha, \beta'}[\Psi', P](x, g).
+\]
+Whenever $\Psi\binom{y'}{y''} \neq 0$ we have $\chi(\det y') \neq 0$, hence $\det y' \in R_{\mathfrak{m}}^\times$, so $\binom{y'}{y''}$ has a left inverse by Lemma~\ref{lem:rapid-and-matched}(b). Lemma~\ref{lem:rapid-and-matched}(a) therefore gives rapid decay of the integrand, hence integrability on $[U(V')]$ (which has finite volume), and the exchange identity yields (a).
+
+(b) Multiply (a) by $c_0 \operatorname{coef}(h') / |\operatorname{Aut}(h')|$ and sum over the finitely many classes $[h'] \in \Gamma_{f,b} \backslash G_{f,b} / K_0(b)$. Since the sum is finite and each summand is integrable by (a), the finite sum commutes with the integral over $[U(V')]$, isolating $F(x)$ inside the integral and yielding (b).
+\end{proof}
+
+\begin{lemma}[Right translates in theta integrals and the tower property of class sums]\label{lem:translates-and-tower}
+Let $V'$ and $W'$ be Hermitian spaces of signatures $t$ and $s$ on index sets $b$ and $n$.
+\begin{enumerate}[label=(\alph*)]
+\item Let $\beta'$ have trivial tame part, let $F$ be a rapidly decreasing automorphic function on $U(V')(\mathbb{A}_E)$ right-invariant under $K_0(b)$, let $\mathfrak{m}' \subseteq \mathfrak{m}$ be moduli, and let $\psi : M_{n \times b}(R_{\mathfrak{m}}) \to \C$. Define $\psi^{\mathrm{inv}}(y) = \sum_{\gamma \in GL_b(R_{\mathfrak{m}})} \psi(\bar y\,\gamma)$ on $M_{n \times b}(R_{\mathfrak{m}'})$, where $\bar y$ is the reduction of $y$ modulo $\mathfrak{m}$. Then
+\[
+\int_{[U(V')]} F(x)\,\theta_{V', W'}^{\alpha,\beta'}[\psi^{\mathrm{inv}}, P](x, g)\,dx
+  = |GL_b(R_{\mathfrak{m}})| \int_{[U(V')]} F(x)\,\theta_{V', W'}^{\alpha,\beta'}[\psi, P](x, g)\,dx.
+\]
+\item Let $H \le GL_b(R_{\mathfrak{m}})$ be a subgroup and $K_H \le K_0(b)$ the inverse image of $H$ under reduction modulo $\mathfrak{m}$. For each coset $q \in GL_b(R_{\mathfrak{m}})/H$, choose a lift $\tilde q \in K_0(b)$ supported at the places dividing $\mathfrak{m}$ and their conjugates. If $f_0 : G_{f,b} \to \C$ is $\Gamma_{f,b}$-left-invariant and $K_H$-right-invariant, and $f(h) = \sum_{q \in GL_b(R_{\mathfrak{m}})/H} f_0(h\tilde q)$ is $K_0(b)$-right-invariant, then $\mathcal{S}_{K_H}(f_0) = \mathcal{S}_{K_0(b)}(f)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For each $\gamma \in GL_b(R_{\mathfrak{m}})$, choose a lift $\tilde\gamma \in K_0(b)$ supported at the places dividing $\mathfrak{m}$ and their conjugates. Because $\beta'$ has trivial tame part, $\beta'(\det \tilde\gamma) = 1$, so translating $x \mapsto x(1, \tilde\gamma)$ fixes $F(x)$ and replaces $\psi$ by $\psi(\cdot\,\gamma)$ in $\theta_{V', W'}^{\alpha,\beta'}[\psi, P](x, g)$. Since $F$ is rapidly decreasing and the theta kernel is of moderate growth, the product is integrable; right-invariance of the quotient measure on $[U(V')]$ shows that every summand has the same integral as $\gamma = 1$, and summing over $\gamma \in GL_b(R_{\mathfrak{m}})$ yields $|GL_b(R_{\mathfrak{m}})|$ times that integral.
+
+(b) Expressing $\mathcal{S}_{K_0(b)}(f)$ as the normalized class integral over $\Gamma_{f,b} \backslash G_{f,b}$ with $\operatorname{vol}(K_0(b)) = 1$, substituting $f(h) = \sum_q f_0(h \tilde q)$, and using right-invariance of the measure gives $\mathcal{S}_{K_0(b)}(f) = [GL_b(R_{\mathfrak{m}}) : H] \cdot \operatorname{vol}(K_H)\,\mathcal{S}_{K_H}(f_0) = \mathcal{S}_{K_H}(f_0)$, since $[K_0(b) : K_H] = [GL_b(R_{\mathfrak{m}}) : H]$.
+\end{proof}
+
+\begin{lemma}[Rational equivariance of definite theta kernels]\label{lem:rat-equiv-kernel}
+Let $W$ be a Hermitian space of signature $s$ on $n$ with $q_-(s)$ negative signs, $\mathfrak{m}$ a modulus, and $\alpha, \beta$ automorphic characters of $[U(1)]$ such that $\alpha$ has archimedean weight $\gamma : \Phi \to \Z$. For any $\delta \in U(I_b)(E)$ and any polynomial $P \in \C[\{X_{\tau, k, j}\}]$, define the signed row substitution $(\mathcal{T}_\delta P)$ by replacing $X_{\tau, \cdot, j}$ with $\Phi_\tau(\delta^{-1})^T X_{\tau, \cdot, j}$ when $s(j) = 1$ and with $\Phi_\tau(\delta) X_{\tau, \cdot, j}$ when $s(j) = -1$. Then for all $g \in G_s$ and $h \in G_{f,b}$,
+\[
+\theta_{W, I_b}^{\alpha,\beta}[\Psi, P](g, \delta_f h)
+  = \left(\prod_{\tau \in \Phi} \Phi_\tau(\det \delta)^{q_-(s) - \gamma_\tau}\right)
+    \theta_{W, I_b}^{\alpha,\beta}[\Psi, \mathcal{T}_\delta P](g, h).
+\]
+In particular, if the Fock vector $v_P$ is fixed by $\omega^{\mathrm{real}}_{\gamma, 0}(1, u)$ for all $u \in U(I_b)_\infty$, then $h \mapsto \theta_{W, I_b}^{\alpha,\beta}[\Psi, P](g, h)$ is left-invariant under $\Gamma_{f,b}$.
+\end{lemma}
+
+\begin{proof}
+Left-invariance of the adelic theta kernel under the rational point $\delta^{-1} = (\delta_\infty^{-1}, \delta_f^{-1}) \in U(I_b)(E)$ gives
+\[
+\theta_{W, I_b}^{\alpha,\beta}[\Psi, P](g, (1, \delta_f h))
+  = \theta_{W, I_b}^{\alpha,\beta}[\Psi, P](g, (\delta_\infty^{-1}, h)).
+\]
+Since $I_b$ is positive definite, $\delta_\infty^{-1}$ acts on the Fock vector $v_P$ via $\omega^{\mathrm{real}}_{\gamma,0}(1, \delta_\infty^{-1})$ as the signed row substitution $\mathcal{T}_\delta$ multiplied by the vacuum character $\prod_{\tau \in \Phi} \det(\Phi_\tau(\delta^{-1}))^{\gamma_\tau - q_-(s)} = \prod_{\tau \in \Phi} \Phi_\tau(\det \delta)^{q_-(s) - \gamma_\tau}$. Linearity of the theta kernel in the Fock vector proves the formula. When $v_P$ is fixed by $U(I_b)_\infty$, injectivity of $P \mapsto v_P$ forces $\bigl(\prod_\tau \Phi_\tau(\det \delta)^{q_-(s)-\gamma_\tau}\bigr)\mathcal{T}_\delta P = P$, yielding $\Gamma_{f,b}$-left-invariance.
+\end{proof}
+
+\begin{theorem}[Unfolding a full-level class sum to a row stabilizer]\label{thm:class-sum-row-stab}
+Let $\alpha$ be tame for $(\mathfrak{m}, \gamma, \chi)$ (so $\mathfrak{m} \neq (1)$, $\alpha$ has weight $\gamma$, and its tame part is ramified precisely at the places dividing $\mathfrak{m}$ with product $\chi$ on $R_{\mathfrak{m}}$), let $W$ have signature $\varepsilon$ on $n \sqcup b$, and let $P$ have Fock vector fixed by $\omega^{\mathrm{real}}_{\gamma, 0}(1, u)$ for all $u \in U(I_b)_\infty$. Let $\varphi : R_{\mathfrak{m}} \to S$ be a ring homomorphism, $w \in M_{c \times b}(S)$, $e : r \hookrightarrow b$, and $F : M_{b \times n}(R_{\mathfrak{m}}) \to \C$ left-invariant under $H = H(\varphi, w, e)$. Set $K_H \le K_0(b)$ to be the inverse image of $H$. Writing $x = (x' \mid x'') \in M_{b \times (n \sqcup b)}(R_{\mathfrak{m}})$, we have for every $g \in G_\varepsilon$:
+\begin{multline*}
+\mathcal{S}_{K_H}\!\left(\theta_{W, I_b}^{\alpha,\beta}\bigl[\Phi_{\mathrm{col}}(\chi, \varphi, w, e; x''_{\cdot, e})\,\mathbf{1}_{\{\text{$x''$ fixes cols off $e$}\}} F(x'),\, P\bigr](g, \cdot)\right) \\
+= \mathcal{S}_{K_0(b)}\!\left(\theta_{W, I_b}^{\alpha,\beta}\bigl[\chi(\det x'')\,F(x''^{-1} x'),\, P\bigr](g, \cdot)\right).
+\end{multline*}
+\end{theorem}
+
+\begin{proof}
+Write $\Phi(x) = \chi(\det x'') F(x''^{-1} x')$ and $\Phi_0(x) = \Phi_{\mathrm{col}}(\chi,\varphi,w,e; x''_{\cdot, e})\,\mathbf{1}_{\{\text{$x''$ fixes cols off $e$}\}} F(x')$. For $A \in GL_b(R_{\mathfrak{m}})$ and any datum $\Psi$, define $(T_A \Psi)(x) = \chi(\det A)\,\Psi(A^{-1} x)$. Right translation of $\theta[\Psi](g, h)$ by $k \in K_0(b)$ with reduction $A$ modulo $\mathfrak{m}$ yields $\theta[T_A \Psi](g, h)$ because $\alpha$ is tame for $(\mathfrak{m}, \gamma, \chi)$. A direct check shows $T_A \Phi = \Phi$ for all $A \in GL_b(R_{\mathfrak{m}})$ (the factor $\chi(\det A)$ cancels $\chi(\det(A^{-1}))$, and both sides vanish when $x'' \notin GL_b(R_{\mathfrak{m}})$), so $\theta[\Phi](g, \cdot)$ is $K_0(b)$-right-invariant. By Lemma~\ref{lem:column-datum-product}, $\Phi_0(x) = \mathbf{1}_{x'' \in H}\,\Phi(x)$, whence $(T_A \Phi_0)(x) = \mathbf{1}_{A^{-1} x'' \in H}\,\Phi(x)$. In particular, $T_A \Phi_0 = \Phi_0$ for all $A \in H$, so $\theta[\Phi_0](g, \cdot)$ is $K_H$-right-invariant; by Lemma~\ref{lem:rat-equiv-kernel} it is also $\Gamma_{f,b}$-left-invariant. Summing $(T_q \Phi_0)(x)$ over coset representatives $q \in GL_b(R_{\mathfrak{m}})/H$ covers each invertible $x''$ exactly once and vanishes for non-invertible $x''$, giving $\Phi = \sum_q T_q \Phi_0$. By linearity in the finite datum, $\theta[\Phi](g, h) = \sum_q \theta[\Phi_0](g, h\tilde q)$, and Lemma~\ref{lem:translates-and-tower}(b) finishes the proof.
+\end{proof}
+
+We now record the global objects and parameters for the three exchanges attached to admissible data $\mathcal{D}$ of Paper~V \cite{PaperI,PaperIII,PaperIV}. Let $r$ be the rank of the spaces $W_j$ ($1 \le j \le m$), where $m \ge 10^4$ is even, $k = r + 1 - m > 100m + 9$, $t = 5r$, $\Delta = 2 r^8$ is the gap, $\Delta' = \Delta/2 - (t+1)/2$, and $b = \exp(\log b)$ is the large weight scale. Let $\varpi \in \mathcal{O}_E$ generate the product of the chosen split places above the two level primes $p_0, p_1$, so that
+\[
+(\varpi) = \prod_{w \text{ chosen}} \mathfrak{p}_w,
+\]
+and let $M = \varpi \bar\varpi \in \Z_{>0}$ (a positive rational integer divisible by $\varpi$ in $\mathcal{O}_E$). For a tame character $\vartheta$ of $[U(1)]$ of weight $0$ ramified on a finite set $Q$ of finite places disjoint from the chosen places and their conjugates (a \emph{twist} if $\vartheta_w \neq 1$ for all $w \in Q$), write $\mathfrak{m}(\vartheta, c) = \varpi^c \prod_{w \in Q} \mathfrak{p}_w$ for $c \ge 1$ and $\mathfrak{m}_c = \mathfrak{m}(1, c) = (\varpi^c)$.
+
+\begin{definition}[Spaces, carrier form, characters, and choice functions]\label{def:exchange-objects}
+Fix $1 \le j \le m$ and set $r_+ = k + j - 1$ (the number of positive signs of $W_j$).
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Index sets and spaces.} Set $S = E^{2m,m}$ (index set of size $3m$, signature $(+1)^{2m} \oplus (-1)^m$), $W^\flat = I_{6m+1}$, $\widetilde W_j = W_j \oplus I_j^- \oplus I_{3m-j}$ (rank $r+3m$), $W'_j = \widetilde W_j \oplus W^\flat$ (rank $r+9m+1$), $V''_j = I_{r+9m+1}$ (same index set as $W'_j$), $V^\circ = I_{t-9m-1}$ (indexed by the $r$ basis indices of $W_j$ together with $t-9m-1-r$ further indices), and $W^{\mathrm{add}}_j = I_{3m-j} \oplus W^\flat \oplus I_{3m}$ (rank $12m+1-j$).
+\item \emph{Carrier form and coefficients.} The \emph{carrier form} $\varphi^\circ : U(S)(\mathbb{A}_E) \to \C$ is the theta lift of the constant function $1$ from $U(I_m^-)$ to $U(S)$ with trivial modulus $\mathfrak{m} = (1)$, constant finite datum $1$, characters $(\upsilon^m, 1)$, and Fock polynomial $\prod_{\tau \in \Phi} \det(y_\tau^-)^{2m}$ in the $m \times m$ negative-row blocks $y_\tau^-$. For any automorphic character $c$ of $[U(1)]$ and finite index set $n'$, the \emph{carrier coefficient} on $G_{f,n'}$ is
+\[
+a_m(c, h) = \mathcal{S}_{K_0(m)}\!\left(v \mapsto \theta_{I_m, I_{n'}}^{c, 1}[1, 1]((1, v), h)\right).
+\]
+\item \emph{Characters.} Let $\chi_0$ be the fixed weight-$0$ character with tame part $\omega$ supported at the chosen places (order $> 8m$ at each chosen place), $\mu_j^0$ the untwisted character of the $j$-th lift (weight $-\kappa_j$ where $\kappa_j(\tau) = \kappa_0(\tau) + j\Delta$), and $e''_j = j + \lfloor(t+k-1)/2\rfloor$. Define
+\[
+\chi' = \chi_0^j \vartheta, \qquad
+\nu'' = \mu_j^0 \vartheta\,\upsilon^{e''_j}, \qquad
+\nu_{\mathrm{car}, j} = \mu_0^0 \upsilon^{m + e''_j - j\Delta} = \nu'' \upsilon^m / \chi'.
+\]
+Then $\nu_{\mathrm{car}, j}$ is independent of $\vartheta$, has trivial tame part, and has archimedean weight $\tau \mapsto m + e''_j - \kappa_j(\tau)$. If $\vartheta$ is a twist and $c \ge 1$, then $\chi'$ is tame for $(\mathfrak{m}(\vartheta, c), 0, \chi_{\mathfrak{m}})$, where $\chi_{\mathfrak{m}}$ is the residue character induced by $\omega^j \vartheta$.
+\item \emph{Determinant index set and choices.} Let $\mu^+$ and $\mu^-$ be the partitions of the untwisted $j$-th descent pair, with $k^+(\tau, h)$ and $k^-(\tau, h)$ columns of height $h$ at $\tau \in \Phi$. The index set $\mathcal{D}_j(\tau)$ of columns of $\mu^+$ at $\tau$ consists of $k^+(\tau, h)$ elements for each $0 \le h < r_+$ together with $\Delta'$ elements of height $r_+$. A \emph{row choice} is a pair $([h^\flat], \rho)$ consisting of a class $[h^\flat]$ of $U(W^\flat)$ at principal level $\varpi^2$ and, for each $\tau \in \Phi$ and $1 \le l \le \Delta'$, a tuple $\rho(\tau, l)$ of $2m$ indices of $W^\flat$; write $Y = Y([h^\flat]) \in GL_{6m+1}(E)$ for a fixed short basis matrix of the lattice at $h^\flat$. A \emph{choice} $i = (\Lambda, [h^\flat], \rho) \in \mathcal{I}_j$ adjoins a matrix $\Lambda \in M_{3m \times (r+9m+1)}(R_{\mathfrak{m}_2})$.
+\item \emph{Padded minor product and choice functions.} Let $\iota_- : \{1,\dots,m\} \hookrightarrow \widetilde W_j$ map $a \le j$ to the $a$-th index of $I_j^-$ and $a > j$ to the basis vector of $W_j$ numbered $k+a-1$, and for $h < r_+$ let $\iota_{+,h} : \{0,\dots,2m-1\} \hookrightarrow \widetilde W_j$ map $a$ to the basis vector of $W_j$ of $0$-based index $h+a$ if $h+a < r_+$ and to the $(a+1)$-st index of $I_{3m-j}$ otherwise. Set
+\[
+P_{\mathrm{pad}} = \prod_{\tau \in \Phi} \left(\det(y_{\tau, \iota_-, -})^{|\mathcal{D}_j(\tau)| + \operatorname{rk} V''_j + m}
+  \prod_{h=0}^{r_+ - 1} \det(y_{\tau, \iota_{+,h}, +})^{k^+(\tau, h)}\right).
+\]
+For $i = (\Lambda, [h^\flat], \rho) \in \mathcal{I}_j$, let $\psi_\Lambda(z) = \psi_0(\operatorname{tr}(z\Lambda))$ be the additive character on $M_{(r+9m+1)\times 3m}(R_{\mathfrak{m}_2})$ attached to a fixed primitive additive character $\psi_0$ of $R_{\mathfrak{m}_2}$, and let $P^\flat_i$ be the product over $\tau \in \Phi$ and $l \le \Delta'$ of the $2m \times 2m$ determinants pairing the rows $\rho(\tau, l)$ of $\Phi_\tau(Y)$ with the positive columns of the variables on $W^\flat$. The \emph{choice function} $\mathsf{F}_i : U(W_j)(\mathbb{A}_E) \to \C$ is
+\[
+\mathsf{F}_i(g) = \int_{[U(S)]} \varphi^\circ(x)\,
+  \theta_{S, W'_j}^{\upsilon^m, \nu_{\mathrm{car},j}}\bigl[\psi_\Lambda,\, P_{\mathrm{pad}} \cdot P^\flat_i\bigr]\bigl(x, (g, 1, 1, h^\flat)\bigr)\,dx.
+\]
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[Determinant count, separation weights, and gaps]\label{lem:weights-and-gaps}
+Let $1 \le j \le m$ and $\tau \in \Phi$, and put $n_* = 2 f t^3$.
+\begin{enumerate}[label=(\alph*)]
+\item $|\mathcal{D}_j(\tau)| + e''_j = \kappa_j(\tau)$, and $2(|\mathcal{D}_j(\tau)| + \operatorname{rk} V''_j + m) \le 5b$. Moreover, $|\mathcal{D}_j(\tau)| \le b_0 + w_{\mathrm{off}} + \Delta + m\Delta$, where $b_0$ and $w_{\mathrm{off}}$ are the weight bounds at the $b$-places and off-$b$-places.
+\item Define the positive-first ordering $o_j$ on the basis of $W_j$ by $o_j(c) = -1 - \nu_j(c)$ if $s_j(c) = +1$ and $o_j(c) = \nu_j(c)$ if $s_j(c) = -1$, where $\nu_j(c)$ is the numbering within each sign block ($\nu_j(c) = \mathrm{num}(c)$ for $+1$ and $r - 1 - \mathrm{num}(c)$ for $-1$). Then $o_j$ is injective, puts all $+1$ indices before all $-1$ indices, and satisfies $\lambda_W(\tau, a) < \lambda_W(\tau, b)$ whenever $s_j(a) = s_j(b)$ and $o_j(a) < o_j(b)$.
+\item Let $u_j(\tau)$ be the highest weight of the lowest $K$-type of the negated Harish-Chandra parameter $-\lambda_W(\tau)$ on $W_j$, and let $u_j^\circ(\tau)$ be the staircase weight of $(W_j, V^\circ)$ with diagram $\mu^-$ and shift $j - m/2$:
+\[
+u_j^\circ(\tau, c) =
+\begin{cases}
+j - m/2 & \text{if } s_j(c) = +1, \\
+j - m/2 + \operatorname{rk} V^\circ + \sum_{\nu_j(c) < x < \operatorname{rk} V^\circ} k^-(\tau, x) & \text{if } s_j(c) = -1.
+\end{cases}
+\]
+Then $u_j(\tau) = w^+(\tau) + u_j^\circ(\tau)$, where $w^+(\tau)$ is the staircase weight for $V''_j$ with diagram $\mu^+$ and shift $\kappa_j(\tau) - e''_j$.
+\item Both $u_j^\circ(\tau)$ and $u_j(\tau)$ are $K$-dominant for $o_j$ and have holomorphic gap at least $300 n_*$ between the $-1$ and $+1$ blocks. Furthermore, $|u_j(\tau, c)| \le 5b$ for every basis vector $c$ of $W_j$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Define $S(l) = \lambda_{\mathrm{tgt}}(\tau, l-1) + \max(l, 1)$ for $0 \le l \le r_+$, where $\lambda_{\mathrm{tgt}}$ is the target row parameter of $\mathcal{D}$. By definition of the descent pair, $k^+(\tau, h) = S(h) - S(h+1)$ for all $0 \le h < r_+$, with $S(0) = k/2$ and $S(r_+) = k + j - 1 + \Delta/2 - \kappa_j(\tau)$. Telescoping the sum gives
+\[
+|\mathcal{D}_j(\tau)| = \sum_{h=0}^{r_+ - 1} \bigl(S(h) - S(h+1)\bigr) + \Delta'
+  = \frac{k}{2} - \Bigl(k + j - 1 + \frac{\Delta}{2} - \kappa_j(\tau)\Bigr) + \frac{\Delta}{2} - \frac{t+1}{2}.
+\]
+Since $k$ is even and positive, $\lfloor(t+k-1)/2\rfloor = (t+1)/2 + k/2 - 1$, so $|\mathcal{D}_j(\tau)| + e''_j = \kappa_j(\tau)$. Because $\operatorname{rk} V''_j = r + 9m + 1$ and $e''_j \ge r + 10m + 1$ (from $t = 5r$ and $k > 100m + 9$), we obtain $|\mathcal{D}_j(\tau)| + \operatorname{rk} V''_j + m \le \kappa_j(\tau) \le 2b$, hence $2(|\mathcal{D}_j(\tau)| + \operatorname{rk} V''_j + m) \le 4b \le 5b$. Finally, $|\mathcal{D}_j(\tau)| \le \kappa_j(\tau) = \kappa_0(\tau) + j\Delta \le b_0 + w_{\mathrm{off}} + \Delta + m\Delta$.
+
+(b) Injectivity and positive-first ordering follow directly from $o_j(c) < 0$ on positive vectors and $o_j(c) \ge 0$ on negative vectors. Within either sign block, $o_j(a) < o_j(b)$ is equivalent to $\mathrm{num}(b) < \mathrm{num}(a)$, which implies $\lambda_W(\tau, a) < \lambda_W(\tau, b)$ because $\lambda_W(\tau)$ is strictly decreasing in $\mathrm{num}$.
+
+(c) By the lowest-$K$-type staircase formula for the descent pair $(W_j, V_j)$ of total rank $r + t = 6r$ \cite{PaperII}, $u_j(\tau)$ is the staircase weight on $V_j$ with diagrams $(\mu^+, \mu^-)$ and shift $\kappa_j(\tau) - 3r$. Because $k^+(\tau, x) = 0$ for $x \ge \operatorname{rk} V''_j$ and $k^-(\tau, x) = 0$ for $x \ge \operatorname{rk} V^\circ$, truncating the two sums at $\operatorname{rk} V''_j = r + 9m + 1$ and $\operatorname{rk} V^\circ = t - 9m - 1$ does not change them; checking the constant shift on $+1$ and $-1$ using $\operatorname{rk} V''_j + \operatorname{rk} V^\circ = 6r$ and $e''_j - j + m/2 = 3r$ yields $u_j(\tau) = w^+(\tau) + u_j^\circ(\tau)$.
+
+(d) On $+1$, $u_j^\circ(\tau)$ is constant; on $-1$, increasing $o_j(c) = \nu_j(c)$ shrinks the summation range $(\nu_j(c), \operatorname{rk} V^\circ)$, so $u_j^\circ(\tau)$ is weakly decreasing along $o_j$. For $w^+(\tau)$, on $+1$ increasing $o_j(c) = -1 - \nu_j(c)$ decreases $\nu_j(c)$, enlarging the subtracted sum, so $w^+(\tau)$ is also weakly decreasing; on $-1$, $w^+(\tau)$ is constant. Hence both $u_j^\circ$ and $u_j$ are $K$-dominant. For any $b$ with $s_j(b) = -1$, we have $\nu_j(b) < m - j < \operatorname{rk} V^\circ$, so the sum in $u_j^\circ(\tau, b)$ includes the term $k^-(\tau, m-j) \ge \Delta/2 - t \ge 300 n_*$ (using $300 n_* + t \le \Delta/2$). Thus $u_j^\circ(\tau, b) - u_j^\circ(\tau, a) \ge \operatorname{rk} V^\circ + 300 n_* \ge 300 n_*$ for all $s_j(a) = +1$, $s_j(b) = -1$. Since $w^+(\tau, b) - w^+(\tau, a) \ge \operatorname{rk} V''_j \ge 0$, the same gap holds for $u_j(\tau)$. Lastly, $|-\lambda_W(\tau, c)| \le 2\kappa_{m+1}(\tau) \le 4b$ and passing to the lowest $K$-type shifts entries by at most $r$, giving $|u_j(\tau, c)| \le 4b + r \le 5b$ since $2r \le b$.
+\end{proof}
+
+We also record the construction of integral Weyl-module vectors whose Fock polynomials are prescribed monomials, used in \cite{PaperIV} and Section~\ref{sec:onelift-constituents} for twisted $L$-value heights.
+
+\begin{proposition}[Integral Weyl vectors with monomial Fock polynomials]\label{prop:monomial-weyl-vec}
+Let $X$ be rank-one lift data from $U(1)$ to a definite unitary group on $n$ with one-row partition of length $\ell_\tau$ at each $\tau \in \Phi$. Let $e : \{1,\dots,r\} \hookrightarrow n$ be an embedding and $\alpha : \Phi \times \{1,\dots,r\} \to \N$ an exponent vector satisfying $\sum_{a=1}^r \alpha(\tau, a) = \ell_\tau$ for every $\tau \in \Phi$. Then there exists an integer vector $v \in \Z^{\mathcal{W}_n(\kappa)}$ in the Weyl module of $X$ such that:
+\begin{enumerate}[label=(\alph*)]
+\item the Fock polynomial of $\bar v = v$ equals
+\[
+\frac{\prod_{\tau \in \Phi} \ell_\tau!}{\prod_{\tau, a} \alpha(\tau, a)!}
+  \prod_{\tau \in \Phi} \prod_{a=1}^r X_{\tau, e(a), 0}^{\alpha(\tau, a)};
+\]
+\item over every field $R$ of characteristic zero, the Weyl representation fixes $v$ under every family $g = (g_\tau)_{\tau \in \Phi} \in \prod_{\tau} GL_n(R)$ whose columns indexed by $e$ are those of the identity matrix.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $\delta$ be the multi-index supported in column $0$ with $\delta(\tau, e(a), 0) = \alpha(\tau, a)$, and define $v_i \in \Z$ to be the coefficient of the monomial $x^\delta$ in the integral basis polynomial $b_i \in \Z[X]$ of the Weyl module of weight $\kappa$. Because all variables of $x^\delta$ lie in column $0$ and the total degree at $\tau$ is $\ell_\tau$, the upper-triangular Borel subgroup acts on $x^\delta$ by the character of weight $\kappa$, so $x^\delta$ lies in the semi-invariant space $\nabla(\kappa)$. Writing $x^\delta = \operatorname{poly}(\xi)$ and applying the Fock pairing $\langle P, Q \rangle = P(\partial)Q(0)$ against $b_i$ gives
+\[
+\mathrm{hk}(\kappa)\,\xi_i = \langle \operatorname{poly}(\xi), b_i \rangle = \langle x^\delta, b_i \rangle = \delta!\,v_i,
+\]
+where $\delta! = \prod_{\tau, a} \alpha(\tau, a)!$ and $\mathrm{hk}(\kappa) = \prod_{\tau \in \Phi} \ell_\tau!$ for a one-row partition. Thus $\operatorname{poly}(v) = (\mathrm{hk}(\kappa)/\delta!)\,x^\delta$, proving (a). For (b), if the $e$-columns of $g_\tau$ agree with those of $1_n$, then the row substitution $X_\tau \mapsto g_\tau^T X_\tau$ fixes $x^\delta$. By adjointness of row substitution under the Fock pairing,
+\[
+\delta!\,\bigl(S_\kappa(g) v\bigr)_i = \langle x^\delta, (g \cdot b_i) \rangle = \langle (g^T \cdot x^\delta), b_i \rangle = \langle x^\delta, b_i \rangle = \delta!\,v_i.
+\]
+Cancelling $\delta! \neq 0$ in characteristic zero and noting that the determinant twist exponent of $X$ is $0$ proves (b).
+\end{proof}
+
+\subsection{Stacked determinant products, line coordinates, and first factors}\label{subsec:first-factors-full}
+
+We next study products of determinants of constant matrices stacked over variable matrices, extract their first-column coordinates in the Weyl module of $\mu^+$, and prove the integrality and archimedean size bounds for the first factors.
+
+\begin{lemma}[Determinant factorization and two-sided substitution]\label{lem:det-products}
+Let $\Phi, a, L, N$ be finite index sets.
+\begin{enumerate}[label=(\alph*)]
+\item Let $e : L \xrightarrow{\sim} a \sqcup N$ be a bijection and $Z \in M_{L \times N}(\C)$. There exist $Y \in M_{a \times L}(\C)$ and $\gamma \in \C$ such that for all $X \in M_{L \times a}(\C)$,
+\[
+\det\bigl((X \mid Z)_{\cdot, e}\bigr) = \gamma\,\det\bigl((Y X)^T\bigr).
+\]
+\item For a bijection $e : a \sqcup N \xrightarrow{\sim} L$, finite index sets $\iota_\tau$ ($\tau \in \Phi$), and matrices $M_{\tau, k} \in M_{a \times L}(\C)$, define the stacked determinant product
+\[
+P_{\mathrm{st}}(M)(X) = \prod_{\tau \in \Phi} \prod_{k \in \iota_\tau} \det\left(\begin{pmatrix} M_{\tau, k} \\ X_\tau \end{pmatrix}_{\cdot, e}\right).
+\]
+Under the two-sided substitution $\mathcal{S}_{c, g} : X_\tau \mapsto c_\tau^T X_\tau g_\tau^T$ (for $c_\tau \in M_{N \times N}(\C)$ and $g_\tau \in M_{L \times L}(\C)$),
+\[
+\mathcal{S}_{c, g}\bigl(P_{\mathrm{st}}(M g^T)\bigr)
+  = \left(\prod_{\tau \in \Phi} (\det c_\tau \det g_\tau)^{|\iota_\tau|}\right) P_{\mathrm{st}}(M).
+\]
+\item For $F \in \C[\{X_{\tau, i, b}\}]$ with columns indexed by $\{1,\dots,p\} \sqcup L$, regard $F$ as a polynomial $\widetilde F$ in the first $p$ columns over $R = \C[\{z_{\tau, i, l}\}_{l \in L}]$ and define the $l$-th first-column coordinate of weight $\kappa$ by
+\[
+\operatorname{coord}_{\kappa, l}(F) = \mathrm{hk}(\kappa)^{-1}\,\langle \widetilde F,\, b_l \rangle_R \in R,
+\]
+where $b_l$ is the $l$-th basis product of minors of weight $\kappa$ and $\mathrm{hk}(\kappa)$ is the hook number. If $\mathcal{S}_{c, \operatorname{diag}(1_p, g)}(F') = s F$ for some $s \in \C$, then for every Weyl index $l$,
+\[
+\mathcal{S}_{c, g}\!\left(\sum_{l'} S_\kappa(c)_{l, l'}\,\operatorname{coord}_{\kappa, l'}(F')\right)
+  = s\,\operatorname{coord}_{\kappa, l}(F),
+\]
+where $S_\kappa(c)$ is the Schur matrix defined by $b_l(c y) = \sum_{l'} S_\kappa(c)_{l, l'}\,b_{l'}(y)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Choose $V = (U_1 \mid U_2)_{\cdot, e} \in GL_L(\C)$ such that $Z^* U_1 = 0$ (hence $U_1^* Z = 0$). Then
+\[
+V^* (X \mid Z)_{\cdot, e} = \begin{pmatrix} U_1^* X & 0 \\ U_2^* X & U_2^* Z \end{pmatrix}_{e, e}.
+\]
+Taking determinants yields $\overline{\det V}\,\det((X \mid Z)_{\cdot, e}) = \det(U_1^* X)\,\det(U_2^* Z)$, so $Y = U_1^*$ and $\gamma = \det(U_2^* Z)/\overline{\det V}$ work.
+
+(b) For a single factor with $B = M_{\tau, k}$, let $A = \binom{B}{X_\tau}_{\cdot, e}$. Applying $\mathcal{S}_{c, g}$ to $\binom{B g_\tau^T}{X_\tau}_{\cdot, e}$ produces $\operatorname{diag}(1_a, c_\tau)^T\,A\,(g_\tau)_{e,e}^T$. Taking determinants multiplies $\det A$ by $\det c_\tau \det g_\tau$; taking the product over $\tau$ and $k \in \iota_\tau$ gives (b).
+
+(c) Under the isomorphism $\C[X, z] \cong R[X_{\le p}]$, the substitution $\mathcal{S}_{c, \operatorname{diag}(1_p, g)}$ factors as $\mathcal{S}_{c, g}$ on the coefficient ring $R$ followed by the row substitution $y_\tau \mapsto c_\tau^T y_\tau$ on $X_{\le p}$. Since $\mathcal{S}_{c,g}$ fixes the integer-coefficient polynomials $b_{l'}$, it commutes with $\langle \cdot, b_{l'} \rangle_R$. Adjointness of row substitution under the Fock pairing gives
+\begin{align*}
+\langle \widetilde{s F}, b_l \rangle_R
+  &= \langle c^T \cdot \mathcal{S}_{c,g}(\widetilde{F'}), b_l \rangle_R
+   = \langle \mathcal{S}_{c,g}(\widetilde{F'}), c \cdot b_l \rangle_R \\
+  &= \sum_{l'} S_\kappa(c)_{l, l'}\,\langle \mathcal{S}_{c,g}(\widetilde{F'}), b_{l'} \rangle_R
+   = \mathcal{S}_{c,g}\!\left(\sum_{l'} S_\kappa(c)_{l, l'}\,\langle \widetilde{F'}, b_{l'} \rangle_R\right).
+\end{align*}
+Dividing both sides by $\mathrm{hk}(\kappa)$ proves (c).
+\end{proof}
+
+To bound the Weyl norm of $\operatorname{coord}_\kappa$ on stacked determinants, we use a multiplicative weight-norm calculus on the Weyl modules $\nabla(\kappa)$. Say that $F \in \C[\{X_{\tau, u, a}\}]$ \emph{has weight $\kappa$ and squared Weyl norm at most $B$} if $F = \operatorname{poly}_\kappa(\xi)$ for some coordinate vector $\xi$ with $\|\xi\|_{\mathrm{W}}^2 = \xi^* G_\kappa \xi \le B$, where $G_\kappa$ is the positive-definite Gram matrix of weight $\kappa$.
+
+\begin{lemma}[Multiplicativity and single-column Cauchy--Binet bound]\label{lem:weyl-norm-prod}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item The constant polynomial $1$ has weight $0$ and squared Weyl norm $1$. If $F_i$ has weight $\kappa_i$ and squared Weyl norm at most $B_i$ for $i$ in a finite set $I$, then $\prod_{i \in I} F_i$ has weight $\sum_{i \in I} \kappa_i$ and squared Weyl norm at most $\prod_{i \in I} B_i$.
+\item Let $\kappa = \delta_{\tau, h}$ have a single column of height $h < |N|$ at $\tau \in \Phi$. For any bijection $e : a \sqcup N \xrightarrow{\sim} \{1,\dots,h\} \sqcup c$ and any matrix $Z \in M_{(a \sqcup N) \times c}(\C)$, the polynomial $X \mapsto \det\bigl(\bigl(\binom{0}{X} \mid Z\bigr)_{\cdot, e}\bigr)$ has weight $\delta_{\tau, h}$ and squared Weyl norm at most $\prod_{j \in c} \sum_{u \in a \sqcup N} |Z_{u, j}|^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For weight $0$, evaluation at $0$ has polynomial $1$ and squared Weyl norm $1$. For a binary product $F = \operatorname{poly}_\kappa(\xi)$ and $G = \operatorname{poly}_{\kappa'}(\eta)$, the product $FG$ is semi-invariant of weight $\kappa + \kappa'$, hence $FG = \operatorname{poly}_{\kappa+\kappa'}(\zeta)$ with $\|\zeta\|_{\mathrm{W}}^2 \le \|\xi\|_{\mathrm{W}}^2 \|\eta\|_{\mathrm{W}}^2 \le B B'$ by submultiplicativity of the Weyl Gram norm under polynomial multiplication. Induction on $|I|$ gives the finite product bound.
+
+(b) For a single column of height $h < |N|$ at $\tau$, the reproducing kernel $K_{\delta_{\tau, h}}(y, x)$ is the leading $h \times h$ minor of $y_\tau^T x_\tau$. Expanding $F(X) = \det\bigl(\bigl(\binom{0}{X} \mid Z\bigr)_{\cdot, e}\bigr)$ along its first $h$ columns by Laplace expansion yields
+\[
+F(X) = \sum_{\substack{S \subset N \\ |S| = h}} \det(X_{S, \cdot})\,c_S,
+\]
+where $c_S = F(1_{\cdot, S})$ is the value on the unit columns indexed by $S$. Setting $\xi = \sum_{|S|=h} c_S\,e_{\mathrm{ev}}(1_{\cdot, S})$ gives $\operatorname{poly}(\xi) = F$ and $\bar\xi^T G \xi = \sum_{|S|=h} |c_S|^2$. By the Cauchy--Binet formula and Hadamard's inequality, the sum of the squared moduli of the complementary minors $c_S$ is bounded by $\prod_{j \in c} \sum_{u \in a \sqcup N} |Z_{u, j}|^2$.
+\end{proof}
+
+For a lift index $1 \le j \le m$, a row choice $i = ([h^\flat], \rho)$, and a matrix $Y \in M_{6m+1}(E)$, define for each $\tau \in \Phi$ and $l \in \mathcal{D}_j(\tau)$ the $2m \times (r_+ + \operatorname{rk} W^{\mathrm{add}}_j)$ matrix $\mathsf{c}_{j,i,Y}(\tau, l)$ as follows: if $l$ corresponds to a column of height $h < r_+$, its $a$-th row is the standard basis vector at positive index $h + a$ of $W_j$ when $h + a < r_+$, and the $a$-th basis vector of $I_{3m-j}$ otherwise; if $l$ corresponds to the $k$-th column of height $r_+$ ($1 \le k \le \Delta'$), its rows are the rows $\rho(\tau, k)$ of $\Phi_\tau(Y)$ placed in the columns of $W^\flat$. Choose a bijection $e_j : \{1,\dots,2m\} \sqcup V''_j \xrightarrow{\sim} \{1,\dots,r_+\} \sqcup W^{\mathrm{add}}_j$ (both sides have cardinality $r + 11m + 1$). Define the polynomial map $\zeta_{j,i,Y} = (\zeta_{j,i,Y,l})_l$ into the Weyl module of $\mu^+$ by
+\[
+\zeta_{j,i,Y,l} = \operatorname{coord}_{\mu^+, l}\!\left(P_{\mathrm{st}}\bigl(\mathsf{c}_{j,i,Y}\bigr)\right)
+  \in \C\bigl[\{z_{\tau, u, v}\}_{u \in V''_j, v \in W^{\mathrm{add}}_j}\bigr].
+\]
+For a matrix $\Lambda \in M_{3m \times (r+9m+1)}(R_{\mathfrak{m}_2})$, define the datum $\Psi^{\mathrm{add}}_{\vartheta,j,\Lambda}$ on $M_{\operatorname{rk} V''_j \times \operatorname{rk} W^{\mathrm{add}}_j}(R_{\mathfrak{m}(\vartheta, 2)})$ to vanish unless the columns on $I_{3m-j} \oplus W^\flat$ equal the corresponding columns of $1_{\operatorname{rk} V''_j}$, in which case it equals
+\[
+\Psi^{\mathrm{add}}_{\vartheta,j,\Lambda}(z) = \psi_\Lambda^{\mathrm{inv}}(z')
+  = \sum_{\gamma \in GL_{3m}(R_{\mathfrak{m}_2})} \psi_\Lambda(\bar z'\,\gamma),
+\]
+where $\bar z'$ is the reduction modulo $\varpi^2$ of the $E^{3m}$-columns of $z$. For a choice $i = (\Lambda, [h^\flat], \rho) \in \mathcal{I}_j$ and $h \in G_{f, V''_j}$, define the series $\Upsilon_{\vartheta,j,i}(h)$ in the Weyl module of $\mu^+$ coordinatewise by
+\begin{multline*}
+\Upsilon_{\vartheta,j,i}(h)_l =
+  \theta_{I_j^-, V''_j}^{\upsilon^j, \nu''}\bigl[\mathbf{1}_{\iota_{I_j^-}}, 1\bigr](1, h) \\
+  \times \mathcal{S}_{K_0(3m)}\!\left(w \mapsto a_m(\chi', w)\,
+    \theta_{W^{\mathrm{add}}_j, V''_j}^{\nu'', \nu''}\bigl[\Psi^{\mathrm{add}}_{\vartheta,j,\Lambda}, \zeta_{j,i,Y,l}\bigr]\bigl((1, (1, h^\flat, w)), h\bigr)\right),
+\end{multline*}
+where $Y = Y([h^\flat])$ is the short basis matrix of the class $[h^\flat]$.
+
+\begin{proposition}[Stacked determinant coordinates: Weyl norm, degree, and denominator]\label{prop:line-coords}
+Fix $1 \le j \le m$, a row choice $i$, and $Y \in M_{6m+1}(E)$, and let $N = \operatorname{rk} V''_j = r + 9m + 1$.
+\begin{enumerate}[label=(\alph*)]
+\item As polynomials in the first $r_+$ columns $X$ with coefficients in $\C[z]$, we have $\operatorname{poly}_{\mu^+}(\zeta_{j,i,Y}) = \widetilde{P_{\mathrm{st}}(\mathsf{c}_{j,i,Y})}$. Consequently, renaming the first $r_+$ columns into the positive basis vectors of $W_j$ via $f$ and the remaining columns via $g$ yields
+\[
+P_{\mathrm{st}}(\mathsf{c}_{j,i,Y})(f(X), g(z))
+  = \sum_{l} \operatorname{letter}_{+, l}(f(X))\,\zeta_{j,i,Y,l}(g(z)),
+\]
+where $\operatorname{letter}_{+,l}$ is the letter polynomial of the $l$-th basis vector in the positive indices of $W_j$.
+\item Let $\varphi : \C \to \C$ be a ring homomorphism and $z \in \C^{\Phi \times V''_j \times W^{\mathrm{add}}_j}$ a specialization such that $|\varphi(\Phi_\tau(Y_{ab}))| \le M^4$ and $|\varphi(z_{\tau,u,v})| \le M^4$ for all indices. Then
+\[
+\bigl\|\varphi\bigl(\zeta_{j,i,Y}(z)\bigr)\bigr\|_{\mathrm{W}}^2
+  \le \bigl(M^9\bigr)^{(12m+1)\sum_{\tau \in \Phi} |\mathcal{D}_j(\tau)|}.
+\]
+\item Each coordinate $\zeta_{j,i,Y,l}$ is homogeneous of the single degree
+\[
+d = \sum_{\tau \in \Phi} \sum_{h=0}^{N-1} (N - h)\,k^+(\tau, h)
+  \le (10m + 1) \sum_{\tau \in \Phi} |\mathcal{D}_j(\tau)|.
+\]
+Moreover, there exists a positive integer $H \le (d^d)^3$ (independent of $i$ and $Y$) such that for every subring $A \subset \C$ containing all $\Phi_\tau(Y_{ab})$, every coordinate of $H\,\zeta_{j,i,Y}$ has coefficients in $A$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a)--(b) Fix a factor $l \in \mathcal{D}_j(\tau)$ of height $h \le r_+$. Notice that $r_+ - h \le j$ (since $k^+(\tau, h) = 0$ for $h < k - 1$ and $r_+ = k + j - 1$). Split the $r_+$ columns of $X$ into the first $h$ columns $X_{\le h}$ and the remaining $r_+ - h$ columns $X_{> h}$. For $h < r_+$, the upper rows $0 \le a < r_+ - h$ of $\mathsf{c}_{j,i,Y}(\tau, l)$ are standard unit rows in the columns of $X_{> h}$; multiplying the stacked matrix on the left by the unipotent block matrix $\begin{pmatrix} 1_{2m} & 0 \\ T & 1_N \end{pmatrix}$ with $T_{u,a} = -X_{\tau, u, h+a}$ for $h+a < r_+$ clears all variables from $X_{> h}$ without altering the determinant, leaving a matrix of the form $\bigl(\binom{0}{X_{\le h}} \mid Z\bigr)$ where every entry of $Z$ is $0$, $1$, an entry of $\varphi(\Phi_\tau(Y))$, or an entry of $\varphi(z)$. For $h = r_+$, there are no columns $X_{>h}$ and the matrix already has this form. The matrix $Z$ has $N + 2m = r + 11m + 1$ rows and $(r_+ - h) + (12m + 1 - j) \le 12m + 1$ columns. Under the small-specialization hypothesis, every entry of $Z$ has modulus at most $M^4$, so each column of $Z$ has squared Euclidean norm at most $(r + 11m + 1) M^8 \le M^9$ (from the data scale bounds), and the product over the columns of $Z$ is at most $(M^9)^{12m+1}$. By Lemma~\ref{lem:weyl-norm-prod}(b), the specialized factor has weight $\delta_{\tau, h}$ and squared Weyl norm at most $(M^9)^{12m+1}$. Taking the product over all $\tau \in \Phi$ and $l \in \mathcal{D}_j(\tau)$ via Lemma~\ref{lem:weyl-norm-prod}(a) shows that the specialized stacked determinant product equals $\operatorname{poly}_{\mu^+}(\xi)$ for a vector $\xi$ of squared Weyl norm at most $(M^9)^{(12m+1)\sum_\tau |\mathcal{D}_j(\tau)|}$. Because $\operatorname{coord}_{\mu^+}$ commutes with specialization and recovers $\xi$ from $\operatorname{poly}_{\mu^+}(\xi)$, we obtain $\xi = \varphi(\zeta_{j,i,Y}(z))$, proving (b) and (for $\varphi = \mathrm{id}$ and all $z$) the polynomial identity $\operatorname{poly}_{\mu^+}(\zeta_{j,i,Y}) = \widetilde{P_{\mathrm{st}}(\mathsf{c}_{j,i,Y})}$. The letter-polynomial expansion in (a) follows by applying the renaming homomorphism and interchanging the two finite sums.
+
+(c) Applying Lemma~\ref{lem:det-products}(b)--(c) with $c_\tau = c \cdot 1_N$ ($c \in \C^\times$) and $g_\tau = 1$ scales $P_{\mathrm{st}}$ by $c^{N \sum_\tau |\mathcal{D}_j(\tau)|} = c^{\sum_{\tau, h} N k^+(\tau, h)}$ and multiplies the Schur matrix by $c^{\sum_{\tau, h} h k^+(\tau, h)}$. Cancelling $c^{\sum_{\tau, h} h k^+(\tau, h)} \neq 0$ shows that scaling $z \mapsto c z$ multiplies $\zeta_{j,i,Y,l}$ by $c^d$ with $d = \sum_{\tau, h} (N - h) k^+(\tau, h)$. Whenever $k^+(\tau, h) \neq 0$, we have $h \ge k - 1 = r - m$, so $N - h \le (r + 9m + 1) - (r - m) = 10m + 1$, giving $d \le (10m+1)\sum_\tau |\mathcal{D}_j(\tau)|$.
+
+For the denominator, take $H$ to be the hook number of the complementary diagram $\kappa'(\tau, h) = k^+(\tau, N - h)$. Reversing the summation index shows that $\kappa'$ has at most $d$ boxes, so the standard hook-number bound gives $0 < H \le (d^d)^3$. If $A \subset \C$ contains all $\Phi_\tau(Y_{ab})$, then $\widetilde{P_{\mathrm{st}}(\mathsf{c}_{j,i,Y})}$ has coefficients in $A[z]$, hence so does $G_{\mu^+} \zeta_{j,i,Y}$ (the coefficients in the integral minor basis $b_k$). Multiplying by the complementary hook number $H$ yields a vector $\tilde\zeta$ with entries in $A[z]$ such that $\operatorname{poly}_{\mu^+}(\tilde\zeta) = H\,\widetilde{P_{\mathrm{st}}(\mathsf{c}_{j,i,Y})}$. By injectivity of $\operatorname{poly}_{\mu^+}$, we conclude $\tilde\zeta = H\,\zeta_{j,i,Y}$, so $H\,\zeta_{j,i,Y}$ has coefficients in $A[z]$.
+\end{proof}
+
+We now prove the integrality and archimedean size bounds for the first factors. Let $n_{\mathrm{Aut}} \in \Z_{>0}$ be the common multiple of all stabilizer orders of definite unitary classes in rank at most $2 n_m$ fixed by $\mathcal{D}$, and for a prime $p$ with $p$-adic embedding $\iota_p : \C \hookrightarrow \C_p$, denote by $\operatorname{gauge}_p(h, y)$ the Weyl gauge of a vector $y$ at $h \in G_{f, V''_j}$ (the maximum $p$-adic norm of the coordinates of $h^{-1} \cdot \iota_p(y)$).
+
+\begin{lemma}[Rational equivariance and $p$-adic gauge of the third kernel]\label{lem:first-factor-equiv-gauge}
+Fix $1 \le j \le m$, a row choice $i = ([h^\flat], \rho)$, a modulus $\mathfrak{m}$, a datum $\Psi$, $c \in \C$, and $H \in \Z$.
+\begin{enumerate}[label=(\alph*)]
+\item Let $\Gamma \in U(W^{\mathrm{add}}_j)(E)$ and $\gamma' \in U(V''_j)(E)$ be rational unitary points, and let $Y' \in M_{6m+1}(E)$ satisfy $\mathsf{c}_{j,i,Y'}(\tau, l) = \mathsf{c}_{j,i,Y}(\tau, l)\,\operatorname{diag}(1_{r_+}, \Phi_\tau(\Gamma))^T$ for all $\tau, l$ (which holds for $Y' = Y B^T$ whenever $\Gamma = \operatorname{diag}(1, B, A)$). Then in the Weyl representation of weight $\mu^+$ on $V''_j$,
+\[
+(\gamma')^{-1} \cdot \overline{c\,\theta_{W^{\mathrm{add}}_j, V''_j}^{\nu'', \nu''}[\Psi, H\zeta_{j,i,Y'}](\Gamma g, \gamma' h)}
+  = \overline{c\,\theta_{W^{\mathrm{add}}_j, V''_j}^{\nu'', \nu''}[\Psi, H\zeta_{j,i,Y}](g, h)}.
+\]
+\item Let $p$ be a prime with embedding $\iota_p : \C \hookrightarrow \C_p$. Suppose that for all $g' \in G_{f, W^{\mathrm{add}}_j}$ and $h' \in G_{f, V''_j}$ integral above $p$ and all $Y \in M_{6m+1}(E)$ with $|\iota_p(\overline{\Phi_\tau(Y_{ab})})|_p \le 1$, every coordinate of $\overline{c\,\theta_{W^{\mathrm{add}}_j, V''_j}^{\nu'', \nu''}[\Psi, H\zeta_{j,i,Y}](g', h')}$ has $p$-adic norm at most $1$ under $\iota_p$. Then for every $w \in G_{f, 3m}$ and $h \in G_{f, V''_j}$, with $g = (1, h^\flat, w)$ and $Y = Y([h^\flat])$,
+\[
+\operatorname{gauge}_p\!\left(h,\; \overline{c\,\theta_{W^{\mathrm{add}}_j, V''_j}^{\nu'', \nu''}[\Psi, H\zeta_{j,i,Y}](g, h)}\right) \le 1.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Put $A_\tau = \Phi_\tau((\gamma')^{-1})$ and $B_\tau = \Phi_\tau(\Gamma)$. By Lemma~\ref{lem:det-products}(b)--(c), the two-sided substitution $\mathcal{S}_{A, B}$ carries $\sum_{l'} S_{\mu^+}(A)_{l, l'}\,\zeta_{j,i,Y', l'}$ to $\prod_\tau (\det A_\tau \det B_\tau)^{|\mathcal{D}_j(\tau)|}\,\zeta_{j,i,Y, l}$. On the other hand, moving $(\Gamma, \gamma')$ out of the theta kernel by rational equivariance (Lemma~\ref{lem:rat-equiv-kernel}) introduces the determinant factor $\prod_\tau (\det A_\tau \det B_\tau)^{e''_j - \kappa_j(\tau)}$ and applies $\mathcal{S}_{A, B}$. Since $|\mathcal{D}_j(\tau)| + e''_j - \kappa_j(\tau) = 0$ by Lemma~\ref{lem:weights-and-gaps}(a), the determinant powers cancel identically, giving
+\[
+\theta(\Gamma g, \gamma' h)\bigl(S_{\mu^+}(A) \zeta_{j,i,Y'}\bigr) = \theta(g, h)(\zeta_{j,i,Y}).
+\]
+Taking complex conjugates converts the action of $S_{\mu^+}(A)$ into the weight-$\mu^+$ action of $(\gamma')^{-1}$, proving (a).
+
+(b) By weak approximation on the definite unitary groups $U(W^\flat)$, $U(I_{3m})$, and $U(V''_j)$, choose rational unitary points $\gamma_1, \gamma_2, \gamma'$ such that $\gamma_1 h^\flat$, $\gamma_2 w$, and $\gamma' h$ are integral above $p$. Set $\Gamma = \operatorname{diag}(1, \gamma_1, \gamma_2)$ and $Y' = Y([h^\flat]) \gamma_1^T$. Then $\Gamma g$ is integral above $p$. Moreover, $\gamma_1 Y^T = (\gamma_1 h^\flat)((h^\flat)^{-1} Y^T)$ is a product of two matrices integral above $p$ (since the rows of $Y$ lie in the lattice at $h^\flat$), so every entry of $Y'$ is $p$-integral under every embedding into $\C_p$. By (a) and invariance of the Weyl gauge under rational points, the gauge at $h$ equals the gauge at the $p$-integral point $\gamma' h$ of the vector for $(Y', \Gamma g, \gamma' h)$, which is at most $1$ by hypothesis.
+\end{proof}
+
+\begin{proposition}[Stacked determinant products and first-factor arithmetic]\label{prop:onelift-firstfactors-full}
+Fix $1 \le j \le m$. There exists a nonzero scalar $c'' \in \C^\times$, independent of the choice $i \in \mathcal{I}_j$, the tame character $\vartheta$, and the point $h \in G_{f, V''_j}$, such that the first factor $\varphi''_{\vartheta, i}(h) = \overline{c''\,\Upsilon_{\vartheta, j, i}(h)}$ satisfies:
+\begin{enumerate}[label=(\alph*)]
+\item for every prime $p \nmid \operatorname{Nm}(Q)$ and every $p$-adic embedding $\iota_p : \C \hookrightarrow \C_p$,
+\[
+\operatorname{gauge}_p\bigl(h,\, \varphi''_{\vartheta, i}(h)\bigr) \le 1;
+\]
+\item when $Q = \emptyset$, for every field automorphism $\sigma \in \operatorname{Aut}(\C)$,
+\[
+\bigl\|\sigma\bigl(\varphi''_{1, i}(h)\bigr)\bigr\|_{\mathrm{W}}^2 \le \exp\bigl(f m b \log^2 b\bigr).
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Set $q = f(b_0 + w_{\mathrm{off}} + \Delta + m\Delta)$, so $\sum_\tau |\mathcal{D}_j(\tau)| \le q$ by Lemma~\ref{lem:weights-and-gaps}(a). By Proposition~\ref{prop:line-coords}(c), there exist a degree $d \le (10m+1)q \le M$ and a positive integer $H \le (d^d)^3$ such that every $H\zeta_{j,i,Y,l}$ is homogeneous of degree $d$ with coefficients in the ring generated by the conjugates of the entries of $Y$.
+
+Let $c_0, c_1, c_2 \in \C^\times$ be definite-kernel normalizing constants (from \cite{PaperIII}) for the three pairs $(I_m, I_{3m})$ (degree $0$), $(I_j, V''_j)$ (degree $0$), and $(W^{\mathrm{add}}_j, V''_j)$ (degree $d$): multiplying each kernel by $c_k$ makes it $p$-integral at $p$-integral points whenever the datum is integral away from $\operatorname{Nm}(Q)$, and bounds its Galois conjugates at $Q = \emptyset$ by $e^{x_1}$ times the supremum bounds on the datum and polynomial. Using the conjugation identity for definite theta kernels, pick $c_{\mathrm{neg}} \in \C$ with $|c_{\mathrm{neg}}| = 1$ converting the first kernel $\theta_{I_j^-, V''_j}$ in $\Upsilon_{\vartheta,j,i}$ into $\bar c_{\mathrm{neg}}\,\overline{\theta_{I_j, V''_j}^{1, b'}[\Psi_1, 1](1, h)}$, where $b' = (\nu'')^{-1} \upsilon^{\operatorname{rk} V''_j}$ and $\Psi_1$ is the conjugated indicator datum scaled by the norm-$-1$ unit modulo $\mathfrak{m}(\vartheta, 2)$. Set
+\[
+c'' = n_{\mathrm{Aut}}^2\,c_2 H c_0 \bar c_1 c_{\mathrm{neg}} \neq 0.
+\]
+Expanding $a_m(\chi', w)$ writes $\overline{c''\,\Upsilon_{\vartheta,j,i}(h)}$ as $n_{\mathrm{Aut}}^2$ times a double class sum over $w \in [U(I_{3m})]$ and $v \in [U(I_m)]$ of $\overline{k_0(v, w) \overline{k_1} \cdot c_2 \theta_w(H\zeta_{j,i,Y})}$, where $k_0 = c_0 \theta_{I_m, I_{3m}}^{\chi', 1}[1,1](v, w)$, $k_1 = c_1 \theta_{I_j, V''_j}^{1, b'}[\Psi_1, 1](1, h)$, and $\theta_w = \theta_{W^{\mathrm{add}}_j, V''_j}^{\nu'', \nu''}[\Psi^{\mathrm{add}}_{\vartheta,j,\Lambda}, \cdot]((1, h^\flat, w), h)$.
+
+\emph{Proof of (a).} Let $p \nmid \operatorname{Nm}(Q)$. Because $\operatorname{Nm}(Q) M^2 \in \mathfrak{m}(\vartheta, 2)$ and $\Psi^{\mathrm{add}}_{\vartheta,j,\Lambda}$ is a sum of roots of unity (hence integral away from $\operatorname{Nm}(Q)$), moving $v, w, h$ by weak approximation to $p$-integral points shows $|\iota_p(\overline{k_0(v,w)})|_p \le 1$ and $|\iota_p(k_1)|_p \le 1$, while Lemma~\ref{lem:first-factor-equiv-gauge}(b) gives $\operatorname{gauge}_p(h, \overline{c_2 \theta_w(H\zeta_{j,i,Y})}) \le 1$. Thus every summand of the double class sum has $p$-adic gauge at most $1$. Multiplying by $n_{\mathrm{Aut}}^2$ clears the stabilizer denominators of both class sums, yielding $\operatorname{gauge}_p(h, \varphi''_{\vartheta,i}(h)) \le 1$.
+
+\emph{Proof of (b).} Assume $Q = \emptyset$ and let $\sigma \in \operatorname{Aut}(\C)$; put $\tilde\sigma = \sigma \circ \mathrm{conj}$. All five space ranks are at most $\Delta$, so $|\tilde\sigma(k_0(v,w))| \le e^{x_1}$ and $|\tilde\sigma(\bar k_1)| \le e^{x_1}$. Every value of $\tilde\sigma(\Psi^{\mathrm{add}}_{1,j,\Lambda})$ has modulus at most $N_{\mathrm{GL}} = |GL_{3m}(R_{\mathfrak{m}_2})|$. For the short basis $Y = Y([h^\flat])$, every conjugate of an entry has modulus at most $M^4$, so Proposition~\ref{prop:line-coords}(b) yields $\|\tilde\sigma(H\zeta_{j,i,Y}(z))\|_{\mathrm{W}} \le B_0 = \sqrt{H^2 (M^9)^{(12m+1)q}}$ whenever $|\tilde\sigma(z_x)| \le M^4$ for all $x$. Testing $\tilde\sigma(\theta_w(H\zeta))$ against any linear functional $f$ of dual Weyl norm $\le 1$ applies the scalar kernel bound to the degree-$d$ homogeneous polynomial $Q_f = \sum_l f_l H\zeta_l$ (which satisfies $|\tilde\sigma(Q_f(z))| \le B_0$ on $\{|\tilde\sigma(z)| \le M^4\}$), giving $\|\tilde\sigma(c_2 \theta_w(H\zeta))\|_{\mathrm{W}} \le e^{x_1} N_{\mathrm{GL}} B_0$. Summing over the two class sets (each of cardinality at most $e^{x^{30}}$) and multiplying by $n_{\mathrm{Aut}}^2$ yields
+\[
+\bigl\|\sigma\bigl(\varphi''_{1, i}(h)\bigr)\bigr\|_{\mathrm{W}}^2
+  \le n_{\mathrm{Aut}}^4 \Bigl(e^{2 x^{30}}\,e^{3 x_1}\,N_{\mathrm{GL}}\,B_0\Bigr)^2.
+\]
+Using $H \le d^{3d} \le M^{3d}$, $N_{\mathrm{GL}} \le |R_{\mathfrak{m}_2}|^{(3m)^2} \le (M^2)^{2f(3m)^2}$, and $d \le (10m+1)q$, the logarithm of the right-hand side is bounded by
+\[
+4\log n_{\mathrm{Aut}} + 4 x^{30} + 6 x_1 + 8 f(3m)^2 \log M + 6 d \log M + 9(12m+1)q \log M
+  \le f m b \log^2 b
+\]
+by the admissible data scale inequalities \cite{PaperI}, establishing (b).
+\end{proof}
+
+\subsection{Three exchanges and the carrier identity}\label{subsec:three-exchanges}
+
+We now execute the three exchanges that express the carrier form $\varphi^\circ$ and the choice functions $\mathsf{F}_i$ as class sums of theta kernels, isolating the dependence on the twist $\vartheta$ into a scalar controlled by three Hecke $L$-value factors.
+
+\begin{definition}[Exchange pairs and Hecke value product]\label{def:exchange-pairs}
+Fix $1 \le j \le m$. Define three critical points $z_- = m/2$, $z_+ = m$, and $z_* = 7(m/2) + k/2$, each lying in $[1, t]$. The three \emph{exchange pairs} $(\nu_\bullet, z_\bullet)$ for $\bullet \in \{-, +, *\}$ are:
+\begin{align*}
+(\nu_-, z_-) &= \bigl(\upsilon^{-m/2} \chi_0^{-j},\; m/2\bigr), \\
+(\nu_+, z_+) &= \bigl(\upsilon^{-m} \chi_0^{j},\; m\bigr), \\
+(\nu_*, z_*) &= \bigl(\mu_j^0 \upsilon^{j + \lfloor(t - 11m - 1)/2\rfloor},\; z_*\bigr).
+\end{align*}
+For a twist $\vartheta$ with ramification set $Q$, let $\Sigma_Q$ be the union of $Q$ and the chosen places, and define the \emph{Hecke value product}
+\[
+\Gamma_j(\vartheta)
+  = L_*(\Sigma_Q,\, (\nu_* \vartheta)^{-1}, z_*)\,
+    L_*(\Sigma_Q,\, (\nu_+ \vartheta)^{-1}, m)\,
+    L_*(\Sigma_Q,\, (\nu_- \vartheta^{-1})^{-1}, m/2),
+\]
+where $L_*(\Sigma_Q, \alpha, z) = \bigl(\prod_{w \in \Sigma_Q} q_w\bigr)^{z^2} \prod_{a=1}^{z} |L^{\Sigma_Q}(a, \alpha)|^2$ as in Section~\ref{sec:exchange}.
+\end{definition}
+
+Note that $\nu_*$ has negative weight $\kappa_j(\tau) - (j + \lfloor(t-11m-1)/2\rfloor) \in [z_*, 4b]$ at every $\tau \in \Phi$ (since $\kappa_j(\tau) \ge k + t + 1$ and $k \ge 100m$), and that direct exponent comparison gives the three character identities:
+\begin{align*}
+\nu_{\mathrm{car}, j}^{-1} (\chi')^{-1} \upsilon^{3m + z_*} &= (\nu_* \vartheta)^{-1}, \\
+(\chi')^{-1} \upsilon^m &= (\nu_+ \vartheta)^{-1}, \\
+\chi' \upsilon^{m/2} &= (\nu_- \vartheta^{-1})^{-1}.
+\end{align*}
+
+\begin{lemma}[First exchange and conjugation to $I_m^-$]\label{lem:first-exchange}
+Let $m = 2e > 0$ be even and fix exponents $\ell : \Phi \to \N$.
+\begin{enumerate}[label=(\alph*)]
+\item There exists $C_1 > 0$ such that for every character $\alpha$ of $[U(1)]$ tame for $(\mathfrak{m}, -\ell, \chi)$, there is $\gamma_1 \in \C$ with $|\gamma_1|^2 = C_1 / L_*(\mathfrak{m}, \alpha^{-1}\upsilon^e, e)$ and
+\[
+\gamma_1\,\mathcal{S}_{K_0(m)}\!\left(\theta_{I_m, I_m}^{\alpha, \alpha}\Bigl[\chi \circ \det,\, \prod_{\tau \in \Phi} \det(y_\tau)^{\ell_\tau}\Bigr](g, \cdot)\right) = 1
+  \qquad (g \in U(I_m)(\mathbb{A}_E)).
+\]
+\item There exists $u_0 \in \C$ with $|u_0| = 1$ such that for any $\mathfrak{m}, c, \chi, \gamma_1$ satisfying $\gamma_1\,\mathcal{S}_{K_0(m)}(\theta_{I_m, I_m}^{c^{-1}, c^{-1}}[\chi^{-1}\circ\det, 1](g, \cdot)) = 1$ for all $g$, we have for all $y \in U(I_m^-)(\mathbb{A}_E)$,
+\[
+\bar\gamma_1\,\mathcal{S}_{K_0(m)}\!\left(h \mapsto u_0\,\chi(\eta_{\mathfrak{m}})^{-m}\,
+  \theta_{I_m^-, I_m}^{c\upsilon^m, c\upsilon^m}[\chi \circ \det, 1](y, h)\right) = 1,
+\]
+where $\eta_{\mathfrak{m}} \in R_{\mathfrak{m}}^\times$ is the reduction of a fixed element of norm $-1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Apply the explicit-matching exchange theorem of Section~\ref{sec:exchange} to $W = I_m$, $V' = 0$, $V = I_m$, and $d = e = m/2$ with the matched pair $(\chi \circ \det, 1)$. With no constant rows, the stacked determinant product is $\prod_\tau \det(y_\tau)^{\ell_\tau}$, and the integral over $[U(0)]$ is $1$.
+
+(b) Conjugate the identity for $c^{-1}$ using the definite-kernel conjugation relation $\overline{\theta_{I_m, I_m}^{c^{-1}, c^{-1}}[\chi^{-1}\circ\det, 1](g, h)} = u_0\,\theta_{I_m^-, I_m}^{c\upsilon^m, c\upsilon^m}[z \mapsto \chi(\eta_{\mathfrak{m}})^{-m}\chi(\det z), 1](y, h)$ (with $|u_0| = 1$ and $y$ corresponding to $g$), and pull the scalar $\chi(\eta_{\mathfrak{m}})^{-m}$ out by linearity of the kernel in its finite datum.
+\end{proof}
+
+\begin{proposition}[Carrier via two exchanges]\label{prop:carrier-two-exchanges}
+Let $m = 2e > 0$ be even. There exists $C_{12} > 0$ such that for every weight-$0$ character $c$ of $[U(1)]$ tame for $(\mathfrak{m}, \chi)$, there is $\gamma \in \C$ satisfying
+\[
+|\gamma|^2 = \frac{C_{12}}{L_*(\mathfrak{m}, c^{-1}\upsilon^m, m)\,L_*(\mathfrak{m}, c\upsilon^{m/2}, m/2)}
+\]
+and, for all $x \in U(S)(\mathbb{A}_E)$,
+\[
+\gamma\,\mathcal{S}_{K_0(3m)}\!\left(h \mapsto a_m(c, h)\,
+  \theta_{S, I_{3m}}^{\upsilon^m, c}[\chi \circ \det, 1](x, h)\right)
+  = \varphi^\circ(x).
+\]
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{lem:first-exchange}(a) with $\ell = 0$ to $c^{-1}$ (constant $C_1$, scalar $\gamma_1$ with $|\gamma_1|^2 = C_1 / L_*(\mathfrak{m}, c\upsilon^{m/2}, m/2)$) and conjugate via Lemma~\ref{lem:first-exchange}(b) to obtain $1$ as a class sum over $I_m$ of kernels on $(I_m^-, I_m)$ with character $c\upsilon^m$. Apply the explicit-matching exchange theorem of Section~\ref{sec:exchange} a second time to $W = I_m \oplus S$, $V' = I_m^-$, $V = I_{3m}$, and $d = m$ for the character $c\upsilon^m$ (constant $C_2$, scalar $\gamma_2$ with $|\gamma_2|^2 = C_2 / L_*(\mathfrak{m}, c^{-1}\upsilon^m, m)$ since $(c\upsilon^m)^{-1}\upsilon^{2m} = c^{-1}\upsilon^m$). Chain the two exchanges via Proposition~\ref{prop:one-exchange}(b) with $\Psi' = 1$ and $P = \prod_\tau \det(y_\tau^-)^{2m}$. On $W = I_m \oplus S$, the kernel with datum $\chi(\det x'')$ factors as $\theta_{I_m, I_{3m}}^{c, 1}[1,1]((1,g), h)\,\theta_{S, I_{3m}}^{\upsilon^m, 1}[\chi\circ\det, 1](x, h)$. Interchanging the two finite class sums over $I_m$ and $I_{3m}$, absorbing $c(\det x)$ into the character on $S$, and setting $\gamma = \gamma_2 \bar\gamma_1 u_0 \chi(\eta_{\mathfrak{m}})^{-m}$ (using $|u_0| = |\chi(\eta_{\mathfrak{m}})| = 1$) gives $|\gamma|^2 = C_1 C_2 / (L_*(\mathfrak{m}, c^{-1}\upsilon^m, m) L_*(\mathfrak{m}, c\upsilon^{m/2}, m/2))$ and evaluates the double class sum as $\int_{[U(I_m^-)]} \theta_{I_m^-, S}^{\upsilon^m, 1}[1, P](y, x)\,dy = \varphi^\circ(x)$.
+\end{proof}
+
+\begin{lemma}[Analytic properties and nonvanishing of the carrier form]\label{lem:carrier-properties}
+Let $m = 2e > 0$ be even.
+\begin{enumerate}[label=(\alph*)]
+\item Suppose $E$ admits a weight-$0$ character $c$ tame for some $(\mathfrak{m}, \chi)$. Then for every nonzero $N \in \mathcal{O}_E$, the carrier form $\varphi^\circ$ is continuous, automorphic, rapidly decreasing, and right-invariant under the principal congruence subgroup $K(N)$ of $U(S)(\mathbb{A}_E)$. Moreover, for the positive-first ordering $o_S$ of $S$ sending the $a$-th positive index to $-1 - a$ and the $b$-th negative index to $b$, $\varphi^\circ$ is adelically holomorphic of weight $(0; 3m)$.
+\item For every positive integer $m$ (even or odd), $\varphi^\circ \neq 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By Proposition~\ref{prop:carrier-two-exchanges}, $\varphi^\circ$ is a finite linear combination of theta kernels $\theta_{S, I_{3m}}^{\upsilon^m, c}[\chi \circ \det, 1](\cdot, h)$. Each such kernel is right-invariant under $K_0(3m)$ (since $c(\det k)^{-1}$ cancels $\chi(\det k)$ for $k \in K_0(3m)$), hence under $K(N) \le K_0(3m)$; it is rapidly decreasing by Lemma~\ref{lem:rapid-and-matched}(a) because $\chi(\det y) \neq 0$ forces $y$ to be invertible; and its Fock vector is the vacuum $v_1$, which belongs to the holomorphic data of weight $(0; 3m)$ for $o_S$, so each kernel is adelically holomorphic of weight $(0; 3m)$.
+
+(b) Let $v \in \mathcal{F}(I_m^-, S)$ be the Fock vector of $P_- = \prod_{\tau \in \Phi} \det(y_\tau^-)^{2m}$. Every variable in $P_-$ has product sign $(-1)(-1) = +1$, and the vacuum character of $U(I_m^-)_\infty$ on $\mathcal{F}(I_m^-, S)$ (since $S = E^{2m,m}$ has $\operatorname{rk} S = 3m$ and signature $(2m, m)$ at each $\tau \in \Phi$, contributing $q_+(S) = 2m$ opposite-sign directions) is $\prod_\tau (\det u_\tau)^{-2m}$, which cancels the scaling $\prod_\tau (\det u_\tau)^{2m}$ of $P_-$. Hence $\omega^{\mathrm{real}}_{0,0}(u, 1) v = v$ and
+\[
+\langle v,\, \omega^{\mathrm{real}}_{0,0}(u, 1) v \rangle = \langle v, v \rangle
+\]
+for all $u \in U(I_m^-)_\infty$. Because the finite datum of $\varphi^\circ$ is the vacuum (which is sharp) and $U(I_m^-)_\infty$ is compact of positive volume, if $\varphi^\circ = 0$ then the real convolution identity \cite{Rallis,PaperII} would force $\int_{U(I_m^-)_\infty} \langle v, \omega^{\mathrm{real}}_{0,0}(u,1) v \rangle\,du = \operatorname{vol}(U(I_m^-)_\infty)\,\langle v, v \rangle = 0$, contradicting $v \neq 0$.
+\end{proof}
+
+Define the left side of the third exchange for $1 \le j \le m$, a twist $\vartheta$, a choice $i = (\Lambda, [h^\flat], \rho) \in \mathcal{I}_j$, and $g \in U(W_j)(\mathbb{A}_E)$ by
+\[
+\mathcal{L}_{\vartheta, j, i}(g) = \mathcal{S}_{K_0(3m)}\!\left(h' \mapsto a_m(\chi', h')\,
+  \mathcal{S}_{K_0(V''_j)}\bigl(K_{\vartheta, j, i, g}(\Phi_{\Lambda}, h', \cdot)\bigr)\right),
+\]
+where $\Phi_\Lambda(x', x'') = \chi_{\mathfrak{m}}(\det x'')\,\psi_\Lambda^{\mathrm{inv}}(x''^{-1} x')$ and $K_{\vartheta, j, i, g}(\Phi, h', h)$ is the theta kernel of $(I_{3m} \oplus W'_j, V''_j)$ with characters $(\chi' \nu_{\mathrm{car}, j}, \nu'')$, modulus $\mathfrak{m}(\vartheta, 2)$, datum $\Phi$, polynomial $P_{\mathrm{st}}(\mathsf{c}_{j,i,Y})$ placed on the positive basis vectors of $I_{3m} \oplus W'_j$, evaluated at $((1, h'), (g, 1, 1, h^\flat))$ and $h$.
+
+\begin{theorem}[Chaining exchanges and three exchanges]\label{thm:onelift-3ex-full}
+Let $m = 2e > 0$ be even.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Chaining one exchange)} Proposition~\ref{prop:one-exchange}(b) holds for every direct-sum space $W = I_b \oplus W'$ and right-$GL_b(R_{\mathfrak{m}})$-invariant datum $\Psi'$.
+\item \emph{(Carrier via two exchanges)} There exists $C_{12} > 0$ such that for every weight-$0$ character $c$ of $[U(1)]$ tame for $(\mathfrak{m}, \chi)$, there is $\gamma \in \C$ satisfying
+\[
+|\gamma|^2 = \frac{C_{12}}{L_*(\mathfrak{m}, c^{-1}\upsilon^m, m)\,L_*(\mathfrak{m}, c\upsilon^{m/2}, m/2)}
+\]
+and, for all $x \in U(S)(\mathbb{A}_E)$,
+\[
+\gamma\,\mathcal{S}_{K_0(3m)}\!\left(h \mapsto a_m(c, h)\,
+  \theta_{S, I_{3m}}^{\upsilon^m, c}[\chi \circ \det, 1](x, h)\right)
+  = \varphi^\circ(x).
+\]
+\item \emph{(Third exchange)} For each $1 \le j \le m$, there exist $C_j \in \R_{\ge 0}$ and scalars $c_\vartheta \in \C$ (one for each twist $\vartheta$) such that $|c_\vartheta|^2 = C_j / \Gamma_j(\vartheta)$ and, for every choice $i \in \mathcal{I}_j$ and every $g \in U(W_j)(\mathbb{A}_E)$,
+\[
+c_\vartheta\,\mathcal{L}_{\vartheta, j, i}(g) = \mathsf{F}_i(g).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) This is Proposition~\ref{prop:one-exchange}(b).
+
+(b) This is Proposition~\ref{prop:carrier-two-exchanges}.
+
+(c) Apply the explicit-matching exchange theorem of Section~\ref{sec:exchange} a third time to $W = I_{3m} \oplus W'_j$, $V' = S$, $V = V''_j$, and $d = z_*$ (noting $\operatorname{rk} V''_j = 3m + 2 z_*$ and $2m + 2 \le 3m + \operatorname{rk} V''_j$), with character $\chi' \nu_{\mathrm{car}, j} = \nu'' \upsilon^m$, which is tame for $\mathfrak{m}(\vartheta, 2)$ of weight $\tau \mapsto m - |\mathcal{D}_j(\tau)|$ by Lemma~\ref{lem:weights-and-gaps}(a). This produces a constant $C_3$ and scalars $\gamma_{3,\vartheta}$ with $|\gamma_{3,\vartheta}|^2 = C_3 / L_*(\Sigma_Q, (\nu_*\vartheta)^{-1}, z_*)$. Direct entrywise comparison shows that the matched polynomial of $\mathsf{c}_{j,i,Y}$ equals $P_{\mathrm{pad}} \cdot P^\flat_i$ placed on $W'_j$. Chain this third exchange with (b) (for $c = \chi'$, scalar $\gamma_{12,\vartheta}$) via Proposition~\ref{prop:one-exchange}(b) using the right-$GL_{3m}$-invariance of $\psi_\Lambda^{\mathrm{inv}}$:
+\[
+\gamma_{3,\vartheta}\gamma_{12,\vartheta}\,\mathcal{L}_{\vartheta, j, i}(g)
+  = \int_{[U(S)]} \varphi^\circ(x)\,
+    \theta_{S, W'_j}^{\upsilon^m, \nu_{\mathrm{car}, j}}\bigl[\psi_\Lambda^{\mathrm{inv}}, P_{\mathrm{pad}} \cdot P^\flat_i\bigr]\bigl(x, (g, 1, 1, h^\flat)\bigr)\,dx.
+\]
+Since $\varphi^\circ$ is rapidly decreasing and right-invariant under $K_0(3m)$ by Lemma~\ref{lem:carrier-properties}(a) and $\nu_{\mathrm{car},j}$ has trivial tame part, Lemma~\ref{lem:translates-and-tower}(a) evaluates the right-hand side as $N_{\mathrm{GL}}\,\mathsf{F}_i(g)$, where $N_{\mathrm{GL}} = |GL_{3m}(R_{\mathfrak{m}_2})|$. Setting $c_\vartheta = \gamma_{3,\vartheta}\gamma_{12,\vartheta} / N_{\mathrm{GL}}$ and $C_j = C_3 C_{12} / N_{\mathrm{GL}}^2$ gives $|c_\vartheta|^2 = C_j / \Gamma_j(\vartheta)$ and $c_\vartheta \mathcal{L}_{\vartheta,j,i}(g) = \mathsf{F}_i(g)$.
+\end{proof}
+
+\begin{proposition}[Theta-series expression and holomorphy of $\mathsf{F}_i$]\label{prop:third-ex-theta}
+Fix $1 \le j \le m$, a twist $\vartheta$, and a choice $i = (\Lambda, [h^\flat], \rho) \in \mathcal{I}_j$.
+\begin{enumerate}[label=(\alph*)]
+\item Let $w \in M_{a \times \operatorname{rk} V''_j}(R_{\mathfrak{m}_2})$ be any matrix such that $\Lambda = u w$ for some $u \in M_{3m \times a}(R_{\mathfrak{m}_2})$, and let $K_w \le K_0(V''_j)$ be the row-fixing level of $w$ and the embedding $e_W : W_j \hookrightarrow V''_j$. Then for all $g \in U(W_j)(\mathbb{A}_E)$,
+\[
+\mathcal{L}_{\vartheta, j, i}(g)
+  = \mathcal{S}_{K_w}\!\left(h \mapsto \theta_{W_j, V''_j}^{\chi_{W_j}, \nu''}\bigl[\Phi_{\mathrm{col}}(\chi_{\mathfrak{m}}, \mathrm{red}, w, e_W),\,
+    \operatorname{letter}_+(\Upsilon_{\vartheta, j, i}(h))\bigr](g, h)\right).
+\]
+\item For every good form $F$ on $W_j$, the product $F \cdot \mathsf{F}_i$ is automorphic, rapidly decreasing, and right-invariant under $K(\varpi^2)$. Moreover, $\mathsf{F}_i$ is adelically holomorphic on $U(W_j)(\mathbb{A}_E)$ for the order $o_j$ of weight $u_j - u_j^\circ$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Since $\Lambda = u w$, every $A \in H(\mathrm{red}, w, e_W)$ satisfies $\bar A$ fixes $w$, hence fixes $\Lambda$, so $\operatorname{tr}(A x \Lambda) = \operatorname{tr}(x \Lambda A) = \operatorname{tr}(x \Lambda)$ and $\psi_\Lambda^{\mathrm{inv}}(Ax) = \psi_\Lambda^{\mathrm{inv}}(x)$. Furthermore, the Fock vector of $P_{\mathrm{st}}(\mathsf{c}_{j,i,Y})$ is fixed by $U(V''_j)_\infty$. Theorem~\ref{thm:class-sum-row-stab} therefore unfolds the inner $K_0(V''_j)$-class sum in $\mathcal{L}_{\vartheta,j,i}(g)$ to a $K_w$-class sum with the product datum $\Phi_{\mathrm{col}}(x''_{\cdot, e_W})\,\mathbf{1}_{\{\text{$x''$ fixes cols off $e_W$}\}}\,\psi_\Lambda^{\mathrm{inv}}(x')$. Interchanging the finite class sums over $I_{3m}$ and $K_w$, regrouping $I_{3m} \oplus W'_j \simeq W_j \oplus I_j^- \oplus W^{\mathrm{add}}_j$, applying the letter-polynomial expansion of Proposition~\ref{prop:line-coords}(a), and factoring the theta kernel along the three summands (using $\upsilon^m = \upsilon^{m-j}\upsilon^j$ to match $\chi_{W_j}$) yields (a).
+
+(b) Taking $\vartheta = 1$ and $w = \Lambda$ ($u = 1$) in Theorem~\ref{thm:onelift-3ex-full}(c) and (a) expresses $\mathsf{F}_i$ as a finite linear combination of theta kernels $\theta_{W_j, V''_j}[\cdot, \operatorname{letter}_+(\xi)](\cdot, h)$ of modulus $\varpi^2$. Since $F$ is rapidly decreasing of level $\varpi$ (hence $\varpi^2$) and the character has trivial tame part off $\varpi$, multiplying $F$ by each kernel produces a rapidly decreasing automorphic function of level $\varpi^2$. Finally, the highest vector of $\mu^+$ maps under $\operatorname{letter}_+$ into the holomorphic data of weight $w^+ = u_j - u_j^\circ$ (Lemma~\ref{lem:weights-and-gaps}(c)), and by equivariance under $U(V''_j)_\infty$ the same holds for every $\xi$, so each kernel (and hence $\mathsf{F}_i$) is adelically holomorphic of weight $u_j - u_j^\circ$ for $o_j$.
+\end{proof}
+
+\subsection{Divided splittings, glued lattices, and \texorpdfstring{$p$}{p}-adic gauge bounds}\label{subsec:onelift-gluing-span-full}
+
+Let $O$ be a descent pair over $E$ consisting of a Hermitian space $W$ of rank $|r|$ and signature $s_W$, a definite space $V = I_n$ with an embedding $\iota_O : r \hookrightarrow n$, chosen split places and disjoint twist places with generator idele $\varpi \in \mathbb{A}_{E,f}^\times$ (supported at the chosen places and equal to $1$ elsewhere), modulus $\mathfrak{m}_2 = (\varpi^2)$ and $\mathfrak{m}(\vartheta, 2) = (\varpi^2 Q)$, diagrams $\mu^+ = (k^+(\tau, h))$ and $\mu^- = (k^-(\tau, h))$, and characters $\chi_W, \chi_V$ on $[U(1)]$ with tame part $\psi_w$ trivial off the level places. Write $\varpi_2 \in R_{\mathfrak{m}_2}$ for the residue class of $\varpi$ modulo $\varpi^2$ (note $\varpi_2^2 = 0$), reserving $\bar\varpi$ for the complex/CM conjugate of $\varpi$.
+
+\begin{definition}[Divided splittings, divided lattices, and glued lattices]\label{def:divided-glued}
+Let $N, m, a$ be finite index sets and $z : r \hookrightarrow m$ an injection.
+\begin{enumerate}[label=(\alph*)]
+\item A \emph{divided splitting} $\mathcal{V}$ of $O$ along $z$ consists of a bijection $\varepsilon : N \sqcup m \xrightarrow{\sim} n$ (splitting $I_n = V'' \oplus V^\circ$), an embedding $e_{\mathrm{fix}} : r \hookrightarrow N$ with $\varepsilon(\mathrm{inl}(e_{\mathrm{fix}}(i))) = \iota_O(i)$, an embedding $e_{\mathrm{div}} : a \hookrightarrow N$, and the column-height conditions that $\mu^+$ has no column of height $h \in [|N|, |n|)$ and $\mu^-$ has no column of height $h \in [|m|, |n|)$.
+\item A \emph{divided lattice} $L$ for $O$ is a point $\gamma \in G_{f,n}$ supported at the chosen places such that $\varpi \gamma^{-1} \in M_{n \times n}(\widehat{\mathcal{O}}_E)$. Write $G_L = (\varpi \gamma^{-1}) \bmod \varpi^2 \in M_{n \times n}(R_{\mathfrak{m}_2})$ for its \emph{reduced inverse} and
+\[
+c_L = \frac{\chi_{W, |r|}(\delta_\gamma)}{|\delta_\gamma|^{|r|/2}} \in \C^\times
+\]
+for its \emph{Weil scalar}, where $\delta_\gamma$ is the determinant of $\gamma$ at the chosen places and $\chi_{W, |r|}$ is the character attached to $\chi_W$ in rank $|r|$.
+\item The \emph{congruence group} is $\Gamma_r = \{A \in GL_r(R_{\mathfrak{m}_2}) : \varpi_2 A = \varpi_2 1_r\}$. For $s \in M_{a \times N}(R_{\mathfrak{m}_2})$, put $w_s = \binom{s}{\varpi_2 1_N} \in M_{(a \sqcup N) \times N}(R_{\mathfrak{m}_2})$. A matrix $x \in M_{n \times r}(R_{\mathfrak{m}_2})$ is \emph{block normalized} for $s$ if
+\[
+x_{\varepsilon \circ \mathrm{inr}, \cdot} = \iota_z
+\qquad \text{and} \qquad
+w_s\,x_{\varepsilon \circ \mathrm{inl}, \cdot} = w_s\,\iota_{e_{\mathrm{fix}}}.
+\]
+\item A divided lattice $L$ is \emph{glued for $s$} if:
+\begin{enumerate}[label=(\roman*)]
+\item for every $x \in M_{n \times r}(R_{\mathfrak{m}_2})$ satisfying $G_L x = \varpi_2 \iota_{\iota_O}$, there exists a unique $Y \in \Gamma_r$ such that $x Y$ is block normalized for $s$;
+\item conversely, if $x Y$ is block normalized for $s$ for some $Y \in \Gamma_r$, then $G_L x = \varpi_2 \iota_{\iota_O}$; and
+\item there exists $K \in GL_N(R_{\mathfrak{m}_2})$ such that $\varpi_2\bigl((G_L)_{\cdot, \varepsilon \circ \mathrm{inl}}\,K\bigr)_{x, y} = 0$ for all $x \in n$ and all $y \notin \operatorname{im}(e_{\mathrm{div}})$.
+\end{enumerate}
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[Properties of divided lattices and existence of glued lattices]\label{lem:exists-glued}
+Let $\mathcal{V}$ be a divided splitting of $O$ along $z : r \hookrightarrow m$.
+\begin{enumerate}[label=(\alph*)]
+\item For any $L = (\gamma)$ and any $j \in K_0(n)$ with $j \equiv 1 \pmod{\varpi^2}$, the conjugate $\gamma^{-1} j \gamma$ lies in $K_0(n)$ and reduces to $1$ at every chosen place.
+\item If $C, G \in M_{n \times n}(\widehat{\mathcal{O}}_E)$ satisfy $C G = \varpi 1_n$, then there exists a divided lattice $L$ with reduced inverse $G_L = G \bmod \varpi^2$.
+\item For every $s \in M_{a \times N}(R_{\mathfrak{m}_2})$, the row-fixing level $K_{w_s} \le K_0(N)$ (fixing $w_s$ modulo $\varpi^2$ and columns off $e_{\mathrm{fix}}$ modulo $\varpi^2 Q$) is contained in the principal level at all chosen places.
+\item For every $s \in M_{a \times N}(R_{\mathfrak{m}_2})$, there exists a divided lattice $L$ glued for $s$. For any glued lattice $L$, any $x \in M_{n \times r}(R_{\mathfrak{m}_2})$, and any $c \in \C$,
+\[
+\mathbf{1}_{\{G_L x = \varpi_2 \iota_{\iota_O}\}}\,c
+  = \sum_{Y \in \Gamma_r} \mathbf{1}_{\{\text{$x Y$ is block normalized for $s$}\}}\,c.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since $j \equiv 1 \pmod{\varpi^2}$, both $\varpi^{-2}(j - 1)$ and $\varpi^{-2}(j^{-1} - 1) = \varpi^{-2}(j^* - 1)$ are integral. Conjugating the second relation shows $\bar\varpi^{-1}(j - 1)$ is integral; because the chosen places are disjoint from their conjugates, at every finite place at least one of $\varpi, \bar\varpi$ is $1$, so $\bar\varpi^{-1} \varpi^{-2}(j - 1) \in M_{n \times n}(\widehat{\mathcal{O}}_E)$. Moreover, $\varpi \gamma^{-1} \in M_{n \times n}(\widehat{\mathcal{O}}_E)$ implies by unitarity ($\gamma = (\gamma^{-1})^*$) that $\bar\varpi \gamma \in M_{n \times n}(\widehat{\mathcal{O}}_E)$. Writing
+\[
+\varpi^{-1}(\gamma^{-1} j \gamma - 1)
+  = (\varpi \gamma^{-1})\,\bigl(\bar\varpi^{-1}\varpi^{-2}(j - 1)\bigr)\,(\bar\varpi \gamma)
+  \in M_{n \times n}(\widehat{\mathcal{O}}_E)
+\]
+proves that $\gamma^{-1} j \gamma \in K_0(n)$ and reduces to $1$ modulo $\varpi$.
+
+(b) Let $e \in \widehat{\mathcal{O}}_E$ be the idempotent equal to $1$ at the chosen places and $0$ elsewhere. Then $e \bar e = 0$. Define $c \in GL_n(\mathbb{A}_{E,f})$ to equal $C$ at the chosen places and $1$ elsewhere (its inverse is $\varpi^{-1} G$ at the chosen places and $1$ elsewhere). Because $e \bar e = 0$, $c$ and $c^*$ commute, so $\gamma = (c^*)^{-1} c \in G_{f,n}$ is unitary, supported at the chosen places, and satisfies
+\[
+\varpi \gamma^{-1} = e G + \bar e (\varpi C^*) + (1 - e - \bar e)\varpi \in M_{n \times n}(\widehat{\mathcal{O}}_E).
+\]
+At every chosen place, $e = 1$ and $\bar e = 0$, so $\varpi \gamma^{-1} \equiv G \pmod{\varpi^2}$.
+
+(c) If $k \in K_{w_s}$, the lower block of $w_s \bar k = w_s$ reads $\varpi_2 \bar k = \varpi_2 1_N$ in $R_{\mathfrak{m}_2}$, which means $\varpi^{-1}(k - 1)$ is integral, that is, $k \equiv 1$ at every chosen place.
+
+(d) Lift $s$ to $t \in M_{a \times N}(\widehat{\mathcal{O}}_E)$ and take a left Hermite normal form of $\binom{t}{\varpi 1_N}$ over $\widehat{\mathcal{O}}_E$: there exist $U \in GL_{a \sqcup N}(\widehat{\mathcal{O}}_E)$ and $D \in M_{N \times N}(\widehat{\mathcal{O}}_E)$ such that $U \binom{0}{D} = \binom{t}{\varpi 1_N}$ and $U^{-1} \binom{t}{\varpi 1_N} = \binom{0}{D}$. Setting $B = U_{22}$ gives $B D = \varpi 1_N$, and reducing modulo $\varpi^2$ shows that $w_s$ and $\bar D = D \bmod \varpi^2$ are left multiples of each other, so $w_s X = w_s Y \iff \bar D X = \bar D Y$. Define the block glue matrix
+\[
+G_{\mathrm{gl}} = \begin{pmatrix} D & -D \iota_{e_{\mathrm{fix}}} \iota_z^T \\ 0 & \Delta_z \end{pmatrix}
+  \in M_{(N \sqcup m) \times (N \sqcup m)}(\widehat{\mathcal{O}}_E),
+\]
+where $\Delta_z = \operatorname{diag}(\varpi \text{ on } \operatorname{im}(z),\, 1 \text{ off } \operatorname{im}(z))$. Direct block multiplication shows that
+\[
+C_{\mathrm{gl}} = \begin{pmatrix} B & \iota_{e_{\mathrm{fix}}} \iota_z^T \\ 0 & \Delta'_z \end{pmatrix},
+\qquad \Delta'_z = \operatorname{diag}(1 \text{ on } \operatorname{im}(z),\, \varpi \text{ off } \operatorname{im}(z)),
+\]
+satisfies $C_{\mathrm{gl}} G_{\mathrm{gl}} = \varpi 1_{N \sqcup m}$. Choose a bijection $\varepsilon' : N \sqcup m \xrightarrow{\sim} n$ with $\varepsilon'(\mathrm{inr}(z(i))) = \iota_O(i)$ for all $i \in r$, and apply (b) to the reindexed pair $(C_{\mathrm{gl}}, G_{\mathrm{gl}})$ to obtain a divided lattice $L$ with $G_L = (\operatorname{reindex}_{\varepsilon', \varepsilon} G_{\mathrm{gl}}) \bmod \varpi^2$.
+
+For any $x \in M_{n \times r}(R_{\mathfrak{m}_2})$, writing $X = x_{\varepsilon \circ \mathrm{inl}, \cdot}$ and $X' = x_{\varepsilon \circ \mathrm{inr}, \cdot}$, the equation $G_L x = \varpi_2 \iota_{\iota_O}$ is equivalent to $\bar D X = \bar D \iota_{e_{\mathrm{fix}}} X'_{z,\cdot}$ and $\bar\Delta_z X' = \varpi_2 \iota_z$. When $X'_{z,\cdot} = 1_r$, the second equation is equivalent to $X' = \iota_z$ and the first to $\bar D X = \bar D \iota_{e_{\mathrm{fix}}}$, hence to $w_s X = w_s \iota_{e_{\mathrm{fix}}}$. Since right multiplication by $Y \in \Gamma_r$ preserves $G_L x = \varpi_2 \iota_{\iota_O}$ (as $\varpi_2 Y = \varpi_2 1_r$), we find that $x Y$ is block normalized for $s$ if and only if $X'_{z,\cdot} = Y^{-1}$ and $G_L x = \varpi_2 \iota_{\iota_O}$. In particular, if $G_L x = \varpi_2 \iota_{\iota_O}$, the rows indexed by $z$ in $\bar\Delta_z X' = \varpi_2 \iota_z$ give $\varpi_2(1_r - X'_{z,\cdot}) = 0$, so $(1_r - X'_{z,\cdot})^2 = 0$; hence $X'_{z,\cdot} = 1_r - (1_r - X'_{z,\cdot})$ is invertible and its inverse $Y$ is the unique element of $\Gamma_r$ normalizing $x$. Finally, choosing $K \in GL_N(R_{\mathfrak{m}_2})$ clearing the columns of $s$ outside $\operatorname{im}(e_{\mathrm{div}})$ gives $\varpi_2 (w_s K)_{i, y} = 0$ for all $y \notin \operatorname{im}(e_{\mathrm{div}})$ (using $\varpi_2^2 = 0$); since $\bar D$ is a left multiple of $w_s$, the same holds for $\bar D K$, proving condition~(iii). The indicator identity follows immediately from uniqueness of $Y$.
+\end{proof}
+
+For a divided splitting $\mathcal{V}$, a divided lattice $L = (\gamma)$, points $h \in G_{f, N}$, $h' \in G_{f, m}$, and vectors $y$ of weight $\mu^+$ on $V''$ and $\eta$ of weight $\mu^-$ on $V^\circ$, define the \emph{product form} $P_{\mathcal{V}, L}(h, h'; y, \eta)$ on $V = I_n$ to be the form supported on the class of $\operatorname{block}_\varepsilon(h, h') \gamma$ with value the Cartan product $y \odot_\varepsilon \eta$ in the Weyl module of $(\mu^+, \mu^-)$. For $b$ on $[U(1)]$, $w \in M_{c \times N}(R_{\mathfrak{m}_2})$, $e : r \hookrightarrow N$, and $\varphi : G_{f, N} \to \mathcal{W}_N(\mu^+)$, write
+\[
+\mathcal{K}_{O, b, w, e}(\varphi)(g) = \mathcal{S}_{K_w}\!\left(h \mapsto \theta_{W, I_N}^{\chi_W, b}\bigl[\Phi_{\mathrm{col}}(\chi_{\mathfrak{m}}, \mathrm{red}, w, e),\, \operatorname{letter}_+(\varphi(h))\bigr](g, h)\right)
+\]
+for the kernel class sum on $V''$. Define the \emph{denominator exponent} of $\mathcal{V}$ by
+\[
+e_{\mathrm{den}}(\mathcal{V}) = \sum_{\tau \in \Phi} \left(|a| \sum_{h=0}^{|N|-1} k^+(\tau, h) + |m| \sum_{h=0}^{|m|-1} k^-(\tau, h)\right).
+\]
+
+\begin{proposition}[Glued lattices, product-form descents, and $p$-adic gauge of Cartan products]\label{prop:three-exchanges-detail}
+Let $\mathcal{V}$ be a divided splitting of $O$ along $z : r \hookrightarrow m$, let $s \in M_{a \times N}(R_{\mathfrak{m}_2})$, and let $L = (\gamma)$ be a divided lattice glued for $s$.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Descent of a product form)} If $b, b'$ are automorphic characters of $[U(1)]$ with $b b' = \chi_V$, then for every $h \in G_{f,N}$, $h' \in G_{f,m}$, $y \in \mathcal{W}_N(\mu^+)$, $\eta \in \mathcal{W}_m(\mu^-)$, and $g \in U(W)(\mathbb{A}_E)$, the normalized descent $\mathcal{D}_O$ of $P_{\mathcal{V}, L}(h, h'; y, \eta)$ to $W$ is
+\begin{multline*}
+\mathcal{D}_O\bigl(P_{\mathcal{V}, L}(h, h'; y, \eta)\bigr)(g)
+  = \overline{c_L} \sum_{Y \in \Gamma_r}
+    \overline{\theta_{W, I_N}^{\chi_W, b}\bigl[\Phi_{\mathrm{col}}(\chi_{\mathfrak{m}}, \mathrm{red}, w_s, e_{\mathrm{fix}}),\, \operatorname{letter}_+(\bar y)\bigr](g \tilde Y, h)} \\
+    \times \overline{\theta_{W, I_m}^{\chi_W, b'}\bigl[\mathbf{1}_{\iota_z},\, \operatorname{letter}_-(\bar\eta)\bigr](g \tilde Y, h')},
+\end{multline*}
+where $\tilde Y \in K_0(r)$ is the chosen lift of $Y \in \Gamma_r$. Summing over classes $h$ at level $K_{w_s}$ gives
+\begin{multline*}
+\mathcal{D}_O\!\left(\mathcal{S}_{K_{w_s}}\bigl(h \mapsto P_{\mathcal{V}, L}(h, h'; \varphi(h), \eta)\bigr)\right)(g) \\
+  = \overline{c_L} \sum_{Y \in \Gamma_r}
+    \overline{\mathcal{K}_{O, b, w_s, e_{\mathrm{fix}}}(\bar\varphi)(g \tilde Y)}\,
+    \overline{\theta_{W, I_m}^{\chi_W, b'}\bigl[\mathbf{1}_{\iota_z},\, \operatorname{letter}_-(\bar\eta)\bigr](g \tilde Y, h')}.
+\end{multline*}
+\item \emph{($p$-adic gauge of Cartan products)} Let $p$ be a prime with embedding $\iota_p : \C \hookrightarrow \C_p$, and let $M \in \Z_{>0}$ lie in the ideal $(\varpi)$ of $\mathcal{O}_E$. Then for all $h \in G_{f, N}$, $h' \in G_{f, m}$, $y \in \mathcal{W}_N(\mu^+)$, and $\eta \in \mathcal{W}_m(\mu^-)$,
+\[
+\operatorname{gauge}_p\bigl(\operatorname{block}_\varepsilon(h, h')\gamma,\, y \odot_\varepsilon \eta\bigr)
+  \le |M|_p^{-e_{\mathrm{den}}(\mathcal{V})}\,\operatorname{gauge}_p(h, y)\,\operatorname{gauge}_{p, \mathrm{conj}}(h', \bar\eta),
+\]
+where $\operatorname{gauge}_{p, \mathrm{conj}}$ is the Weyl gauge with respect to the conjugate embedding $\iota_p \circ \mathrm{conj}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) By definition of $\mathcal{D}_O$ on a single-class form supported at $g_0 \gamma$ with value $v = y \odot_\varepsilon \eta$, splitting off $\gamma$ (supported at the chosen places) acts on the finite datum by the scalar $c_L$ and the substitution $x \mapsto \gamma^{-1} x$. If $x \in M_{n \times r}(\mathbb{A}_{E,f})$ has $\gamma^{-1} x$ integral at the places of $\varpi^2 Q$, then multiplying by $\bar\varpi \gamma = (\varpi \gamma^{-1})^*$ (integral, with $\bar\varpi = 1$ at the places of $\varpi^2 Q$) shows $x$ is integral there; conversely, if $x$ is integral there and $G_L \bar x = \varpi_2 \iota_{\iota_O}$, multiplying by $\varpi_2$ gives $\varpi^2 \gamma^{-1} x \equiv 0 \pmod{\varpi^2}$, so $\gamma^{-1} x$ is integral there. Because $\gamma = 1$ at the twist places $Q$, the transformed datum on $M_{n \times r}(R_{\mathfrak{m}(\vartheta, 2)})$ is supported on $\{G_L \bar x = \varpi_2 \iota_{\iota_O}\}$ and equals $\prod_{w \in Q} \psi_w(\det(x_{\iota_O, \cdot}))$.
+
+On the other hand, applying Lemma~\ref{lem:exists-glued}(d) writes $\mathbf{1}_{\{G_L \bar x = \varpi_2 \iota_{\iota_O}\}}$ as $\sum_{Y \in \Gamma_r} \mathbf{1}_{\{\text{$\bar x Y$ is block normalized for $s$}\}}$. Whenever $\bar x Y$ is block normalized for $s$, the lower block of $w_s (\bar x Y)_{\varepsilon \circ \mathrm{inl}, \cdot} = w_s \iota_{e_{\mathrm{fix}}}$ forces $(\bar x Y)_{\iota_O, \cdot} \equiv 1_r$ at every chosen place, so $\psi_w(\det((x \tilde Y)_{\iota_O, \cdot})) = 1$ at all chosen places $w$. Since $\tilde Y = 1$ at all twist places $Q$, we have
+\[
+\prod_{w \in Q} \psi_w\bigl(\det(x_{\iota_O, \cdot})\bigr)
+  = \left(\prod_{w \in Q} \psi_w(\det \tilde Y)\right)^{-1} \chi_{\mathfrak{m}}\bigl(\det((x \tilde Y)_{\iota_O, \cdot})\bigr).
+\]
+Under the Cartan product, the Fock polynomial of $\overline{y \odot_\varepsilon \eta} = \bar y \odot_\varepsilon \bar\eta$ factors by the Schur inclusion identity as $\operatorname{letter}_+(\bar y)$ on the $V''$-rows times $\operatorname{letter}_-(\bar\eta)$ on the $V^\circ$-rows. Splitting the theta kernel along $I_n = V'' \oplus V^\circ$ (using $b b' = \chi_V$) and moving $\tilde Y$ from the datum to right translation of $g$ proves the first formula; linearity in the class sum gives the second.
+
+(b) Put $g = \operatorname{block}_\varepsilon(h, h') \gamma$. Because $y \odot_\varepsilon \eta$ applies an integral matrix to the tensor product of the Schur images on the two blocks $V''$ (weight $\mu^+$) and $V^\circ$ (weight $\mu^-$), moving $g^{-1}$ into the Cartan product bounds $\operatorname{gauge}_p(g, y \odot_\varepsilon \eta)$ by the product of the $p$-adic norms of the two block Schur images:
+\[
+\bigl\|S_{\mu^+}\bigl((g^{-1})_{\cdot, \varepsilon \circ \mathrm{inl}}\bigr)(\iota_p \circ y)\bigr\|_p
+  \cdot \bigl\|S_{\mu^-}\bigl((g^{-1})_{\cdot, \varepsilon \circ \mathrm{inr}}\bigr)(\iota_p \circ \mathrm{conj} \circ \bar\eta)\bigr\|_p,
+\]
+where on the second block unitarity $(g^{-1})^{-T} = \overline{g^{-1}}$ converts the inverse transpose into the conjugate embedding $\iota_p \circ \mathrm{conj}$.
+
+Consider a general block $f : l \hookrightarrow n$ with diagram $\kappa$ (no columns of height in $[|l|, |n|)$) and a subset $S \subset l$ for which there exists $K \in GL_l(R_{\mathfrak{m}_2})$ satisfying $\varpi_2\bigl((G_L)_{\cdot, f} K\bigr)_{i, j} = 0$ for all $j \notin S$. Lift $K$ to $k \in K_0(l)$ and replace $h$ by $h k$ (which preserves $\operatorname{gauge}_p(h, v)$). Then the $f$-columns of $(g_0 \gamma)^{-1}$ factor as $A \Delta h^{-1}$, where $\Delta = \operatorname{diag}(M^{-1} \text{ on } S,\, 1 \text{ off } S)$ and $A_{i, j} = ((\gamma^{-1})_{\cdot, f} k)_{i, j} \cdot (M \text{ if } j \in S \text{ else } 1)$. Because $\varpi_2\bigl((G_L)_{\cdot, f} K\bigr)_{i, j} = 0$ in $R_{\mathfrak{m}_2}$ for $j \notin S$ means $\varpi(\gamma^{-1})_{\cdot, f} k$ vanishes modulo $\varpi$ on columns $j \notin S$ (while $M \in (\varpi)$ and $\varpi\gamma^{-1}$ is integral handle columns $j \in S$), the matrix $A$ is integral at all finite places. Hence $S_\kappa(A)$ has $p$-adic operator norm $\le 1$. Meanwhile, $S_\kappa(\Delta)$ is diagonal: at a tableau filling $i$, its diagonal entry is $M^{-\sum_\tau \sum_{b \in S} \mathrm{wt}_i(\tau, b)}$. Since each column of $\kappa(\tau)$ has distinct entries, at most $|S|$ entries of each column lie in $S$, giving $\sum_{b \in S} \mathrm{wt}_i(\tau, b) \le |S| \sum_{h < |l|} \kappa(\tau, h)$, so
+\[
+\bigl\|S_\kappa(\Delta)_{i, i}\bigr\|_p \le |M|_p^{-\sum_{\tau \in \Phi} |S| \sum_{h < |l|} \kappa(\tau, h)}.
+\]
+Applying this block bound to $V''$ with $S = \operatorname{im}(e_{\mathrm{div}})$ (of size $|a|$, using Definition~\ref{def:divided-glued}(d)(iii)) and to $V^\circ$ with $S = m$ (all $|m|$ columns) and multiplying the two bounds yields (b).
+\end{proof}
+
+\subsection{Fock matrix-coefficient decay, sparse theta sums, and isolation}\label{subsec:theta-kernel-estimates}
+
+We now establish the archimedean and adelic estimates behind the spanning theorem. For $h \in G_{\infty, s} = \prod_{\tau \in \Phi} U(\operatorname{diag}(s))$, write $\|h\| = \max_{\tau \in \Phi} \|h_\tau\|_{\mathrm{op}} \ge 1$ for the maximum $\ell^2$ operator norm across infinite places.
+
+\begin{theorem}[Decay of Heisenberg matrix coefficients of homogeneous Fock vectors]\label{thm:fock-heisenberg-decay}
+Let $\iota$ be a nonempty finite index set, $\varepsilon : \iota \to \{\pm 1\}$, $P \in \C[\{z_i\}_{i \in \iota}]$ a polynomial satisfying $P(c x) = c^d P(x)$ for all $c \in \R$ and $x \in \C^\iota$, and $v = v_P \in \mathcal{F}(\varepsilon)$ its Fock vector. Let $\sigma \in U(\operatorname{diag}(\varepsilon))$, $y \in \C^\iota \setminus \{0\}$, and $A, n \in \N$ with $d + |\iota| \le A$. Denote by $\varrho(y)$ the Heisenberg translation and $\omega(\sigma)$ the Weil operator on $\mathcal{F}(\varepsilon)$. Then
+\[
+\bigl|\langle v,\, \varrho(y)\,\omega(\sigma) v \rangle\bigr|
+  \le \|\sigma\|_{\mathrm{op}}^{|\iota| + 2n}\,\langle v, v \rangle\,\bigl(4(A + n)\bigr)^n\,|y|_2^{-2n}.
+\]
+\end{theorem}
+
+\begin{proof}
+First, for all $x, y \in \C^\iota$, since $\|\sigma\|_{\mathrm{op}} \ge 1$, the triangle inequality gives
+\[
+|y|_2 \le |\sigma x + y|_2 + |\sigma x|_2
+  \le \|\sigma\|_{\mathrm{op}}\bigl(|\sigma x + y|_2 + |x|_2\bigr),
+\]
+and squaring via $(u+v)^2 \le 2(u^2 + v^2)$ yields
+\begin{equation}\label{eq:fock-triangle}
+|y|_2^2 \le 2\|\sigma\|_{\mathrm{op}}^2\bigl(|x|_2^2 + |\sigma x + y|_2^2\bigr).
+\end{equation}
+Set $c = \sqrt{n/A + 1} > 0$, $v_{\mathrm{sc}} = c^d v$, $G(x) = |v_{\mathrm{sc}}(c^{-1} x)|^2$, and $K = \bigl(4(A+n)\|\sigma\|_{\mathrm{op}}^2 / (e |y|_2^2)\bigr)^n$. By homogeneity of $P$ and the identity $1 - c^{-2} = n/(n+A)$, we have
+\[
+|v(x)| = |v_{\mathrm{sc}}(c^{-1} x)|\,\exp\!\left(-\frac{n |x|_2^2}{2(n+A)}\right).
+\]
+For every $x \in \C^\iota$, put $E(x) = \bigl(|x|_2^2 + |\sigma x + y|_2^2\bigr) / (2(n+A))$. Using $e^t \ge e t$ and \eqref{eq:fock-triangle}, we get
+\[
+e^{E(x)} \cdot \frac{4(A+n)\|\sigma\|_{\mathrm{op}}^2}{e |y|_2^2}
+  \ge E(x)\,\frac{4(A+n)\|\sigma\|_{\mathrm{op}}^2}{|y|_2^2}
+  = \frac{2\|\sigma\|_{\mathrm{op}}^2(|x|_2^2 + |\sigma x + y|_2^2)}{|y|_2^2} \ge 1.
+\]
+Raising to the $n$-th power gives $e^{-n E(x)} \le K$, and applying $2 ab \le a^2 + b^2$ yields the pointwise bound
+\[
+|v(x)|\,|v(\sigma x + y)|
+  = |v_{\mathrm{sc}}(c^{-1} x)|\,|v_{\mathrm{sc}}(c^{-1}(\sigma x + y))|\,e^{-n E(x)}
+  \le \frac{K}{2}\bigl(G(x) + G(\sigma x + y)\bigr).
+\]
+By the reproducing property of the Fock vacuum and the integral representation of $\omega(\sigma)$ (whose multiplier has norm at most $\|\sigma\|_{\mathrm{op}}^{|\iota|}$),
+\[
+\bigl|\langle v,\, \varrho(y)\omega(\sigma) v \rangle\bigr|
+  \le \|\sigma\|_{\mathrm{op}}^{|\iota|} \int_{\C^\iota} |v(x)|\,|v(\sigma x + y)|\,dx
+  \le \|\sigma\|_{\mathrm{op}}^{|\iota|}\,\frac{K}{2}\int_{\C^\iota} \bigl(G(x) + G(\sigma x + y)\bigr)\,dx.
+\]
+Since $x \mapsto \sigma x + y$ preserves Lebesgue measure, both integrals equal $\int_{\C^\iota} G(x)\,dx$. Changing variables $x \mapsto c x$ (Jacobian $c^{2|\iota|}$) and using $(1 + n/A)^{|\iota| + d} \le \exp\bigl((|\iota|+d)n/A\bigr) \le e^n$ (from $|\iota| + d \le A$) gives
+\[
+\int_{\C^\iota} G(x)\,dx = c^{2(|\iota| + d)} \int_{\C^\iota} |v(x)|^2\,dx \le e^n\,\langle v, v \rangle.
+\]
+Combining these bounds cancels $e^n$ against $e^{-n}$ in $K$ and yields the stated inequality.
+\end{proof}
+
+For a Hermitian space $V$ over $E$ with adelic frame, write $\lambda_1(V) \in (0, 1]$ for its \emph{first minimum} (the minimum of $1$ and the Euclidean length of the shortest nonzero vector in its base lattice $\Lambda_V$), and $C_{\mathrm{sb}}(E, n, N) = 6 N (f |n|)^2$ for the short-basis constant of \cite{PaperI,PaperIII} whenever $N \in \Z_{>0}$ lies in the different ideal $\mathfrak{d}_{E/\Q}$.
+
+\begin{lemma}[First minimum of $\operatorname{Hom}(S, T)$]\label{lem:hom-first-min}
+Let $S$ and $T$ be Hermitian spaces over $E$ of nonempty ranks $|n|, |n'|$, and let $N \in \Z_{>0}$ lie in $\mathfrak{d}_{E/\Q}$. Then
+\[
+\frac{\lambda_1(S)\,\lambda_1(T)}{C_{\mathrm{sb}}(E, n, N)\,|n'|\,|n|}
+  \le \lambda_1\bigl(\operatorname{Hom}(S, T)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Since $\lambda_1(S), \lambda_1(T) \le 1$ and the denominator is $\ge 1$, the left-hand side is $\le 1$. Let $z \neq 0$ lie in the base lattice of $\operatorname{Hom}(S, T)$, and choose a short basis $Y$ of $\Lambda_S$ whose columns have length at most $C_{\mathrm{sb}}(E, n, N)/\lambda_1(S)$. Because $Y$ is invertible and $z \neq 0$, some column $Y_j$ satisfies $z Y_j \neq 0$. The vector $z Y_j$ lies in $\Lambda_T$, so its length is at least $\lambda_1(T)$; on the other hand, at each infinite place $\tau$, the matrix $k_\tau$ of $z$ has operator norm at most $|n'|\,|n|\,\|z\|$, so $|z Y_j| \le |n'|\,|n|\,\|z\| \cdot C_{\mathrm{sb}}(E, n, N)/\lambda_1(S)$. Rearranging gives $\|z\| \ge \lambda_1(S)\lambda_1(T)/(C_{\mathrm{sb}}(E, n, N)|n'||n|)$.
+\end{proof}
+
+\begin{theorem}[Sparse theta approximation]\label{thm:sparse-theta}
+Let $S, T$ be Hermitian spaces of nonempty ranks $|n|, |n'|$ and signatures $s, s'$, let $a, b$ be automorphic characters of $[U(1)]$ with weights $\gamma, \gamma'$, let $\mathfrak{m}$ be a modulus, and let $g \in G_s$, $h \in G_{s'}$. Suppose $c \in E^\times$ satisfies $c \alpha_0 z \in \widehat{\mathcal{O}}_E$ whenever $z \in \widehat{\mathcal{O}}_E$ vanishes modulo $\mathfrak{m}$, and suppose $m > 0$ satisfies
+\[
+m\,|\Phi_w(c)| \le \sqrt{2\pi \im(\Phi_w(j_0))}\,\lambda_1\bigl(\operatorname{Hom}(S \cdot g,\, T \cdot h)\bigr)
+\qquad (\forall w \in \Phi).
+\]
+Let $q > f |n'| |n|$ be an integer, and let $Q$ be a polynomial homogeneous of degree $d$ under real scalings with Fock vector $v = v_Q$. Then there exists a finite datum $\Psi : M_{n' \times n}(R_{\mathfrak{m}}) \to \C$ such that for all $u \in G_{\infty, s}$ and $u' \in G_{\infty, s'}$,
+\begin{multline*}
+\bigl|\theta_{S, T}^{a, b}[\Psi, Q]\bigl(g(u, 1),\, h(u', 1)\bigr) - \langle v,\, \omega^{\mathrm{real}}_{\gamma, \gamma'}(u, u') v \rangle\bigr| \\
+  \le \|u'\|^{3q}\,\left(\frac{100(d + 2q)}{m^2}\right)^q\,|\langle v, v \rangle|\,\|u\|^{3q}.
+\end{multline*}
+\end{theorem}
+
+\begin{proof}
+Define $\Psi$ to be the average over $t \in M_{n \times n'}(R_{\mathfrak{m}})$ of $\overline{\theta_{S, T}^{a, b}[\psi_t, Q](g, h)}\,\psi_t$, where $\psi_t(y) = \psi_0(\operatorname{tr}(y t))$. By linearity in the datum and cancellation of the unit-modulus character phases of $a, b$ at $(g, h)$, the kernel $\theta_{S,T}^{a,b}[\Psi, Q](g(u,1), h(u',1))$ equals the average over $t$ of $\theta(\omega(p)(w \otimes \psi_t \otimes \mathrm{vac}))\,\overline{\theta(\omega(p)(v \otimes \psi_t \otimes \mathrm{vac}))}$, where $p = \mathrm{hom}(g, h)$ and $w = \omega^{\mathrm{real}}_{\gamma, \gamma'}(u, u') v$. Expanding the product of theta functionals as a sum over rational vectors $y \in \operatorname{Hom}(S, T)(E)$ and averaging the Heisenberg pairing over $t$ (orthogonality of characters on $M_{n' \times n}(R_{\mathfrak{m}})$) leaves only those $y$ whose finite coordinate $\alpha_0^{-1} x_f$ (with $x = \operatorname{vec}_{p}(y)$) is integral and vanishes modulo $\mathfrak{m}$, each contributing $\langle v, \varrho(\xi(y)) w \rangle\,\chi_{\mathrm{phase}}(y)$ with $|\chi_{\mathrm{phase}}(y)| = 1$ and $\xi(y)$ the Fock coordinates of $x_\infty$.
+
+The $y = 0$ term equals $\langle v, w \rangle = \langle v, \omega^{\mathrm{real}}_{\gamma,\gamma'}(u, u') v \rangle$. Every nonzero surviving $y$ has $c y \in \Lambda_{\operatorname{Hom}(S \cdot g, T \cdot h)}$ by the hypothesis on $c$, so the set $L$ of nonzero surviving $y$ satisfies $|\xi(y)|_2 \ge m$ and $|\xi(y) - \xi(y')|_2 \ge m$ for distinct $y, y' \in L$ (from $m|\Phi_w(c)| \le \sqrt{2\pi\im(\Phi_w(j_0))}\lambda_1$). Because $2q \ge 2 f |n'||n| + 2$, the Euclidean sphere-packing bound gives $\sum_{y \in L} |\xi(y)|_2^{-2q} \le (5/m)^{2q}$. For each $y \in L$, applying Theorem~\ref{thm:fock-heisenberg-decay} with $\sigma = \operatorname{hom}_\infty(u, u')$ (which satisfies $\|\sigma\|_{\mathrm{op}} \le \|u\|\,\|u'\|$), $A = d + f|n'||n| \le d + q$, and exponent $q$ bounds the term of $y$ by
+\[
+(\|u\|\,\|u'\|)^{f|n'||n| + 2q}\,|\langle v, v \rangle|\,\bigl(4(d + 2q)\bigr)^q\,|\xi(y)|_2^{-2q}.
+\]
+Summing over $y \in L$ and using $f|n'||n| \le q$ and $4 \cdot 5^2 = 100$ yields the stated error bound.
+\end{proof}
+
+We now turn to the archimedean discrete-series estimates and the circle-of-peaks isolation inequality. For a weight $u : \Phi \to (n \to \Z)$ on a Hermitian space of signature $s$, write $m_u(h) = \prod_{\tau \in \Phi} m_{u_\tau}(h_\tau)$ for the basic holomorphic minor-quotient function on $G_{\infty, s}$ \cite{PaperII}.
+
+\begin{proposition}[Large-gap discrete-series integrals]\label{prop:hol-minors-int}
+Let $1 \le |n| \le t$, let $o : n \to \Z$ be a positive-first ordering for $s$, and let $u, u' : \Phi \to (n \to \Z)$ be $K$-dominant weights for $o$ with holomorphic gap at least $300 n_*$ ($n_* = 2 f t^3$) at every $\tau \in \Phi$, such that $|u(\tau, i)| \le 5b$ for all $\tau, i$.
+\begin{enumerate}[label=(\alph*)]
+\item For every $h \in G_{\infty, s}$,
+\[
+|m_{u'}(h)|\,\|h\|^{6 n_*} \le 2^{6 n_*} \prod_{\tau \in \Phi} \left(\frac{2}{\|h_\tau\|_{\mathrm{op}}}\right)^{10 |n|^3}.
+\]
+\item The $L^2$-norm satisfies $I(u) = \int_{G_{\infty, s}} |m_u(h)|^2\,dh > 0$, the function $h \mapsto |m_{u'}(h)|\,\|h\|^{6 n_*}$ is integrable on $G_{\infty, s}$, and
+\[
+\int_{G_{\infty, s}} |m_{u'}(h)|\,\|h\|^{6 n_*}\,dh \le b^{n_*}\,I(u).
+\]
+\item In particular, $m_u$ is integrable on $G_{\infty, s}$, and if $A : G_{\infty, s} \to \C$ is continuous with $|A(h)| \le C \|h\|^{6 n_*}$, then $A m_{u'}$ is integrable with $\bigl|\int_{G_{\infty, s}} A(h) m_{u'}(h)\,dh\bigr| \le C b^{n_*}\,I(u)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) At each $\tau \in \Phi$, since $2 |n|^3 \le n_*$ implies $500 |n|^3 + 8 n_* + |n| + 1 < 300 n_*$, the doubled Harish-Chandra parameter $\ell_\tau = 2 u'_\tau + 2\rho(-o)$ has large gap $8 n_*$ and discrete-series matrix coefficient equal to $m_{u'_\tau}$ \cite{PaperII}. Pick $a \in \Phi$ attaining $\|h\| = \|h_a\|_{\mathrm{op}}$. Applying the matrix-coefficient decay bound at each $\tau$ with exponent $10 |n|^3 + 6 n_* \delta_{\tau, a}$ gives
+\[
+|m_{u'}(h)|\,\|h\|^{6 n_*}
+  \le \left(\prod_{\tau \in \Phi} \left(\frac{2}{\|h_\tau\|_{\mathrm{op}}}\right)^{10 |n|^3}\right)
+      \left(\frac{2}{\|h_a\|_{\mathrm{op}}}\,\|h_a\|_{\mathrm{op}}\right)^{6 n_*},
+\]
+which cancels $\|h_a\|_{\mathrm{op}}^{6 n_*}$ and yields (a).
+
+(b) For $\ell_\tau = 2 u_\tau + 2\rho(-o)$, orthogonality of discrete-series matrix coefficients gives $I(u) = \prod_{\tau \in \Phi} \deg(\ell_\tau)^{-1} > 0$, where $\deg(\ell_\tau) > 0$ is the formal degree. Since $10|n|^3 > 8|n|^2$ and $|\ell_\tau(i)| \le L = 2\lfloor 5b \rfloor + |n| \le 10b + t$, the tail bound of \cite{PaperII} gives
+\[
+\int_{U(\operatorname{diag}(s))} \deg(\ell_\tau)\left(\frac{2}{\|g\|_{\mathrm{op}}}\right)^{10 |n|^3}\,dg
+  \le 8\bigl(2000(|n| + L + 1)^6\bigr)^{2 |n|^2} 2^{10 |n|^3}
+  \le 2^{13 t^3} b^{14 t^2}
+\]
+(using $2000(|n| + L + 1)^6 \le b^7$ and $8 \cdot 2^{10|n|^3} \le 2^{13 t^3}$). Multiplying (a) by $I(u) \prod_\tau \deg(\ell_\tau) = 1$, integrating over $G_{\infty, s}$ via Fubini's theorem, and using $2^{6 n_*} (2^{13 t^3} b^{14 t^2})^f = (2^{25})^{f t^3} b^{14 f t^2} \le b^{f t^3} b^{f t^3} = b^{n_*}$ (since $b \ge 2^{25}$ and $t \ge 14$) proves (b).
+
+(c) Follows immediately from (b) and $\|h\| \ge 1$.
+\end{proof}
+
+\begin{theorem}[Circle-of-peaks isolation estimate]\label{thm:isolation-estimate}
+Under the hypotheses of Proposition~\ref{prop:hol-minors-int}, let $F : G_s \to \C$ be continuous and adelically holomorphic of weight $u$ for $o$, with a peak $z \in G_s$ (meaning $F$ is bounded and $|F(z)| > \frac{1}{2}\|F\|_\infty$, so $|F(x)| \le 2|F(z)|$ for all $x$), and let $K_0 : G_{\infty, s} \to \C$ be bounded. Suppose that for every peak $x \in G_s$ of $F$, there exists a function $K : G_{\infty, s} \to \C$ holomorphic of weight $u - u'$ for $o$ such that
+\[
+|K(h) - K_0(h)| \le \delta\,\|h\|^{6 n_*} \quad (\forall h \in G_{\infty, s})
+\qquad \text{and} \qquad
+\int_{G_{\infty, s}} \overline{F(x(h,1))}\,K(h)\,m_{u'}(h)\,dh = 0.
+\]
+Then $|K_0(1)| \le (4 b^{n_*} + 1)\,\delta$.
+\end{theorem}
+
+\begin{proof}
+For $\theta \in \R/\Z$, let $\operatorname{rot}(\theta) \in G_{\infty, s}$ be the diagonal torus element with $(i,i)$-entry $e^{2\pi i \theta o(i)}$ at every infinite place $\tau$. By weight-$u$ holomorphy of $F$, we have $F(z(\operatorname{rot}(\theta), 1)) = \chi_u(\theta)\,F(z)$ where $\chi_u(\theta) = \prod_{\tau, i} e^{2\pi i \theta o(i) u(\tau, i)}$ has modulus $1$, so every $z(\operatorname{rot}(\theta), 1)$ is also a peak of $F$. For each $\theta \in \R/\Z$, choose a function $K_\theta$ satisfying the hypothesis at $x = z(\operatorname{rot}(\theta), 1)$, and put
+\[
+W_\theta(h) = \overline{F\bigl(z(\operatorname{rot}(\theta) h, 1)\bigr)\,\chi_u(\theta)^{-1}}.
+\]
+Then $|W_\theta(h)| \le 2|F(z)|$, $\int_{G_{\infty, s}} W_\theta(h) K_\theta(h) m_{u'}(h)\,dh = 0$, and by the holomorphic circle-mean identity \cite{PaperII}, $\int_{\R/\Z} W_\theta(h)\,d\theta = \overline{m_u(h) F(z)}$ for every $h \in G_{\infty, s}$.
+
+Because $|K_0(h)| \le C$ and $|K_0(h) - K_\theta(h)| \le \delta \|h\|^{6 n_*}$, we have $|K_0^{\mathrm{ref}}(h) - K_\theta(h)| \le 2\delta \|h\|^{6 n_*}$ where $K_0^{\mathrm{ref}} = K_{\theta = 0}$. By Proposition~\ref{prop:hol-minors-int}(c), $K_0^{\mathrm{ref}} m_{u'}$ is integrable, so $(h, \theta) \mapsto K_0^{\mathrm{ref}}(h) m_{u'}(h) W_\theta(h)$ is jointly integrable on $G_{\infty, s} \times (\R/\Z)$. For each $\theta$, subtracting the vanishing integral $\int W_\theta K_\theta m_{u'} = 0$ and applying Proposition~\ref{prop:hol-minors-int}(c) to $W_\theta (K_0^{\mathrm{ref}} - K_\theta)$ yields
+\[
+\left|\int_{G_{\infty, s}} K_0^{\mathrm{ref}}(h)\,m_{u'}(h)\,W_\theta(h)\,dh\right|
+  \le 2\delta\,(2|F(z)|)\,b^{n_*}\,I(u) = 4\delta\,|F(z)|\,b^{n_*}\,I(u).
+\]
+Integrating over $\theta \in \R/\Z$ and swapping the integrals by Fubini's theorem gives
+\[
+\left|\int_{G_{\infty, s}} K_0^{\mathrm{ref}}(h)\,m_{u'}(h)\,\overline{m_u(h) F(z)}\,dh\right|
+  \le 4\delta\,|F(z)|\,b^{n_*}\,I(u).
+\]
+Since $K_0^{\mathrm{ref}} m_{u'}$ is holomorphic of weight $(u - u') + u' = u$ with value $K_0^{\mathrm{ref}}(1)$ at $1$, the reproducing formula for holomorphic functions of weight $u$ \cite{PaperII} evaluates the left-hand side as $I(u)\,|K_0^{\mathrm{ref}}(1)|\,|F(z)|$. Dividing by $I(u)|F(z)| > 0$ gives $|K_0^{\mathrm{ref}}(1)| \le 4\delta b^{n_*}$, and combining with $|K_0^{\mathrm{ref}}(1) - K_0(1)| \le \delta$ yields $|K_0(1)| \le (4 b^{n_*} + 1)\delta$.
+\end{proof}
+
+\subsection{Products span}\label{subsec:products-span}
+
+We combine the sparse theta estimate of Theorem~\ref{thm:sparse-theta} with the circle-of-peaks isolation estimate of Theorem~\ref{thm:isolation-estimate} to prove that products of the choice functions $\mathsf{F}_i$ with theta kernels of $(W_j, V^\circ)$ separate all good forms on $W_j$.
+
+For $1 \le j \le m$, write $\mathcal{C}^\circ$ for the finite set of classes of $U(V^\circ)$ at principal level $\varpi^2$, and for a map $\zeta : \mathcal{C}^\circ \to \mathcal{W}_{V^\circ}(\mu^-)$ define the \emph{theta kernel pairing} on $U(W_j)(\mathbb{A}_E)$ by
+\[
+\langle \zeta,\, \theta^\circ(g, \cdot) \rangle
+  = \sum_{c \in \mathcal{C}^\circ}
+    \theta_{W_j, V^\circ}^{\chi_{W_j}, \upsilon^{m/2 - j}}\bigl[\mathbf{1}_{\iota_{W_j}},\, \operatorname{letter}_-(\overline{\zeta(c)})\bigr](g, c),
+\]
+where the datum is modulo $\mathfrak{m}_2 = (\varpi^2)$ and $\iota_{W_j} : W_j \hookrightarrow V^\circ$ is the inclusion of the first $r$ coordinates.
+
+\begin{lemma}[Sparse sums at scale $b$, carrier peak, and choice-function representation]\label{lem:span-steps-1-3}
+Fix $1 \le j \le m$, and set $S = E^{2m,m}$ and $\widetilde W_j = W_j \oplus I_j^- \oplus I_{3m-j}$.
+\begin{enumerate}[label=(\alph*)]
+\item Let $V, V'$ be Hermitian spaces of ranks at most $t$, $\chi, \chi'$ automorphic characters of weights $\gamma, e$, and $Q$ homogeneous of degree $d \le b^{3/2}$. If $g \in U(V)(\mathbb{A}_E)$ and $g' \in U(V')(\mathbb{A}_E)$ satisfy $\lambda_1(V \cdot g)\,\lambda_1(V' \cdot g') \ge b^{-13}$, then there exists a datum $\Psi$ modulo $\varpi^2$ such that for all real points $h, h'$,
+\[
+\bigl|\theta_{V, V'}^{\chi, \chi'}[\Psi, Q]\bigl(g(h,1), g'(h',1)\bigr) - c_Q(h, h')\bigr|
+  \le b^{-20 n_*}\bigl(\|h\|\,\|h'\|\bigr)^{6 n_*}\,|c_Q(1, 1)|,
+\]
+where $c_Q(h, h') = \langle v_Q, \omega^{\mathrm{real}}_{\gamma, e}(h, h') v_Q \rangle$.
+\item Let $u_1 = (-\Delta'; 6m+1)$, $u_2 = (\Delta'; |\mathcal{D}_j(\tau)| + r + 2m)$, and $u_3 = (0; |\mathcal{D}_j(\tau)| + \operatorname{rk} V''_j + 2m)$ on $S$ (writing $(a; b)$ for entry $a$ on $+1$ and $b$ on $-1$). For the padded minor product $P = P_{\mathrm{pad}}$ on $(S, \widetilde W_j)$ and characters of weights $(\gamma, m - |\mathcal{D}_j(\tau)|)$:
+\begin{enumerate}[label=(\roman*)]
+\item $P$ is homogeneous of degree at most $b^{3/2}$, $c_P(1, 1) \neq 0$, $c_P$ is bounded on $U(S)_\infty \times U(\widetilde W_j)_\infty$, and $c_P(h, 1) = c_P(1, 1)\,m_{u_2}(h)\,\overline{m_{u_3}(h)}$;
+\item $u_1$ and $u_3$ are $K$-dominant with holomorphic gap $\ge 300 n_*$, and $|u_3(\tau, i)| \le 5b$;
+\item the carrier form $\varphi^\circ$ has a peak $g_1 \in U(S)(\mathbb{A}_E)$ satisfying $\lambda_1(S \cdot g_1) \ge (5 b^{3/2})^{-1/2}$;
+\item for every $g_1 \in U(S)(\mathbb{A}_E)$ and every datum $\Psi$ modulo $\varpi^2$, there exist scalars $(c_i)_{i \in \mathcal{I}_j}$ such that for all $g \in U(W_j)(\mathbb{A}_E)$,
+\[
+\sum_{i \in \mathcal{I}_j} c_i\,\mathsf{F}_i(g)
+  = \int_{U(S)_\infty} \varphi^\circ\bigl(g_1(h, 1)\bigr)\,
+    \theta_{S, \widetilde W_j}^{\upsilon^m, \nu_{\mathrm{car},j}}[\Psi, P]\bigl(g_1(h, 1), (g, 1)\bigr)\,m_{u_1}(h)\,dh.
+\]
+\end{enumerate}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Set $c = q_1 / \varpi^2 \in E^\times$, where $q_1 \in \Z_{>0}$ satisfies $q_1 \alpha_0 \in \widehat{\mathcal{O}}_E$. Then $c \alpha_0 z \in \widehat{\mathcal{O}}_E$ whenever $z \in (\varpi^2)\widehat{\mathcal{O}}_E$, and $|\Phi_w(c)| = q_1 / M$ for every $w \in \Phi$. By Lemma~\ref{lem:hom-first-min} with the conductor $N \in \mathfrak{d}_{E/\Q}$ and $\lambda_1(V \cdot g)\lambda_1(V' \cdot g') \ge b^{-13}$, we obtain $\lambda_1(\operatorname{Hom}(V \cdot g, V' \cdot g')) \ge b^{-13} / (6 N (ft)^2 t^2)$, whence $b^6 |\Phi_w(c)| \le \sqrt{2\pi\im(\Phi_w(j_0))}\,\lambda_1(\operatorname{Hom}(V \cdot g, V' \cdot g'))$ by the scale inequalities \cite{PaperI}. Taking $m = b^6$ and $q = 2 n_* > f t^2 \ge f |n'||n|$ in Theorem~\ref{thm:sparse-theta}, and using $100(d + 4 n_*) / b^{12} \le b^{-10}$ (since $d \le b^{3/2}$), yields $(100(d+4n_*)/b^{12})^{2 n_*} \le b^{-20 n_*}$, proving (a).
+
+(b) For (i), the row maps $\iota_-$ and $\iota_{+,h}$ of $P_{\mathrm{pad}}$ are injective and match the signs of $S$, so $P_{\mathrm{pad}}$ is supported on variables of product sign $+1$, has $v_P \neq 0$, and has degree $\sum_\tau \bigl(2m \sum_h k^+(\tau,h) + m(|\mathcal{D}_j(\tau)| + \operatorname{rk} V''_j + m)\bigr) \le f \cdot 2m \cdot 5b \le b^{3/2}$ by Lemma~\ref{lem:weights-and-gaps}(a). Unitarity of the Fock representation bounds $|c_P(h, h')| \le \|v_P\|^2$ and gives $c_P(1, 1) = \|v_P\|^2 \neq 0$. Each minor of $P_{\mathrm{pad}}$ uses all columns of one sign, so linear substitution scales it by the corresponding principal minors, yielding the factorization $c_P(h, 1) = c_P(1, 1)\,m_{u_2}(h)\,\overline{m_{u_3}(h)}$.
+
+For (ii), $u_1$ and $u_3$ are constant on each sign block, hence $K$-dominant; their gaps are $\Delta' + 6m + 1 \ge 300 n_*$ and $|\mathcal{D}_j(\tau)| + \operatorname{rk} V''_j + 2m \ge 300 n_*$, and $|u_3(\tau, i)| \le 5b$ by Lemma~\ref{lem:weights-and-gaps}(a).
+
+For (iii), by Lemma~\ref{lem:carrier-properties} $\varphi^\circ$ is nonzero, rapidly decreasing of every level, and adelically holomorphic of weight $(0; 3m)$ (gap $\ge 1$, entries $\le 5b$). Hence it attains a peak $g_1$ \cite{PaperII}, and the peak-away-from-cusp bound at level $\sqrt{-d}$ (whose norm is $\sqrt{d} \le \sqrt{b}$) yields $\lambda_1(S \cdot g_1) \ge (5 b \sqrt{b})^{-1/2}$.
+
+For (iv), since $2 \operatorname{rk} S = 6m < 6m + 1 = \operatorname{rk} W^\flat$, the reproducing formula for theta kernels on $(S, W^\flat)$ \cite{PaperII} produces scalars $c(r)$ indexed by row choices $r = ([h^\flat], \rho)$ such that for every rapidly decreasing function $\psi$ of level $\varpi^2$ on $U(S)(\mathbb{A}_E)$,
+\[
+\int_{U(S)_\infty} \psi\bigl(g_1(h, 1)\bigr)\,m_{u_1}(h)\,dh
+  = \sum_{r} c(r) \int_{[U(S)]} \psi(x)\,\theta_{S, W^\flat}^{\upsilon^m, 1}\bigl[\mathbf{1}_{\iota_S}, P^\flat_r\bigr](x, h^\flat)\,dx.
+\]
+Apply this to $\psi = \varphi^\circ \cdot \theta_{S, \widetilde W_j}^{\upsilon^m, \nu_{\mathrm{car},j}}[\Psi, P](\cdot, (g, 1))$ (which is rapidly decreasing of level $\varpi^2$). By Fourier expansion on the finite abelian group $M_{(r+9m+1)\times 3m}(R_{\mathfrak{m}_2})$, the product datum $\Psi \otimes \mathbf{1}_{\iota_S}$ is a linear combination $\sum_\Lambda f(\Lambda)\,\psi_\Lambda$. Multiplying the two theta kernels into a single kernel on $(S, \widetilde W_j \oplus W^\flat)$ and expanding by linearity gives $\sum_{(\Lambda, r)} c(r) f(\Lambda)\,\mathsf{F}_{(\Lambda, r)}(g)$.
+\end{proof}
+
+\begin{theorem}[Sparse theta approximation by choice functions]\label{thm:onelift-span-full}
+Fix $1 \le j \le m$ and set $n_* = 2 f t^3$. There exist a bounded function $F_0 : U(W_j)_\infty \to \C$ with $F_0(1) \neq 0$ and a constant $C > 0$ with $|F_0(h)| \le C$ for all $h$, such that for every adelic point $g \in U(W_j)(\mathbb{A}_E)$ with $\lambda_1(W_j \cdot g) \ge (5 b^{24})^{-1/2}$, some linear combination $\sum_{i \in \mathcal{I}_j} c_i\,\mathsf{F}_i$ satisfies
+\[
+\left|\sum_{i \in \mathcal{I}_j} c_i\,\mathsf{F}_i\bigl(g(h, 1)\bigr) - F_0(h)\right|
+  \le 2 b^{-19 n_*}\,|F_0(1)|\,\|h\|^{6 n_*}
+\qquad (\forall h \in U(W_j)_\infty).
+\]
+\end{theorem}
+
+\begin{proof}
+Take the peak $g_1 \in U(S)(\mathbb{A}_E)$ of $\varphi^\circ$ from Lemma~\ref{lem:span-steps-1-3}(b)(iii), and define
+\[
+F_0(h) = \int_{U(S)_\infty} \varphi^\circ\bigl(g_1(h', 1)\bigr)\,c_P\bigl(h', (h, 1)\bigr)\,m_{u_1}(h')\,dh'.
+\]
+Let $J = I(u_3) = \int_{U(S)_\infty} |m_{u_3}(h')|^2\,dh' > 0$ (Proposition~\ref{prop:hol-minors-int}(b)). Since $|c_P| \le B$ and $|\varphi^\circ(g_1(h',1))| \le 2|\varphi^\circ(g_1)|$, Proposition~\ref{prop:hol-minors-int}(c) shows that $F_0$ is well defined and bounded by $2|\varphi^\circ(g_1)| B b^{n_*} J$. At $h = 1$, substituting $c_P(h', 1) = c_P(1, 1) m_{u_2}(h') \overline{m_{u_3}(h')}$ and observing that $(0; 3m) + u_1 + u_2 = u_3$ (as $3m + (6m+1) + (|\mathcal{D}_j(\tau)| + r + 2m) = |\mathcal{D}_j(\tau)| + \operatorname{rk} V''_j + 2m$) shows that $h' \mapsto \varphi^\circ(g_1(h', 1)) m_{u_1}(h') c_P(1, 1) m_{u_2}(h')$ is holomorphic of weight $u_3$. By the holomorphic reproducing formula \cite{PaperII},
+\[
+F_0(1) = J\,\varphi^\circ(g_1)\,c_P(1, 1) \neq 0.
+\]
+Now let $g \in U(W_j)(\mathbb{A}_E)$ satisfy $\lambda_1(W_j \cdot g) \ge (5 b^{24})^{-1/2}$. Extending $g$ by $1$ on the definite padding $I_j^- \oplus I_{3m-j}$ (which has first minimum $1$) does not lower the first minimum, so $\lambda_1(S \cdot g_1)\,\lambda_1(\widetilde W_j \cdot (g, 1)) \ge (5 b^{3/2})^{-1/2} (5 b^{24})^{-1/2} \ge b^{-13}$. Lemma~\ref{lem:span-steps-1-3}(a) produces a datum $\Psi$ modulo $\varpi^2$ whose kernel $\theta[\Psi, P]$ approximates $c_P$ within $b^{-20 n_*} (\|h'\| \|h\|)^{6 n_*} |c_P(1, 1)|$ (noting $\|(h, 1)\| \le \|h\|$). Taking $(c_i)$ from Lemma~\ref{lem:span-steps-1-3}(b)(iv) for this $\Psi$ and bounding the integral of the difference via Proposition~\ref{prop:hol-minors-int}(c) gives
+\begin{align*}
+\left|\sum_{i \in \mathcal{I}_j} c_i\,\mathsf{F}_i\bigl(g(h, 1)\bigr) - F_0(h)\right|
+  &\le 2|\varphi^\circ(g_1)| \cdot b^{-20 n_*} \|h\|^{6 n_*} |c_P(1, 1)| \cdot b^{n_*} J \\
+  &= 2 b^{-19 n_*}\,|F_0(1)|\,\|h\|^{6 n_*}. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{theorem}[Products span]\label{thm:products-span}
+Fix $1 \le j \le m$, and let $F$ be a good form on $W_j$ such that
+\[
+\int_{[U(W_j)]} F(g)\,\mathsf{F}_i(g)\,\langle \zeta,\, \theta^\circ(g, \cdot) \rangle\,dg = 0
+\]
+for every choice $i \in \mathcal{I}_j$ and every $\zeta : \mathcal{C}^\circ \to \mathcal{W}_{V^\circ}(\mu^-)$. Then $F = 0$.
+\end{theorem}
+
+\begin{proof}
+First we check that $\bar F$ is adelically holomorphic of weight $u_j$ for $o_j$: because the untwisted single lift $L : \mathcal{A}_{\mathrm{pr}}(W_j) \to \mathcal{A}(V_j)$ is injective, $L^* L$ is surjective in finite dimension, so $F = L^* L y = \mathcal{D}_O(L y)$ is a finite linear combination of conjugate theta kernels whose Fock vectors lie in the holomorphic data of weight $u_j$ for $o_j$; hence $\bar F$ is adelically holomorphic of weight $u_j$.
+
+Second, we show that for every linear combination $\mathsf{F} = \sum_i c_i \mathsf{F}_i$ and every $g \in U(W_j)(\mathbb{A}_E)$,
+\begin{equation}\label{eq:span-real-vanish}
+\int_{U(W_j)_\infty} F\bigl(g(h, 1)\bigr)\,\mathsf{F}\bigl(g(h, 1)\bigr)\,m_{u_j^\circ}(h)\,dh = 0.
+\end{equation}
+Since $2 \operatorname{rk} W_j = 2r < t - 9m - 1 = \operatorname{rk} V^\circ$, the reproducing formula on $(W_j, V^\circ)$ \cite{PaperII} expresses the left-hand side of \eqref{eq:span-real-vanish} (applied to $F \mathsf{F}$, which is rapidly decreasing of level $\varpi^2$ by Proposition~\ref{prop:third-ex-theta}(b)) as a finite linear combination of global integrals $\int_{[U(W_j)]} F(x) \mathsf{F}(x) \theta_{W_j, V^\circ}[\mathbf{1}_{\iota_{W_j}}, Q_k](x, c)\,dx$, where $Q_k$ runs over the basis letter polynomials of weight $\mu^-$. Choosing $v \in \mathcal{W}_{V^\circ}(\mu^-)$ with $\operatorname{letter}_-(v) = Q_k$ and taking $\zeta$ supported at $c$ with value $\bar v$ identifies each global integral with $\sum_i c_i \int_{[U(W_j)]} F(x)\mathsf{F}_i(x)\langle \zeta, \theta^\circ(x, \cdot)\rangle\,dx = 0$, proving \eqref{eq:span-real-vanish}.
+
+Now suppose for contradiction that $F \neq 0$. Because $\bar F$ is rapidly decreasing of level $M\sqrt{-d}$ and adelically holomorphic of weight $u_j$ (which has gap $\ge 300 n_* \ge 1$ and entries $\le 5b$ by Lemma~\ref{lem:weights-and-gaps}(d)), $\bar F$ attains a peak $z \in U(W_j)(\mathbb{A}_E)$, and every peak $x$ of $\bar F$ satisfies $\lambda_1(W_j \cdot x) \ge (5 b^{24})^{-1/2}$ \cite{PaperII}. At every peak $x$ of $\bar F$, Theorem~\ref{thm:onelift-span-full} supplies a combination $K(h) = \sum_i c_i \mathsf{F}_i(x(h,1))$ which is holomorphic of weight $u_j - u_j^\circ$ (Proposition~\ref{prop:third-ex-theta}(b)), satisfies $|K(h) - F_0(h)| \le 2 b^{-19 n_*} |F_0(1)|\,\|h\|^{6 n_*}$, and satisfies $\int_{U(W_j)_\infty} \overline{\overline{F}(x(h,1))}\,K(h)\,m_{u_j^\circ}(h)\,dh = 0$ by \eqref{eq:span-real-vanish}. Applying Theorem~\ref{thm:isolation-estimate} to $\bar F$ with $K_0 = F_0$ and $\delta = 2 b^{-19 n_*} |F_0(1)|$ yields
+\[
+|F_0(1)| \le (4 b^{n_*} + 1) \cdot 2 b^{-19 n_*}\,|F_0(1)|.
+\]
+Since $b > 10$ and $n_* \ge 1$, putting $B = b^{n_*} > 10$ gives $2(4B + 1) < B^2 \le B^{19}$, so $(4 b^{n_*} + 1) \cdot 2 b^{-19 n_*} < 1$, forcing $F_0(1) = 0$ and contradicting Theorem~\ref{thm:onelift-span-full}. Thus $F = 0$.
+\end{proof}
+
+\subsection{Gluing maps, the seesaw identity, and injectivity}\label{subsec:gluing-maps-full}
+
+We now assemble the first factors and glued lattices into the gluing map $\operatorname{glue}_\vartheta$ and the twist-independent period lift $\Theta^\circ$, establishing all properties required for the comparison operator in Section~\ref{sec:oneliftinputs}.
+
+Fix $1 \le j \le m$. Let $\mathcal{A}^\oplus_j = \ell^2(\mathcal{I}_j \times \mathcal{C}^\circ;\, \mathcal{W}_{V^\circ}(\mu^-))$ be the Hilbert space of tuples $\zeta = (\zeta_{i, c})$ of forms on $V^\circ$ at principal level $\varpi^2$ (whose stabilizers are all trivial), equipped with the Weyl inner product at each class. For a prime $\ell$ with $\ell$-adic embedding $\iota_\ell : \C \hookrightarrow \C_\ell$, call $\zeta \in \mathcal{A}^\oplus_j$ \emph{integral at $\iota_\ell$} if $\operatorname{gauge}_{\ell, \mathrm{conj}}(c, \overline{\zeta_{i, c}}) \le 1$ for all $(i, c) \in \mathcal{I}_j \times \mathcal{C}^\circ$; for $\sigma \in \operatorname{Aut}(\C)$, put $\|\zeta\|_\sigma^2 = \sum_{i, c} \|\sigma(\zeta_{i, c})\|_{\mathrm{W}}^2$.
+
+For any twist $\vartheta$, let $\mathcal{V}_{j,\vartheta}$ be the divided splitting of the $j$-th descent pair $O_{j,\vartheta}$ as $V_j = V''_j \oplus V^\circ$ (keeping the indices of $W_j$ first in $V''_j$, and fixing an arbitrary embedding $e_{\mathrm{div}} : S \hookrightarrow V''_j$ independent of $\vartheta$). Both column-height conditions of Definition~\ref{def:divided-glued}(a) hold because $k^+(\tau, h) = 0$ for $h \ge \operatorname{rk} V''_j$ and $k^-(\tau, h) = 0$ for $h \ge \operatorname{rk} V^\circ$; set $l_1 = e_{\mathrm{den}}(\mathcal{V}_{j,1})$ (independent of $\vartheta$). For each choice $i = (\Lambda, [h^\flat], \rho) \in \mathcal{I}_j$, let $J_{\vartheta, \Lambda} = K_{w_\Lambda} \le K_0(V''_j)$ be the row-fixing level of $w_\Lambda = \binom{\Lambda}{\varpi_2 1}$ (every stabilizer of $J_{\vartheta, \Lambda}$ is trivial by Lemma~\ref{lem:exists-glued}(c)), and fix once for all (at $\vartheta = 1$, using Lemma~\ref{lem:exists-glued}(d)) a divided lattice $L_i = (\gamma_i)$ glued for $\Lambda$. Since the gluing conditions depend only on the chosen places, $L_i$ is glued for $\Lambda$ at every twist $\vartheta$ and its Weil scalar $c_{L_i}$ is independent of $\vartheta$.
+
+Let $c'' \in \C^\times$ be the constant of Proposition~\ref{prop:onelift-firstfactors-full}, $\varphi''_{\vartheta, i}(h) = \overline{c'' \Upsilon_{\vartheta, j, i}(h)}$ the first factors, and
+\[
+\Xi_{\vartheta, i}(g) = \mathcal{K}_{O_{j,\vartheta}, \nu'', w_\Lambda, e_W}\bigl(\overline{\varphi''_{\vartheta, i}}\bigr)(g)
+  = c''\,\mathcal{L}_{\vartheta, j, i}(g)
+\]
+(the equality holds by Proposition~\ref{prop:third-ex-theta}(a) with $w = w_\Lambda$ and $u = (1, 0)$). By Theorem~\ref{thm:onelift-3ex-full}(c), there exist $C_j \in \R_{\ge 0}$ and scalars $c'_\vartheta \in \C$ with $|c'_\vartheta|^2 = C_j / \Gamma_j(\vartheta)$ and
+\begin{equation}\label{eq:twist-factor-def}
+c'_\vartheta\,\Xi_{\vartheta, i}(g) = c''\,\mathsf{F}_i(g)
+  \qquad (\forall i \in \mathcal{I}_j,\; g \in U(W_j)(\mathbb{A}_E)).
+\end{equation}
+
+\begin{definition}[Gluing map and period lift]\label{def:glue-and-period}
+For each twist $\vartheta$, define the linear \emph{gluing map} $\operatorname{glue}_\vartheta : \mathcal{A}^\oplus_j \to \mathcal{A}(V_j)$ by
+\[
+\operatorname{glue}_\vartheta(\zeta)
+  = M^{l_1} \sum_{i \in \mathcal{I}_j} \sum_{c \in \mathcal{C}^\circ}
+    \mathcal{S}_{J_{\vartheta, \Lambda_i}}\!\left(h \mapsto P_{\mathcal{V}_{j,\vartheta}, L_i}\bigl(h, c;\, \varphi''_{\vartheta, i}(h), \zeta_{i, c}\bigr)\right),
+\]
+and define the \emph{period lift} $\Theta^\circ : \mathcal{A}_{\mathrm{good}}(W_j) \to \mathcal{A}^\oplus_j$ by
+\[
+\Theta^\circ = c'_1\,\operatorname{glue}_1^* \circ \Theta_{j, 1},
+\]
+where $\Theta_{j, \vartheta} : \mathcal{A}_{\mathrm{good}}(W_j) \to \mathcal{A}(V_j)$ is the $j$-th theta lift of good forms at twist $\vartheta$.
+\end{definition}
+
+\begin{theorem}[Properties of the gluing maps and the period lift]\label{thm:gluing-maps-main}
+Fix $1 \le j \le m$.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Integrality away from $Q$)} Let $\ell \nmid \operatorname{Nm}(Q)$ be a prime with embedding $\iota_\ell : \C \hookrightarrow \C_\ell$. If $\zeta \in \mathcal{A}^\oplus_j$ is integral at $\iota_\ell$, then $\operatorname{glue}_\vartheta(\zeta)$ is integral at $\iota_\ell$.
+\item \emph{(Archimedean norm bound at $\vartheta = 1$)} For every $\zeta \in \mathcal{A}^\oplus_j$ and every $\sigma \in \operatorname{Aut}(\C)$,
+\[
+\bigl\|\operatorname{glue}_1(\zeta)\bigr\|_\sigma^2
+  \le \exp\bigl(2 f m b \log^2 b\bigr)\,\|\zeta\|_\sigma^2.
+\]
+\item \emph{(Seesaw identity)} For every twist $\vartheta$,
+\[
+c'_\vartheta\,\operatorname{glue}_\vartheta^* \circ \Theta_{j, \vartheta} = \Theta^\circ,
+\]
+and for every $y \in \mathcal{A}_{\mathrm{good}}(W_j)$ and $\zeta \in \mathcal{A}^\oplus_j$,
+\[
+\langle \zeta,\, \Theta^\circ y \rangle
+  = \sum_{i \in \mathcal{I}_j} c^\circ_i \int_{[U(W_j)]} y(g)\,\mathsf{F}_i(g)\,\langle \zeta_i,\, \theta^\circ(g, \cdot) \rangle\,dg,
+\]
+where $c^\circ_i = M^{l_1} c_{L_i} |\Gamma_r| c'' \neq 0$ is independent of $\vartheta$.
+\item \emph{(Orthogonality to false lifts)} For every twist $\vartheta$ and every $y \in \mathcal{A}_{\mathrm{good}}(W_j)$, the glued form $\operatorname{glue}_\vartheta(\Theta^\circ y)$ is orthogonal to all false lifts on $V_j$ at every split place $w$ off the level.
+\item \emph{(Injectivity and nonvanishing)} The period lift $\Theta^\circ$ is injective, and $c'_\vartheta \neq 0$ for every twist $\vartheta$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Since every stabilizer of $J_{\vartheta, \Lambda_i}$ is trivial, $\operatorname{glue}_\vartheta(\zeta)$ is a finite sum of terms $M^{l_1}\,P_{\mathcal{V}_{j,\vartheta}, L_i}(h, c; \varphi''_{\vartheta,i}(h), \zeta_{i,c})$. By the ultrametric triangle inequality, it suffices to bound the $\ell$-adic gauge of each term. Using $M \in (\varpi)$, Proposition~\ref{prop:three-exchanges-detail}(b), Proposition~\ref{prop:onelift-firstfactors-full}(a), and the integrality of $\zeta$, each term has $\ell$-adic gauge at most
+\[
+|M|_\ell^{l_1} \cdot |M|_\ell^{-l_1}\,\operatorname{gauge}_\ell\bigl(h, \varphi''_{\vartheta, i}(h)\bigr)\,\operatorname{gauge}_{\ell, \mathrm{conj}}(c, \overline{\zeta_{i,c}}) \le 1.
+\]
+
+(b) At $\vartheta = 1$, for each $p = (i, c) \in \mathcal{I}_j \times \mathcal{C}^\circ$, $h \in G_{f, V''_j}$, and $g \in G_{f, V_j}$, the single-class form $P_{\mathcal{V}_{j,1}, L_i}(h, c; \varphi''_{1, i}(h), \zeta_p)$ evaluated at $g$ has squared Weyl norm under $\sigma$ at most
+\[
+n_{\mathrm{Aut}}^2\,\bigl\|\sigma(\varphi''_{1, i}(h))\bigr\|_{\mathrm{W}}^2\,\bigl\|\sigma(\zeta_p)\bigr\|_{\mathrm{W}}^2
+  \le n_{\mathrm{Aut}}^2\,\exp(f m b \log^2 b)\,\|\zeta\|_\sigma^2
+\]
+by multiplicativity of the Weyl norm under Cartan products and Proposition~\ref{prop:onelift-firstfactors-full}(b). Putting $S_0 = \exp(f m b \log^2 b)\,\|\zeta\|_\sigma^2$ and $N_{\mathrm{idx}} = |\mathcal{I}_j \times \mathcal{C}^\circ|$, and noting that every level $J_{1, \Lambda_i}$ and the level of $V_j$ at $\vartheta = 1$ contain the principal level $\varpi^2$ (hence have at most $e^b$ classes), summing over $p$ and over the classes of $J_{1, \Lambda_i}$ and $V_j$ gives
+\[
+\bigl\|\operatorname{glue}_1(\zeta)\bigr\|_\sigma^2
+  \le M^{2 l_1}\,e^b\,\bigl(N_{\mathrm{idx}}\,e^b\,n_{\mathrm{Aut}}\bigr)^2\,S_0.
+\]
+We bound $l_1 \le f\cdot 3m(b_0 + w_{\mathrm{off}} + \Delta + m\Delta) + f t^2 \Delta$, $|R_{\mathfrak{m}_2}| \le M^{4f}$, and $N_{\mathrm{idx}} \le |R_{\mathfrak{m}_2}|^{3m \operatorname{rk} V''_j} \cdot e^b \cdot (6m+1)^{2 f m \Delta'} \cdot e^b$. Taking logarithms and applying the scale inequalities of $\mathcal{D}$ \cite{PaperI} yields $M^{2 l_1} e^b (N_{\mathrm{idx}} e^b n_{\mathrm{Aut}})^2 \le \exp(f m b \log^2 b)$, proving (b).
+
+(c) For $y \in \mathcal{A}_{\mathrm{good}}(W_j)$ and $\zeta \in \mathcal{A}^\oplus_j$, adjointness of the theta lift $\Theta_{j,\vartheta}$ and the normalized descent $\mathcal{D}_{O_{j,\vartheta}}$ gives
+\[
+\langle \zeta,\, \operatorname{glue}_\vartheta^* \Theta_{j, \vartheta} y \rangle
+  = \int_{[U(W_j)]} y(g)\,\overline{\mathcal{D}_{O_{j,\vartheta}}(\operatorname{glue}_\vartheta \zeta)(g)}\,dg.
+\]
+Because $\nu'' \upsilon^{m/2 - j} = \chi_{V_j}$ (as $e''_j + m/2 - j = 3r = (\operatorname{rk} V_j)/2$), Proposition~\ref{prop:three-exchanges-detail}(a) evaluates $\overline{\mathcal{D}_{O_{j,\vartheta}}(\operatorname{glue}_\vartheta \zeta)(g)}$ as
+\[
+\sum_{i \in \mathcal{I}_j} \sum_{Y \in \Gamma_r}
+  M^{l_1} c_{L_i}\,\Xi_{\vartheta, i}(g \tilde Y)\,\langle \zeta_i,\, \theta^\circ(g \tilde Y, \cdot) \rangle.
+\]
+Every lift $\tilde Y$ ($Y \in \Gamma_r$) lies in the principal level at the chosen places, so it fixes the good form $y$. Since $y \cdot \Xi_{\vartheta, i} \cdot \langle \zeta_i, \theta^\circ \rangle$ is rapidly decreasing and right translation by $\tilde Y$ preserves the quotient measure on $[U(W_j)]$, every $Y \in \Gamma_r$ gives the same integral, producing
+\[
+\langle \zeta,\, \operatorname{glue}_\vartheta^* \Theta_{j, \vartheta} y \rangle
+  = \sum_{i \in \mathcal{I}_j} M^{l_1} c_{L_i} |\Gamma_r|
+    \int_{[U(W_j)]} y(g)\,\Xi_{\vartheta, i}(g)\,\langle \zeta_i,\, \theta^\circ(g, \cdot) \rangle\,dg.
+\]
+Multiplying by $c'_\vartheta$ and substituting \eqref{eq:twist-factor-def} ($c'_\vartheta \Xi_{\vartheta, i} = c'' \mathsf{F}_i$) yields the displayed formula for $\langle \zeta, c'_\vartheta \operatorname{glue}_\vartheta^* \Theta_{j, \vartheta} y \rangle$, which is visibly independent of $\vartheta$ and hence equals $\langle \zeta, \Theta^\circ y \rangle$.
+
+(d) Let $\Xi$ be a false lift on $V_j$ at a split place $w$ off the level: $\Xi$ lies in the image of the idempotent $e_0$, is killed by the Hecke polynomial at $w$ at the lift root, and is orthogonal to $\operatorname{im}(\Theta_{j,\vartheta})$. Because $e_0$ is a central self-adjoint idempotent commuting with the lift, $\mathcal{D}_{O_{j,\vartheta}}(\Xi) = 0$; moreover, $T e_0 = 0$ kills $\Xi$ for every hyperplane sum $T$ at the chosen places. Since $2 r + 2 \operatorname{rk} V''_j + 3 < 6r = \operatorname{rk} V_j$ (from $k > 100m + 9$), the vanishing of false-lift periods (Section~\ref{sec:false-lifts}, Theorem~\ref{thm:false-lifts}) implies that for every $i \in \mathcal{I}_j$, $h \in G_{f, V''_j}$, and $g \in U(W_j)(\mathbb{A}_E)$, the slice sum over $c \in \mathcal{C}^\circ$ of $\langle \varphi''_{\vartheta,i}(h) \odot_\varepsilon \theta^\circ(g, c),\, \Xi(\operatorname{block}_\varepsilon(h, c)\gamma_i) \rangle$ vanishes. Expanding $\overline{\langle (\operatorname{glue}_\vartheta^* \Xi)_i, \theta^\circ(g, \cdot) \rangle}$ via the adjoint formula for $\operatorname{glue}_\vartheta^*$ expresses it as $M^{l_1}$ times a sum of these vanishing slice sums, so $\langle (\operatorname{glue}_\vartheta^* \Xi)_i, \theta^\circ(g, \cdot) \rangle = 0$ for all $i, g$. Hence
+\[
+\langle \Xi,\, \operatorname{glue}_\vartheta(\Theta^\circ y) \rangle
+  = \langle \operatorname{glue}_\vartheta^* \Xi,\, \Theta^\circ y \rangle
+  = \sum_{i \in \mathcal{I}_j} c^\circ_i \int_{[U(W_j)]} y(g)\,\mathsf{F}_i(g)\,\langle (\operatorname{glue}_\vartheta^* \Xi)_i,\, \theta^\circ(g, \cdot) \rangle\,dg = 0.
+\]
+
+(e) If $\Theta^\circ y = 0$, testing (c) against tuples $\zeta$ supported on a single choice $i$ yields $c^\circ_i \int_{[U(W_j)]} y(g) \mathsf{F}_i(g) \langle \zeta_i, \theta^\circ(g, \cdot) \rangle\,dg = 0$ for all $i$ and $\zeta_i$. Since $c^\circ_i \neq 0$, Theorem~\ref{thm:products-span} forces $y = 0$, so $\Theta^\circ$ is injective. Finally, because $\dim_\C \mathcal{A}_{\mathrm{good}}(W_j) > 0$ \cite{PaperIII}, $\Theta^\circ \neq 0$, and the seesaw identity $c'_\vartheta \operatorname{glue}_\vartheta^* \Theta_{j,\vartheta} = \Theta^\circ$ forces $c'_\vartheta \neq 0$.
+\end{proof}

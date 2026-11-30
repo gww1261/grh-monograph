@@ -1,0 +1,138 @@
+\section{The one-sided bound and proof of GRH}\label{sec:onesided}
+
+We now convert the main inequality of Theorem~\ref{thm:star} into an unconditional one-sided upper bound for the prime remainder $R_{q_0}(y)$ (Theorem~\ref{thm:onesided}) and apply the zero-free criterion of Theorem~\ref{thm:criterion} to prove Theorem~\ref{thm:grh}.
+
+\begin{lemma}[Prime remainder bound for a single admissible datum]\label{lem:rem-data}
+Let $D$ be admissible data for parameters $P = (q_0, d)$ with scale parameters $a, b, f, m, x, x_1$ and $L = \log b$, and let $R_q$ be the prime remainder built from $d$ (Definition~\ref{def:remainder}). Then
+\[
+R_{q_0}(x) \le \frac{\varphi(q_0)\,L^6}{m} + |R_{q_0}(x_1)| + L\,|R_1(x_1)|.
+\]
+\end{lemma}
+\begin{proof}
+By the prime-sum decomposition established in Paper~I~\cite{PaperI}, the total remainder $\rem$ of $D$ satisfies
+\[
+R_{q_0}(x) = \frac{\rem}{a\,\#\Phi_b} + R_{q_0}(x_1) - \frac{\#\Phi_a}{\#\Phi_b}\,R_1(x_1),
+\]
+where $\Phi_a$ and $\Phi_b$ are the sets of $a$-places and $b$-places of $D$, satisfying $f = \varphi(q_0)\,\#\Phi_a$ and $\#\Phi_a \le L\,\#\Phi_b$. By Theorem~\ref{thm:star}, $\rem \le f a L^5 / m$. Since $a > 0$, $m > 0$, and $\#\Phi_b > 0$, dividing by $a\,\#\Phi_b$ yields
+\[
+\frac{\rem}{a\,\#\Phi_b}
+\le \frac{f L^5}{m\,\#\Phi_b}
+= \frac{\varphi(q_0)\,\#\Phi_a\,L^5}{m\,\#\Phi_b}
+\le \frac{\varphi(q_0)\,L^6}{m}.
+\]
+Bounding $R_{q_0}(x_1) \le |R_{q_0}(x_1)|$ and $-(\#\Phi_a/\#\Phi_b)R_1(x_1) \le L\,|R_1(x_1)|$ completes the proof.
+\end{proof}
+
+\begin{lemma}[Rapid decay at the auxiliary scale $x_1$]\label{lem:pnt-x1}
+Let $P = (q_0, d)$ be parameters and let $\varepsilon > 0$. Then for all sufficiently large integers $x \ge 1$ and every real $\ell \ge x^{\varepsilon/12}$,
+\[
+|R_{q_0}(e^\ell)| \le x^{-2} \qquad\text{and}\qquad |R_1(e^\ell)| \le x^{-2}.
+\]
+\end{lemma}
+\begin{proof}
+Since $P = (q_0,d)$ are valid parameters (Paper~I~\cite{PaperI}), $d > 64$ is an odd prime coprime to $q_0$ (and hence also to $1$). Choose an integer $B \ge 24/\varepsilon$. By Theorem~\ref{thm:pnt} applied to both $q = q_0$ and $q = 1$, there exists $Y_0 > 1$ such that $|R_{q_0}(y)| \le (\log y)^{-B}$ and $|R_1(y)| \le (\log y)^{-B}$ for all $y \ge Y_0$. For all sufficiently large integers $x \ge 1$ we have $e^{x^{\varepsilon/12}} \ge Y_0$. Then for every $\ell \ge x^{\varepsilon/12}$, we have $e^\ell \ge Y_0$ and therefore
+\[
+|R_{q_0}(e^\ell)| \le \ell^{-B} \le \bigl(x^{\varepsilon/12}\bigr)^{-B} = x^{-\varepsilon B/12} \le x^{-2},
+\]
+and identically $|R_1(e^\ell)| \le x^{-2}$.
+\end{proof}
+
+\begin{proposition}[One-sided bound at integer scales]\label{prop:integer-bound}
+Let $P = (q_0, d)$ be parameters and let $0 < \varepsilon < \tfrac{1}{100}$. Then for all sufficiently large integers $x \ge 1$,
+\[
+R_{q_0}(x) \le \bigl(64\varphi(q_0) + 3\bigr)\,x^{-1/2 + 6\varepsilon}.
+\]
+\end{proposition}
+\begin{proof}
+By the existence of admissible data proved in Paper~I~\cite{PaperI}, for every sufficiently large integer $x \ge 1$ there exists an admissible datum $D$ for $P$ with scale parameter $x$ equal to the given integer, satisfying
+\[
+L = \log b \le 2 x^\varepsilon, \qquad m \ge x^{1/2}, \qquad \log x_1 \ge x^{\varepsilon/12}.
+\]
+For all sufficiently large $x$, Lemma~\ref{lem:pnt-x1} applies with $\ell = \log x_1 \ge x^{\varepsilon/12}$, giving $|R_{q_0}(x_1)| \le x^{-2}$ and $|R_1(x_1)| \le x^{-2}$. Substituting these bounds into Lemma~\ref{lem:rem-data} yields
+\[
+R_{q_0}(x)
+\le \frac{\varphi(q_0)\,(2 x^\varepsilon)^6}{x^{1/2}} + x^{-2} + (2 x^\varepsilon)\,x^{-2}
+= 64\varphi(q_0)\,x^{-1/2 + 6\varepsilon} + x^{-2} + 2 x^{-2 + \varepsilon}.
+\]
+Since $x \ge 1$ and $0 < \varepsilon < \tfrac{1}{100}$, we have $-2 < -2 + \varepsilon < -\tfrac{1}{2} + 6\varepsilon$, so $x^{-2} \le x^{-1/2+6\varepsilon}$ and $2 x^{-2+\varepsilon} \le 2 x^{-1/2+6\varepsilon}$. Combining the three terms gives $R_{q_0}(x) \le (64\varphi(q_0) + 3)\,x^{-1/2 + 6\varepsilon}$.
+\end{proof}
+
+\begin{lemma}[Interpolation from integer to real scales]\label{lem:floor-interp}
+Let $d$ be a prime and $q \ge 1$. For every real $y \ge 2$ and every $t \in [-1,0]$:
+\begin{enumerate}[label=(\alph*)]
+\item $R_q(y) - R_q(\lfloor y \rfloor) \le 26/y$;
+\item $\lfloor y \rfloor^t \le 2 y^t$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Since $y \ge 2$, we have $\lfloor y \rfloor \ge y/2 \ge 1$ and $0 \le y - \lfloor y \rfloor < 1$.
+For~(a), Lemma~\ref{lem:slow}(c) gives
+\[
+R_q(y) - R_q(\lfloor y \rfloor)
+\le \frac{13(y - \lfloor y \rfloor)}{\lfloor y \rfloor}
+\le \frac{13}{y/2} = \frac{26}{y}.
+\]
+For~(b), since $t \le 0$ and $\lfloor y \rfloor \ge y/2 > 0$, we have $\lfloor y \rfloor^t \le (y/2)^t = 2^{-t} y^t \le 2^1 y^t = 2 y^t$ as $-t \le 1$.
+\end{proof}
+
+\begin{lemma}[Congruence divisibility for parameters]\label{lem:param-congruence}
+Let $q_0 \ge 2$ be an even integer and let $d \equiv q_0/2 - 1 \pmod{q_0}$. Then $q_0 \mid 2(d+1)$ and $q_0 \nmid (d+1)$.
+\end{lemma}
+\begin{proof}
+Write $q_0 = 2q$ with $q \ge 1$. The congruence $d \equiv q - 1 \pmod{2q}$ implies $d + 1 \equiv q \pmod{2q}$. Hence $2(d+1) \equiv 2q \equiv 0 \pmod{2q}$, so $q_0 \mid 2(d+1)$, whereas $d + 1 \equiv q \not\equiv 0 \pmod{2q}$, so $q_0 \nmid (d+1)$.
+\end{proof}
+
+\begin{theorem}[Unconditional one-sided remainder bound]\label{thm:onesided}
+Let $q_0$ be a positive multiple of $18480$, let $d$ be a prime satisfying $d \equiv q_0/2 - 1 \pmod{q_0}$, and let $\varepsilon > 0$. Then
+\[
+R_{q_0}(y) \le y^{-1/2 + \varepsilon}
+\]
+for all sufficiently large real $y$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:param-congruence}, $(q_0, d)$ satisfies $18480 \mid q_0$, $q_0 \mid 2(d+1)$, $q_0 \nmid (d+1)$, and $d$ is prime (with $d \ge q_0/2 - 1 \ge 9239 > 64$), so $P = (q_0, d)$ forms a valid parameter pair in the sense of Paper~I~\cite{PaperI}.
+
+Set $\delta = \min(\tfrac{1}{200}, \tfrac{\varepsilon}{7}) \in (0, \tfrac{1}{100})$, $C = 64\varphi(q_0) + 3$, and $\theta = -\tfrac{1}{2} + 6\delta$. Note that $-1 \le \theta \le 0$ and $\theta + \delta = -\tfrac{1}{2} + 7\delta \le -\tfrac{1}{2} + \varepsilon$.
+
+For all sufficiently large real $y \ge 2$:
+\begin{itemize}
+\item Proposition~\ref{prop:integer-bound} (with $\delta$ in place of $\varepsilon$) applies to $\lfloor y \rfloor$, giving $R_{q_0}(\lfloor y \rfloor) \le C \lfloor y \rfloor^\theta \le 2 C y^\theta$ by Lemma~\ref{lem:floor-interp}(b);
+\item Lemma~\ref{lem:floor-interp}(a) gives $R_{q_0}(y) - R_{q_0}(\lfloor y \rfloor) \le 26 y^{-1} \le 26 y^\theta$ (since $\theta \ge -1$ and $y \ge 1$);
+\item $2 C + 26 \le y^\delta$.
+\end{itemize}
+Adding the two inequalities yields
+\[
+R_{q_0}(y) \le (2 C + 26) y^\theta \le y^{\theta + \delta} \le y^{-1/2 + \varepsilon}.\qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Generalized Riemann Hypothesis in the right half-plane]\label{thm:grh}
+The assertion $\mathrm{GRH}_{>1/2}$ holds unconditionally: for every integer $N \ge 1$, every Dirichlet character $\chi$ modulo $N$, and every $s \in \C$ with $\re s > \tfrac{1}{2}$ (and $s \neq 1$ when $\chi$ is principal), one has $L(s,\chi) \neq 0$.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:grh}]
+Let $q \ge 1$ be an integer, let $\chi$ be a Dirichlet character modulo $q$, and let $\rho \in \C$ satisfy $\re\rho > \tfrac{1}{2}$ with either $\chi$ nonprincipal or $\rho \neq 1$.
+
+If $\rho = 1$, then $\chi$ is nonprincipal and $L(1,\chi) \neq 0$ by Dirichlet's theorem~\cite[Cor.~4.10]{MV}. Assume henceforth that $\rho \neq 1$. Choose a real number $\beta$ with $\tfrac{1}{2} < \beta < \re\rho$, and set $\varepsilon = \beta - \tfrac{1}{2} > 0$.
+
+Define $q_0 = 18480 q$ and $d_0 = 9240 q - 1 = q_0/2 - 1$. Observe that:
+\begin{enumerate}[label=(\roman*)]
+\item $8 \mid q_0$ (since $8 \mid 18480$);
+\item $d_0 \equiv -1 \equiv 7 \pmod{8}$ (since $8 \mid 9240$);
+\item $\gcd(d_0, q_0) = 1$, because $2 d_0 + 2 = q_0$ so any common divisor of $d_0$ and $q_0$ divides $2$, while $d_0$ is odd.
+\end{enumerate}
+For every prime $d \equiv d_0 \pmod{q_0}$, we have $d \equiv q_0/2 - 1 \pmod{q_0}$, so Theorem~\ref{thm:onesided} implies that $R_{q_0}(y) \le y^{-1/2 + \varepsilon} = y^{\beta - 1}$ for all sufficiently large real $y$.
+
+Applying the one-sided zero-free criterion (Theorem~\ref{thm:criterion}) to $(q_0, d_0, \beta)$ shows that $L(\rho, \psi) \neq 0$ for every Dirichlet character $\psi$ modulo $q_0$. In particular, letting $\chi'$ be the character modulo $q_0$ induced by $\chi$ (since $q \mid q_0$), we have $L(\rho, \chi') \neq 0$. Finally, by the Euler product relation,
+\[
+L(\rho, \chi') = L(\rho, \chi) \prod_{\substack{p \mid q_0 \\ p \nmid q}} \bigl(1 - \chi(p) p^{-\rho}\bigr),
+\]
+so $L(\rho, \chi') \neq 0$ forces $L(\rho, \chi) \neq 0$.
+\end{proof}
+
+\begin{corollary}[Unconditional $\mathrm{RH}$ and $\mathrm{GRH}$]\label{cor:rh-grh-unconditional}
+Theorem~\ref{thm:grh} implies both the Riemann Hypothesis ($\mathrm{RH}$) and the Generalized Riemann Hypothesis ($\mathrm{GRH}$) for all Dirichlet $L$-functions.
+\end{corollary}
+\begin{proof}
+Immediate from Theorem~\ref{thm:grh} together with Propositions~\ref{prop:zeros-on-line} and~\ref{prop:zeta-on-line}.
+\end{proof}

@@ -1,0 +1,888 @@
+\section{First-order deformations and Ribet's method for denominators}\label{sec:ribet}
+
+This section develops the first-order deformation formalism and the multi-rank version of Ribet's method \cite{Ribet} used to clear denominators of projections onto weak lifts. The argument proceeds in six stages: we first introduce even Selmer classes, tame generator families, and prime triangles; next we establish diagonal norm-preserving combinations and Hecke root chains for weak lifts; we then build the local dictionary between Galois traces and parahoric Hecke operators at auxiliary Taylor--Wiles places and deform the norm map to first order so that its top coefficient clears denominators; finally we prove an abstract first-order Ribet lemma over an arbitrary discrete valuation ring and specialize it to conjugate self-dual families of $\ell$-adic Galois representations, controlling the local crystalline defects above $\ell$ and the tame ramification away from $\ell$. Throughout, we fix a prime $\ell$, an algebraic closure $\Omega$ of $\Q$, a fixed field isomorphism $\iota_\ell \colon \C \xrightarrow{\sim} \overline{\Q}_\ell$, and a CM field $E \subset \Omega$ containing a primitive $5040$-th root of unity (arising from admissible data as in \cite{PaperI}). We write $G_E = \operatorname{Gal}(\Omega/E)$, $g^c = c g c^{-1}$ for conjugation by the fixed complex conjugation $c$, $\chi_{\mathrm{cyc}} \colon G_E \to \Z_\ell^\times$ for the $\ell$-adic cyclotomic character, $\chi_{\mathrm{cyc}, m} \colon G_E \to (\Z/m\Z)^\times$ for the cyclotomic character modulo $m$, and $\mathcal{O}_{\overline{\Q}_\ell}$ for the ring of integers of $\overline{\Q}_\ell$. For $x \in \overline{\Q}_\ell$ we denote by $v_\ell(x) = \max(0, -\log_\ell \|x\|) \in [0,\infty]$ the truncated $\ell$-adic valuation normalized by $v_\ell(\ell)=1$. A \emph{coefficient ring} $O \subset \mathcal{O}_{\overline{\Q}_\ell}$ is the ring of integers of a finite Galois extension of $\Q_\ell$ inside $\overline{\Q}_\ell$, equipped with its normalized length $\operatorname{len}_O^{\mathrm{norm}}(M) = e(O/\Z_\ell)^{-1}\operatorname{len}_O(M)$ so that $\operatorname{len}_O^{\mathrm{norm}}(O/\ell O) = 1$ (and we likewise write $\operatorname{len}_O^{\mathrm{norm}}(x) = e(O/\Z_\ell)^{-1} x$ when rescaling a numerical $O$-length or $v_O$-valuation $x \in \N \cup \{\infty\}$), and additive valuation $v_O$ normalized by $v_O(\varpi_O)=1$.
+
+\subsection{Even classes, tame generator families, and prime triangles}\label{ribt:subsec-even}
+
+Let $O$ be a coefficient ring, $\nu \ge 0$, and $e \ge 0$. For a set $S$ of finite places of $E$, write $\Sigma_\ell$ for the set of places of $E$ above $\ell$ and $S^{\mathrm{cl}} = S \cup \bar{S}$ for the closure of $S$ under complex conjugation. For a matrix representation $\rho \colon G_E \to \operatorname{GL}_d(\Lambda)$ over a commutative ring $\Lambda$, a set $T$ of finite places of $E$, a set $L$ of finitely supported $\Lambda$-linear relations, and a $\Lambda$-module $B$, we denote by $\mathcal{S}(\rho, T, L, B)$ the module of locally constant $1$-cocycles $z \colon G_E \to B^d$ for $\rho$ that are unramified outside $T$ and satisfy $\sum_g r_g z(g) = 0$ for every $r \in L$. Write $\Lambda(-e)$ for the rank-one representation given by $\chi_{\mathrm{cyc}}^{-e}$, and let $D_\ell^1 \subset G_E$ denote the union of $\ker(\chi_{\mathrm{cyc}}) \cap D_v$ over all decomposition groups $D_v$ at places $v \in \Sigma_\ell$.
+
+\begin{definition}\label{ribt:def-even-tame}
+Let $S$ be a set of finite places of $E$, $J$ an index set, and $\nu, t, h, c \in \N$.
+\begin{enumerate}[label=(\roman*)]
+\item The set of \emph{even classes} of exponent $e$ and level $\ell^\nu$ for $S$, denoted $\mathcal{E}(O, S, \nu, e)$, consists of all $z \in \mathcal{S}(O(-e), \Sigma_\ell \cup S^{\mathrm{cl}}, \emptyset, O/\ell^\nu O)$ such that $z(g^c) = z(g)$ for all $g \in G_E$ and $z(g) = 0$ for all $g \in D_\ell^1$.
+\item A family $(w_j, \tau_j, \varphi_j)_{j \in J}$ of finite places $w_j$ of $E$ and elements $\tau_j, \varphi_j \in G_E$ is a \emph{tame generator family} of level $\nu$ if for every $j \in J$: $w_j \notin \Sigma_\ell$, $\chi_{\mathrm{cyc}, \ell^\nu}(\varphi_j) = 1$, and there exists a place $A_j$ of $\Omega$ above $w_j$ whose chosen tame inertia generator equals $\tau_j$. Given any family $f \colon J \to G_E$, its \emph{doubled family} $\tilde{f} \colon J \times \{\pm\} \to G_E$ is defined by $\tilde{f}(j, +) = f(j)$ and $\tilde{f}(j, -) = (f(j)^c)^{-1}$.
+\item Suppose $J$ is finite and linearly ordered, $\mathrm{ty} \colon J \to \{1, \dots, t-1\}$ is monotone, and $a \in G_E$. We say $(w, \tau, \varphi, a, \mathrm{ty})$ is a \emph{prime triangle} of level $\ell^\nu$ with separation $\ell^h$ and total bound $c$ if:
+\begin{enumerate}[label=(\alph*)]
+\item $(w, \tau, \varphi)$ is a tame generator family of level $\nu$;
+\item there exists a finite set $s \subset G_E$ such that $\chi_{\mathrm{cyc}}(g) = 1$ for all $g \in s$, $(|J| + |s| + 1)h \le c$, every $z \in \mathcal{S}(O(-e), \Sigma_\ell, \emptyset, O/\ell^\nu O)$ (for any $O$ and $e \ge 0$) vanishing at $a$ and on $s$ is zero, and for each $0 < e < t$ and $g \in s$ there exists $j \in J$ with $\mathrm{ty}(j) = e$ such that $z(\varphi_j) = 2z(g)$ for all $O$ and all $z \in \mathcal{E}(O, \emptyset, \nu, e)$;
+\item putting $u = \chi_{\mathrm{cyc}}(a^{-1}) \in \Z_\ell^\times$, for every $0 \le e < t$ we have $\prod_{0 \le k < t,\, k \neq e} (u^e - u^k) \mid \ell^h$ in $\Z_\ell$;
+\item for every $O$, $j \in J$, and $z \in \mathcal{E}(O, \{w_i : i \in J\}, \nu, \mathrm{ty}(j))$, if $z(\tau_i) = 0$ for all $i < j$ and $z(\varphi_i) = 0$ for all $i < j$ with $\mathrm{ty}(i) = \mathrm{ty}(j)$, then $\ell^h z(\tau_j) = 0$;
+\item for every $O$ and every $0 < e < t$, the element $4(\chi_{\mathrm{cyc}}(a)^{-e} - 1)^2$ divides $\ell^h$ in $O$.
+\end{enumerate}
+\item For finite sets $S, Q$ of finite places of $E$, a character $\psi \colon G_E \to \overline{\Q}_\ell^\times$, and $\mathrm{ram} \in [0,\infty]$, we call $(Q, \psi)$ an \emph{auxiliary twist} for $S$ of ramification at most $\mathrm{ram}$ if $Q$ is auxiliary for $S$ (places of prime norm, disjoint together with $\bar{Q}$ from $S$, and $Q \cap \bar{Q} = \emptyset$), $\psi$ arises from the norm-one torus $\mathrm{U}(1)$ with modulus $Q$ unramified outside $\Sigma_\ell \cup Q^{\mathrm{cl}}$, and there exist tame generators $\sigma_v$ at places above $v \in Q$ forming a tame generator family of level $0$ with $\sum_{v \in Q} v_\ell(\psi(\sigma_v) - 1) \le \mathrm{ram}$.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}\label{ribt:four-dvd-cyc}
+For every $a \in G_E$, one has $4 \mid \chi_{\mathrm{cyc}}(a) - 1$ in $\Z_\ell$. Moreover, if $(w, \tau, \varphi)$ is a tame generator family of level $\nu$, then for every coefficient ring $O$, every $k \in J \times \{\pm\}$, and every $e \ge 0$,
+\[
+\chi_{\mathrm{cyc}}(\tilde{\tau}_k)^{-1} = 1 \qquad\text{and}\qquad \ell^\nu \mid \chi_{\mathrm{cyc}}(\tilde{\varphi}_k)^{-e} - 1 \quad \text{in } O.
+\]
+\end{lemma}
+\begin{proof}
+For the first assertion, if $\ell = 2$, the field $E$ contains a primitive $5040$-th root of unity $\zeta$, which is fixed by $a \in G_E$; since $4 \mid 5040$, it follows that $\chi_{\mathrm{cyc}, 4}(a) = 1$, whence $4 \mid \chi_{\mathrm{cyc}}(a) - 1$ in $\Z_2$. If $\ell$ is odd, then $2$ is a unit in $\Z_\ell$, so $4 = 2^2$ divides every element of $\Z_\ell$.
+
+For the second assertion, write $k = (j, \pm)$ and note that $\chi_{\mathrm{cyc}}(g^c) = \chi_{\mathrm{cyc}}(g)$ for all $g \in G_E$. Since $\tau_j$ lies in the inertia group at a place above $w_j \notin \Sigma_\ell$ and $\chi_{\mathrm{cyc}}$ is unramified outside $\Sigma_\ell$, we have $\chi_{\mathrm{cyc}}(\tau_j) = 1$, hence $\chi_{\mathrm{cyc}}(\tilde{\tau}_k)^{-1} = 1$. Likewise, $\chi_{\mathrm{cyc}, \ell^\nu}(\varphi_j) = 1$ implies $\chi_{\mathrm{cyc}, \ell^\nu}(\tilde{\varphi}_k^{-e}) = 1$, so $\ell^\nu \mid \chi_{\mathrm{cyc}}(\tilde{\varphi}_k)^{-e} - 1$ in $\Z_\ell$, and applying the structure map $\Z_\ell \to O$ gives the divisibility in $O$.
+\end{proof}
+
+\begin{proposition}\label{ribt:kill-tame-unram}
+Let $(w, \tau, \varphi)$ be a tame generator family of level $\nu$, let $\Lambda$ be a commutative ring, let $\rho \colon G_E \to \operatorname{GL}_d(\Lambda)$ be a representation, and let $S, T$ be sets of finite places of $E$ with $T \subseteq S \cup \{w_j : j \in J\}^{\mathrm{cl}}$. Assume that $\rho(g) = 1$ for every $g \in \ker(\chi_{\mathrm{cyc}})$ lying in an inertia group above a place outside $S$. If $z \in \mathcal{S}(\rho, T, L, \Lambda/\ell^e \Lambda)$ satisfies $z(\tilde{\tau}_k) = 0$ for all $k \in J \times \{\pm\}$, then $z \in \mathcal{S}(\rho, S, L, \Lambda/\ell^e \Lambda)$.
+\end{proposition}
+\begin{proof}
+It suffices to show that $z$ vanishes on the inertia group above every place $v \in T \setminus S$. By hypothesis $v \in \{w_j : j \in J\}^{\mathrm{cl}}$, so there exists $j \in J$ with $v = w_j$ or $v = \bar{w}_j$. Because $w_j \notin \Sigma_\ell$ and $\Sigma_\ell$ is stable under complex conjugation, we have $v \notin \Sigma_\ell$. Consequently, every element $g$ of an inertia group above $v$ satisfies $\chi_{\mathrm{cyc}}(g) = 1$, and since $v \notin S$ our hypothesis gives $\rho(g) = 1$. As $\Lambda/\ell^e\Lambda$ is $\ell^e$-torsion and $\tau_j$ generates tame inertia at a place $A_j$ above $w_j$, the wild inertia at $v \nmid \ell$ acts trivially on any $\ell^e$-torsion cocycle where $\rho$ is unramified; hence vanishing on either $\tau_j$ (when $v = w_j$) or $(\tau_j^c)^{-1}$ (when $v = \bar{w}_j$) forces $z$ to vanish on the entire inertia group above $v$. Since $z(\tilde{\tau}_{j,\pm}) = 0$, $z$ is unramified at $v$, and thus $z \in \mathcal{S}(\rho, S, L, \Lambda/\ell^e\Lambda)$.
+\end{proof}
+
+\begin{lemma}\label{ribt:detect-even}
+Let $z \in \mathcal{E}(O, S, \nu, e)$ and $b \in O/\ell^\nu O$. If $u(b) = 0$ for every additive homomorphism $u \colon O/\ell^\nu O \to \Z/\ell^\nu \Z$ such that $u \circ z$ is a continuous $1$-cocycle for $(\Z/\ell^\nu \Z)(-e)$, then $b = 0$.
+\end{lemma}
+\begin{proof}
+Because $O/\ell^\nu O$ is $\ell^\nu$-torsion, Pontryagin duality reduces $b = 0$ to showing $v(b) = 0$ for every homomorphism $v \colon O/\ell^\nu O \to \Q/\Z$, and every such $v$ factors uniquely through the canonical inclusion $\Z/\ell^\nu \Z \hookrightarrow \Q/\Z$ via an additive map $u \colon O/\ell^\nu O \to \Z/\ell^\nu \Z$. Since $z$ is locally constant, $u \circ z$ is locally constant and hence continuous. Moreover, for any $g, g' \in G_E$, the $\Z_\ell$-action of $\chi_{\mathrm{cyc}}(g)^{-e}$ on the $\ell^\nu$-torsion group $\Z/\ell^\nu \Z$ agrees with multiplication by $\chi_{\mathrm{cyc}, \ell^\nu}(g)^{-e}$, so
+\[
+u(z(gg')) = u(z(g) + \chi_{\mathrm{cyc}}(g)^{-e} z(g')) = u(z(g)) + \chi_{\mathrm{cyc}, \ell^\nu}(g)^{-e} u(z(g')).
+\]
+Thus $u \circ z \in Z^1(G_E, (\Z/\ell^\nu \Z)(-e))$, whence $u(b) = 0$ by hypothesis, and therefore $b = 0$.
+\end{proof}
+
+\subsection{Tate-twist cocycles, Kummer maps, and triangle primes}\label{ribd:subsec-kummer}
+
+We now construct the Taylor--Wiles prime triangles used later in this section and prove the triangle-cost bound for Tate-twist cocycles. Throughout this subsection, $\ell$ is a prime, $E \subset \Omega$ is a CM field containing a primitive $5040$-th root of unity with maximal real subfield $F = E^+$, $G_E = \operatorname{Gal}(\Omega/E)$, $G_F = \operatorname{Gal}(\Omega/F)$, and $c \in G_F$ is the chosen complex conjugation. For any finite place $w$ of $E$, write $w^+ = w|_F$ for the prime of $F$ below $w$, so that $(\bar{w})^+ = w^+$, and if $w$ has prime norm $q_w$, then $q_{w^+} = q_w$. A \emph{Frobenius datum} for $E$ is a triple $(w, A, \varphi)$ consisting of a finite place $w$ of $E$ of prime norm $q_w$, a place $A$ of $\Omega$ above $w$, and a geometric Frobenius element $\varphi \in G_E$ at $A$; it is called \emph{$\nu$-split} if $w \nmid \ell$ and $\chi_{\mathrm{cyc}, \ell^\nu}(\varphi) = 1$.
+
+Because $E/F$ is quadratic and $E$ is totally complex, the inclusion $\iota_+ \colon G_E \hookrightarrow G_F$ is an open embedding onto a normal subgroup of index~$2$ containing no complex conjugation, so $G_F = G_E \sqcup G_E c$. Define $\pi_+ \colon G_F \to G_E$ by $\pi_+(g) = g$ and $\pi_+(g c) = g$ for $g \in G_E$. Since both cosets $G_E$ and $G_E c$ are clopen in $G_F$, $\pi_+$ is continuous, satisfies $\pi_+ \circ \iota_+ = \operatorname{id}_{G_E}$, and obeys the twisted multiplicativity rule
+\begin{equation}\label{ribd:eq-ofgal-mul}
+\pi_+(\sigma \tau) =
+\begin{cases}
+\pi_+(\sigma)\pi_+(\tau) & \text{if } \sigma \in G_E,\\
+\pi_+(\sigma)\pi_+(\tau)^c & \text{if } \sigma \in G_E c.
+\end{cases}
+\end{equation}
+Moreover, $E/F$ is unramified at every finite place: since $E$ contains a primitive $5040$-th root of unity, there exists $y \in \mathcal{O}_E$ such that $y - \bar{y} \in \mathcal{O}_E^\times$ (for instance, a difference of roots of unity of coprime orders dividing $5040$), so if an element $\sigma \in G_F \setminus G_E$ lay in the inertia group $I_A(G_F)$ of a place $A$ of $\Omega$ above a finite prime $v$ of $F$, then $\sigma(\bar{y}) = y$ would give $|y - \bar{y}|_A = |\sigma(\bar{y}) - \bar{y}|_A < 1$, contradicting $y - \bar{y} \in \mathcal{O}_E^\times$. Consequently, $I_A(G_F) \subseteq G_E$ for every finite place $A$ of $\Omega$, and $\pi_+$ maps the inertia groups in $G_F$ above any set $W$ of finite primes of $F$ into the inertia groups in $G_E$ above $\{w : w^+ \in W\}$.
+
+Define the continuous character $\chi_{\mathrm{cyc}}^+ \colon G_F \to \Z_\ell^\times$ by $\chi_{\mathrm{cyc}}^+(\sigma) = \chi_{\mathrm{cyc}}(\pi_+(\sigma))$, and its reduction $\chi_{\mathrm{cyc}, \ell^\nu}^+ \colon G_F \to (\Z/\ell^\nu\Z)^\times$. By \eqref{ribd:eq-ofgal-mul} and the $c$-invariance of $\chi_{\mathrm{cyc}}$, $\chi_{\mathrm{cyc}}^+$ is a homomorphism extending $\chi_{\mathrm{cyc}}$, unramified outside $\Sigma_\ell(F)$, and satisfying $\chi_{\mathrm{cyc}}^+(c') = 1$ for every complex conjugation $c' \in G_F$ (as $\pi_+(c') = c' c$ has cyclotomic character $(-1)(-1) = 1$). Let $G_\nu = \ker(\chi_{\mathrm{cyc}, \ell^\nu}) \le G_E$; viewed inside $G_F$, $G_\nu = G_E \cap \ker(\chi_{\mathrm{cyc}, \ell^\nu})$ is an open normal subgroup of $G_F$ contained in $\ker(\chi_{\mathrm{cyc}, \ell^\nu}^+)$. Denote by $M_{\nu, e}^+$ the discrete $G_F$-module $\Z/\ell^\nu\Z$ on which $\sigma \in G_F$ acts via $(\chi_{\mathrm{cyc}, \ell^\nu}^+(\sigma))^{-e}$.
+
+\begin{definition}\label{ribd:def-kummer}
+Let $\nu, e \ge 0$, and let $(x_i)_{i \in I}$ be a finite family of $\nu$-split Frobenius data $x_i = (w_i, A_i, \varphi_i)$ for $E$. Let $S_0(x) = \Sigma_\ell(F) \cup \{w_i^+ : i \in I\}$, and for each finite prime $u$ of $F$ choose a place $\tilde{A}_u$ of $\Omega$ above $u$ equal to $A_i$ whenever $u = w_i^+$ for some $i \in I$.
+\begin{enumerate}[label=(\roman*)]
+\item The \emph{Kummer cocycle module} $\mathcal{Z}_F(e, x, P)$ for a set $P$ of finite primes of $F$ disjoint from $S_0(x)$ consists of all continuous $1$-cocycles $z \in Z^1(G_F, M_{\nu, e}^+)$ unramified outside $S_0(x) \cup P$, vanishing on all complex conjugations in $G_F$, vanishing on $D_{\tilde{A}_u}(G_F) \cap \ker(\chi_{\mathrm{cyc}}^+)$ for $u \in \Sigma_\ell(F)$, and vanishing on all of $D_{\tilde{A}_u}(G_F)$ for $u \in S_0(x) \setminus \Sigma_\ell(F)$.
+\item Let $T$ be a finite set of finite primes of $F$. A \emph{Kummer map} of exponent $e$ off $T$ for $x$ is a map $\psi \colon G_E \to \Z/\ell^\nu\Z$ for which there exists a locally constant homomorphism $y \colon G_\nu \to \operatorname{Hom}(\Z/\ell^\nu\Z, \Q/\Z)$ (extended by $0$ to $G_F \setminus G_\nu$), unramified outside $T$, satisfying $y(\sigma u \sigma^{-1})(a) = \chi_{\mathrm{cyc}, \ell^\nu}(\sigma) \cdot y(u)(\sigma^{-1} \cdot a)$ for all $\sigma \in G_F$, $u \in G_\nu$, and $a \in M_{\nu, e}^+$, and obeying the global reciprocity law $\sum_{j} y(\varphi'_j)(z(\gamma'_j)) = 0$ for every finite family of distinct split primes $p_j \notin T$ of $F$ (with arithmetic Frobenii $\varphi'_j \in G_\nu$ and $F$-normalized tame generators $\gamma'_j$) and every $z \in \mathcal{Z}_F(e, x, \{p_j\})$, such that $y(g)(a) = a\psi(g)/\ell^\nu \in \Q/\Z$ for all $g \in G_E$ and $a \in \Z/\ell^\nu\Z$.
+\item A function $\psi \colon G_E \to \Z/\ell^\nu\Z$ has \emph{Kummer type of exponent $e$} if it is locally constant and, on $G_\nu$, it is an additive homomorphism satisfying $\psi(a^c) = -\psi(a)$ and $\psi(g a g^{-1}) = \chi_{\mathrm{cyc}, \ell^\nu}(g)^{e+1}\psi(a)$ for all $g \in G_E$ and $a \in G_\nu$.
+\end{enumerate}
+\end{definition}
+
+Note that in Definition~\ref{ribd:def-kummer}(i), for $u \in S_0(x) \setminus \Sigma_\ell(F)$, inertia at $\tilde{A}_u$ and the arithmetic Frobenius $\varphi_i^{-1}$ (which fixes $\mu_{\ell^\nu}$) both lie in $\ker(\chi_{\mathrm{cyc}, \ell^\nu}^+)$ and topologically generate $D_{\tilde{A}_u}(G_F)$, so $D_{\tilde{A}_u}(G_F)$ acts trivially on $M_{\nu, e}^+$ and all local coboundaries automatically satisfy the local conditions.
+
+\begin{proposition}[Kummer maps, reciprocity, and dimension lower bound]\label{ribd:kummer-reciprocity}
+Let $\nu, e \ge 0$ and let $(x_i)_{i \in I}$ be a finite family of $\nu$-split Frobenius data for $E$.
+\begin{enumerate}[label=(\alph*)]
+\item Every Kummer map $\psi \colon G_E \to \Z/\ell^\nu\Z$ of exponent $e$ off $T$ has Kummer type of exponent $e$; in particular, $\psi(1) = 0$, $\psi(a^{-1}) = -\psi(a)$, and $\psi(a^m) = m\psi(a)$ for $a \in G_\nu$ and $m \in \N$.
+\item Suppose $T \supseteq S_0(x)$, $\psi$ is a Kummer map of exponent $e$ off $T$ for $x$, and $(w_j, A_j, \varphi_j)_{j \in J}$ is a finite family of $\nu$-split Frobenius data whose underlying primes $w_j^+$ of $F$ are pairwise distinct and outside $T$. For any coefficient ring $O$, any even class $z \in \mathcal{E}(O, \{w_j : j \in J\}, \nu, e)$ vanishing at every $\varphi_{x_i}$ ($i \in I$), and any $F$-normalized tame generators $\gamma_j \in I_{A_j}(G_E)$ of level $\ell^\nu$,
+\[
+\sum_{j \in J} \psi(\varphi_j) \cdot 2z(\gamma_j) = 0.
+\]
+If moreover $\psi(\varphi_i) = 0$ for all $i \neq j$ and $2\psi(\varphi_j) \mid n$ in $\Z/\ell^\nu\Z$ for an integer $n \in \N$, then $n z(\tau_j) = 0$, where $\tau_j$ is the chosen tame inertia generator at $A_j$.
+\item Assume $\nu > 0$, $E$ has at least $4$ infinite places, and the primes $w_{x_i}^+$ ($i \in I$) are pairwise distinct. Let $\mathcal{K}_{\ell}(e, x, T) \subseteq \operatorname{Map}(G_\nu, \mathbb{F}_\ell)$ be the $\mathbb{F}_\ell$-subspace spanned by the reductions $\psi|_{G_\nu} \bmod \ell$ of Kummer maps of exponent $e$ off $T$ for $x$. Then there exists a finite set $T \supseteq S_0(x)$ of finite primes of $F$ such that $\dim_{\mathbb{F}_\ell} \mathcal{K}_\ell(e, x, T) > |I|$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Let $y$ be the relation realizing $\psi$, so $y(g)(1) = \psi(g)/\ell^\nu \in \Q/\Z$ for $g \in G_E$. Since $a \mapsto a/\ell^\nu$ is injective on $\Z/\ell^\nu\Z$ and $g \mapsto y(\iota_+(g))(1)$ is locally constant, $\psi$ is locally constant, and additivity of $y$ on $G_\nu$ gives $\psi(ab) = \psi(a) + \psi(b)$ for $a, b \in G_\nu$. For any $\sigma \in G_F$ and $a \in G_\nu$, the equivariance of $y$ yields
+\[
+y(\sigma a \sigma^{-1})(1) = \chi_{\mathrm{cyc}, \ell^\nu}(\sigma) \cdot y(a)\bigl(\chi_{\mathrm{cyc}, \ell^\nu}^+(\sigma)^e\bigr) = \frac{\chi_{\mathrm{cyc}, \ell^\nu}(\sigma)\chi_{\mathrm{cyc}, \ell^\nu}^+(\sigma)^e \psi(a)}{\ell^\nu}.
+\]
+Taking $\sigma = c$ (where $\chi_{\mathrm{cyc}, \ell^\nu}(c) = -1$ and $\chi_{\mathrm{cyc}, \ell^\nu}^+(c) = 1$) gives $\psi(a^c) = -\psi(a)$; taking $\sigma = g \in G_E$ gives $\psi(g a g^{-1}) = \chi_{\mathrm{cyc}, \ell^\nu}(g)^{e+1}\psi(a)$. The identities for $1$, $a^{-1}$, and $a^m$ follow directly from additivity on $G_\nu$.
+
+(b) By Lemma~\ref{ribt:detect-even}, it suffices to test the sum against every additive map $f \colon O/\ell^\nu O \to \Z/\ell^\nu\Z$ such that $z_f = f \circ z \in Z^1(G_E, (\Z/\ell^\nu\Z)(-e))$. Put $z_f^+ = z_f \circ \pi_+ \colon G_F \to \Z/\ell^\nu\Z$. Since $z_f(g^c) = z_f(g)$, \eqref{ribd:eq-ofgal-mul} implies $z_f^+ \in Z^1(G_F, M_{\nu, e}^+)$. We verify that $2z_f^+ \in \mathcal{Z}_F(e, x, P)$, where $P = \{w_j^+ : j \in J\}$ is disjoint from $S_0(x)$ because $w_j^+ \notin T \supseteq S_0(x)$:
+\begin{itemize}
+\item For $\sigma \in I_A(G_F)$ above a prime outside $\Sigma_\ell(F) \cup P$, $\pi_+(\sigma)$ lies in inertia above a prime of $E$ outside $\Sigma_\ell(E) \cup \{w_j\}^{\mathrm{cl}}$, where $z$ is unramified, so $z_f^+(\sigma) = 0$.
+\item Whenever $\chi_{\mathrm{cyc}}^+(\sigma) = 1$, $\sigma$ acts trivially on $M_{\nu, e}^+$, so $2z_f^+(\sigma) = z_f^+(\sigma^2)$. For any complex conjugation $c' \in G_F$, $\chi_{\mathrm{cyc}}^+(c') = 1$ and $(c')^2 = 1$, giving $2z_f^+(c') = z_f^+(1) = 0$.
+\item For $u \in \Sigma_\ell(F)$ and $\sigma \in D_{\tilde{A}_u}(G_F) \cap \ker(\chi_{\mathrm{cyc}}^+)$, since $[G_F : G_E] = 2$ we have $\sigma^2 = \iota_+(s)$ for some $s \in D_{\tilde{A}_u}(G_E) \cap \ker(\chi_{\mathrm{cyc}}) \subseteq D_\ell^1$; hence $2z_f^+(\sigma) = z_f(s) = 0$ because $z \in \mathcal{E}$.
+\item For $u \in S_0(x) \setminus \Sigma_\ell(F)$, writing $u = w_i^+$ with $\tilde{A}_u = A_i$, the cocycle $2z_f^+$ vanishes on inertia at $\tilde{A}_u$ (as $u \notin \Sigma_\ell(F) \cup P$) and at the arithmetic Frobenius $\varphi_{x_i}^{-1}$ (since $z(\varphi_{x_i}) = 0$ implies $z_f(\varphi_{x_i}^{-1}) = 0$); since inertia and Frobenius topologically generate $D_{\tilde{A}_u}(G_F)$, $2z_f^+$ vanishes on $D_{\tilde{A}_u}(G_F)$.
+\end{itemize}
+Applying the reciprocity law of $y$ to $2z_f^+$ and the split primes $w_j^+$ with arithmetic Frobenii $\varphi_j^{-1} \in G_\nu$ and tame generators $\gamma_j$ gives $\sum_{j \in J} 2z_f(\gamma_j) \psi(\varphi_j^{-1}) = 0$ in $\Z/\ell^\nu\Z$. Since $\psi(\varphi_j^{-1}) = -\psi(\varphi_j)$ by (a), we obtain $f\bigl(\sum_j \psi(\varphi_j) \cdot 2z(\gamma_j)\bigr) = 0$, proving the sum identity.
+
+For the second claim, since $E/F$ is unramified at finite places, each $w_j$ admits an $F$-normalized tame generator $\gamma_j \in I_{A_j}(G_E)$ of level $\ell^\nu$. When $\psi(\varphi_i) = 0$ for $i \neq j$, the sum collapses to $\psi(\varphi_j) \cdot 2z(\gamma_j) = 0$. On $I_{A_j}(G_E)$, $\chi_{\mathrm{cyc}}$ is trivial (as $w_j \nmid \ell$), so $z|_{I_{A_j}(G_E)}$ is a locally constant homomorphism into an $\ell^\nu$-torsion module; hence $z(\tau_j) = m z(\gamma_j)$ for some $m \in \N$. Writing $n \equiv 2\psi(\varphi_j) a \pmod{\ell^\nu}$ yields $n z(\tau_j) = m a (2\psi(\varphi_j) z(\gamma_j)) = 0$.
+
+(c) Let $R_T$ be the module of relations off $T$ in Definition~\ref{ribd:def-kummer}(ii), and let $\overline{R}_T$ be the image of $R_T$ modulo $\ell$. Every $y \in R_T$ takes values in the $\ell^\nu$-torsion subgroup of $\operatorname{Hom}(\Z/\ell^\nu\Z, \Q/\Z)$, hence determines a unique Kummer map $\psi_y \colon G_E \to \Z/\ell^\nu\Z$; since $R_T$ is finite (as $G_F$ has only finitely many open subgroups of bounded index unramified outside $T$), $\mathcal{K}_\ell(e, x, T)$ is a finite $\mathbb{F}_\ell$-vector space. Choosing a lift $y \in R_T$ for each $\bar{y} \in \overline{R}_T$ defines a map $\overline{R}_T \to \mathcal{K}_\ell(e, x, T)$, $\bar{y} \mapsto \psi_y|_{G_\nu} \bmod \ell$. This map is injective: if $\psi_{y_1}|_{G_\nu} \equiv \psi_{y_2}|_{G_\nu} \pmod{\ell}$, then $\psi_{y_1}(g) - \psi_{y_2}(g) = \ell t(g)$ on $G_\nu$, so $y_1 - y_2 \in \ell \operatorname{Hom}(\Z/\ell^\nu\Z, \Q/\Z)$ on $G_\nu$ and vanishes outside $G_\nu$, giving $\bar{y}_1 = \bar{y}_2$. Thus $|\overline{R}_T| \le |\mathcal{K}_\ell(e, x, T)| = \ell^{\dim_{\mathbb{F}_\ell} \mathcal{K}_\ell(e, x, T)}$.
+
+On the other hand, $\ker(\chi_{\mathrm{cyc}}^+) \subseteq G_\nu \cup G_\nu c$, the $\ell$-torsion of $M_{\nu, e}^+$ has size $\ell$, $F$ is totally real of degree $[F:\Q] = \frac{1}{2}[E:\Q] \ge 2$ (as $E$ has $\ge 4$ infinite places), and $4 \mid \chi_{\mathrm{cyc}}(g) - 1$ for $g \in G_E$ (Lemma~\ref{ribt:four-dvd-cyc}). By the Greenberg--Wiles Euler characteristic formula \cite{Wiles,NSW} for $M_{\nu, e}^+$ over $F$ (comparing the global dual Selmer group unramified outside $T$ with the local conditions at $S_0(x)$ as $T$ grows), there exists a finite $T \supseteq S_0(x)$ with $|\overline{R}_T| \ge \ell^{|S_0(x) \setminus \Sigma_\ell(F)| + 1}$. Since the primes $w_{x_i}^+$ ($i \in I$) are pairwise distinct and off $\ell$, $|S_0(x) \setminus \Sigma_\ell(F)| \ge |I|$, whence $\ell^{|I| + 1} \le \ell^{\dim_{\mathbb{F}_\ell} \mathcal{K}_\ell(e, x, T)}$ and therefore $\dim_{\mathbb{F}_\ell} \mathcal{K}_\ell(e, x, T) > |I|$.
+\end{proof}
+
+We next establish the algebraic separation and local evaluation lemmas needed for the inductive choice of Taylor--Wiles primes.
+
+\begin{lemma}\label{ribd:sep-and-local}
+Let $\nu > 0$, $t, y, h \in \N$, and $\gamma \in G_E$.
+\begin{enumerate}[label=(\alph*)]
+\item Let $u \in \Z_\ell^\times$ satisfy $u^a - 1 \mid \ell^h$ in $\Z_\ell$ for all $0 < a < t$, and suppose $t + 2 \le y$. If $n \in \Z_\ell$ divides $\ell^{3h}$, then for every $0 \le a < t$,
+\[
+n \prod_{\substack{0 \le k < t \\ k \neq a}} (u^a - u^k) \;\Big|\; \ell^{y h} \quad\text{in } \Z_\ell.
+\]
+\item Let $(\psi_i)_{i \in I}$ be a finite family of maps $G_E \to \Z/\ell^\nu\Z$ of Kummer types $\mathrm{ty}(i) \in \{0, \dots, t-1\}$, and let $\psi_0$ have Kummer type $e \in \{0, \dots, t-1\}$. If the reductions $\psi_i|_{G_\nu} \bmod \ell$ for $\mathrm{ty}(i) = e$ are linearly independent over $\mathbb{F}_\ell$ and $\psi_0|_{G_\nu} \bmod \ell$ does not lie in their span, then there exists $u \in G_\nu$ such that $\psi_i(u) = 0$ for all $i \in I$ and
+\[
+\psi_0(u) = \prod_{\substack{0 \le k < t \\ k \neq e}} \bigl(\chi_{\mathrm{cyc}, \ell^\nu}(\gamma)^e - \chi_{\mathrm{cyc}, \ell^\nu}(\gamma)^k\bigr).
+\]
+\item Let $\delta, g \in \ker(\chi_{\mathrm{cyc}})$ and $u \in G_\nu$, put $\sigma = \delta^{\ell^\nu} g g^c u (u^c)^{-1} \in G_\nu$, and let $(\psi_i)_{i \in I}$ be a finite family of maps $G_E \to \Z/\ell^\nu\Z$ of Kummer types $(e_i)_{i \in I}$. Then there is an open neighborhood $U$ of $\sigma$ in $G_E$ such that for every $s \in U$: (i) $\psi_i(s) = 2\psi_i(u)$ for every $i \in I$; and (ii) for every coefficient ring $O$ and every $z \in \mathcal{E}(O, \emptyset, \nu, e)$, $z(s) = 2z(g)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) For $0 \le k < b < t$, $u^b - u^k = u^k(u^{b-k} - 1)$ is a unit multiple of $u^{b-k} - 1 \mid \ell^h$, so $u^a - u^k \mid \ell^h$ for every $k \neq a$. Multiplying over the $t - 1$ indices $k \neq a$ gives $n \prod_{k \neq a}(u^a - u^k) \mid \ell^{3h} \cdot \ell^{(t-1)h} = \ell^{(t+2)h} \mid \ell^{y h}$.
+
+(b) Let $I_e = \{i \in I : \mathrm{ty}(i) = e\}$. By hypothesis, the reductions modulo $\ell$ of the homomorphisms $\psi_0|_{G_\nu}$ and $(\psi_i|_{G_\nu})_{i \in I_e}$ are linearly independent over $\mathbb{F}_\ell$, so the combined map $\Psi \colon G_\nu \to (\Z/\ell^\nu\Z)^{\{0\} \sqcup I_e}$ is surjective modulo $\ell$. Since $(\ell)$ lies in the Jacobson radical of the local ring $\Z/\ell^\nu\Z$, Nakayama's lemma implies that $\Psi$ is surjective. Pick $g \in G_\nu$ with $\psi_0(g) = 1$ and $\psi_i(g) = 0$ for all $i \in I_e$. Put $c_\gamma = \chi_{\mathrm{cyc}, \ell^\nu}(\gamma) \in (\Z/\ell^\nu\Z)^\times$. Given any $b \in G_\nu$ and $a \in \{0, \dots, t-1\}$, lifting $c_\gamma^{-1}$ and $-c_\gamma^a$ to positive integers $m_1, m_2$ and setting $b' = (\gamma b \gamma^{-1})^{m_1} b^{m_2} \in G_\nu$ gives, for any map $\psi$ of Kummer type $d$,
+\[
+\psi(b') = c_\gamma^{-1} c_\gamma^{d+1}\psi(b) - c_\gamma^a \psi(b) = (c_\gamma^d - c_\gamma^a)\psi(b).
+\]
+Iterating this step over all $a \in \{0, \dots, t-1\} \setminus \{e\}$ starting from $g$ produces $u \in G_\nu$ such that $\psi(u) = \prod_{k \neq e}(c_\gamma^d - c_\gamma^k)\psi(g)$ for every $\psi$ of Kummer type $d$. For $\psi = \psi_0$ ($d = e$) this equals $\prod_{k \neq e}(c_\gamma^e - c_\gamma^k)$; for $\psi = \psi_i$ with $\mathrm{ty}(i) = e$ it vanishes because $\psi_i(g) = 0$; and for $\psi_i$ with $\mathrm{ty}(i) \neq e$ the factor $k = \mathrm{ty}(i)$ in the product vanishes.
+
+(c) For any map $f \colon G_E \to \Z/\ell^\nu\Z$ satisfying $f(ab) = f(a) + f(b)$ whenever $a \in \ker(\chi_{\mathrm{cyc}})$ and $b \in G_\nu$, induction on $n$ gives $f(\delta^n g g^c u (u^c)^{-1}) = n f(\delta) + f(g) + f(g^c) + f(u) - f(u^c)$ (since $u(u^c)^{-1} \in \ker(\chi_{\mathrm{cyc}})$ and $u^c \in G_\nu$ give $f(u) = f(u(u^c)^{-1}) + f(u^c)$). At $n = \ell^\nu$, the term $\ell^\nu f(\delta)$ vanishes in $\Z/\ell^\nu\Z$. For each $i \in I$, oddness of $\psi_i$ under $c$ gives $\psi_i(g) + \psi_i(g^c) = 0$ and $\psi_i(u) - \psi_i(u^c) = 2\psi_i(u)$, so $\psi_i(\sigma) = 2\psi_i(u)$, and local constancy of $\psi_i$ extends this to an open neighborhood $U_i$ of $\sigma$. For even classes, there are only finitely many cocycles in $Z^1(G_E, (\Z/\ell^\nu\Z)(-e))$ unramified outside $\Sigma_\ell$ (by Hermite--Minkowski finiteness \cite{Neukirch}), so all of them are simultaneously constant on a single open neighborhood $U_0$ of $\sigma$. Setting $U = U_0 \cap \bigcap_{i \in I} U_i$ gives an open neighborhood of $\sigma$ on which both~(i) and~(ii) hold. For any $s \in U$, $O$, $z \in \mathcal{E}(O, \emptyset, \nu, e)$, and additive test map $f \colon O/\ell^\nu O \to \Z/\ell^\nu\Z$ as in Lemma~\ref{ribt:detect-even}, $f \circ z$ is unramified outside $\Sigma_\ell$ and even under $c$, so
+\[
+f(z(s)) = f(z(\sigma)) = f(z(g)) + f(z(g^c)) + f(z(u)) - f(z(u^c)) = 2f(z(g)) = f(2z(g)).
+\]
+Lemma~\ref{ribt:detect-even} concludes $z(s) = 2z(g)$.
+\end{proof}
+
+We say that a set $W$ of Frobenius data for $E$ contains \emph{most Frobenii near $\sigma \in G_E$} if $W$ belongs to the filter $\mathcal{F}_{\mathrm{Frob}}(\sigma)$ generated by the sets of all Frobenius data $(w, A, \varphi)$ with $w$ outside a finite set of places and $\varphi$ in a neighborhood of $\sigma$ (which is proper by Chebotarev's density theorem \cite{Neukirch}).
+
+\begin{theorem}[Existence of prime triangles]\label{ribd:exists-prime-triangle}
+Let $t, N, y, h \in \N$ with $N > 0$ and $N + t < y$, and suppose $E \subseteq \Q(\mu_N)$ has at least $4$ infinite places. Let $\gamma \in G_E$ topologically generate $G_E / \ker(\chi_{\mathrm{cyc}})$, assume $\chi_{\mathrm{cyc}}(\gamma)^a - 1 \mid \ell^h$ in $\Z_\ell$ for all $0 < a < t$, and assume either $\ell \le y^2$ or $h = 0$. Let $W$ be a set of Frobenius data for $E$ such that for all $\nu \ge 0$ and $g \in G_E$, there exists $\delta \in \ker(\chi_{\mathrm{cyc}})$ for which $W$ contains most Frobenii near $\delta^{\ell^\nu} g$. Then there exist a finite linearly ordered set $J$ and a monotone map $\mathrm{ty} \colon J \to \{1, \dots, t-1\}$ such that for every $\nu > 0$, there exists a family of $\nu$-split Frobenius data $(w_j, A_j, \varphi_j)_{j \in J}$ in $W$, with $w_j$ pairwise disjoint from each other and from all $\bar{w}_i$, $q_{w_j} \equiv 1 \pmod{\ell^\nu}$, and tame inertia generators $\tau_j$ at $A_j$, forming a prime triangle (Definition~\ref{ribt:def-even-tame}(iii)) for $\gamma^{-1}$ of level $\ell^\nu$ with separation $\ell^{yh}$ and total bound $y^{22} h$.
+\end{theorem}
+\begin{proof}
+Because $E \subseteq \Q(\mu_N)$ and $\gamma^{-1}$ topologically generates $G_E / \ker(\chi_{\mathrm{cyc}})$, global class field theory and the explicit bound on the $p$-rank of ray class groups of $\Q(\mu_N)$ (see \cite{Neukirch,DDT}) produce a finite set $s \subset \ker(\chi_{\mathrm{cyc}})$ of test points such that: (i) if $\ell \le y^2$, then $|s| \le y^{20}$; and (ii) for every coefficient ring $O$, $e \ge 0$, and $\nu > 0$, any $z \in \mathcal{S}(O(-e), \Sigma_\ell, \emptyset, O/\ell^\nu O)$ vanishing at $\gamma^{-1}$ and on $s$ is identically zero. Fix a linear order on $s$, put $J = \{1, \dots, t-1\} \times s$ with the lexicographic order, and let $\mathrm{ty}(e, g) = e$, which is monotone. Since $N \ge 1$ and $N + t < y$, we have $t + 2 \le y$. Moreover, for every $0 < e < t$, Lemma~\ref{ribt:four-dvd-cyc} gives $4 \mid \chi_{\mathrm{cyc}}(\gamma^e) - 1 \mid \ell^h$, so $4(\chi_{\mathrm{cyc}}(\gamma)^e - 1)^2 \mid \ell^{3h}$ in $\Z_\ell$.
+
+Fix $\nu > 0$. By well-founded recursion along $J$, we construct for each $j = (e_j, g_j) \in J$ a triple $(x_j, T_j, \psi_j)$ consisting of a $\nu$-split Frobenius datum $x_j = (w_j, A_j, \varphi_j) \in W$, a finite set $T_j$ of primes of $F$, and a map $\psi_j \colon G_E \to \Z/\ell^\nu\Z$ such that:
+\begin{enumerate}[label=(\arabic*)]
+\item $T_j \supseteq S_0((x_i)_{i < j,\, \mathrm{ty}(i) = e_j})$ and $\psi_j$ is a Kummer map of exponent $e_j$ off $T_j$ for $(x_i)_{i < j,\, \mathrm{ty}(i) = e_j}$;
+\item $\psi_j|_{G_\nu} \bmod \ell$ lies outside the $\mathbb{F}_\ell$-span of $\{\psi_i|_{G_\nu} \bmod \ell : i < j,\, \mathrm{ty}(i) = e_j\}$;
+\item $w_j^+$ is distinct from all $w_i^+$ ($i < j$) and avoids $T_j \cup \bigcup_{i < j} T_i$;
+\item $\psi_i(\varphi_j) = 0$ for all $i < j$, $2\psi_j(\varphi_j) \mid \ell^{yh}$ in $\Z/\ell^\nu\Z$, and $z(\varphi_j) = 2z(g_j)$ for all $O$ and $z \in \mathcal{E}(O, \emptyset, \nu, e_j)$.
+\end{enumerate}
+To perform the inductive step at $j$, assume $(x_i, T_i, \psi_i)$ have been chosen for all $i < j$. By (3), the primes $w_i^+$ ($i < j$) are pairwise distinct; by (2), the reductions $\psi_i|_{G_\nu} \bmod \ell$ with $i < j$ and $\mathrm{ty}(i) = e_j$ are linearly independent over $\mathbb{F}_\ell$. Proposition~\ref{ribd:kummer-reciprocity}(c) produces $T_j$ and $\psi_j$ satisfying (1)--(2). By Proposition~\ref{ribd:kummer-reciprocity}(a) and Lemma~\ref{ribd:sep-and-local}(b), there exists $u \in G_\nu$ with $\psi_i(u) = 0$ for all $i < j$ and $\psi_j(u) = \prod_{k \neq e_j}(\chi_{\mathrm{cyc}, \ell^\nu}(\gamma)^{e_j} - \chi_{\mathrm{cyc}, \ell^\nu}(\gamma)^k)$. Choose $\delta \in \ker(\chi_{\mathrm{cyc}})$ so that $W$ contains most Frobenii near $\sigma = \delta^{\ell^\nu} g_j g_j^c u (u^c)^{-1}$. By Lemma~\ref{ribd:sep-and-local}(c) and openness of $G_\nu$, there is a neighborhood $U$ of $\sigma$ inside $G_\nu$ on which $\psi_j(s) = 2\psi_j(u)$, $\psi_i(s) = 2\psi_i(u) = 0$ ($i < j$), and $z(s) = 2z(g_j)$ for all $O$ and $z \in \mathcal{E}(O, \emptyset, \nu, e_j)$. Since the filter $\mathcal{F}_{\mathrm{Frob}}(\sigma)$ is proper (Chebotarev's theorem \cite{Neukirch}) and almost all places $w$ of $E$ avoid $\Sigma_\ell$ and the finite set $T_j \cup \bigcup_{i < j} (T_i \cup \{w_i^+\})$, we obtain a $\nu$-split datum $x_j = (w_j, A_j, \varphi_j) \in W$ with $\varphi_j \in U$ satisfying (3) and the first and third clauses of (4). Finally, since $4 \mid \ell^{3h}$ (as $J$ is nonempty so $t \ge 2$), Lemma~\ref{ribd:sep-and-local}(a) yields $4 \prod_{k \neq e_j}(\chi_{\mathrm{cyc}}(\gamma)^{e_j} - \chi_{\mathrm{cyc}}(\gamma)^k) \mid \ell^{yh}$ in $\Z_\ell$; reducing modulo $\ell^\nu$ gives $2\psi_j(\varphi_j) = 4\psi_j(u) \mid \ell^{yh}$ in $\Z/\ell^\nu\Z$, completing (4).
+
+We verify that $(w_j, \tau_j, \varphi_j)_{j \in J}$ satisfies all properties of the theorem. Since $w_j^+$ are pairwise distinct and each $w_j$ has prime norm (so $w_j \neq \bar{w}_j$), the places $w_j$ are pairwise distinct and disjoint from all $\bar{w}_i$. Because $\varphi_j^{-1}$ is arithmetic Frobenius at $w_j \nmid \ell$ and fixes $\mu_{\ell^\nu}$, $q_{w_j} \equiv 1 \pmod{\ell^\nu}$. For the prime-triangle axioms of Definition~\ref{ribt:def-even-tame}(iii) with $a = \gamma^{-1}$, $b = yh$, and $c = y^{22} h$:
+\begin{itemize}
+\item[(a)] Each $x_j$ is $\nu$-split, giving a tame generator family of level $\nu$.
+\item[(b)] If $h = 0$, then $(|J| + |s| + 1)yh = 0 = y^{22}h$. If $\ell \le y^2$, then $|s| \le y^{20}$, $|s| + 1 \le 2y^{20}$, and $|J| \le t |s| \le t y^{20}$, so $(|J| + |s| + 1)yh \le (t + 2) y^{20} \cdot yh \le y^{22}h$. The detection and doubling properties hold by choice of $s$ and (4).
+\item[(c),(e)] Lemma~\ref{ribd:sep-and-local}(a) with $n = 1$ gives $\prod_{k \neq e}(u^e - u^k) \mid \ell^{yh}$ ($u = \chi_{\mathrm{cyc}}(\gamma)$), and with $n = 4(u^e - 1)^2 \mid \ell^{3h}$ gives $4(u^e - 1)^2 \mid \ell^{yh}$ for $0 < e < t$.
+\item[(d)] Fix $j \in J$ and $z \in \mathcal{E}(O, \{w_i : i \in J\}, \nu, \mathrm{ty}(j))$ vanishing at $\tau_i$ for $i < j$ and at $\varphi_i$ for $i < j$ with $\mathrm{ty}(i) = \mathrm{ty}(j)$. Since $z$ is even and $\chi_{\mathrm{cyc}}(\tau_i) = 1$, $z((\tau_i^c)^{-1}) = -z(\tau_i^c) = -z(\tau_i) = 0$ for all $i < j$; by Proposition~\ref{ribt:kill-tame-unram}, $z$ is unramified at all $w_i, \bar{w}_i$ ($i < j$), so $z \in \mathcal{E}(O, \{w_i : i \ge j\}, \nu, \mathrm{ty}(j))$. By (3) and (4), every $w_i^+$ ($i \ge j$) avoids $T_j$, and $\psi_j(\varphi_i) = 0$ for all $i > j$. Proposition~\ref{ribd:kummer-reciprocity}(b) applied to $\psi_j$ on $\{i \in J : i \ge j\}$ with $n = \ell^{yh}$ yields $\ell^{yh} z(\tau_j) = 0$. \qedhere
+\end{itemize}
+\end{proof}
+
+We now pass from prime triangles to the triangle-cost bound required for Fitting ideals. Recall that for a module $Z$ of functions $G_E \to B$ over a coefficient ring $O$, elements $\tau, \tau', \varphi, \varphi' \colon J \to G_E$, a subset $I \subseteq J$, $C \in O$, and $b \in \N \cup \{\infty\}$, we say $Z$ has \emph{triangle cost} $(I, C, b)$ if there exists $L \subseteq G_E$ such that, setting $Z_0 = \{c \in Z : c|_L = 0\}$:
+\begin{enumerate}[label=(\alph*)]
+\item for every $j \in I$ and $c \in Z_0$, if $c(\tau_i) = c(\tau'_i)$ for all $i < j$ and $c(\varphi_i) = c(\varphi'_i)$ for all $i < j$ in $I$, then $C(c(\tau_j) - c(\tau'_j)) = 0$;
+\item for every submodule $S \le Z_0$ whose members vanish at all $\tau_j, \tau'_j$ ($j \in J$) and satisfy $c(\varphi_j) = c(\varphi'_j)$ for all $j \in I$, $\operatorname{len}_O(Z/Z_0) + \operatorname{len}_O(S/S[C]) \le b$.
+\end{enumerate}
+Let $D_{\ell, e}$ denote the union of the inertia groups above $\Sigma_\ell$ if $e = 0$, and $D_\ell^1 = \bigcup_{v \in \Sigma_\ell} (D_v \cap \ker \chi_{\mathrm{cyc}})$ if $e > 0$. Write $\mathrm{Sha}^{\mathrm{odd}}(\ell, E, O, e, \nu)$ for the module of cocycles $z \in \mathcal{S}(O(-e), \Sigma_\ell, \emptyset, O/\ell^\nu O)$ vanishing on $D_{\ell, e}$ and satisfying $z(g^c) = -z(g)$ when $e \neq 0$.
+
+\begin{theorem}[Triangle cost for Tate-twist cocycles]\label{ribd:tate-triangle-cost}
+Let $(w_j, \tau_j, \varphi_j, g_0, \mathrm{ty})_{j \in J}$ be a prime triangle of level $\ell^\nu$ with separation $\ell^h$ and bound $c$ for $t$ twists, and let $0 \le e < t$. Let $Z \le \mathcal{S}(O(-e), \Sigma_\ell \cup \{w_j\}^{\mathrm{cl}}, \emptyset, O/\ell^\nu O)$ be an $O$-submodule such that $(\chi_{\mathrm{cyc}}(g_0)^{-e} - 1)z(g_0) = 0$ for every $z \in Z$ unramified outside $\Sigma_\ell$. Set $Z^{\mathrm{crys}} \le Z$ to be the submodule of cocycles obeying the local crystalline linear relations of $O(-e)$ at every place $v \in \Sigma_\ell$ (as in \cite{BK}). Then $Z$ has triangle cost $(\{j \in J : \mathrm{ty}(j) = e\}, \ell^h, b)$ with respect to $\tau_j$, $\tau'_j = (\tau_j^c)^{-1}$, $\varphi_j$, $\varphi'_j = (\varphi_j^c)^{-1}$, for any $b \ge \operatorname{len}_O(Z/Z^{\mathrm{crys}}) + \operatorname{len}_O \mathrm{Sha}^{\mathrm{odd}}(\ell, E, O, e, \nu)$.
+\end{theorem}
+\begin{proof}
+We first establish three auxiliary facts for cocycles $z \in Z$:
+\begin{enumerate}[label=(\arabic*)]
+\item For every $j \in J$, $z(\tau'_j) = -z(\tau_j^c)$ and $z(\varphi'_j) = -z(\varphi_j^c)$. Indeed, by Lemma~\ref{ribt:four-dvd-cyc}, $\chi_{\mathrm{cyc}}(\tau_j) = 1$ and $\chi_{\mathrm{cyc}}(\varphi_j)^{-e} \equiv 1 \pmod{\ell^\nu}$, so both $\tau_j^c$ and $\varphi_j^c$ act trivially on $(O/\ell^\nu O)(-e)$; the cocycle rule $0 = z(1) = z(g^{-1}) + g^{-1} \cdot z(g)$ then gives $z(g^{-1}) = -z(g)$ for $g \in \{\tau_j^c, \varphi_j^c\}$.
+\item If $e \neq 0$ and $z$ vanishes on $D_{\ell, e} = D_\ell^1$, then $z^+ = z + z \circ (\cdot)^c$ belongs to $\mathcal{E}(O, \{w_j\}, \nu, e)$. Indeed, complex conjugation fixes $\chi_{\mathrm{cyc}}$, permutes $\Sigma_\ell$, preserves $\{w_j\}^{\mathrm{cl}}$, and preserves $D_\ell^1$, so $z \circ (\cdot)^c$ satisfies the same cocycle, unramifiedness, local-constancy, and $D_\ell^1$-vanishing properties as $z$, and $z^+$ is invariant under $(\cdot)^c$.
+\item Every $z \in Z^{\mathrm{crys}}$ vanishes on $D_{\ell, e}$. Indeed, given $g \in D_{\ell, e}$ lying in the decomposition group $D_A$ of a place $A$ above $v \in \Sigma_\ell$, conjugate $A$ by some $s \in G_E$ onto the chosen place $A_v$ above $v$. Then $g' = s g s^{-1} \in D_{A_v}$ acts trivially on $O(-e)$ (and lies in $I_{A_v}$ when $e = 0$), so every crystalline cocycle of $O(-e)$ at $v$ vanishes at $g'$ \cite{BK}. Evaluating the singleton relation at $g'$ gives $z(g') = 0$. Computing $z(s^{-1} g') = z(g s^{-1})$ in two ways using $g \cdot z(s^{-1}) = z(s^{-1})$ gives $z(s^{-1}) + s^{-1} \cdot z(g') = z(g) + z(s^{-1})$, hence $z(g) = 0$.
+\end{enumerate}
+
+Now take $L = D_{\ell, e}$ and $Z_0 = \{z \in Z : z|_L = 0\}$. By (3), $Z^{\mathrm{crys}} \le Z_0$, so $\operatorname{len}_O(Z/Z_0) \le \operatorname{len}_O(Z/Z^{\mathrm{crys}})$.
+
+To verify clause (a) of triangle cost, let $j \in J$ with $\mathrm{ty}(j) = e$ (hence $e > 0$) and $z \in Z_0$ satisfy $z(\tau_i) = z(\tau'_i)$ for $i < j$ and $z(\varphi_i) = z(\varphi'_i)$ for $i < j$ with $\mathrm{ty}(i) = e$. By (2), $z^+ \in \mathcal{E}(O, \{w_i\}, \nu, e)$. By (1), $z(\tau_i) = z(\tau'_i) \iff z^+(\tau_i) = 0$ and similarly for $\varphi_i$. Definition~\ref{ribt:def-even-tame}(iii)(d) therefore yields $\ell^h z^+(\tau_j) = 0$, which by (1) means $\ell^h z(\tau_j) = \ell^h z(\tau'_j)$.
+
+To verify clause (b), let $S \le Z_0$ be a submodule whose members vanish at all $\tau_j, \tau'_j$ and satisfy $z(\varphi_j) = z(\varphi'_j)$ for $\mathrm{ty}(j) = e$. By Proposition~\ref{ribt:kill-tame-unram}, every $z \in S$ is unramified outside $\Sigma_\ell$. If $e = 0$, then $S \le \mathrm{Sha}^{\mathrm{odd}}(\ell, E, O, 0, \nu)$, so $\operatorname{len}_O(S/S[\ell^h]) \le \operatorname{len}_O(S) \le \operatorname{len}_O \mathrm{Sha}^{\mathrm{odd}}(\ell, E, O, 0, \nu)$. Suppose $e > 0$, and consider the $O$-linear map $\theta \colon S \to \mathrm{Sha}^{\mathrm{odd}}(\ell, E, O, e, \nu)$, $\theta(z) = z \circ (\cdot)^c - z = z^+ - 2z$. By (2), $\theta(z)$ is unramified outside $\Sigma_\ell$, vanishes on $D_\ell^1$, and satisfies $\theta(z)(g^c) = -\theta(z)(g)$, so $\theta$ indeed lands in $\mathrm{Sha}^{\mathrm{odd}}$. It suffices to show $\ker(\theta) \subseteq S[\ell^h]$, for then $\operatorname{len}_O(S/S[\ell^h]) \le \operatorname{len}_O(S/\ker\theta) \le \operatorname{len}_O \mathrm{Sha}^{\mathrm{odd}}$. Let $z \in \ker(\theta)$, so $z \circ (\cdot)^c = z$ and $z^+ = 2z \in \mathcal{E}(O, \emptyset, \nu, e)$. Let $s \subset \ker(\chi_{\mathrm{cyc}})$ be the test set of Definition~\ref{ribt:def-even-tame}(iii)(b). For each $g \in s$, there exists $j \in J$ with $\mathrm{ty}(j) = e$ such that $4z(g) = 2z^+(g) = z^+(\varphi_j) = 0$ (using (1) and $z(\varphi_j) = z(\varphi'_j)$). Put $d = \chi_{\mathrm{cyc}}(g_0)^{-e} - 1 \in O$. Then $4dz \in S$ is unramified outside $\Sigma_\ell$, vanishes on $s$, and vanishes at $g_0$ by hypothesis, so $4dz = 0$ by Definition~\ref{ribt:def-even-tame}(iii)(b). By Definition~\ref{ribt:def-even-tame}(iii)(e), $4d^2 \mid \ell^h$ in $O$, whence $\ell^h z = 0$. Combining the bounds on $\operatorname{len}_O(Z/Z_0)$ and $\operatorname{len}_O(S/S[\ell^h])$ completes the proof.
+\end{proof}
+
+\subsection{Amitsur's formula and Ribet's polynomial for block matrices}\label{ribd:subsec-amitsur}
+
+We next develop the noncommutative determinant and Cayley--Hamilton machinery underlying the first-order Ribet lemma below. Throughout this subsection, $R \to L$ is a homomorphism of commutative rings, $\Lambda$ is an $R$-algebra, $\sigma$ and $N$ are finite index sets, and for a matrix $P \in M_N(\Lambda)$ and an $R$-algebra map $\rho \colon \Lambda \to M_\sigma(L)$ we denote by $\rho^{\mathrm{blk}}(P) \in M_{N \times \sigma}(L)$ the flattened block matrix with $(i,a),(j,b)$-entry $\rho(P_{ij})_{ab}$.
+
+\begin{lemma}[Amitsur's formula for block matrices]\label{ribd:amitsur-blocks}
+Let $\rho \colon \Lambda \to M_\sigma(L)$ be an $R$-algebra homomorphism such that for every $w \in \Lambda$, all coefficients of the characteristic polynomial $\det(X I_\sigma - \rho(w)) \in L[X]$ lie in $\operatorname{im}(R \to L)$. Then for every $P \in M_N(\Lambda)$, all coefficients of the characteristic polynomial of $\rho^{\mathrm{blk}}(P) \in M_{N \times \sigma}(L)$ lie in $\operatorname{im}(R \to L)$.
+\end{lemma}
+\begin{proof}
+By Amitsur's formula \cite{Amitsur}, the coefficients of the characteristic polynomial of a sum of square matrices are universal integer polynomials in the characteristic-polynomial coefficients of words in the summands; hence it suffices to check the claim on a set of $R$-algebra generators (in fact an $R$-spanning set) of $M_N(\Lambda)$. Every $Q \in M_N(\Lambda)$ is the sum over $q \in N$ of its single-row matrices $Q^{(q)}$ supported in row $q$. Under $\rho^{\mathrm{blk}}$, $Q^{(q)}$ factors as $\rho^{\mathrm{blk}}(Q^{(q)}) = C_q R_q$, where $C_q \in M_{(N \times \sigma) \times \sigma}(L)$ is the $q$-th block column of $I_{N \times \sigma}$ and $R_q \in M_{\sigma \times (N \times \sigma)}(L)$ is the $q$-th block row of $\rho^{\mathrm{blk}}(Q)$. Reversing the product gives $R_q C_q = \rho(Q_{qq}) \in M_\sigma(L)$. By the standard identity for characteristic polynomials of reversed matrix products,
+\[
+X^{|\sigma|} \det\bigl(X I_{N \times \sigma} - C_q R_q\bigr) = X^{|N||\sigma|} \det\bigl(X I_\sigma - \rho(Q_{qq})\bigr),
+\]
+so every coefficient of $\det(X I_{N \times \sigma} - \rho^{\mathrm{blk}}(Q^{(q)}))$ is either $0$ or a coefficient of $\det(X I_\sigma - \rho(Q_{qq}))$, hence lies in $\operatorname{im}(R \to L)$.
+\end{proof}
+
+\begin{lemma}[Adjugates over $\Lambda{[X]}$ and bimodule annihilation]\label{ribd:cramer-adjugate}
+Let $\rho \colon \Lambda \to M_\sigma(L)$ satisfy the hypothesis of Lemma~\ref{ribd:amitsur-blocks}.
+\begin{enumerate}[label=(\alph*)]
+\item For every $B \in M_N(\Lambda[X])$, there exist $P \in R[X]$ and $B' \in M_N(\Lambda[X])$ such that the image of $P(0)$ in $L$ equals $\det\bigl(\rho^{\mathrm{blk}}(B(0))\bigr)$ and, for all $i, j \in N$ and $m \ge 0$, the coefficient of $X^m$ in $(B'B)_{ij}$ has the same image under $\rho$ as the coefficient of $X^m$ in $\delta_{ij} P \in \Lambda[X]$.
+\item Let $\pi \colon \Lambda \to Q$ be a ring homomorphism, $y \in \Lambda^N$, $\rho_0 \in \Lambda$, and $B, B_1 \in M_N(\Lambda)$ satisfy $\pi((By)_i) = \pi((B_1 y)_i \rho_0)$ for all $i \in N$. If $P \in R[X]$ and $B' \in M_N(\Lambda[X])$ satisfy $\pi(((B'(B - X B_1))_{ij})_m) = \pi((\delta_{ij} P)_m)$ for all $i, j \in N$ and $m \ge 0$, then $\pi(y_i P(\rho_0)) = 0$ for every $i \in N$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Extend $\rho$ coefficientwise to an $R[X]$-algebra homomorphism $\rho_X \colon \Lambda[X] \to M_\sigma(L[X])$. Each monomial $w X^m \in \Lambda[X]$ is $X^m \cdot w$, and $\rho_X(w) = \rho(w)$ has characteristic polynomial over $\operatorname{im}(R[X] \to L[X])$. By Amitsur's formula on the $R[X]$-spanning set $\Lambda \subset \Lambda[X]$, every $\rho_X(p)$ ($p \in \Lambda[X]$) has characteristic polynomial over $\operatorname{im}(R[X] \to L[X])$. Lemma~\ref{ribd:amitsur-blocks} over $R[X] \to L[X]$ then implies that the characteristic polynomial of $\rho_X^{\mathrm{blk}}(B) \in M_{N \times \sigma}(L[X])$ has all coefficients in $\operatorname{im}(R[X] \to L[X])$. In particular, its determinant is the image of some $P \in R[X]$, and the Cayley--Hamilton theorem expresses the adjugate of $\rho_X^{\mathrm{blk}}(B)$ as a polynomial in $\rho_X^{\mathrm{blk}}(B)$ with coefficients in $R[X]$, yielding $B' \in M_N(\Lambda[X])$ with $\rho_X^{\mathrm{blk}}(B' B) = P \cdot I_{N \times \sigma}$. Comparing $(i,j)$-blocks and coefficients of $X^m$ gives the second assertion, while evaluating at $X = 0$ gives the image of $P(0)$ equal to $\det(\rho^{\mathrm{blk}}(B(0)))$.
+
+(b) Make $Q$ a left $\Lambda[X]$-module by letting $\Lambda$ act via left multiplication through $\pi$ and letting $X$ act via right multiplication by $\pi(\rho_0)$; these two actions commute by associativity in $Q$. By definition of this action, if $c, c' \in \Lambda[X]$ have $\pi(c_m) = \pi(c'_m)$ for all $m \ge 0$, then $c \cdot q = c' \cdot q$ for all $q \in Q$. Moreover, by induction on $\deg p$, any $p \in R[X]$ satisfies $p \cdot \pi(r) = \pi(r p(\rho_0))$ for all $r \in \Lambda$. For each $l \in N$,
+\[
+\sum_{j \in N} (B - X B_1)_{lj} \cdot \pi(y_j) = \pi\bigl((By)_l\bigr) - \pi\bigl((B_1 y)_l \rho_0\bigr) = 0.
+\]
+Therefore, for every $i \in N$,
+\[
+\pi(y_i P(\rho_0)) = \sum_{j \in N} (\delta_{ij} P) \cdot \pi(y_j) = \sum_{j \in N} \bigl(B'(B - X B_1)\bigr)_{ij} \cdot \pi(y_j) = \sum_{l \in N} B'_{il} \cdot \sum_{j \in N} (B - X B_1)_{lj} \cdot \pi(y_j) = 0. \qedhere
+\]
+\end{proof}
+
+\begin{proposition}[Ribet's polynomial]\label{ribd:ribet-polynomial}
+Assume $\sigma \neq \emptyset$, let $\rho \colon \Lambda \to M_\sigma(L)$ be an $R$-algebra map such that $\{w \in \Lambda : \det(X I_\sigma - \rho(w)) \in \operatorname{im}(R \to L)[X]\}$ spans $\Lambda$ over $R$, and let $\mathfrak{a} \trianglelefteq \Lambda$ be a two-sided ideal containing $\ker\rho$. Let $y \in \Lambda^N$, $I = \sum_{i \in N} \Lambda y_i$, $\rho_0 \in \Lambda$, and $B \in M_N(\Lambda)$ satisfy $(By)_i \in \mathfrak{a} + I\rho_0$ for every $i \in N$. Then there exists $P \in R[X]$ such that:
+\begin{enumerate}[label=(\alph*)]
+\item the image of $P(0)$ in $L$ equals $\det\bigl(\rho^{\mathrm{blk}}(B)\bigr)$;
+\item $z P(\rho_0) \in \mathfrak{a}$ for every $z \in I$;
+\item $\operatorname{tr}\rho(\rho_1 P(\rho_0)) \in \operatorname{im}(R \to L)$ for every $\rho_1 \in \Lambda$;
+\item whenever $\delta \in R$ and $z_0 \in I$ satisfy $\rho(z_0) = \delta I_\sigma$, for every $\rho_1 \in \Lambda$ there exists $a \in \mathfrak{a}$ with $\delta \operatorname{tr}\rho(\rho_1 P(\rho_0)) = \operatorname{tr}\rho(a)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+By Amitsur's formula \cite{Amitsur} on the spanning set, $\rho$ satisfies the hypothesis of Lemma~\ref{ribd:amitsur-blocks}. Write $(By)_i = a_i + (B_1 y)_i \rho_0$ with $a_i \in \mathfrak{a}$ and $B_1 \in M_N(\Lambda)$, and set $B_X = B - X B_1 \in M_N(\Lambda[X])$. Lemma~\ref{ribd:cramer-adjugate}(a) yields $P \in R[X]$ and $B' \in M_N(\Lambda[X])$ with $P(0) \mapsto \det(\rho^{\mathrm{blk}}(B))$ and $\rho((B' B_X)_{ij, m}) = \rho((\delta_{ij} P)_m)$. Let $\pi \colon \Lambda \to \Lambda/\mathfrak{a}$ be the quotient map. Since $\ker\rho \subseteq \mathfrak{a}$, $\pi((B' B_X)_{ij, m}) = \pi((\delta_{ij} P)_m)$ and $\pi((By)_i) = \pi((B_1 y)_i \rho_0)$. Lemma~\ref{ribd:cramer-adjugate}(b) then gives $y_i P(\rho_0) \in \mathfrak{a}$ for every $i \in N$, and left-multiplying by $\Lambda$ yields (b). Since $\sigma \neq \emptyset$, the trace of $\rho(\rho_1 P(\rho_0))$ is minus the degree-$(|\sigma|-1)$ coefficient of its characteristic polynomial, giving (c). Finally, under the hypothesis of (d), $a = \rho_1 z_0 P(\rho_0) \in \mathfrak{a}$ by (b), and $\rho(a) = \rho(\rho_1)\rho(z_0)\rho(P(\rho_0)) = \delta \rho(\rho_1 P(\rho_0))$, so taking traces gives (d).
+\end{proof}
+
+\begin{theorem}[Ribet's element for a matrix of tied rows]\label{ribd:ribet-element-tied}
+Let $O$ and $L$ be commutative rings with $O \to L$, $G$ a group, $Y$ a set, and $u_x \colon O[G] \to M_\sigma(O)$ ($x \in Y$) a family of $O$-algebra representations. Let $S \subseteq (Y \to L)$ be an $O$-subalgebra containing the constants from $O$ (via $\kappa \colon O \to S$) and all functions $x \mapsto (\det(X I_\sigma - u_x(g)))_k$ ($g \in G$, $k \ge 0$), and let $\mathcal{J} \subseteq (Y \to L)$ be an $S$-submodule. Let $y \in O[G]^N$, $I = \sum_i O[G] y_i$, $\rho_0, \rho_1 \in O[G]$, and let $\mathfrak{a}_0 \subseteq O[G]$ be the left ideal generated by $\{w \in O[G] : \forall g \in G,\, (x \mapsto \operatorname{tr}(u_x(wg))) \in \mathcal{J}\}$. Suppose $B \in M_N(O[G])$ satisfies $(By)_i \in \mathfrak{a}_0 + I\rho_0$ for all $i \in N$. Suppose further that on a subset $\mathcal{X} \subseteq Y$, after a fixed reindexing $\sigma \simeq r \sqcup \{0, \dots, t-1\}$ ($t \ge 1$), each $u_x$ ($x \in \mathcal{X}$) splits as $\psi_x \oplus \bigoplus_{e=0}^{t-1} \eta_e$ with $\psi_x(\rho_1) = 0$, $\eta_e(\rho_1) = \mu_0 \delta_{e,0}$ ($\mu_0 \in O$), and $\eta_0(\rho_0) = 0$. Then there exists $f \in S$ such that:
+\begin{enumerate}[label=(\alph*)]
+\item $f \cdot \det(u_\bullet(w)) \in \mathcal{J}$ for every $w \in I$;
+\item for every $x \in \mathcal{X}$, $f(x)$ is the image in $L$ of $\mu_0 \det(\psi_x^{\mathrm{blk}}(B)) \prod_{e=0}^{t-1} \det(\eta_e(B))$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Because $S$ contains all characteristic-polynomial coefficients of $u_x(g)$, lifting $u$ via $\kappa$ produces an $S$-algebra map $\rho \colon S[G] \to M_\sigma(Y \to L)$ satisfying $\rho(\iota(r))_{ij}(x) = u_x(r)_{ij}$ for $r \in O[G]$ (where $\iota \colon O[G] \to S[G]$ is induced by $\kappa$) and having all characteristic polynomials over $S$ (by Amitsur's formula on the $S$-basis $G$ of $S[G]$). Define the two-sided trace ideal $\mathfrak{a} = \{w \in S[G] : \forall s \in S[G],\, \operatorname{tr}(\rho(ws)) \in \mathcal{J}\}$; it is two-sided by cyclicity of trace and contains $\ker\rho$. By induction on generators of $\mathfrak{a}_0$ and $S[G]$, $\iota(\mathfrak{a}_0) \subseteq \mathfrak{a}$. Thus $(B^\iota (\iota \circ y))_i \in \mathfrak{a} + (\sum_j S[G] \iota(y_j)) \iota(\rho_0)$ for all $i \in N$.
+
+Applying Proposition~\ref{ribd:ribet-polynomial} to $\rho$, $\mathfrak{a}$, $\iota \circ y$, $\iota(\rho_0)$, and $B^\iota$ yields $P \in S[X]$ with $P(0) = \det(\rho^{\mathrm{blk}}(B^\iota))$ and $f = \operatorname{tr}\rho(\iota(\rho_1) P(\iota(\rho_0))) \in S$. For any $w \in I$, Cayley--Hamilton for $\rho(\iota(w))$ over $S$ provides $D \in S$ (equal to $x \mapsto \det(u_x(w))$) and $v \in S[G]$ with $\rho(v \iota(w)) = D I_\sigma$; since $v \iota(w) \in \sum_j S[G]\iota(y_j)$, Proposition~\ref{ribd:ribet-polynomial}(d) gives $a \in \mathfrak{a}$ with $D f = \operatorname{tr}\rho(a) = \operatorname{tr}\rho(a \cdot 1) \in \mathcal{J}$, proving (a).
+
+For (b), fix $x \in \mathcal{X}$. The hypotheses on $\psi_x$ and $\eta_e$ immediately give $u_x(\rho_1 \rho_0) = 0$ and $\operatorname{tr}(u_x(\rho_1)) = \mu_0$. Writing $P(X) = X Q(X) + P(0)$ gives $\rho(\iota(\rho_1) P(\iota(\rho_0))) = \rho(\iota(\rho_1 \rho_0))\rho(Q(\iota(\rho_0))) + P(0)\rho(\iota(\rho_1))$; evaluating at $x$ kills the first term and leaves $f(x) = P(0)(x) \cdot \operatorname{tr}(u_x(\rho_1)) = \mu_0 \det(u_x^{\mathrm{blk}}(B))$. Finally, conjugating $u_x^{\mathrm{blk}}(B)$ by the permutation $(N \times r) \sqcup (N \times \{0, \dots, t-1\}) \simeq N \times \sigma$ puts it in block-diagonal form with blocks $\psi_x^{\mathrm{blk}}(B)$ and $\eta_e(B)$ ($0 \le e < t$), whose determinant is $\det(\psi_x^{\mathrm{blk}}(B)) \prod_{e=0}^{t-1} \det(\eta_e(B))$.
+\end{proof}
+
+\subsection{Fitting ideals under triangle cost and block-row linear algebra}\label{ribd:subsec-fitting}
+
+We now prove the Fitting-ideal theorem under triangle cost and the linear-algebraic lemmas used for character Fitting blocks and Ribet's lemma below. Let $O$ be a discrete valuation ring with additive valuation $v_O$, $J$ a finite linearly ordered set, $R = O[X_j]_{j \in J}$, $G$ a group, and $s \subseteq G$ finite. For an $R$-submodule $N \subseteq R^s$, recall that $\operatorname{Fitt}_0(R^s/N) \trianglelefteq R$ is the ideal generated by all $\det(B)$ for square matrices $B \in M_s(R)$ with rows in $N$. Given an $O$-linear map $\Phi \colon O^n \to R^s$, a map $z \colon G \to O^n$, and $p \in O \setminus \{0\}$ with $\Phi(p O^n) \subseteq N$, let $\mathcal{F}(\Phi, z, N, p) \subseteq \operatorname{Map}(G, O/p O)$ denote the $O$-module of all functions $\Psi \circ z$ as $\Psi \colon O^n \to O/p O$ ranges over $O$-linear maps vanishing on $\Phi^{-1}(N)$.
+
+\begin{theorem}[Fitting ideal from triangle cost]\label{ribd:fitting-triangle}
+Let $\Phi \colon O^n \to R^s$, $z \colon G \to O^n$, $p \in O \setminus \{0\}$, $N \le R^s$, $\tau, \tau', \varphi, \varphi' \colon J \to G$, $C \in O$, $I \subseteq J$, and $b \in \N \cup \{\infty\}$. Assume:
+\begin{enumerate}[label=(\roman*)]
+\item $\Phi(p O^n) \subseteq N$, and $\Phi(z(g)) - e_g \in N$ for every $g \in s$ (where $e_g$ is the $g$-th standard basis vector of $R^s$);
+\item $\Phi(z(\tau_j)) - X_j \Phi(z(\varphi_j)) \in N$ and $\Phi(z(\tau'_j)) - X_j \Phi(z(\varphi'_j)) \in N$ for every $j \in J$;
+\item for every $j \in I$ and $i < j$, either $i \in I$ or $X_i R^s \subseteq N$;
+\item $\mathcal{F}(\Phi, z, N, p)$ has triangle cost $(I, C, b)$ with respect to $\tau, \tau', \varphi, \varphi'$.
+\end{enumerate}
+Then there exists $F \in R$ with $v_O(F(0)) \le b + (|I| + |s|) v_O(C)$ such that $F \cdot \prod_{j \in I} X_j \in \operatorname{Fitt}_0(R^s/N)$.
+\end{theorem}
+\begin{proof}
+Let $A \subseteq G$ be the subset witnessing the triangle cost of $Z = \mathcal{F}(\Phi, z, N, p)$, and set $Z_0 = \{c \in Z : c|_A = 0\}$. We enlarge $N$ in three stages $N \subseteq K \subseteq T \subseteq T_0$ and pull back elements of the zeroth Fitting ideal at each stage.
+
+\emph{Stage 1 (vanishing on $A$).} By duality over the DVR $O$ modulo $p$, enlarging $N$ to a submodule $K \ge N$ containing every $\Phi(w)$ ($w \in O^n$) killed by all $\Psi \colon O^n \to O/p O$ with $\Psi \circ z|_A = 0$ produces $e \in O$ with $v_O(e) \le \operatorname{len}_O(Z/Z_0)$ such that $e \cdot \operatorname{Fitt}_0(R^s/K) \subseteq \operatorname{Fitt}_0(R^s/N)$. Moreover, for any $K' \ge K$, $\mathcal{F}(\Phi, z, K', p) \subseteq Z_0$.
+
+\emph{Stage 2 (triangular elimination along $I$).} Put $v_j = \Phi(z(\varphi_j) - z(\varphi'_j)) \in R^s$. By (ii), $\Phi(z(\tau_i) - z(\tau'_i)) - X_i v_i \in K$ for all $i \in J$. Suppose $j \in I$ and $T' \ge K$ contains $v_i$ for all $i \in I$ with $i < j$. We claim that $(C X_j) v_j \in T'$. First, for any $i < j$, either $i \in I$ (so $v_i \in T'$) or $X_i R^s \subseteq N \subseteq T'$ by (iii); in both cases $X_i v_i \in T'$. Second, by duality modulo $p$, to see $\Phi(C(z(\tau_j) - z(\tau'_j))) \in T'$ it suffices that every $\Psi \colon O^n \to O/p O$ vanishing on $\Phi^{-1}(T')$ kills $C(z(\tau_j) - z(\tau'_j))$. For such $\Psi$, $\Psi \circ z \in Z_0$; for every $i < j$, $\Phi(z(\tau_i) - z(\tau'_i)) \in T' + X_i v_i = T'$ gives $\Psi(z(\tau_i)) = \Psi(z(\tau'_i))$, and for $i < j$ in $I$, $v_i \in T'$ gives $\Psi(z(\varphi_i)) = \Psi(z(\varphi'_i))$. Clause (a) of triangle cost then yields $C(\Psi(z(\tau_j)) - \Psi(z(\tau'_j))) = 0$. Hence $\Phi(C(z(\tau_j) - z(\tau'_j))) \in T'$, and subtracting $C(\Phi(z(\tau_j) - z(\tau'_j)) - X_j v_j) \in K \subseteq T'$ gives $(C X_j) v_j \in T'$. Adjoining $v_j$ for $j \in I$ in increasing order yields $T \ge K$ containing $\{v_j : j \in I\}$ such that $\bigl(\prod_{j \in I} C X_j\bigr) \operatorname{Fitt}_0(R^s/T) \subseteq \operatorname{Fitt}_0(R^s/K)$.
+
+\emph{Stage 3 (specialization at $X = 0$).} Let $\mathfrak{m}_0 = (X_j : j \in J) \trianglelefteq R$ be the kernel of constant-term evaluation $R \to O$, and put $T_0 = T + \mathfrak{m}_0 R^s$ and $Z_1 = \mathcal{F}(\Phi, z, T_0, p) \subseteq Z_0$. Every $c = \Psi \circ z \in Z_1$ vanishes at all $\tau_j, \tau'_j$ (since $\Phi(z(\tau_j)) \in N + X_j R^s \subseteq T_0$ and likewise for $\tau'_j$) and satisfies $c(\varphi_j) = c(\varphi'_j)$ for $j \in I$ (since $v_j \in T \subseteq T_0$). Hence clause (b) of triangle cost gives $\operatorname{len}_O(Z/Z_0) + \operatorname{len}_O(Z_1/Z_1[C]) \le b$. Applying duality modulo $p$ once more to $T_0$ yields $f \in O$ with $v_O(f) \le \operatorname{len}_O(Z_1/Z_1[C])$ and $K_0 \ge T_0$ containing $\Phi(C z(g))$ for all $g \in s$ such that $f \cdot \operatorname{Fitt}_0(R^s/K_0) \subseteq \operatorname{Fitt}_0(R^s/T_0)$. By (i), $C e_g = \Phi(C z(g)) - C(\Phi(z(g)) - e_g) \in K_0$ for all $g \in s$, so $\det(C I_s) = C^{|s|} \in \operatorname{Fitt}_0(R^s/K_0)$, hence $f C^{|s|} \in \operatorname{Fitt}_0(R^s/T_0) \subseteq \operatorname{Fitt}_0(R^s/T) + \mathfrak{m}_0$. Thus there exists $d \in \operatorname{Fitt}_0(R^s/T)$ with $d(0) = f C^{|s|}$, so $v_O(d(0)) \le \operatorname{len}_O(Z_1/Z_1[C]) + |s| v_O(C)$.
+
+Setting $F = e C^{|I|} d \in R$, we have $F \prod_{j \in I} X_j = e d \prod_{j \in I} (C X_j) \in \operatorname{Fitt}_0(R^s/N)$ and
+\begin{align*}
+v_O(F(0)) &= v_O(e) + |I| v_O(C) + v_O(d(0)) \\
+&\le \operatorname{len}_O(Z/Z_0) + \operatorname{len}_O(Z_1/Z_1[C]) + (|I| + |s|)v_O(C) \le b + (|I| + |s|)v_O(C). \qedhere
+\end{align*}
+\end{proof}
+
+We now assemble the multi-character gluing, monomial extraction, and block-row duality lemmas used in the Ribet-lemma subsection below.
+
+\begin{proposition}[Multi-character gluing and determinant factorization]\label{ribd:block-and-char-linear}
+Let $\Lambda$ be a commutative ring, $A$ a $\Lambda$-algebra, $E$ a finite set of characters $\chi_e \colon A \to \Lambda$, and $\iota_0, \iota$ finite index sets.
+\begin{enumerate}[label=(\alph*)]
+\item Let $N \le A^{\iota_0 \sqcup \iota}$ be a left $A$-submodule, and suppose there exist $\pi_e \in A$ and $\mu_e \in \Lambda$ with $\chi_{e'}(\pi_e) = \mu_e \delta_{e', e}$. Assume that for each $e \in E$ and $i \in \iota_0$ there exists $w \in N$ with $\chi_e(w_j) = \delta_{ij}$ for all $j \in \iota_0$, and that for each $e \in E$ and $l \in \iota$, row $l$ of $B_e \in M_\iota(\Lambda)$ is the image under $\chi_e$ of the $\iota$-part of some $w_{e,l} \in N$ whose $\iota_0$-part is killed by $\chi_e$. Then there exists $M \in M_{\iota_0 \sqcup \iota}(A)$ with rows in $N$ such that $\det(\chi_e(M)) = \mu_e^{|\iota|} \det(B_e)$ for every $e \in E$.
+\item If $a \in A$ and $c \in \Lambda$ satisfy $\prod_{k \neq e}(\chi_e(a) - \chi_k(a)) \mid c$ in $\Lambda$, then there exists $q \in A$ with $\chi_{e'}(q) = c \delta_{e', e}$ for all $e' \in E$.
+\item If $\psi_x \colon A \to B$ ($x \in I$, $I$ finite) are $\Lambda$-algebra maps and for each $x \in I$ there exists $k_x \in A$ with $\chi_e(k_x) = 1$ for all $e \in E$ and $\psi_x(k_x) = 0$, then $k = \prod_{x \in I} k_x \in A$ satisfies $\chi_e(k) = 1$ for all $e \in E$ and $\psi_x(k) = 0$ for all $x \in I$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) First we construct for each $i \in \iota_0$ a single row $v_i \in N$ with $\chi_e((v_i)_j) = \delta_{ij}$ for all $e \in E$ and $j \in \iota_0$. Proceeding by induction on subsets $S \subseteq E$, given $w \in N$ working on $S$ and $e \notin S$, let $m_{e,j} \in N$ satisfy $\chi_e((m_{e,j})_{j'}) = \delta_{j, j'}$ and set $w' = w + \sum_{j \in \iota_0} (\delta_{ij} - w_j) m_{e,j} \in N$. For $e' \in S$, $\chi_{e'}(\delta_{ij} - w_j) = 0$ so $\chi_{e'}(w'_{j'}) = \delta_{i j'}$, while for $e$, $\chi_e(w'_{j'}) = \chi_e(w_{j'}) + (\delta_{i j'} - \chi_e(w_{j'})) = \delta_{i j'}$. Now define $M \in M_{\iota_0 \sqcup \iota}(A)$ with $\iota_0$-rows $v_i$ and $\iota$-rows $\sum_{e' \in E} \pi_{e'} w_{e', l} \in N$. Under $\chi_e$, $M$ is upper block-triangular with diagonal blocks $I_{\iota_0}$ and $\mu_e B_e$, whence $\det(\chi_e(M)) = \mu_e^{|\iota|} \det(B_e)$.
+
+(b) Write $c = w \prod_{k \neq e}(\chi_e(a) - \chi_k(a))$ and take $q = w \prod_{k \neq e}(a - \chi_k(a)) \in A$; evaluating $\chi_{e'}$ immediately gives $c \delta_{e', e}$.
+
+(c) Straightforward multiplication of the $k_x$ in any order over the finite set $I$, since $\chi_e$ and $\psi_x$ are ring homomorphisms.
+\end{proof}
+
+\begin{lemma}[Non-divisor colon ideals, block rows, and unit-row elimination]\label{ribd:colon-and-block-rows}
+Let $O$ be a discrete valuation ring, $J$ a finite linearly ordered set, and $\mathfrak{n} \trianglelefteq O[X_j]_{j \in J}$ the ideal spanned by all monomials not dividing $\prod_{j \in J} X_j$.
+\begin{enumerate}[label=(\alph*)]
+\item Let $\mathrm{ty} \colon J \to \{0, \dots, t-1\}$ be monotone and set $\mathfrak{q}_e = (\mathfrak{n} : \prod_{\mathrm{ty}(j) < e} X_j)$. Then $X_i \in \mathfrak{q}_e$ whenever $\mathrm{ty}(i) < e$. Moreover, if $d_e, \zeta_e, \Gamma_e \in O[X_j]$ satisfy $\zeta_e \in \mathfrak{q}_e$ and $d_e + \zeta_e = \Gamma_e \prod_{\mathrm{ty}(j)=e} X_j$ for all $0 \le e < t$, then for any $F \in O[X_j]$, the polynomial $F \prod_{e=0}^{t-1} d_e$ has zero coefficient on every monomial properly dividing $\prod_{j \in J} X_j$, and its coefficient of $\prod_{j \in J} X_j$ equals $(F \prod_{e=0}^{t-1} \Gamma_e)(0)$.
+\item Let $u_x \colon G \to \operatorname{GL}_\sigma(O)$ ($x \in Y$) and $\rho \colon G \to \operatorname{GL}_r(O)$ with $\operatorname{span}_O(\rho(G)) = M_r(O)$. Let $\psi_0 \colon A \to M_r(O)$ be an $O$-algebra map sending $g \in G$ to $\rho(g)$, let $v \colon O^\iota \to A^\iota$ satisfy $\psi_0(v(m)_j) = m_j I_r$, and let $N \le A^\iota$ contain $v(z(gh) - z(g)) - g \cdot v(z(h))$, $v(z(\mathrm{gen}_i)) - e_i$, $v(\sum_g \theta_g z(g))$ whenever $\sum_g \theta_g(u_x(g) - 1) = 0$ for all $x$, and elements matching $\psi_0(v(z(\tau_k)))$ and $\psi_0(v(z(\gamma)))$ under $\psi_0$. If the module $V$ of Ribet cocycles of $\rho$ with values in $(\operatorname{Frac}(O)/O)^r$ vanishing on $\{\tau_k\}$ and $\gamma$ has length $\le b_0$, then there exists $B_0 \in M_\iota(A)$ with rows in $N$ such that $v_O(\det \psi_0^{\mathrm{blk}}(B_0)) \le b_0$.
+\item Let $\eta \colon A \to \Lambda$ be a character, $p \in O \setminus \{0\}$, $N \le A^{W \sqcup S_0 \sqcup s}$ a left $A$-submodule containing $p A^{W \sqcup S_0 \sqcup s}$ and $v(z(\mathrm{gen}_i)) - e_i$ (with $\mathrm{gen}|_s = \operatorname{id}_s$), and $E \colon A^{W \sqcup S_0 \sqcup s} \to \Lambda^{S_0}$ the map reading $\eta$ on the $S_0$-coordinates. If $s$ detects $\mathcal{F}(E \circ v, z, E(N), p)$, then for each $i \in S_0$ there exists $\nu_i \in N$ with $\eta((\nu_i)_j) = \delta_{ij}$ for all $j \in S_0$. Consequently, subtracting $\sum_{i \in S_0} w_i \nu_i$ from any $w \in N$ yields $w' \in N$ with $\eta(w'_i) = 0$ for all $i \in S_0$ and $\eta(w'_j) = \eta(w_j) - \sum_{i \in S_0} \eta(w_i)\eta((\nu_i)_j)$ for all $j \in s$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) If $\mathrm{ty}(i) < e$, then $X_i \prod_{\mathrm{ty}(j) < e} X_j$ is divisible by $X_i^2$, so it does not divide $\prod_{j \in J} X_j$ and lies in $\mathfrak{n}$, giving $X_i \in \mathfrak{q}_e$. Expanding the telescoping difference $\prod_{e=0}^{t-1}(d_e + \zeta_e) - \prod_{e=0}^{t-1} d_e$ as $\sum_{e=0}^{t-1} \zeta_e \bigl(\prod_{k < e} (d_k + \zeta_k)\bigr)\bigl(\prod_{k > e} d_k\bigr)$, the factor $\prod_{k < e}(d_k + \zeta_k)$ is a multiple of $\prod_{\mathrm{ty}(j) < e} X_j$, which multiplies $\zeta_e \in \mathfrak{q}_e$ into $\mathfrak{n}$. Hence $F \prod_e d_e \equiv (F \prod_e \Gamma_e) \prod_{j \in J} X_j \pmod{\mathfrak{n}}$, and reading coefficients on divisors of $\prod_{j \in J} X_j$ gives the claim.
+
+(b) Because $\rho(G)$ spans $M_r(O)$, $\psi_0$ is surjective. Any vector $w \in ((\operatorname{Frac}(O)/O)^r)^\iota$ annihilated by $\psi_0(N)$ defines an $O$-linear map $\Psi \colon O^\iota \to (\operatorname{Frac}(O)/O)^r$ via $\Psi(m) = \sum_j m_j w_j = \sum_j \psi_0(v(m)_j) w_j$. The membership hypotheses on $N$ force $\Psi \circ z$ to satisfy the cocycle identity for $\rho$, obey all linear relations among $(u_x(g)-1)_x$, vanish at every $\tau_k$ and at $\gamma$, and satisfy $\Psi(z(\mathrm{gen}_i)) = w_i$. Thus $w$ lies in the image of $V$ under restriction to $\mathrm{gen}$, which has length $\le \operatorname{len}_O(V) \le b_0$. By Smith normal form over the DVR $O$ (dualizing $(\operatorname{Frac}(O)/O)^r$), there exists $B_0 \in M_\iota(A)$ with rows in $N$ and $v_O(\det \psi_0^{\mathrm{blk}}(B_0)) \le b_0$.
+
+(c) Put $K = E(N) \le \Lambda^{S_0}$. For every $g \in s$, $E(e_g) = 0$, so $v(z(g)) - e_g \in N$ implies $E(v(z(g))) \in K$. For any $O$-linear $\Psi \colon O^{W \sqcup S_0 \sqcup s} \to O/p O$ vanishing on $(E \circ v)^{-1}(K)$, $\Psi \circ z$ vanishes on $s$, hence $\Psi \circ z = 0$ by detection. By duality modulo $p$, $E(v(z(\mathrm{gen}_i))) \in K$ for every $i \in S_0$. Subtracting $E(v(z(\mathrm{gen}_i)) - e_i) \in K$ yields $E(e_i) \in K$, giving $\nu_i \in N$ with $E(\nu_i) = E(e_i)$, i.e., $\eta((\nu_i)_j) = \delta_{ij}$ on $S_0$. The final elimination formula is immediate from $w' = w - \sum_{i \in S_0} w_i \nu_i \in N$.
+\end{proof}
+
+\subsection{Norms, group logarithms, transfer, and first-order norm deformations}\label{ribd:subsec-oneprime}
+
+We next prove the group-ring identities that underlie the coset-derivative and deformed-norm results below. For rings $R, S$, a homomorphism $\sigma \colon R \to S$, and $m, k \in \N$, we call $\sigma$ a \emph{reduction modulo $m/k$} if $\sigma(x) = 0$ whenever $k x \in m R$ (in particular $m = 0$ in $S$). If $R$ is an $O$-algebra with no $k$-torsion and $\mu \in O$ satisfies $k \mu = m$, then the quotient map $R \to R/\mu R$ is a reduction modulo $m/k$ with kernel $\mu R$: if $k x = m y = k \mu y$, canceling $k$ yields $x = \mu y \in \mu R$.
+
+For a finite group $\Gamma$ with a homomorphism $\rho \colon \Gamma \to R^\times$, let $\operatorname{Nm}_\Gamma = \sum_{g \in \Gamma} \rho(g) \in R$; it is invariant under left and right multiplication by $\rho(\Gamma)$. Whenever $\Psi \in R$ satisfies $\sum_{g \in \Gamma} \rho(g)^{-1} \Psi \rho(g) = n \in \N$, any $A \in R$ fixed on the left (resp.\ right) by $\rho(\Gamma)$ satisfies $n A = \operatorname{Nm}_\Gamma \Psi A$ (resp.\ $n A = A \Psi \operatorname{Nm}_\Gamma$).
+
+\begin{proposition}[Deformed norm algebra]\label{ribd:deformed-norm-alg}
+Let $\Gamma = \prod_{j \in J} \Gamma_j$ be a finite product of finite groups, $\rho \colon \Gamma \to R^\times$ a homomorphism, and $(\mathcal{A}_j)_{j \in J}$ pairwise commuting subrings of $R$ containing $\rho(\Gamma_j)$ and elements $\partial_j \in \mathcal{A}_j$. Set $\operatorname{Nm}_j = \sum_{g \in \Gamma_j} \rho(g) \in \mathcal{A}_j$ and, for $S \subseteq J$, $N_S = \prod_{j \in S} \partial_j \prod_{j \notin S} \operatorname{Nm}_j \in R$.
+\begin{enumerate}[label=(\alph*)]
+\item $N_\emptyset = \operatorname{Nm}_\Gamma$, every $t \in R$ commuting with all $\mathcal{A}_j$ commutes with every $N_S$, and for $j \notin S$ there exists $N' \in R$ with $N_S = N' \operatorname{Nm}_j$ and $N_{S \cup \{j\}} = N' \partial_j$.
+\item Let $\sigma \colon R \to S$ and $\mathrm{ac} \colon T \to R$ be ring homomorphisms ($T$ commutative). If $t, r \in T$ and $j \in J$ satisfy $\operatorname{Nm}_j \mathrm{ac}(t) = 0$ and $\sigma(\partial_j \mathrm{ac}(t)) = \sigma(\operatorname{Nm}_j \mathrm{ac}(r))$, then for every polynomial $G \in T[\alpha_i]_{i \in J}$, putting $P = G(t - \alpha_j r)$,
+\[
+\sigma\Bigl(\sum_{S \subseteq J} N_{J \setminus S}\,\mathrm{ac}(P_S)\Bigr) = 0,
+\]
+where $P_S \in T$ denotes the coefficient of $\prod_{i \in S} \alpha_i$ in $P$.
+\item Suppose $\sum_{g \in \Gamma} \rho(g)^{-1} \Psi \rho(g) = n \in \N$, $\delta' \in R$ commutes with $\rho(\Gamma)$ and all $N_S$, and for every $j \in J$ and $g \in \Gamma_j$ there exists $Z \in R$ with $\sigma(n \partial_j(\rho(g) - 1)) = \sigma(\operatorname{Nm}_j Z)$ and $\delta' \operatorname{Nm}_\Gamma Z = 0$. Put $\delta = n^2 \delta'$. Then for every $S \subseteq J$ and every $i \ge |S|$, there exists $Y \in R$ such that $\sigma(\delta^i N_S) = \sigma(Y \operatorname{Nm}_\Gamma)$, with $Y = \delta^i$ when $S = \emptyset$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Because the subrings $\mathcal{A}_j$ commute pairwise, the product map $\prod_j \mathcal{A}_j \to R$ is multilinear and order-independent. Expanding $N_\emptyset = \prod_{j \in J} \sum_{g_j \in \Gamma_j} \rho(g_j) = \sum_{g \in \Gamma} \rho(g) = \operatorname{Nm}_\Gamma$, and pulling the $j$-th factor to the right for $j \notin S$ gives $N_S = N'\operatorname{Nm}_j$ and $N_{S \cup \{j\}} = N'\partial_j$.
+
+(b) Group the subsets of $J$ into pairs $(S, S \cup \{j\})$ with $j \notin S$. By (a), $N_{J \setminus (S \cup \{j\})} = N'\operatorname{Nm}_j$ and $N_{J \setminus S} = N'\partial_j$ for some $N' \in R$. For $j \notin S$, $P_S = t G_S$ and $P_{S \cup \{j\}} = t G_{S \cup \{j\}} - r G_S$, so the paired summands map under $\sigma$ to
+\begin{align*}
+\sigma(N'\partial_j \mathrm{ac}(t G_S)) &+ \sigma(N'\operatorname{Nm}_j \mathrm{ac}(t G_{S \cup \{j\}} - r G_S)) \\
+&= \sigma(N'\operatorname{Nm}_j \mathrm{ac}(r G_S)) + 0 - \sigma(N'\operatorname{Nm}_j \mathrm{ac}(r G_S)) = 0.
+\end{align*}
+
+(c) We proceed by strong induction on $|S|$. For $S = \emptyset$, $N_\emptyset = \operatorname{Nm}_\Gamma$, so $Y = \delta^i$ works. For $S \neq \emptyset$, write $i = e + 1$ with $e \ge |S| - 1$, and put $A = n \delta' \delta^e N_S$, so $\delta^{e+1} N_S = n A$. We check that $\sigma(A(\rho(g) - 1)) = 0$ for every $j \in J$ and $g \in \Gamma_j$:
+\begin{itemize}
+\item If $j \notin S$, write $N_S = N'\operatorname{Nm}_j$; then $\operatorname{Nm}_j(\rho(g) - 1) = 0$, so $A(\rho(g) - 1) = 0$.
+\item If $j \in S$, write $N_{S \setminus \{j\}} = N'\operatorname{Nm}_j$ and $N_S = N'\partial_j$. By hypothesis there is $Z \in R$ with $\sigma(n\partial_j(\rho(g) - 1)) = \sigma(\operatorname{Nm}_j Z)$ and $\delta' \operatorname{Nm}_\Gamma Z = 0$, and by induction there is $Y' \in R$ with $\sigma(\delta^e N_{S \setminus \{j\}}) = \sigma(Y' \operatorname{Nm}_\Gamma)$. Since $\delta'$ commutes with $\delta$, $N_{S \setminus \{j\}}$, and $\operatorname{Nm}_\Gamma$,
+\begin{align*}
+\sigma\bigl(A(\rho(g) - 1)\bigr) &= \sigma(\delta'\delta^e N')\,\sigma\bigl(n\partial_j(\rho(g) - 1)\bigr) = \sigma(\delta'\delta^e N_{S \setminus \{j\}})\,\sigma(Z) \\
+&= \sigma(\delta^e N_{S \setminus \{j\}} \delta')\,\sigma(Z) = \sigma(Y' \operatorname{Nm}_\Gamma \delta' Z) = \sigma(Y'\delta'\operatorname{Nm}_\Gamma Z) = 0.
+\end{align*}
+\end{itemize}
+Since the factors $\Gamma_j$ generate $\Gamma$, $\sigma(A)\sigma(\rho(g)) = \sigma(A)$ for all $g \in \Gamma$. Applying the norm identity to $\sigma \circ \rho$ gives $\sigma(\delta^{e+1} N_S) = \sigma(n A) = \sigma(A \Psi \operatorname{Nm}_\Gamma)$, so $Y = A\Psi$ completes the induction.
+\end{proof}
+
+\begin{proposition}[Transfer of the first entry on a line stabilizer]\label{ribd:transfer-first-entry}
+Let $\mathbb{F}_q$ be a finite field, $N \ge 1$, and $H \le \operatorname{GL}_N(\mathbb{F}_q)$ the parabolic subgroup stabilizing the line spanned by the first standard basis vector (matrices with $g_{i,0} = 0$ for all $i \neq 0$). Let $\chi_0 \colon H \to \mathbb{F}_q^\times$ be the character $\chi_0(g) = g_{0,0}$. Then the group-theoretic transfer $\operatorname{Ver}_{H \to \operatorname{GL}_N(\mathbb{F}_q)}(\chi_0) \colon \operatorname{GL}_N(\mathbb{F}_q) \to \mathbb{F}_q^\times$ equals $\det$. Consequently, for any abelian group $A$ and homomorphism $\lambda \colon \mathbb{F}_q^\times \to A$, $\operatorname{Ver}_{H \to \operatorname{GL}_N(\mathbb{F}_q)}(\lambda \circ \chi_0) = \lambda \circ \det$.
+\end{proposition}
+\begin{proof}
+Put $\tau = \operatorname{Ver}_{H \to \operatorname{GL}_N(\mathbb{F}_q)}(\chi_0)$. Since $\operatorname{GL}_N(\mathbb{F}_q)$ is generated by diagonal matrices and transvections, it suffices to show $\tau$ agrees with $\det$ on both. For a transvection $t(c)$ ($c \in \mathbb{F}_q$), $c \mapsto \tau(t(c))$ is a homomorphism from $(\mathbb{F}_q, +)$ (of order $q$) to $\mathbb{F}_q^\times$ (of order $q - 1$), hence trivial, matching $\det(t(c)) = 1$.
+
+For $x \in \mathbb{F}_q^\times$, let $g = \operatorname{diag}(x, 1, \dots, 1) \in H$. The transfer $\tau(g)$ is the product over the orbits of $\langle g \rangle$ on $\operatorname{GL}_N(\mathbb{F}_q)/H$ of $\chi_0(h^{-1} g^f h)$, where $h H$ represents an orbit of length $f$. Whenever $h^{-1} d h \in H$ for a diagonal matrix $d = \operatorname{diag}(d_0, \dots, d_{N-1})$ and $h_{i,0} \neq 0$, comparing the $(i,0)$-entry of $h(h^{-1} d h) = d h$ yields $h_{i,0} \chi_0(h^{-1} d h) = d_i h_{i,0}$, so $\chi_0(h^{-1} d h) = d_i$. The trivial coset $1 \cdot H$ is fixed by $g$ ($f = 1$, $h \in H$, $h_{0,0} \neq 0$) and contributes $x$. Every other orbit has a representative $h \notin H$, so $h_{i,0} \neq 0$ for some $i \neq 0$, contributing the $i$-th diagonal entry of $g^f$, which is $1$. Thus $\tau(g) = x$. Conjugating by permutation matrices shows $\tau(\operatorname{diag}(1, \dots, x, \dots, 1)) = x$ in every coordinate, so $\tau = \det$ on all diagonal matrices. Finally, functoriality of the transfer under $\lambda$ gives $\operatorname{Ver}(\lambda \circ \chi_0) = \lambda \circ \operatorname{Ver}(\chi_0) = \lambda \circ \det$.
+\end{proof}
+
+At a finite place $w$ of $E$ with residue field $\mathbb{F}_w$ of order $q_w$, if $m \mid q_w - 1$ and $z$ generates $\mathbb{F}_w^\times$, then $z \mapsto 1 \bmod m$ extends to a discrete logarithm $\operatorname{ind}_w \colon \mathbb{F}_w^\times \to \Z/m\Z$; moreover, the reduction of $g \in \operatorname{GL}_N(\mathcal{O}_w)$ lies in $H$ if and only if $g$ lies in the $(1, N-1)$-block parahoric subgroup, and if $g$ lies in the pro-$p$ Iwahori subgroup then $\det(\bar{g}) = 1$ and $\chi_0(\bar{g}) = 1$.
+
+Now let $\Gamma$ be a finite group, $\rho \colon \Gamma \to R^\times$, $H \le \Gamma$ a subgroup with fixed left coset representatives $\{h_\eta\}_{\eta \in \Gamma/H}$, and $\sigma \colon R \to S$ a ring homomorphism. For $g, x \in \Gamma$, write $p(g, x) = h_{g x H}^{-1} g x \in H$ for the unique element of $H$ with $gx = h_{g x H} p(g, x)$. For $m \in \N$, write $\tilde{a} \in \Z$ for the least-absolute-value lift of $a \in \Z/m\Z$. Given a homomorphism $c \colon \Gamma \to \Z/m\Z$ and a weight $f \colon \Z/m\Z \to \Z$, define the weighted sum $W_{\rho, c}(f) = \sum_{g \in \Gamma} f(c(g)) \rho(g) \in R$; its left and right translates satisfy $\rho(g) W_{\rho, c}(f) = W_{\rho, c}(f(\cdot - c(g))) = W_{\rho, c}(f) \rho(g)$. For any additive map $B \colon (\Z/m\Z \to \Z) \to R$, define the \emph{coset derivative}
+\[
+\partial_B = -\Bigl(\sum_{\eta \in \Gamma/H} \rho(h_\eta)\Bigr)\, B(\mathrm{lift})\, \Bigl(\sum_{\eta \in \Gamma/H} \rho(h_\eta)^{-1}\Bigr) \in R,
+\]
+where $\mathrm{lift}(a) = \tilde{a}$.
+
+\begin{proposition}[Logarithm congruences and coset derivatives]\label{ribd:logarithms-coset-der}
+Assume $m = 0$ in $S$.
+\begin{enumerate}[label=(\alph*)]
+\item For any homomorphism $a \colon H \to \Z/m\Z$,
+\[
+\sigma\Bigl(\Bigl(\sum_\eta \rho(h_\eta)\Bigr)\, W_{\rho|_H, a}(\mathrm{lift})\, \Bigl(\sum_\eta \rho(h_\eta)^{-1}\Bigr)\Bigr) = \sigma\bigl(W_{\rho, \operatorname{Ver}_{H \to \Gamma}(a)}(\mathrm{lift})\bigr).
+\]
+\item If $c \colon \Gamma \to \Z/m\Z$ satisfies $c(\gamma) = 1$, then $\sigma((\rho(\gamma) - 1) W_{\rho, c}(\mathrm{lift})) = -\sigma(\operatorname{Nm}_\Gamma)$.
+\item Let $k \in \N$, and suppose $\sigma$ is a reduction modulo $m/(2k)$. If an additive map $C \colon (\Z/m\Z \to \Z) \to R$ kills $f(\cdot - k) - f$ for every weight $f \colon \Z/m\Z \to \Z$, then $\sigma(C(\mathrm{lift})) = 0$.
+\item Let $a \colon H \to \Z/m\Z$, and let $B \colon (\Z/m\Z \to \Z) \to R$ be additive with $B(f)\rho(p) = B(f(\cdot - a(p)))$ for all $p \in H$, and $\rho(p) B(1) = B(1)$ for all $p \in H$. Suppose $\Psi, L \in R$ and $n \in \N$ satisfy $\sum_{p \in H} \rho(p)^{-1} \Psi \rho(p) = n$, $L \rho(g) = L$ for all $g \in \Gamma$, $L B(1) = 0$, and $R$ has no $|H|$-torsion. Then for every $g \in \Gamma$, there exists $Z \in R$ such that $\sigma(n \partial_B (\rho(g) - 1)) = \sigma(\operatorname{Nm}_\Gamma Z)$ and $L Z = 0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Observe first that since $m = 0$ in $S$, any additive map $C$ on integer weights sends two weights that are congruent modulo $m$ to elements with the same image under $\sigma$.
+
+(a) For each $\eta \in \Gamma/H$, the bijection $(\eta', p) \mapsto h_{\eta'} p h_\eta^{-1}$ on $(\Gamma/H) \times H \xrightarrow{\sim} \Gamma$ gives $(\sum_{\eta'} \rho(h_{\eta'})) W_{\rho|_H, a}(\mathrm{lift}) \rho(h_\eta)^{-1} = \sum_{g \in \Gamma} \widetilde{a(p(g, h_\eta))} \rho(g)$. Summing over $\eta \in \Gamma/H$, the coefficient of $\rho(g)$ is $\sum_\eta \widetilde{a(p(g, h_\eta))} \equiv \sum_\eta a(p(g, h_\eta)) = \operatorname{Ver}_{H \to \Gamma}(a)(g) \pmod{m}$. Applying the congruence observation gives (a).
+
+(b) Using the shift identity $\rho(\gamma) W_{\rho, c}(\mathrm{lift}) = W_{\rho, c}(\mathrm{lift}(\cdot - 1))$, we have $(\rho(\gamma) - 1) W_{\rho, c}(\mathrm{lift}) = W_{\rho, c}(\mathrm{lift}(\cdot - 1) - \mathrm{lift})$. Since $\widetilde{x - 1} - \tilde{x} \equiv -1 \pmod{m}$ for every $x \in \Z/m\Z$, its image under $\sigma$ equals $\sigma(W_{\rho, c}(-1)) = -\sigma(\operatorname{Nm}_\Gamma)$.
+
+(c) Define $f(x) = \tilde{x}(\tilde{x} + k) \in \Z$. For every $x \in \Z/m\Z$, reducing modulo $m$ gives $f(x - k) - f(x) + 2k \tilde{x} \equiv (x - k)x - x(x + k) + 2k x = 0 \pmod{m}$, so there exists a weight $d \colon \Z/m\Z \to \Z$ with $f(\cdot - k) - f + 2k\,\mathrm{lift} = m d$. Applying $C$ kills $f(\cdot - k) - f$ and gives $2k\, C(\mathrm{lift}) = m\, C(d)$, whence $\sigma(C(\mathrm{lift})) = 0$ because $\sigma$ is a reduction modulo $m/(2k)$.
+
+(d) Fix $g \in \Gamma$ and set $k_\eta = a(p(g, h_\eta)) \in \Z/m\Z$. Reindexing $\eta \mapsto g \cdot \eta$ gives $\bigl(\sum_\eta \rho(h_\eta)^{-1}\bigr)\rho(g) = \sum_\eta \rho(p(g, h_\eta)) \rho(h_\eta)^{-1}$. Using $B(\mathrm{lift})\rho(p(g, h_\eta)) = B(\mathrm{lift}(\cdot - k_\eta))$ and $\widetilde{x - k_\eta} - \tilde{x} \equiv -\tilde{k}_\eta \pmod{m}$, we find
+\begin{align*}
+\sigma\Bigl(B(\mathrm{lift})\Bigl(\sum_\eta \rho(h_\eta)^{-1}\Bigr)(\rho(g) - 1)\Bigr)
+&= \sum_\eta \sigma\Bigl(\bigl(B(\mathrm{lift}(\cdot - k_\eta)) - B(\mathrm{lift})\bigr)\rho(h_\eta)^{-1}\Bigr) \\
+&= \sigma(B(1) Q),
+\end{align*}
+where $Q = -\sum_\eta \tilde{k}_\eta \rho(h_\eta)^{-1} \in R$. Since $H$ fixes $B(1)$ on the left, the norm identity gives $n B(1) = \operatorname{Nm}_H \Psi B(1)$. Moreover, $(\sum_\eta \rho(h_\eta))\operatorname{Nm}_H = \operatorname{Nm}_\Gamma$. Setting $Z = -\Psi B(1) Q$ therefore yields
+\[
+\sigma\bigl(n \partial_B(\rho(g) - 1)\bigr) = -\sigma\Bigl(\Bigl(\sum_\eta \rho(h_\eta)\Bigr) n B(1) Q\Bigr) = \sigma\bigl(\operatorname{Nm}_\Gamma (-\Psi B(1) Q)\bigr) = \sigma(\operatorname{Nm}_\Gamma Z).
+\]
+Finally, since $L \rho(p) = L$ for all $p \in H$, we have $|H|\cdot L\Psi B(1) = L \operatorname{Nm}_H \Psi B(1) = L(n B(1)) = n (L B(1)) = 0$; since $R$ has no $|H|$-torsion, $L\Psi B(1) = 0$, whence $L Z = 0$.
+\end{proof}
+
+
+\subsection{Diagonal combinations, Hecke root chains, and Hecke-stable subspaces}\label{ribt:subsec-hecke-strings}
+
+We next record the elementary $\ell$-adic linear-algebraic bounds and the Hecke polynomial root-chain factorization for weak lifts.
+
+\begin{lemma}\label{ribt:diag-comb}
+Let $Z$ be a complex vector space of finite dimension $m$ with basis $(b_1, \dots, b_m)$.
+\begin{enumerate}[label=(\alph*)]
+\item For any array $(l_{p,k})_{1 \le p, k \le m}$ in $\overline{\Q}_\ell$, there exist $d_1, \dots, d_m \in \mathcal{O}_{\overline{\Q}_\ell}$ such that $\bigl\|\sum_{p=1}^m l_{p,k} d_p\bigr\| \ge \|l_{k,k}\|$ for all $1 \le k \le m$.
+\item Let $\mathcal{G} \subseteq \operatorname{End}_\C(Z)$ be closed under linear combinations $\sum_{p=1}^m \iota_\ell^{-1}(d_p) G_p$ with $d_p \in \mathcal{O}_{\overline{\Q}_\ell}$. If for each $1 \le p \le m$ the operator $G_p$ diagonal in the basis $(b_k)$ with eigenvalues $(l_{p,k})_{k=1}^m \subset \C$ belongs to $\mathcal{G}$, then there exists an operator in $\mathcal{G}$, diagonal in $(b_k)$ with eigenvalues $(\mu_k)_{k=1}^m$, satisfying $\|\iota_\ell(\mu_k)\| \ge \|\iota_\ell(l_{k,k})\|$ for every $k$.
+\item If $\Lambda \in \operatorname{End}_\C(Z)$, $c \in \overline{\Q}_\ell$, and $\varepsilon \ge 0$ satisfy $\|c\,\iota_\ell(\mu)\| \ge \varepsilon$ for every eigenvalue $\mu \in \C$ of $\Lambda$, then $\|c^m \iota_\ell(\det \Lambda)\| \ge \varepsilon^m$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Consider the linear forms $F_k(X_1, \dots, X_m) = \sum_{p=1}^m l_{p,k} X_p \in \overline{\Q}_\ell[X_1, \dots, X_m]$. For any index $k$ with $F_k = 0$ the desired inequality $0 \ge 0$ holds for every choice of $(d_p)$. Since the residue field $\overline{\mathbb{F}}_\ell$ of $\mathcal{O}_{\overline{\Q}_\ell}$ is infinite, the finite union of hyperplanes defined by the reductions of the normalized nonzero forms $F_k$ does not cover $\overline{\mathbb{F}}_\ell^m$; lifting a point outside this union yields $(d_1, \dots, d_m) \in \mathcal{O}_{\overline{\Q}_\ell}^m$ at which $\|F_k(d_1, \dots, d_m)\| \ge \max_p \|l_{p,k}\| \ge \|l_{k,k}\|$ for every $k$.
+
+(b) Apply (a) to the array $\iota_\ell(l_{p,k})$ to obtain $d_p \in \mathcal{O}_{\overline{\Q}_\ell}$, and set $G = \sum_{p=1}^m \iota_\ell^{-1}(d_p) G_p \in \mathcal{G}$. On each basis vector $b_k$, $G b_k = \mu_k b_k$ with $\mu_k = \sum_{p=1}^m \iota_\ell^{-1}(d_p) l_{p,k}$, so $\iota_\ell(\mu_k) = \sum_{p=1}^m \iota_\ell(l_{p,k}) d_p$ has norm at least $\|\iota_\ell(l_{k,k})\|$.
+
+(c) Over $\C$, the characteristic polynomial of $\Lambda$ splits into $m$ linear factors whose roots $\mu_1, \dots, \mu_m$ are the eigenvalues of $\Lambda$ with algebraic multiplicity. Hence $c^m \iota_\ell(\det \Lambda) = \prod_{k=1}^m (c\,\iota_\ell(\mu_k))$, and taking norms yields $\|c^m \iota_\ell(\det \Lambda)\| = \prod_{k=1}^m \|c\,\iota_\ell(\mu_k)\| \ge \varepsilon^m$.
+\end{proof}
+
+\begin{lemma}\label{ribt:integral-multiple}
+Let $A, A', B, C \in \overline{\Q}_\ell[X]$ with $B$ monic and $C \in \mathcal{O}_{\overline{\Q}_\ell}[X]$.
+\begin{enumerate}[label=(\alph*)]
+\item If $AB \equiv C \equiv A'B$ coefficientwise modulo the maximal ideal $\mathfrak{m}_{\overline{\Q}_\ell}$ and $\|A'(1)\| \ge 1$, then there exists $e \in \mathcal{O}_{\overline{\Q}_\ell}[X]$ with $e(1) = 1$ such that $A \mid e$ in $\overline{\Q}_\ell[X]$.
+\item Let $p \in \overline{\Q}_\ell[X]$ be nonzero and $y \in \overline{\Q}_\ell$ satisfy $\|y^j - 1\| = 1$ for all $1 \le j \le \deg p$. Then there exists $i \in \N$ such that $\|1 - y^i \mu\| \ge 1$ for every root $\mu$ of $p$.
+\item Let $T \colon G_E \to M_n(\overline{\Q}_\ell)$ be continuous, and suppose $\delta_i \in G_E$ ($i \in \N$) satisfy $T(\delta_i) = y^i M$ for a matrix $M \in M_n(\overline{\Q}_\ell)$ and scalar $y \in \overline{\Q}_\ell$ with $\|y^j - 1\| = 1$ for $1 \le j \le 4n + 2$. Then there exists $i \in \N$ such that $\|\det(1 - T(\varphi))\| \ge 1$ for all $\varphi$ in a neighborhood of $\delta_i$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) By the ultrametric inequality, every coefficient of $AB = (AB - C) + C$ has norm at most $1$. Since $B$ is monic, Gauss's lemma for the sup-norm yields $\|A\|_s \le \|AB\|_s \le 1$, so $A \in \mathcal{O}_{\overline{\Q}_\ell}[X]$. Similarly, every coefficient of $(A - A')B = (AB - C) + (C - A'B)$ has norm $< 1$, hence $\|A - A'\|_s < 1$, and therefore $\|(A' - A)(1)\| < 1$. Because $\|A'(1)\| \ge 1$, the ultrametric triangle inequality forces $\|A(1)\| \ge 1$, in particular $A(1) \neq 0$. Setting $e = A(1)^{-1} A$ gives $e \in \mathcal{O}_{\overline{\Q}_\ell}[X]$, $e(1) = 1$, and $A \mid e$.
+
+(b) Suppose to the contrary that for each $0 \le i \le \deg p$ there is a root $\mu_i$ of $p$ with $\|1 - y^i \mu_i\| < 1$. Then $\|y^i \mu_i\| = 1$. If $\mu_i = \mu_j$ for some $0 \le i < j \le \deg p$, then $1 \le j - i \le \deg p$ and
+\[
+(1 - y^i \mu_i) - (1 - y^j \mu_j) = y^i \mu_i (y^{j-i} - 1)
+\]
+has norm $\|y^i \mu_i\|\,\|y^{j-i} - 1\| = 1$, contradicting the ultrametric bound $< 1$ on the left-hand side. Thus $\mu_0, \dots, \mu_{\deg p}$ are $\deg p + 1$ distinct roots of the nonzero polynomial $p$, which is impossible.
+
+(c) Apply (b) to the monic characteristic polynomial $p(X) = \det(XI_n - M)$ (of degree $n \le 4n + 2$) to find $i \in \N$ with $\|1 - y^i \mu\| \ge 1$ for every eigenvalue $\mu$ of $M$. Then $\det(1 - T(\delta_i)) = \det(1 - y^i M) = \prod_\mu (1 - y^i \mu)$ has norm $\ge 1$. Since the open unit ball $\{z \in \overline{\Q}_\ell : \|z\| < 1\}$ is closed in the ultrametric topology and $\varphi \mapsto \det(1 - T(\varphi))$ is continuous, the set $\{\varphi \in G_E : \|\det(1 - T(\varphi))\| \ge 1\}$ is an open neighborhood of $\delta_i$.
+\end{proof}
+
+Now let $(W, V)$ be a descent pair over $E$ of ranks $r < n$ with rank difference $t = n - r$, weight $\kappa$, and normalizing $\ell$-adic Hecke character $\chi \colon G_E \to \mathcal{O}_{\overline{\Q}_\ell}^\times$ attached via $\iota_\ell$ to the algebraic Hecke character of $W$ (as in \cite{PaperI}). For an isotypic space $x$ of algebraic modular forms on $V$ of weight $\kappa$ with attached Galois representation $\rho_x \colon G_E \to \operatorname{GL}_n(\overline{\Q}_\ell)$ (see \cite{Labesse,Shin}), let $u_x = \chi \otimes \rho_x$ denote the normalized representation. For a split place $w \nmid \ell$ of norm $q_w$, let $H_w(X) \in \C[X]$ be the Hecke polynomial of $x$ at $w$, and set $X_0 = \iota_\ell^{-1}(\chi(\operatorname{Frob}_w)^{-1}) \in \C$, where $\operatorname{Frob}_w$ is a geometric Frobenius at $w$.
+
+\begin{proposition}\label{ribt:hecke-chain}
+Let $f \in x$ be a nonzero eigenform on $V$ such that $\det(1 - u_x(g)) = 0$ for all $g \in G_E$.
+\begin{enumerate}[label=(\alph*)]
+\item At every split place $w \nmid \ell$ of norm $q_w$ where $f$ is spherical with Hecke polynomial $H_w(X)$, each $X_0 q_w^i$ ($0 \le i < t$) is a root of $H_w$, so $\prod_{i=0}^{t-1}(X - q_w^i)$ divides $H_w(X_0 X)$ in $\C[X]$.
+\item Assume further that all characteristic polynomials of $u_x(g)$ ($g \in G_E$) lie in $\mathcal{O}_{\overline{\Q}_\ell}[X]$. Then for almost all geometric Frobenius data $(w, \varphi)$ in every nonempty open subset of $G_E$ (i.e., along the filter of almost all Frobenii), whenever $\det(X - u_x(\varphi)) \equiv S(X)\prod_{j=0}^{t-1}(X - \chi_{\mathrm{cyc}}(\varphi)^{-j}) \pmod{\mathfrak{m}_{\overline{\Q}_\ell}}$ for some $S \in \overline{\Q}_\ell[X]$ with $\|S(1)\| \ge 1$, the rescaled Hecke polynomial factors as
+\[
+H_w(X_0 X) = T(X) \prod_{i=0}^{t-1} (X - q_w^i),
+\]
+where $T(X)$ divides $\iota_\ell^{-1}(e(X))$ for an $\ell$-adically integral polynomial $e \in \mathcal{O}_{\overline{\Q}_\ell}[X]$ satisfying $e(1) = 1$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) By spherical local--global compatibility at $w \nmid \ell$ \cite{Labesse,Shin}, the polynomial $\iota_\ell(H_w)$ annihilates $\rho_x(\operatorname{Frob}_w)$, hence $\iota_\ell(H_w)(\chi(\operatorname{Frob}_w)^{-1} X)$ annihilates $u_x(\operatorname{Frob}_w) = \chi(\operatorname{Frob}_w)\rho_x(\operatorname{Frob}_w)$. Since $1$ is an eigenvalue of $u_x(\operatorname{Frob}_w)$, $X_0 = \iota_\ell^{-1}(\chi(\operatorname{Frob}_w)^{-1})$ is a root of $H_w$. The normalizing character satisfies $|X_0|^2 q_w^t = q_w^r \cdot q_w^{n-r} = q_w^n$. Because the local representation of $\operatorname{GL}_n(E_w)$ generated by $f$ is unitary and spherical, the classification of the spherical unitary dual of $\operatorname{GL}_n(E_w)$ \cite{Tadic} (see also \cite[\S 3.4]{CHT}) forces the entire segment $X_0, X_0 q_w, \dots, X_0 q_w^{t-1}$ to appear among the roots of $H_w$. Since the powers $q_w^i$ ($0 \le i < t$) are pairwise distinct, the monic polynomials $X - q_w^i$ are pairwise coprime and their product divides $H_w(X_0 X)$.
+
+(b) For almost all Frobenius data $(w, \varphi)$ with $w \nmid \ell$ split of prime norm $q_w$, $f$ is spherical at $w$ and $\|\det(X - \rho_x(\varphi)) - \iota_\ell(H_w)(X)\|_s \le 1/2 < 1$. By (a) we may write $H_w(X_0 X) = T(X)\prod_{i=0}^{t-1}(X - q_w^i)$. Put $u = \chi(\varphi) \in \mathcal{O}_{\overline{\Q}_\ell}^\times$ (which has $\|u\| = 1$ by continuity of the avatar $\chi$) and $B(X) = \prod_{j=0}^{t-1}(X - \chi_{\mathrm{cyc}}(\varphi)^{-j})$. Since $\chi_{\mathrm{cyc}}(\varphi)^{-1} = q_w$ for geometric Frobenius $\varphi$ at $w \nmid \ell$, applying $\iota_\ell$ gives $\iota_\ell(T) B = \iota_\ell(H_w)(u^{-1} X)$. For any $n \times n$ matrix $M$ over $\overline{\Q}_\ell$, $H \in \overline{\Q}_\ell[X]$, and $\|u\| = 1$, the $i$-th coefficient of $u^n H(u^{-1}X) - \det(X - u M)$ is $-u^{n-i}(\det(X - M) - H)_i$, which has the same norm as $(\det(X - M) - H)_i$. Applying this with $M = \rho_x(\varphi)$ and $H = \iota_\ell(H_w)$ shows
+\[
+\bigl\|u^n \iota_\ell(T) B - \det(X - u_x(\varphi))\bigr\|_s < 1.
+\]
+Combining this with the assumed congruence $\det(X - u_x(\varphi)) \equiv SB \pmod{\mathfrak{m}_{\overline{\Q}_\ell}}$ and $\|S(1)\| \ge 1$, Lemma~\ref{ribt:integral-multiple}(a) produces $e \in \mathcal{O}_{\overline{\Q}_\ell}[X]$ with $e(1) = 1$ and $u^n \iota_\ell(T) \mid e$. Since $u^n \neq 0$, pulling back via $\iota_\ell^{-1}$ gives $T \mid \iota_\ell^{-1}(e)$.
+\end{proof}
+
+\begin{lemma}\label{ribt:hecke-stable}
+Let $Z, N$ be subspaces of the space of algebraic modular forms of level and weight of a descent pair $(W, V)$, equipped with its invariant Hermitian inner product. Assume $Z$ is invariant under all Hecke polynomial operators $H_w(X)$ ($X \in \C$) at all split places $w$ outside the level places and their conjugates. Then:
+\begin{enumerate}[label=(\alph*)]
+\item the orthogonal complement $Z^\perp$ is likewise invariant under every $H_w(X)$;
+\item if every nonzero form in $Z$ lying in an isotypic space belongs to $N$, then $Z \subseteq N$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) For any $y \in Z^\perp$ and $z \in Z$, the adjoint of $H_w(X)$ with respect to the invariant inner product is $H_{\bar{w}}(\bar{X})$. Since $\bar{w}$ is also split and off the conjugate-closed level set, $H_{\bar{w}}(\bar{X}) z \in Z$, so $\langle H_w(X) y, z \rangle = \langle y, H_{\bar{w}}(\bar{X}) z \rangle = 0$, proving $H_w(X) y \in Z^\perp$.
+
+(b) Viewed inside the space of smooth forms on $V$, the image $Z'$ of $Z$ is fixed by the compact open subgroup of integral adeles trivial at the level set $S$. Because $H_w(X) = \sum_{i=0}^n (-1)^{n-i} q_w^{\binom{n-i}{2}} T_{w,n-i} X^i$ preserves $Z'$ for every $X \in \C$, Vandermonde interpolation implies that each individual spherical Hecke operator $T_{w,i}$ preserves $Z'$ at all split $w \notin S \cup \bar{S}$. By simultaneous diagonalizability of the commuting normal Hecke algebra off $S \cup \bar{S}$, $Z'$ is spanned by joint eigenforms for all such $T_{w,i}$. Each nonzero joint eigenform belongs to some isotypic space $x$, hence lies in $N$ by hypothesis, so $Z \subseteq N$.
+\end{proof}
+
+\subsection{Tied traces and the local dictionary at an auxiliary place}\label{ribt:subsec-tied-traces}
+
+Fix base-level data of rank $n$ and weight $\kappa$ on the standard definite unitary space $V$ over $E$, with stabilizer-order common multiple $c \in \N_{>0}$, and let $Q = (w_j, \varphi_j, \gamma_j)_{j \in J}$ be a finite family of auxiliary Taylor--Wiles places off the base level (pairwise distinct and non-conjugate, $w_j \nmid \ell$, prime norm $q_j = |k_{w_j}|$ with $\ell^\nu \mid q_j - 1$, $\varphi_j$ a geometric Frobenius and $\gamma_j$ a tame inertia generator at a chosen place above $w_j$). Write $\mathcal{M}_Q$ for the space of forms of principal level at the places $w_j$ (and base level elsewhere), $\mathcal{M}_\emptyset \subseteq \mathcal{M}_Q$ for the base-level subspace, $\mathcal{E}_Q = \operatorname{End}_{\mathrm{int}}(\mathcal{M}_Q)$ for the ring of $\C$-linear endomorphisms preserving the $\ell$-integral lattice $\mathcal{M}_Q^{\mathrm{int}}$, and $\mathcal{E}_{Q,j} \subseteq \mathcal{E}_Q$ for the subring of integral operators supported at $w_j$ and $\bar{w}_j$. The finite group $G_Q = \prod_{j \in J} \operatorname{GL}_n(k_{w_j})$ acts on $\mathcal{M}_Q$ via $\rho_Q \colon G_Q \to \mathcal{E}_Q^\times$, with $j$-th factor $\rho_j \colon \operatorname{GL}_n(k_{w_j}) \to \mathcal{E}_{Q,j}^\times$ and restriction $\rho_j^{\mathrm{line}}$ to the stabilizer $P_j \le \operatorname{GL}_n(k_{w_j})$ of the first coordinate line. For any finite group $\Gamma$ acting by $\rho \colon \Gamma \to \mathcal{E}_Q^\times$, homomorphism $\eta \colon \Gamma \to \Z/\ell^\nu \Z$, and weight $f \colon \Z/\ell^\nu \Z \to \Z$, we write
+\[
+W(\rho, \eta, f) = \sum_{g \in \Gamma} f(\eta(g))\,\rho(g) \in \mathcal{E}_Q.
+\]
+
+\begin{lemma}\label{ribt:local-choice}
+At each auxiliary place $w_j$ ($j \in J$), there exists a \emph{local choice} $(\varpi_j, z_j, \operatorname{ind}_j)$ consisting of a uniformizer $\varpi_j \in E_{w_j}^\times$, a unit $z_j \in \mathcal{O}_{E_{w_j}}^\times$, and a homomorphism $\operatorname{ind}_j \colon k_{w_j}^\times \to \Z/\ell^\nu \Z$ such that the local Artin map sends $\varpi_j$ to the class of $\varphi_j$ and $z_j$ to the class of $\gamma_j$, and $\operatorname{ind}_j(\bar{z}_j) = 1$. Setting $\operatorname{ind}_{1,j}(g) = \operatorname{ind}_j(g_{11})$ on $P_j$, $\operatorname{ind}_{\det,j} = \operatorname{ind}_j \circ \det$ on $\operatorname{GL}_n(k_{w_j})$, and $\langle \gamma_j \rangle = \operatorname{diag}(\bar{z}_j, 1, \dots, 1) \in \operatorname{GL}_n(k_{w_j})$, we have:
+\begin{enumerate}[label=(\alph*)]
+\item the group-theoretic transfer of $\operatorname{ind}_{1,j}$ from $P_j$ to $\operatorname{GL}_n(k_{w_j})$ equals $\operatorname{ind}_{\det,j}$, and one has $\operatorname{ind}_{\det,j}(\langle \gamma_j \rangle) = 1$;
+\item if $y \in \mathcal{M}_Q$ transforms under $P_j$ by $\psi \circ \operatorname{ind}_{1,j}$ (resp.\ under $\operatorname{GL}_n(k_{w_j})$ by $\psi \circ \operatorname{ind}_{\det,j}$) for an additive character $\psi \colon \Z/\ell^\nu \Z \to \C^\times$, then $y$ is fixed by the pro-unipotent Iwahori subgroup $I_{w_j}^+$ of $\operatorname{GL}_n(E_{w_j})$, and the line parahoric subgroup $\mathcal{P}_{w_j}$ (resp.\ $\operatorname{GL}_n(\mathcal{O}_{E_{w_j}})$) acts on $y$ by $k \mapsto \psi(\operatorname{ind}_j(\bar{k}_{11}))$ (resp.\ $k \mapsto \psi(\operatorname{ind}_j(\det \bar{k}))$).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The existence of a tame unit $z_j \in \mathcal{O}_{E_{w_j}}^\times$ whose local Artin symbol is $\gamma_j$ and whose residue $\bar{z}_j$ generates $k_{w_j}^\times$, and of a uniformizer $\varpi_j$ with Artin symbol $\varphi_j$, follows from local class field theory. Since $\ell^\nu \mid |k_{w_j}^\times| = q_j - 1$, the cyclic group $k_{w_j}^\times = \langle \bar{z}_j \rangle$ admits a unique homomorphism $\operatorname{ind}_j \colon k_{w_j}^\times \to \Z/\ell^\nu \Z$ sending $\bar{z}_j$ to $1$.
+
+(a) The transfer homomorphism $\operatorname{Ver} \colon \operatorname{GL}_n(k_{w_j})^{\mathrm{ab}} \to P_j^{\mathrm{ab}}$ composed with $g \mapsto g_{11}$ equals $\det$ on $\operatorname{GL}_n(k_{w_j})$ (verified on transvections, which have trivial determinant and trivial transfer to the $(1,1)$-entry, and on diagonal matrices $\operatorname{diag}(a, 1, \dots, 1)$, whose coset action fixes the first coordinate line with factor $a$ and contributes transfer factor $1$ on every remaining orbit; see also Proposition~\ref{ribd:transfer-first-entry}). Composing with $\operatorname{ind}_j$ gives $\operatorname{Ver}(\operatorname{ind}_{1,j}) = \operatorname{ind}_{\det,j}$, and $\det\langle\gamma_j\rangle = \bar{z}_j$ gives $\operatorname{ind}_{\det,j}(\langle\gamma_j\rangle) = 1$.
+
+(b) Every element $g \in I_{w_j}^+$ lies in $\mathcal{P}_{w_j}$ and reduces modulo $\varpi_j$ to an upper-triangular unipotent matrix in $P_j$, which has $(1,1)$-entry $1$ and determinant $1$. Because the local action of $\mathcal{P}_{w_j}$ on forms of principal level at $w_j$ factors through reduction to $P_j$, $g$ fixes $y$. The same factorization yields the stated parahoric and maximal-compact eigencharacters.
+\end{proof}
+
+Let $\mathcal{Y}_Q$ be the finite set of isotypic eigensystems occurring in $\mathcal{M}_Q$, and let $\mathbb{T} \subseteq (\mathcal{Y}_Q \to \overline{\Q}_\ell)$ be the Hecke algebra of functions $t$ whose diagonal action $\operatorname{diag}(t)$ on $\mathcal{M}_Q$ (scaling each $x$-isotypic piece by $\iota_\ell^{-1}(t(x))$) lies in $\mathcal{E}_Q$. Fix a character $a \colon G_E \to \mathcal{O}_{\overline{\Q}_\ell}^\times$ and set $N_x = a \otimes \rho_x$ for each $x \in \mathcal{Y}_Q$. Call $x, x' \in \mathcal{Y}_Q$ \emph{congruent} ($x \equiv x'$) if $\|\det(X - N_x(g)) - \det(X - N_{x'}(g))\|_s < 1$ for all $g \in G_E$.
+
+\begin{proposition}\label{ribt:hecke-dict}
+Suppose $N_x = a \otimes \rho_x$ for all $x \in \mathcal{Y}_Q$.
+\begin{enumerate}[label=(\alph*)]
+\item For every $g \in G_E$ and $i \ge 0$, the function $x \mapsto (\det(X - N_x(g)))_i$ belongs to $\mathbb{T}$. Consequently, for any $P \in \mathcal{O}_{\overline{\Q}_\ell}[X]$ and $h, g \in G_E$, the trace function $\operatorname{tr}[P(h)g] \colon x \mapsto \operatorname{tr}(P(N_x(h)) N_x(g))$ lies in $\mathbb{T}$.
+\item If every $N_x(g)$ ($x \in \mathcal{Y}_Q$, $g \in G_E$) has $\ell$-adically integral characteristic polynomial, then for any $\pi \in \mathcal{Y}_Q$ there exists an idempotent $A \in \mathbb{T}$ such that $A(x) = 1$ for $x \equiv \pi$ and $A(x) = 0$ for $x \not\equiv \pi$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Twisting by $a(g) \in \mathcal{O}_{\overline{\Q}_\ell}^\times$ multiplies the $i$-th coefficient of $\det(X - \rho_x(g))$ by $a(g)^{n-i} \in \mathcal{O}_{\overline{\Q}_\ell}$, so it suffices to check the untwisted coefficients. At any split place $w \nmid \ell$ off the level, the $j$-th spherical Hecke operator $T_{w,j}$ is supported away from $\ell$, hence preserves $\mathcal{M}_Q^{\mathrm{int}}$ and defines an element of $\mathbb{T}$. Thus the $i$-th coefficient of $\iota_\ell(H_w)$, namely $(-1)^{n-i} q_w^{\binom{n-i}{2}} T_{w, n-i}$ for $i \le n$ (and $0$ for $i > n$), belongs to $\mathbb{T}$. By Chebotarev density and local--global compatibility, $x \mapsto (\det(X - \rho_x(g)))_i$ is the pointwise limit of these Hecke coefficients along geometric Frobenii approaching $g$; since $\mathbb{T}$ is closed in $\overline{\Q}_\ell^{\mathcal{Y}_Q}$, it lies in $\mathbb{T}$. In particular, $\operatorname{tr}(N_x(g)) = -(\det(X - N_x(g)))_{n-1} \in \mathbb{T}$, and expanding $P(X) = \sum_k c_k X^k$ writes $\operatorname{tr}[P(h)g] = \sum_k c_k \operatorname{tr}(N_\bullet(h^k g)) \in \mathbb{T}$.
+
+(b) For each $x' \in \mathcal{Y}_Q$ with $x' \not\equiv \pi$, choose $g \in G_E$ and $i \ge 0$ such that $\|c(x') - c(\pi)\| \ge 1$, where $c(x) = (\det(X - N_x(g)))_i \in \mathbb{T}$ by (a). By the ultrametric inequality, $u_{x'} = c(x') - c \in \mathbb{T}$ satisfies $u_{x'}(x') = 0$ and $\|u_{x'}(x)\| \ge 1$ for every $x \equiv \pi$. Set $u = \prod_{x' \not\equiv \pi} u_{x'} \in \mathbb{T}$; then $u(x') = 0$ for all $x' \not\equiv \pi$ and $\|u(x)\| \ge 1$ for all $x \equiv \pi$, so $u(x)^{-1} \in \mathcal{O}_{\overline{\Q}_\ell}$ whenever $x \equiv \pi$. Define
+\[
+A = 1 - \prod_{y \equiv \pi} \bigl(1 - u(y)^{-1} u\bigr) \in \mathbb{T}.
+\]
+For $x \equiv \pi$, the factor $y = x$ vanishes, giving $A(x) = 1$; for $x \not\equiv \pi$, $u(x) = 0$ makes every factor $1$, giving $A(x) = 0$. (This is an explicit form of idempotent lifting for finite algebras over Henselian local rings \cite{Stacks}.)
+\end{proof}
+
+For polynomials $H_j \in \mathcal{O}_{\overline{\Q}_\ell}[X]$ ($j \in J$), define the \emph{tied ideal} $\mathfrak{a} \subset \mathbb{T}[\alpha_j]_{j \in J}$ to be the ideal generated by $\ell^\nu \operatorname{tr}[g]$ and $\operatorname{tr}[(\gamma_j - 1) g] - \alpha_j \operatorname{tr}[(\varphi_j - 1) H_j(\varphi_j) g]$ for all $g \in G_E$ and $j \in J$. Write $\operatorname{tr}_{\mathrm{tame}, j}[P(\varphi_j) g] = \operatorname{tr}[P(\varphi_j) \gamma_j g] - \operatorname{tr}[P(\varphi_j) g] \in \mathbb{T}$. At each $j \in J$ with local choice $P_j = (\varpi_j, z_j, \operatorname{ind}_j)$, let $U_j$ be the pro-unipotent Iwahori Hecke operator of $\operatorname{diag}(\varpi_j, 1, \dots, 1)$ at $w_j$, and for $p \in \mathcal{O}_{\overline{\Q}_\ell}[X]$ write $p(\tilde{U}_j)$ for $p(a(\varphi_j) U_j)$ acting on $\mathcal{M}_Q$. Let $\mathrm{val}_0 \colon \Z/\ell^\nu \Z \to \Z$ be the minimal-absolute-value lift. We call a ring homomorphism $\sigma \colon \mathcal{E}_Q \to R$ a \emph{reduction modulo $\ell^\nu / (2n!)$} if $\sigma(T) = 0$ whenever $2n!\,T \in \ell^\nu \mathcal{E}_Q$.
+
+\begin{proposition}\label{ribt:one-place-dict}
+Assume $a(\gamma_j) = 1$ for all $j \in J$. Fix $j \in J$ with local choice $(\varpi_j, z_j, \operatorname{ind}_j)$, $p \in \mathcal{O}_{\overline{\Q}_\ell}[X]$, and $g \in G_E$.
+\begin{enumerate}[label=(\alph*)]
+\item Let $\Gamma$ be a finite group acting via $\rho \colon \Gamma \to \mathcal{E}_{Q,j}^\times$ with homomorphism $\eta \colon \Gamma \to \Z/\ell^\nu \Z$. Let $B \colon \mathcal{M}_Q \to V\text{-forms}$ be $\C$-linear, $W = W(\rho, \eta, w) \in \mathcal{E}_Q$, and $B_W \in \mathcal{E}_Q$ satisfy $B_W y = B(Wy)$. Suppose $w(s) = f(s - s_0) - \zeta f(s)$ for some $f \colon \Z/\ell^\nu \Z \to \C$, $s_0 \in \Z/\ell^\nu \Z$, $\zeta \in \C$, and that $r, s \in \mathbb{T}$ satisfy $\iota_\ell^{-1}(r(x)) z = \iota_\ell^{-1}(s(x)) B z$ for every $z$ in an $x$-isotypic space transforming under $\Gamma$ by $\psi \circ \eta$ with $\psi(s_0) \neq \zeta$. Then $W \operatorname{diag}(r) = B_W \operatorname{diag}(s)$ in $\mathcal{E}_Q$.
+\item For every weight $f \colon \Z/\ell^\nu \Z \to \Z$, one has
+\[
+W(\rho_j, \operatorname{ind}_{\det,j}, f) \operatorname{diag}(\operatorname{tr}_{\mathrm{tame}, j}[p(\varphi_j) g]) = (\rho_j(\langle\gamma_j\rangle) - 1) W(\rho_j, \operatorname{ind}_{\det,j}, f) \operatorname{diag}(\operatorname{tr}[p(\varphi_j) g]).
+\]
+In particular, setting $f \equiv 1$ and $p = 1$, the local norm $\operatorname{Nm}_j = \sum_{k \in \operatorname{GL}_n(k_{w_j})} \rho_j(k)$ satisfies
+\[
+\operatorname{Nm}_j \operatorname{diag}\bigl(\operatorname{tr}[(\gamma_j - 1)g]\bigr) = 0.
+\]
+\item There exists an additive map $B_j$ from $\Z$-valued functions on $\Z/\ell^\nu \Z$ to $\mathcal{E}_{Q,j}$ satisfying $B_j(f) y = p(\tilde{U}_j) W(\rho_j^{\mathrm{line}}, \operatorname{ind}_{1,j}, f) y$ for all $f$ and $y \in \mathcal{M}_Q$. For any reduction $\sigma \colon \mathcal{E}_Q \to R$ modulo $\ell^\nu/(2n!)$,
+\[
+\sigma\bigl(B_j(\mathrm{val}_0) \operatorname{diag}(\operatorname{tr}[(\gamma_j - 1) g])\bigr) = \sigma\bigl(W(\rho_j^{\mathrm{line}}, \operatorname{ind}_{1,j}, \mathrm{val}_0) \operatorname{diag}(\operatorname{tr}_{\mathrm{tame}, j}[p(\varphi_j) g])\bigr).
+\]
+\item The operator $B_j(1)$ is left-invariant under $\rho_j^{\mathrm{line}}(P_j)$. If moreover $p(X) = (X - q_j^t) H(X)$ and $\delta \in \mathbb{T}$ has the property that every base-level $x \in \mathcal{Y}_\emptyset$ with $\delta(x) \neq 0$ admits a root chain of length $t + 1$ for $H_{w_j}(a(\varphi_j)^{-1} X)$ with divisor $H$, then $\operatorname{diag}(\delta) \operatorname{Nm} B_j(1) = 0$, where $\operatorname{Nm} = \sum_{k \in G_Q} \rho_Q(k)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) It suffices to test equality on an $x$-isotypic form $y \in \mathcal{M}_Q$. Define the $\C$-linear map $T \colon \C^{\Z/\ell^\nu \Z} \to \mathcal{M}_Q$ by $T(F) = \sum_{\gamma \in \Gamma} (F(\eta(\gamma) - s_0) - \zeta F(\eta(\gamma))) \rho(\gamma) y$. Since each $\rho(\gamma) \in \mathcal{E}_{Q,j}$ is supported at $w_j, \bar{w}_j$, $T(F)$ stays in the $x$-isotypic space. For any additive character $\psi \colon \Z/\ell^\nu \Z \to \C^\times$, reindexing by left multiplication by $\gamma$ shows $\rho(\gamma) T(\psi) = \psi^{-1}(\eta(\gamma)) T(\psi)$, while $T(\psi) = 0$ whenever $\psi^{-1}(s_0) = \zeta$. Hence $\iota_\ell^{-1}(r(x)) T(\psi) = \iota_\ell^{-1}(s(x)) B(T(\psi))$ holds for every character $\psi$. Because the additive characters span $\C^{\Z/\ell^\nu \Z}$, this identity holds for $F = f$, where $T(f) = Wy$, yielding $W \operatorname{diag}(r) y = B_W \operatorname{diag}(s) y$.
+
+(b) Let $y \in \mathcal{M}_Q$ be an $x$-isotypic form on which $\operatorname{GL}_n(k_{w_j})$ acts by $\psi \circ \operatorname{ind}_{\det,j}$. By Lemma~\ref{ribt:local-choice}(b), $y$ lies in the maximal-compact eigenspace for $\psi \circ \operatorname{ind}_j \circ \det$. Parahoric local--global compatibility at $w_j$ implies that $\rho_x(\gamma_j)$ is killed by $X - \iota_\ell(\psi(1))$, so $N_x(\gamma_j) = a(\gamma_j)\rho_x(\gamma_j) = \iota_\ell(\psi(1)) I_n$. Thus $\operatorname{tr}_{\mathrm{tame}, j}[p(\varphi_j)g](x) = (\iota_\ell(\psi(1)) - 1)\operatorname{tr}[p(\varphi_j)g](x)$. Since $\rho_j(\langle\gamma_j\rangle) y = \psi(1) y$ by Lemma~\ref{ribt:local-choice}(a), applying (a) with $s_0 = 0$, $\zeta = 0$, and $B = \rho_j(\langle\gamma_j\rangle) - 1$ gives the identity. When $f \equiv 1$, $(\rho_j(\langle\gamma_j\rangle) - 1)\operatorname{Nm}_j = 0$, giving $\operatorname{Nm}_j \operatorname{diag}(\operatorname{tr}[(\gamma_j - 1)g]) = 0$.
+
+(c) For each $f$, $W(\rho_j^{\mathrm{line}}, \operatorname{ind}_{1,j}, f) \in \mathcal{E}_{Q,j}$ maps $\mathcal{M}_Q$ into the $I_{w_j}^+$-fixed subspace (by Lemma~\ref{ribt:local-choice}(b) since elements of $P_j$ with $g_{11} = 1$ fix $W(\rho_j^{\mathrm{line}}, \operatorname{ind}_{1,j}, f)$ on the left). Hence $p(\tilde{U}_j) W(\rho_j^{\mathrm{line}}, \operatorname{ind}_{1,j}, f)$ defines an integral operator $B_j(f) \in \mathcal{E}_{Q,j}$, additive in $f$. For any $x$-isotypic form $z$ transforming under $P_j$ by $\psi \circ \operatorname{ind}_{1,j}$ with $\psi(n!) \neq 1$, Iwahori local--global compatibility for the line parahoric eigenspace gives
+\[
+\iota_\ell^{-1}(\operatorname{tr}_{\mathrm{tame},j}[p(\varphi_j)g](x)) z = \iota_\ell^{-1}(\operatorname{tr}_{\mathrm{tame},j}[g](x)) p(\tilde{U}_j) z.
+\]
+Applying (a) with $s_0 = n! \in \Z/\ell^\nu \Z$ and $\zeta = 1$ shows that the additive map
+\[
+\mathcal{E}(f) = B_j(f)\operatorname{diag}\bigl(\operatorname{tr}[(\gamma_j-1)g]\bigr) - W(\rho_j^{\mathrm{line}}, \operatorname{ind}_{1,j}, f)\operatorname{diag}\bigl(\operatorname{tr}_{\mathrm{tame},j}[p(\varphi_j)g]\bigr)
+\]
+vanishes on all shifted differences $f(\cdot - n!) - f$. By Proposition~\ref{ribd:logarithms-coset-der}(c), $2n!\,\mathcal{E}(\mathrm{val}_0) \in \ell^\nu \mathcal{E}_Q$, so $\sigma(\mathcal{E}(\mathrm{val}_0)) = 0$.
+
+(d) The constant-weight norm $W(\rho_j^{\mathrm{line}}, \operatorname{ind}_{1,j}, 1)$ lands in the $\mathcal{P}_{w_j}$-invariant subspace, which is preserved by $U_j$ and hence by $p(\tilde{U}_j)$; since $P_j$ acts through lifts in $\mathcal{P}_{w_j}$, $\rho_j^{\mathrm{line}}(k) B_j(1) = B_j(1)$ for all $k \in P_j$. For the second claim, put $S = \operatorname{Nm} B_j(1)$. Because $\operatorname{Nm}$ is $G_Q$-invariant, $S$ maps $\mathcal{M}_Q$ into $\mathcal{M}_\emptyset$. Let $F$ be the positive-definite $G_Q$-invariant Hermitian form on forms of weight $\kappa$. For any base-level eigenform $w \in \mathcal{M}_\emptyset$ in an eigensystem $x$ with $\delta(x) \neq 0$, the spherical chain lemma applied to the root chain of length $t+1$ yields $F(w, B_j(1) y) = 0$ for all $y \in \mathcal{M}_Q$. By $G_Q$-invariance of $F$ and $w$, $F(w, S y) = 0$ as well. Since $\operatorname{diag}(\delta)$ commutes with $S$, $\operatorname{diag}(\delta) S y \in \mathcal{M}_\emptyset$ is orthogonal to $\operatorname{diag}(\delta) w$ for every $w \in \mathcal{M}_\emptyset$, in particular to itself; positive-definiteness of $F$ gives $\operatorname{diag}(\delta) S y = 0$.
+\end{proof}
+
+\subsection{Deformed norm families and top-coefficient denominator clearing}\label{ribt:subsec-deformed-norm}
+
+We now construct the first-order derivative operator $\partial_j$ at each auxiliary place $w_j$, assemble the deformed norm family $\mathcal{N}$, and deduce that the top coefficient of a Ribet element clears denominators. Write $\operatorname{Tr}_j = \sum_{h} \rho_j(h)$ and $\operatorname{Tr}'_j = \sum_h \rho_j(h^{-1})$ for sums over a fixed set of left coset representatives $h$ of $P_j$ in $\operatorname{GL}_n(k_{w_j})$.
+
+\begin{proposition}\label{ribt:coset-der}
+Assume $a(\gamma_j) = 1$ for all $j \in J$, let $t \ge 1$, $\delta \in \mathbb{T}$, $H \in \mathcal{O}_{\overline{\Q}_\ell}[X]$, and fix $j \in J$. Suppose that for every base-level system $x \in \mathcal{Y}_\emptyset$ with $\delta(x) \neq 0$, the rescaled Hecke polynomial $H_{w_j}(a(\varphi_j)^{-1}X)$ has a root chain of length $t$ with divisor $H$. Let $\sigma \colon \mathcal{E}_Q \to R$ be a reduction modulo $\ell^\nu/(2n!)$. Then there exists $\partial_j \in \mathcal{E}_{Q,j}$ such that:
+\begin{enumerate}[label=(\alph*)]
+\item $\operatorname{Nm}_j \operatorname{diag}(\operatorname{tr}[(\gamma_j - 1) g]) = 0$ for all $g \in G_E$;
+\item $\sigma\bigl(\partial_j \operatorname{diag}(\operatorname{tr}[(\gamma_j - 1) g])\bigr) = \sigma\bigl(\operatorname{Nm}_j \operatorname{diag}(\operatorname{tr}[(\varphi_j - 1) H(\varphi_j) g])\bigr)$ for all $g \in G_E$;
+\item for every $g \in \operatorname{GL}_n(k_{w_j})$, there exists $Z \in \mathcal{E}_Q$ satisfying $\sigma(c\,\partial_j (\rho_j(g) - 1)) = \sigma(\operatorname{Nm}_j Z)$ and $\operatorname{diag}(\delta) \operatorname{Nm} Z = 0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Write $t = t' + 1$ with $t' \ge 0$, choose a local choice $(\varpi_j, z_j, \operatorname{ind}_j)$ by Lemma~\ref{ribt:local-choice}, put $p(X) = (X - q_j^{t'}) H(X)$, and let $B_j$ be the additive map of Proposition~\ref{ribt:one-place-dict}(c) for $p$. Define the \emph{coset derivative}
+\[
+\partial_j = -\operatorname{Tr}_j B_j(\mathrm{val}_0) \operatorname{Tr}'_j \in \mathcal{E}_{Q,j}.
+\]
+Clause (a) is Proposition~\ref{ribt:one-place-dict}(b). For (b), note that $\operatorname{Tr}'_j \in \mathcal{E}_{Q,j}$ commutes with $\operatorname{diag}(\mathbb{T})$, and since $\ell^\nu = 0$ in $R$ and $\ell^\nu \mid q_j - 1$, we have $q_j = 1$ in $R$, so $\sigma(\operatorname{diag}(\operatorname{tr}[p(\varphi_j) g])) = \sigma(\operatorname{diag}(\operatorname{tr}[(\varphi_j - 1) H(\varphi_j) g]))$. Using Proposition~\ref{ribt:one-place-dict}(c), the transfer identity $\sigma(\operatorname{Tr}_j W(\rho_j^{\mathrm{line}}, \operatorname{ind}_{1,j}, \mathrm{val}_0) \operatorname{Tr}'_j) = \sigma(W(\rho_j, \operatorname{Ver}(\operatorname{ind}_{1,j}), \mathrm{val}_0))$ together with Lemma~\ref{ribt:local-choice}(a), Proposition~\ref{ribt:one-place-dict}(b), and Proposition~\ref{ribd:logarithms-coset-der}(a)--(b) (giving $\sigma((\rho_j(\langle\gamma_j\rangle) - 1) W(\rho_j, \operatorname{ind}_{\det,j}, \mathrm{val}_0)) = -\sigma(\operatorname{Nm}_j)$), we compute in $R$:
+\begin{align*}
+\sigma\bigl(\partial_j \operatorname{diag}(\operatorname{tr}[(\gamma_j - 1)g])\bigr)
+&= -\sigma(\operatorname{Tr}_j)\, \sigma\bigl(B_j(\mathrm{val}_0) \operatorname{diag}(\operatorname{tr}[(\gamma_j - 1)g])\bigr)\, \sigma(\operatorname{Tr}'_j) \\
+&= -\sigma\bigl(\operatorname{Tr}_j W(\rho_j^{\mathrm{line}}, \operatorname{ind}_{1,j}, \mathrm{val}_0) \operatorname{Tr}'_j\bigr)\, \sigma\bigl(\operatorname{diag}(\operatorname{tr}_{\mathrm{tame},j}[p(\varphi_j)g])\bigr) \\
+&= -\sigma\bigl(W(\rho_j, \operatorname{ind}_{\det,j}, \mathrm{val}_0) \operatorname{diag}(\operatorname{tr}_{\mathrm{tame},j}[p(\varphi_j)g])\bigr) \\
+&= -\sigma\bigl((\rho_j(\langle\gamma_j\rangle) - 1) W(\rho_j, \operatorname{ind}_{\det,j}, \mathrm{val}_0)\bigr)\, \sigma\bigl(\operatorname{diag}(\operatorname{tr}[p(\varphi_j)g])\bigr) \\
+&= \sigma\bigl(\operatorname{Nm}_j \operatorname{diag}(\operatorname{tr}[(\varphi_j - 1)H(\varphi_j)g])\bigr).
+\end{align*}
+For (c), because $w_j$ is off the base level, Higman's trace lemma for the stabilizer-order multiple $c$ yields $\Psi \in \mathcal{E}_Q$ with $\sum_{k \in P_j} \rho_j(k^{-1}) \Psi \rho_j(k) = c$. Moreover $B_j(f)\rho_j(k) = B_j(f(\cdot - \operatorname{ind}_{1,j}(k)))$ for $k \in P_j$, $\rho_j(k) B_j(1) = B_j(1)$ and $\operatorname{diag}(\delta)\operatorname{Nm} B_j(1) = 0$ by Proposition~\ref{ribt:one-place-dict}(d), and $\mathcal{E}_Q$ is $|P_j|$-torsion-free. Proposition~\ref{ribd:logarithms-coset-der}(d) then produces $Z \in \mathcal{E}_Q$ with $\sigma(c\,\partial_j(\rho_j(g) - 1)) = \sigma(\operatorname{Nm}_j Z)$ and $\operatorname{diag}(\delta)\operatorname{Nm} Z = 0$.
+\end{proof}
+
+\begin{theorem}\label{ribt:deformed-norm}
+Assume $a(\gamma_j) = 1$ for all $j \in J$, let $t \ge 1$, $\delta' \in \mathbb{T}$, and $H_j \in \mathcal{O}_{\overline{\Q}_\ell}[X]$ ($j \in J$). Suppose that for every $j \in J$ and every $x \in \mathcal{Y}_\emptyset$ with $\delta'(x) \neq 0$, the rescaled Hecke polynomial $H_{w_j}(a(\varphi_j)^{-1}X)$ has a root chain of length $t$ with divisor $H_j$. Let $\sigma \colon \mathcal{E}_Q \to R$ be a reduction modulo $\ell^\nu/(2n!)$. Then there exist families of integral operators $(\mathcal{N}_S)_{S \subseteq J}$ and $(Y_S)_{S \subseteq J}$ in $\mathcal{E}_Q$ such that:
+\begin{enumerate}[label=(\roman*)]
+\item each $\mathcal{N}_S$ commutes with $\operatorname{diag}(\mathbb{T})$, and $\mathcal{N}_\emptyset = \operatorname{Nm}$;
+\item for every $G \in \mathfrak{a} \subset \mathbb{T}[\alpha_j]_{j \in J}$, letting $G_S \in \mathbb{T}$ denote the coefficient of $\alpha_S = \prod_{j \in S} \alpha_j$ in $G$, one has
+\[
+\sigma\Bigl(\sum_{S \subseteq J} \mathcal{N}_{J \setminus S} \operatorname{diag}(G_S)\Bigr) = 0;
+\]
+\item for every $S \subseteq J$, $\sigma\bigl((c^2 \operatorname{diag}(\delta'))^{|J|} \mathcal{N}_S\bigr) = \sigma(Y_S \operatorname{Nm})$, and $Y_\emptyset = (c^2 \operatorname{diag}(\delta'))^{|J|}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+At each $j \in J$, Proposition~\ref{ribt:coset-der} gives $\partial_j \in \mathcal{E}_{Q,j}$ satisfying (a)--(c). Operators in $\mathcal{E}_{Q,i}$ and $\mathcal{E}_{Q,j}$ for $i \neq j$ have disjoint supports (since $w_i \notin \{w_j, \bar{w}_j\}$) and therefore commute. Expanding the product $\prod_{j \in J}(\operatorname{Nm}_j + \alpha_j \partial_j) = \sum_{S \subseteq J} \mathcal{N}_S \alpha_S$ defines $\mathcal{N}_S \in \mathcal{E}_Q$ commuting with $\operatorname{diag}(\mathbb{T})$, with $\mathcal{N}_\emptyset = \prod_j \operatorname{Nm}_j = \operatorname{Nm}$ and $\mathcal{N}_{S \cup \{j\}} = \mathcal{N}_S^{\neq j} \partial_j$ for $j \notin S$. Using Higman's operator $\Psi \in \mathcal{E}_Q$ for $G_Q$ (satisfying $\sum_{g \in G_Q} \rho_Q(g^{-1}) \Psi \rho_Q(g) = c$) together with Proposition~\ref{ribt:coset-der}(c), Proposition~\ref{ribd:deformed-norm-alg}(c) (via induction on $|S| \le |J|$) yields integral operators $Y_S \in \mathcal{E}_Q$ verifying (iii) with $Y_\emptyset = (c^2 \operatorname{diag}(\delta'))^{|J|}$.
+
+For (ii), it suffices by $\mathbb{T}[\alpha]$-linearity to verify $\sigma(\sum_{S \subseteq J} \mathcal{N}_{J \setminus S} \operatorname{diag}((G' z)_S)) = 0$ for every $G' \in \mathbb{T}[\alpha]$ and every generator $z$ of $\mathfrak{a}$. If $z = \ell^\nu \operatorname{tr}[g]$, then $\ell^\nu = 0$ in $R$ kills the sum immediately. If $z = \operatorname{tr}[(\gamma_j - 1) g] - \alpha_j \operatorname{tr}[(\varphi_j - 1) H_j(\varphi_j) g]$, pair each subset $S \not\ni j$ with $S \cup \{j\}$: for $G' = \alpha_{S \cup \{j\}} H$ ($j \notin S$), the factor $\operatorname{Nm}_j$ in $\mathcal{N}_{J \setminus (S \cup \{j\})}$ kills $\operatorname{tr}[(\gamma_j - 1)g]$ by Proposition~\ref{ribt:coset-der}(a), while for $G' = \alpha_S H$ ($j \notin S$) the two surviving terms from $S$ and $S \cup \{j\}$ carry $\partial_j \operatorname{tr}[(\gamma_j - 1)g]$ (from $\mathcal{N}_{J \setminus S}$) and $-\operatorname{Nm}_j \operatorname{tr}[(\varphi_j - 1) H_j(\varphi_j) g]$ (from $\mathcal{N}_{J \setminus (S \cup \{j\})}$), which cancel under $\sigma$ by Proposition~\ref{ribt:coset-der}(b).
+\end{proof}
+
+\begin{theorem}\label{ribt:top-coeff-clear}
+Retain the notation of Theorem~\ref{ribt:deformed-norm}, and let $A, \delta_0 \in \mathbb{T}$ and $n_0 \in \mathcal{O}_{\overline{\Q}_\ell}$ satisfy:
+\begin{enumerate}[label=(\roman*)]
+\item for every $j \in J$ and $x \in \mathcal{Y}_\emptyset$ with $(A\delta_0)(x) \neq 0$, $H_{w_j}(a(\varphi_j)^{-1}X)$ has a root chain of length $t$ with divisor $H_j$;
+\item $2n!\,(n_0 c^2)^{|J|+1} \mid \ell^\nu$ in $\mathcal{O}_{\overline{\Q}_\ell}$;
+\item $\mathcal{D} \in \mathbb{T}[\alpha_j]_{j \in J}$ satisfies $(\delta_0 - n_0)\mathcal{D} \in \mathfrak{a}$;
+\item $l, y \in \mathcal{M}_Q$ satisfy $l \in \mathcal{M}_\emptyset$, $d l \in \mathcal{M}_Q^{\mathrm{int}}$ for some $d \in \N$, $\operatorname{diag}(A\delta_0) l = n_0 \operatorname{diag}(A) y$, $\operatorname{diag}(\delta_0) y = n_0 y$, and $\operatorname{diag}(\mathcal{D}_S) y = 0$ for all proper subsets $S \subsetneq J$.
+\end{enumerate}
+Then $d c \operatorname{diag}(A^{|J|+1} \mathcal{D}_J) y \in \mathcal{M}_Q^{\mathrm{int}}$.
+\end{theorem}
+\begin{proof}
+Set $i = |J|$, $i_0 = i + 1$, $\delta = c^2 A \delta_0 \in \mathbb{T}$, and $n_1 = n_0 c^2 \in \mathcal{O}_{\overline{\Q}_\ell}$. By (ii), write $\ell^\nu = 2n!\, n_1^{i_0} \mu'$ with $\mu' \in \mathcal{O}_{\overline{\Q}_\ell}$. Since $\mathcal{E}_Q$ is torsion-free over $\Z$, there exists a ring map $\sigma \colon \mathcal{E}_Q \to R$ which is a reduction modulo $\ell^\nu/(2n!)$ such that $\sigma(a) = \sigma(b)$ implies $a - b = n_1^{i_0} \mu' W$ for some $W \in \mathcal{E}_Q$. Apply Theorem~\ref{ribt:deformed-norm} with $\delta' = A\delta_0$ and $\sigma$ to obtain $(\mathcal{N}_S)$ and $(Y_S)$ with $Y_\emptyset = \operatorname{diag}(\delta)^i$. Define
+\[
+G = \sum_{S \subseteq J} \mathcal{N}_{J \setminus S} \operatorname{diag}(\mathcal{D}_S), \qquad
+G' = \sum_{S \subseteq J} Y_{J \setminus S} \operatorname{Nm} \operatorname{diag}(\delta \mathcal{D}_S) \in \mathcal{E}_Q.
+\]
+In $\mathbb{T}$, $\delta - n_1 A = c^2 A(\delta_0 - n_0)$ divides $\delta^{i_0} - n_1^{i_0} A^{i_0}$. Hence $(\delta^{i_0} - n_1^{i_0} A^{i_0})\mathcal{D} \in \mathfrak{a}$ by (iii), so Theorem~\ref{ribt:deformed-norm}(ii) gives $\sigma(n_1^{i_0} \operatorname{diag}(A^{i_0}) G) = \sigma(\operatorname{diag}(\delta)^{i_0} G)$. Using Theorem~\ref{ribt:deformed-norm}(i) and (iii) on each summand,
+\[
+\sigma\bigl(\operatorname{diag}(\delta)^{i_0} G\bigr) = \sum_{S \subseteq J} \sigma\bigl(\operatorname{diag}(\delta)^i \mathcal{N}_{J \setminus S} \operatorname{diag}(\delta \mathcal{D}_S)\bigr) = \sigma(G').
+\]
+Therefore $n_1^{i_0} \operatorname{diag}(A^{i_0}) G - G' = n_1^{i_0} \mu' W$ for some $W \in \mathcal{E}_Q$.
+
+By Higman's trace lemma for $G_Q$, there exists $\Psi \in \mathcal{E}_Q$ with $\operatorname{Nm}(\Psi z) = c z$ for every $z \in \mathcal{M}_\emptyset$. Put $u = \Psi(dl) \in \mathcal{M}_Q^{\mathrm{int}}$; then $\operatorname{Nm}(u) = d c l$. For each $S \subseteq J$, because $\operatorname{Nm}$ commutes with $\operatorname{diag}(\mathbb{T})$ and $\operatorname{diag}(A\delta_0) l = n_0 \operatorname{diag}(A) y$, we have
+\[
+\operatorname{Nm} \operatorname{diag}(\delta \mathcal{D}_S) u = \operatorname{diag}(c^2 A \delta_0 \mathcal{D}_S)(d c l) = n_1 d c \operatorname{diag}(A \mathcal{D}_S) y.
+\]
+For $S \subsetneq J$ this vanishes by (iv). For $S = J$, we have $Y_\emptyset = \operatorname{diag}(\delta)^i$, and since $\operatorname{diag}(\delta_0) y = n_0 y$ implies $\operatorname{diag}(\delta)^i \operatorname{diag}(A \mathcal{D}_J) y = n_1^i \operatorname{diag}(A^{i_0} \mathcal{D}_J) y$, we obtain
+\[
+G' u = n_1^{i_0} d c \operatorname{diag}(A^{i_0} \mathcal{D}_J) y.
+\]
+Comparing with $G' u = n_1^{i_0} (\operatorname{diag}(A^{i_0}) G - \mu' W) u$ and canceling the nonzero scalar $n_1^{i_0}$ (nonzero because $n_1^{i_0} \mid \ell^\nu$) gives $d c \operatorname{diag}(A^{i_0} \mathcal{D}_J) y = (\operatorname{diag}(A^{i_0}) G - \mu' W) u \in \mathcal{M}_Q^{\mathrm{int}}$.
+\end{proof}
+
+\begin{corollary}\label{ribt:diag-clear}
+Let $(\beta_i)_{i \in I}$ be a family of functions $\mathcal{Y}_Q \to \overline{\Q}_\ell$, let $K$ be finite, $\mathrm{sel} \colon K \to I$, $v_k \in \mathcal{O}_{\overline{\Q}_\ell}$ ($k \in K$), $\mathcal{X} \subseteq \mathcal{Y}_Q$, $\pi \in \mathcal{X}$, $m \in \overline{\Q}_\ell$, and $B \in [0,\infty]$. Assume the hypotheses of Theorem~\ref{ribt:deformed-norm} (in particular, $a(\gamma_j) = 1$ and $t \ge 1$), that $N_x$ has integral characteristic polynomials for all $x \in \mathcal{Y}_Q$, $2n!\,((\prod_k v_k) c^2)^{|J|+1} \mid \ell^\nu$, the root-chain condition of Theorem~\ref{ribt:top-coeff-clear}(i) holds at every $x \in \mathcal{Y}_\emptyset$ congruent to $\pi$ with $\prod_k (v_k - \beta_{\mathrm{sel}(k)}(x)) \neq 0$, and every trace ideal for $(N_x)$ with modulus $\ell^\nu$ and polynomials $(H_j)$ admits a common Ribet element $f$ for $(\beta_i)$ at $\pi$ whose top coefficient $r$ satisfies $v_\ell(mr) \le B$. Then there exists $s \colon \mathcal{Y}_Q \to \overline{\Q}_\ell$ with $v_\ell(m s(\pi)) \le B$ such that whenever $l, y \in \mathcal{M}_\emptyset$, $d \in \N$ with $dl \in \mathcal{M}_Q^{\mathrm{int}}$, $y$ is supported on $\mathcal{X}$, and $y$ agrees with $l$ on all $x$ where $\prod_k (v_k - \beta_{\mathrm{sel}(k)}(x)) \neq 0$, one has $d c \operatorname{diag}(s) y \in \mathcal{M}_Q^{\mathrm{int}}$.
+\end{corollary}
+\begin{proof}
+Viewing $\mathbb{T}[\alpha_j]_{j \in J}$ inside $(\mathcal{Y}_Q \to \overline{\Q}_\ell[\alpha_j]_{j \in J})$ via evaluation at $x \in \mathcal{Y}_Q$, the image of $\mathfrak{a}$ is a trace ideal by Proposition~\ref{ribt:hecke-dict}(a). Applying the Ribet-element hypothesis yields $\beta_i \in \mathbb{T}$ vanishing on $\mathcal{X}$ and $f \in \mathbb{T}[\alpha_j]$ with $\beta_i f \in \mathfrak{a}$ for all $i$, $f_S(x) = 0$ for all $x \in \mathcal{X}$ and $S \subsetneq J$, and $v_\ell(m f_J(\pi)) \le B$. Put $\delta_0 = \prod_k (v_k - \beta_{\mathrm{sel}(k)}) \in \mathbb{T}$ and $n_0 = \prod_k v_k \in \mathcal{O}_{\overline{\Q}_\ell}$. Modulo the colon ideal $(\mathfrak{a} : f) \cap \mathbb{T}$, every $\beta_i$ vanishes, so $\delta_0 - n_0 \in (\mathfrak{a} : f)$, i.e., $(\delta_0 - n_0) f \in \mathfrak{a}$. Let $A \in \mathbb{T}$ be the congruence idempotent of $\pi$ from Proposition~\ref{ribt:hecke-dict}(b), and set $s = A^{|J|+1} f_J \in \mathbb{T}$. Since $A(\pi) = 1$, $v_\ell(m s(\pi)) = v_\ell(m f_J(\pi)) \le B$. For $l, y$ as in the statement, $\beta_i|_{\mathcal{X}} = 0$ gives $\operatorname{diag}(\delta_0) y = n_0 y$, agreement of $l$ and $y$ where $\delta_0 \neq 0$ gives $\operatorname{diag}(A\delta_0) l = \operatorname{diag}(A\delta_0) y = n_0 \operatorname{diag}(A) y$, and $f_S|_{\mathcal{X}} = 0$ gives $\operatorname{diag}(f_S) y = 0$ for $S \subsetneq J$. Theorem~\ref{ribt:top-coeff-clear} then yields $d c \operatorname{diag}(s) y \in \mathcal{M}_Q^{\mathrm{int}}$.
+\end{proof}
+
+\subsection{Tied rows, character Fitting blocks, and Ribet's lemma over a DVR}\label{ribt:subsec-ribet-dvr}
+
+We now formulate and prove the algebraic core of first-order Ribet's method over an arbitrary discrete valuation ring $O$ with fraction field $K$, additive valuation $v_O$, and an $O$-algebra $L$. Let $G$ be a group, $Y, J, W, \sigma$ finite sets with $J$ linearly ordered, and $u_x \colon G \to \operatorname{GL}_\sigma(O)$ ($x \in Y$) a family of representations. Put $\Lambda = O[X_j]_{j \in J}$. Each representation $\rho \colon G \to \operatorname{GL}_d(O)$ (resp.\ character $\xi \colon G \to O^\times$) extends uniquely to a $\Lambda$-algebra map $\tilde{\rho} \colon \Lambda[G] \to M_d(\Lambda)$ (resp.\ $\tilde{\xi} \colon \Lambda[G] \to \Lambda$); evaluation at $X_j = 0$ gives $\rho_0^{\mathrm{ev}} \colon \Lambda[G] \to M_d(O)$. Let $I_{\mathrm{aug}} = \ker(\tilde{1}) \trianglelefteq \Lambda[G]$ be the augmentation ideal.
+
+Fix $p \in O \setminus \{0\}$, elements $\tau_k, \varphi_k \in G$ ($k \in J \times \{\pm\}$), polynomials $\varepsilon_j \in O[X]$ ($j \in J$), and an element $\rho_0 \in \Lambda[G]$. The \emph{tie ideal} $\mathfrak{t} \subset \Lambda[G]$ is the left ideal
+\[
+\mathfrak{t} = \bigcap_{x \in Y} \ker(\tilde{u}_x) + p I_{\mathrm{aug}} + \sum_{k=(j,\pm)} \Lambda[G]\bigl(\tau_k - 1 - X_j \varepsilon_j(\varphi_k)(\varphi_k - 1)\bigr) + I_{\mathrm{aug}} \rho_0.
+\]
+Given a finite family of generators $\mathrm{gen} \colon \iota \to G$, the linear map $V \colon \Lambda[G]^\iota \to \Lambda[G]$, $V(r) = \sum_{i \in \iota} r_i (\mathrm{gen}_i - 1)$, lands in $I_{\mathrm{aug}}$; its preimage $N_{\mathrm{tie}} = V^{-1}(\mathfrak{t}) \subseteq \Lambda[G]^\iota$ is the left $\Lambda[G]$-submodule of \emph{tied rows}. We say $z \colon G \to O^\iota$ are \emph{coordinates} for $\mathrm{gen}$ if $u_x(g) - 1 = \sum_{i \in \iota} z_i(g)(u_x(\mathrm{gen}_i) - 1)$ for all $g \in G$ and $x \in Y$. Embed $O^\iota \hookrightarrow \Lambda[G]^\iota$ via $m \mapsto (m_i \cdot 1)_{i \in \iota}$. For $\gamma, a \in G$ and $c_1 \in O$, define the normalizer element and row
+\[
+\rho_0 = e_\gamma + (1 - e_\gamma)(a - 1), \quad e_\gamma = c_1(\gamma - 1), \qquad
+r_{\mathrm{norm}} = c_1 z(\gamma) + (1 - e_\gamma) z(a) \in \Lambda[G]^\iota.
+\]
+Let $S \subseteq (Y \to L[X_j]_{j \in J})$ be an $O$-subalgebra containing all $X_j$ and all characteristic-polynomial coefficients of $u_x(g)$, and let $\mathcal{J} \subseteq (Y \to L[X_j]_{j \in J})$ be an $S$-submodule. We say $\mathcal{J}$ is a \emph{trace ideal} for $(u, p, \tau, \varphi, \varepsilon)$ if $\mathcal{J}$ contains the families $x \mapsto p\operatorname{tr}(u_x(g))$ and $x \mapsto \operatorname{tr}\bigl((u_x(\tau_k) - 1 - X_j \varepsilon_j(u_x(\varphi_k))(u_x(\varphi_k) - 1)) u_x(g)\bigr)$ for all $g \in G$ and $k = (j, \pm)$. Let $\mathfrak{a}_{\mathcal{J}} \subseteq \Lambda[G]$ be the left ideal generated by all $r \in \Lambda[G]$ such that $x \mapsto \operatorname{tr}(\tilde{u}_x(r g))$ lies in $\mathcal{J}$ for every $g \in G$.
+
+\begin{lemma}\label{ribt:tied-relations}
+Assume $z \colon G \to O^\iota$ are coordinates for $\mathrm{gen} \colon \iota \to G$. Then:
+\begin{enumerate}[label=(\alph*)]
+\item for all $g, h \in G$, $i \in \iota$, $w \in \Lambda[G]^\iota$, $k = (j, \pm)$, and every finitely supported $\theta \colon G \to O$ with $\sum_g \theta_g (u_x(g) - 1) = 0$ for all $x \in Y$, the rows
+\[
+z(gh) - z(g) - g z(h), \quad z(\mathrm{gen}_i) - e_i, \quad \sum_g \theta_g z(g), \quad p w, \quad z(\tau_k) - X_j \varepsilon_j(\varphi_k) z(\varphi_k), \quad (g - 1) r_{\mathrm{norm}}
+\]
+all belong to $N_{\mathrm{tie}}$ (the last for $\rho_0 = e_\gamma + (1 - e_\gamma)(a - 1)$);
+\item if $\iota = W \sqcup \iota'$ with $\mathrm{gen}_v = \delta_v$ ($v \in W$) and $o_v(u_x(\delta_v))(u_x(\delta_v) - 1) = 0$ for all $x \in Y$, then the single-entry row $o_v(\delta_v) e_v$ lies in $N_{\mathrm{tie}}$;
+\item if $\mathcal{J}$ is a trace ideal for $(u, p, \tau, \varphi, \varepsilon)$, then $\mathfrak{t} \subseteq \mathfrak{a}_{\mathcal{J}} + I_{\mathrm{aug}} \rho_0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Since $z$ are coordinates, $\tilde{u}_x(V(z(g))) = \tilde{u}_x(g) - 1$ for every $x \in Y$ and $g \in G$. Consequently, $V(z(gh) - z(g) - g z(h))$, $V(z(\mathrm{gen}_i) - e_i)$, and $V(\sum_g \theta_g z(g))$ all lie in $\bigcap_x \ker(\tilde{u}_x) \subseteq \mathfrak{t}$. For any $w \in \Lambda[G]^\iota$, $V(pw) = V(w) \cdot p \in p I_{\mathrm{aug}} \subseteq \mathfrak{t}$. For $k = (j, \pm)$, $V(z(\tau_k) - X_j \varepsilon_j(\varphi_k) z(\varphi_k))$ differs from the tie generator $\tau_k - 1 - X_j \varepsilon_j(\varphi_k)(\varphi_k - 1)$ by an element of $\bigcap_x \ker(\tilde{u}_x)$, hence lies in $\mathfrak{t}$. Likewise, $\tilde{u}_x(V(r_{\mathrm{norm}})) = \tilde{u}_x(\rho_0)$ for all $x$, so $V((g-1)r_{\mathrm{norm}}) = (g-1)\rho_0 + (g-1)(V(r_{\mathrm{norm}}) - \rho_0) \in I_{\mathrm{aug}}\rho_0 + \bigcap_x \ker(\tilde{u}_x) \subseteq \mathfrak{t}$.
+
+(b) Evaluating $V$ on $o_v(\delta_v) e_v$ gives $o_v(\delta_v)(\delta_v - 1)$, which is annihilated by every $\tilde{u}_x$, hence lies in $\mathfrak{t}$.
+
+(c) Every element of $\bigcap_x \ker(\tilde{u}_x)$ has zero trace under $\tilde{u}_x(\cdot\,g)$ and thus lies in $\mathfrak{a}_{\mathcal{J}}$. By the trace-ideal property, $p \cdot 1$ and each tie generator $\tau_k - 1 - X_j \varepsilon_j(\varphi_k)(\varphi_k - 1)$ lie in $\mathfrak{a}_{\mathcal{J}}$, so $p I_{\mathrm{aug}}$ and the left ideal generated by the ties lie in $\mathfrak{a}_{\mathcal{J}}$, proving $\mathfrak{t} \subseteq \mathfrak{a}_{\mathcal{J}} + I_{\mathrm{aug}}\rho_0$.
+\end{proof}
+
+For a representation $\rho \colon G \to \operatorname{GL}_r(O)$ and an $O$-module $B$, let $\mathcal{Z}_{\mathrm{Rib}}(u, \rho, B)$ be the module of $1$-cocycles $c \colon G \to B^r$ for $\rho$ satisfying $\sum_g \theta_g c(g) = 0$ whenever $\sum_g \theta_g(u_x(g) - 1) = 0$ for all $x \in Y$, and write $\mathcal{Z}_{\mathrm{Rib}}(u, \rho, B; T, \gamma)$ for the submodule of cocycles vanishing on $T \subseteq G$ and at $\gamma \in G$. For a character $\xi \colon G \to O^\times$, a \emph{character cocycle} for $(u, \xi, \delta, \gamma, a)$ modulo $p$ is an element $c \in \mathcal{Z}_{\mathrm{Rib}}(u, \xi, O/p O)$ vanishing at all $\delta_v$ ($v \in W$) such that $c(\gamma) = 0$ implies $(\xi(g) - 1)c(a) = 0$ for all $g \in G$. Write $\mathfrak{n} \trianglelefteq \Lambda$ for the monomial ideal spanned by all monomials not dividing $\prod_{j \in J} X_j$, and for $0 \le e < t$ with monotone $\mathrm{ty} \colon J \to \{0, \dots, t-1\}$ put $\mathfrak{q}_e = (\mathfrak{n} : \prod_{\mathrm{ty}(j) < e} X_j)$.
+
+\begin{proposition}\label{ribt:block-and-char-matrices}
+Fix finite sets $s_0, s \subset G$, let $\iota = W \sqcup s_0 \sqcup s$ with $\mathrm{gen} = (\delta_v, g_0, g)$ and coordinates $z \colon G \to O^\iota$, and let $\rho_0 = e_\gamma + (1 - e_\gamma)(a - 1)$ with $e_\gamma = c_1(\gamma - 1)$.
+\begin{enumerate}[label=(\alph*)]
+\item Let $\rho \colon G \to \operatorname{GL}_r(O)$ satisfy $\operatorname{span}_O(\rho(G)) = M_r(O)$ and $\rho(\gamma) = y I_r$ with $c_1(y - 1) = 1$. If $\operatorname{len}_O \mathcal{Z}_{\mathrm{Rib}}(u, \rho, K/O; \{\tau_k\}, \gamma) \le b_0$, then there exists a matrix $B_0 \in M_\iota(\Lambda[G])$ with rows in $N_{\mathrm{tie}}$ such that $v_O(\det(\rho_0^{\mathrm{ev}}(B_0))) \le b_0$ (viewing $\rho_0^{\mathrm{ev}}(B_0)$ as an $(|\iota|r) \times (|\iota|r)$ matrix over $O$).
+\item Let $\xi_0, \dots, \xi_{t-1} \colon G \to O^\times$ be characters trivial on $\gamma$ and on all $\delta_v$, let $o_v \in O[X]$ kill $u_x(\delta_v)$ after multiplication by $X - 1$, and assume $p \mid \varepsilon_j(\xi_e(\varphi_k)) - 1$ for all $e$ and $k = (j, \pm)$. Suppose there exist $q_e \in \Lambda[G]$ with $\tilde{\xi}_{e'}(q_e) = C \delta_{e, e'}$ for a constant $C \in O$, and that every submodule $Z$ of character cocycles for $(u, \xi_e, \delta, \gamma, a)$ modulo $p$ is detected by $s$ and satisfies the triangle-cost condition along $\{j \in J : \mathrm{ty}(j) = e\}$ with constant $C$ and bound $b_e \in \N \cup \{\infty\}$ (for the pairs $(\tau_{j,+}, \tau_{j,-})$ and $(\varphi_{j,+}, \varphi_{j,-})$). Then for each $0 \le e < t$ there exist $l_e \in \N$, weights $w_{e,i} \in \Lambda$, matrices $B_{e,i} \in M_s(\Lambda)$ ($1 \le i \le l_e$), and polynomials $\Gamma_e, d_e, \zeta_e \in \Lambda$, together with a matrix $M_{\mathbf{i}} \in M_\iota(\Lambda[G])$ of tied rows for each tuple $\mathbf{i} = (i_0, \dots, i_{t-1}) \in \prod_e \{1, \dots, l_e\}$, such that:
+\begin{align*}
+\det\bigl(\tilde{\xi}_e(M_{\mathbf{i}})\bigr) &= \Bigl(\prod_{v \in W} o_v(1)\Bigr) C^{|s|} \det(B_{e, i_e}), \\
+\sum_{i=1}^{l_e} w_{e,i} \det(B_{e,i}) &= d_e, \\
+d_e + \zeta_e &= \Gamma_e \prod_{\mathrm{ty}(j)=e} X_j \qquad (\zeta_e \in \mathfrak{q}_e), \\
+v_O(\Gamma_e(0)) &\le b_e + \bigl(|\{j : \mathrm{ty}(j) = e\}| + |s|\bigr) v_O(C).
+\end{align*}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) At $X_j = 0$, the tied row $z(\tau_k) - X_j \varepsilon_j(\varphi_k) z(\varphi_k)$ of Lemma~\ref{ribt:tied-relations}(a) evaluates under $\rho_0^{\mathrm{ev}}$ to $z(\tau_k)$, while $(\gamma - 1) r_{\mathrm{norm}}$ evaluates to $c_1(y-1) z(\gamma) + (1 - c_1(y-1))(y-1) z(a) = z(\gamma)$ since $c_1(y-1) = 1$. Together with the cocycle, generator, and linear-relation rows of Lemma~\ref{ribt:tied-relations}(a), the Pontryagin dual of the quotient of $O^\iota \otimes M_r(O)$ by $\rho_0^{\mathrm{ev}}(N_{\mathrm{tie}})$ embeds into $\mathcal{Z}_{\mathrm{Rib}}(u, \rho, K/O; \{\tau_k\}, \gamma)$ (since $\operatorname{span}_O \rho(G) = M_r(O)$ identifies $O$-linear forms on the matrix span with cocycles). By Smith normal form over the DVR $O$, the image contains a submodule of colength at most $b_0$, yielding a square matrix $B_0 \in M_\iota(\Lambda[G])$ of tied rows with $v_O(\det \rho_0^{\mathrm{ev}}(B_0)) \le b_0$.
+
+(b) For any $\Lambda$-linear map $A \colon \Lambda^{s_0 \sqcup s} \to \Lambda^{r'}$ and any $\Lambda$-submodule $K \subseteq \Lambda^{r'}$ containing the image of $N_{\mathrm{tie}}$ under $\mathrm{ev}_{\xi_e} \colon \Lambda[G]^\iota \to \Lambda^{s_0 \sqcup s}$ (applying $\tilde{\xi}_e$ and forgetting the $W$-coordinates) composed with $A$, let $\Phi = A \circ \mathrm{ev}_{\xi_e}|_{O^\iota}$. By Lemma~\ref{ribt:tied-relations}(a), $\Phi$ sends $z(gh) - z(g) - \xi_e(g) z(h)$, $z(\delta_v)$, $\sum_g \theta_g z(g)$, and $(\xi_e(g) - 1)(c_1 z(\gamma) + z(a))$ into $K$ (using $\xi_e(\gamma) = 1$). Hence for any $O$-linear form $\Psi \colon O^\iota \to O/p O$ vanishing on $\Phi^{-1}(K)$, $\Psi \circ z$ is a character cocycle for $(u, \xi_e, \delta, \gamma, a)$ modulo $p$.
+
+Applying Lemma~\ref{ribd:colon-and-block-rows}(c) and Proposition~\ref{ribd:block-and-char-linear}(a) with $A$ projecting onto $\Lambda^{s_0}$ and using detection by $s$, dualizing modulo $p$ and lifting iteratively across $e$ (eliminating the lower-$e'$ $s_0$-coordinates step by step without inverting the non-unit scalar $q_e$) yields tied rows $\nu_i \in N_{\mathrm{tie}}$ ($i \in s_0$) such that $\tilde{\xi}_e(\nu_i)|_{s_0} = e_i$ simultaneously for all $e$.
+
+Now fix $e$, let $A_e \colon \Lambda^{s_0 \sqcup s} \to \Lambda^s$ eliminate the $s_0$-coordinates using $\nu_i$ (subtracting $\sum_{i \in s_0} r_i \tilde{\xi}_e(\nu_i)|_s$ from the $s$-part of $r$), and put $K_e = A_e(\mathrm{ev}_{\xi_e}(N_{\mathrm{tie}})) \subseteq \Lambda^s$. Because $p \mid \varepsilon_j(\xi_e(\varphi_k)) - 1$, adding a suitable $p$-multiple of $X_j z(\varphi_k)$ to the tie row of Lemma~\ref{ribt:tied-relations}(a) shows that $\Phi_e(z(\tau_k)) - X_j \Phi_e(z(\varphi_k)) \in K_e$. Moreover, if $i < j$ with $\mathrm{ty}(j) = e$, then monotonicity of $\mathrm{ty}$ gives either $\mathrm{ty}(i) = e$ or $\mathrm{ty}(i) < e$, in which case $X_i \in \mathfrak{q}_e$. Applying Theorem~\ref{ribd:fitting-triangle} to $K_e + \mathfrak{q}_e \Lambda^s$ produces $\Gamma_e \in \Lambda$ with $v_O(\Gamma_e(0)) \le b_e + (|\{j : \mathrm{ty}(j) = e\}| + |s|) v_O(C)$ and $\Gamma_e \prod_{\mathrm{ty}(j)=e} X_j \in \operatorname{Fitt}_0(\Lambda^s / (K_e + \mathfrak{q}_e \Lambda^s))$.
+
+By additivity of Fitting ideals modulo $\mathfrak{q}_e$, we write $\Gamma_e \prod_{\mathrm{ty}(j)=e} X_j = d_e + \zeta_e$ with $d_e \in \operatorname{Fitt}_0(\Lambda^s / K_e)$ and $\zeta_e \in \mathfrak{q}_e$. Expanding $d_e = \sum_{i=1}^{l_e} w_{e,i} \det(B_{e,i})$ with rows of $B_{e,i} \in M_s(\Lambda)$ lying in $K_e$, and clearing the $s_0$-coordinates of each lifted row by subtracting $\Lambda$-combinations of the $\nu_k$, we lift row $j$ of $B_{e,i}$ to a tied row $B'_{e,i,j} \in N_{\mathrm{tie}}$ whose $s_0$-part under $\tilde{\xi}_e$ vanishes and whose $s$-part under $\tilde{\xi}_e$ is row $j$ of $B_{e,i}$. For each tuple $\mathbf{i} = (i_e)_e$, gluing the rows $\nu_k$ and $\sum_e q_e B'_{e, i_e, j}$ gives tied rows whose $(s_0 \sqcup s) \times (s_0 \sqcup s)$ block under $\tilde{\xi}_e$ is block upper-triangular with determinant $C^{|s|} \det(B_{e, i_e})$. Completing these rows with the tame rows $o_v(\delta_v) e_v \in N_{\mathrm{tie}}$ ($v \in W$) from Lemma~\ref{ribt:tied-relations}(b), which evaluate under $\tilde{\xi}_e$ to $\operatorname{diag}(o_v(1))$ because $\xi_e(\delta_v) = 1$, yields $M_{\mathbf{i}} \in M_\iota(\Lambda[G])$ with $\det(\tilde{\xi}_e(M_{\mathbf{i}})) = (\prod_v o_v(1)) C^{|s|} \det(B_{e, i_e})$.
+\end{proof}
+
+\begin{proposition}\label{ribt:gluing-and-divisible}
+\leavevmode\begin{enumerate}[label=(\alph*)]
+\item Let $u_x \colon G \to \operatorname{GL}_\sigma(O)$ ($x \in Y$) be a finite family of representations over a DVR $O$, $\rho \colon G \to \operatorname{GL}_r(O)$, $T \subseteq G$, $\gamma \in G$, and $p \in O \setminus \{0\}$ a non-unit. If $\operatorname{len}_O \mathcal{Z}_{\mathrm{Rib}}(u, \rho, O/p^M O; T, \gamma) \le b$ for all $M \in \N$, then $\operatorname{len}_O \mathcal{Z}_{\mathrm{Rib}}(u, \rho, K/O; T, \gamma) \le b$.
+\item Suppose on $\mathcal{X} \subseteq Y$ that $u_x \cong \rho_x \oplus \bigoplus_{e=0}^{t-1} \xi_e$ with $\xi_0 = 1$, and that $\gamma_x \in G$ acts on $\rho_x$ as a scalar $y_x$ with $y_x - 1 \in O^\times$ and trivially on all $\xi_e$. Let $\mathcal{J}$ be a trace ideal, let $z \colon G \to O^\iota$ be coordinates for $\mathrm{gen}$, let $q_0 \in \Lambda[G]$ satisfy $\tilde{\xi}_e(q_0) = \mu_0 \delta_{e,0}$, and let $B_0, M_i \in M_\iota(\Lambda[G])$ ($i \in \kappa$) have rows in $N_{\mathrm{tie}}$ for $\rho_0 = e_\gamma + (1 - e_\gamma)(a - 1)$, with weights $\mathrm{wt}_i \in \Lambda$. Then there exists $f \in S$ multiplying $x \mapsto \det(\sum_g \omega_g (u_x(g) - 1))$ into $\mathcal{J}$ for every finitely supported $\omega \colon G \to O$, such that for all $x \in \mathcal{X}$,
+\[
+f(x) = \sum_{i \in \kappa} \mathrm{wt}_i \cdot \mu_0 \det\bigl(\tilde{\rho}_x(B_0)\bigr) \prod_{e=0}^{t-1} \det\bigl(\tilde{\xi}_e(M_i)\bigr).
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Since $Y$ and $\sigma$ are finite and $O$ is Noetherian, the $O$-module spanned by $(u_x(g) - 1)_{x \in Y}$ ($g \in G$) is finitely generated, say by a finite set $s_0 \subset G$, giving coordinates $z \colon G \to O^{s_0}$. For any $c \in V = \mathcal{Z}_{\mathrm{Rib}}(u, \rho, K/O; T, \gamma)$, the linear-relation property gives $c(g) = \sum_{i \in s_0} z_i(g) c(i)$, so the product of nonzero denominators of the finitely many entries $c(i)_k \in K/O$ annihilates $c$. Thus $V$ is a torsion $O$-module. Put $a = p^{b+1} \neq 0$. Division by $a$ embeds $O/a O \hookrightarrow K/O$ as the $a$-torsion subgroup, identifying $V[a]$ with a submodule of $\mathcal{Z}_{\mathrm{Rib}}(u, \rho, O/a O; T, \gamma)$, whence $\operatorname{len}_O V[a] \le b$ by hypothesis. On the other hand, since $p$ is a non-unit, $v_O(a) = (b+1) v_O(p) \ge b+1$. If $V[a] \neq V$, then a cyclic submodule of $V$ not contained in $V[a]$ has $a$-torsion of length $v_O(a) \ge b+1$, contradicting $\operatorname{len}_O V[a] \le b$. Hence $V = V[a]$ and $\operatorname{len}_O V \le b$.
+
+(b) For each $x \in \mathcal{X}$, put $k_x = (y_x - 1)^{-1}(y_x - \gamma_x) \in \Lambda[G]$; then $\tilde{\xi}_e(k_x) = 1$ for all $e$ and $\tilde{\rho}_x(k_x) = 0$. Taking $k = \prod_{x \in \mathcal{X}} k_x$ (using finiteness of $\mathcal{X} \subseteq Y$) gives $\tilde{\xi}_e(k) = 1$ for all $e$ and $\tilde{\rho}_x(k) = 0$ for all $x \in \mathcal{X}$. For each $i \in \kappa$, the glued matrix $R_i = (1 - k) B_0 + k M_i$ has rows in $N_{\mathrm{tie}}$, so Lemma~\ref{ribt:tied-relations}(c) writes $R_i \cdot (\mathrm{gen} - 1) \in \mathfrak{a}_{\mathcal{J}}^\iota + (\Lambda[G] \cdot (\mathrm{gen} - 1)) \rho_0$. Since $\tilde{\xi}_0(\rho_0) = 0$, $\tilde{\rho}_x(k q_0) = 0$, and $\tilde{\xi}_e(k q_0) = \mu_0 \delta_{e,0}$, Theorem~\ref{ribd:ribet-element-tied} (via Amitsur's formula \cite{Amitsur}) produces $f_i \in S$ multiplying $\det(\tilde{u}_\bullet(w))$ into $\mathcal{J}$ for every $w \in \sum_j \Lambda[G](\mathrm{gen}_j - 1)$, with
+\[
+f_i(x) = \mu_0 \det\bigl(\tilde{\rho}_x(R_i)\bigr) \prod_{e=0}^{t-1} \det\bigl(\tilde{\xi}_e(R_i)\bigr) = \mu_0 \det\bigl(\tilde{\rho}_x(B_0)\bigr) \prod_{e=0}^{t-1} \det\bigl(\tilde{\xi}_e(M_i)\bigr)
+\]
+for all $x \in \mathcal{X}$. Because $S$ contains all $X_j$, the map $\Lambda \to (Y \to L[X_j])$ factors through $S$; setting $f = \sum_{i \in \kappa} \mathrm{wt}_i f_i \in S$ gives the desired formula, and for any $\omega \colon G \to O$ the element $w = V(\sum_g \omega_g z(g))$ satisfies $\tilde{u}_x(w) = \sum_g \omega_g (u_x(g) - 1)$, so $f \cdot \det(\sum_g \omega_g(u_\bullet(g) - 1)) \in \mathcal{J}$.
+\end{proof}
+
+\begin{theorem}[Ribet's lemma to first order over a DVR]\label{ribt:ribet-dvr}
+Let $O$ be a DVR, $L$ an $O$-algebra, $Y, J, W, \sigma$ finite sets with $J$ linearly ordered, $G$ a group, $u_x \colon G \to \operatorname{GL}_\sigma(O)$ ($x \in Y$), $S \subseteq (Y \to L[X_j]_{j \in J})$, and $\mathcal{J}$ an $S$-submodule. Assume:
+\begin{enumerate}[label=(\arabic*)]
+\item on $\mathcal{X} \subseteq Y$, $u_x \cong \rho_x \oplus \bigoplus_{e=0}^{t-1} \xi_e$ with $t \ge 1$ and $\xi_0 = 1$, and at a fixed $\pi \in \mathcal{X}$ one has $\operatorname{span}_O(\rho_\pi(G)) = M_r(O)$;
+\item for each $x \in \mathcal{X}$, $\gamma_x \in G$ satisfies $\rho_x(\gamma_x) = y_x I_r$ with $y_x - 1 \in O^\times$, and $\xi_e(\gamma_x) = 1$ for all $e$;
+\item $p \in O \setminus \{0\}$, $\mathcal{J}$ is a trace ideal for $(u, p, \tau, \varphi, \varepsilon)$, and $p \mid \varepsilon_j(\xi_e(\varphi_k)) - 1$ for all $e$ and $k = (j, \pm)$;
+\item $a \in G$ and $C \in O$ satisfy $\prod_{k \neq e} (\xi_e(a) - \xi_k(a)) \mid C$ for all $0 \le e < t$, and $\mathrm{ty} \colon J \to \{0, \dots, t-1\}$ is monotone;
+\item $\operatorname{len}_O \mathcal{Z}_{\mathrm{Rib}}(u, \rho_\pi, K/O; \{\tau_k\}, \gamma_\pi) \le b_0$ for some $b_0 \in \N$;
+\item $\delta_v \in G$ and $o_v \in O[X]$ ($v \in W$) satisfy $\xi_e(\delta_v) = 1$ and $o_v(u_x(\delta_v))(u_x(\delta_v) - 1) = 0$ for all $v, e, x$;
+\item there exist a finite set $s \subset G$ and $b_e \in \N \cup \{\infty\}$ ($0 \le e < t$) such that every submodule $Z$ of character cocycles for $(u, \xi_e, \delta, \gamma_\pi, a)$ modulo $p$ is detected by $s$ and satisfies the triangle-cost condition along $\{j \in J : \mathrm{ty}(j) = e\}$ with constant $C$ and bound $b_e$.
+\end{enumerate}
+Then for every finitely supported $\omega \colon G \to O$, the family $x \mapsto \det(\sum_g \omega_g (u_x(g) - 1))$ lies in $S$ and vanishes on $\mathcal{X}$; and there exist $f \in S$ and $c \in O$ such that $f$ multiplies every such determinant into $\mathcal{J}$, on $\mathcal{X}$ every monomial of $f(x)$ properly dividing $\prod_{j \in J} X_j$ has coefficient $0$, the coefficient of $\prod_{j \in J} X_j$ in $f(\pi)$ equals the image of $c$ in $L$, and
+\[
+v_O(c) \le b_0 + \sum_{e=0}^{t-1} b_e + t\Bigl(\sum_{v \in W} v_O(o_v(1)) + 2|s|\,v_O(C)\Bigr) + (|J| + 1) v_O(C).
+\]
+\end{theorem}
+\begin{proof}
+Since $O$ is Noetherian and $Y$ is finite, choose a finite $s_0 \subset G$ and coordinates $z \colon G \to O^\iota$ for $\mathrm{gen} = (\delta_v, s_0, s)$ on $\iota = W \sqcup s_0 \sqcup s$. For any $\omega$, $\det(\sum_g \omega_g(u_x(g) - 1)) = \det(\tilde{u}_x(V(\sum_g \omega_g z(g))))$ lies in $S$ by Amitsur's formula, and vanishes for $x \in \mathcal{X}$ because the column of $\xi_0 = 1$ in $u_x(g) - 1$ is identically zero.
+
+By (4), write $C = r_e \prod_{k \neq e} (\xi_e(a) - \xi_k(a))$ in $O$ and set $q_e = r_e \prod_{k \neq e} (a - \xi_k(a)) \in \Lambda[G]$; then $\tilde{\xi}_{e'}(q_e) = C \delta_{e, e'}$. Set $c_1 = (y_\pi - 1)^{-1} \in O$. By Proposition~\ref{ribt:block-and-char-matrices}(a) and (b), we obtain $B_0 \in M_\iota(\Lambda[G])$ of tied rows with $v_O(\det \rho_{\pi,0}^{\mathrm{ev}}(B_0)) \le b_0$, and a character-row system $(w_{e,i}, B_{e,i}, M_{\mathbf{i}}, \Gamma_e, d_e, \zeta_e)$ with $c_0 = (\prod_{v \in W} o_v(1)) C^{|s|}$. Applying Proposition~\ref{ribt:gluing-and-divisible}(b) with $\mu_0 = C$, $q_0$, $B_0$, $M_{\mathbf{i}}$, and weights $\mathrm{wt}_{\mathbf{i}} = \prod_{e=0}^{t-1} w_{e, i_e}$ yields $f \in S$ multiplying all $\det(\sum_g \omega_g(u_\bullet(g) - 1))$ into $\mathcal{J}$ such that for every $x \in \mathcal{X}$,
+\begin{align*}
+f(x) &= \sum_{\mathbf{i}} \Bigl(\prod_{e=0}^{t-1} w_{e, i_e}\Bigr) C \det\bigl(\tilde{\rho}_x(B_0)\bigr) \prod_{e=0}^{t-1} \bigl(c_0 \det(B_{e, i_e})\bigr) \\
+&= C c_0^t \det\bigl(\tilde{\rho}_x(B_0)\bigr) \prod_{e=0}^{t-1} \sum_{i=1}^{l_e} w_{e,i} \det(B_{e,i})
+= F_x \prod_{e=0}^{t-1} d_e,
+\end{align*}
+where $F_x = C c_0^t \det(\tilde{\rho}_x(B_0)) \in \Lambda$. Because $d_e + \zeta_e = \Gamma_e \prod_{\mathrm{ty}(j)=e} X_j$ with $\zeta_e \in \mathfrak{q}_e = (\mathfrak{n} : \prod_{\mathrm{ty}(j) < e} X_j)$, expanding $\prod_{e=0}^{t-1} d_e$ inductively in $e$ shows that
+\[
+F_x \prod_{e=0}^{t-1} d_e \equiv F_x \Bigl(\prod_{e=0}^{t-1} \Gamma_e\Bigr) \prod_{j \in J} X_j \pmod{\mathfrak{n}}.
+\]
+Every monomial properly dividing $\prod_{j \in J} X_j$ has zero coefficient in the right-hand side and in $\mathfrak{n}$, hence vanishes in $f(x)$ for all $x \in \mathcal{X}$, while the coefficient of $\prod_{j \in J} X_j$ in $f(\pi)$ is the image in $L$ of $c = (F_\pi \prod_{e=0}^{t-1} \Gamma_e)(0) \in O$. Finally, since $\det(\tilde{\rho}_\pi(B_0))(0) = \det(\rho_{\pi,0}^{\mathrm{ev}}(B_0))$ and the fibers $\{j : \mathrm{ty}(j) = e\}$ partition $J$, we compute
+\begin{align*}
+v_O(c) &= v_O\bigl(\det \rho_{\pi,0}^{\mathrm{ev}}(B_0)\bigr) + v_O(C) + t v_O(c_0) + \sum_{e=0}^{t-1} v_O(\Gamma_e(0)) \\
+&\le b_0 + v_O(C) + t\Bigl(\sum_{v \in W} v_O(o_v(1)) + |s|\,v_O(C)\Bigr) + \sum_{e=0}^{t-1} b_e + (|J| + t|s|) v_O(C) \\
+&= b_0 + \sum_{e=0}^{t-1} b_e + t\Bigl(\sum_{v \in W} v_O(o_v(1)) + 2|s|\,v_O(C)\Bigr) + (|J| + 1) v_O(C). \qedhere
+\end{align*}
+\end{proof}
+
+\subsection{Trace relations, local crystalline defects, and Ribet's element for conjugate self-dual families}\label{ribt:subsec-ribet-element}
+
+We now specialize Theorem~\ref{ribt:ribet-dvr} to conjugate self-dual $\ell$-adic Galois representations of $G_E$ arising from admissible data $D$ with CM field $E$ of degree $2f$, rank parameters $r_0, t_0$, half-gap $g_{\mathrm{half}} = r_0^8$, cyclotomic conductor $N_{\mathrm{cyc}}$, principal-level primes $p_0, p_1$, bad places $\Sigma_{\mathrm{bad}}$, and chosen group order $N_{\mathrm{ch}}$ (the product of $|\operatorname{GL}_{r_0 t_0}(k_v)|$ over the chosen places above $p_0, p_1$). Let $M_{\mathrm{odd}} \in \N_{>0}$ be the odd-class integer bound satisfying $M_{\mathrm{odd}} \le 2^{4(N_{\mathrm{cyc}} + t_0 + 3)^{27}} h_E$ such that for all sufficiently large coefficient rings $O$, $\operatorname{len}_O \mathrm{Sha}^{\mathrm{odd}}(\ell, E, O, e, \nu) \le v_O(M_{\mathrm{odd}})$ for every $0 \le e < t_0$ and $\nu \ge 0$. Set $\mathrm{loc}_\ell = 4f\,\mathrm{def}_\ell$ (where $\mathrm{def}_\ell = \delta_\ell = 10^6 \frac{m}{k}(b\,v_\ell(M) + \lambda_\ell(h_2, b))$ is the local defect unit of Theorem~\ref{thm:main-regular} and Theorem~\ref{loc:thm-total-defect}),
+\[
+e_\ell = t_0 v_\ell(M_{\mathrm{odd}}) + \Bigl(8 f t_0 + 2 + (4t_0 + 1) g_{\mathrm{half}}^{22} + g_{\mathrm{half}}\Bigr) v_\ell(N_{\mathrm{ch}}),
+\]
+and $\beta_\ell = \mathrm{loc}_\ell + (1 + 2t_0) e'_\ell + e_\ell + v_\ell(N_{\mathrm{ch}})$, where $e'_\ell$ is the twist-error allowance (denoted $e_\ell$ in Theorem~\ref{thm:main-regular}, while $e_\ell$ and $\beta_\ell$ here correspond to $\mathrm{err}_\ell$ and $\mathrm{cb}_\ell$ in Theorem~\ref{thm:main-regular}).
+
+\begin{lemma}\label{ribt:const-ineq}
+Put $v = v_\ell(N_{\mathrm{ch}})$.
+\begin{enumerate}[label=(\alph*)]
+\item If $1 \le r' \le r_0$, $t' \le t_0$, and $\mathrm{sel}, \mathrm{ram} \le e'_\ell$, then $\mathrm{sel} + 2t'\,\mathrm{ram} + r'\,\mathrm{loc}_\ell + e_\ell + v \le r'\,\beta_\ell$.
+\item Let $t' \le t_0$, $h \le v$, $(k + n_{\mathrm{test}}) g_{\mathrm{half}} h \le g_{\mathrm{half}}^{22} h$, and $n_{\mathrm{det}} \le 2(k + n_{\mathrm{test}})$. If $\mathrm{tame} \le 2\,\mathrm{ram} + 8fv$, then
+\[
+t' v_\ell(M_{\mathrm{odd}}) + t'(\mathrm{tame} + 2 n_{\mathrm{det}} g_{\mathrm{half}} h) + (k + 1) g_{\mathrm{half}} h + 2v \le 2t'\,\mathrm{ram} + e_\ell.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Using $\mathrm{sel}, \mathrm{ram} \le e'_\ell$, $t' \le t_0$, and $1 \le r'$, we have
+\[
+\mathrm{sel} + 2t'\,\mathrm{ram} + r'\,\mathrm{loc}_\ell + e_\ell + v \le r'\,\mathrm{loc}_\ell + 1 \cdot \bigl((1 + 2t_0)e'_\ell + e_\ell + v\bigr) \le r'\,\beta_\ell.
+\]
+(b) Using $t' \le t_0$, $n_{\mathrm{det}} \le 2(k + n_{\mathrm{test}})$, $k \le k + n_{\mathrm{test}}$, $(k + n_{\mathrm{test}}) g_{\mathrm{half}} h \le g_{\mathrm{half}}^{22} h$, and $h \le v$, we bound the separation terms by
+\begin{align*}
+t'(2 n_{\mathrm{det}} g_{\mathrm{half}} h) + (k + 1) g_{\mathrm{half}} h
+&\le (4t_0 + 1)(k + n_{\mathrm{test}}) g_{\mathrm{half}} h + g_{\mathrm{half}} h \\
+&\le \bigl((4t_0 + 1) g_{\mathrm{half}}^{22} + g_{\mathrm{half}}\bigr) v.
+\end{align*}
+Substituting $\mathrm{tame} \le 2\,\mathrm{ram} + 8fv$ and $t' \le t_0$ into the remaining terms directly gives $2t'\,\mathrm{ram} + e_\ell$.
+\end{proof}
+
+\begin{proposition}\label{ribt:conj-trace-and-lattices}
+Let $(w, \tau, \varphi)$ be a tame generator family of level $\nu$, and let $u_x \colon G_E \to \operatorname{GL}_n(\overline{\Q}_\ell)$ ($x \in Y$) be a finite family of conjugate self-dual representations of twist $t'$.
+\begin{enumerate}[label=(\alph*)]
+\item If $\mathcal{J}$ is a trace ideal over $\mathcal{O}_{\overline{\Q}_\ell}$ for $(u, \ell^\nu, \tau, \varphi, H)$, $O$ is a coefficient ring over which each $H_j$ is defined as $H'_j \in O[X]$, and $u'_x \colon G_E \to \operatorname{GL}_n(O)$ are $O$-lattices in $u_x$, then $\mathcal{J}$ is a trace ideal over $O$ for $(u', \ell^\nu, \tilde{\tau}, \tilde{\varphi}, H')$.
+\item If $u'_x \colon G_E \to \operatorname{GL}_n(O)$ are continuous and unramified outside $S$, and $z \in \mathcal{Z}_{\mathrm{Rib}}(u', \rho, O/b O)$ ($b \neq 0$) obeys a set $L$ of relations, then $z$ is locally constant and unramified outside $S$, so $z \in \mathcal{S}(\rho, S, L, O/b O)$.
+\item Let $\psi \colon G_E \to \overline{\Q}_\ell^\times$ be a character, and suppose for each $x \in \mathcal{X} \subseteq Y$ that $\operatorname{tr}(u_x(g)) = \psi(g)\operatorname{tr}(R_x(g)) + \sum_{e=0}^{t'-1} \chi_{\mathrm{cyc}}(g)^{-e}$ for a main summand $R_x$ of rank $r'$, and that for all sufficiently large $O$ there exist a lattice $R_{0,x}$ in $R_x$ and a lift $\psi'_x \colon G_E \to O^\times$ of $\psi$ on which $\gamma_x$ acts by a scalar $\zeta'_x \in O$ with $\zeta'_x - 1 \in O^\times$. Then for all sufficiently large $O$, $\operatorname{span}_O((\psi'_x \otimes R_{0,x})(G_E)) = M_{r'}(O)$ and there exist lattices $u'_x$ in $u_x$ ($x \in Y$) that are block-diagonal as $(\psi'_x \otimes R_{0,x}) \oplus \bigoplus_{e=0}^{t'-1} O(-e)$ for every $x \in \mathcal{X}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) On the copies $(j, +)$, the relations are unchanged. On $(j, -)$, conjugate self-duality of twist $t'$ gives for $g' = (g^c)^{-1}$ and $\chi = \chi_{\mathrm{cyc}}^{-1}$:
+\[
+\operatorname{tr}\bigl(u_x(\tilde{f}(j, -)^i g)\bigr) = \chi(\tilde{f}(j, -)^i g)^{t' - 1} \operatorname{tr}\bigl(u_x(f(j)^i g')\bigr).
+\]
+By Lemma~\ref{ribt:four-dvd-cyc}, $\chi(\tilde{\tau}_{j,-}) = 1$ and $\chi(\tilde{\varphi}_{j,-})^{(t'-1)i} = 1 + \ell^\nu d_i$ with $d_i \in O$. Expanding $G_j(X) = (X - 1)H'_j(X)$ in monomials shows that the $(j, -)$-relation at $g$ equals $\chi(g)^{t'-1}$ times the $(j, +)$-relation at $g'$ minus $X_j$ times an $O$-linear combination of $\ell^\nu \operatorname{tr}(u_\bullet(\varphi_j^i g')) \in \mathcal{J}$, hence lies in $\mathcal{J}$. Passing from $u_x$ to the isomorphic lattices $u'_x$ preserves traces and characteristic polynomials.
+
+(b) By the Artin--Rees lemma applied to the graph of $z$, there exists $k \ge 1$ such that $z(g)$ is uniquely determined by the family $(u'_x(g) \bmod b^k)_{x \in Y}$. Since each $u'_x$ is continuous, $g \mapsto (u'_x(g) \bmod b^k)_x$ is locally constant, hence so is $z$. If $g$ lies in an inertia group outside $S$, then $u'_x(g) = 1$ for all $x$, so the linear-relation property gives $z(g) = 0$.
+
+(c) For all large $O$, every $u_x$ admits an $O$-lattice, every $R_x$ admits a lattice spanning $M_{r'}(O)$ (and twisting by units $\psi'_x(g) \in O^\times$ preserves the span), and each $x \in \mathcal{X}$ admits the twisted lattice model $(R_{0,x}, \psi'_x, \zeta'_x)$. Put $T_x = \psi'_x \otimes R_{0,x}$. The image of $T_x \oplus \bigoplus_{e=0}^{t'-1} O(-e)$ in $M_{r'}(\overline{\Q}_\ell) \times \overline{\Q}_\ell^{t'}$ has semiprime span (on the $r' \times r'$ block, $y M y = 0$ for all $M \in M_{r'}(\overline{\Q}_\ell)$ forces $y = 0$ by testing elementary matrices; on each scalar factor, $y^2 = 0$ forces $y = 0$). Since the trace form on $\operatorname{span}(u_x(G_E))$ is nondegenerate and traces agree with $T_x \oplus \bigoplus_e O(-e)$, Brauer--Nesbitt conjugacy yields $Z_x \in \operatorname{GL}_n(\overline{\Q}_\ell)$ conjugating $u_x$ onto $T_x \oplus \bigoplus_e O(-e)$, which therefore defines a block-diagonal $O$-lattice $u'_x$ in $u_x$.
+\end{proof}
+
+\begin{proposition}\label{ribt:crys-and-tame}
+Let $(V, c)$ be a lift setting for a twist $\vartheta$ of rank $r' = |r| \le r_0$ and rank difference $t' = n - r' \le t_0$, let $(Q, \psi)$ be an auxiliary twist for $\Sigma_{\mathrm{bad}}$ of ramification at most $\mathrm{ram}$, and let $(w_j, \tau_j, \varphi_j, g_0, \mathrm{ty})_{j \in K}$ be a prime triangle of level $\ell^\nu$ with separation $\ell^{g_{\mathrm{half}} h}$ and bound $g_{\mathrm{half}}^{22} h$. Let $u_x$ ($x \in Y$) be conjugate self-dual representations of type $(V, c)$ unramified outside $\Sigma_\ell \cup \Sigma_{p_0 p_1} \cup Q^{\mathrm{cl}} \cup \{w_j\}^{\mathrm{cl}}$ satisfying $(u_x(g) - \psi(g))(u_x(g) - 1) = 0$ on inertia above $Q^{\mathrm{cl}}$.
+\begin{enumerate}[label=(\alph*)]
+\item For all sufficiently large $O$, if $u'_x$ are lattices in $u_x$ with $u'_\pi \cong T_\pi \oplus \bigoplus_{e=0}^{t'-1} O(-e)$ where $T_\pi$ agrees above $\ell$ with a lattice $T_0$ in a main summand $R_\pi$, then at each $v \in \Sigma_\ell$ there is a class $\mathcal{C}_v$ of local lattices (crystalline if $v \notin \Sigma_{p_0 p_1}$, and potentially crystalline of tame type if $v \in \Sigma_{p_0 p_1}$) containing all $u'_x|_{D_v}$ and all summands of $u'_\pi|_{D_v}$, such that the crystalline colength $\mathrm{colen}_{\mathrm{crys}}(\rho, u', M)$ of Ribet cocycles modulo $\ell^M$ is bounded by $\sum_{v \in \Sigma_\ell} \mathrm{def}(\mathcal{C}_v, \rho|_{D_v}^*)$, and the total normalized dual defect satisfies
+\[
+\sum_{i \in \{\mathrm{main}\} \sqcup \{0, \dots, t'-1\}} \sum_{v \in \Sigma_\ell} \operatorname{len}_O^{\mathrm{norm}}\bigl(\mathrm{def}(\mathcal{C}_v, \rho_i|_{D_v}^*)\bigr) \le r'\,\mathrm{loc}_\ell.
+\]
+\item Under the hypotheses of (a), if $\operatorname{len}_O^{\mathrm{norm}}(\mathrm{Sel}_{\mathrm{crys}}(T_\pi, Q, \gamma_\pi)) \le \mathrm{sel} < \infty$, then there exist $b_0 \in \N$ and $\mathrm{loss}_T \in \N \cup \{\infty\}$ with $b_0 = \mathrm{loss}_T + \operatorname{len}_O(\mathrm{Sel}_{\mathrm{crys}}(T_\pi, Q, \gamma_\pi))$ such that $\operatorname{len}_O \mathcal{Z}_{\mathrm{Rib}}(u', T_\pi, K/O; \{\tilde{\tau}_k\}, \gamma_\pi) \le b_0$ and
+\[
+\operatorname{len}_O^{\mathrm{norm}}(\mathrm{loss}_T) + \sum_{e=0}^{t'-1} \operatorname{len}_O^{\mathrm{norm}}\bigl(\mathrm{colen}_{\mathrm{crys}}(O(-e), u', \nu)\bigr) \le r'\,\mathrm{loc}_\ell.
+\]
+\item There exist a finite tame generator family $(q_v, \delta_v)_{v \in W}$ of level $0$ with $\Sigma_{p_0 p_1} \cup Q^{\mathrm{cl}} \subseteq \Sigma_\ell \cup \{q_v\}^{\mathrm{cl}}$ and polynomials $o_k \in O[X]$ ($k \in W \times \{\pm\}$) such that $o_k(u'_x(\tilde{\delta}_k))(u'_x(\tilde{\delta}_k) - 1) = 0$ for all $x \in Y$ and
+\[
+\operatorname{len}_O^{\mathrm{norm}}\Bigl(\sum_{k \in W \times \{\pm\}} v_O(o_k(1))\Bigr) \le 2\,\mathrm{ram} + 8 f v_\ell(N_{\mathrm{ch}}).
+\]
+Moreover, for each $0 \le e < t'$, every module $Z$ of character cocycles for $(u', \chi_{\mathrm{cyc}}^{-e}, \tilde{\delta}, \gamma_\pi, g_0)$ modulo $\ell^\nu$ is detected by $s' = \{g_0\} \cup s \cup \{\tilde{\tau}_k\}$ and satisfies the triangle-cost condition along $\{j : \mathrm{ty}(j) = e\}$ with constant $\ell^{g_{\mathrm{half}} h}$ and bound $\mathrm{colen}_{\mathrm{crys}}(O(-e), u', \nu) + \operatorname{len}_O \mathrm{Sha}^{\mathrm{odd}}(\ell, E, O, e, \nu)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) At each $v \in \Sigma_\ell$, let $\mathcal{C}_v$ be the class of local lattices with Hodge--Tate jumps in the jump set of $u_x$, crystalline if $v \notin \Sigma_{p_0 p_1}$, and potentially crystalline killed by all type-polynomial inertia annihilators if $v \in \Sigma_{p_0 p_1}$. In the latter case, $\ell = p_k$ for some $k \in \{0, 1\}$, and the inertia spectrum of $u_x$ at $v$ has size at most $(r_0 + t_0)r_0$ with roots of order dividing $\operatorname{lcm}_{1 \le i \le r_0}(\ell^i - 1)$, so $\mathcal{C}_v$ has tame type. Every $u'_x|_{D_v}$ lies in $\mathcal{C}_v$, and each summand $\rho_i|_{D_v}$ embeds equivariantly in $u'_\pi|_{D_v}$, hence lies in $\mathcal{C}_v$. Proposition~\ref{loc:prop-tate-dual} (local Tate duality \cite{BK,Kisin,Liu}) bounds $\mathrm{colen}_{\mathrm{crys}}(\rho, u', M)$ by $\sum_{v \in \Sigma_\ell} \mathrm{def}(\mathcal{C}_v, \rho|_{D_v}^*)$. Summing the local defect bound of Theorem~\ref{loc:thm-total-defect}(a), namely $\deg(E_v/\Q_\ell)\cdot \operatorname{rank}(\rho_i) \cdot \mathrm{def}_\ell / \delta_i$ (where $\delta_i = 1$ for $T_\pi$ and $\delta_i = t_0$ for each character) over all $v \in \Sigma_\ell$ (using $\sum_{v \in \Sigma_\ell} [E_v : \Q_\ell] = 2f$) and over $i$ (using $r' + t'/t_0 \le 2r'$ since $r' \ge 1$ and $t' \le t_0$) gives at most $(2f)(2r'\,\mathrm{def}_\ell) = r'\,\mathrm{loc}_\ell$.
+
+(b) Set $\mathrm{loss}_T = \sum_{v \in \Sigma_\ell} \mathrm{def}(\mathcal{C}_v, T_\pi|_{D_v}^*)$. The normalized sum bound follows immediately from (a). For every $M \ge 0$, let $Z_M = \mathcal{Z}_{\mathrm{Rib}}(u', T_\pi, O/\ell^M O; \{\tilde{\tau}_k\}, \gamma_\pi)$ and let $Z_M^{\mathrm{crys}} \subseteq Z_M$ be the submodule obeying the crystalline relations above $\ell$. By Proposition~\ref{ribt:conj-trace-and-lattices}(b) and Proposition~\ref{ribt:kill-tame-unram}, every element of $Z_M^{\mathrm{crys}}$ is unramified outside $\Sigma_\ell \cup \Sigma_{p_0 p_1} \cup Q^{\mathrm{cl}}$ and vanishes at $\gamma_\pi$, hence belongs to the modulo-$\ell^M$ crystalline Selmer module of $T_\pi$. Therefore
+\[
+\operatorname{len}_O(Z_M) = \operatorname{len}_O(Z_M / Z_M^{\mathrm{crys}}) + \operatorname{len}_O(Z_M^{\mathrm{crys}}) \le \mathrm{loss}_T + \operatorname{len}_O(\mathrm{Sel}_{\mathrm{crys}}(T_\pi, Q, \gamma_\pi)).
+\]
+Both summands are finite (as $\mathrm{loss}_T \le e(O/\Z_\ell) r'\,\mathrm{loc}_\ell < \infty$ and $\mathrm{sel} < \infty$), so the right-hand side is a finite integer $b_0$. Proposition~\ref{ribt:gluing-and-divisible}(a) with $p = \ell$ then gives $\operatorname{len}_O \mathcal{Z}_{\mathrm{Rib}}(u', T_\pi, K/O; \{\tilde{\tau}_k\}, \gamma_\pi) \le b_0$.
+
+(c) Take $W = Q \sqcup M$, where $M = \Sigma_{p_0 p_1} \setminus \Sigma_\ell$ has cardinality $|M| \le 4f$, with tame generators $\sigma_v$ on $Q$ (from the auxiliary twist) and chosen tame generators on $M$. For $k = (v, \pm)$ with $v \in Q$, set $o_k(X) = \psi'(\tilde{\delta}_k) - X$; then $o_k(u'_x(\tilde{\delta}_k))(u'_x(\tilde{\delta}_k) - 1) = 0$ by the quadratic relation above $Q^{\mathrm{cl}}$, and $v_\ell(o_k(1)) = v_\ell(\psi(\sigma_v) - 1)$ (since $\psi$ comes from $\mathrm{U}(1)$). For $v \in M$, the inertia spectrum of $u_x$ at $v \nmid \ell$ has roots of orders dividing $p_i^d - 1 \mid N_{\mathrm{ch}}$, and inertia acts through a finite group, so $u_x(\tilde{\delta}_k)^{N_{\mathrm{ch}}} = 1$; setting $o_k(X) = \sum_{j=0}^{N_{\mathrm{ch}}-1} X^j$ gives $o_k(u'_x(\tilde{\delta}_k))(u'_x(\tilde{\delta}_k) - 1) = 0$ and $o_k(1) = N_{\mathrm{ch}}$. Summing over both signs $\pm$ yields
+\[
+\operatorname{len}_O^{\mathrm{norm}}\Bigl(\sum_{k \in W \times \{\pm\}} v_O(o_k(1))\Bigr) = 2\sum_{v \in Q} v_\ell(\psi(\sigma_v) - 1) + 2|M|\,v_\ell(N_{\mathrm{ch}}) \le 2\,\mathrm{ram} + 8f v_\ell(N_{\mathrm{ch}}).
+\]
+Finally, let $Z$ be a module of character cocycles for $(u', \chi_{\mathrm{cyc}}^{-e}, \tilde{\delta}, \gamma_\pi, g_0)$ modulo $\ell^\nu$. By Proposition~\ref{ribt:conj-trace-and-lattices}(b) and Proposition~\ref{ribt:kill-tame-unram} applied to $(q, \delta)$, every $z \in Z$ lies in $\mathcal{S}(O(-e), \Sigma_\ell \cup \{w_j\}^{\mathrm{cl}}, \emptyset, O/\ell^\nu O)$. If $z$ vanishes on $s'$, then Proposition~\ref{ribt:kill-tame-unram} applied to $(w, \tau)$ makes $z$ unramified outside $\Sigma_\ell$, and vanishing on $\{g_0\} \cup s$ forces $z = 0$ by Definition~\ref{ribt:def-even-tame}(iii)(b). Moreover, if $z \in Z$ is unramified outside $\Sigma_\ell$, then $z(\gamma_\pi) = 0$ (as $\gamma_\pi$ lies in inertia off $\Sigma_\ell$), so the character-cocycle condition yields $(\chi_{\mathrm{cyc}}(g_0)^{-e} - 1)z(g_0) = 0$. Theorem~\ref{ribd:tate-triangle-cost} then produces the stated bound.
+\end{proof}
+
+\begin{theorem}[Ribet's element for conjugate self-dual representations]\label{ribt:ribet-columns}
+Under the hypotheses of Proposition~\ref{ribt:crys-and-tame}, assume in addition that $h \le v_\ell(N_{\mathrm{ch}})$, that for each $x \in \mathcal{X} \subseteq Y$ the trace of $u_x$ equals $\psi \cdot \operatorname{tr}(R_x) + \sum_{e=0}^{t'-1} \chi_{\mathrm{cyc}}^{-e}$ for a main summand $R_x$ admitting twisted lattice models $(R_{0,x}, \psi'_x, \zeta'_x)$ with $\gamma_x$ acting by $\zeta'_x$, that $\mathcal{J}$ is a trace ideal over $\mathcal{O}_{\overline{\Q}_\ell}$ for $(u, \ell^\nu, \tau, \varphi, H)$ with $H_j(1) = 1$ for all $j \in K$, and that at $\pi \in \mathcal{X}$ the divisible crystalline Selmer length of $\psi \otimes R_\pi$ vanishing at $\gamma_\pi$ is at most $\mathrm{sel} < \infty$. Then there exists $d \in \overline{\Q}_\ell$ which is the coefficient of $\prod_{j \in K} X_j$ at $\pi$ of a common Ribet element $f \in S$ for the determinants $\det(1 - u_\bullet(g))$ ($g \in G_E$) modulo $\mathcal{J}$, and satisfies
+\[
+v_\ell(d) + 2 v_\ell(N_{\mathrm{ch}}) \le \mathrm{sel} + 2 t'\,\mathrm{ram} + r'\,\mathrm{loc}_\ell + e_\ell.
+\]
+\end{theorem}
+\begin{proof}
+Choose a coefficient ring $O \subset \mathcal{O}_{\overline{\Q}_\ell}$ sufficiently large that: (i) every $H_j \in \mathcal{O}_{\overline{\Q}_\ell}[X]$ is defined as $H'_j \in O[X]$ with $H'_j(1) = 1$; (ii) $\operatorname{len}_O \mathrm{Sha}^{\mathrm{odd}}(\ell, E, O, e, \nu) \le v_O(M_{\mathrm{odd}})$ for all $e < t_0$; (iii) Proposition~\ref{ribt:conj-trace-and-lattices}(c) provides twisted lattice models $(R_{0,x}, \psi'_x, \zeta'_x)$ with $T_x = \psi'_x \otimes R_{0,x}$ spanning $M_{r'}(O)$, $\operatorname{len}_O^{\mathrm{norm}}(\mathrm{Sel}_{\mathrm{crys}}(T_\pi, Q, \gamma_\pi)) \le \mathrm{sel}$, and lattices $u'_x$ in $u_x$ block-diagonal on $\mathcal{X}$; and (iv) Proposition~\ref{ribt:crys-and-tame}(a)--(c) hold over $O$.
+
+We verify hypotheses (1)--(7) of Theorem~\ref{ribt:ribet-dvr} over $O$ with $p = \ell^\nu$, $a = g_0$, $C = \ell^{g_{\mathrm{half}} h}$, and characters $\xi_e = \chi_{\mathrm{cyc}}^{-e}$ ($0 \le e < t'$): (1) and (2) hold by choice of $u'_x$, $T_x$, and $\gamma_x$ (which has $\chi_{\mathrm{cyc}}(\gamma_x) = 1$ since it lies in inertia off $\Sigma_\ell$); (3) holds by Proposition~\ref{ribt:conj-trace-and-lattices}(a) together with Lemma~\ref{ribt:four-dvd-cyc}, which gives $\ell^\nu \mid \chi_{\mathrm{cyc}}(\tilde{\varphi}_k)^{-e} - 1 \mid H'_j(\chi_{\mathrm{cyc}}(\tilde{\varphi}_k)^{-e}) - H'_j(1)$ since $H'_j(1) = 1$; (4) holds by Definition~\ref{ribt:def-even-tame}(iii)(c); (5) holds with $b_0 = \mathrm{loss}_T + \operatorname{len}_O(\mathrm{Sel}_{\mathrm{crys}}(T_\pi, Q, \gamma_\pi))$ by Proposition~\ref{ribt:crys-and-tame}(b); (6) and (7) hold with tame family $(q, \tilde{\delta})$, polynomials $(o_k)$, detection set $s' = \{g_0\} \cup s \cup \{\tilde{\tau}_k\}$ (of size $|s'| \le 2(|K| + |s| + 1)$), and bounds $b_e = \mathrm{colen}_{\mathrm{crys}}(O(-e), u', \nu) + \operatorname{len}_O \mathrm{Sha}^{\mathrm{odd}}(\ell, E, O, e, \nu)$ by Proposition~\ref{ribt:crys-and-tame}(c).
+
+Theorem~\ref{ribt:ribet-dvr} therefore yields $d \in O \subset \overline{\Q}_\ell$ and a common Ribet element $f \in S$ for all $\det(\sum_g \omega_g (u'_\bullet(g) - 1))$, hence in particular for $\det(1 - u_\bullet(g))$ (taking $\omega = -e_g$ and using $\det(1 - u_x(g)) = \det(1 - u'_x(g))$), with
+\[
+v_O(d) \le b_0 + \sum_{e=0}^{t'-1} b_e + t'\Bigl(\sum_{k \in W \times \{\pm\}} v_O(o_k(1)) + 2|s'|\,v_O(\ell^{g_{\mathrm{half}} h})\Bigr) + (|K| + 1) v_O(\ell^{g_{\mathrm{half}} h}).
+\]
+Applying $\operatorname{len}_O^{\mathrm{norm}}$ (which sends $v_O(d)$ to $v_\ell(d)$ and $v_O(\ell^m)$ to $m$), using the local-defect bound of Proposition~\ref{ribt:crys-and-tame}(b), the odd-class bound $\operatorname{len}_O^{\mathrm{norm}}(\mathrm{Sha}^{\mathrm{odd}}) \le v_\ell(M_{\mathrm{odd}})$, and the tame bound of Proposition~\ref{ribt:crys-and-tame}(c), we obtain
+\[
+v_\ell(d) \le \mathrm{sel} + r'\,\mathrm{loc}_\ell + t' v_\ell(M_{\mathrm{odd}}) + t'\bigl(\mathrm{tame} + 2|s'| g_{\mathrm{half}} h\bigr) + (|K| + 1) g_{\mathrm{half}} h.
+\]
+Adding $2v_\ell(N_{\mathrm{ch}})$ to both sides and applying Lemma~\ref{ribt:const-ineq}(b) (with $k = |K|$, $n_{\mathrm{test}} = |s| + 1$, $n_{\mathrm{det}} = |s'| \le 2(k + n_{\mathrm{test}})$, and $(k + n_{\mathrm{test}}) g_{\mathrm{half}} h \le g_{\mathrm{half}}^{22} h$ from Definition~\ref{ribt:def-even-tame}(iii)(b)) gives
+\[
+v_\ell(d) + 2 v_\ell(N_{\mathrm{ch}}) \le \mathrm{sel} + 2 t'\,\mathrm{ram} + r'\,\mathrm{loc}_\ell + e_\ell. \qedhere
+\]
+\end{proof}

@@ -1,0 +1,716 @@
+\section{Real Bessel systems, explicit Gram sections, and open-cell contractions}\label{sec:bessel-full}
+
+This section develops the archimedean harmonic-analysis machinery linking discrete-series matrix coefficients (Section~\ref{sec:ds-appendix-II}) to the global filling argument. We fix a hermitian shape $\mathfrak{s} = (\varrho, \kappa, k_0)$ consisting of $\varrho \ge 1$ hyperbolic planes, a finite index set $\kappa$ of cardinality $k = |\kappa| \ge 1$ with a distinguished index $k_0 \in \kappa$, and one anisotropic negative line. We set $n = \varrho + 1$ and $r = k + 2\varrho + 1$.
+
+\subsection{Bessel length, Gram--Schmidt frames, and the frame discriminant}\label{bes:subsec-basic}
+
+\begin{definition}[Hermitian shape, frame boxes, and Bessel length]\label{bes:def-shape}
+Let $V_{\mathfrak{s}} \simeq \C^{r}$ be the complex vector space with orthonormal Euclidean basis
+\[
+(e_1, \dots, e_\varrho;\, (x_i)_{i \in \kappa},\, z;\, e_1^*, \dots, e_\varrho^*),
+\]
+equipped with the hermitian form $h(v, w) = \langle v, J_1 w \rangle$ whose Gram matrix $J_1$ pairs $e_a$ with $e_a^*$ ($1 \le a \le \varrho$), acts as the identity on $X_0 = \operatorname{span}\{x_i : i \in \kappa\}$, and satisfies $h(z, z) = -1$. Note that $J_1^* = J_1$, $J_1^2 = 1$, and $\|J_1\| = 1$ in the $\ell^2$ operator norm. Let $G_1 = U(V_{\mathfrak{s}}, h)$ be its unitary group, so $g \in G_1$ satisfies $g^* J_1 g = J_1$, $g^{-1} = J_1 g^* J_1$, and $\|g^{-1}\| = \|g\| \ge 1$.
+
+Write $F = (f_1, \dots, f_n) = (e_1, \dots, e_\varrho, z)$ for the standard frame (represented as an $r \times n$ inclusion matrix), $\widetilde{F} = (e_1^*, \dots, e_\varrho^*, x_{k_0})$ for the complementary frame (reserving $F^*$ strictly for the conjugate transpose of $F$), and $f_a(y) = y^{-1} f_a$ for the moved frame vectors at $y \in G_1$. Let $\mathfrak{U} \le G_1$ be the block upper unitriangular unipotent subgroup preserving the flag of $F$, let $\mathfrak{U}^0 \le \mathfrak{U}$ be the subgroup fixing each $f_a$, let $H = U(X_0) \simeq U(k)$ embedded in $G_1$ by acting on $X_0$ and fixing all $e_a, e_a^*, z$, and let $S = \mathfrak{U} H$ be the Bessel subgroup and $R^\circ = \mathfrak{U}^0 H$ the frame fixer. For $s \in S$, denote by $m(s) \in M_n(\C)$ the upper unitriangular matrix of the action of $s$ on $\operatorname{span}(F)$. Define the \emph{frame box} of radius $\rho > 0$ and the \emph{Bessel length} of $y \in G_1$ by
+\[
+\mathcal{B}(\rho) = \{y \in G_1 : \|f_a(y)\| \le \rho \text{ for all } 1 \le a \le n\}, \qquad
+\ell(y) = \inf_{s \in S} \bigl(\|s y\| + 1\bigr).
+\]
+For $b > 0$, define the \emph{scaled Bessel length} $\tilde{\ell}_b(y) = \max\bigl(1,\, \ell(y) / b^{6n}\bigr)$. For $\gamma \in G_1$, the \emph{frame Gram matrix} is $Z(\gamma) = F^* J_1 \gamma F \in M_n(\C)$, with entries $Z(\gamma)_{ab} = h(f_a, \gamma f_b)$.
+\end{definition}
+
+Clearly $\ell(s y) = \ell(y)$ for all $s \in S$, and for any $x, y \in G_1$, submultiplicativity and $\|x^{-1} y\| \ge 1$ give $\|s y\| + 1 \le \|s x\|\|x^{-1} y\| + \|x^{-1} y\|$, whence $\ell(y) \le \|x^{-1} y\| \ell(x)$; by squeezing $\ell(y)/\|x^{-1} y\| \le \ell(x) \le \|y^{-1} x\| \ell(y)$, the function $\ell : G_1 \to [1, \infty)$ is continuous. If $\ell(y) \le T$, choosing $s \in S$ with $\|s y\| + 1 < T + 1$ and writing $s^{-1} = u h$ with $u \in \mathfrak{U}$, $h \in H$ yields $h s = u^{-1} \in \mathfrak{U}$ and $\|u^{-1} y\| = \|h s y\| = \|s y\| \le T$.
+
+\begin{lemma}[Operator-norm bound from a frame and its dual]\label{bes:lem-frame-box}
+Let $M \ge 1$ and $y \in \mathcal{B}(M)$. Assume that $\|y^{-1} e_a^*\| \le M$ for all $1 \le a \le \varrho$. Then
+\[
+\|y\| + 1 \le 8 n M.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $A = y^{-1}$. Since $y \in G_1$, we have $y = J_1 A^* J_1$, $A J_1 A^* = J_1$, and $1 \le \|A\| = \|y\|$. Observe that $1 - J_1$ vanishes on $X_0$, sends $z$ to $2z$, sends $e_a$ to $e_a - e_a^*$, and sends $e_a^*$ to $e_a^* - e_a$. Decomposing $A(1 - J_1)$ as the sum of rank-one operators given by its columns, the triangle inequality yields
+\begin{align*}
+\|A(1 - J_1)\|
+&\le \sum_{a=1}^{\varrho} \|A e_a - A e_a^*\| + \|2 A z\| + \sum_{a=1}^{\varrho} \|A e_a^* - A e_a\| \\
+&\le \sum_{a=1}^{\varrho} (M + M) + 2M + \sum_{a=1}^{\varrho} (M + M) = (4\varrho + 2) M.
+\end{align*}
+By the $C^*$-identity $\|A\|^2 = \|A A^*\|$ and $A A^* = J_1 + A(1 - J_1) A^*$, we obtain
+\[
+\|A\|^2 = \|J_1 + A(1 - J_1) A^*\| \le \|J_1\| + \|A(1 - J_1)\| \|A\| \le \bigl(1 + (4\varrho + 2) M\bigr) \|A\|,
+\]
+using $1 \le \|A\|$. Canceling $\|A\| > 0$ gives $\|y\| = \|A\| \le 1 + (4\varrho + 2) M$. Since $M \ge 1$ and $n = \varrho + 1$, it follows that
+\[
+\|y\| + 1 \le 2 + (4\varrho + 2) M \le (4\varrho + 4) M \le 8 n M. \qedhere
+\]
+\end{proof}
+
+\begin{proposition}[Gram--Schmidt equivalence and dual-system length bound]\label{bes:prop-gram-schmidt}
+For $y \in G_1$, let $\hat{f}_1(y), \dots, \hat{f}_n(y)$ be the unnormalized Gram--Schmidt orthogonalization of $(f_1(y), \dots, f_n(y))$ with respect to the Euclidean inner product, and let $U(y) \in M_n(\C)$ be the upper unitriangular matrix with $f_b(y) = \sum_{a=1}^n U(y)_{ab} \hat{f}_a(y)$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every $s \in S$, $\hat{f}_a(s y) = \hat{f}_a(y)$ and $U(s y) m(s) = U(y)$. Both $\hat{f}_a$ and $U$ are continuous on $G_1$.
+\item If $\ell(y) \le M$, then $\|\hat{f}_a(y)\| \in [M^{-1}, M]$ for all $1 \le a \le n$. Conversely, if $M \ge 1$ and $\|\hat{f}_a(y)\| \in [M^{-1}, M]$ for all $a$, then $\ell(y) \le 8 n M$.
+\item Let $M \ge 1$ and let $V_0, \dots, V_{2\varrho} \in V_{\mathfrak{s}}$ satisfy $V_{a-1} = f_a(y)$ for $1 \le a \le n$, $\|V_j\| \le M$ for $0 \le j \le 2\varrho$, and $h(V_j, V_l) = -\delta_{j+l, 2\varrho}$ whenever $j + l \le 2\varrho$. Then $\ell(y) \le 8 n M$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Write $s = u h$ with $u \in \mathfrak{U}$ and $h \in H$. Since $h \in R^\circ$ fixes $F$, $f(h y) = f(y)$. Under $u \in \mathfrak{U}$, $f_a(y) - f_a(u y) \in \operatorname{span}\{f_b(u y) : b < a\}$ because $m(u)$ is upper unitriangular. By induction on $a$, $\hat{f}_a(u y) - \hat{f}_a(y)$ lies both in $B_a = \operatorname{span}\{\hat{f}_b(u y) : b < a\}$ and in $B_a^\perp$, hence vanishes. Thus $\hat{f}(s y) = \hat{f}(y)$, and comparing expansions of $f(y)$ in the linearly independent family $\hat{f}(y)$ yields $U(s y) m(s) = U(y)$. Continuity follows by induction on $a$ since $\hat{f}_a(y) \neq 0$ (proved in (ii)).
+
+(ii) Choose $u \in \mathfrak{U}$ with $m(u) = U(y)$; by induction on $b$, $f_b(u y) = \hat{f}_b(y)$. Expanding $\hat{f}_a(y) = \sum_b m(u^{-1})_{ba} f_b(y)$ and taking the $f_a$-coordinate of $y \hat{f}_a(y)$ gives
+\[
+1 = |m(u^{-1})_{aa}| = |(y \hat{f}_a(y))_{f_a}| \le \|y\| \|\hat{f}_a(y)\|.
+\]
+In particular $\hat{f}_a(y) \neq 0$. Also $\|\hat{f}_a(y)\|^2 = \langle \hat{f}_a(y), f_a(y)\rangle \le \|\hat{f}_a(y)\|\|f_a(y)\|$, so $\|\hat{f}_a(y)\| \le \|f_a(y)\| \le \|y\|$. If $\ell(y) \le M$, pick $u' \in \mathfrak{U}$ with $\|u' y\| \le M$; by $S$-invariance of $\hat{f}_a$, $M^{-1} \le \|u' y\|^{-1} \le \|\hat{f}_a(y)\| \le \|u' y\| \le M$.
+
+Conversely, suppose $\|\hat{f}_a(y)\| \in [M^{-1}, M]$ with $M \ge 1$. Pick $u \in \mathfrak{U}$ with $f(u y) = \hat{f}(y)$ and define $v_a = \|\hat{f}_a(y)\|^{-2} \hat{f}_a(y)$ for $1 \le a \le \varrho$. Then $\langle \hat{f}_b(y), v_a \rangle = \delta_{ab}$ for $1 \le b \le n$, and $h(v_a, v_b) = 0$ because $\operatorname{span}\{\hat{f}_1(y), \dots, \hat{f}_\varrho(y)\} = (u y)^{-1}\operatorname{span}\{e_1, \dots, e_\varrho\}$ is $h$-isotropic. Setting $B = J_1(v_1, \dots, v_\varrho)$, we have $((u y)^{-1} F)^* J_1 B = (I_\varrho, 0)^T$ and $B^* J_1 B = 0$. Hence there exists $q \in \mathfrak{U}^0$ such that $(u y)^{-1} q (e_1^*, \dots, e_\varrho^*) = B$. Since $q^{-1} \in R^\circ$, the element $y' = q^{-1} u y$ satisfies $f(y') = \hat{f}(y)$ (so $y' \in \mathcal{B}(M)$) and $\|(y')^{-1} e_a^*\| = \|J_1 v_a\| = \|\hat{f}_a(y)\|^{-1} \le M$. Lemma~\ref{bes:lem-frame-box} yields $\ell(y) \le \|y'\| + 1 \le 8 n M$.
+
+(iii) For each $1 \le a \le n$, $\|\hat{f}_a(y)\| \le \|f_a(y)\| = \|V_{a-1}\| \le M$. Expanding $\hat{f}_a(y)$ as $V_{a-1} + \sum_{b < a} c_{ba} V_{b-1}$ via $m(u^{-1})$ and using $h(V_{2\varrho-a+1}, V_{b-1}) = 0$ for $b < a$, we obtain $h(V_{2\varrho-a+1}, \hat{f}_a(y)) = -1$. By Cauchy--Schwarz and $\|J_1\| = 1$,
+\[
+1 = |h(V_{2\varrho-(a-1)}, \hat{f}_a(y))| \le \|V_{2\varrho-(a-1)}\|\|\hat{f}_a(y)\| \le M \|\hat{f}_a(y)\|,
+\]
+so $\|\hat{f}_a(y)\| \in [M^{-1}, M]$, and (ii) gives $\ell(y) \le 8 n M$.
+\end{proof}
+
+\begin{lemma}[Lattice basis Gram matrix and frame-pair discriminant]\label{bes:lem-discriminant}
+Let $R$ be a commutative ring with involution $x \mapsto \bar{x}$, let $N \in R$ satisfy $\bar{N} = N$, and let $J_N$ be the Gram matrix on $V_{\mathfrak{s}}(R)$ with $\varrho$ hyperbolic planes and middle block $\operatorname{diag}(1, \dots, 1, -N)$ on $X_0 \oplus R z$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $N = p \bar{p}$ for $p \in R^\times$, let $B_p \in \mathrm{GL}_r(R)$ replace $x_{k_0}$ by $v = \bar{p}^{-1} x_{k_0} + N^{-1} z$ and fix all other basis vectors. Then $B_p^* J_N B_p$ has $\varrho$ hyperbolic planes and middle block diagonal $1$ on $x_i$ ($i \neq k_0$), $0$ at $(v, v)$, $-N$ at $(z, z)$, and $-1$ at $(v, z)$ and $(z, v)$.
+\item For $\gamma \in U(J_N)$, let $Z = F^* J_N \gamma F \in M_n(R)$, let $D_\varrho$ be its leading principal $\varrho \times \varrho$ minor, and define the \emph{frame discriminant}
+\[
+\mathfrak{g}_N(Z) = (\det Z)\overline{\det Z} - N^2 D_\varrho \overline{D_\varrho}.
+\]
+Then the Gram determinant of the $r \times 2n$ matrix $(F \mid \gamma F)$ satisfies
+\[
+\det\bigl((F \mid \gamma F)^* J_N (F \mid \gamma F)\bigr) = (-1)^n \mathfrak{g}_N(Z).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The middle block of $B_p$ is lower triangular, scaling $x_{k_0}$ by $\bar{p}^{-1}$ and adding $N^{-1} z$. Its inverse scales $x_{k_0}$ by $\bar{p}$ and adds $-p^{-1} z$, since $\bar{p}^{-1} \bar{p} = 1$ and $N^{-1} \bar{p} - p^{-1} = 0$. Computing $h_N(v, v) = (p \bar{p})^{-1} - N \cdot N^{-2} = 0$ and $h_N(v, z) = -N \cdot N^{-1} = -1$ gives the stated middle block.
+
+(ii) Let $C = \operatorname{diag}(0, \dots, 0, -N) \in M_n(R)$ be the Gram matrix of $F$ (and of $\gamma F$). Then
+\[
+(F \mid \gamma F)^* J_N (F \mid \gamma F)
+= \begin{pmatrix} C & Z \\ Z^* & C \end{pmatrix}
+= \begin{pmatrix} Z & C \\ C & Z^* \end{pmatrix}
+  \begin{pmatrix} 0 & I_n \\ I_n & 0 \end{pmatrix}.
+\]
+The block swap has determinant $(-1)^n$. For any $Z, W \in M_n(R)$ and $C = c\, E_{nn}$, multilinearity in row $n$ of the top block and row $n$ of the bottom block expands $\det\begin{pmatrix} Z & C \\ C & W \end{pmatrix}$ into four determinants: two with a zero row vanish, the $(Z, W)$ block term gives $(\det Z)(\det W)$, and swapping the two $n$-th rows in the remaining term gives $-c^2 (\operatorname{adj} Z)_{nn} (\operatorname{adj} W)_{nn}$. Setting $W = Z^*$, $c = -N$, and noting $(\operatorname{adj} Z)_{nn} = D_\varrho$ and $(\operatorname{adj} Z^*)_{nn} = \overline{D_\varrho}$ yields $(-1)^n ((\det Z)\overline{\det Z} - N^2 D_\varrho \overline{D_\varrho})$.
+\end{proof}
+
+When $N = 1$ over $\C$, we write $\mathfrak{g}(Z) = \operatorname{Re}\mathfrak{g}_1(Z) = |\det Z|^2 - |D_\varrho|^2$.
+
+\subsection{The Bessel group, discrete-series averages, and stationary points}\label{bes:subsec-average-large}
+
+\begin{proposition}[Unimodularity of $R = \mathfrak{U} \rtimes H$ and unfolding]\label{bes:prop-bessel-group}
+Let $R = \{(g, h) \in G_1 \times H : h^{-1} g \in \mathfrak{U}\}$ be the graph realization of $\mathfrak{U} \rtimes H$, equipped with the homeomorphism $\Phi : \mathfrak{U} \times H \xrightarrow{\sim} R$, $(u, h) \mapsto (h u, h)$, and the pushforward measure $\mu_R = \Phi_*(du \otimes dh)$, where $du$ is Haar measure on $\mathfrak{U}$ and $dh$ is the Haar probability measure on $H$. Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\mu_R$ is both left and right invariant on $R$ (so $R$ is unimodular) and finite on compact sets.
+\item Let $d\dot{y}$ denote the quotient measure on $\mathfrak{U} \backslash G_1$ satisfying
+\[
+\int_{G_1} f(g)\,dg = \int_{\mathfrak{U}\backslash G_1}\biggl(\int_{\mathfrak{U}} f(u y)\,du\biggr)\,d\dot{y}.
+\]
+Then for every measurable $f : G_1 \to [0, \infty]$ and every $x \in G_1$,
+\[
+\int_{G_1} f(g)\,dg = \int_{\mathfrak{U}\backslash G_1} \int_R f(x s_1 y)\,d\mu_R(s)\,d\dot{y},
+\]
+where $s_1 \in S$ denotes the first component of $s = (s_1, s_2) \in R$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Since $H$ normalizes $\mathfrak{U}$ and conjugation by $h \in H$ preserves $du$ (as $H$ is compact unitary), right multiplication by $(h' u', h')$ corresponds in $\Phi$-coordinates to $(u, h) \mapsto ((h')^{-1} u h' u', h h')$, which preserves $du \otimes dh$. Left multiplication by $(h' u', h')$ corresponds to $(u, h) \mapsto (h^{-1} u' h u, h' h)$, a skew-product of left translation on $H$ with left translation on $\mathfrak{U}$ for each fixed $h$, which again preserves $du \otimes dh$.
+
+(ii) Writing $s = (h u, h)$ and applying Tonelli's theorem together with the quotient disintegration for $\mathfrak{U} \backslash G_1$ gives
+\begin{align*}
+\int_{\mathfrak{U}\backslash G_1} \int_R f(x s_1 y)\,d\mu_R(s)\,d\dot{y}
+&= \int_H \int_{\mathfrak{U}\backslash G_1} \int_{\mathfrak{U}} f(x h u y)\,du\,d\dot{y}\,dh \\
+&= \int_H \int_{G_1} f(x h g)\,dg\,dh = \int_{G_1} f(g)\,dg,
+\end{align*}
+by left invariance of $dg$ and $\operatorname{vol}(H) = 1$.
+\end{proof}
+
+Fix a unitary matrix $p \in U(r)$ such that $p^* J_1 p = \operatorname{diag}(\varepsilon)$ for a sign vector $\varepsilon : \{1, \dots, r\} \to \{\pm 1\}$, inducing a topological group isomorphism $\iota_p : G_1 \xrightarrow{\sim} U(\varepsilon)$, $g \mapsto p^{-1} g p$, preserving $\ell^2$ operator norms and Haar measure. For a doubled Harish-Chandra parameter $l = 2\lambda$ of $U(\varepsilon)$ with large gap (at least $500 r^3 + A$), let $c_\lambda = c_l \circ \iota_p$ be the discrete-series matrix coefficient on $G_1$ from Section~\ref{sec:ds-appendix-II}, and let $d_\lambda > 0$ be its formal degree ($d_\lambda^{-1} = \int_{G_1} |c_\lambda(g)|^2\,dg$). Define the additive character $\psi(u) = \exp(\sigma(u) - \overline{\sigma(u)})$ on $\mathfrak{U}$, where $\sigma(u) = \sum_{a=1}^\varrho m(u)_{a, a+1}$ is the sum of superdiagonal frame entries. Given a continuous unitary representation $\rho : H \to U(\C^I)$ and a vector $v \in \C^I$, set $\pi(s) = \psi(s_1) \rho(s_2)$ for $s = (s_1, s_2) \in R$, and define the \emph{Bessel average} at $x \in G_1$ by
+\[
+W_{l, \rho, x, v}(y) = \int_R c_\lambda(x^{-1} s_1 y)\, \pi(s)^{-1} v\,d\mu_R(s).
+\]
+Denote by $\operatorname{vol}_x = \mu_R\bigl(\{s \in R : \|\iota_p(x^{-1} s_1 x) - 1\| \le 1\}\bigr)$ the unit-ball volume in $R$ at $x$.
+
+\begin{theorem}[Stationary-point period lower bound and bounded Bessel length]\label{bes:thm-stationary}
+Decompose the index set of $G_1$ as $X \sqcup \{1, \dots, 2n\}$ and $\kappa$ as $X \sqcup \{*\}$. Let $l$ be a steep Harish-Chandra parameter of $U(\varepsilon)$ with bound $B \ge 1$ (zero lowest $K$-type weight on $X$, strictly decreasing in $[-3B, -B]$ on $\{1, \dots, 2n\}$ with alternating signs), and let $u$ be a parameter of $H = U(\kappa)$ whose lowest $K$-type has weight $a \in \N$ at $*$ and $0$ on $X$. Assume both $l$ and $u$ have entries bounded by $L$ and gap excess $E \ge 10^{30}\bigl((r+k)^2 \log \beta\bigr)^3$, where $\beta \ge 10^{12}$, $r + k + L \le \beta$, $3B + a \le b^2$, and $8 n r \le b$. Then there exists $x \in G_1$ such that $\ell(x) \le b^{5n}$ and
+\[
+\operatorname{vol}_x \le \beta^{20(r+k)^2} \left|\int_R c_\lambda(x^{-1} s_1 x)\,\overline{c_u(s_2)}\, \psi(s_1)^{-1}\,d\mu_R(s)\right|.
+\]
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{ds:thm-stationary} of Section~\ref{sec:ds-appendix-II}, there exists a stationary position $(v, i_0)$ of $H$ in $U(\varepsilon)$ consisting of $n$ vectors $v_1, \dots, v_n$ (with $v_n^* \operatorname{diag}(\varepsilon) v_n = -1$ and all other pairwise products zero) and an isometry $i_0 : \C^\kappa \to \operatorname{span}(v)^\perp$, such that the iterated weight vectors $w_j = \mu^j v_1$ ($0 \le j \le 2\varrho$) satisfy $w_{a-1} = v_a$ for $1 \le a \le n$, entrywise bound $|(w_j)_m| \le M = (3B + a)^{2n}$, and dual pairing $w_j^* \operatorname{diag}(\varepsilon) w_m = -\delta_{j+m, 2\varrho}$ for $j + m \le 2\varrho$.
+
+Since $p^* J_1 p = \operatorname{diag}(\varepsilon)$, the columns of $p (i_0 \mid v)$ have the same $J_1$-Gram matrix as the standard columns $(X_0 \mid F)$. By Witt's theorem there exists $x \in G_1$ with $x p i_0 = X_0$ and $x p v = F$. Because $p$ is unitary, $\|p w_j\| \le \sqrt{r} M$ for $0 \le j \le 2\varrho$, and $p w_{a-1} = x^{-1} f_a = f_a(x)$. Proposition~\ref{bes:prop-gram-schmidt}(iii) therefore gives
+\[
+\ell(x) \le 8 n \sqrt{r} (3B + a)^{2n} \le 8 n r (b^2)^{2n} \le b \cdot b^{4n} = b^{5n}.
+\]
+The homomorphism $j_x : R \to U(\varepsilon) \times H$, $s \mapsto (\iota_p(x^{-1} s_1 x), s_2)$, has proper first component (since $R$ is closed in $G_1 \times H$ and $H$ is compact). Because $x p$ carries $(v, i_0)$ to $(F, X_0)$, the image of $j_x$ surjects onto the position group of $v$, lowers the flag of $v$ with superdiagonal sum $\sigma(s_1)$, and induces $s_2$ on $i_0(\C^\kappa)$ modulo $\operatorname{span}(v_1, \dots, v_\varrho)$. Applying Theorem~\ref{ds:thm-position-period} of Section~\ref{sec:ds-appendix-II} bounds the $\mu_R$-measure of $\{s \in R : \|j_x(s)_1\| \le \beta + 1,\ \|j_x(s)_2\| \le \beta + 1\}$ by $\beta^{20(r+k)^2}$ times the modulus of the Laplace period. Since $H$ is unitary ($\|s_2\| = 1 \le \beta + 1$) and $\|j_x(s)_1 - 1\| \le 1$ implies $\|j_x(s)_1\| \le 2 \le \beta + 1$, the ball $\{s \in R : \|j_x(s)_1 - 1\| \le 1\}$ is contained in this set, yielding the stated bound on $\operatorname{vol}_x$.
+\end{proof}
+
+\begin{proposition}[Convergence, equivariance, reproduction, and norm-as-period identity]\label{bes:prop-average}
+Let $l$ have gap at least $500 r^3 + A$, let $\rho : H \to U(\C^I)$ be continuous unitary, let $\|v\| = 1$, and let $x \in G_1$. Put $W = W_{l,\rho,x,v}$ and $e_\lambda(g) = d_\lambda c_\lambda(g)$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every $j \in [0, A]$ and $g \in G_1$, $|c_\lambda(g)| \le (2 / \|g\|)^{j + 9r^2}$. Moreover, uniformly in $y \in G_1$,
+\[
+\int_R \left(\frac{2}{\|x^{-1} s_1 y\|}\right)^{9r^2} d\mu_R(s) \le 16^{9r^2} \operatorname{vol}_x < \infty.
+\]
+\item The integral defining $W(y)$ converges absolutely for every $y \in G_1$, satisfies $\|W(y)\| \le 16^{9r^2} \operatorname{vol}_x$, is left $(R, \pi)$-equivariant ($W(s_1 y) = \pi(s) W(y)$), and belongs to $L^1(\mathfrak{U}\backslash G_1)$.
+\item $W$ is reproduced by right convolution with $e_\lambda$: $(W * e_\lambda)(y) = \int_{G_1} e_\lambda(a^{-1}) W(y a)\,da = W(y)$.
+\item We have the norm-as-period identity
+\[
+d_\lambda \int_{\mathfrak{U}\backslash G_1} \|W(y)\|^2\,d\dot{y} = \langle v, W(x) \rangle.
+\]
+In particular, if $\langle v, \rho(k) v \rangle = c_u(k)$ for all $k \in H$ and
+\[
+\operatorname{vol}_x \le P \left|\int_R c_\lambda(x^{-1} s_1 x) \overline{c_u(s_2)} \psi(s_1)^{-1}\,d\mu_R(s)\right|,
+\]
+then $\operatorname{vol}_x \le P d_\lambda \|W\|_{L^2(\mathfrak{U}\backslash G_1)}^2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Since $l$ has large gap $A$ and $j + 9r^2 \in [0, A + 9r^2]$, Proposition~\ref{ds:prop-large-gap-decay}(b) gives $|c_\lambda(g)| \le (2 / \|\iota_p(g)\|)^{j + 9r^2} = (2/\|g\|)^{j + 9r^2}$. The covering bound for the proper homomorphism $s \mapsto \iota_p(x^{-1} s_1 x)$ gives the uniform estimate $\int_R (2/\|x^{-1} s_1 y\|)^{9r^2}\,d\mu_R(s) \le 16^{9r^2} \operatorname{vol}_x$, and properness ensures $0 < \operatorname{vol}_x < \infty$.
+
+(ii) Since $\pi(s)$ is unitary and $\|v\| = 1$, the integrand has norm $|c_\lambda(x^{-1} s_1 y)|$, so (i) at $j = 0$ gives absolute convergence and $\|W(y)\| \le 16^{9r^2}\operatorname{vol}_x$. Right invariance of $\mu_R$ (substituting $t \mapsto t s^{-1}$) and additivity of $\sigma$ yield $W(s_1 y) = \pi(s) W(y)$. Unfolding via Proposition~\ref{bes:prop-bessel-group}(ii) gives
+\[
+\int_{\mathfrak{U}\backslash G_1} \|W(y)\|\,d\dot{y}
+\le \int_{\mathfrak{U}\backslash G_1} \int_R |c_\lambda(x^{-1} s_1 y)|\,d\mu_R(s)\,d\dot{y}
+= \int_{G_1} |c_\lambda(g)|\,dg < \infty.
+\]
+
+(iii) By (i) and $e_\lambda \in L^1(G_1)$, Fubini's theorem applies to the double integral
+\[
+\int_{G_1}\int_R e_\lambda(a^{-1}) c_\lambda(x^{-1} s_1 y a)\,\pi(s)^{-1} v\,d\mu_R(s)\,da.
+\] Since $e_\lambda$ is an idempotent reproducing kernel with $c_\lambda(1) = 1$, the inner $a$-integral equals $c_\lambda(x^{-1} s_1 y)$, recovering $W(y)$.
+
+(iv) Set $\Phi(g) = \overline{e_\lambda(x^{-1} g)} \langle v, W(g) \rangle \in L^1(G_1)$. For each $y \in G_1$ and $s \in R$, equivariance $W(s_1 y) = \pi(s) W(y)$ and unitarity of $\pi(s)$ give
+\[
+\Phi(s_1 y) = d_\lambda \overline{c_\lambda(x^{-1} s_1 y)} \langle \pi(s)^{-1} v, W(y) \rangle = d_\lambda \overline{\langle W(y), c_\lambda(x^{-1} s_1 y) \pi(s)^{-1} v \rangle}.
+\]
+Integrating over $s \in R$ gives $\int_R \Phi(s_1 y)\,d\mu_R(s) = d_\lambda \|W(y)\|^2$. Unfolding via Proposition~\ref{bes:prop-bessel-group}(ii) and substituting $g = x a$ (using $\overline{e_\lambda(a)} = e_\lambda(a^{-1})$) yields
+\[
+d_\lambda \int_{\mathfrak{U}\backslash G_1} \|W(y)\|^2\,d\dot{y}
+= \int_{G_1} \Phi(g)\,dg
+= \int_{G_1} \langle v, e_\lambda(a^{-1}) W(x a) \rangle\,da
+= \langle v, (W * e_\lambda)(x) \rangle = \langle v, W(x) \rangle.
+\]
+Finally, when $\langle v, \rho(k) v \rangle = c_u(k)$, we have $\overline{c_u(s_2)} = \langle v, \rho(s_2)^{-1} v \rangle$, so the Laplace period equals $\langle v, W(x) \rangle = d_\lambda \|W\|_{L^2(\mathfrak{U}\backslash G_1)}^2 \ge 0$, giving the final inequality.
+\end{proof}
+
+\subsection{Orthonormality, derivative kernels, and Schur's test}\label{bes:subsec-ortho-schur}
+
+A bounded measurable function $W : G_1 \to \C^I$ is a \emph{Bessel function of type $\rho$} if $W(u y) = \psi(u) W(y)$ for all $u \in \mathfrak{U}$ and $W(h y) = \rho(h) W(y)$ for all $h \in H$.
+
+\begin{proposition}[Orthonormality of full and cut Bessel coordinates]\label{bes:prop-orthonormal}
+Let $W : G_1 \to \C^I$ be a Bessel function of irreducible unitary type $\rho$ (meaning every matrix in $M_I(\C)$ commuting with all $\rho(h)$ is scalar) with $I \neq \emptyset$ and $W \in L^1(\mathfrak{U}\backslash G_1)$. Then for all $i, j \in I$,
+\[
+\int_{\mathfrak{U}\backslash G_1} W_i(y)\overline{W_j(y)}\,d\dot{y}
+= \delta_{ij}\, \frac{1}{|I|} \int_{\mathfrak{U}\backslash G_1} \|W(y)\|^2\,d\dot{y}.
+\]
+In particular, if $\|W\|_{L^2(\mathfrak{U}\backslash G_1)}^2 = |I|$ then the coordinates $W_i$ are orthonormal in $L^2(\mathfrak{U}\backslash G_1)$; if $\|W\|_{L^2(\mathfrak{U}\backslash G_1)}^2 \le |I|$ then $\int_{\mathfrak{U}\backslash G_1} |\langle v, W(y) \rangle|^2\,d\dot{y} \le \|v\|^2$ for every $v \in \C^I$.
+\end{proposition}
+
+\begin{proof}
+Define $M \in M_I(\C)$ by $M_{kl} = \int_{\mathfrak{U}\backslash G_1} W_k(y)\overline{W_l(y)}\,d\dot{y}$ (integrable since $W \in L^1 \cap L^\infty$). For any $h \in H$, conjugation by $h$ normalizes $\mathfrak{U}$ and preserves $du$, and the integrand $y \mapsto W_k(y)\overline{W_l(y)}$ is $\mathfrak{U}$-invariant since $|\psi(u)| = 1$. Hence left translation by $h$ preserves the integral:
+\[
+(\rho(h) M \rho(h)^*)_{pq}
+= \int_{\mathfrak{U}\backslash G_1} (\rho(h) W(y))_p \overline{(\rho(h) W(y))_q}\,d\dot{y}
+= \int_{\mathfrak{U}\backslash G_1} W_p(h y)\overline{W_q(h y)}\,d\dot{y} = M_{pq}.
+\]
+Thus $M$ commutes with $\rho(h)$ for all $h \in H$, so by irreducibility $M = c\, I_{|I|}$ for some $c \in \C$. Taking traces gives $|I| c = \operatorname{tr}(M) = \int_{\mathfrak{U}\backslash G_1} \|W(y)\|^2\,d\dot{y}$, proving the identity. When $\|W\|_2^2 \le |I|$, we have $c \in [0, 1]$, and expanding $|\langle v, W(y)\rangle|^2 = \sum_{i,j} \overline{v_i} v_j W_i(y)\overline{W_j(y)}$ yields $\int_{\mathfrak{U}\backslash G_1} |\langle v, W(y)\rangle|^2\,d\dot{y} = c\|v\|^2 \le \|v\|^2$.
+\end{proof}
+
+\begin{lemma}[Derivative kernels and filtration norm bounds]\label{bes:lem-deriv-kernels}
+Let $l$ have gap at least $500 r^3 + A$ and entries $|l_a| \le L$. There exists a family of integrable kernels $X_w \in L^1(G_1)$ indexed by words $w$ over the matrix-unit alphabet $\{1, \dots, r\}^2$ such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $X_{\emptyset} = e_\lambda = d_\lambda c_\lambda$ and $e_\lambda * X_w = X_w$ for all $w$;
+\item for every word $w$ of length $s = |w|$,
+\[
+\frac{1}{d_\lambda} \int_{G_1} |X_w(g)|^2\,dg \le \bigl((r+1)^4 (L + r + 1 + s)\bigr)^{2s};
+\]
+\item for every bounded measurable $F : G_1 \to \C^I$ with $F * e_\lambda = F$ and every differentiable curve $\gamma : \R \to G_1$ with $\gamma'(t) = \gamma(t) Z$,
+\[
+\frac{d}{dt}\bigl((F * X_w)(\gamma(t))\bigr) = \sum_{a,b=1}^{r} Z_{ab}\,(F * X_{(a,b)w})(\gamma(t)).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Choose a smooth compactly supported bump function $\beta \in C_c^\infty(U(\varepsilon))$ whose right convolution with $c_l$ reproduces $c_l$ (such $\beta$ exists because $c_l(g) = \langle v_0, \pi_l(g) v_0 \rangle$ for a vector $v_0$ in the finite-dimensional lowest $K_\varepsilon$-type $V_\mu$, and the action of $K_\varepsilon$-averaged $C_c^\infty(U(\varepsilon))$-functions on $v_0$ is dense in, hence surjective onto, $V_\mu$). Consider the real Lie algebra $\mathfrak{g} = \mathfrak{u}(\varepsilon) = \{X \in M_r(\C) : X^* J_\varepsilon + J_\varepsilon X = 0\}$ and its complexification $\mathfrak{g}_\C = \mathfrak{g} \oplus i\mathfrak{g} = M_r(\C)$. Every $M \in \mathfrak{g}_\C$ decomposes uniquely as $M = X + iY$ with $X = \frac{1}{2}(M - J_\varepsilon M^* J_\varepsilon) \in \mathfrak{g}$ and $Y = \frac{1}{2i}(M + J_\varepsilon M^* J_\varepsilon) \in \mathfrak{g}$, defining a left-invariant differential operator (right-differentiation) on smooth functions $f \in C^\infty(U(\varepsilon))$ by
+\[
+(M \cdot f)(g) = \left.\frac{d}{dt}\right|_{t=0} f(g e^{tX}) + i \left.\frac{d}{dt}\right|_{t=0} f(g e^{tY}),
+\]
+which extends $\C$-linearly to an action of the universal enveloping algebra $U(\mathfrak{g}_\C)$. For a word $w$, let $\beta_w$ be the iterated action on $\beta$ of the conjugated matrix units $M_{ab} = p^{-1} E_{ab} p \in \mathfrak{g}_\C$ (each having operator norm $\|M_{ab}\| = \|E_{ab}\| = 1$ since $p$ is unitary), and define $X_w(g) = d_\lambda (c_l * \beta_w)(\iota_p(g)) = (e_\lambda * (\beta_w \circ \iota_p))(g)$. Then $X_{\emptyset} = e_\lambda$, $X_w \in L^1(G_1)$ as a convolution of integrable functions, and $e_\lambda * X_w = (e_\lambda * e_\lambda) * (\beta_w \circ \iota_p) = X_w$.
+
+By induction on $s = |w|$, the vector $x_w = c_l * \beta_w$ lies in the $s$-th filtration step $F_s(U(\mathfrak{g}_\C) c_l)$ of the unitary discrete-series $(\mathfrak{g}, K_\varepsilon)$-module $\pi_l = U(\mathfrak{g}_\C) c_l$. Decompose $\mathfrak{g} = \mathfrak{k} \oplus \mathfrak{p}$ under $\operatorname{Ad}(J_\varepsilon)$ and let $\Omega_{\mathfrak{g}} = \Omega_{\mathfrak{k}} + \Omega_{\mathfrak{p}}$ be the Casimir element with respect to the trace form $\operatorname{tr}(XY)$. Since the adjoint action of $\mathfrak{k}_\C$ on $\mathfrak{p}_\C$ has weights $\pm(e_i - e_j)$ ($\varepsilon_i \neq \varepsilon_j$), every irreducible $K_\varepsilon$-type $V_\nu$ occurring in $F_s(\pi_l)$ has highest weight $\nu$ satisfying $|\nu_a| \le |\mu_a| + s \le L + r + s$ for all $1 \le a \le r$. Because the trace form $\operatorname{tr}(XY)$ is negative definite on $\mathfrak{k}$ and positive definite on $\mathfrak{p}$, in orthonormal bases $\{X_\alpha\}$ of $\mathfrak{k}$ (with $\operatorname{tr}(X_\alpha^2) = -1$) and $\{Y_\beta\}$ of $\mathfrak{p}$ (with $\operatorname{tr}(Y_\beta^2) = +1$) we have $\Omega_{\mathfrak{k}} = -\sum_\alpha X_\alpha^2$ and $\Omega_{\mathfrak{p}} = \sum_\beta Y_\beta^2$. By unitarity of $\pi_l$ ($d\pi_l(Z)^* = -d\pi_l(Z)$ for $Z \in \mathfrak{g}$), $d\pi_l(\Omega_{\mathfrak{k}}) = \sum_\alpha d\pi_l(X_\alpha)^* d\pi_l(X_\alpha) \ge 0$ acts on $V_\nu$ by $(\|\nu + \rho_c\|^2 - \|\rho_c\|^2)\,\mathrm{id}$, while $-d\pi_l(\Omega_{\mathfrak{p}}) = \sum_\beta d\pi_l(Y_\beta)^* d\pi_l(Y_\beta) \ge 0$ and $d\pi_l(\Omega_{\mathfrak{g}}) = d\pi_l(\Omega_{\mathfrak{k}} + \Omega_{\mathfrak{p}})$ acts on $\pi_l$ by $(\|\lambda\|^2 - \|\rho\|^2)\,\mathrm{id}$. Hence every $v \in V_\nu$ satisfies
+\[
+\|d\pi_l(X_\alpha) v\|^2 \le \langle d\pi_l(\Omega_{\mathfrak{k}}) v, v \rangle \le r(L + 2r + s)^2 \|v\|^2,
+\]
+and, using $-\|\lambda\|^2 + \|\rho\|^2 \le \|\rho\|^2 \le r^3 \le r(L + 2r + s)^2$,
+\[
+\|d\pi_l(Y_\beta) v\|^2 \le \langle -d\pi_l(\Omega_{\mathfrak{p}}) v, v \rangle = \langle d\pi_l(\Omega_{\mathfrak{k}}) v, v \rangle - (\|\lambda\|^2 - \|\rho\|^2)\|v\|^2 \le 2r(L + 2r + s)^2 \|v\|^2.
+\]
+Expanding $M_{ab} = X_{ab} + i Y_{ab}$ in the orthonormal basis of $\mathfrak{k} \oplus \mathfrak{p}$ (at most $r^2$ terms, each with coefficient of modulus $\le \|M_{ab}\|_F = 1$) and summing by orthogonality of $K_\varepsilon$-types in $F_s(\pi_l)$ gives $\|d\pi_l(M_{ab}) v\| \le 2 r^2 \sqrt{2r}\,(L + 2r + s)\|v\| \le (r+1)^4 (L + r + 1 + s)\|v\|$ for every $v \in F_s(\pi_l)$. Iterating $s$ times from $\|c_l\|_{U(\mathfrak{g})c_l} = 1$ yields $\|x_w\|_{U(\mathfrak{g})c_l} \le ((r+1)^4 (L + r + 1 + s))^s$. Because $\|x_w\|_{U(\mathfrak{g})c_l}^2 = d_\lambda \int_{U(\varepsilon)} |x_w|^2 = d_\lambda^{-1} \int_{G_1} |X_w(g)|^2\,dg$, squaring gives (ii). Finally, when $F * e_\lambda = F$, associativity gives $F * X_w = F * (\beta_w \circ \iota_p)$, and along any smooth curve $\gamma : \R \to G_1$ with $\gamma'(t) = \gamma(t) Z$, the logarithmic derivative $p^{-1} Z p = \sum_{a,b=1}^{r} Z_{ab} M_{ab}$ lies in the real Lie algebra $\mathfrak{g} = \mathfrak{u}(\varepsilon) \subset \mathfrak{g}_\C$; by $\C$-linearity of the complexified left-invariant derivative, differentiating the smooth bump along $\iota_p(\gamma(t))$ yields (iii).
+\end{proof}
+
+\begin{theorem}[Schur's bound for Bessel functions and right derivatives]\label{bes:thm-schur}
+Under the hypotheses of Lemma~\ref{bes:lem-deriv-kernels}, let $F : G_1 \to \C^I$ be a Bessel function of type $\rho$ with $F \in L^1(\mathfrak{U}\backslash G_1)$ and $F * e_\lambda = F$. Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The matrix coefficient $g \mapsto \int_{\mathfrak{U}\backslash G_1} \langle F(y), F(y g) \rangle\,d\dot{y}$ equals $c_\lambda(g) \|F\|_{L^2(\mathfrak{U}\backslash G_1)}^2$, and its squared $L^2(G_1)$-norm is $d_\lambda^{-1} \|F\|_{L^2(\mathfrak{U}\backslash G_1)}^4$.
+\item Let $B \ge (r+1)^4 (L + r + 1 + 2n^2)$. The continuous Bessel functions $V_w = F * X_w$ satisfy $V_{\emptyset} = F$, the right-derivative chain rule of Lemma~\ref{bes:lem-deriv-kernels}(iii), and for every word $w$ of length $|w| \le 2n^2$ and every $\varphi \in L^1(G_1)$,
+\[
+\int_{\mathfrak{U}\backslash G_1} \left\|\int_{G_1} \varphi(y) V_w(\gamma y)\,dy\right\|^2 d\dot{\gamma}
+\le B^{2|w|} \frac{\|F\|_{L^2(\mathfrak{U}\backslash G_1)}^2}{d_\lambda} \int_{G_1} |\varphi(y)|^2\,dy.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Since $e_\lambda = d_\lambda c_\lambda$ is an idempotent reproducing kernel with $F * e_\lambda = F$, the right-translation inner product satisfies $\int_{\mathfrak{U}\backslash G_1} \langle F(y), F(y g)\rangle\,d\dot{y} = c_\lambda(g) \|F\|_{L^2(\mathfrak{U}\backslash G_1)}^2$. Taking squared $L^2(G_1)$-norms and using $\int_{G_1} |c_\lambda(g)|^2\,dg = d_\lambda^{-1}$ gives $d_\lambda^{-1} \|F\|_2^4$.
+
+(ii) Each $V_w = F * X_w$ is continuous and remains a Bessel function of type $\rho$ because right convolution commutes with left translation. For $|w| \le 2n^2$, Lemma~\ref{bes:lem-deriv-kernels}(ii) gives $d_\lambda^{-1} \|X_w\|_{L^2(G_1)}^2 \le ((r+1)^4(L+r+1+|w|))^{2|w|} \le B^{2|w|}$. Writing $\int_{G_1} \varphi(y) V_w(\gamma y)\,dy = ((F * X_w) * \check{\varphi})(\gamma)$ with $\check{\varphi}(a) = \varphi(a^{-1})$ and applying Schur orthogonality for the idempotent kernel $e_\lambda$ (since $e_\lambda * X_w = X_w$ and $F * e_\lambda = F$) yields
+\[
+\int_{\mathfrak{U}\backslash G_1} \|((F * X_w) * \check{\varphi})(\gamma)\|^2\,d\dot{\gamma}
+\le \frac{\|X_w\|_{L^2(G_1)}^2}{d_\lambda} \cdot \frac{\|F\|_{L^2(\mathfrak{U}\backslash G_1)}^2}{d_\lambda} \int_{G_1} |\varphi(y)|^2\,dy,
+\]
+and inserting the bound on $d_\lambda^{-1}\|X_w\|_2^2$ completes the proof.
+\end{proof}
+
+\subsection{Decay majorants, smooth cutoffs, and cut-pair construction}\label{bes:subsec-cut-tail}
+
+\begin{lemma}[Discrete-series tail integrals and ball-volume bounds]\label{bes:lem-tail-vol}
+Let $l$ have gap at least $500 r^3 + A$ and entries $|l_a| \le L$. Assume $b \ge 2000$ and $r + L + 1 \le b^4$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every integer $M > 8 r^2$,
+\[
+\int_{G_1} d_\lambda \left(\frac{2}{\|g\|}\right)^M dg \le b^{50 r^2 + 1} 2^M.
+\]
+\item At $M = 9 r^2$, we have $d_\lambda \cdot 16^M \int_{G_1} (2/\|g\|)^M\,dg \le b^{99 r^2}$, and for every $T \ge 1$,
+\[
+d_\lambda \operatorname{vol}\bigl(\{g \in G_1 : \|g\| \le T\}\bigr) \le T^{9r^2} b^{99 r^2}.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Transport the integral to $U(\varepsilon)$ via the norm- and measure-preserving isomorphism $\iota_p$. By the Casimir bound in the proof of Lemma~\ref{bes:lem-deriv-kernels} at $s=0$, every orthonormal basis element $E_\alpha$ of $\mathfrak{k}\oplus\mathfrak{p}$ satisfies $\|d\pi_l(E_\alpha)v_0\|\le\sqrt{2r}\,(L+2r)$, so by Cauchy--Schwarz every $Z\in\mathfrak{u}(\varepsilon)$ satisfies $\|d\pi_l(Z)v_0\|\le \sqrt{r^2}\sqrt{2r}(L+2r)\|Z\|_F\le 4r^2(r+L+1)\|Z\|_{\mathrm{op}}$. Set $\delta=(16r^2(r+L+1))^{-1}\le\frac{1}{16}$ and $\Omega_\delta=\{g\in U(\varepsilon):\|g-1\|_{\mathrm{op}}\le\delta\}$. For $g\in\Omega_\delta$, $Z=\log g\in\mathfrak{u}(\varepsilon)$ has $\|Z\|_{\mathrm{op}}\le 2\delta$, so integrating $\frac{d}{dt}\pi_l(e^{tZ})v_0=\pi_l(e^{tZ})d\pi_l(Z)v_0$ over $[0,1]$ yields $|c_l(g)-1|\le\|(\pi_l(g)-1)v_0\|\le\|d\pi_l(Z)v_0\|\le\frac{1}{2}$, hence $|c_l(g)|^2\ge\frac{1}{4}$ on $\Omega_\delta$ and $d_\lambda^{-1}=\int_{U(\varepsilon)}|c_l(g)|^2\,dg\ge\frac{1}{4}\operatorname{vol}(\Omega_\delta)$. Applying Lemma~\ref{ds:lem-covering-decay}(a) with $y=1$, $R=2$, $D=\delta^{-1}$, and $K=12\delta^{-1}=192r^2(r+L+1)$ gives $\operatorname{vol}(\Omega_1)\le K^{2r^2}\operatorname{vol}(\Omega_\delta)\le 4K^{2r^2}d_\lambda^{-1}$. Finally, the layer-cake bound in the proof of Lemma~\ref{ds:lem-covering-decay}(b) gives $\int_{U(\varepsilon)}(2/\|g\|_{\mathrm{op}})^M\,dg\le 3\cdot 3^{2r^2}\operatorname{vol}(\Omega_1)\,2^M$. Combining these inequalities and using $12, 576 \le 2000 \le b$ and $r^2(r+L+1)\le(r+L+1)^3\le b^{12}$ yields
+\[
+d_\lambda\int_{G_1}\left(\frac{2}{\|g\|}\right)^M dg \le 12\bigl(576r^2(r+L+1)\bigr)^{2r^2} 2^M \le b(b\cdot b^{12})^{2r^2} 2^M = b^{26r^2+1} 2^M \le b^{50r^2+1} 2^M.
+\]
+
+(ii) For $M = 9 r^2 > 8 r^2$, using $2 \le b$ and $16 \le b$ in (i) yields
+\[
+d_\lambda \cdot 16^M \int_{G_1} \left(\frac{2}{\|g\|}\right)^M dg
+\le b^{50 r^2 + 1} \cdot 2^M \cdot 16^M \le b^{50 r^2 + 1 + 18 r^2} \le b^{99 r^2}.
+\]
+For the ball volume, on $\{g \in G_1 : \|g\| \le T\}$ we have $1 \le (T/\|g\|)^M = (T/2)^M (2/\|g\|)^M$. Integrating against $d_\lambda\,dg$ and applying (i) with $50 r^2 + 1 \le 99 r^2$ gives
+\[
+d_\lambda \operatorname{vol}(\{\|g\| \le T\}) \le \left(\frac{T}{2}\right)^M b^{99 r^2} 2^M = T^{9r^2} b^{99 r^2}. \qedhere
+\]
+\end{proof}
+
+For $R > 0$, define the piecewise-linear cutoff $\chi_R(t) = \max\bigl(0, \min(1, 2 - 2t/R)\bigr) \in [0, 1]$, which equals $1$ for $t \le R/2$ and $0$ for $t \ge R$. For a continuous $F : G_1 \to \C^I$, define its \emph{cut function} $F^\flat(y) = \chi_{b^{6n+2}}(\ell(y))\, F(y)$. Because $\ell$ is continuous and left $S$-invariant, $F^\flat$ is a continuous Bessel function whenever $F$ is, satisfies $\|F^\flat(y)\| \le \|F(y)\|$ and $\|F^\flat(y) - F(y)\| \le \|F(y)\|$, vanishes whenever $\ell(y) > b^{6n+2}$, and agrees with $F$ whenever $\ell(y) \le b^{6n+2}/2$.
+
+\begin{proposition}[Decay majorant and $L^2$-tail estimate for the cut function]\label{bes:prop-cut-tail}
+Under the hypotheses of Proposition~\ref{bes:prop-average} and Lemma~\ref{bes:lem-tail-vol}, suppose in addition that $r \ge 100$, $f \ge 1$, $3 r^3 f \le A$, $\ell(x) \le b^{5n}$, and for some $m \in \N$ with $m + 99 r^2 \le 400 r^2$ we have
+\[
+\operatorname{vol}_x \le b^m d_\lambda \|W\|_{L^2(\mathfrak{U}\backslash G_1)}^2.
+\]
+Let $c > 0$ be chosen so that $F = c W$ satisfies $\|F\|_{L^2(\mathfrak{U}\backslash G_1)}^2 = |I|$ (possible since $0 < \operatorname{vol}_x$ implies $W \neq 0$). Set $M = 9r^2$, $\Phi(y) = \int_R (2/\|x^{-1} s_1 y\|)^M\,d\mu_R(s)$, $w(y) = c\,\Phi(y)$, and $a = c \cdot 16^M \operatorname{vol}_x < \infty$. Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $w$ is measurable, left $S$-invariant, bounded by $a$, and satisfies
+\[
+\tilde{\ell}_b(y)^{3 r^3 f} \|F(y)\| \le w(y), \qquad
+\tilde{\ell}_b(y)^{3 r^3 f} \|F^\flat(y)\| \le w(y), \qquad
+a \int_{\mathfrak{U}\backslash G_1} w(y)\,d\dot{y} \le b^{400 r^2} |I|.
+\]
+\item The cut function satisfies the $L^2$-approximation bound
+\[
+\int_{\mathfrak{U}\backslash G_1} \|F^\flat(y) - F(y)\|^2\,d\dot{y} \le b^{-2 r^3 f} |I|.
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Left $S$-invariance of $w$ follows from right invariance of $\mu_R$, and $w(y) \le a$ is Proposition~\ref{bes:prop-average}(i). For any $s \in R$ and $y \in G_1$, setting $g = x^{-1} s_1 y$ and using $b \ge 2$ and $\ell(x) \le b^{5n}$, we have
+\[
+\frac{\ell(y)}{b^{6n}} = \frac{\ell(s_1 y)}{b^{6n}} \le \frac{\|g\|\, \ell(x)}{b^{6n}} \le \frac{\|g\|\, b^{5n}}{b^{6n}} \le \frac{\|g\|}{2}.
+\]
+Applying Proposition~\ref{bes:prop-average}(i) with $j = 0$ when $\ell(y)/b^{6n} \le 1$ and $j = 3 r^3 f \le A$ when $\ell(y)/b^{6n} > 1$ gives $\tilde{\ell}_b(y)^{3r^3 f} |c_\lambda(g)| \le (2/\|g\|)^M$. Integrating over $s \in R$ and multiplying by $c$ yields $\tilde{\ell}_b(y)^{3r^3 f}\|F(y)\| \le w(y)$, and $\|F^\flat(y)\| \le \|F(y)\|$ gives the same bound for $F^\flat$. Unfolding $\int_{\mathfrak{U}\backslash G_1} \Phi(y)\,d\dot{y} = \int_{G_1} (2/\|g\|)^M\,dg$ by Proposition~\ref{bes:prop-bessel-group}(ii), inserting the hypothesis on $\operatorname{vol}_x$, and applying Lemma~\ref{bes:lem-tail-vol}(ii) yields
+\begin{align*}
+a \int_{\mathfrak{U}\backslash G_1} w(y)\,d\dot{y}
+&= c^2 \cdot 16^M \operatorname{vol}_x \int_{G_1} \left(\frac{2}{\|g\|}\right)^M dg \\
+&\le b^m \left(d_\lambda \cdot 16^M \int_{G_1} \left(\frac{2}{\|g\|}\right)^M dg\right) \bigl(c^2 \|W\|_2^2\bigr)
+\le b^{m + 99 r^2} |I| \le b^{400 r^2} |I|.
+\end{align*}
+
+(ii) Whenever $F^\flat(y) \neq F(y)$, we have $\ell(y) > b^{6n+2}/2$, hence $\tilde{\ell}_b(y) \ge \ell(y)/b^{6n} \ge b^2/2 \ge b$ (as $b \ge 2$). Thus $b^{3r^3 f}\|F^\flat(y) - F(y)\| \le b^{3r^3 f}\|F(y)\| \le w(y) \le a$, and multiplying these two inequalities gives $b^{6r^3 f}\|F^\flat(y) - F(y)\|^2 \le a w(y)$ pointwise everywhere. Integrating over $\mathfrak{U}\backslash G_1$ and using (i) yields
+\[
+b^{6 r^3 f} \int_{\mathfrak{U}\backslash G_1} \|F^\flat(y) - F(y)\|^2\,d\dot{y} \le b^{400 r^2} |I|.
+\]
+Since $r \ge 100$ and $f \ge 1$, we have $400 r^2 \le 4 r^3 f$, so $400 r^2 + 2 r^3 f \le 6 r^3 f$, and dividing by $b^{6 r^3 f}$ gives (ii).
+\end{proof}
+
+\begin{definition}[Cut pairs and real Bessel systems]\label{bes:def-bessel-system}
+A \emph{cut pair} $(W, W^\flat)$ of parameters $(b, f)$ and unitary type $\rho : H \to U(\C^I)$ consists of continuous Bessel functions $W, W^\flat : G_1 \to \C^I$ such that $W \in L^1(\mathfrak{U}\backslash G_1)$, $\|W\|_2^2 = |I|$, $\|W^\flat\|_2^2 \le |I|$, $W^\flat(y) = 0$ for $\ell(y) > b^{6n+2}$, $W^\flat(y) = W(y)$ for $\ell(y) \le b^{6n+2}/2$, $\|W^\flat - W\|_2^2 \le b^{-2r^3 f} |I|$, and there exist a measurable left $S$-invariant majorant $w \le a < \infty$ satisfying Proposition~\ref{bes:prop-cut-tail}(i).
+
+A \emph{Bessel system} $\mathcal{B}$ of shape $\mathfrak{s}$ and parameters $(b, f)$ consists of a finite nonempty index set $I$, a degree $\deg(\mathcal{B}) > 0$, an irreducible unitary representation $\rho : H \to U(\C^I)$, a cut pair $(W, W^\flat)$, the size condition $b \ge 8r$, Schur's bound (Theorem~\ref{bes:thm-schur}(ii) with constant $D = |I|/\deg(\mathcal{B})$ for every $P \ge b^5$), the matrix-coefficient norm identity $\int_{G_1}|\langle W(\cdot), W(\cdot g)\rangle_{L^2(\mathfrak{U}\backslash G_1)}|^2\,dg = |I|^2/\deg(\mathcal{B})$, the ball-volume bound $\deg(\mathcal{B})\operatorname{vol}(\{g \in G_1 : \|g\| \le T\}) \le T^{9r^2} b^{99r^2}$ ($T \ge 1$), and the volume-degree bound $\deg(\mathcal{B})\frac{\operatorname{vol} U(k)}{\operatorname{vol} U(r)}\pi^{(2\varrho+1)k} \le b^{4r^2}$.
+\end{definition}
+
+\subsection{Explicit Gram sections on the open cell}\label{bes:subsec-gram-section}
+
+\begin{definition}[The open cell and explicit section matrices]\label{bes:def-gram-section}
+For $Z \in M_n(\C)$ invertible, let $\xi(Z) = (Z^{-1})_{nn}$ be the lower-right corner of $Z^{-1}$, and set $\nu(Z)^2 = 1 - |\xi(Z)|^2$. The \emph{open cell} is
+\[
+\Omega = \{Z \in M_n(\C) : \det Z \neq 0 \text{ and } |\xi(Z)| < 1\}.
+\]
+By Cramer's rule, $\xi(Z) = D_\varrho / \det Z$, so $\mathfrak{g}(Z) = |\det Z|^2 \nu(Z)^2$ and therefore $\Omega = \{Z \in M_n(\C) : \mathfrak{g}(Z) > 0\}$ is open in $M_n(\C)$. We say $Z$ is \emph{$P$-bounded in $\Omega$} if $Z \in \Omega$ and $\max(\|Z\|, \|Z^{-1}\|, \nu(Z)^{-1}) \le P$.
+
+For $x \in \C$, write $D(x) = \operatorname{diag}(1, \dots, 1, x) \in M_n(\C)$. For $Z, W \in \Omega$, put $s(Z, W) = (1 - \xi(Z)\xi(W))^{1/2}$ (principal branch, well-defined since $|\xi(Z)\xi(W)| < 1$) and define
+\begin{align*}
+Y(Z, W) &= D(0) - I_n - D(0) W^{-1} \bigl(I_n - D(\tfrac{1}{2})\bigr) Z^{-1} D(2) \in M_n(\C), \\
+S(Z, W) &= \bigl(F\, Y(Z, W) + \widetilde{F}\, D(s(Z, W))\bigr) Z \in M_{r \times n}(\C), \\
+M(Z, W) &= I_r + \bigl(S(Z, W) - F\bigr) F^*
+  + \Bigl(\bigl(F W^{-1} - S(Z, W) Y(W, Z)\bigr) D(s(Z, W)^{-1}) - \widetilde{F}\Bigr) \widetilde{F}^*.
+\end{align*}
+Note that $Y(Z, W)$ has last row $(0, \dots, 0, -1)$ and remaining entries $-(W^{-1})_{an}(Z^{-1})_{nb}$ for $b = n$, halved for $b < n$.
+\end{definition}
+
+\begin{proposition}[Holomorphicity, polynomial norm bounds, and Schwarz--Cauchy derivative]\label{bes:prop-section-bounds}
+\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The map $(Z, W) \mapsto M(Z, W)$ is holomorphic on $\Omega \times \Omega$; hence $Z \mapsto M(Z, Z^*)$ is real-differentiable on $\Omega$.
+\item If $\|Z^{-1}\| \le P$ and $\|W^{-1}\| \le P$, then $\|Y(Z, W)\| \le 2 + \tfrac{15}{2} P^2 \le 2 + 8 P^2$.
+\item If $P \ge 8$, $Z$ is $P$-bounded in $\Omega$, $W \in \Omega$, and $\|W^{-1}\| \le P$, then $\|M(Z, W)\| \le P^{12}$.
+\item Let $r_0 > 0$ and $P \ge 8$. If every $Y \in B(Z, r_0)$ is $P$-bounded in $\Omega$, then $\|M(Z, Z^*)\| \le P^{12}$ and the real Fr\'echet derivative of $Y \mapsto M(Y, Y^*)$ at $Z$ satisfies
+\[
+\|D_Z M(Z, Z^*)\| \le \frac{2 P^{12}}{r_0}.
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) For $Z, W \in \Omega$, $1 - \xi(Z)\xi(W)$ lies in the open unit disc centered at $1$, hence in the slit plane $\C \setminus (-\infty, 0]$, so $s(Z, W)$ and $s(Z, W)^{-1}$ are holomorphic on $\Omega \times \Omega$. Each entry of $M(Z, W)$ is a polynomial in the entries of $Z, Z^{-1}, W^{-1}, s(Z,W), s(Z,W)^{-1}$. Restricting to the real-linear subspace $W = Z^*$ gives real differentiability.
+
+(ii) Since $\|D(x)\| \le 1 + |x|$, we have $\|D(0) - I_n\| \le 2$, $\|I_n - D(1/2)\| \le 5/2$, $\|D(0)\| \le 1$, and $\|D(2)\| \le 3$. Thus
+\[
+\|Y(Z, W)\| \le 2 + 1 \cdot P \cdot \frac{5}{2} \cdot P \cdot 3 = 2 + \frac{15}{2} P^2 \le 2 + 8 P^2.
+\]
+
+(iii) Since $|\xi(Z)|, |\xi(W)| < 1$, we have $|s(Z, W)| = |1 - \xi(Z)\xi(W)|^{1/2} \le \sqrt{2} \le 2$. Moreover,
+\[
+|1 - \xi(Z)\xi(W)| \ge 1 - |\xi(Z)| = \frac{1 - |\xi(Z)|^2}{1 + |\xi(Z)|} \ge \frac{\nu(Z)^2}{4},
+\]
+so $|s(Z, W)^{-1}| \le 2/\nu(Z) \le 2P$. As $\|F\| \le 1$ and $\|\widetilde{F}\| \le 1$, (ii) gives
+\[
+\|S(Z, W)\| \le \bigl((2 + 8 P^2) + (1 + 2)\bigr) P = (5 + 8 P^2) P,
+\]
+and consequently
+\[
+\bigl\|\bigl(F W^{-1} - S(Z, W) Y(W, Z)\bigr) D(s(Z, W)^{-1})\bigr\|
+\le \bigl(P + (5 + 8 P^2) P (2 + 8 P^2)\bigr)(1 + 2P).
+\]
+Therefore
+\[
+\|M(Z, W)\| \le 3 + (5 + 8 P^2) P + \bigl(P + (5 + 8 P^2) P (2 + 8 P^2)\bigr)(1 + 2P).
+\]
+Writing $P = 8 + t$ with $t \ge 0$, expanding $P^{12}$ minus the right-hand side yields a polynomial in $t$ with strictly positive coefficients (degree $12$ vs.\ degree $6$, constant term $8^{12} - (3 + 517 \cdot 8 + (8 + 517 \cdot 8 \cdot 514)\cdot 17) > 0$), so $\|M(Z, W)\| \le P^{12}$.
+
+(iv) On the product ball $B((Z, Z^*), r_0)$ in $M_n(\C)^2$ (with the max norm), any $(X, W)$ has $X \in B(Z, r_0)$ and $W^* \in B(Z, r_0)$ since taking adjoints preserves the operator norm. By hypothesis $X$ and $W^*$ are $P$-bounded in $\Omega$, so $W \in \Omega$ and $\|W^{-1}\| = \|(W^*)^{-1}\| \le P$. Thus $(X, W) \mapsto M(X, W)$ is holomorphic and bounded by $P^{12}$ on $B((Z, Z^*), r_0)$. By the Schwarz--Cauchy estimate for holomorphic maps on a Banach-space ball, $\|M(X, X^*) - M(Z, Z^*)\| \le (2 P^{12} / r_0) \|X - Z\|$ for all $X \in B(Z, r_0)$, which implies $\|D_Z M(Z, Z^*)\| \le 2 P^{12} / r_0$.
+\end{proof}
+
+\begin{lemma}[Perturbation on $B(Z, T^{-6})$ and discriminant stability]\label{bes:lem-cell-perturb}
+Let $T \ge 4$ and let $Z$ be $T$-bounded in $\Omega$. For every $Y \in B(Z, T^{-6})$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $Y$ is invertible, $\|Y^{-1}\| \le 2T$, $\|Y^{-1} - Z^{-1}\| \le 2 T^{-4}$, and $\nu(Y)^2 \ge (1 - 8 T^{-2})\nu(Z)^2$.
+\item $Y$ is $(2T)$-bounded in $\Omega$. In particular, $\|M(Z, Z^*)\| \le T^{18}$ and $\|D_Z M(Z, Z^*)\| \le T^{25}$.
+\item If in addition $T \ge \max(8, n)$, then $\mathfrak{g}(Y) \ge \mathfrak{g}(Z)/2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Since $T \ge 4$, we have $\|Z^{-1}(Y - Z)\| \le T \cdot T^{-6} = T^{-5} \le 1/2 < 1$, so $Y = Z(I_n + Z^{-1}(Y - Z))$ is invertible. From $Y^{-1} - Z^{-1} = -Y^{-1}(Y - Z)Z^{-1}$ we get $\|Y^{-1} - Z^{-1}\| \le \|Y^{-1}\| T^{-5} \le \tfrac{1}{2}\|Y^{-1}\|$, whence $\|Y^{-1}\| \le \|Z^{-1}\| + \tfrac{1}{2}\|Y^{-1}\|$, so $\|Y^{-1}\| \le 2T$ and $\|Y^{-1} - Z^{-1}\| \le 2 T^{-4}$. In particular $|\xi(Y)| \le |\xi(Z)| + 2 T^{-4}$. Using $|\xi(Z)| < 1$ and $T^{-4} \le 1$,
+\[
+|\xi(Y)|^2 \le |\xi(Z)|^2 + 4 T^{-4} + 4 T^{-8} \le |\xi(Z)|^2 + 8 T^{-4}.
+\]
+Since $\nu(Z)^2 \ge T^{-2}$, we obtain $\nu(Y)^2 = 1 - |\xi(Y)|^2 \ge \nu(Z)^2 - 8 T^{-4} \ge (1 - 8 T^{-2})\nu(Z)^2$.
+
+(ii) Since $T \ge 4$, $1 - 8 T^{-2} \ge 1/2 \ge 1/4$, so $\nu(Y)^2 \ge \tfrac{1}{4}\nu(Z)^2 \ge (2T)^{-2}$, giving $Y \in \Omega$ and $\nu(Y)^{-1} \le 2T$. Also $\|Y\| \le \|Z\| + T^{-6} \le T + 1 \le 2T$, so $Y$ is $(2T)$-bounded in $\Omega$. Applying Proposition~\ref{bes:prop-section-bounds}(iv) with $P = 2T \ge 8$ and $r_0 = T^{-6}$, and noting $(2T)^{12} = 4^6 T^{12} \le T^{18}$, we get $\|M(Z, Z^*)\| \le T^{18}$ and $\|D_Z M(Z, Z^*)\| \le 2(2T)^{12} T^6 \le T \cdot T^{18} \cdot T^6 = T^{25}$.
+
+(iii) Set $x = 2 T^{-5}$. Writing $Z = (I_n - (Y - Z)Y^{-1})Y$, we have $\|I_n - (Y - Z)Y^{-1}\| \le 1 + x$. Since $T \ge \max(8, n)$, $n x \le 2 T^{-4} \le 2/8^4 < 1/9$, so
+\[
+(1 + x)^n \le e^{n x} \le e^{1/9} \le \frac{1}{1 - 1/9} = \frac{9}{8}.
+\]
+Hence $|\det Z| \le (1 + x)^n |\det Y| \le \tfrac{9}{8}|\det Y|$. Moreover $1 - 8 T^{-2} \ge 7/8$, so (i) gives $\nu(Y)^2 \ge \tfrac{7}{8}\nu(Z)^2$. Since $(9/8)^2 / 2 = 81/128 \le 7/8$, we conclude
+\[
+\frac{\mathfrak{g}(Z)}{2} = \frac{|\det Z|^2 \nu(Z)^2}{2}
+\le \frac{81}{128} |\det Y|^2 \nu(Z)^2
+\le |\det Y|^2 \cdot \frac{7}{8}\nu(Z)^2 \le \mathfrak{g}(Y). \qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Isometry, section property, and Witt double-coset factorization]\label{bes:thm-section-witt}
+For every $Z \in \Omega$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $M(Z, Z^*)^* J_1 M(Z, Z^*) = J_1$, so $\gamma_Z = M(Z, Z^*)$ defines an element of $G_1$ (extended by $\gamma_Z = 1$ off $\Omega$, making $Z \mapsto \gamma_Z$ measurable on $M_n(\C)$).
+\item $Z(\gamma_Z) = F^* J_1 \gamma_Z F = Z$.
+\item If $\gamma \in G_1$ satisfies $Z(\gamma) = Z$, then there exist $u, u' \in \mathfrak{U}^0$ and $k, l \in H$ such that
+\[
+\gamma = u k\, \gamma_Z\, (u' l)^{-1}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Let $C = (F \mid \widetilde{F}) \in M_{r \times 2n}(\C)$, which has orthonormal columns ($C^* C = I_{2n}$), and let $J = C^* J_1 C$. Since $J_1$ acts as the identity on the orthogonal complement of $\operatorname{im}(C)$, we have $J_1 = I_r - C C^* + C J C^*$. Writing $\Delta = D(\nu(Z)^{-1})$ and
+\[
+X = \begin{pmatrix} Z^{-1} & Y(Z^*, Z)\Delta \\ 0 & I_n \end{pmatrix}, \qquad
+\widetilde{Y} = \begin{pmatrix} Y(Z, Z^*) & (Z^*)^{-1}\Delta \\ D(\nu(Z)) & 0 \end{pmatrix},
+\]
+a direct block expansion using $s(Z, Z^*) = \nu(Z)$ shows $M(Z, Z^*) = I_r - C C^* + C(\widetilde{Y} X^{-1}) C^*$. Entry-by-entry comparison using $\nu(Z)^2 = 1 - \overline{\xi(Z)}\xi(Z)$ and the definition of $Y(Z, Z^*)$ verifies the Gram identity $\widetilde{Y}^* J \widetilde{Y} = X^* J X$, hence $(\widetilde{Y} X^{-1})^* J (\widetilde{Y} X^{-1}) = J$. Since $C^* C = I_{2n}$, congruence on $\operatorname{im}(C)$ gives $M(Z, Z^*)^* J_1 M(Z, Z^*) = J_1$. Measurability follows from continuity on the open set $\Omega$.
+
+(ii) Multiplying $M(Z, Z^*)$ on the right by $F$ gives $\gamma_Z F = S(Z, Z^*) = (F Y(Z, Z^*) + \widetilde{F} D(\nu(Z))) Z$. Since $F^* J_1 F = D(0) - I_n$ and $F^* J_1 \widetilde{F} = D(0)$, we have
+\[
+F^* J_1 \gamma_Z F = \bigl((D(0) - I_n) Y(Z, Z^*) + D(0) D(\nu(Z))\bigr) Z = I_n \cdot Z = Z,
+\]
+since $D(0) - I_n$ negates the last row $(0, \dots, 0, -1)$ of $Y(Z, Z^*)$ and $D(0) D(\nu(Z)) = D(0)$.
+
+(iii) By Lemma~\ref{bes:lem-discriminant}(ii), both $(F \mid \gamma F)$ and $(F \mid \gamma_Z F)$ have the same Gram matrix, whose determinant is $(-1)^n \mathfrak{g}(Z) \neq 0$; hence both have linearly independent columns. By Witt's theorem there exists $g \in G_1$ with $g F = F$ and $g \gamma F = \gamma_Z F$. Thus both $g$ and $\gamma_Z^{-1} g \gamma$ belong to the frame fixer $R^\circ = \mathfrak{U}^0 H$. Writing $g u = k^{-1}$ and $\gamma_Z^{-1} g \gamma u' = l^{-1}$ with $u, u' \in \mathfrak{U}^0$ and $k, l \in H$ yields $\gamma = u k \gamma_Z (u' l)^{-1}$.
+\end{proof}
+
+\subsection{Mean-value measure comparison and Sobolev trace bounds}\label{bes:subsec-mean-sobolev}
+
+Let $\mu_{R^\circ}$ be the Haar measure $du_0\,dh$ on $R^\circ = \mathfrak{U}^0 H$ (Lebesgue measure in unipotent coordinates on $\mathfrak{U}^0$ times Haar probability measure on $H$, which is inversion-invariant since $H$ normalizes $\mathfrak{U}^0$ preserving $du_0$). Define the positive constant
+\[
+c_G = \frac{\operatorname{vol} U(k)}{\operatorname{vol} U(r)} \cdot \frac{2\pi^k}{(k-1)!}.
+\]
+
+\begin{theorem}[Dual-frame coordinates and the open-cell mean-value inequality]\label{bes:thm-mean-value}
+For every measurable function $f : G_1 \to [0, \infty]$,
+\[
+\int_{\Omega} c_G\, \mathfrak{g}(Z)^{k-1} \int_{R^\circ} \int_{R^\circ} f(s' \gamma_Z s)\,d\mu_{R^\circ}(s)\,d\mu_{R^\circ}(s')\,dZ
+\le \int_{G_1} f(\gamma)\,d\gamma.
+\]
+\end{theorem}
+
+\begin{proof}
+For a hermitian matrix $T \in M_n(\C)$ with $1 + T_{nn} \ge 0$, define the standard dual frame $\Upsilon(T) \in M_{r \times n}(\C)$ whose first $\varrho$ columns are $e_b^* + \tfrac{1}{2}\sum_{a=1}^\varrho T_{ab} e_a$ and whose last column is $-z + \sum_{a=1}^\varrho T_{an} e_a + \sqrt{1 + T_{nn}}\, x_{k_0}$. A direct computation confirms $F^* J_1 \Upsilon(T) = I_n$ and $\Upsilon(T)^* J_1 \Upsilon(T) = T$.
+
+Every tuple dual to $F$ has the form $J_1 F + R_{\mathrm{free}} p$, where $R_{\mathrm{free}}$ has columns $(e_1, \dots, e_\varrho, (x_i)_{i \in \kappa})$ and $p \in M_{(\varrho+k)\times n}(\C)$. Splitting off the last column, applying unipotent coordinates to the first $\varrho$ columns (Jacobian $2^{-\varrho}$), and using polar coordinates in $X_0 = \C^k$ on the last column (whose sphere of squared radius $r_1 > 0$ has fibre mass $\operatorname{sm}_k(r_1) = \pi^k r_1^{k-1}/(k-1)! = \tfrac{1}{2}\sigma_k(r_1)$) yields, for any measurable $K \ge 0$,
+\[
+\int K(J_1 F + R_{\mathrm{free}} p)\,dp
+= \int_{\mathrm{Herm}_n} 2^{-\varrho} \operatorname{sm}_k(1 + T_{nn}) \int_{R^\circ} K(s\, \Upsilon(T))\,d\mu_{R^\circ}(s)\,dT.
+\]
+For $Z \in \mathrm{GL}_n(\C)$, substituting $p \mapsto p Z$ (Jacobian $|\det Z|^{2(\varrho+k)}$) and $T \mapsto (Z^*)^{-1} T Z^{-1}$ (Jacobian $|\det Z|^{-2n}$, with net exponent $2(\varrho+k) - 2(\varrho+1) = 2(k-1)$) gives
+\begin{align*}
+\int K(J_1 F Z + R_{\mathrm{free}} p)\,dp
+&= \int_{\mathrm{Herm}_n} |\det Z|^{2(k-1)} 2^{-\varrho} \operatorname{sm}_k\bigl(1 + ((Z^*)^{-1} T Z^{-1})_{nn}\bigr) \\
+&\qquad \times \int_{R^\circ} K\bigl(s\, \Upsilon((Z^*)^{-1} T Z^{-1}) Z\bigr)\,d\mu_{R^\circ}(s)\,dT.
+\end{align*}
+At $T = T_0 = F^* J_1 F = \operatorname{diag}(0, \dots, 0, -1)$, we have $((Z^*)^{-1} T_0 Z^{-1})_{nn} = -|\xi(Z)|^2$, so $1 + ((Z^*)^{-1} T_0 Z^{-1})_{nn} = \nu(Z)^2$, and comparing entries column by column gives $\Upsilon((Z^*)^{-1} T_0 Z^{-1}) Z = \gamma_Z F$ for all $Z \in \Omega$. Moreover,
+\[
+|\det Z|^{2(k-1)} 2^{-\varrho} \operatorname{sm}_k(\nu(Z)^2)
+= 2^{-(\varrho+1)} \sigma_k(1) \bigl(|\det Z|^2 \nu(Z)^2\bigr)^{k-1}
+= 2^{-(\varrho+1)} \sigma_k(1)\, \mathfrak{g}(Z)^{k-1}.
+\]
+Because $(Z, p) \mapsto J_1 F Z + R_{\mathrm{free}} p$ is volume-preserving on $M_{r \times n}(\C)$, integrating over $Z \in \Omega$ shows that the pushforward of the measure
+\[
+\mu_{\mathrm{sec}} = (s', Z) \mapsto s' \gamma_Z \quad \text{under } 2^{-(\varrho+1)} \sigma_k(1) \mathfrak{g}(Z)^{k-1} \,dZ\,d\mu_{R^\circ}(s')
+\]
+under $g \mapsto g F$ is dominated by the Gram-map fibre measure over $T_0$. Convolving on the right with $\mu_{R^\circ}$ therefore yields $\mu_{\mathrm{sec}} * \mu_{R^\circ} \le \frac{\operatorname{vol} U(r)}{2^{\varrho+1}\operatorname{vol} U(k)} \,dg$. Dividing both sides by the positive ratio $\operatorname{vol} U(r) / (2^{\varrho+1} \operatorname{vol} U(k))$ converts the density factor to $c_G\, \mathfrak{g}(Z)^{k-1}$ and proves the theorem.
+\end{proof}
+
+\begin{lemma}[Unfolding over $\mathfrak{U}$ and logarithmic derivative bounds]\label{bes:lem-unfold-logderiv}
+\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Let $w, \varphi : G_1 \to [0, \infty]$ be measurable, with $w$ left $S$-invariant and $\int_{\mathfrak{U}^0} \varphi(u y)\,du \le K$ for all $y \in G_1$. Suppose $R \ge 1$ is such that whenever $\varphi(y) \neq 0$, $\varphi(s y) \neq 0$, and $s \in \mathfrak{U}$, every entry of $m(s)$ has modulus at most $R$. Then
+\[
+\int_{G_1} \varphi(y) w(y)\,dy \le K (2 R)^{2 n^2} \int_{\mathfrak{U}\backslash G_1} w(y)\,d\dot{y}.
+\]
+\item Let $P \ge 1$, $c > 0$, and let $Q \subseteq \Omega$ be a measurable set of $P$-bounded matrices with $\mathfrak{g}(Z) \ge c$ on $Q$. For any measurable left $S$-invariant $w : G_1 \to [0, \infty]$,
+\[
+\int_Q c_G c^{k-1} \int_{H \times \mathfrak{U}^0} w\bigl(\gamma_Z (u h)^{-1}\bigr)\,dh\,du\,dZ
+\le (2 P^2)^{2 n^2} \int_{\mathfrak{U}\backslash G_1} w(y)\,d\dot{y}.
+\]
+\item Let $P \ge 8$, let $p : \R \to M_n(\C)$ be differentiable at $t$ with $4\|p'(t)\| \le P^2$ and $p(t)$ being $P$-bounded in $\Omega$, and let $k \in G_1$ satisfy $\|k\| \le P^{20}$. Then $g(s) = \gamma_{p(s)} k$ is differentiable at $t$ with $g'(t) = g(t) A$ and $\|A\| \le P^{85}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Unfolding along $\mathfrak{U}$ gives $\int_{G_1} \varphi w = \int_{\mathfrak{U}\backslash G_1} \bigl(\int_{\mathfrak{U}} \varphi(s y)\,ds\bigr) w(y)\,d\dot{y}$. For each $y$, if $\varphi(u_0 y) \neq 0$ for some $u_0 \in \mathfrak{U}$, right invariance of $ds$ lets us parameterize $s u_0^{-1} = u \cdot \operatorname{lift}(x)$ with $u \in \mathfrak{U}^0$ and $x$ ranging over the $\binom{n}{2} \le n^2$ strictly upper-triangular entries of $m(s u_0^{-1})$. By hypothesis the integrand vanishes unless $|x_{ab}| \le R$ for all $a < b$. The volume of this polydisc is $(\pi R^2)^{\binom{n}{2}} \le (2 R)^{2n^2}$, and the inner $\mathfrak{U}^0$-integral is at most $K$.
+
+(ii) Pick a measurable Bruhat-type cutoff $\chi : G_1 \to [0, \infty]$ with $\int_{\mathfrak{U}^0} \chi(u \gamma)\,du = 1$ for all $\gamma$, and set $\chi_Q(\gamma) = \mathbf{1}_{Z(\gamma) \in Q}\, \chi(\gamma)$. If $\chi_Q(y) \neq 0$ and $\chi_Q(s y) \neq 0$ for $s \in \mathfrak{U}$, then $Z(y) = m(s)^* Z(s y)$ gives $m(s)^* = Z(y) Z(s y)^{-1}$, so every entry of $m(s)$ has modulus at most $\|Z(y)\|\|Z(s y)^{-1}\| \le P^2$. Applying (i) with $K = 1$ and $R = P^2$ bounds $\int_{G_1} \chi_Q w$ by $(2P^2)^{2n^2}\int_{\mathfrak{U}\backslash G_1} w$. On the other hand, by Theorem~\ref{bes:thm-mean-value}, inversion invariance of $\mu_{R^\circ}$, and $Z(s' \gamma_Z s) = Z$ for $s, s' \in R^\circ$, the left-hand side of (ii) is at most $\int_Q c_G \mathfrak{g}(Z)^{k-1} \int_{R^\circ}\int_{R^\circ} (\chi_Q w)(s' \gamma_Z s)\,d\mu_{R^\circ}(s)\,d\mu_{R^\circ}(s')\,dZ \le \int_{G_1} \chi_Q w$, where the $s'$-integral of $\chi$ evaluates to $1$ and $w$ is left $S$-invariant.
+
+(iii) By Lemma~\ref{bes:lem-cell-perturb}(ii), $\|\gamma_{p(t)}\| \le P^{18}$ and $\|D_{p(t)} M\| \le P^{25}$. Hence $g'(t) = (D_{p(t)} M)(p'(t))\, k$ satisfies $\|g'(t)\| \le P^{25} \cdot P^2 \cdot P^{20} = P^{47}$, while $\|g(t)^{-1}\| = \|g(t)\| \le P^{18} \cdot P^{20} = P^{38}$. Setting $A = g(t)^{-1} g'(t)$ gives $\|A\| \le P^{38} \cdot P^{47} = P^{85}$.
+\end{proof}
+
+\begin{theorem}[Sobolev trace bound for convolutions along the Gram section]\label{bes:thm-sobolev}
+Let $P \ge 8 r$, $c > 0$, and $Z \in M_n(\C)$ be such that every $Y \in B(Z, P^{-6})$ is $P$-bounded in $\Omega$ with $\mathfrak{g}(Y) \ge c$. Let $F : G_1 \to \C^I$ satisfy Schur's bound (Theorem~\ref{bes:thm-schur}(ii)) with constants $(P, D)$, and let $\varphi \in L^1(G_1)$ be measurable and supported on $\{y \in G_1 : \|y\| \le P^{20}\}$. Denote by $\mathcal{F}(P^{20}) = \{(h, u) \in H \times \mathfrak{U}^0 : \|u\| \le P^{20}\}$. Then
+\[
+\int_{\mathcal{F}(P^{20})} \left\|\int_{G_1} \varphi(y) F\bigl(\gamma_Z (u h)^{-1} y\bigr)\,dy\right\|^2 c_G c^{k-1}\,dh\,du
+\le P^{2000 n^2} D \int_{G_1} |\varphi(y)|^2\,dy.
+\]
+\end{theorem}
+
+\begin{proof}
+We first establish the abstract Sobolev trace bound for any family $(W_w)$ indexed by words $w$ over a finite alphabet $\mathcal{L}$ of size $N = |\mathcal{L}|$ with derivative constant $\Lambda \ge 0$ satisfying $N \Lambda \le P^{44}$, such that along any curve $\gamma$ with $\gamma' = \gamma X$ and $\|X\| \le C$, $\|(W_w \circ \gamma)'\| \le \Lambda C \sum_{\ell \in \mathcal{L}} \|W_{\ell w} \circ \gamma\|$, each $\|W_w\|$ is left $S$-invariant, and $\|W_w\|_{L^2(\mathfrak{U}\backslash G_1)}^2 \le K$ for $|w| \le 2n^2$.
+
+Identify $M_n(\C) \simeq \R^{2n^2}$ via real and imaginary parts $x \mapsto Z + e(x)$, which preserves Lebesgue measure and satisfies $\|e(x)\| \le 2 n^2 \|x\|_\infty$. Since $P \ge 8 r \ge 8(2\varrho + 1) \ge 4 n$, we have $16 n^2 \le P^2$, so $\|e(x)\| \le P^2 \|x\|_\infty / 8$. In particular, every coordinate basis vector satisfies $4\|e_j\| \le P^2$, and the cube $\mathcal{C} = [0, P^{-8}]^{2n^2}$ maps into $B(Z, P^{-6})$ since $P^2 \cdot P^{-8}/8 < P^{-6}$. Along each coordinate line in $\mathcal{C}$ and for every $(h, u) \in \mathcal{F}(P^{20})$ (so $\|(u h)^{-1}\| = \|u\| \le P^{20}$), Lemma~\ref{bes:lem-unfold-logderiv}(iii) gives logarithmic derivative norm at most $P^{85}$, hence directional derivative bound $\Lambda' = \Lambda P^{85}$.
+
+Applying the 1D Sobolev trace inequality $|f(0)|^2 \le \frac{2}{\varepsilon}\int_0^\varepsilon (|f(t)|^2 + |f'(t)|^2)\,dt$ iteratively across the $2n^2$ coordinates of $\mathcal{C}$ with $\varepsilon = P^{-8}$ (losing a factor $a = \frac{2}{\varepsilon}(1 + (N\Lambda')^2)$ per coordinate) and bounding the resulting cube integrals via Lemma~\ref{bes:lem-unfold-logderiv}(ii) (which costs $(2P^2)^{2n^2}$ across all $2n^2$ coordinates, i.e., $2P^2$ per coordinate) yields a per-coordinate factor
+\begin{align*}
+a \cdot (2 P^2)
+&= 4 P^{10} \bigl(1 + (N \Lambda P^{85})^2\bigr)
+\le 4 P^{10} \bigl(P^{258} + (P^{44} P^{85})^2\bigr) \\
+&= 8 P^{268} \le P^{275},
+\end{align*}
+since $P \ge 8$. Raising to the power $2n^2$ gives
+\[
+\int_{\mathcal{F}(P^{20})} \|W_{\emptyset}(\gamma_Z (u h)^{-1})\|^2 c_G c^{k-1}\,dh\,du
+\le P^{550 n^2} K.
+\]
+
+Now specialize to the convolution family. Let $V_w$ be the right derivatives of $F$ from Schur's bound, let $\mathcal{L} = (\{1, \dots, r\}^2)^2$ have size $N = r^4$, and define weights $\psi_w$ recursively by $\psi_{\emptyset} = \varphi$ and $\psi_{((a,b),c,d) w}(y) = \psi_w(y)\,(y^{-1})_{ad} y_{cb} / R_0^2$ with $R_0 = P^{20}$. Because $\varphi$ vanishes for $\|y\| > R_0$ and $\|y^{-1}\| = \|y\|$, we have $|\psi_w(y)| \le |\varphi(y)|$ everywhere. Set $W_w(g) = \int_{G_1} \psi_w(y) V_{\pi_1(w)}(g y)\,dy$, where $\pi_1$ projects each letter $((a,b),c,d)$ to $(a,b)$. Differentiating under the integral sign along $\gamma'(t) = \gamma(t) X$ uses $(\gamma y)' = (\gamma y)(y^{-1} X y)$, so $W_w$ has derivative constant $\Lambda = R_0^2 = P^{40}$. Since $r \le P$, we have $N \Lambda = r^4 P^{40} \le P^{44}$. For $|w| \le 2n^2$, Schur's bound for $V_{\pi_1(w)}$ gives
+\[
+\|W_w\|_{L^2(\mathfrak{U}\backslash G_1)}^2 \le P^{4n^2} D \int_{G_1} |\psi_w(y)|^2\,dy \le P^{4n^2} D \int_{G_1} |\varphi(y)|^2\,dy =: K.
+\]
+Applying the abstract trace bound yields the constant $P^{550 n^2} \cdot P^{4n^2} D \le P^{2000 n^2} D$.
+\end{proof}
+
+\subsection{Open-cell contractions, filling data, and product-of-places pairings}\label{bes:subsec-opencell-filling}
+
+\begin{lemma}[Cell size bounds, $P/2$ perturbation, and dual-column norm control]\label{bes:lem-cell-size}
+\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Let $M \ge n$ and $Z \in M_n(\C)$ satisfy $|Z_{ab}| \le M^2$ for all $a, b$ and $\mathfrak{g}(Z) \ge M^{-1}$. Then $Z$ is $T$-bounded in $\Omega$ for every $T \ge M^{8n}$.
+\item If in addition $M \ge 8n$ and $P \ge M^{9n}$, then every $Z' \in B(Z, P^{-6})$ is $P$-bounded in $\Omega$ and satisfies $\mathfrak{g}(Z') \ge \mathfrak{g}(Z)/2$.
+\item Under the hypotheses of \textup{(ii)}, let $R \ge M^{9n}$ with $\|Z^{-1}\| \le R$. If $z \in \mathcal{B}(M)$ and $\ell(\gamma_Z z) \le M$, then $\|z\| \le R^5$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Every $l \times l$ submatrix $A$ of $Z$ ($l \le n$) has $\|A\| \le l^2 M^2 \le M^4$ and $|\det A| \le \|A\|^l \le M^{4l}$. Since $\mathfrak{g}(Z) \ge M^{-1} > 0$, we have $Z \in \Omega$ and $|\det Z|^2 \nu(Z)^2 = \mathfrak{g}(Z) \ge M^{-1} \ge M^{-2}$, so $(|\det Z|\nu(Z))^{-1} \le M$. Because $\nu(Z) \le 1$, $|\det Z|^{-1} \le M$. By Cramer's rule, $\|Z^{-1}\| = |\det Z|^{-1} \|\operatorname{adj} Z\| \le M \cdot n^2 M^{4\varrho} \le M^{3 + 4\varrho} \le M^{8n} \le T$, and $\nu(Z)^{-1} \le |\det Z| M \le M^{4n+1} \le M^{8n} \le T$, while $\|Z\| \le M^4 \le T$.
+
+(ii) Since $M \ge 8n \ge 8$, we have $M^{8n} \le M^{8n+1}/2 \le P/2$ and $M \le P/2$. By (i), $Z$ is $(P/2)$-bounded in $\Omega$. Because $P^{-6} \le (P/2)^{-6}$, Lemma~\ref{bes:lem-cell-perturb}(ii)--(iii) applied with $T = P/2 \ge \max(8, n)$ yields that every $Z' \in B(Z, P^{-6})$ is $P$-bounded in $\Omega$ and satisfies $\mathfrak{g}(Z') \ge \mathfrak{g}(Z)/2$.
+
+(iii) Choose $w \in \mathfrak{U}$ with $\|w \gamma_Z z\| \le M$ and set $y = w \gamma_Z z$ and $Z' = Z(w \gamma_Z)$. Since $w \in \mathfrak{U}$ acts unitriangularly on $F$, $\mathfrak{g}(Z') = \mathfrak{g}(Z) \ge M^{-1}$, and $|Z'_{ab}| = |h(f_a(y), f_b(z))| \le M^2$. By (i), $\|(Z')^{-1}\| \le M^{8n} \le R$. From $z^{-1} = (z^{-1}\gamma_Z^{-1}) M(Z, Z^*)$ and the block formula for $M(Z, Z^*)$, the column of $z^{-1}$ at $e_a^*$ expands as
+\[
+z^{-1} e_a^*
+= \sum_{i=1}^n ((Z')^*)^{-1}_{ia}\, f_i(y)
+  + \sum_{i=1}^{\varrho} \frac{1}{2} (Z^{-1})_{in} ((Z^*)^{-1})_{na}\, f_i(z).
+\]
+Using $M \le R$ and $8n \le R$, the triangle inequality bounds each dual column by
+\[
+\|z^{-1} e_a^*\| \le n R^2 + \frac{\varrho}{2} R^3 = R^2\left(n + \frac{\varrho}{2} R\right) \le R^4.
+\]
+Since $z \in \mathcal{B}(M) \subseteq \mathcal{B}(R^4)$, Lemma~\ref{bes:lem-frame-box} yields $\|z\| \le \|z\| + 1 \le 8 n R^4 \le R^5$.
+\end{proof}
+
+For a Bessel system $\mathcal{B}$ of shape $\mathfrak{s}$ with value space $\C^I$, degree $\deg(\mathcal{B})$, and $\gamma \in G_1$ with $\mathfrak{g}(Z(\gamma)) > 0$, define the squared open-cell pairing bound
+\[
+\mathcal{P}_{\mathcal{B}}(\gamma, \rho)
+= \left(\frac{\rho^{9n}}{\mathfrak{g}(Z(\gamma))}\right)^{10^5 n^4}
+  \frac{|I|^2}{\deg(\mathcal{B})\, c_G\, (\mathfrak{g}(Z(\gamma))/2)^{k-1}}.
+\]
+
+\begin{theorem}[Single-place open-cell $L^2$-contraction]\label{bes:thm-opencell-bound}
+Let $\mathcal{B}$ be a Bessel system of parameters $(b, f)$ with full function $W$. Let $\gamma, y \in G_1$ and $\rho \ge b$ satisfy $\mathfrak{g}(Z(\gamma)) > 0$ and $y, \gamma^{-1} y \in \mathcal{B}(\rho)$. Then there exist a compact set $A \subseteq G_1$, a finite measure $\nu$ on $G_1$ with $\nu(G_1) \le \mathcal{P}_{\mathcal{B}}(\gamma, \rho)$, a probability measure $m$ on $H \times \mathfrak{U}^0$, and a measurable map $t : H \times \mathfrak{U}^0 \to R^\circ$ such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every bounded measurable $\varphi : G_1 \to \C$,
+\[
+\int_{H \times \mathfrak{U}^0} \sum_{i,j \in I} \left|\int_A \varphi(z) W_i(\gamma t(x) z) \overline{W_j(t(x) z)}\,dz\right|^2 dm(x)
+\le \int_{G_1} |\varphi(z)|^2\,d\nu(z).
+\]
+\item For $m$-almost every $x$, $A$ contains every $z \in \mathcal{B}(\rho)$ with $\ell(\gamma t(x) z) \le \rho$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Set $Z = Z(\gamma)$. By Cauchy--Schwarz, $|Z_{ab}| \le \|f_a(y)\|\|f_b(\gamma^{-1} y)\| \le \rho^2$. Since $\rho \ge b \ge 8r \ge 8n$, Lemma~\ref{bes:lem-cell-size}(i) implies $\mathfrak{g}(Z) = |\det Z|^2 \nu(Z)^2 \le \rho^{8n}$, so $M = \rho^{9n} / \mathfrak{g}(Z)$ satisfies $M \ge \rho \ge b \ge 8n$, $M^{-1} \le \mathfrak{g}(Z)$, and $|Z_{ab}| \le M^2$. By Theorem~\ref{bes:thm-section-witt}(iii), write $\gamma = s \gamma_Z (u' l')^{-1}$ with $s \in R^\circ \subseteq S$, $u' \in \mathfrak{U}^0$, $l' \in H$, and define $t(h, v) = u' l' h^{-1} v^{-1} \in R^\circ$, so $\gamma t(h, v) = s \gamma_Z (v h)^{-1}$.
+
+Define scales $M_0 = M^{9n}$ and $P = M_0^{5n}$. Parameterize $\mathfrak{U}^0$ in unipotent coordinates $(\alpha, \gamma_{\mathrm{skew}}) \in M_{\varrho\times k}(\C) \times i\operatorname{Herm}_\varrho(\C)$ (where $\alpha_{ai}$ is the $e_a$-coordinate of $u x_i - x_i$ and $\gamma_{\mathrm{skew}}$ is the skew-hermitian part of the $e^*\to e$ block, with Haar measure $d\alpha\,d\gamma_{\mathrm{skew}}$), set $\Omega_0 = \{v \in \mathfrak{U}^0 : |\alpha_{ai}| \le M_0^{20},\ |(\gamma_{\mathrm{skew}})_{ab}| \le M_0^{35}\}$, and define the compact tube $A = \{v g : v \in \Omega_0,\ g \in G_1,\ \|g\| \le M_0^5\}$. Since $r \le M/8$ and $P = M_0^{5n} \ge M_0^{10}$, every $v \in \Omega_0$ has $\|v\| \le 1 + r^2(M_0^{35} + k M_0^{40}) \le M_0^{45} \le P^{10}$ (so $H \times \Omega_0 \subseteq \mathcal{F}(P^{20})$) and every $y' \in A$ has $\|y'\| \le M_0^{50} \le P^{20}$. Moreover, if $u_0 y' = v_0 g_0 \in A$ and $u y' = v g \in A$ with $u, u_0 \in \mathfrak{U}^0$, then $w = v^{-1} u u_0^{-1} v_0 = g g_0^{-1} \in \mathfrak{U}^0$ has $\|w\| \le M_0^{10}$, so $u u_0^{-1} v_0 = v w$ has coordinates $|\alpha_{ai}| \le (1 + 2 M_0^{-10}) M_0^{20}$ and $|(\gamma_{\mathrm{skew}})_{ab}| \le M_0^{35} + 2 M_0^{10} + 2 k M_0^{30} \le (1 + 4 M_0^{-4}) M_0^{35}$; by right-invariance of Haar measure on $\mathfrak{U}^0$, $\int_{\mathfrak{U}^0} \mathbf{1}_A(u y')\,du \le (1 + 2 M_0^{-10})^{2\varrho k} (1 + 4 M_0^{-4})^{\varrho^2} \operatorname{vol}_{\mathfrak{U}^0}(\Omega_0) \le M_0^5 \operatorname{vol}_{\mathfrak{U}^0}(\Omega_0)$ for all $y' \in G_1$. Put $c = c_G (\mathfrak{g}(Z)/2)^{k-1}$, let $\mu$ be the measure $c\,dh\,dv$ on $H \times \mathfrak{U}^0$, let $m = \mu(\cdot \mid H \times \Omega_0)$, and let $K = P^{2000 n^2} |I| / \deg(\mathcal{B})$.
+
+For any bounded measurable $\varphi$, set $\beta_j(z) = \mathbf{1}_A(z)\varphi(z)\overline{W_j(z)}$. Since $s, t(h, v) \in R^\circ = \mathfrak{U}^0 H$ and $\psi \equiv 1$ on $\mathfrak{U}^0$, left $R^\circ$-equivariance gives $W(s g) = \rho(s_H) W(g)$ and $W(t(h, v) z) = \rho(l' h^{-1}) W(z)$, where the unitary matrices $\rho(s_H), \rho(l' h^{-1}) \in U(\C^I)$ are independent of $z$ and therefore preserve the $\ell^2$-sums over $i$ and $j$, yielding
+\[
+\sum_{i,j \in I} \left|\int_A \varphi(z) W_i(s \gamma_Z (v h)^{-1} z) \overline{W_j(t(h, v) z)}\,dz\right|^2
+= \sum_{j \in I} \left\|\int_{G_1} \beta_j(z) W\bigl(\gamma_Z (v h)^{-1} z\bigr)\,dz\right\|^2.
+\]
+By Lemma~\ref{bes:lem-cell-size}(ii), every $Z' \in B(Z, P^{-6})$ is $P$-bounded in $\Omega$ with $\mathfrak{g}(Z') \ge \mathfrak{g}(Z)/2$. Applying Theorem~\ref{bes:thm-sobolev} to each $\beta_j$ (supported in $A \subseteq \{\|y'\| \le P^{20}\}$), summing over $j \in I$, and dividing by $\mu(H \times \Omega_0) = c \operatorname{vol}_{\mathfrak{U}^0}(\Omega_0)$ yields (i) with $\nu = \mu(H \times \Omega_0)^{-1} K \cdot (\mathbf{1}_A \|W\|^2\,dz)$.
+
+To bound $\nu(G_1)$, note that if $y', s' y' \in A$ then $\|s'\| \le P^{40}$, so Lemma~\ref{bes:lem-unfold-logderiv}(i) gives
+\[
+\int_A \|W(z)\|^2\,dz
+\le M_0^5 \operatorname{vol}_{\mathfrak{U}^0}(\Omega_0) (2 P^{40})^{2n^2} |I|
+\le M_0^5 \operatorname{vol}_{\mathfrak{U}^0}(\Omega_0) (M P^{40})^{2n^2} |I|.
+\]
+In $\nu(G_1) = (c \operatorname{vol}_{\mathfrak{U}^0}(\Omega_0))^{-1} K \int_A \|W\|^2$, the factor $\operatorname{vol}_{\mathfrak{U}^0}(\Omega_0)$ cancels, leaving
+\begin{align*}
+\nu(G_1)
+&\le P^{2000 n^2} M_0^5 (M P^{40})^{2n^2} \frac{|I|^2}{\deg(\mathcal{B}) c} \\
+&= M^{93600 n^4 + 2n^2 + 45n} \frac{|I|^2}{\deg(\mathcal{B}) c}
+\le M^{10^5 n^4} \frac{|I|^2}{\deg(\mathcal{B}) c}
+= \mathcal{P}_{\mathcal{B}}(\gamma, \rho).
+\end{align*}
+Finally, for $x = (h, v) \in H \times \Omega_0$ and $z \in \mathcal{B}(\rho) \subseteq \mathcal{B}(M)$ with $\ell(\gamma t(x) z) \le \rho \le M$, we have $(v h)^{-1} z \in \mathcal{B}(M)$ and $\ell(\gamma_Z (v h)^{-1} z) \le M$, so Lemma~\ref{bes:lem-cell-size}(iii) (with $R = M_0$) gives $\|v^{-1} z\| = \|h(v h)^{-1} z\| \le M_0^5$, whence $z = v(v^{-1} z) \in A$.
+\end{proof}
+
+\begin{theorem}[Existence of discrete-series Bessel systems and filling-data assembly]\label{bes:thm-filling-data}
+Let $\mathcal{D}$ be admissible global data~\cite[Sections~2, 3, 4, and~9]{PaperI} with real places $\Phi$, shape $\mathfrak{s}$ of $Y_0$, rank $r$, positive-definite rank $k = \dim X_0$, size parameters $(a, b)$, discrete-series parameters $l_v$ ($v \in \Phi$), and $U(X_0)$-weights $w_v$. Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item At each $v \in \Phi$, there exists a Bessel system $\mathcal{B}_v$ of shape $\mathfrak{s}$ and parameters $(b, f)$ (where $f = |\Phi|$) whose degree equals Weyl's dimension polynomial $d_{l_v}$, whose type $\rho_v$ is conjugate to the transposed Schur representation of weight $w_v$, and whose full function is a scalar multiple of $W_{l_v, \rho_v, x_v, e_v}$ reproduced by the discrete-series kernel of $l_v$.
+\item Together with the split prime $N = \pi \bar{\pi}$, the distinct unramified level primes $p_0, p_1$ and their chosen places, the different generator $\delta_E$, and the source level $K_{X_0}$ from $\mathcal{D}$, the family $(\mathcal{B}_v)_{v \in \Phi}$ satisfies the local-to-global compatibility conditions: $p_0 p_1 \mid r_0$ in the integral finite adeles if and only if $v_w(r_0) \ge 1$ at every chosen place $w$ above $p_0, p_1$ and its conjugate, $2^\varrho \ge b^{10}$ together with the logarithmic parameter inequalities of $\mathcal{D}$, and $K_{X_0} = \iota_{H,\mathrm{fin}}^{-1}(K(p_0 p_1))$, where $K(p_0 p_1)$ is the principal congruence subgroup modulo $\pi$ and the chosen places above $p_0 p_1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For each $v \in \Phi$, let $u_v$ be the doubled Harish-Chandra parameter of the weight $w_v$ on $H = U(X_0)$. Writing the positive-definite Schur Gram matrix as $G_{w_v} = B^* B$ with $B$ invertible and conjugating the Schur matrices by $B$ produces a continuous irreducible unitary representation $\rho_v$ of $H$ (Schur's lemma holds for the Schur representation) conjugate to the transposed Schur matrices via $B^*$, together with a unit vector $e_v = B v_{\mathrm{hw}}$ satisfying $\langle e_v, \rho_v(h) e_v \rangle = c_{u_v}(h)$ for all $h \in H$.
+
+Since the entries of $l_v$ and $u_v$ have modulus at most $3a$, the lowest $K$-type of $u_v$ is supported at a single coordinate of weight at most $a$, and $l_v$ is steep with gap excess at least $r^7 \ge 10^{30}((r+k)^2 \log(b^3))^3$, Theorem~\ref{bes:thm-stationary} (with $\beta = b^3$) and Proposition~\ref{bes:prop-average}(iv) produce $x_v \in G_1$ with $\ell(x_v) \le b^{5n}$ and
+\[
+\operatorname{vol}_{x_v} \le b^{3 \cdot 20(r+k)^2}\, d_{l_v} \|W_{l_v, \rho_v, x_v, e_v}\|_{L^2(\mathfrak{U}\backslash G_1)}^2.
+\]
+Because $k \le r$, the exponent satisfies $3 \cdot 20(r+k)^2 + 99 r^2 \le 240 r^2 + 99 r^2 \le 400 r^2$. Proposition~\ref{bes:prop-cut-tail} therefore yields a normalized scalar multiple $F_v = c_v W_{l_v, \rho_v, x_v, e_v}$ forming a cut pair $(F_v, F_v^\flat)$ reproduced by $d_{l_v} c_{l_v}$, and Theorem~\ref{bes:thm-schur}(ii) supplies Schur's bound for every $P \ge b^5$. For the local sieve bounds, each of the at most $r^2$ factors $|(l_{v,i} - l_{v,j})/2|$ in Weyl's dimension polynomial is at most $3a \le b^2$ (with denominator $\prod_{j < r} j! \ge 1$), so $d_{l_v} \le b^{2r^2}$; similarly $\operatorname{vol} U(k) / \operatorname{vol} U(r) = \prod_{j=k}^{r-1} j! / (2\pi^{j+1}) \le (b^r)^r$, giving $\Theta = \frac{\operatorname{vol} U(k)}{\operatorname{vol} U(r)} \pi^{(2\varrho+1)k} \le b^{2r^2}$ and hence $d_{l_v} \Theta \le b^{4r^2}$. Combining this with Theorem~\ref{bes:thm-schur}(i) and Lemma~\ref{bes:lem-tail-vol}(ii) verifies the matrix-coefficient norm, ball-volume, and volume-degree bounds in Definition~\ref{bes:def-bessel-system}, completing the construction of $\mathcal{B}_v$.
+
+(ii) Since $p_0, p_1$ are distinct unramified primes, $p_0 p_1 \mid r_0$ in the integral finite adeles if and only if $r_0$ has additive valuation $v_w(r_0) \ge 1$ (equivalently, multiplicative $w$-adic absolute value $|r_0|_w < 1$) at every chosen place $w$ above $p_0, p_1$ and its conjugate. The bound $2^\varrho \ge b^{10}$ follows directly from $\varrho \log 2 \ge 10 \log b$ in $\mathcal{D}$, alongside the other logarithmic parameter inequalities of $\mathcal{D}$. Finally, an element $k \in H(\mathbf{A}_{\mathrm{fin}})$ lies in $K_{X_0}$ if and only if it is integral, satisfies the congruence modulo $\pi$, and reduces to $1$ at the chosen places above $p_0 p_1$; since integrality is implied by the $\pi$-congruence, this coincides with $\iota_{H,\mathrm{fin}}^{-1}(K(p_0 p_1))$.
+\end{proof}
+
+For a finite family $(\mathcal{B}_v)_{v \in \Phi}$ of Bessel systems of parameters $(b, f)$, define the product-of-places kernels (viewed as Hilbert--Schmidt tensors)
+\[
+K_\sigma(\gamma, y) = \bigotimes_{v \in \Phi} W_{v,\sigma}(y_v) \otimes W_{v,\sigma}(\gamma_v^{-1} y_v)^*, \qquad \sigma \in \{\mathrm{full}, \mathrm{cut}\}.
+\]
+
+\begin{theorem}[Product-of-places open-cell pairing]\label{bes:thm-opencell-pairing}
+Let $(\mathcal{B}_v)_{v \in \Phi}$ be Bessel systems of shape $\mathfrak{s}$ and parameters $(b, f)$. Let $\gamma, y' \in G_1^\Phi$ and $\rho \in \R^\Phi$ satisfy $\mathfrak{g}(Z(\gamma_v)) > 0$, $y'_v, \gamma_v^{-1} y'_v \in \mathcal{B}(\rho_v)$, and $\rho_v \ge b^{6n+2}$ for all $v \in \Phi$. Let $\varphi : G_1^\Phi \to \C$ be measurable, $|\varphi| \le 1$, left invariant under $(R^\circ)^\Phi$, and such that $\varphi(y) K_{\mathrm{cut}}(\gamma, y) = 0$ unless $y_v \in \mathcal{B}(\rho_v)$ for all $v \in \Phi$. Then $y \mapsto \varphi(y) K_{\mathrm{cut}}(\gamma, y)$ has compact support and
+\[
+\left\|\int_{G_1^\Phi} \varphi(y) K_{\mathrm{cut}}(\gamma, y)\,dy\right\|_{\mathrm{HS}}
+\le \left(\prod_{v \in \Phi} \mathcal{P}_{\mathcal{B}_v}(\gamma_v, \rho_v)\right)^{1/2}
+  + \int_{G_1^\Phi} |\varphi(y)|\, \|K_{\mathrm{full}}(\gamma, y) - K_{\mathrm{cut}}(\gamma, y)\|_{\mathrm{HS}}\,dy.
+\]
+\end{theorem}
+
+\begin{proof}
+Consider first the adjoint kernel $\Pi_\sigma(\gamma, z) = \bigotimes_{v \in \Phi} W_{v,\sigma}(\gamma_v z_v) \otimes W_{v,\sigma}(z_v)^*$. At each place $v \in \Phi$, Theorem~\ref{bes:thm-opencell-bound} yields a compact set $A_v$, a finite measure $\nu_v$ of mass at most $\mathcal{P}_{\mathcal{B}_v}(\gamma_v, \rho_v)$, a probability measure $m_v$, and a measurable shift $t_v : H \times \mathfrak{U}^0 \to R^\circ$. Taking products over $v \in \Phi$, the $L^2$-contraction inequalities multiply over the finite product $\Phi$, giving
+\[
+\int \left\|\int_{\prod_v A_v} \varphi(z) \Pi_{\mathrm{full}}(\gamma, t(x) z)\,dz\right\|_{\mathrm{HS}}^2 d\bigl(\otimes_v m_v\bigr)(x)
+\le \int_{G_1^\Phi} |\varphi(z)|^2\,d\bigl(\otimes_v \nu_v\bigr)(z)
+\le \prod_{v \in \Phi} \mathcal{P}_{\mathcal{B}_v}(\gamma_v, \rho_v).
+\]
+By the averaging principle on the probability space $\otimes_v m_v$, there exists a shift $t = (t_v(x_v))_{v \in \Phi} \in (R^\circ)^\Phi$ whose squared Hilbert--Schmidt norm is at most the right-hand side and such that $A = \prod_v A_v$ contains every $z$ with $z_v \in \mathcal{B}(\rho_v)$ and $\ell(\gamma_v t_v z_v) \le \rho_v$ for all $v$.
+
+Now suppose $\varphi(t z) \Pi_{\mathrm{cut}}(\gamma, t z) \neq 0$. Then $t_v z_v \in \mathcal{B}(\rho_v)$ (hence $z_v \in \mathcal{B}(\rho_v)$ since $t_v \in R^\circ$) and $\ell(\gamma_v t_v z_v) \le b^{6n+2} \le \rho_v$ (by support of $W_{v,\mathrm{cut}}$), so $z \in A$. Hence $\varphi \cdot \Pi_{\mathrm{cut}}(\gamma, \cdot)$ is supported in the compact set $t A$. By left invariance of Haar measure and of $\varphi$ under $t \in (R^\circ)^\Phi$,
+\begin{align*}
+\left\|\int_{G_1^\Phi} \varphi(z) \Pi_{\mathrm{cut}}(\gamma, z)\,dz\right\|_{\mathrm{HS}}
+&= \left\|\int_A \varphi(t z) \Pi_{\mathrm{cut}}(\gamma, t z)\,dz\right\|_{\mathrm{HS}} \\
+&\le \left\|\int_A \varphi(t z) \Pi_{\mathrm{full}}(\gamma, t z)\,dz\right\|_{\mathrm{HS}} \\
+&\qquad + \int_A |\varphi(t z)|\, \|\Pi_{\mathrm{full}}(\gamma, t z) - \Pi_{\mathrm{cut}}(\gamma, t z)\|_{\mathrm{HS}}\,dz,
+\end{align*}
+yielding the desired bound for $\Pi_{\mathrm{cut}}$. Finally, passing to the adjoint is a real-linear Hilbert--Schmidt isometry $T$ satisfying $\varphi(y) K_\sigma(\gamma, y) = T(\overline{\varphi(y)} \Pi_\sigma(\gamma^{-1}, y))$. Because $Z(\gamma_v^{-1}) = Z(\gamma_v)^*$ has the same discriminant $\mathfrak{g}(Z(\gamma_v^{-1})) = \mathfrak{g}(Z(\gamma_v))$, applying the $\Pi_{\mathrm{cut}}$ result to $(\gamma^{-1}, \gamma^{-1} y', \overline{\varphi})$ establishes the theorem.
+\end{proof}

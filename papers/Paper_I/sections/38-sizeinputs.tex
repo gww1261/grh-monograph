@@ -1,0 +1,252 @@
+\section{The size inputs (Z1)--(Z3)}\label{sec:sizeinputs}
+
+Throughout, $E=K(\zeta)$ (with $\zeta$ of order $q_1$) is the CM field of Section~\ref{sec:data}, $\Phi$ is its set of infinite places, $\Omega$ is the constant of
+Definition~\ref{def:amounts} ($\Omega=e^{\gamma-\mathrm{Re}L'/L(1,\chi_K)}\,2\pi/\mathrm{rd}_E$), and $\mathcal{N}_{W}$ is the squared norm for the positive definite
+integer Gram matrix of the Weyl module. For a vector $\xi$ and $\sigma\in\mathrm{Aut}(\C)$ we write $\|\sigma\xi\|=\sqrt{\mathcal{N}_{W}(\sigma\circ\xi)}$.
+
+\subsection{Short forms: proof of (Z2)}\label{subsec:Z2}
+
+\begin{lemma}\label{lem:short-sub}
+If $\varphi$ is $B$-short and $k$ is integral (in the standard level), then $\varphi-k\varphi$ is $4B$-short.
+\end{lemma}
+\begin{proof}
+Gauges are unchanged by right translation by integral points, and integral forms form a module. For norms, the parallelogram law gives
+$\|a-b\|^2\le2\|a\|^2+2\|b\|^2\le4B$ for $a=\sigma\varphi(g)$, $b=\sigma\varphi(gk)$.
+\end{proof}
+
+\begin{lemma}\label{lem:eval-vectors}
+Let $\mathrm{ev}(y)$ be the evaluation vector of the Weyl module at an array $y$ (the values of the basis products of minors, which are integer
+polynomials).
+\begin{enumerate}[label=(\alph*)]
+\item Let $Y_0,Y_\tau\in GL_n(E)$ with $g^{-1}Y_0$ and $(g^{e_\tau})^{-1}Y_\tau$ integral, and let the entries of $y\in\C_p$ be integral. Then the vector
+$g^{-1}\cdot\bigl(\prod_\tau\det Y_\tau\bigr)Y_0\cdot\mathrm{ev}(y)$, with $Y_0$ acting in weight $(\kappa,0)$ and $g^{-1}$ in weight $(\kappa,e)$, has integral
+coordinates.
+\item Let $Y_0,Y_\tau$ be complex with entries of modulus $\le R$, where $R\ge n$, and let $|y|\le1$ entrywise. Let
+$M\ge nf+\#\mathrm{boxes}(\kappa)$ and $R^{6M}\le B$. Then $\mathcal{N}_{W}\bigl((\prod_\tau\det Y_\tau)Y_0\cdot\mathrm{ev}(y)\bigr)\le B$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The product of the two actions is $\prod_\tau\det(g^{-1})^{e_\tau}\det Y_\tau$ times the Schur matrix of $g^{-1}Y_0$. The determinant factors are integral. A Schur matrix of an integral matrix is integral, and $\mathrm{ev}(y)$
+has integral coordinates.
+
+(b) Write $\mathrm{ev}(y)$ as the Schur matrix of the square part $Y_y$ of $y$ applied to the evaluation vector $u$ at a permutation array; $u$ has
+Gram norm $1$. The Schur bound gives numbers $\rho_{\tau i}\ge0$ with
+$\sum_i\rho_{\tau i}\le\sum_{a,b}|(Y_0Y_y)_{ab}|^2\le n^4R^2\le R^6$, and
+$\mathcal{N}_{W}(\mathrm{schur}(Y_0Y_y)u)\le\prod\rho_{\tau i}^{\lambda_{\tau i}}\le(R^6)^{\#\mathrm{boxes}}$. Hadamard's inequality gives
+$|\det Y_\tau|^2\le(R^6)^n$. Multiply.
+\end{proof}
+
+\begin{proposition}[(Z2)]\label{prop:Z2}
+Let the level $K$ be free, let $0\ne N_0\in\mathfrak d_E\cap\N$, $M\ge nf+\#\mathrm{boxes}(\kappa)$, and $B\ge C^{6M}$ with $C=6N_0(fn)^2$. Then the $B$-short
+forms span the forms of level $K$.
+\end{proposition}
+\begin{proof}
+At a free level every form is a sum of delta forms $\delta_c(v)$, one at each class $c$. It suffices to show that the
+$\delta_c(v)$ with $v$ in a spanning set are short. By the short basis theorem, there is $Y_g\in GL_n(E)$ with $g^{-1}Y_g$ integral and all
+conjugates of the entries bounded by $C$. Put
+\[ A=\Bigl(\prod_\tau\det Y_{c^{e_\tau}}\Bigr)\cdot Y_c\ \text{(in weight $(\kappa,0)$)},\qquad v_y=A\,\mathrm{ev}(y), \]
+for arrays $y$ whose entries are roots of unity. Every conjugate of $y$, complex or $p$-adic, has entries of modulus $1$, and $\sigma(v_y)$ is the vector
+formed with the conjugated data. By Lemma~\ref{lem:eval-vectors}, $v_y$ has gauge $\le1$ at $c$ at every $p$, and all conjugates have squared norm
+$\le B$. At a free level the stabiliser of the class is trivial, so $\delta_c(v_y)$ inherits these bounds. Roots of unity
+form an infinite set, so the vectors $\mathrm{ev}(y)$ span. Since $A$ is invertible, the $v_y$ span as well.
+\end{proof}
+
+\subsection{Galois conjugates of jets}\label{subsec:jet-conj}
+For $f$ in the space $\mathcal S(V)$ of the Weil representation of a standard space $V$ (all signs $+1$, point $1$), let $\mathrm{jet}_c(f)$ be the Taylor
+series at $0$ of $z\mapsto\theta_f(cz)$, in variables indexed by $\Phi\times n$. Let $\mathcal S^{\rm fin}(V)$ be the span of the finite
+Heisenberg translates of the vacuum. For $\sigma\in\mathrm{Gal}(\C/K)$, \emph{$f'$ is a conjugate of $f$ at scales $(c,c')$}
+ if $\sigma$ applied to the coefficients of $\mathrm{jet}_c(f)$ gives $\mathrm{jet}_{c'}(f')$, with the variables renamed by the permutation
+$\sigma$ induces on $\Phi$.
+
+\begin{lemma}[Conjugate translates]\label{lem:J0}
+There is a finite adele $b_\sigma$ of $E$ for each $\sigma\in\mathrm{Gal}(\C/K)$ with the following property. Every standard space $V$ has some
+$F\in\mathcal S^{\rm fin}(V)$ with $\theta(F)=1$ whose translates $\varrho(x)F$ span $\mathcal S^{\rm fin}(V)$. Moreover, for each $\sigma$ there are
+$F'\in\mathcal S^{\rm fin}(V)$ and $t$ with $|t|^2=1/\Omega$ such that $\varrho(b_\sigma x)F'$ is a conjugate of $\varrho(x)F$ at scales
+$(\lambda_{\mathrm{jet}},t)$ for all finite $x$.
+\end{lemma}
+\begin{proof}
+Take $F$ the theta product of the CM curve (Proposition~\ref{prop:vacuum-product}(b)). Its translates span, because a multiple of
+the vacuum is a combination of them.
+
+The main theorem of complex multiplication gives, for $\sigma$, a number $\Omega_\sigma$ and an adele $\beta_\sigma$ of $K$ with the following
+properties:
+\begin{itemize}
+\item the conjugate curve $C^\sigma$ has area $|\Omega_\sigma|^2\sqrt d/2$, and its lattice contains a multiple $\Omega_\sigma e$;
+\item for $x\in K$ and $x'\in K$ close to $\beta_\sigma x$, $\sigma$ maps the Taylor series of $\theta$ translated by $x\Omega_0$ to that of $\theta_{C^\sigma}$ translated
+by $x'\Omega_\sigma$.
+\end{itemize}
+Let $F'$ be the theta product for $C^\sigma$, $b_\sigma=\beta_\sigma$, and $t=\sigma(\Omega_{\mathrm{per}})\,\sqrt{2\pi/\sqrt d}/\Omega_\sigma$.
+Then $|t|^2=1/\Omega$ by the Chowla--Selberg normalisation.
+
+Both sides of the claim are locally constant in $x$, and the rational points are dense, so we may take $x=\gamma$ rational. Choose $x_0\in K$ so close
+to $\beta_\sigma$ that translating $F'$ by $b_\sigma\gamma$ or by $x_0\gamma$ is the same, and that each coordinate condition of the CM theorem holds. The jets of a theta product are determined by the Taylor series of its factors, and these correspond under
+$\sigma$ factor by factor.
+\end{proof}
+
+\begin{definition}
+A \emph{jet conjugation} for $\sigma$ is a $\sigma$-semilinear map $L$ on $\mathcal S(V)$ together with a scale $t$ and a finite adele $b$ such that:
+\begin{enumerate}[label=(\roman*)]
+\item $|t|^2=1/\Omega$;
+\item $L$ keeps $\mathcal S^{\rm fin}(V)$, with $L\varrho(x)f=\varrho(bx)Lf$ and $\sigma(\psi(z))=\psi(b\bar bz)$ for the self-dual character $\psi$;
+\item for $f\in\mathcal S^{\rm fin}$, $Lf$ is a conjugate of $f$ at scales $(\lambda_{\mathrm{jet}},t)$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}\label{thm:jet-conj}
+Jet conjugations exist. Each is injective on $\mathcal S^{\rm fin}$, satisfies $\sigma(f(x))=Lf(bx)$ at finite vectors, and sends the vacuum to
+$c\,\omega(u)\mathrm{vac}$ for some $c\ne0$ and some finite adele $u$ with $u\bar u=1$.
+\end{theorem}
+\begin{proof}
+Take $F,F',t,b$ from Lemma~\ref{lem:J0}. On $\mathcal S^{\rm fin}(V)$ both $f\mapsto\sigma(\mathrm{jet}_{\lambda_{\mathrm{jet}}}f)$ and $\mathrm{jet}_t$ are injective, since a vector of
+$\mathcal S^{\rm fin}(V)$ is determined by its jets at any nonzero scale. Since the $\varrho(x)F$ span $\mathcal S^{\rm fin}(V)$ and Lemma~\ref{lem:J0} identifies $\sigma(\mathrm{jet}_{\lambda_{\mathrm{jet}}}\varrho(x)F)$ with $\mathrm{jet}_t(\varrho(bx)F')$, the map
+$L=(\mathrm{jet}_t|_{\mathcal S^{\rm fin}(V)})^{-1}\circ\sigma\circ\mathrm{jet}_{\lambda_{\mathrm{jet}}}$ is well-defined on $\mathcal S^{\rm fin}(V)$ and sends $\varrho(x)F$ to $\varrho(bx)F'$; extend $L$ $\sigma$-semilinearly by $0$ on a $\C$-linear complement of $\mathcal S^{\rm fin}(V)$ in $\mathcal S(V)$. Then (ii) and (iii) hold on translates of $F$, hence on $\mathcal S^{\rm fin}(V)$. The
+law for $\psi$ follows from rank one: compare the jets of $\varrho(x)F_1$ and $\varrho(bx)F_1'$ for the standard space of rank one.
+
+Injectivity on $\mathcal S^{\rm fin}(V)$ follows from (iii). For finite vectors, the values are the constant terms of the jets of $\varrho(x)f$ and of
+$L\varrho(x)f=\varrho(bx)Lf$. For the vacuum, $\sigma(\psi(z))=\psi(b\bar bz)$ forces $b\bar b\in\hat\Z^\times$, and since $b\in\mathbb A_{K,f}^\times$ (Lemma~\ref{lem:J0}), we may factor $b=uk$ with $u\in\mathbb A_{K,f}^\times$, $u\bar u=1$, and $k\in\hat{\mathcal O}_K^\times$. By (ii), $L\,\mathrm{vac}\in\mathcal S^{\rm fin}(V)$ is fixed by $\varrho(b L_{\rm std})=\varrho(u L_{\rm std})$; by Stone--von Neumann uniqueness on the irreducible Heisenberg module $\mathcal S^{\rm fin}(V)=\C\,\mathrm{vac}_\infty\otimes\mathcal S(V_{\rm fin})$, $L\,\mathrm{vac}=c\,\omega(u)\mathrm{vac}$ for some $c\in\C$. Since $\mathrm{vac}\ne0$ and $L$ is injective on $\mathcal S^{\rm fin}(V)$, $c\ne0$.
+\end{proof}
+
+\subsection{Bounds for the moved vacuum}\label{subsec:vac-bounds}
+\begin{proposition}\label{prop:omega-vac}
+In a definite space of rank $n$, $|\omega(g)\mathrm{vac}(y)|\le\exp\bigl((2d+6)(q_1n+1)^2\bigr)$ for all $g$ and all $y$.
+\end{proposition}
+\begin{proof}
+Let $W$ be the space moved by $g$. The value is $\theta(f)$ for $f=\varrho(y)\omega(g)\mathrm{vac}$, and
+$|\theta f|^2=\sum_{\gamma\in E^n}\langle f,\varrho(\gamma)f\rangle$. The terms have the moduli of the vacuum function at
+$v_{\mathrm{pt},W}(\gamma)$, which vanish unless $\gamma$ lies in the lattice $\mathrm{supp}$ where the finite coordinates are integral after division by
+$\alpha$.
+\begin{itemize}
+\item On $\mathrm{supp}$ the vacuum function is at most $\exp(-\pi\|\gamma\|^2/\sqrt d)$, where $\|\gamma\|$ is the length of the archimedean coordinates.
+\item For $\gamma\in\mathrm{supp}$, $\|\gamma\|^2$ is the trace to $K$ of a value of the hermitian form lying in the inverse different of $E/K$. So it is
+an integer. Hence distinct points have distance $\ge1$.
+\end{itemize}
+With $D=\dim+1$, where $\dim=2nf\le2q_1n$ is the real dimension, the bound
+$\exp(-\pi u^2/\sqrt d)\le\exp(\sqrt dD^2)e^{-Du}$ and the packing bound give
+$|\theta f|^2\le e^{\sqrt dD^2}\,3^{\dim}e^{\dim}$. Compare exponents.
+\end{proof}
+
+\begin{proposition}\label{prop:L-vac}
+For a jet conjugation $L$ and finite $x,g$, every value of $L\varrho(x)\omega(g)\theta^\circ$ has modulus at most $\exp(c_P(q_1n+1)^2)$, where
+$\theta^\circ$ is the integral vacuum and $c_P$ depends only on the parameters.
+\end{proposition}
+\begin{proof}
+By Theorem~\ref{thm:jet-conj}, $L\theta^\circ=a\,\omega(u)\mathrm{vac}$, where $a$ is $\sigma(\lambda_{\mathrm{vac}}^n)c$. Its values at finite points are conjugates of
+values of $\theta^\circ$, which are at most $\exp(Cq_1^2)^n$ (Section~\ref{sec:standard}). The squared norm $|a|^2$ is the inner
+product of $L\theta^\circ$ with itself, and this is bounded by its values at finite points. So $|a|\le\exp(Cq_1^2)^n$.
+
+Next, $L$ moves past $\varrho(x)$ (scaling $x$ by $b$) and past $\omega(g)$ up to the multiplier ratio $\sigma(\Delta_g)/\Delta_g$, which has modulus $1$. So the value is $a$ times a value of a moved unit vacuum, times a phase. Proposition~\ref{prop:omega-vac} bounds the latter.
+Finally $nq_1^2\le(q_1n+1)^2$.
+\end{proof}
+
+\subsection{Jets as Gaussian integrals}\label{subsec:gauss-jets}
+Let $\mathrm{jet}(Q,F)$ be $Q(\partial)F$ at $0$ for a polynomial $Q$. Let $\nu$ be Lebesgue measure on $\C^\iota$ divided by $\pi^{\#\iota}$, so that $\int e^{-|y|^2/a}\,d\nu=a^{\#\iota}$.
+
+\begin{definition}
+$Q$ has \emph{conjugate growth} $(T,L,w,A)$ under $\sigma$ if $|\sigma Q(z)|\le A\,e^{w+LR}$ whenever $\sum|\sigma z_i|^2\le T(2L+2)R$.
+\end{definition}
+
+\begin{lemma}\label{lem:cauchy}
+(a) If $F'$ is a conjugate of $F$ at scales $(\lambda_{\mathrm{jet}},t)$, then
+\[ \sigma\,\mathrm{jet}\bigl(Q,\mathrm{jet}_{\lambda_{\mathrm{jet}}}F\bigr)=\int Q^\sigma(t\bar y)\,e^{-|y|^2/2}\,F'(v_{\infty}\,y)\,d\nu(y), \]
+where $Q^\sigma$ has conjugated coefficients and permuted places.
+(b) Let $Q$ have conjugate growth $(T,L,w,A)$ under $\sigma$, where $|\sigma c|^2/\Omega\le T$. Then for $f=\varrho(x)\omega(g)\theta^\circ$,
+\[ \bigl|\sigma\,\mathrm{jet}\bigl(Q,\mathrm{jet}_{c\cdot\lambda_{\mathrm{jet}}}f\bigr)\bigr|\le e^{c_P(q_1nn'+1)^2+w}\,(2L+2)^{f\,nn'}\,A. \]
+\end{lemma}
+\begin{proof}
+(a) The jet is $\theta$ of an integrated Fock vector, and $\theta_{v\otimes f}=\int v(y)f(v_{\infty}\,y)\,dy$. The integrands
+agree monomial by monomial.
+
+(b) Apply (a) to $Q(c\,\cdot)$ and a jet conjugation $L$. Put $z=c\cdot\sigma^{-1}(t\bar y)$ up to the permutation, so that
+$\sum|\sigma z_i|^2=|\sigma c|^2|t|^2|y|^2\le T|y|^2$. With $R=|y|^2/(2L+2)$, the integrand is at most
+\[ A\,e^{w+LR}\cdot e^{-|y|^2/2}\cdot e^{c_P(\cdots)^2}=A\,e^{c_P(\cdots)^2+w}\,e^{-|y|^2/(2L+2)}, \]
+by Proposition~\ref{prop:L-vac}. Integrate against $\nu$.
+\end{proof}
+
+\begin{proposition}\label{prop:jet-comb}
+Let $f=\sum_xr_x\,\mathrm{Heis}(x)\theta^\circ$ with $\sum_x|\tau(r_x)|\le B$ for all $\tau\in\mathrm{Aut}(\C)$ (a \emph{vacuum combination}; admissible combinations
+are such). Move $f$ by finite points $g,h$ of the dual pair, twisted by automorphic characters.
+Under the hypotheses of Lemma~\ref{lem:cauchy}(b), the $\sigma$-conjugate of the jet along $Q$ is at most $B_{\mathrm{jet}}(B,L,w)\cdot A$, where
+$B_{\mathrm{jet}}=B\,e^{c_P(q_1nn'+1)^2+w}(2L+2)^{fnn'}$.
+\end{proposition}
+\begin{proof}
+Replace $\sigma$ by an automorphism over $K$ with the same absolute values. The pair Weil operator is a character value
+times $\omega$ at a finite point $k$, and $\omega(k)$ moves past the Heisenberg operator up to a root of unity. These scalars have conjugates of modulus
+$1$. Bound each term by Lemma~\ref{lem:cauchy}(b) and sum.
+\end{proof}
+
+\begin{lemma}\label{lem:prod-pow}
+Let $L>0$ and $\rho_{\tau i}\ge0$ with $\sum\rho_{\tau i}\le e^u(2L+2)R$. Then for exponents $l_{\tau i}\in\N$,
+\[ \textstyle\sqrt{\prod\rho_{\tau i}^{l_{\tau i}}}\le\exp\bigl(\tfrac12\sum(l/L+\log l!+lu)+LR\bigr). \]
+\end{lemma}
+\begin{proof}
+For $v=u+1/L$ we have $\rho^l\le l!\,e^{lv+\rho e^{-v}}$, from $x^l/l!\le e^x$ with $x=\rho e^{-v}$. Moreover
+$\sum\rho e^{-v}\le(2L+2)R/(1+1/L)=2LR$, since $e^{1/L}\ge1+1/L$. Take square roots.
+\end{proof}
+
+\begin{theorem}[Size of Schur jets]\label{thm:schur-jets}
+Let $\kappa$ be a lift weight ($\#n<\#n'$, no column of height strictly between the ranks), let $f$ be a vacuum combination of size $B$ moved by
+$g,h$, and let $F=\mathrm{jet}_{c\cdot\lambda_{\mathrm{jet}}}(\cdots)$. Then for every integer $L\ge1$ and every $\xi$,
+\begin{align*}
+\|\sigma({\mathcal{J}_{\mathrm{Sch}}}_\kappa(F)\xi)\|&\le B_{\mathrm{jet}}(B,L,w)\,\|\sigma\xi\|,\\
+w&=\tfrac12\sum_{\tau,i<\#n}\bigl(l_{\tau i}/L+\log l_{\tau i}!+l_{\tau i}\log(|\sigma c|^2/\Omega)\bigr),
+\end{align*}
+where $l_{\tau i}$ are the row lengths of the diagram.
+\end{theorem}
+\begin{proof}
+By duality for the Gram norm, it suffices to bound $|\sigma(y\cdot\mathcal{J}_{\mathrm{Sch}}\,\xi)|$ for covectors $y$ of dual
+norm $\le1$. This is the jet along the matrix coefficient $Q(z)=y\cdot\mathrm{schur}_\kappa(z)\xi$. For the growth of
+$Q$: by the Schur bound, $\|\mathrm{schur}(\sigma z)\eta\|^2\le\prod\rho^l\|\eta\|^2$ with $\sum\rho\le\sum|\sigma z_i|^2$. So Lemma~\ref{lem:prod-pow} with
+$e^u=|\sigma c|^2/\Omega$ shows that $Q$ has conjugate growth $(e^u,L,w,\|\sigma\xi\|)$. Apply Proposition~\ref{prop:jet-comb}.
+\end{proof}
+
+\subsection{One kernel: proof of (Z1)}\label{subsec:Z1}
+For each lift $j<m$, let ${S_{\mathrm{row}}}_j=\sum_{\tau\in\Phi}\sum_{i<n_j}s_\infty(l_{\tau i})$ be the sum of $s_\infty$ over the row lengths $l_{\tau i}$ of the diagram $\kappa^{(j)}$ of the $j$-th lift.
+\begin{proposition}[(Z1)]\label{prop:Z1}
+For $j<m$, a translation $t$, finite points $g,g'$ and $\sigma\in\mathrm{Aut}(\C)$, the jet map of $\omega(g,g')\,\Phi_{\mathrm{tr}}(t,j)$ satisfies
+$\|\sigma(\mathcal{J}\,\xi)\|\le\exp(x^{50}+\frac12{S_{\mathrm{row}}}_j)\,\|\sigma\xi\|$.
+\end{proposition}
+\begin{proof}
+The datum is a single Heisenberg translate of the integral vacuum, a vacuum combination with $B=1$. The
+jets are taken at scale $\pi_M\cdot\lambda_{\mathrm{jet}}$, and $|\sigma\pi_M|^2=M$. Apply
+Theorem~\ref{thm:schur-jets} with $L=a+1$. Since $\log l!+l\log(M/\Omega)=s_\infty(l)$, the exponent is
+\[ \underbrace{c_P(q_1\,n_{j+1}n_j+1)^2}_{\rm const}+\underbrace{fn_{j+1}n_j\log(2a+4)}_{\rm count}+\tfrac12\Bigl(\sum_{\tau,i}\frac{l_{\tau i}}{a+1}+{S_{\mathrm{row}}}_j\Bigr). \]
+Each row has length $l_{\tau i}\le2a$, so $\sum_{\tau,i}l_{\tau i}/(a+1)\le2fn_j$. The size relations of the data give $\mathrm{const}+\mathrm{count}+fn_j\le x^{50}$.
+\end{proof}
+
+\subsection{The restriction: proof of (Z3)}\label{subsec:Z3}
+The restriction $\mathrm{res}_Y$ sends a form $\varphi$ on $X_m$ to the form $h\mapsto c\cdot\mathrm{br}\,\varphi(\mathrm{diag}(h,1))$ on $Y_m$. Here
+$c=\prod_\tau\tau(\bar\pi_N)^{-n_\tau}$ and $n_\tau$ is the sum of the entries of the weight on $X_m$ at $\tau$ less that on $Y_m$. The
+matrix $\mathrm{br}$ is an integer branching matrix: it is equivariant for $\mathrm{diag}(g,z)$ up to $\prod z_\tau^{n_\tau}$, and its squared operator norm is
+at most $e^{x^{70}}$. The norm bound comes from the integral branching matrices of the interlacing weights
+(\cite[Ch.~6]{FH} and the Gelfand--Tsetlin branching rule), with the boxes counted by $l=fn_m^2\Delta$ and $((l^l)^3)^2\le e^{x^{70}}$.
+
+\begin{proposition}[(Z3)]\label{prop:Z3}
+$\mathcal{N}_{W}(\sigma\,\mathrm{res}_Y\varphi(h))\le\exp\bigl(x^{70}-\sum_\tau n_\tau\log N\bigr)\,\mathcal{N}_{W}(\sigma\varphi(\mathrm{diag}(h,1)))$, and
+$\sum_\tau n_\tau=\#\Phi_a\,a-fm\Delta/2$.
+\end{proposition}
+\begin{proof}
+Since $\pi_N\bar\pi_N=N$ and the embeddings commute with conjugation, $|\sigma\tau(\bar\pi_N)|^2=N$, so $|\sigma c|^2=N^{-\sum n_\tau}$. The matrix $\mathrm{br}$
+has integer entries, so it commutes with $\sigma$, and it multiplies $\mathcal{N}_{W}$ by at most $e^{x^{70}}$. For the sum: $n_\tau$ is the first
+row excess at $\tau$ less $m\Delta/2$. The first row excess is $a$ at the $a$-places and $0$ elsewhere.
+\end{proof}
+Thus the restriction saves $(\#\Phi_aa-fm\Delta/2)\log N$. The correction $fm\Delta\log N/2$ and $x^{70}$ are absorbed into $\frac12faL^3$ by Proposition~\ref{prop:scale-ledger}.
+
+\subsection{The row sizes}\label{subsec:rowsizes}
+Put $S_{\mathrm{ch}}=m\bigl(\#\Phi_a\,s_\infty(a)+k\sum_{\tau\in\Phi} s_\infty(\kappa(\tau))\bigr)$. We record the following row-size bound.
+\begin{lemma}\label{lem:rowsize}
+$\sum_{j<m}{S_{\mathrm{row}}}_j\le S_{\mathrm{ch}}+\frac12faL^3$.
+\end{lemma}
+\begin{proof}
+For row $i$ of lift $j$ at $\tau$, define:
+\begin{itemize}
+\item the \emph{main length}: $a$ or $0$ for $i=0$ (as $\tau$ is an $a$-place or not), $\kappa(\tau)$ for $0<i<k$, and $0$ otherwise;
+\item the \emph{slack}: the number of boxes by which the row may exceed its main length.
+\end{itemize}
+The row length is at most main length plus slack, and main length plus slack is at most $2a$, because $b+a/x_1+r^{16}\le a$. Hence, as
+$s_\infty(l+1)-s_\infty(l)=\log(l+1)+\log(M/\Omega)\le\log(2a+1)+\log(M/\Omega)\le25\log b$,
+\[ s_\infty(\text{row length})\le s_\infty(\text{main length})+25\log b\cdot\text{slack}. \]
+Summed over the $n_j$ rows at $\tau$, the main lengths give $s_\infty(a\,\mathbf{1}_{\tau\in\Phi_a})+(k-1)s_\infty(\kappa(\tau))$. The slacks give
+$b+a/x_1+n_j\,r^{16}$. Summing over $\tau$ (with $\sum_\tau s_\infty(a\,\mathbf{1}_{\tau\in\Phi_a})=\#\Phi_as_\infty(a)$)
+and over $j<m$, and bounding $k-1$ by $k$ (as $s_\infty(\kappa)\ge0$), gives $S_{\mathrm{ch}}$ plus
+$mf\cdot25\log b\,(b+a/x_1+n_mr^{16})\le\frac12faL^3$, by the size relations.
+\end{proof}

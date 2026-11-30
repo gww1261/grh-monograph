@@ -1,0 +1,50 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{enumitem}[2026/11/29 Local lightweight enumitem shim]
+\RequirePackage{keyval}
+
+\let\enit@orig@enumerate\enumerate
+\let\enit@orig@endenumerate\endenumerate
+\let\enit@orig@itemize\itemize
+\let\enit@orig@enditemize\enditemize
+
+\def\enit@label@spec{}
+\def\enit@has@label{0}
+
+\define@key{enit}{label}{\def\enit@label@spec{#1}\def\enit@has@label{1}}
+\define@key{enit}{leftmargin}{}
+\define@key{enit}{itemsep}{}
+\define@key{enit}{topsep}{}
+\define@key{enit}{parsep}{}
+\define@key{enit}{nosep}{}
+\define@key{enit}{ref}{}
+
+\renewenvironment{enumerate}[1][]{%
+  \def\enit@has@label{0}%
+  \def\enit@label@spec{}%
+  \if\relax\detokenize{#1}\relax\else
+    \setkeys{enit}{#1}%
+  \fi
+  \enit@orig@enumerate
+  \ifnum\enit@has@label=1\relax
+    \begingroup
+    \edef\@tempa{\@enumctr}%
+    \def\alph##1{\expandafter\noexpand\expandafter\alph\expandafter{\@tempa}}%
+    \def\Alph##1{\expandafter\noexpand\expandafter\Alph\expandafter{\@tempa}}%
+    \def\roman##1{\expandafter\noexpand\expandafter\roman\expandafter{\@tempa}}%
+    \def\Roman##1{\expandafter\noexpand\expandafter\Roman\expandafter{\@tempa}}%
+    \def\arabic##1{\expandafter\noexpand\expandafter\arabic\expandafter{\@tempa}}%
+    \protected@xdef\enit@resolved@label{\enit@label@spec}%
+    \endgroup
+    \expandafter\def\csname label\@enumctr\endcsname{\enit@resolved@label}%
+    \expandafter\def\csname the\@enumctr\endcsname{\enit@resolved@label}%
+  \fi
+}{%
+  \enit@orig@endenumerate
+}
+
+\renewenvironment{itemize}[1][]{%
+  \enit@orig@itemize
+}{%
+  \enit@orig@enditemize
+}
+\endinput

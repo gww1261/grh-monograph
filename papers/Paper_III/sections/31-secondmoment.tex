@@ -1,0 +1,526 @@
+\section{The second moment over the whole group}\label{sec:secondmoment}
+
+In this section we establish the global second-moment estimates for the translated Poincar\'e operators $P_s = P^* \rho(s) P$ over the finite residue group $\bar{G} = \bar{G}_0 \times \bar{G}_1$. Throughout, let $S$ be admissible filling data of shape $(\varrho, k)$ over a CM field $E$ containing a primitive $5040$-th root of unity (and carrying Weil data where needed), with large parameter $b \ge 1000$, $n = \varrho + 1$, rank $r = 2\varrho + k + 1$, level primes $p_0, p_1$, $M = p_0 p_1$, and chosen places $\mathcal{W}_i$ ($i \in \{0,1\}$) of cardinality $f = [E^+:\Q]$ above $p_i$. Let $V$ be a finite-dimensional complex Hilbert space, $\rho : \bar{G} \to \mathrm{End}_{\C}(V)$ a representation (unitary where indicated), and $P : \C^{\mathcal{C} \times \mathcal{I}} \to V$ a linear map from the source Hilbert space of dimension $D_X = (\#\mathcal{C})(\#\mathcal{I})$. All operator norms $\|A\|$ are Hilbert--Schmidt norms.
+
+\subsection{Amplitude blocks and second moments}
+
+For classes $c, c' \in \mathcal{C}$ and $s \in \bar{G}$, let $\mathcal{T}(c, s, c') \subset G(E)$ denote the set of rational elements $\gamma$ such that $h_c^{-1} \gamma h_{c'}$ lies in the lattice stabilizer $K$ and reduces to $s$ modulo the chosen places $\mathcal{W}_0 \cup \mathcal{W}_1$. For any subset $T \subset G(E)$, let
+\[
+A_T(c, s, c') = \sum_{\gamma \in T \cap \mathcal{T}(c, s, c')} A_\gamma \in \mathrm{Mat}_{\mathcal{I} \times \mathcal{I}}(\C)
+\]
+be the amplitude sum of the uncut archimedean Bessel function $W$ over $T \cap \mathcal{T}(c, s, c')$ (Definition~\ref{def:filling-data} of Section~\ref{sec:unfolding-inputs}). We write $A(c, s, c') = A_{G(E)}(c, s, c')$ for the sum over all rational terms, $A_{R_0}(c, s, c')$ for the sum over the rational Bessel subgroup $R_0$, and $A'(c, s, c') = A_{G(E) \setminus R_0}(c, s, c')$ for the sum over terms off $R_0$.
+
+\begin{definition}[Amplitude blocks and second moment]\label{def:amplitude-blocks}
+We say that $(P, \rho)$ \emph{has amplitude blocks} if for every $s \in \bar{G}$ and all basis vectors $e_{(c,i)}, e_{(c',j)}$ of $\C^{\mathcal{C} \times \mathcal{I}}$,
+\begin{equation}\label{eq:amplitude-blocks}
+\bigl\langle \rho(s) P e_{(c',j)},\, P e_{(c,i)} \bigr\rangle
+= \frac{1}{\nu}\, A(c, s, c')_{i,j},
+\end{equation}
+where $\nu > 0$ is the unipotent covolume. For any family of matrix blocks $B(c, s, c') \in \mathrm{Mat}_{\mathcal{I} \times \mathcal{I}}(\C)$ and any subset $\Omega \subset \bar{G}$, we define its \emph{second moment over $\Omega$} by
+\[
+\mathcal{M}_2(B; \Omega) = \sum_{c, c' \in \mathcal{C}} \sum_{s \in \Omega} \frac{\|B(c, s, c')\|_{\mathrm{HS}}^2}{\nu^2}.
+\]
+\end{definition}
+
+Note that in our convention $\langle \cdot, \cdot \rangle$ is conjugate-linear in the first argument and linear in the second (or equivalently, the $(x,y)$ matrix entry of $P_s = P^* \rho(s) P$ is $\langle e_x, P_s e_y\rangle = \overline{\langle \rho(s) P e_y, P e_x\rangle}$, whose modulus equals $|\langle \rho(s) P e_y, P e_x\rangle|$).
+
+\begin{lemma}[Scaling and second-moment identities]\label{lem:blocks-basic}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+\item If $\lambda > 0$ and $\langle \rho(s) P e_{(c',j)}, P e_{(c,i)}\rangle = \lambda\, A(c,s,c')_{i,j}$ for all $s, c, c', i, j$, then the rescaled map $(\lambda\nu)^{-1/2} P$ has amplitude blocks.
+\item If $(P, \rho)$ has amplitude blocks, then for every $s \in \bar{G}$,
+\[
+\|P_s\|^2 = \mathcal{M}_2(A; \{s\}) = \frac{1}{\nu^2} \sum_{c, c' \in \mathcal{C}} \|A(c, s, c')\|_{\mathrm{HS}}^2,
+\]
+and for any subset $\Omega \subset \bar{G}$, $\mathcal{M}_2(B; \Omega) = \sum_{s \in \Omega} \mathcal{M}_2(B; \{s\})$.
+\item If $\Omega \subset \bar{G}$ is disjoint from $\bar{R}_0$, then $\mathcal{M}_2(A; \Omega) = \mathcal{M}_2(A'; \Omega)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Since $(\lambda\nu)^{-1/2}$ is real and positive, replacing $P$ by $(\lambda\nu)^{-1/2} P$ multiplies the inner product $\langle \rho(s) P e_{(c',j)}, P e_{(c,i)}\rangle$ by $(\lambda\nu)^{-1}$, turning the factor $\lambda$ into $\lambda (\lambda\nu)^{-1} = \nu^{-1}$.
+
+(ii) By Definition~\ref{def:amplitude-blocks} and the definition of the adjoint,
+\[
+\bigl\langle P_s e_{(c',j)},\, e_{(c,i)} \bigr\rangle
+= \bigl\langle \rho(s) P e_{(c',j)},\, P e_{(c,i)} \bigr\rangle
+= \frac{1}{\nu}\, A(c, s, c')_{i,j}.
+\]
+Summing the squared moduli over all $(c,i)$ and $(c',j)$ in the standard orthonormal basis of $\C^{\mathcal{C} \times \mathcal{I}}$ yields
+\[
+\|P_s\|^2 = \sum_{c,c' \in \mathcal{C}} \sum_{i,j \in \mathcal{I}} \left|\frac{A(c,s,c')_{i,j}}{\nu}\right|^2
+= \frac{1}{\nu^2} \sum_{c,c' \in \mathcal{C}} \|A(c,s,c')\|_{\mathrm{HS}}^2
+= \mathcal{M}_2(A; \{s\}).
+\]
+The additivity $\mathcal{M}_2(B; \Omega) = \sum_{s \in \Omega} \mathcal{M}_2(B; \{s\})$ follows immediately by interchanging the finite sums over $c, c'$ and $s \in \Omega$.
+
+(iii) For every $c, c'$ and $s$, the partition $G(E) = (G(E) \setminus R_0) \sqcup R_0$ gives $A(c,s,c') = A'(c,s,c') + A_{R_0}(c,s,c')$. Whenever $s \notin \bar{R}_0$, no element of $R_0$ has reduction $s$, so $R_0 \cap \mathcal{T}(c,s,c') = \emptyset$ and $A_{R_0}(c,s,c') = 0$. Hence $A(c,s,c') = A'(c,s,c')$ for every $s \in \Omega$, and the two second moments coincide.
+\end{proof}
+
+\subsection{The Bessel translation representation and equivariance}
+
+For each $s \in \bar{G}$, define the linear operator $r_\psi(s) \in \mathrm{End}_{\C}(\C^{\mathcal{C} \times \mathcal{I}})$ by its matrix entries in the standard orthonormal basis:
+\begin{equation}\label{eq:rpsi-def}
+\bigl(r_\psi(s) \varphi\bigr)(c, i)
+= \sum_{c' \in \mathcal{C}} \sum_{j \in \mathcal{I}}
+\frac{\overline{A_{R_0}(c, s, c')_{i,j}}}{\nu}\, \varphi(c', j).
+\end{equation}
+Thus the $(c,c')$-block of $r_\psi(s)$ is $\nu^{-1} \overline{A_{R_0}(c, s, c')}$, the complex conjugate of the normalized amplitude sum over the rational Bessel subgroup $R_0$.
+
+\begin{lemma}[Properties of the Bessel translation representation]\label{lem:rpsi}
+Assume $(P, \rho)$ has amplitude blocks.
+\begin{enumerate}[label=(\roman*)]
+\item For $s \notin \bar{R}_0$, we have $r_\psi(s) = 0$. If $\gamma \in R_0 \cap \mathcal{T}(c, s, c')$ and $M \in \mathrm{Mat}_{\mathcal{I} \times \mathcal{I}}(\C)$ satisfies $W(\gamma y) = M W(y)$ for all archimedean points $y$, then
+\[
+\bigl(r_\psi(s)\varphi\bigr)(c, i) = \sum_{j \in \mathcal{I}} \overline{M_{i,j}}\, \varphi(c', j).
+\]
+\item The restriction of $r_\psi$ to $\bar{R}_0$ is a unitary representation of $\bar{R}_0$ on $\C^{\mathcal{C} \times \mathcal{I}}$: $r_\psi(1) = 1$, $r_\psi(st) = r_\psi(s) r_\psi(t)$ for $s, t \in \bar{R}_0$, $r_\psi(ts) = r_\psi(t) r_\psi(s)$ for $t \in \bar{R}_0$ and all $s \in \bar{G}$, and $r_\psi(s)^* = r_\psi(s^{-1})$ for all $s \in \bar{G}$. In particular, $\|r_\psi(t) A\| = \|A\|$ for every $t \in \bar{R}_0$ and every endomorphism $A$ of $\C^{\mathcal{C} \times \mathcal{I}}$.
+\item The trace of $r_\psi(s)$ is given by
+\[
+\mathrm{tr}\bigl(r_\psi(s)\bigr) = \frac{1}{\nu} \sum_{c \in \mathcal{C}} \sum_{i \in \mathcal{I}} A_{R_0}(c, s^{-1}, c)_{i,i}.
+\]
+\item For every $s \in \bar{G}$ and $t \in \bar{R}_0$, we have $P_{st} = P_s r_\psi(t)$. If moreover $\rho$ is unitary, then $\rho(t) P = P r_\psi(t)$ and $P_{ts} = r_\psi(t) P_s$ for all $t \in \bar{R}_0$ and $s \in \bar{G}$.
+\item For every $s \in \bar{G}$,
+\[
+\|P_s - r_\psi(s)\|^2 = \mathcal{M}_2(A'; \{s\}) = \frac{1}{\nu^2} \sum_{c, c' \in \mathcal{C}} \|A'(c, s, c')\|_{\mathrm{HS}}^2.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) If $s \notin \bar{R}_0$, then $A_{R_0}(c, s, c') = 0$ for all $c, c'$, so $r_\psi(s) = 0$ by~\eqref{eq:rpsi-def}. Now suppose $\gamma \in R_0 \cap \mathcal{T}(c, s, c')$ with $W(\gamma y) = M W(y)$. By the equivariance of the Bessel amplitude sum over $R_0$ (Proposition~\ref{prop:cutoff-change-and-identity} of Section~\ref{sec:unfolding-inputs}), for a fixed $c$ and $s$ there is a unique class $c'$ supporting a term of $R_0$ over $(c, s, c')$, and $A_{R_0}(c, s, c'')_{i,j} = \nu M_{i,j}$ if $c'' = c'$ and $0$ otherwise. Substituting this into~\eqref{eq:rpsi-def} cancels $\nu$ and gives $(r_\psi(s)\varphi)(c,i) = \sum_{j} \overline{M_{i,j}}\, \varphi(c',j)$.
+
+(ii) At $s = 1$, for every class $c$ we have $1 \in R_0 \cap \mathcal{T}(c, 1, c)$ with $M = I$, so part~(i) gives $(r_\psi(1)\varphi)(c,i) = \varphi(c,i)$, i.e.\ $r_\psi(1) = 1$. Next let $s, t \in \bar{R}_0$ and fix $c \in \mathcal{C}$. There exist $c' \in \mathcal{C}$, $\gamma \in R_0 \cap \mathcal{T}(c, s, c')$, and a unitary matrix $M$ with $W(\gamma y) = M W(y)$, and similarly $c'' \in \mathcal{C}$, $\delta \in R_0 \cap \mathcal{T}(c', t, c'')$, and a unitary matrix $N$ with $W(\delta y) = N W(y)$. Then $\gamma\delta \in R_0 \cap \mathcal{T}(c, st, c'')$ and $W(\gamma\delta y) = M W(\delta y) = (MN) W(y)$. Applying part~(i) to $\gamma\delta$, $\gamma$, and $\delta$ yields
+\begin{align*}
+\bigl(r_\psi(st)\varphi\bigr)(c,i)
+&= \sum_{k \in \mathcal{I}} \overline{(MN)_{i,k}}\, \varphi(c'',k)
+= \sum_{k \in \mathcal{I}} \sum_{j \in \mathcal{I}} \overline{M_{i,j}}\, \overline{N_{j,k}}\, \varphi(c'',k) \\
+&= \sum_{j \in \mathcal{I}} \overline{M_{i,j}}\, \bigl(r_\psi(t)\varphi\bigr)(c',j)
+= \bigl(r_\psi(s) r_\psi(t)\varphi\bigr)(c,i).
+\end{align*}
+Thus $r_\psi(st) = r_\psi(s) r_\psi(t)$ for $s, t \in \bar{R}_0$. For $t \in \bar{R}_0$ and $s \notin \bar{R}_0$, we also have $ts \notin \bar{R}_0$, so both $r_\psi(ts)$ and $r_\psi(t) r_\psi(s)$ vanish by part~(i); hence $r_\psi(ts) = r_\psi(t) r_\psi(s)$ for all $s \in \bar{G}$.
+
+For the adjoint, the $(c,i; c',j)$ entry of $r_\psi(s)^*$ is the conjugate of the $(c',j; c,i)$ entry of $r_\psi(s)$, which is $\nu^{-1} A_{R_0}(c', s, c)_{j,i}$. By the inversion symmetry of amplitude sums over $R_0$, $A_{R_0}(c', s, c)_{j,i} = \overline{A_{R_0}(c, s^{-1}, c')_{i,j}}$, which is $\nu$ times the $(c,i; c',j)$ entry of $r_\psi(s^{-1})$. Hence $r_\psi(s)^* = r_\psi(s^{-1})$. In particular, for $t \in \bar{R}_0$, $r_\psi(t)^* r_\psi(t) = r_\psi(t^{-1} t) = r_\psi(1) = 1$, so $r_\psi(t)$ is unitary and $\|r_\psi(t) A\| = \|A\|$ for every endomorphism $A$.
+
+(iii) By the definition of the trace in the standard orthonormal basis and the inversion symmetry $A_{R_0}(c, s, c)_{i,i} = \overline{A_{R_0}(c, s^{-1}, c)_{i,i}}$,
+\[
+\mathrm{tr}\bigl(r_\psi(s)\bigr)
+= \sum_{c \in \mathcal{C}} \sum_{i \in \mathcal{I}} \frac{\overline{A_{R_0}(c, s, c)_{i,i}}}{\nu}
+= \frac{1}{\nu} \sum_{c \in \mathcal{C}} \sum_{i \in \mathcal{I}} A_{R_0}(c, s^{-1}, c)_{i,i}.
+\]
+
+(iv) Fix $s \in \bar{G}$, $t \in \bar{R}_0$, and a basis vector $e_{(d,j)}$. Choose $d' \in \mathcal{C}$, $\delta \in R_0 \cap \mathcal{T}(d, t^{-1}, d')$, and a unitary matrix $N$ with $W(\delta y) = N W(y)$. By inversion symmetry and part~(i) applied to $\delta$, for every $(e,k)$ we have
+\[
+\overline{A_{R_0}(e, t, d)_{k,j}} = A_{R_0}(d, t^{-1}, e)_{j,k} = \begin{cases} \nu N_{j,k} & \text{if } e = d', \\ 0 & \text{otherwise,} \end{cases}
+\]
+so $r_\psi(t) e_{(d,j)} = \sum_{k \in \mathcal{I}} N_{j,k}\, e_{(d',k)}$. On the other hand, since $G(E)$ is right-stable under $R_0$, right multiplication by $\delta$ (sending $\gamma$ to $\gamma' = \gamma\delta$, so $\gamma^{-1} y = \delta (\gamma')^{-1} y$) maps $\mathcal{T}(c, st, d)$ bijectively onto $\mathcal{T}(c, s, d')$ and transforms the amplitude sum as
+\[
+A(c, st, d)_{i,j} = \sum_{k \in \mathcal{I}} \overline{N_{j,k}}\, A(c, s, d')_{i,k}.
+\]
+Using~\eqref{eq:amplitude-blocks} and conjugate-linearity in the first slot of the inner product,
+\begin{align*}
+\bigl\langle P_{st} e_{(d,j)},\, e_{(c,i)} \bigr\rangle
+&= \frac{1}{\nu} A(c, st, d)_{i,j}
+= \sum_{k \in \mathcal{I}} \overline{N_{j,k}}\, \frac{A(c, s, d')_{i,k}}{\nu} \\
+&= \sum_{k \in \mathcal{I}} \overline{N_{j,k}}\, \bigl\langle P_s e_{(d',k)},\, e_{(c,i)} \bigr\rangle
+= \bigl\langle P_s r_\psi(t) e_{(d,j)},\, e_{(c,i)} \bigr\rangle.
+\end{align*}
+Since this holds for all basis vectors, $P_{st} = P_s r_\psi(t)$.
+
+Now assume $\rho$ is unitary, let $t \in \bar{R}_0$ and $\varphi \in \C^{\mathcal{C} \times \mathcal{I}}$, and set $d = \rho(t) P\varphi - P r_\psi(t)\varphi \in V$. For any $s \in \bar{G}$ and $\varphi' \in \C^{\mathcal{C} \times \mathcal{I}}$, the identity $P_{s^{-1} t} = P_{s^{-1}} r_\psi(t)$ says precisely that $P^* \rho(s^{-1} t) P\varphi = P^* \rho(s^{-1}) P r_\psi(t)\varphi$, i.e.\ $P^* \rho(s^{-1}) d = 0$. By unitarity of $\rho$,
+\[
+\bigl\langle \rho(s) P\varphi',\, d \bigr\rangle
+= \bigl\langle P\varphi',\, \rho(s^{-1}) d \bigr\rangle
+= \bigl\langle \varphi',\, P^* \rho(s^{-1}) d \bigr\rangle = 0.
+\]
+Taking $(s, \varphi') = (t, \varphi)$ and $(s, \varphi') = (1, r_\psi(t)\varphi)$ gives $\langle d, d\rangle = \langle \rho(t) P\varphi, d\rangle - \langle P r_\psi(t)\varphi, d\rangle = 0$, so $d = 0$, proving $\rho(t) P = P r_\psi(t)$. Finally, taking adjoints in $\rho(t^{-1}) P = P r_\psi(t^{-1})$ and using $\rho(t^{-1})^* = \rho(t)$ and $r_\psi(t^{-1})^* = r_\psi(t)$ yields $P^* \rho(t) = r_\psi(t) P^*$, whence $P_{ts} = P^* \rho(t) \rho(s) P = r_\psi(t) P_s$.
+
+(v) By~\eqref{eq:amplitude-blocks} and~\eqref{eq:rpsi-def}, for all basis vectors $e_{(c,i)}, e_{(c',j)}$,
+\begin{align*}
+\bigl\langle (P_s - r_\psi(s)) e_{(c',j)},\, e_{(c,i)} \bigr\rangle
+&= \frac{1}{\nu}\bigl(A(c, s, c')_{i,j} - A_{R_0}(c, s, c')_{i,j}\bigr) \\
+&= \frac{1}{\nu}\, A'(c, s, c')_{i,j},
+\end{align*}
+since $A = A' + A_{R_0}$. Summing the squared moduli over all $(c,i)$ and $(c',j)$ gives $\|P_s - r_\psi(s)\|^2 = \nu^{-2} \sum_{c,c'} \|A'(c,s,c')\|_{\mathrm{HS}}^2 = \mathcal{M}_2(A'; \{s\})$.
+\end{proof}
+
+\subsection{Square expansion, near-Bessel bounds, and proof of (B2)(a)--(b)}
+
+Recall from Section~\ref{sec:unfolding-inputs} that for an integral finite adele $\zeta \in \widehat{\mathcal{O}}_E$, the \emph{scalar coset} $\zeta \bar{R}_0 \subset \bar{G}$ consists of those $s \in \bar{G}$ for which there exists $t \in \bar{R}_0$ with $s_{i,w} = (\zeta \bmod w)\, t_{i,w}$ for all $i \in \{0,1\}$ and $w \in \mathcal{W}_i$. A subset $\Omega \subset \bar{G}$ \emph{avoids non-trivial scalar cosets} if $\Omega \cap \zeta \bar{R}_0 = \emptyset$ for every $\zeta \in \mathcal{O}_E \setminus \{1\}$ with $\zeta \bar{\zeta} = 1$. Combining Estimates~(E1a)--(E1b) (Proposition~\ref{prop:e1ab} of Section~\ref{sec:unfolding-inputs}) with Estimate~(E1c) (Theorem~\ref{thm:e1c} of Section~\ref{sec:remaining-terms}) yields the square-expansion estimate~(E1).
+
+\begin{proposition}[Square expansion; (E1)]\label{prop:e1-square-expansion}
+Let $\Omega \subset \bar{G}$ avoid non-trivial scalar cosets, and let $C \ge 0$ be a real number such that the link second moment over $\Omega$ satisfies
+\[
+\sum_{c, c' \in \mathcal{C}} \sum_{s \in \Omega} \sum_\Lambda \bigl\|A_{\{\mathsf{g} \neq 0\} \cap \mathrm{link}^{-1}(\Lambda)}^{\mathrm{cut}}(c, s, c')\bigr\|_{\mathrm{HS}}^2 \le C\,\nu^2.
+\]
+Then the second moment over $\Omega$ of the terms off the Bessel subgroup satisfies
+\[
+\sqrt{\mathcal{M}_2(A'; \Omega)} \le \sqrt{C} + b^{-15}\sqrt{\mathcal{D}_{\mathrm{id}}}.
+\]
+\end{proposition}
+
+\begin{proof}
+Because $\Omega$ avoids non-trivial scalar cosets, Proposition~\ref{prop:e1ab}(a) (Estimate~(E1a), Section~\ref{sec:unfolding-inputs}) gives $A'(c, s, c') = A_{\Gamma^*}(c, s, c')$ for every $s \in \Omega$ and all $c, c' \in \mathcal{C}$, whence $\mathcal{M}_2(A'; \Omega) = \mathcal{M}_2(A_{\Gamma^*}; \Omega)$. Since $\sqrt{\mathcal{M}_2(\cdot; \Omega)}$ is an $\ell^2$-norm on block families, Minkowski's triangle inequality gives
+\[
+\sqrt{\mathcal{M}_2(A_{\Gamma^*}; \Omega)}
+\le \sqrt{\mathcal{M}_2(A_{\Gamma^*} - A_{\Gamma^*}^{\mathrm{cut}}; \Omega)}
++ \sqrt{\mathcal{M}_2(A_{\Gamma^*}^{\mathrm{cut}}; \Omega)}.
+\]
+By Proposition~\ref{prop:e1ab}(b) (Estimate~(E1b), Section~\ref{sec:unfolding-inputs}), the first term is at most $\sqrt{b^{-40}\mathcal{D}_{\mathrm{id}}} = b^{-20}\sqrt{\mathcal{D}_{\mathrm{id}}}$. By Theorem~\ref{thm:e1c} (Estimate~(E1c), Section~\ref{sec:remaining-terms}) and $kf \ge 40$, the second term satisfies
+\[
+\mathcal{M}_2(A_{\Gamma^*}^{\mathrm{cut}}; \Omega)
+\le C + b^{-kf}\mathcal{D}_{\mathrm{id}}
+\le C + b^{-40}\mathcal{D}_{\mathrm{id}}.
+\]
+Using $\sqrt{u + v} \le \sqrt{u} + \sqrt{v}$ for $u, v \ge 0$ and $2 b^{-5} \le 1$ (since $b \ge 1000$), we conclude that
+\[
+\sqrt{\mathcal{M}_2(A'; \Omega)}
+\le b^{-20}\sqrt{\mathcal{D}_{\mathrm{id}}} + \sqrt{C} + b^{-20}\sqrt{\mathcal{D}_{\mathrm{id}}}
+= \sqrt{C} + 2 b^{-5} \cdot b^{-15}\sqrt{\mathcal{D}_{\mathrm{id}}}
+\le \sqrt{C} + b^{-15}\sqrt{\mathcal{D}_{\mathrm{id}}}. \qedhere
+\]
+\end{proof}
+
+Combining Proposition~\ref{prop:e1-square-expansion} with Estimate~(E5) (Theorem~\ref{thm:e5} of Section~\ref{sec:remaining-terms}) gives the near-Bessel bound~(M4).
+
+\begin{lemma}[Second moment near the Bessel subgroup; (M4)]\label{lem:m4}
+For each $i \in \{0,1\}$, let
+\[
+\Omega_i = \{s \in \bar{G} : \exists t \in \bar{R}_0,\; s_{1-i} = t_{1-i}\} = \bar{R}_0 \cdot \bar{G}_i,
+\]
+the set of elements of $\bar{G}$ coinciding with an element of $\bar{R}_0$ above the prime $p_{1-i}$. Then
+\[
+\mathcal{M}_2(A'; \Omega_i) \le b^{-12}\, \mathcal{D}_{\mathrm{id}},
+\]
+where $\mathcal{D}_{\mathrm{id}} = (\#\bar{R}_0)\, D_X$.
+\end{lemma}
+
+\begin{proof}
+We first verify that $\Omega_i$ avoids non-trivial scalar cosets. Suppose $s \in \Omega_i$ coincides with $t \in \bar{R}_0$ at every $w \in \mathcal{W}_{1-i}$, and also lies in $\zeta \bar{R}_0$ for some $\zeta \in \mathcal{O}_E$ with $\zeta\bar{\zeta} = 1$, say $s_{1-i, w} = (\zeta \bmod w)\, t'_{1-i, w}$ with $t' \in \bar{R}_0$. Since every element of $\bar{R}_0$ fixes the first frame vector $e_1$, comparing $(e_1, e_1)$-entries gives $\zeta \equiv 1 \pmod w$ for all $w \in \mathcal{W}_{1-i}$. By freeness of the principal level at $p_{1-i}$ (Lemma~\ref{lem:scalar-cosets-bessel-blocks}(c), Section~\ref{sec:unfolding-inputs}), $\zeta = 1$.
+
+Next, every $s \in \Omega_i$ agrees with an element of $\bar{R}_0$ at all $f$ places $w \in \mathcal{W}_{1-i}$, so $s$ fixes $e_1$ modulo both $w$ and $\bar{w}$ for every $w \in \mathcal{W}_{1-i}$. Hence its meeting norm satisfies $\mathcal{N}_{\mathrm{meet}}(s) \ge p_{1-i}^{2f}$. Since $b^{10} \le p_0, p_1 \le b^{11}$, we have $p_i \le b p_{1-i}$ and thus $p_{1-i}^2 \ge p_0 p_1 / b = M/b$, giving $z := p_{1-i}^{2f} \ge (M/b)^f$. Applying Theorem~\ref{thm:e5} (Estimate~(E5), Section~\ref{sec:remaining-terms}) with this $z$ and using the standing admissibility bound $\mathcal{D}_{\mathrm{main}} \le (M/b^6)^{kf}\mathcal{D}_{\mathrm{id}}$, the link second moment over $\Omega_i$ is at most $C\nu^2$, where
+\[
+C = \left(\frac{b^{2f}}{p_{1-i}^{2f}}\right)^k \mathcal{D}_{\mathrm{main}}
+\le \left(\frac{b^3}{M}\right)^{kf} \left(\frac{M}{b^6}\right)^{kf} \mathcal{D}_{\mathrm{id}}
+= b^{-3kf}\, \mathcal{D}_{\mathrm{id}}
+\le b^{-30}\, \mathcal{D}_{\mathrm{id}},
+\]
+as $3kf \ge 120 \ge 30$. By Proposition~\ref{prop:e1-square-expansion},
+\[
+\sqrt{\mathcal{M}_2(A'; \Omega_i)}
+\le \sqrt{b^{-30}\mathcal{D}_{\mathrm{id}}} + b^{-15}\sqrt{\mathcal{D}_{\mathrm{id}}}
+= 2 b^{-15}\sqrt{\mathcal{D}_{\mathrm{id}}}.
+\]
+Squaring and using $4 b^{-30} \le b^{-12}$ (since $b \ge 1000$) gives $\mathcal{M}_2(A'; \Omega_i) \le b^{-12}\mathcal{D}_{\mathrm{id}}$.
+\end{proof}
+
+From Lemma~\ref{lem:m4} and Lemma~\ref{lem:rpsi} we immediately deduce parts~(a) and~(b) of~(B2), as well as the bound $\|P^*P\|^2 \le 2 D_X$.
+
+\begin{proposition}[Near-Bessel second moment and near-isometry defect; (B2)(a)--(b)]\label{prop:b2ab}
+Assume $(P, \rho)$ has amplitude blocks.
+\begin{enumerate}[label=(\alph*)]
+\item For each $i \in \{0,1\}$,
+\[
+\sum_{s \in \Omega_i} \|P_s - r_\psi(s)\|^2 \le b^{-12}\, \mathcal{D}_{\mathrm{id}}.
+\]
+\item $\|P^* P - 1\|^2 \le b^{-12}\, D_X$.
+\item $\|P^* P\|^2 \le 2 D_X$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) By Lemma~\ref{lem:rpsi}(v), Lemma~\ref{lem:blocks-basic}(ii), and Lemma~\ref{lem:m4},
+\[
+\sum_{s \in \Omega_i} \|P_s - r_\psi(s)\|^2
+= \sum_{s \in \Omega_i} \mathcal{M}_2(A'; \{s\})
+= \mathcal{M}_2(A'; \Omega_i)
+\le b^{-12}\, \mathcal{D}_{\mathrm{id}}.
+\]
+
+(b) Set $D = P^* P - 1$. For any $s \in \bar{R}_0$, Lemma~\ref{lem:rpsi}(iv) with $1$ in place of $s$ gives $P_s = P^* P r_\psi(s)$, so $P_s - r_\psi(s) = D\, r_\psi(s)$. Since $r_\psi(s)$ is unitary by Lemma~\ref{lem:rpsi}(ii), taking adjoints and applying Lemma~\ref{lem:rpsi}(ii) gives
+\[
+\|D\| = \|D^*\| = \|r_\psi(s^{-1}) D^*\| = \|(D\, r_\psi(s))^*\| = \|P_s - r_\psi(s)\|.
+\]
+Because $\bar{R}_0 \subset \Omega_0$, summing $\|D\|^2$ over $s \in \bar{R}_0$ and applying part~(a) for $i = 0$ yields
+\[
+(\#\bar{R}_0)\, \|D\|^2
+= \sum_{s \in \bar{R}_0} \|P_s - r_\psi(s)\|^2
+\le \sum_{s \in \Omega_0} \|P_s - r_\psi(s)\|^2
+\le b^{-12}\, \mathcal{D}_{\mathrm{id}}
+= (\#\bar{R}_0)\, \frac{D_X}{b^{12}}.
+\]
+Dividing by $\#\bar{R}_0 \ge 1$ gives $\|P^* P - 1\|^2 \le b^{-12} D_X$.
+
+(c) Let $I$ be the identity operator on $\C^{\mathcal{C} \times \mathcal{I}}$, so $\|I\|^2 = D_X$. Since $b \ge 1000$, we have $b^{12} \ge 9$, so part~(b) gives
+\[
+\|P^* P - I\|^2 \le \frac{D_X}{b^{12}} \le \frac{\|I\|^2}{9},
+\]
+and hence $\|P^* P - I\| \le \frac{1}{3} \|I\|$. By the triangle inequality, $\|P^* P\| \le \|P^* P - I\| + \|I\| \le \frac{4}{3} \|I\|$, so
+\[
+\|P^* P\|^2 \le \frac{16}{9}\, \|I\|^2 = \frac{16}{9}\, D_X \le 2 D_X. \qedhere
+\]
+\end{proof}
+
+\subsection{Positive type, scalar cosets, and fixer bounds}
+
+Write $\beta(s) = \|P_s\|^2 = \mathcal{M}_2(A; \{s\})$ for $s \in \bar{G}$. We first record that $\beta$ is a function of positive type on $\bar{G}$.
+
+\begin{lemma}[Positive type]\label{lem:positive-type}
+Assume $(P, \rho)$ has amplitude blocks and $\rho$ is unitary. Let $u(a) = (\rho(a) P)(\rho(a) P)^* \in \mathrm{End}_{\C}(V)$ for $a \in \bar{G}$. Then in the Hilbert--Schmidt inner product on $\mathrm{End}_{\C}(V)$,
+\[
+\bigl\langle u(a),\, u(b) \bigr\rangle_{\mathrm{HS}} = \beta(a^{-1} b)
+\qquad (a, b \in \bar{G}).
+\]
+Consequently, $0 \le \beta(s) \le \beta(1) \le 2 D_X$ for all $s \in \bar{G}$.
+\end{lemma}
+
+\begin{proof}
+Set $X = \rho(a) P$ and $Y = \rho(b) P$. Because $\rho$ is unitary, $\rho(a)^* = \rho(a^{-1})$, so $X^* Y = P^* \rho(a^{-1} b) P = P_{a^{-1} b}$. Using $(XX^*)^* = XX^*$ and cyclicity of the trace,
+\begin{align*}
+\bigl\langle u(a),\, u(b) \bigr\rangle_{\mathrm{HS}}
+&= \mathrm{tr}\bigl((X X^*)^* Y Y^*\bigr)
+= \mathrm{tr}\bigl(X X^* Y Y^*\bigr) \\
+&= \mathrm{tr}\bigl(Y^* X X^* Y\bigr)
+= \mathrm{tr}\bigl((X^* Y)^* (X^* Y)\bigr)
+= \|X^* Y\|^2 = \|P_{a^{-1} b}\|^2 = \beta(a^{-1} b).
+\end{align*}
+In particular, $\|u(a)\|^2 = \beta(1)$ for every $a \in \bar{G}$. By Cauchy--Schwarz,
+\[
+0 \le \beta(s) = |\langle u(1), u(s)\rangle_{\mathrm{HS}}| \le \|u(1)\|\, \|u(s)\| = \beta(1).
+\]
+Finally, $\beta(1) = \|P^* P\|^2 \le 2 D_X$ by Proposition~\ref{prop:b2ab}(c).
+\end{proof}
+
+We now recall the frame and fixer subgroups above $p_0$. The \emph{frame} consists of the $n = \varrho + 1$ basis vectors $e_1, \dots, e_\varrho, z$ of $Y_0$. For a chosen place $w \in \mathcal{W}_0$, a \emph{frame vector} at $w$ is a pair $(\epsilon, v)$ consisting of a sign $\epsilon \in \{+,-\}$ and a non-zero vector $v$ in the span of the frame modulo $w$ (if $\epsilon = +$) or modulo $\bar{w}$ (if $\epsilon = -$); an element $s \in \bar{G}$ fixes $(\epsilon, v)$ if its component $s_{0,w} \in \mathrm{GL}_r(\mathbb{F}_w)$ fixes $v$ (for $\epsilon = +$) or its inverse adjoint $J^{-1} (s_{0,w}^{-1})^T J$ fixes $v$ (equivalently, $(s_{0,w}^{-1})^T$ fixes $Jv$, where $J \in \mathrm{Mat}_{r \times r}(\mathbb{F}_w)$ is the split hermitian Gram matrix modulo $w$; for $\epsilon = -$). We write $\mathrm{Fix}_w(d) \subset \bar{G}$ for the subgroup of elements fixing a frame vector $d$ at $w$, and for a subset $S_0 \subset \mathcal{W}_0$ and a tuple $v = (v_w)_{w \in \mathcal{W}_0}$ of frame vectors, we define the \emph{fixer subgroup}
+\[
+\Gamma_{S_0, v} = \bigcap_{w \in S_0} \mathrm{Fix}_w(v_w) \subset \bar{G}.
+\]
+An element $s \in \bar{G}$ is \emph{open} if there exists $w \in \mathcal{W}_0$ such that all leading principal minors $\delta_l(s, w)$ ($0 \le l < n$) of the frame Gram matrix $(h(f_i, s_{0,w} f_j))_{1 \le i,j \le n}$ over $\mathbb{F}_w$ are non-zero. Set
+\[
+\sigma = b^{6k}.
+\]
+Recall that $s \in \bar{G}$ lies in a \emph{scalar coset} of $\bar{R}_0$ if there exist $\zeta \in \widehat{\mathcal{O}}_E$ and $t \in \bar{R}_0$ such that $s_{i,w} = (\zeta \bmod w)\, t_{i,w}$ for all $i \in \{0,1\}$ and $w \in \mathcal{W}_i$.
+
+\begin{lemma}[Scalar coset count and scale comparison]\label{lem:scalar-cosets}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+\item The number of elements $s \in \bar{G}$ lying in a scalar coset of $\bar{R}_0$ is at most $M^f\, (\#\bar{R}_0)$.
+\item For any subset $S_0 \subset \mathcal{W}_0$,
+\[
+b^{5kf}\, \mathcal{D}_{\mathrm{id}} \le \sigma^{-\#S_0}\, \mathcal{D}_{\mathrm{main}},
+\qquad\text{and}\qquad
+8 M^f\, \mathcal{D}_{\mathrm{id}} \le \sigma^{-f}\, \mathcal{D}_{\mathrm{main}}.
+\]
+\item If $\beta(s) \le 2 D_X$ for all $s \in \bar{G}$, then
+\[
+\sum_{\substack{s \in \bar{G} \\ s\text{ in a scalar coset}}} \beta(s) \le 2 M^f\, \mathcal{D}_{\mathrm{id}}.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Every element $s$ in a scalar coset has the form $s_{i,w} = \lambda_{i,w} t_{i,w}$ for some tuple of scalars $(\lambda_{i,w})_{i \in \{0,1\},\, w \in \mathcal{W}_i} \in \prod_{i,w} \mathbb{F}_w$ and some $t \in \bar{R}_0$. Hence the multiplication map $((\lambda_{i,w})_{i,w}, t) \mapsto (\lambda_{i,w} t_{i,w})_{i,w}$ surjects from $(\prod_{i,w} \mathbb{F}_w) \times \bar{R}_0$ onto the set of elements in scalar cosets. Since $\#\mathbb{F}_w = p_i$ for $w \in \mathcal{W}_i$ and $\#\mathcal{W}_i = f$, the domain has cardinality
+\[
+\left(\prod_{i \in \{0,1\}} \prod_{w \in \mathcal{W}_i} p_i\right) (\#\bar{R}_0)
+= p_0^f p_1^f\, (\#\bar{R}_0) = M^f\, (\#\bar{R}_0).
+\]
+
+(ii) Since $\#S_0 \le \#\mathcal{W}_0 = f$ and $b \ge 1$, we have $\sigma^{\#S_0} \le \sigma^f = b^{6kf}$. Multiplying by $b^{5kf}\mathcal{D}_{\mathrm{id}}$ and using the admissibility inequality $b^{11kf} \mathcal{D}_{\mathrm{id}} \le \mathcal{D}_{\mathrm{main}}$ gives
+\[
+\sigma^{\#S_0}\, b^{5kf}\, \mathcal{D}_{\mathrm{id}}
+\le b^{6kf} \cdot b^{5kf}\, \mathcal{D}_{\mathrm{id}}
+= b^{11kf}\, \mathcal{D}_{\mathrm{id}} \le \mathcal{D}_{\mathrm{main}},
+\]
+which is the first inequality. For the second, admissibility gives $M \le b^{23}$, $b \ge 1000 \ge 8$, and $k \ge 1000$, whence $23f + 1 \le 24f \le 5kf$ (as $f \ge 1$). Therefore
+\[
+8 M^f\, \mathcal{D}_{\mathrm{id}}
+\le b \cdot (b^{23})^f\, \mathcal{D}_{\mathrm{id}}
+= b^{23f+1}\, \mathcal{D}_{\mathrm{id}}
+\le b^{5kf}\, \mathcal{D}_{\mathrm{id}}
+\le \sigma^{-f}\, \mathcal{D}_{\mathrm{main}},
+\]
+applying the first inequality with $S_0 = \mathcal{W}_0$.
+
+(iii) By part~(i) and the hypothesis $\beta(s) \le 2 D_X$,
+\[
+\sum_{\substack{s \in \bar{G} \\ s\text{ in a scalar coset}}} \beta(s)
+\le M^f (\#\bar{R}_0) \cdot 2 D_X = 2 M^f\, \mathcal{D}_{\mathrm{id}}. \qedhere
+\]
+\end{proof}
+
+We now prove the fixer bounds (M1) and (M2) from Proposition~\ref{prop:e1-square-expansion}, Theorem~\ref{thm:e5} (Section~\ref{sec:remaining-terms}), and Theorem~\ref{thm:link-bound} (Section~\ref{sec:mainterm}).
+
+\begin{lemma}[All-places fixer bound; (M1)]\label{lem:m1}
+Assume $\beta(s) \le 2 D_X$ for all $s \in \bar{G}$. Then for every tuple $v = (v_w)_{w \in \mathcal{W}_0}$ of frame vectors,
+\[
+\mathcal{M}_2(A; \Gamma_{\mathcal{W}_0, v}) \le \sigma^{-f}\, \mathcal{D}_{\mathrm{main}}.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $T_{\mathrm{main}} = \sigma^{-f} \mathcal{D}_{\mathrm{main}}$. Split $\Gamma_{\mathcal{W}_0, v}$ into the elements lying in a scalar coset and the complement
+\[
+\Omega = \{s \in \Gamma_{\mathcal{W}_0, v} : s\text{ does not lie in a scalar coset}\}.
+\]
+By Lemma~\ref{lem:scalar-cosets}(ii)--(iii), the scalar-coset contribution is at most
+\[
+\sum_{\substack{s \in \Gamma_{\mathcal{W}_0, v} \\ s\text{ in a scalar coset}}} \beta(s)
+\le 2 M^f\, \mathcal{D}_{\mathrm{id}}
+\le \frac{1}{4}\, T_{\mathrm{main}} \le \frac{1}{2}\, T_{\mathrm{main}}.
+\]
+On $\Omega$, no element lies in a scalar coset (and in particular none lies in $\bar{R}_0$), so Lemma~\ref{lem:blocks-basic}(iii) gives $\mathcal{M}_2(A; \Omega) = \mathcal{M}_2(A'; \Omega)$. Moreover, every $s \in \Omega$ fixes the frame vector $v_w$ at each of the $f$ places $w \in \mathcal{W}_0$, so the meeting norm of $s$ satisfies $\mathcal{N}_{\mathrm{meet}}(s) \ge p_0^f$. By Theorem~\ref{thm:e5} (Section~\ref{sec:remaining-terms}, with $z = p_0^f$) and Proposition~\ref{prop:e1-square-expansion} (assembled from Proposition~\ref{prop:e1ab} of Section~\ref{sec:unfolding-inputs} and Theorem~\ref{thm:e1c} of Section~\ref{sec:remaining-terms}),
+\[
+\sqrt{\mathcal{M}_2(A'; \Omega)}
+\le \sqrt{L} + b^{-15} \sqrt{\mathcal{D}_{\mathrm{id}}},
+\qquad\text{where}\qquad
+L = \left(\frac{b^{2f}}{p_0^f}\right)^k \mathcal{D}_{\mathrm{main}}.
+\]
+Squaring via $(u+v)^2 \le 2(u^2 + v^2)$ yields
+\[
+\mathcal{M}_2(A'; \Omega) \le 2\bigl(L + b^{-30}\, \mathcal{D}_{\mathrm{id}}\bigr).
+\]
+Since $p_0 \ge b^{10}$, $b \ge 2$, and $kf \ge 40$, we have $b^{2kf} \ge 2^{80} \ge 8$, and therefore
+\[
+L \le \left(\frac{b^{2f}}{b^{10f}}\right)^k \mathcal{D}_{\mathrm{main}}
+= b^{-8kf}\, \mathcal{D}_{\mathrm{main}}
+= b^{-2kf}\, T_{\mathrm{main}} \le \frac{1}{8}\, T_{\mathrm{main}}.
+\]
+Similarly, since $b^{-30} \le 1 \le M^f$, Lemma~\ref{lem:scalar-cosets}(ii) gives
+\[
+b^{-30}\, \mathcal{D}_{\mathrm{id}} \le M^f\, \mathcal{D}_{\mathrm{id}} \le \frac{1}{8}\, T_{\mathrm{main}}.
+\]
+Hence $\mathcal{M}_2(A'; \Omega) \le 2\bigl(\frac{1}{8} + \frac{1}{8}\bigr) T_{\mathrm{main}} = \frac{1}{2}\, T_{\mathrm{main}}$. Adding the scalar-coset and $\Omega$ bounds gives $\mathcal{M}_2(A; \Gamma_{\mathcal{W}_0, v}) \le T_{\mathrm{main}}$.
+\end{proof}
+
+\begin{lemma}[Open-element fixer bound; (M2)]\label{lem:m2}
+Assume $E$ carries Weil data. For every subset $S_0 \subset \mathcal{W}_0$ and every tuple $v = (v_w)_{w \in \mathcal{W}_0}$ of frame vectors, let $\Omega_{\mathrm{open}} = \{s \in \Gamma_{S_0, v} : s\text{ is open}\}$. Then
+\[
+\mathcal{M}_2(A; \Omega_{\mathrm{open}}) \le \bigl(1 + 4 b^{-4}\bigr)\, \sigma^{-\#S_0}\, \mathcal{D}_{\mathrm{main}}.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $T_{S_0} = \sigma^{-\#S_0} \mathcal{D}_{\mathrm{main}}$. By Lemma~\ref{lem:scalar-cosets}(ii) and $b \ge 1$, we have $\mathcal{D}_{\mathrm{id}} \le b^{5kf} \mathcal{D}_{\mathrm{id}} \le T_{S_0}$. By Lemma~\ref{lem:scalar-cosets-bessel-blocks}(b) (Section~\ref{sec:unfolding-inputs}), no open element lies in a scalar coset (and in particular none lies in $\bar{R}_0$), so $\Omega_{\mathrm{open}}$ avoids non-trivial scalar cosets and Lemma~\ref{lem:blocks-basic}(iii) gives $\mathcal{M}_2(A; \Omega_{\mathrm{open}}) = \mathcal{M}_2(A'; \Omega_{\mathrm{open}})$. Combining Theorem~\ref{thm:link-bound} (Section~\ref{sec:mainterm}) with Proposition~\ref{prop:e1-square-expansion}, we obtain
+\[
+\sqrt{\mathcal{M}_2(A'; \Omega_{\mathrm{open}})}
+\le \sqrt{(1 + b^{-4}) T_{S_0}} + b^{-15} \sqrt{\mathcal{D}_{\mathrm{id}}}.
+\]
+Using $\sqrt{1 + x} \le 1 + \frac{1}{2} x$ for $x = b^{-4} \ge 0$, together with $b^{-15} \le \frac{1}{2} b^{-4}$ (as $b^{11} \ge 1000^{11} \ge 2$) and $\mathcal{D}_{\mathrm{id}} \le T_{S_0}$, this becomes
+\[
+\sqrt{\mathcal{M}_2(A'; \Omega_{\mathrm{open}})}
+\le \left(1 + \frac{b^{-4}}{2}\right)\sqrt{T_{S_0}} + \frac{b^{-4}}{2}\sqrt{T_{S_0}}
+= (1 + b^{-4})\sqrt{T_{S_0}}.
+\]
+Squaring and noting that $(1 + b^{-4})^2 = 1 + 2b^{-4} + b^{-8} \le 1 + 4b^{-4}$ (since $b^{-4} \le 1$) yields $\mathcal{M}_2(A; \Omega_{\mathrm{open}}) \le (1 + 4b^{-4}) T_{S_0}$.
+\end{proof}
+
+\subsection{Vanishing leading minors and the global second moment (B2)(c)}
+
+\begin{lemma}[Vanishing leading minors; (M3)]\label{lem:m3}
+Let $\beta : \bar{G} \to \R_{\ge 0}$ be a function of positive type, meaning $\beta(a^{-1} b) = \langle u(a), u(b)\rangle$ for a map $u$ into a complex Hilbert space. Let $\Gamma \le \bar{G}$ be a subgroup and $w \in \mathcal{W}_0$ a chosen place above $p_0$ such that for every frame vector $d$ at $w$,
+\[
+\sum_{s \in \Gamma \cap \mathrm{Fix}_w(d)} \beta(s) \le \sigma^{-1} \sum_{s \in \Gamma} \beta(s).
+\]
+Then for every $0 \le l < n$,
+\[
+\sum_{\substack{s \in \Gamma \\ \delta_l(s, w) = 0}} \beta(s)
+\le 3 b^{-10} \sum_{s \in \Gamma} \beta(s).
+\]
+\end{lemma}
+
+\begin{proof}
+Set $S_\Gamma = \sum_{s \in \Gamma} \beta(s) \ge 0$, and let $\pi : \Gamma \to \mathrm{GL}_r(\mathbb{F}_w)$ be projection to the $(0,w)$-component, where $\#\mathbb{F}_w = p_0$. Let $J \in \mathrm{Mat}_{r \times r}(\mathbb{F}_w)$ be the split hermitian Gram matrix modulo $w$, and let $E_l \in \mathrm{Mat}_{r \times l}(\mathbb{F}_w)$ be the matrix whose columns are the first $l$ frame vectors modulo $w$. By definition of the leading minor,
+\[
+\delta_l(s, w) = \det\bigl((J E_l)^T\, \pi(s)\, E_l\bigr).
+\]
+For any non-zero $v \in \mathbb{F}_w^l$, the vector $E_l v$ is a non-zero element of the span of the frame modulo $w$ (so $(+, E_l v)$ is a frame vector at $w$), and any $s \in \Gamma$ with $\pi(s) E_l v = E_l v$ lies in $\Gamma \cap \mathrm{Fix}_w(+, E_l v)$. Similarly, any $s \in \Gamma$ with $(\pi(s)^{-1})^T (J E_l v) = J E_l v$ lies in $\Gamma \cap \mathrm{Fix}_w(-, E_l v)$. By hypothesis, both stabilizer sums of $\beta$ are at most $\sigma^{-1} S_\Gamma$.
+
+Applying Theorem~\ref{thm:singular-minor} (Section~\ref{sec:positivetype}) to $\pi$, $E_l$, and $J E_l$, and using $b^{10} \le p_0 = \#\mathbb{F}_w$, we obtain
+\begin{align*}
+b^{10} \sum_{\substack{s \in \Gamma \\ \delta_l(s,w) = 0}} \beta(s)
+&\le p_0 \sum_{\substack{s \in \Gamma \\ \delta_l(s,w) = 0}} \beta(s) \\
+&\le 2 S_\Gamma + p_0^l\, \sqrt{p_0^r}\, \frac{S_\Gamma}{\sigma}.
+\end{align*}
+We claim that $p_0^l \sqrt{p_0^r} \le \sigma = b^{6k}$. Indeed, squaring both sides, the left-hand side is $p_0^{2l + r} \le b^{11(2l + r)}$ since $p_0 \le b^{11}$. Because $l < n = \varrho + 1$, $r = 2\varrho + k + 1$, and $2000n \le k$, we have
+\[
+11(2l + r) \le 11(2\varrho + 2\varrho + k + 1) \le 11(4n + k) \le 12k = 2 \cdot 6k,
+\]
+so $b^{11(2l+r)} \le (b^{6k})^2 = \sigma^2$, establishing the claim. Substituting $p_0^l \sqrt{p_0^r} \le \sigma$ into the previous display yields
+\[
+b^{10} \sum_{\substack{s \in \Gamma \\ \delta_l(s,w) = 0}} \beta(s)
+\le 2 S_\Gamma + S_\Gamma = 3 S_\Gamma,
+\]
+and dividing by $b^{10}$ completes the proof.
+\end{proof}
+
+\begin{lemma}[Non-open elements]\label{lem:not-open}
+Under the hypotheses of Lemma~\ref{lem:m3},
+\[
+\sum_{\substack{s \in \Gamma \\ s\text{ not open}}} \beta(s)
+\le b^{-4} \sum_{s \in \Gamma} \beta(s).
+\]
+\end{lemma}
+
+\begin{proof}
+If $s \in \Gamma$ is not open, then in particular at the place $w \in \mathcal{W}_0$ there exists some $0 \le l < n$ with $\delta_l(s, w) = 0$. Since $\beta \ge 0$, a union bound over $0 \le l < n$ and Lemma~\ref{lem:m3} give
+\[
+\sum_{\substack{s \in \Gamma \\ s\text{ not open}}} \beta(s)
+\le \sum_{l=0}^{n-1} \sum_{\substack{s \in \Gamma \\ \delta_l(s,w) = 0}} \beta(s)
+\le n \cdot 3 b^{-10} \sum_{s \in \Gamma} \beta(s).
+\]
+Admissibility gives $n \le b$, and $b \ge 1000$ gives $3 \le b^5$, so $3n \le b^6$, whence $3n b^{-10} \le b^{-4}$.
+\end{proof}
+
+\begin{theorem}[Global second moment; (B2)(c)]\label{thm:second-moment}
+Assume $E$ carries Weil data, $(P, \rho)$ has amplitude blocks, and $\rho$ is unitary. Then
+\[
+\sum_{s \in \bar{G}} \|P_s\|^2 \le \bigl(1 + 9 b^{-4}\bigr)\, \mathcal{D}_{\mathrm{main}}.
+\]
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:blocks-basic}(ii), $\|P_s\|^2 = \beta(s) = \mathcal{M}_2(A; \{s\})$, and by Lemma~\ref{lem:positive-type}, $\beta$ is non-negative of positive type with $\beta(s) \le \beta(1) \le 2 D_X$ for all $s \in \bar{G}$. For each subset $S_0 \subset \mathcal{W}_0$ and tuple $v = (v_w)_{w \in \mathcal{W}_0}$ of frame vectors, set
+\[
+\mathrm{mass}(S_0, v) = \sum_{s \in \Gamma_{S_0, v}} \beta(s).
+\]
+Since there are finitely many pairs $(S_0, v)$ (and at least one tuple $v$ exists, as each span modulo $\bar{w}$ is non-zero), choose $(S_0, v)$ maximizing $\sigma^{\#S_0}\, \mathrm{mass}(S_0, v)$. Because $\Gamma_{\emptyset, v} = \bar{G}$,
+\[
+\sum_{s \in \bar{G}} \beta(s)
+= \sigma^0\, \mathrm{mass}(\emptyset, v)
+\le \sigma^{\#S_0}\, \mathrm{mass}(S_0, v),
+\]
+so it suffices to prove that
+\begin{equation}\label{eq:maximizer-goal}
+\mathrm{mass}(S_0, v) \le (1 + 9 b^{-4})\, \sigma^{-\#S_0}\, \mathcal{D}_{\mathrm{main}}.
+\end{equation}
+
+\emph{Case 1: $S_0 = \mathcal{W}_0$.} By Lemma~\ref{lem:m1} (applicable since $\beta(s) \le 2 D_X$),
+\[
+\mathrm{mass}(\mathcal{W}_0, v) = \mathcal{M}_2(A; \Gamma_{\mathcal{W}_0, v})
+\le \sigma^{-f}\, \mathcal{D}_{\mathrm{main}}
+\le (1 + 9 b^{-4})\, \sigma^{-f}\, \mathcal{D}_{\mathrm{main}},
+\]
+which gives~\eqref{eq:maximizer-goal}.
+
+\emph{Case 2: $S_0 \subsetneq \mathcal{W}_0$.} Choose $w \in \mathcal{W}_0 \setminus S_0$. For any frame vector $d$ at $w$, let $v'$ be obtained from $v$ by replacing its $w$-component with $d$. Then $\Gamma_{S_0, v} \cap \mathrm{Fix}_w(d) = \Gamma_{S_0 \cup \{w\}, v'}$ and $\#(S_0 \cup \{w\}) = \#S_0 + 1$. By maximality of $(S_0, v)$,
+\[
+\sigma^{\#S_0 + 1}\, \mathrm{mass}(S_0 \cup \{w\}, v')
+\le \sigma^{\#S_0}\, \mathrm{mass}(S_0, v),
+\]
+so $\sum_{s \in \Gamma_{S_0, v} \cap \mathrm{Fix}_w(d)} \beta(s) \le \sigma^{-1}\, \mathrm{mass}(S_0, v)$. Thus $\Gamma = \Gamma_{S_0, v}$ and $w$ satisfy the hypothesis of Lemma~\ref{lem:m3}, and Lemma~\ref{lem:not-open} gives
+\[
+\sum_{\substack{s \in \Gamma_{S_0, v} \\ s\text{ not open}}} \beta(s)
+\le b^{-4}\, \mathrm{mass}(S_0, v).
+\]
+On the other hand, Lemma~\ref{lem:m2} bounds the open elements $\Omega_{\mathrm{open}} = \{s \in \Gamma_{S_0, v} : s\text{ is open}\}$ by
+\[
+\sum_{\substack{s \in \Gamma_{S_0, v} \\ s\text{ open}}} \beta(s)
+= \mathcal{M}_2(A; \Omega_{\mathrm{open}})
+\le (1 + 4 b^{-4})\, \sigma^{-\#S_0}\, \mathcal{D}_{\mathrm{main}}.
+\]
+Adding the two parts and setting $x = b^{-4}$, $C = \sigma^{-\#S_0} \mathcal{D}_{\mathrm{main}} \ge 0$, and $M_0 = \mathrm{mass}(S_0, v)$, we have
+\[
+M_0 \le (1 + 4x)\, C + x\, M_0.
+\]
+Since $b \ge 1000$, we have $0 \le x \le \frac{1}{10}$, whence $(1 - x)(1 + 9x) - (1 + 4x) = x(4 - 9x) \ge 0$. Therefore $(1 - x) M_0 \le (1 + 4x) C \le (1 - x)(1 + 9x) C$, and dividing by $1 - x > 0$ yields $M_0 \le (1 + 9x) C$, proving~\eqref{eq:maximizer-goal} and the theorem.
+\end{proof}

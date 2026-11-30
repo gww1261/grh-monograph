@@ -1,0 +1,468 @@
+\section{Rank-one character lifts and Hecke-value heights}\label{sec:onelift-constituents}
+
+This section establishes the arithmetic theory of rank-one character theta lifts from $U(1)$ to definite $U(2z)$, comprising Rallis' inner product formula~\cite{Rallis,KR}, $p$-adic integrality and integral measures, determinant theta periods at $z = 1$, archimedean Galois-conjugate estimates via empty-row comparison, central $U(1)$-action denominator bounds, four-block seesaw test forms, and the height bound for inverse ratios of twisted Hecke $L$-values. Throughout this section we retain the global conventions of Section~\ref{sec:onelift-full} and~\cite{PaperI,PaperIII,PaperIV,Weil,Gross}.
+
+For admissible data $\mathcal{D}$ over parameters $\mathcal{P}$ (CM field $E$ of degree $2f$ over $\Q$, quadratic subfield $K = \Q(\sqrt{-d})$, level integer $M$, chosen places $M_{\mathrm{ch}}$ of norm $M^f$, parameters $m, k, r, t = 5r, b, x, x_1$, denominator budget $\mathrm{budget} = f a \log^3 b / (m k)$, jet size $s_\infty(j) = \log j! + j \log(M/\Omega)$, and direction amount $h_{\mathrm{dir}} = \sum_{\tau \in \Phi} (s_\infty(\kappa_\tau) - s_{\mathrm{fin}}(\kappa_\tau, \tau))$), a \emph{critical pair} $p = (\nu, z)$ consists of an integer $1 \le z \le t$ and an automorphic character $\nu$ of $[U(1)]$ of weight $-c = (-c_\tau)_{\tau \in \Phi}$ with $z \le c_\tau \le 4b$ and tame part supported on $M_{\mathrm{ch}}$. Write $J(p) = \sum_{\tau \in \Phi} (c_\tau - z)$ for the total jet degree,
+\[
+n_\nu = M^{4 f z} (M d)^{J(p)}
+\]
+for the denominator bound of $p$, and $n_{\mathrm{Aut}}$ for the common multiple of all automorphism-group orders in the class sums.
+
+\subsection{Complete theory of rank-one character lifts and Hecke-value heights}\label{subsec:onelift-hecke-full}
+
+\subsubsection{Rank-one lift data, adjointness, and Galois conjugates}
+
+Let $n$ be a finite index set with $N = |n| \ge 2$. A \emph{rank-one lift datum} $X$ on $I_n$ consists of level places $S_X = M \cup Q$ (disjoint from $\overline{S_X}$), row lengths $\ell = (\ell_\tau)_{\tau \in \Phi} \in \N^\Phi$, and an automorphic character $\mu$ of $[U(1)]$ of weight $(-\ell_\tau - \lfloor N/2 \rfloor)_{\tau \in \Phi}$ whose tame part $\psi$ is trivial outside $S_X$. Attached to $X$ is the descent pair $O_X$ from $W = I_1$ (definite line) to $V = I_n$ with one-row weight $\kappa_X$ having $\ell_\tau$ columns of height $1$ at $\tau$ (and no negative-sign columns), determinant exponent $0$, and twisting characters $\chi_W = 1$, $\chi_V = \mu \upsilon^{\lfloor N/2 \rfloor}$ (of weight $-\ell$).
+
+For $g \in G_{f,1}$ and $h \in G_{f,n}$, let $K_X(g)(h) \in V_{\kappa_X}(n)$ be the Schur jet at scale $1$ of the theta function of $\omega((1, g), (1, h)) f_{\mathrm{bl}}$, where $f_{\mathrm{bl}}$ is the block datum of $O_X$. Let $K_{\mathrm{ch}} \subset K_0(1)$ be the principal level at $M$ (elements reducing to $1$ at every $v \in M$), and define the unscaled lift
+\[
+\Phi_X = \mathcal{S}_{K_{\mathrm{ch}}}(K_X) = \sum_{[g] \in U(1)(E) \backslash G_{f,1} / K_{\mathrm{ch}}} \frac{K_X(g)}{|\operatorname{Aut}(g)|} \in \mathcal{A}(O_X).
+\]
+
+\begin{proposition}[Adjointness, hook number, and Galois conjugates of rank-one lifts]\label{prop:char-lift-core}
+Let $X$ be a rank-one lift datum on $I_n$ ($N = |n| \ge 2$).
+\begin{enumerate}[label=(\alph*)]
+\item The map $g \mapsto K_X(g)$ is $U(1)(E)$-left-invariant and $K_{\mathrm{ch}}$-right-invariant. For every $z \in G_{f,1}$, $\Phi_X = \mathcal{S}_{K_{\mathrm{ch}}}(g \mapsto K_X(gz))$.
+\item For every $\eta \in V_{\kappa_X}(n)$, the Fock polynomial $P_\eta$ equals the Schur coefficient polynomial $z \mapsto (\eta^T G_{\kappa_X}) S_{\kappa_X}(z)\mathbf{1}$. Consequently, for all $(x, g) \in U(1)(\mathbb{A}_E)$ and $(y, h) \in U(I_n)(\mathbb{A}_E)$,
+\[
+\theta_{I_1, I_n}\bigl(\omega((x, g), (y, h)) f_\eta\bigr) = \langle \bar\eta, \rho_{\kappa_X}(y^{-1}) K_X(g)(h) \rangle_{\mathrm{Gram}},
+\]
+independent of $x \in U(1)(\R)$. In particular, $K_X(g)$ coincides with the vector kernel form of $O_X$ at $(x, g)$, $\mathcal{D}_{O_X}(y)(x, g) = \langle K_X(g), y \rangle$, and for all $z \in G_{f,1}$,
+\[
+\langle \Phi_X, y \rangle = \mathcal{S}_{K_{\mathrm{ch}}}\bigl(g \mapsto \mathcal{D}_{O_X}(y)(1, gz)\bigr).
+\]
+\item When $\ell = 0$, every coordinate of $K_X(g)(h)$ equals
+\[
+\theta_{I_1, I_n}^{1, \chi_V}[\Psi_{\mathrm{bl}}, 1]((1, g), (1, h)).
+\] For general $\ell$, the hook number of $\kappa_X$ is $\mathrm{hk}(\kappa_X) = \prod_{\tau \in \Phi} \ell_\tau!$, and scaling the jet variable by $c \in \C$ multiplies $K_X(g)(h)$ by $c^{\sum_\tau \ell_\tau}$.
+\item The parameter $0$ on $I_1$ fits $O_X$. Moreover, for any descent pair $O$ and any form $y \in \mathcal{A}(O)$ having the Hecke polynomials of a lift at a split place $w \notin S_O \cup \overline{S_O}$, the operator $H_w(X_{O,w})$ annihilates $y$.
+\item Suppose $Q = \emptyset$ and $N = 2m'$ is even. Fix $\sigma \in \operatorname{Aut}(\C/K)$ inducing the permutation $e = \pi_\sigma$ of $\Phi$. There exist constants $t, l \in \C$ and $u \in U(1)(\mathbb{A}_E)$ depending only on $n, M, \sigma$ (with $|t| = \Omega^{-1/2}$ and $l \neq 0$) such that if $Y$ is a lift datum on $M$ with row lengths $\ell_{e^{-1}(\tau)}$ and character $\mu'$ satisfying $\mu'(v) = \sigma(\mu(v))$ on finite adeles $v$, then for $D = \sum_\tau \ell_\tau$, every $h \in G_{f,n}$, and every tableau index $i$,
+\begin{multline*}
+\sigma\bigl((\lambda_{\mathrm{jet}}^D \Phi_X)(h)_i\bigr) \\
+= t^D \bigl(l\,\chi_{V,Y}(u)\bigr)\,\frac{\sigma(\Delta(h'))}{\Delta(h')}\,\Phi_Y(h)_{i \circ e^{-1}},
+\end{multline*}
+where $h'$ is the finite image of $(1, h)$ in $U(\operatorname{Hom}(I_1, I_n))$ and $\Delta$ is the Weil multiplier.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Left $U(1)(E)$-invariance follows from equivariance of the theta kernel (with trivial archimedean weight on $U(1)$). For $k \in K_{\mathrm{ch}}$, $k$ reduces to $1$ at every $v \in M$, so $\omega((1, k), 1)f_{\mathrm{bl}} = f_{\mathrm{bl}}$. Since $G_{f,1}$ is commutative, conjugation by $z$ fixes $K_{\mathrm{ch}}$, so right translation by $z$ permutes the double cosets and preserves $\mathcal{S}_{K_{\mathrm{ch}}}$.
+
+(b) Both $\eta \mapsto P_{\mathrm{Weyl}}(\eta)$ and $\eta \mapsto \operatorname{rename}(P_\eta)$ are linear and agree on $GL_n(\C)$-translates of the highest evaluation vector by the intertwining law of the mixed Cartan embedding. Evaluating at $z$ via the Schur transformation law for rank-$1$ evaluation vectors (where the rank-$1$ evaluation vector is $\mathbf{1}$) yields $P_\eta(z) = (\eta^T G_{\kappa_X}) S_{\kappa_X}(z)\mathbf{1}$. Pairing $\bar\eta$ with $\rho_{\kappa_X}(y^{-1})K_X(g)(h)$ evaluates the jet of $\theta$ along the polynomial $P_\eta$ moved by $y^{-1}$ (while $x \in U(1)(\R)$ acts trivially), giving the theta value of $\omega((x,g),(y,h))f_\eta$. Identifying $K_X(g)$ with the vector kernel form yields $\mathcal{D}_{O_X}(y)(x,g) = \langle K_X(g), y\rangle$, and summing over classes via~(a) gives the formula for $\langle \Phi_X, y\rangle$.
+
+(c) In degree $0$ every basis minor is $1$, so the rows of $S_{\kappa_X}$ sum to $1$ and the Schur jet collapses to the scalar kernel. For a single-row weight $\kappa_\tau = (\ell_\tau)$, the hook-length product at $\tau$ is $\ell_\tau!$, so $\mathrm{hk}(\kappa_X) = \prod_\tau \ell_\tau!$. Scaling each variable by $c$ multiplies a homogeneous polynomial of total degree $\sum_\tau \ell_\tau$ by $c^{\sum_\tau \ell_\tau}$.
+
+(d) The Harish-Chandra parameter of the trivial weight on $I_1$ is $0$, which corresponds under the block rule to the parameter of $\kappa_X$ on $I_n$. If $y$ has the Hecke polynomial of a lift at $w$, its $H_w(T)$-eigenvalue contains the $q$-Pochhammer factor $\prod_{l=0}^{n-r-1}(1 - q_w^l \nu_w T)$, whose last factor ($l = n - r - 1$) vanishes at $T = X_{O,w} = (\nu_w q_w^{n-r-1})^{-1}$.
+
+(e) By the jet-conjugation theorem~\cite{PaperI,ShimuraCM}, there exist $t \in \C$ with $|t|^2 = \Omega^{-1}$, a finite idele $b$, and a $\sigma$-semilinear map $L$ on $\mathcal{S}(\operatorname{Hom}(I_1, I_n))$ scaling translations by $b$, intertwining $\sigma$-conjugation of $\lambda_{\mathrm{jet}}$-scaled jets with $t$-scaled jets via $e = \pi_\sigma$, and satisfying $L(\mathcal{S}_M(\Psi)\mathrm{vac}) = l\,\omega(1, z_{\mathrm{sc}})\mathcal{S}_M(\sigma\circ\Psi)\mathrm{vac}$ for some $l \neq 0$ and $z_{\mathrm{sc}} \in U(1)(\mathbb{A}_{E,f})$. Because $Q = \emptyset$, the residue block datum takes values in $\{0, 1\}$, so $\sigma$ fixes it. Moving $L$ past $\omega((1, g), (1, h))$ introduces the multiplier ratio $\frac{\sigma(\Delta(g'))}{\Delta(g')}\frac{\sigma(\Delta(h'))}{\Delta(h')}$. Because $N = 2m'$ is even, $\Delta(g') = \Delta(g^{-1})^{2m'}$, and $\bigl(\frac{\sigma(\Delta(g^{-1}))}{\Delta(g^{-1})}\bigr)^2 = \frac{\sigma(\upsilon(\det g))}{\upsilon(\det g)}$, whence
+\[
+\frac{\sigma(\Delta(g'))}{\Delta(g')} = \biggl(\frac{\sigma(\upsilon(\det g))}{\upsilon(\det g)}\biggr)^{m'}.
+\]
+Combining this with $\mu'(\det g) = \sigma(\mu(\det g))$ gives
+\[
+\sigma\bigl(\chi_{V,X}(\det g)^{-1}\bigr)\,\frac{\sigma(\Delta(g'))}{\Delta(g')} = \chi_{V,Y}(u)\,\chi_{V,Y}\bigl(\det(g z_{\mathrm{sc}}^{-1})\bigr)^{-1},
+\]
+where $u = \det(1, z_{\mathrm{sc}}^{-1})$. Summing term-by-term over the classes of $U(1)$ (translated by $z_{\mathrm{sc}}^{-1}$ on the right-hand side by~(a)) and applying~(c) with $\sum_\tau \ell_{e^{-1}(\tau)} = D$ yields the stated identity.
+\end{proof}
+
+\subsubsection{Rallis inner product formula, squared norm, and twisted ratios}
+
+\begin{theorem}[Squared norm of a rank-one character lift]\label{thm:char-lift-norm}
+Let $X$ be a rank-one lift datum on $I_n$ of even rank $N = 2k \ge 4$ ($k \ge 2$).
+\begin{enumerate}[label=(\alph*)]
+\item The unscaled lift satisfies $\Phi_X = [K_0(1) : K_{\mathrm{ch}}]\,\Theta_{O_X}(1)$, where $\Theta_{O_X}(1)$ is the theta lift of the constant function $1$ on $U(1)(\mathbb{A}_E)$, and $\Phi_X$ has the Hecke polynomials of a lift of the trivial eigensystem at all split places $w \notin S_X \cup \overline{S_X}$.
+\item Let $C_N = \operatorname{vol}([U(I_n)])\operatorname{vol}([U(1)]) / \zeta_{E^+}(2k) \neq 0$, where $\zeta_{E^+}(2k)$ denotes the Euler product of the place-sign character at $k$. Then
+\begin{multline*}
+\|\Phi_X\|^2 = C_N \biggl(\prod_{v \in M} (q_v - 1)\biggr)\,\mathrm{hk}(\kappa_X)\,|V_{\kappa_X}(n)| \\
+\times L^{S_X}(k, \mu^{-1})\,\operatorname{Nm}(Q)^{2k-1}.
+\end{multline*}
+\item For a critical pair $p = (\nu, z)$ with $z \ge 2$, define the scaled lift
+\[
+\varphi_{p,\vartheta} = \lambda_{\mathrm{vac}}^{2z}\,(\bar\pi_M \lambda_{\mathrm{jet}})^{J(p)}\,\Phi_{X(p,\vartheta)},
+\]
+where $\lambda_{\mathrm{vac}}, \lambda_{\mathrm{jet}}$ are the vacuum and jet scales at the tower level of $E$ and $\pi_M \in \mathcal{O}_K$ has norm $M$. and set $L^{\mathrm{alg}}(p, \vartheta) = \|\varphi_{p,\vartheta}\|^2/\operatorname{Nm}(Q)^{2z-1}$ and $L^{\mathrm{int}}(p, \vartheta) = n_{\mathrm{Aut}}\,n_\nu^2\,L^{\mathrm{alg}}(p, \vartheta)$. Then $\varphi_{p,\vartheta} \neq 0$, $L^{\mathrm{alg}}(p, \vartheta) > 0$, and there is a constant $A_p \neq 0$ independent of $\vartheta$ such that
+\[
+L^{\mathrm{alg}}(p, \vartheta) = A_p\,L^{M_{\mathrm{ch}} \cup Q}\bigl(z, (\nu\vartheta)^{-1}\bigr) = A_p\,L^{M_{\mathrm{ch}} \cup Q}(z, \nu\vartheta).
+\]
+Consequently, $\operatorname{ratio}_p(\vartheta) = L^{\mathrm{alg}}(p, \vartheta)/L^{\mathrm{alg}}(p, 1) = L^{\mathrm{int}}(p, \vartheta)/L^{\mathrm{int}}(p, 1)$, and $\varphi_{p,\vartheta}$ is fixed by $\prod_{v \in M_{\mathrm{ch}}} GL_1(k_v)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) For any $y \in \mathcal{A}(O_X)$, adjointness of lift and descent and Proposition~\ref{prop:char-lift-core}(b) give
+\begin{align*}
+\langle \Theta_{O_X}(1), y \rangle &= \int_{[U(1)]} \mathcal{D}_{O_X}(y)(g)\,dg \\
+&= [K_0(1) : K_{\mathrm{ch}}]^{-1}\,\mathcal{S}_{K_{\mathrm{ch}}}\bigl(g \mapsto \langle K_X(g), y\rangle\bigr) = [K_0(1) : K_{\mathrm{ch}}]^{-1}\langle \Phi_X, y \rangle.
+\end{align*}
+Thus $\Phi_X = [K_0(1) : K_{\mathrm{ch}}]\,\Theta_{O_X}(1)$. Since the constant function $1$ on $U(1)$ has Hecke polynomial $1 - Y$, Hecke transfer along $\Theta_{O_X}$ gives the lift Hecke polynomial for $\Phi_X$.
+
+(b) Converting the algebraic inner product to the Petersson inner product introduces the factor $[K_0(n) : K_{O_X}]\,|V_{\kappa_X}(n)|$. The block datum $f_{\mathrm{bl}}$ is sharp for $(U(1), \chi_V)$ at level $K_{\mathrm{ch}}$ with mass $m_{\mathrm{bl}}/[K_0(1) : K_{\mathrm{ch}}]$, where
+\[
+m_{\mathrm{bl}} = \biggl(\prod_{v \in M} q_v^{-N}\biggr)\biggl(\prod_{w \in Q} \frac{q_w - 1}{q_w}\biggr).
+\]
+Because $U(1)(\R)$ fixes the highest-weight Fock vector $v_0$ of squared Fock norm $\mathrm{hk}(\kappa_X)$ and $1$ is translation-invariant on $[U(1)]$, the Rallis inner product formula~\cite{Rallis,KR} yields
+\begin{multline*}
+\|\Theta_{O_X}(1)\|^2 = \frac{\operatorname{vol}([U(1)])\operatorname{vol}([U(I_n)])}{[K_0(1) : K_{\mathrm{ch}}]}\,|V_{\kappa_X}(n)|\,\mathrm{hk}(\kappa_X) \\
+\times [K_0(n) : K_{O_X}]\,m_{\mathrm{bl}}\,\Sigma_{\mathrm{vac}}(1, N, \chi_V, S_X^c).
+\end{multline*}
+Here the vacuum sum evaluates to the partial Euler product
+\[
+\Sigma_{\mathrm{vac}}(1, N, \chi_V, S_X^c) = \frac{L^{S_X}(k, \mu^{-1})}{\zeta_{E^+}(2k)}\prod_{v \in S_X} (1 - q_v^{-N})^{-1}.
+\]
+Meanwhile, $[K_0(1) : K_{\mathrm{ch}}] = \prod_{v \in M}(q_v - 1)$, while the index of $K_{O_X}$ in $K_0(n)$ is
+\[
+[K_0(n) : K_{O_X}] = \biggl(\prod_{v \in M} (q_v^N - 1)\biggr)\biggl(\prod_{w \in Q} \sum_{j=0}^{N-1} q_w^j\biggr),
+\]
+reflecting the stabilizer of a nonzero vector at $v \in M$ and the stabilizer of a hyperplane at $w \in Q$. At each $v \in M$, $q_v^{-N}(q_v^N - 1)(1 - q_v^{-N})^{-1} = 1$; at each $w \in Q$, $\frac{q_w - 1}{q_w}(\sum_{j=0}^{N-1} q_w^j)(1 - q_w^{-N})^{-1} = q_w^{N-1}$. Multiplying by $[K_0(1) : K_{\mathrm{ch}}]^2$ (from~(a)) yields the exact formula for $\|\Phi_X\|^2$.
+
+(c) In part~(b) applied to $X = X(p, \vartheta)$ with $N = 2z$, every factor except $L^{M_{\mathrm{ch}} \cup Q}(z, (\nu\vartheta)^{-1})$ and $\operatorname{Nm}(Q)^{2z-1}$ is independent of $\vartheta$. Multiplying by the nonzero scalar $|\lambda_{\mathrm{vac}}^{2z}(\bar\pi_M \lambda_{\mathrm{jet}})^{J(p)}|^2$ and dividing by $\operatorname{Nm}(Q)^{2z-1}$ gives $L^{\mathrm{alg}}(p, \vartheta) = A_p\,L^{M_{\mathrm{ch}} \cup Q}(z, (\nu\vartheta)^{-1})$ with $A_p \neq 0$. Because $\nu\vartheta$ is unramified outside $M_{\mathrm{ch}} \cup Q$, its partial $L$-function agrees with that of $(\nu\vartheta)^{-1}$, and since its weight $-c$ is nonzero and $z \ge 1$, the $L$-value is nonzero. Hence $\varphi_{p,\vartheta} \neq 0$, $L^{\mathrm{alg}}(p, \vartheta) > 0$, and $A_p$ cancels in the positive quotient $L^{\mathrm{alg}}(p, \vartheta)/L^{\mathrm{alg}}(p, 1) = \operatorname{ratio}_p(\vartheta)$. Finally, $\prod_{v \in M_{\mathrm{ch}}} GL_1(k_v)$ fixes the constant function $1$ and commutes with the theta lift, so it fixes $\varphi_{p,\vartheta}$.
+\end{proof}
+
+\subsubsection{Integrality, integral measures, and the determinant period at \texorpdfstring{$z = 1$}{z = 1}}
+
+\begin{definition}\label{def:integral-measure}
+A function $F$ on tame characters of $U(1)(\mathbb{A}_E)$ is an \emph{integral measure at the modulus $Q$} of $\vartheta$ if there exist a finite index set $\alpha$, points $u_a \in U(1)(\mathbb{A}_E)$, and constants $c_a \in \C$ ($a \in \alpha$) that are integral at every prime $\ell \nmid \operatorname{Nm}(Q)$ (meaning $|\iota_\ell(c_a)| \le 1$ for every embedding $\iota_\ell : \C \hookrightarrow \C_\ell$) such that
+\[
+F(\vartheta') = \sum_{a \in \alpha} c_a\,\vartheta'(u_a)
+\]
+for every tame character $\vartheta'$ of modulus $Q$.
+\end{definition}
+
+\begin{proposition}[Integrality and integral measure for $L^{\mathrm{int}}$]\label{prop:alg-part-int}
+Let $p = (\nu, z)$ be a critical pair with $z \ge 2$ and $\vartheta$ a tame character of modulus $Q$.
+\begin{enumerate}[label=(\alph*)]
+\item If $F$ is an integral measure at $Q$, then so is $\vartheta' \mapsto |F(\vartheta')|^2$.
+\item Let $I(\vartheta) = (U(1)(E)\backslash G_{f,1}/K_{\mathrm{ch}}) \times \prod_{w \in Q} k_w^\times$, and for $a = (c, A) \in I(\vartheta)$ let $g_a = c^{\mathrm{out}} \tilde A^{-1} \in G_{f,1}$ where $\tilde A \in K_0(1)$ lifts $A$. Then for every $h \in G_{f,2z}$,
+\[
+\varphi_{p,\vartheta}(h) = \sum_{a \in I(\vartheta)} K_{p,\vartheta}^{\mathrm{pt}}(g_a, h),
+\]
+where $K_{p,\vartheta}^{\mathrm{pt}}$ is the $(\bar\pi_M \lambda_{\mathrm{jet}})$-scaled Schur jet of the $\lambda_{\mathrm{vac}}^{2z}$-scaled identity-block indicator datum.
+\item For every prime $\ell \nmid \operatorname{Nm}(Q)$ and every embedding $\iota_\ell : \C \hookrightarrow \C_\ell$, the $\ell$-adic Weyl gauge of $n_\nu K_{p,\vartheta}^{\mathrm{pt}}(g, h)$ at $h$ is at most $1$. Hence $n_\nu \varphi_{p,\vartheta}$ is integral at $\iota_\ell$, and $L^{\mathrm{int}}(p, \vartheta)$ is integral at all primes $\ell \nmid \operatorname{Nm}(Q)$ (and at all primes when $\vartheta = 1$).
+\item For every $\vartheta'$ of modulus $Q$,
+\[
+\|\varphi_{p,\vartheta'}\|^2 = \sum_{a, b \in I(\vartheta)} \vartheta'\bigl(\det((1, g_b)/(1, g_a))\bigr)\,P_{a,b},
+\]
+where $P_{a,b} = \mathcal{S}_{K_{O}}\bigl(h \mapsto \langle K_{p,\vartheta_0}^{\mathrm{pt}}(g_b, h), K_{p,\vartheta_0}^{\mathrm{pt}}(g_a, h)\rangle_{\mathrm{Gram}}\bigr)$ depends only on $Q$ (with $\vartheta_0$ the trivial character regarded as having modulus $Q$). Since $n_{\mathrm{Aut}} n_\nu^2 P_{a,b}$ is integral away from $\operatorname{Nm}(Q)$, the function $\vartheta' \mapsto L^{\mathrm{int}}(p, \vartheta')$ is an integral measure at $Q$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) If $F(\vartheta') = \sum_a c_a \vartheta'(u_a)$, then $|F(\vartheta')|^2 = F(\vartheta')\overline{F(\vartheta')} = \sum_{a,b} c_a \overline{c_b}\,\vartheta'(u_a u_b^{-1})$, and $\overline{c_b}$ is integral at $\iota_\ell$ because $c_b$ is integral at $\iota_\ell \circ \mathrm{conj}$.
+
+(b) At level $K_{\mathrm{ch}}$ (for $M$ large), every class stabilizer of $U(1)$ is trivial, hence $\Phi_{X(p,\vartheta)} = \sum_c K_{X(p,\vartheta)}(c^{\mathrm{out}})$. Expanding the residue block datum at $Q$ as a sum of identity-block indicators translated by $\tilde A^{-1}$, and pulling $\lambda_{\mathrm{vac}}^{2z}$ and $(\bar\pi_M \lambda_{\mathrm{jet}})^{J(p)}$ into the datum and the Schur jet, gives
+\[
+\varphi_{p,\vartheta}(h) = \sum_{a \in I(\vartheta)} K_{p,\vartheta}^{\mathrm{pt}}(g_a, h).
+\]
+
+(c) The datum denominator $M^{2f \cdot 2z} = M^{4fz}$ places the scaled point datum into the standard integral data of level $M$, and $(Md)^{J(p)}$ clears the jet denominators (since $|\bar\pi_M|_\ell \le 1$ and the total box count is $J(p)$). Hence $n_\nu = M^{4fz}(Md)^{J(p)}$ makes $n_\nu K_{p,\vartheta}^{\mathrm{pt}}(g, h)$ have $\ell$-adic Weyl gauge $\le 1$. By the ultrametric inequality on the finite sum in~(b), $n_\nu \varphi_{p,\vartheta}$ is integral at $\iota_\ell$. Since $n_{\mathrm{Aut}}$ is divisible by every stabilizer order $|\operatorname{Aut}(h)|$ and $\operatorname{Nm}(Q)$ is an $\ell$-adic unit, $L^{\mathrm{int}}(p, \vartheta) = n_{\mathrm{Aut}} \langle n_\nu \varphi_{p,\vartheta}, n_\nu \varphi_{p,\vartheta} \rangle / \operatorname{Nm}(Q)^{2z-1}$ is integral at $\iota_\ell$.
+
+(d) For $\vartheta'$ of modulus $Q$, the Weil action pulls $\vartheta'(\det(1, g_a))^{-1}$ out of $K_{p,\vartheta'}^{\mathrm{pt}}(g_a, h)$, leaving $K_{p,\vartheta_0}^{\mathrm{pt}}(g_a, h)$, while the level group $K_O$ depends only on $Q$. Expanding $\langle \varphi_{p,\vartheta'}, \varphi_{p,\vartheta'} \rangle$ via sesquilinearity and $\overline{\vartheta'(u)^{-1}} = \vartheta'(u)$ yields the double sum with coefficients $P_{a,b}$. By~(c), both factors in $P_{a,b}$ have Weyl gauge $\le 1$ after multiplying by $n_\nu$, and $n_{\mathrm{Aut}}$ clears the class stabilizers, so $n_{\mathrm{Aut}} n_\nu^2 P_{a,b} \operatorname{Nm}(Q)^{-(2z-1)}$ is integral away from $\operatorname{Nm}(Q)$. Thus $L^{\mathrm{int}}(p, \cdot)$ is an integral measure at $Q$.
+\end{proof}
+
+To handle the point $z = 1$ (which enters via rank-two determinant periods in~\cite{PaperIV}), we record the Euler-factor insertion formula for determinant theta periods on $(I_n, I_n)$.
+
+\begin{proposition}[Determinant theta period and prime insertion]\label{prop:period-at-one}
+Let $\alpha$ be an automorphic character of $[U(1)]$ of weight $-c \in (-\N)^\Phi$ and tame part $\psi$ trivial outside the primes of a modulus $\mathfrak{m}$. Define the determinant theta kernel and period on $(I_n, I_n)$ ($N = |n|$) by
+\[
+K_{\det}(n, \alpha, c, \mathfrak{m}, \Psi)(g) = \theta_{I_n, I_n}^{\alpha, \alpha}\biggl[\Psi, \prod_{\tau \in \Phi} (\det Z_\tau)^{c_\tau}\biggr](1, g),
+\]
+and $P_{\det}(n, \alpha, c, \mathfrak{m}, \psi) = \mathcal{S}_{K_0(n)}\bigl(K_{\det}(n, \alpha, c, \mathfrak{m}, \chi_{\mathfrak{m}}\circ\det)\bigr)$, where $\chi_{\mathfrak{m}}$ is the character modulo $\mathfrak{m}$ built from $\psi$.
+\begin{enumerate}[label=(\alph*)]
+\item The kernel $K_{\det}(n, \alpha, c, \mathfrak{m}, \chi_{\mathfrak{m}}\circ\det)$ is $U(I_n)(E)$-left-invariant and $K_0(n)$-right-invariant, and
+\[
+P_{\det}(n, \alpha, c, \mathfrak{m}, \psi) = \mathcal{S}_{K_0(n)}\biggl(g \mapsto \sum_{y \in GL_n(R_{\mathfrak{m}})} K_{\det}(n, \alpha, c, \mathfrak{m}, \mathbf{1}_{\{1_n\}})(g\,\tilde y)\biggr),
+\]
+where $\tilde y \in K_0(n)$ lifts $y$.
+\item If $\mathfrak{m}'$ is a modulus whose primes are those of $\mathfrak{m}$ together with one new prime $v \notin \operatorname{supp}(\mathfrak{m})$ of norm $q_v$, then $v$ is split and
+\[
+P_{\det}(n, \alpha, c, \mathfrak{m}', \psi) = \biggl(\prod_{l=0}^{N-1} \bigl(1 - q_v^l\,\alpha_{\mathrm{Frob}, n}(v)^{-1}\bigr)\biggr)\,P_{\det}(n, \alpha, c, \mathfrak{m}, \psi).
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Left $U(I_n)(E)$-invariance follows from the equivariance of the theta kernel: substituting $\gamma^{-1}$ into $\prod_\tau (\det Z_\tau)^{c_\tau}$ multiplies it by $\prod_\tau \Phi_\tau(\det\gamma)^{-c_\tau}$, which cancels the automorphy factor $\prod_\tau \Phi_\tau(\det\gamma)^{c_\tau}$ from $\alpha$. Right $K_0(n)$-invariance holds because $k \in K_0(n)$ acts on $\chi_{\mathfrak{m}}\circ\det$ by $\alpha(\det k)\chi_{\mathfrak{m}}(\det(k^{-1}y)) = \chi_{\mathfrak{m}}(\det y)$ since $\psi$ is trivial off $\mathfrak{m}$. Expanding $\chi_{\mathfrak{m}}(\det x) = \sum_{y \in GL_n(R_{\mathfrak{m}})} \chi_{\mathfrak{m}}(\det y)\mathbf{1}_{\{y\}}(x)$ and moving $\tilde y$ into the datum turns $\mathbf{1}_{\{1_n\}}$ into $\chi_{\mathfrak{m}}(\det y)\mathbf{1}_{\{y\}}$, yielding the stated class-sum formula.
+
+(b) Because $\mathfrak{m}'$ is coprime to $\overline{\mathfrak{m}'}$, $v$ is split and $\alpha\circ\mathrm{BC}$ is unramified at $v$. Put $X = \alpha_{\mathrm{Frob}, n}(v)^{-1}$. The datum for $\mathfrak{m}$ is vacuum at $v$; applying the Hecke polynomial sum $\sum_{U \le k_v^n} c_X(U)\,\omega(1, \gamma_U)$ inserts at $v$ the local function $x \mapsto \prod_{l=0}^{N - \operatorname{rk} x - 1}(1 - q_v^l)$, which equals $1$ if $x \in GL_n(k_v)$ and $0$ otherwise (the $l = 0$ factor vanishes whenever $\operatorname{rk} x < N$). Since $\psi_v = 1$, this function is $\psi_v \circ \det$, so the sum produces the datum for $\mathfrak{m}'$. Applying $\theta$ gives
+\[
+K_{\det}(\mathfrak{m}')(g) = \sum_{U \le k_v^n} c_X(U)\,K_{\det}(\mathfrak{m})(g\gamma_U).
+\]
+Integrating over $[U(I_n)]$ (which is right-translation invariant) converts each translated class sum back to $P_{\det}(\mathfrak{m})$, and the $q$-binomial theorem evaluates $\sum_{U \le k_v^n} c_X(U) = \prod_{l=0}^{N-1}(1 - q_v^l X)$.
+\end{proof}
+
+\subsubsection{Archimedean bounds and untwisted height via empty-row comparison}
+
+\begin{proposition}[Archimedean bounds and Galois conjugates of $\|\varphi_{p,1}\|^2$]\label{prop:alg-part-size}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Let $p = (\nu, z)$ be a flat critical pair ($c_\tau = z$ for all $\tau$) on $n$ ($|n| = 2z \ge 4$). Then $n_{\mathrm{Aut}} n_\nu^2 \le \exp(x^{33})$, and for all $\sigma \in \operatorname{Aut}(\C)$,
+\[
+\bigl|\sigma\bigl(L^{\mathrm{int}}(p, 1)\bigr)\bigr| \le \exp(x^{34}).
+\]
+\item For every even rank $N = 2z \ge 4$ and every $\sigma \in \operatorname{Aut}(\C/K)$, there exists a real constant $c_\sigma$ (depending only on $\mathcal{D}, N, \sigma$) such that for every critical pair $p = (\nu, z)$ on $n$ ($|n| = 2z$),
+\[
+\log\bigl|\sigma\bigl(\|\varphi_{p,1}\|^2\bigr)\bigr| = c_\sigma + r_\sigma + \sum_{\tau \in \Phi} s_\infty(c_\tau - z),
+\]
+where $r_\sigma \ge -4f$, and $r_\sigma \le 4f$ whenever $p$ is flat.
+\item If $4 \le |n| \le t$ is even, then for every weight-zero character $\chi$ of $[U(1)]$ with tame part supported on $M_{\mathrm{ch}}$, there exists a flat critical pair $q = (\nu, |n|/2)$ on $n$ with $\nu\upsilon^{|n|/2} = \chi$ and the same tame part.
+\item Let $p = (\nu, z)$ be a main pair for $j$ ($m < z \le r$, tame part $\chi_M^j$, and $w_j(\tau) + r - t \le c_\tau \le w_j(\tau)$). Then $c_\tau - z \in [\kappa_\tau, \kappa_\tau + x^{42}]$ for every $\tau \in \Phi$, and the constant family $\|\varphi_{p,1}\|^2$ has height at most $\mathrm{budget} - \sum_{\tau \in \Phi} s_\infty(\kappa_\tau)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Since $p$ is flat, $J(p) = 0$ and the weight is trivial, so the test vector has norm $1$ and the modulus at $\vartheta = 1$ has residue ring of size $M^f$. By the archimedean jet bound~\cite{PaperI}, each conjugate kernel value has Gram norm at most
+\[
+C = M^{f N}\exp\bigl(c_{\mathcal{P}}(q_1 N + 1)^2 + f N \log 4\bigr).
+\]
+The class numbers of $U(1)$ at $K_{\mathrm{ch}}$ and of $U(I_n)$ at $K_O$ are each bounded by $\exp(x^{30})$, so $\|\varphi_{p,1}\|^2_\sigma \le \exp(x^{30})(\exp(x^{30})C)^2$. By Cauchy--Schwarz, $|\sigma(\|\varphi_{p,1}\|^2)| \le \|\varphi_{p,1}\|_\sigma \|\varphi_{p,1}\|_{\sigma\circ\mathrm{conj}} \le \exp(x^{30})(\exp(x^{30})C)^2$. Also $\log(n_{\mathrm{Aut}} n_\nu^2) = \log n_{\mathrm{Aut}} + 8fz\log M \le x^{33}$ by the parameter scale inequalities of~\cite{PaperI}, and combining the logarithms gives $|\sigma(L^{\mathrm{int}}(p, 1))| \le \exp(x^{34})$.
+
+(b) Set $A = \lambda_{\mathrm{jet}}^{J(p)} \Phi_{X(p, 1)}$, so that $\|\varphi_{p,1}\|^2 = |\lambda_{\mathrm{vac}}^{2z}|^2 M^{J(p)} \langle A, A \rangle$ (since $|\bar\pi_M|^2 = M$). Let $\sigma' = \mathrm{conj} \circ \sigma \circ \mathrm{conj} \in \operatorname{Aut}(\C/K)$; then $\sigma'$ induces the same permutation $e = \pi_\sigma$ of $\Phi$ as $\sigma$. Applying Proposition~\ref{prop:char-lift-core}(e) to both $\sigma$ and $\sigma'$ produces constants $(t, l, u)$ and $(t', l', u')$ with $|t| = |t'| = \Omega^{-1/2}$ and $l, l' \neq 0$, and conjugate lift data $Y$ on $M_{\mathrm{ch}}$ with row lengths $c_{e^{-1}(\tau)} - z$. In $\sigma(\langle A, A \rangle)$, the Weil multiplier ratios satisfy
+\[
+\frac{\sigma(\Delta(h'))}{\Delta(h')}\,\overline{\frac{\sigma'(\Delta(h'))}{\Delta(h')}} = \frac{\sigma(\Delta(h'))}{\Delta(h')}\,\frac{\sigma(\overline{\Delta(h')})}{\overline{\Delta(h')}} = 1
+\]
+because $|\Delta(h')| = 1$. Hence
+\[
+|\sigma(\langle A, A \rangle)| = \Omega^{-J(p)}\,|l' l|\,\|\Phi_Y\|^2.
+\]
+By Theorem~\ref{thm:char-lift-norm}(b) (with $Q = \emptyset$),
+\[
+\|\Phi_Y\|^2 = |C_N|\biggl(\prod_{v\in M}(q_v - 1)\biggr)\biggl(\prod_\tau (c_\tau - z)!\biggr)|V_{\kappa_Y}(n)|\,|L^{M_{\mathrm{ch}}}(z, \mu_Y^{-1})|.
+\] Because $z \ge 2$, the Euler product bound gives $|\log |L^{M_{\mathrm{ch}}}(z, \mu_Y^{-1})|| \le 4f$, while $\log |V_{\kappa_Y}(n)| \ge 0$ (and $= 0$ when $p$ is flat, since $\dim V_0(n) = 1$). Setting $r_\sigma = \log |V_{\kappa_Y}(n)| + \log |L^{M_{\mathrm{ch}}}(z, \mu_Y^{-1})|$ and absorbing the $(p$-independent$)$ terms into $c_\sigma$ yields
+\[
+\log|\sigma(\|\varphi_{p,1}\|^2)| = c_\sigma + r_\sigma + \sum_{\tau \in \Phi} \bigl(\log(c_\tau - z)! + (c_\tau - z)\log(M/\Omega)\bigr),
+\]
+which is the claimed identity.
+
+(c) Putting $z = |n|/2 \ge 2$ and $\nu = \chi \upsilon^{-z}$, $\nu$ has weight $-z$ at every $\tau \in \Phi$, tame part equal to that of $\chi$, and $z \le t \le 4b$. Thus $q = (\nu, z)$ is a flat critical pair with $\nu\upsilon^z = \chi$.
+
+(d) For a main pair $p$, $z \le r$ and $\kappa_\tau + t \le w_j(\tau) \le \kappa_\tau + x^{42}$~\cite{PaperI}, so $\kappa_\tau \le w_j(\tau) + r - t - z \le c_\tau - z \le w_j(\tau) \le \kappa_\tau + x^{42}$. By~(c), pick a flat critical pair $q$ of the same rank $2z$ over $\chi = 1$, and form the multiplier
+\[
+H = \frac{L^{\mathrm{int}}(q, 1)}{\|\varphi_{p,1}\|^2} \neq 0.
+\]
+Then $H \cdot \|\varphi_{p,1}\|^2 = L^{\mathrm{int}}(q, 1)$ is integral at every prime $\ell$ by Proposition~\ref{prop:alg-part-int}(c). For every $\sigma \in \operatorname{Aut}(\C/K)$, applying~(b) to $q$ and $p$ cancels $c_\sigma$:
+\begin{align*}
+\log|\sigma(H)| &= \log(n_{\mathrm{Aut}} n_{q}^2) + \log|\sigma(\|\varphi_{q,1}\|^2)| - \log|\sigma(\|\varphi_{p,1}\|^2)| \\
+&\le x^{33} + r_{q,\sigma} - r_{p,\sigma} - \sum_{\tau \in \Phi} s_\infty(c_\tau - z) \\
+&\le x^{33} + 8f - \sum_{\tau \in \Phi} s_\infty(\kappa_\tau) \le \mathrm{budget} - \sum_{\tau \in \Phi} s_\infty(\kappa_\tau),
+\end{align*}
+where we used~(a), $r_{q,\sigma} \le 4f$, $r_{p,\sigma} \ge -4f$, monotonicity of $s_\infty$ on $c_\tau - z \ge \kappa_\tau$, and $x^{33} + 8f \le \mathrm{budget}$~\cite{PaperI}. Since every $\sigma \in \operatorname{Aut}(\C)$ has the same moduli on $\C$ as an element of $\operatorname{Aut}(\C/K)$ (up to complex conjugation), this gives the stated height bound.
+\end{proof}
+
+\subsubsection{Central \texorpdfstring{$U(1)$}{U(1)}-action and rank-one denominator bounds}
+
+For a rank-one lift datum $Y$ on $I_n$, let $G_{f,1}$ act on $\mathcal{A}(O_Y)$ by scalar right translation $\pi_{\mathrm{cent}}(z)\varphi(h) = \varphi(h \cdot z I_n)$, and define the normalized central operator
+\[
+T_Y(z) = \chi_{V,Y}(\det(1, z))\,\pi_{\mathrm{cent}}(z) \in \operatorname{End}(\mathcal{A}(O_Y)).
+\]
+
+\begin{proposition}[Central action and projection denominator bound]\label{prop:central-action}
+Let $Y$ be a rank-one lift datum on $I_n$, with lift $\Phi_Y$ and chosen level $K_{\mathrm{ch}} \subset K_0(1)$.
+\begin{enumerate}[label=(\alph*)]
+\item For every $z \in G_{f,1}$, $T_Y(z)^* = T_Y(z^{-1})$, $T_Y(z^{-1})K_Y(g) = K_Y(gz)$, and $T_Y(z)\Phi_Y = \Phi_Y$.
+\item Each $\pi_{\mathrm{cent}}(z)$ commutes with the group-algebra action of $\prod_{v \in M} GL_1(k_v)$ and with every Hecke polynomial operator $H_w(X)$ ($w \notin S_Y \cup \overline{S_Y}$). If $z$ is integral above a prime $\ell$, then $T_Y(z^{-1})$ preserves $\ell$-adic integrality of forms in $\mathcal{A}(O_Y)$.
+\item Assume all class stabilizers of $U(1)$ at $K_{\mathrm{ch}}$ are trivial, and let $\{s_c\}$ represent the classes $U(1)(E)\backslash G_{f,1}/K_{\mathrm{ch}}$. If $y \perp \Phi_Y$, then $\sum_c T_Y(s_c)y \in \ker \mathcal{D}_{O_Y}$. Consequently, if $\Xi$ is orthogonal to all false lifts in $\ker \mathcal{D}_{O_Y}$, then $\Xi'' = \sum_c T_Y(s_c)^{-1}\Xi$ is orthogonal to all false lifts in $(\C\Phi_Y)^\perp$.
+\item Let $\ell$ be a prime, $\iota : \C \xrightarrow{\sim} \overline{\Q}_\ell$, and suppose the projection $\mathrm{pr}$ to the line $\C\Phi_Y$ has denominator at most $e^\beta$ at $\iota$ (in the sense of the $\ell$-adic denominator bound at $\iota$). If all class stabilizers of $U(1)$ at $K_{\mathrm{ch}}$ are trivial, then for any two test forms $\Xi, \Xi'$ at $\ell$,
+\[
+\bigl|\iota\langle \mathrm{pr}\,\Xi, \mathrm{pr}\,\Xi' \rangle\bigr| \le \exp\bigl(\beta + v_\ell(h_{K_{\mathrm{ch}}})\log\ell\bigr),
+\]
+where $h_{K_{\mathrm{ch}}} = |U(1)(E)\backslash G_{f,1}/K_{\mathrm{ch}}|$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Scalar translation preserves the inner product, and $\overline{\chi_{V,Y}(\det(1, z^{-1}))} = \chi_{V,Y}(\det(1, z))$, so $T_Y(z)^* = T_Y(z^{-1})$. In the Weil representation, $(z^{-1}, z^{-1}I_n)$ scales the block datum by $\chi_{V,Y}(\det(1, z^{-1}))^{-1}$, so $T_Y(z^{-1})K_Y(g) = K_Y(gz)$. Summing over classes via Proposition~\ref{prop:char-lift-core}(a) gives $T_Y(z)\Phi_Y = \Phi_Y$.
+
+(b) Scalar matrices are central in $G_{f,n}$, so $\pi_{\mathrm{cent}}(z)$ commutes with all right translations, hence with the chosen-place group-algebra action and all Hecke operators $H_w(X)$. If $z$ is integral above $\ell$, then $z^{-1} I_n$ is integral above $\ell$ and $|\iota_\ell(\chi_{V,Y}(\det(1, z^{-1})))| = 1$, so $T_Y(z^{-1})$ preserves the $\ell$-adic Weyl gauge.
+
+(c) Since all stabilizers are trivial, $\Phi_Y = \sum_c K_Y(s_c)$, and part~(a) gives $\sum_c T_Y(s_c)^{-1}K_Y(g) = \sum_c K_Y(g s_c) = T_Y(g^{-1})\Phi_Y = \Phi_Y$. Thus for $y \perp \Phi_Y$,
+\[
+\mathcal{D}_{O_Y}\biggl(\sum_c T_Y(s_c)y\biggr)(x, g) = \biggl\langle \sum_c T_Y(s_c)^{-1}K_Y(g), y \biggr\rangle = \langle \Phi_Y, y \rangle = 0.
+\]
+If $y \in (\C\Phi_Y)^\perp$ lies in the image of $e$ and in $\ker H_w(X_*)$, then by~(b) so does $\sum_c T_Y(s_c)y$, which also lies in $\ker\mathcal{D}_{O_Y}$; hence $\langle y, \Xi'' \rangle = \langle \sum_c T_Y(s_c)y, \Xi \rangle = 0$.
+
+(d) If $\Phi_Y = 0$ the bound is trivial. Otherwise choose representatives $s_c$ integral above $\ell$, and set $\Xi'' = \sum_c T_Y(s_c)^{-1}\Xi'$. By~(b) and~(c), $\Xi''$ is integral above $\ell$ and orthogonal to all false lifts in $(\C\Phi_Y)^\perp$. Moreover, since $T_Y(s_c)$ fixes $\Phi_Y$ and is unitary, $\mathrm{pr}\,\Xi'' = h_{K_{\mathrm{ch}}}\,\mathrm{pr}\,\Xi'$. On the one-dimensional space $\C\Phi_Y$, the clearing operator $\Lambda$ in the denominator bound at $\iota$ is multiplication by a scalar $\mu$ with $|\iota(\mu)| \ge e^{-\beta}$, and $|\iota\langle \Xi, \mu\,\mathrm{pr}\,\Xi''\rangle| \le 1$. Therefore
+\[
+|\iota(h_{K_{\mathrm{ch}}})|\,\bigl|\iota\langle \mathrm{pr}\,\Xi, \mathrm{pr}\,\Xi' \rangle\bigr| = \bigl|\iota\langle \Xi, \mathrm{pr}\,\Xi''\rangle\bigr| \le |\iota(\mu)|^{-1} \le e^\beta.
+\]
+Dividing by $|\iota(h_{K_{\mathrm{ch}}})| = \ell^{-v_\ell(h_{K_{\mathrm{ch}}})}$ yields the bound.
+\end{proof}
+
+\subsubsection{Four-block seesaw test forms and heights of twisted ratios}
+
+We first record two elementary averaging tools.
+
+\begin{lemma}[Character orthogonality and multiplicative pigeonhole]\label{lem:avg-pigeonhole}\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Let $S$ be a finite set of finite places containing $M$, $\Gamma \ge U(1)(E)$, $K \ge K_{\mathrm{ch}}$ open compact with trivial stabilizers on $U(1)(\mathbb{A}_{E,f})$, $\ell$ a prime, $\iota_\ell : \C \hookrightarrow \C_\ell$, and $s : G_{f,1} \to \C$. Then there exist $z \in G_{f,1}$ and a weight-zero character $\chi$ of $[U(1)]$ with tame part supported on $S$ such that
+\[
+|\iota_\ell(s(1))| \le \left|\iota_\ell\biggl(\frac{\mathcal{S}_K(g \mapsto \chi(\det(1, gz))\,s(gz))}{\mathcal{S}_K(1)}\biggr)\right|.
+\]
+\item Let $G$ be a finite group, $a, b : G \to \C$, $V \in \C$ with $V^{|G|} = \prod_{\chi \in G} a(\chi)b(\chi)$, and $\iota : \C \to F$ a homomorphism into a normed field. Then for every $\psi \in G$ there exist $\varphi, \chi \in G$ with $\varphi\chi = \psi$ and $|\iota(V)| \le |\iota(a(\varphi)b(\chi))|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since $G_{f,1}$ is commutative and stabilizers are trivial, $\mathcal{S}_K(f) = \sum_{o \in G_{f,1}/(\Gamma K)} f(o^{\mathrm{out}})$. Every character of the finite abelian group $G_{f,1}/(\Gamma K)$ lifts to a weight-zero character $\chi$ with tame part supported on $S$. Taking $z = (1^{\mathrm{out}})^{-1}$, character orthogonality gives
+\[
+\sum_{\chi} \frac{\mathcal{S}_K(g \mapsto \chi(\det(1, gz))\,s(gz))}{\mathcal{S}_K(1)} = s(1).
+\]
+By the ultrametric inequality on $\C_\ell$, some term has $\iota_\ell$-norm at least $|\iota_\ell(s(1))|$.
+
+(b) Choose $\chi \in G$ maximizing $|\iota(a(\psi\chi^{-1})b(\chi))|$. Since $\chi \mapsto \psi\chi^{-1}$ bijects $G$,
+\[
+|\iota(V)|^{|G|} = \prod_{\chi \in G} |\iota(a(\psi\chi^{-1})b(\chi))| \le \max_{\chi \in G} |\iota(a(\psi\chi^{-1})b(\chi))|^{|G|},
+\]
+and taking $|G|$-th roots yields the claim with $\varphi = \psi\chi^{-1}$.
+\end{proof}
+
+Now let $p = (\nu, z)$ be a main pair for $j$ (so $z > m \ge 10\,000$, hence $2z > 45$) and decompose the $2z$ indices of $I_{2z}$ into four blocks of sizes $12$, $4$, $4$, and $2z - 20$. For any flat pair $q$ on $I_{m'}$ and any map $F : G_{f,m'} \to \mathcal{A}(O_X)$, define the weighted class sum
+\[
+\mathcal{C}_{q,\vartheta}(F) = n_{\mathrm{Aut}}\,\mathcal{S}_{K_{O(q,\vartheta)}}\biggl(h \mapsto \frac{n_q}{\operatorname{Nm}(Q)^{m'-1}}\,\langle \mathbf{1}, n_q \varphi_{q,\vartheta}(h)\rangle_{\mathrm{Gram}}\,F(h)\biggr).
+\]
+
+\begin{proposition}[Point forms: inner products and normalized descents]\label{prop:tested-point-forms}
+Let $Y = (Y_v)_{v \in M}$ be a family of matrices $Y_v \in M_{n \times r}(k_v)$ of full column rank, and let $e' : r \hookrightarrow n$ be an injection of finite sets.
+\begin{enumerate}[label=(\alph*)]
+\item There exists an element $A \in K_0(n)$ supported on $S_O \cup \overline{S_O}$ such that $\bar A_v \iota_e = Y_v$ for all $v \in M$ and $\bar A_w^T \iota_{e'} = \iota_e$ for all $w \in Q$.
+\item For $h \in G_{f,n}$ and $v \in V_{\kappa_O}(n)$, let $\delta_h(v) \in \mathcal{A}(O)$ be the class form supported on the double coset $U(I_n)(E) h K_O$ given by
+\[
+\delta_h(v)(y) = \sum_{\substack{\gamma \in U(I_n)(E) \\ h^{-1}\gamma y \in K_O}} \chi_O(h^{-1}\gamma y)\,\rho(\gamma^{-1})v.
+\]
+Then for every $\varphi \in \mathcal{A}(O)$, $\langle \delta_h(v), \varphi \rangle = \langle v, \varphi(h) \rangle_{\mathrm{Gram}}$, and its normalized descent is
+\[
+\mathcal{D}_O\bigl(\delta_h(v)\bigr)(g) = \overline{\theta_{W, I_n}^{\chi_W, \chi_V}\bigl[\Psi_{\mathrm{bl}}, P_{\bar v}\bigr](g, h)}.
+\]
+\item Define the \emph{point form} $\delta^{\mathrm{pt}}_{h; Y, e'}(v) = \delta_{h A}(v) \in \mathcal{A}(O)$ with $A$ as in~(a). Then $\langle \delta^{\mathrm{pt}}_{h; Y, e'}(v), \varphi \rangle = \langle v, \varphi(h A) \rangle_{\mathrm{Gram}}$, and
+\[
+\mathcal{D}_O\bigl(\delta^{\mathrm{pt}}_{h; Y, e'}(v)\bigr)(g) = \overline{\theta_{W, I_n}^{\chi_W, \chi_V}\bigl[\Psi_{Y, e'}, P_{\bar v}\bigr](g, h)},
+\]
+where $\Psi_{Y, e'}(X) = \prod_{w \in Q} \chi_w(\det X_{w, e'})$ if $X_v = Y_v$ for all $v \in M$, and $0$ otherwise.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) At each $v \in M$, since $Y_v$ has full column rank, extend $Y_v$ to $A_v \in GL_n(k_v)$ with $A_v \iota_e = Y_v$. At each $w \in Q$, choose $B_w \in GL_n(k_w)$ with $B_w \iota_{e'} = \iota_e$, and set $A_w = B_w^T \in GL_n(k_w)$. By weak approximation at the split places $S_O$ (disjoint from $\overline{S_O}$), lift $(A_v)_{v \in S_O}$ to $A \in K_0(n)$ supported on $S_O \cup \overline{S_O}$.
+
+(b) The inner product $\langle \delta_h(v), \varphi \rangle$ is the class sum of $\langle \delta_h(v)(g), \varphi(g)\rangle_{\mathrm{Gram}}$. Because $\varphi(\gamma h k) = \chi_O(k)\rho(\gamma)\varphi(h)$, $\rho(\gamma)$ is unitary for $\langle\cdot,\cdot\rangle_{\mathrm{Gram}}$, and $|\chi_O(k)| = 1$, the pairing is equivariant; unfolding the delta-form class sum evaluates it at $h$, giving $\langle v, \varphi(h)\rangle_{\mathrm{Gram}}$. Similarly, unfolding $\mathcal{D}_O(\delta_h(v))(g)$ evaluates the equivariant conjugate theta kernel at $h$.
+
+(c) The inner product formula is~(b) at $h A$. For the descent, moving $A \in K_0(n)$ from the argument of the theta kernel into the finite datum multiplies by $\chi_W(\det A) = 1$ and replaces $\Psi_{\mathrm{bl}}(X)$ by $\Psi_{\mathrm{bl}}(\bar A^{-1} X)$. At $v \in M$, $\bar A_v^{-1} X_v = \iota_e \iff X_v = \bar A_v \iota_e = Y_v$. At $w \in Q$, transposing $\bar A_w^T \iota_{e'} = \iota_e$ gives $\iota_e^T = \iota_{e'}^T \bar A_w$, so $(\bar A_w^{-1} X_w)_e = \iota_e^T \bar A_w^{-1} X_w = \iota_{e'}^T X_w = X_{w, e'}$. Hence $\Psi_{\mathrm{bl}}(\bar A^{-1} X) = \Psi_{Y, e'}(X)$.
+\end{proof}
+
+\begin{proposition}[Four-block seesaw test form and small pairing]\label{prop:four-block-seesaw}
+Let $p = (\nu, z)$ be a main pair for $j$ and $q_2 = (\nu_2, 2)$ a flat pair on $4$ indices.
+\begin{enumerate}[label=(\alph*)]
+\item For any flat pair $q$ on $m'$ indices and prime $\ell \nmid \operatorname{Nm}(Q)$, $\mathcal{C}_{q,\vartheta}(F)$ preserves any $\mathcal{O}_{\C_\ell}$-submodule of $\mathcal{A}(O_X)$. Moreover, if a conjugate-linear functional $L$ satisfies $L(F(h)) = B \cdot A \cdot K_{X(q,\vartheta)}(g)(h)_i$ for all $h$, then
+\[
+\bigl(h_{K_{\mathrm{ch}}}\,\lambda_{\mathrm{vac}}^{m'}\bigr)\,L\bigl(\mathcal{C}_{q,\vartheta}(F)\bigr) = B\,L^{\mathrm{int}}(q, \vartheta)\,A.
+\]
+\item Let $q_3, q_1$ be flat pairs on $4$ and $2z - 20$ indices (untwisted), let $\alpha$ be a monomial of degree $c_\tau - z$ at each $\tau$ on the $12$-index block, let $x_0$ be a column of length $12$ modulo the product of chosen places, and let $\chi$ satisfy $\chi\,\chi_{V,q_2,\vartheta}\,\chi_{V,q_3,1}\,\chi_{V,q_1,1} = \chi_{V,p,\vartheta}$. For every prime $\ell \nmid \operatorname{Nm}(Q)$ and embedding $\iota_\ell : \C \hookrightarrow \C_\ell$, there exists a test form $\Xi \in \mathcal{A}(O_{X(p,\vartheta)})$ at $\ell$ (built as the threefold class sum $\mathcal{C}_{q_2,\vartheta}\circ\mathcal{C}_{q_3,1}\circ\mathcal{C}_{q_1,1}$ of point forms at $\operatorname{diag}(1, h_2, h_3, h_1)$) such that for all $g \in G_{f,1}$,
+\begin{multline*}
+\langle \Xi, K_{X(p,\vartheta)}(g)\rangle \cdot h_{K_{\mathrm{ch}}}^3 \lambda_{\mathrm{vac}}^{2z-12} = \frac{\prod_\tau (c_\tau - z)!}{\alpha!}\,L^{\mathrm{int}}(q_1, 1)\,L^{\mathrm{int}}(q_3, 1) \\
+\times L^{\mathrm{int}}(q_2, \vartheta)\,\theta_{I_1, I_{12}}^{1, \chi}[\mathbf{1}_{\{x_0\}}, Z^\alpha]((1, g), (1, 1)).
+\end{multline*}
+\item There exists $c_0 \neq 0$ with $|\sigma(c_0)| \le \exp(f m b / k + 3 x^{34})$ for all $\sigma \in \operatorname{Aut}(\C)$ such that for every prime $\ell$, every $\iota_\ell : \C \hookrightarrow \C_\ell$, and every twist $\vartheta$ with $\ell \nmid \operatorname{Nm}(Q)$, there is a test form $\Xi$ at $\ell$ satisfying
+\[
+\bigl|\iota_\ell\bigl(c_0\,\operatorname{ratio}_{q_2}(\vartheta)\bigr)\bigr|\,\ell^{-s_{\mathrm{fin}}^{\mathrm{tot}}(\ell)} \le \bigl|\iota_\ell\langle \Xi, \varphi_{p,\vartheta}\rangle\bigr|.
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) By Proposition~\ref{prop:alg-part-int}(c), $n_q \varphi_{q,\vartheta}(h)$ has gauge $\le 1$, and $\operatorname{Nm}(Q)$ is an $\ell$-adic unit while $n_{\mathrm{Aut}}$ clears all class stabilizers; hence $\mathcal{C}_{q,\vartheta}$ preserves $\mathcal{O}_{\C_\ell}$-submodules. For the pairing identity, by Proposition~\ref{prop:central-action}(a), $\langle K_{X(q,\vartheta)}(kg), \Phi_{X(q,\vartheta)}\rangle$ is independent of $k \in G_{f,1}$, so Proposition~\ref{prop:char-lift-core}(b) gives $\|\Phi_{X(q,\vartheta)}\|^2 = h_{K_{\mathrm{ch}}}\overline{\langle K_{X(q,\vartheta)}(g), \Phi_{X(q,\vartheta)}\rangle}$. Unfolding both sides into class sums and substituting $L(F(h))$ gives term-by-term equality.
+
+(b) Choose an integral vector $c \in \Z^{V_{\kappa_X}(2z)}$ fixed by all matrices whose first $12$ columns are those of $1_{12}$ and whose Fock polynomial is $\frac{\prod_\tau (c_\tau - z)!}{\alpha!}\,Z^\alpha$ on the first block~\cite{PaperI}. Let $F(h_1, h_2, h_3)$ be the point form of $c$ at $\operatorname{diag}(1, h_2, h_3, h_1)$ whose residue column at each $v \in M_{\mathrm{ch}}$ is $x_0$ on the first block and standard basis vectors on the other three, and whose twist row at $Q$ lies in the second block (of size $4$). Because the first $12$ columns of $\operatorname{diag}(1, h_2, h_3, h_1)$ are $1_{12}$, its inverse fixes $c$, so $F(h_1, h_2, h_3)$ is integral above $\ell$.
+
+For each fixed $(h_2, h_3)$, the inner class sum $\mathcal{C}_{q_1, 1}(h_1 \mapsto F(h_1, h_2, h_3))$ is integral above $\ell$ by~(a), and is orthogonal to all false lifts in $\ker\mathcal{D}_{O_{X(p,\vartheta)}}$: pairing with a false lift $y$ and exchanging the class sums over $U(1)$ and $U(2z - 20)$ produces a sum of point-form periods on $I_{2z} = I_{20} \oplus I_{2z-20}$ (with $2\cdot 1 + 2\cdot 20 + 3 = 45 < 2z$), each of which vanishes by Theorem~\ref{thm:onelift-false-full}(d) (since $p$ is ramified at $M_{\mathrm{ch}}$ and $\vartheta$ is ramified at $Q$). Applying $\mathcal{C}_{q_3, 1}$ and $\mathcal{C}_{q_2, \vartheta}$ preserves both $\ell$-adic integrality and orthogonality to false lifts by~(a), so the resulting form $\Xi$ is a test form at $\ell$.
+
+By the seesaw identity for point forms (Proposition~\ref{prop:tested-point-forms}), $\langle F(h_1, h_2, h_3), K_{X(p,\vartheta)}(g)\rangle$ factors as $\bigl(\prod_\tau (c_\tau - z)!\bigr)/\alpha!$ times the product of the four block theta kernels at $g$ (using Proposition~\ref{prop:char-lift-core}(c) on the three flat blocks). Applying~(a) three times in succession yields the stated identity.
+
+(c) For every weight-zero tame character $\chi$ supported on $M_{\mathrm{ch}}$, Proposition~\ref{prop:alg-part-size}(c) supplies flat pairs $q_1(\chi)$ on $2z - 20$ indices and $q_3(\chi)$ on $4$ indices over $\chi$. Choose a geometric mean $L \in \C^\times$ satisfying
+\[
+L^{|G_{\mathrm{ch}}|} = \prod_{\chi \in G_{\mathrm{ch}}} L^{\mathrm{int}}(q_3(\chi), 1)\,L^{\mathrm{int}}(q_1(\chi), 1),
+\]
+where $G_{\mathrm{ch}}$ is the finite group of such characters. By Lemma~\ref{lem:avg-pigeonhole}(b) and Proposition~\ref{prop:alg-part-size}(a), $|\sigma(L)| \le \exp(2 x^{34})$ for every $\sigma \in \operatorname{Aut}(\C)$. By the derivative-sharpness theorem of~\cite{PaperI} (applicable since $c_\tau - z \in [\kappa_\tau, \kappa_\tau + x^{42}]$ by Proposition~\ref{prop:alg-part-size}(d)), there is $t \neq 0$ with $|\sigma(t)| \le \exp(f m b / k)$ for all $\sigma$ such that for every prime $\ell$ and $\iota_\ell : \C \hookrightarrow \C_\ell$, some $(x_0, \alpha)$ gives a $12$-variable theta coefficient of $\ell$-adic norm at least $\ell^{-s_{\mathrm{fin}}^{\mathrm{tot}}(\ell)}$. Set $c_0 = t\,L^{\mathrm{int}}(q_2, 1)\,L \neq 0$; then $|\sigma(c_0)| \le \exp(f m b / k + 3 x^{34})$ by Proposition~\ref{prop:alg-part-size}(a).
+
+Now fix $\ell \nmid \operatorname{Nm}(Q)$, $\iota_\ell$, and $\vartheta$, and set $\chi_0 = \chi_{V,p,\vartheta}/\chi_{V,q_2,\vartheta}$ and $s(g) = \theta_{I_1, I_{12}}^{1, \chi_0}[\mathbf{1}_{\{x_0\}}, Z^\alpha]((1, g), 1)$. Lemma~\ref{lem:avg-pigeonhole}(a) provides $z_0 \in G_{f,1}$ and $\psi \in G_{\mathrm{ch}}$ whose normalized $\psi$-twisted class sum $A$ of $s(\cdot z_0)$ satisfies $|\iota_\ell(s(1))| \le |\iota_\ell(A)|$, and Lemma~\ref{lem:avg-pigeonhole}(b) factors $\psi = \psi_3 \psi_1$ with $|\iota_\ell(L)| \le |\iota_\ell(W)|$, where $W = L^{\mathrm{int}}(q_3(\psi_3), 1)\,L^{\mathrm{int}}(q_1(\psi_1), 1)$. Applying~(b) with $q_3(\psi_3)$, $q_1(\psi_1)$, and $\chi = \chi_0/\psi$ yields a test form $\Xi$ at $\ell$. Summing the identity of~(b) over $g \in [U(1)]_{K_{\mathrm{ch}}}$ (shifted by $z_0$, using Proposition~\ref{prop:char-lift-core}(a)), absorbing the factor $\psi(\det(1, g))$ from $\chi = \chi_0/\psi$, and substituting $L^{\mathrm{int}}(q_2, \vartheta) = L^{\mathrm{int}}(q_2, 1)\operatorname{ratio}_{q_2}(\vartheta)$ yields the exact identity
+\[
+t\,L^{\mathrm{int}}(q_2, 1)\,W\,(c_{\mathrm{sc}} A) = h_{K_{\mathrm{ch}}}^2\,\frac{\langle \Xi, \varphi_{p,\vartheta} \rangle}{\operatorname{ratio}_{q_2}(\vartheta)},
+\]
+where $|\iota_\ell(c_{\mathrm{sc}} s(1))| \ge \ell^{-s_{\mathrm{fin}}^{\mathrm{tot}}(\ell)}$. Taking $\iota_\ell$-norms, using $|\iota_\ell(L)| \le |\iota_\ell(W)|$, $|\iota_\ell(s(1))| \le |\iota_\ell(A)|$, and $|\iota_\ell(h_{K_{\mathrm{ch}}}^2)| \le 1$, we obtain
+\[
+\bigl|\iota_\ell\bigl(c_0\,\operatorname{ratio}_{q_2}(\vartheta)\bigr)\bigr|\,\ell^{-s_{\mathrm{fin}}^{\mathrm{tot}}(\ell)} \le \bigl|\iota_\ell\langle \Xi, \varphi_{p,\vartheta}\rangle\bigr|. \qedhere
+\]
+\end{proof}
+
+We now deduce the height bounds for a single main pair and for the full three-exchange Hecke ratio $\Gamma_j(\vartheta)/\Gamma_j(1)$.
+
+\begin{theorem}[Heights of inverse Hecke ratios]\label{thm:onelift-hecke-full}
+Let $(\xi_\iota)$ be a regular family of $m$-fold twists and $1 \le j \le m$.
+\begin{enumerate}[label=(\alph*)]
+\item For every main pair $p = (\nu, z)$ for $j$, the family $\iota \mapsto \operatorname{ratio}_p(\xi_\iota^j)^{-1}$ has height at most $6\,\mathrm{budget} - h_{\mathrm{dir}}$.
+\item There exist a natural number $e$, $k/2$ main pairs $p_a$ for $j$, and $5m$ ramified pairs $q_b$ with signs $s_b \in \{\pm 1\}$ (all independent of $\vartheta$) such that for every twist $\vartheta$,
+\[
+\frac{\Gamma_j(\vartheta)}{\Gamma_j(1)} = \operatorname{Nm}(Q)^e \biggl(\prod_{a=1}^{k/2} \operatorname{ratio}_{p_a}(\vartheta) \prod_{b=1}^{5m} \operatorname{ratio}_{q_b}(\vartheta, s_b)\biggr)^2.
+\]
+\item The family $\iota \mapsto \Gamma_j(\xi_\iota^j)^{-1}\Gamma_j(1)$ has height at most $10 m x_1 + k(6\,\mathrm{budget} - h_{\mathrm{dir}})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Choose a flat critical pair $q_2$ on $4$ indices over $\chi_M$ (Proposition~\ref{prop:alg-part-size}(c)); it is ramified at $M_{\mathrm{ch}}$. Let $c_0 \neq 0$ be as in Proposition~\ref{prop:four-block-seesaw}(c); by the parameter bounds of~\cite{PaperI}, $f m b / k + 3 x^{34} \le \mathrm{budget}$, so $|\sigma(c_0)| \le \exp(\mathrm{budget})$ for all $\sigma$. For each $\iota = (\ell, \iota_\ell)$, write $\vartheta_\iota = \xi_\iota^j$, $\varphi_\iota = \varphi_{p, \vartheta_\iota}$, and $\rho_\iota = \operatorname{ratio}_{q_2}(\vartheta_\iota) \in \R^\times$. Applying Proposition~\ref{prop:four-block-seesaw}(c) at $\iota_\ell$ and at $\iota_\ell \circ \mathrm{conj}$ yields test forms $\Xi_\iota, \Xi'_\iota$ at $\ell$ such that
+\[
+\bigl|\iota_\ell(c_0 \bar c_0 \rho_\iota^2)\bigr|\,\ell^{-2 s_{\mathrm{fin}}^{\mathrm{tot}}(\ell)} \le \bigl|\iota_\ell\bigl(\langle\Xi_\iota, \varphi_\iota\rangle\langle\varphi_\iota, \Xi'_\iota\rangle\bigr)\bigr|.
+\]
+In particular $\langle\Xi_\iota, \varphi_\iota\rangle\langle\varphi_\iota, \Xi'_\iota\rangle \neq 0$. Let $\mathrm{pr}_\iota$ denote the orthogonal projection onto $\C\varphi_\iota$; then
+\[
+\langle \mathrm{pr}_\iota \Xi_\iota, \mathrm{pr}_\iota \Xi'_\iota \rangle = \frac{\langle\Xi_\iota, \varphi_\iota\rangle\langle\varphi_\iota, \Xi'_\iota\rangle}{\|\varphi_\iota\|^2}.
+\]
+Using Theorem~\ref{thm:char-lift-norm}(c), we factor $\operatorname{ratio}_p(\vartheta_\iota)^{-1}$ as $\operatorname{Nm}(Q_\iota)^{2z-1}$ times four factors:
+\[
+\operatorname{ratio}_p(\vartheta_\iota)^{-1} = \operatorname{Nm}(Q_\iota)^{2z-1} \cdot \|\varphi_{p,1}\|^2 \cdot \langle \mathrm{pr}_\iota \Xi_\iota, \mathrm{pr}_\iota \Xi'_\iota \rangle \cdot \rho_\iota^{-2} \cdot \frac{\rho_\iota^2}{\langle\Xi_\iota, \varphi_\iota\rangle\langle\varphi_\iota, \Xi'_\iota\rangle}.
+\]
+We bound the height of each of the four factors:
+\begin{enumerate}[label=(\roman*)]
+\item $\|\varphi_{p,1}\|^2$ has height $\le \mathrm{budget} - \sum_{\tau \in \Phi} s_\infty(\kappa_\tau)$ by Proposition~\ref{prop:alg-part-size}(d);
+\item $\langle \mathrm{pr}_\iota \Xi_\iota, \mathrm{pr}_\iota \Xi'_\iota \rangle$ has height $\le \mathrm{budget}$ by Proposition~\ref{prop:central-action}(d) applied to the clearing exponent $\beta = \mathrm{cb}_\ell\log\ell$ of~\cite[Theorem~1.3(3)]{PaperIV} (yielding $|\iota_\ell\langle \mathrm{pr}_\iota \Xi_\iota, \mathrm{pr}_\iota \Xi'_\iota\rangle| \le \exp((\mathrm{cb}_\ell + v_\ell(h_1))\log\ell) = \exp(\gamma(\ell))$ with $\sum_{\ell \in T}\gamma(\ell) \le \mathrm{budget}$);
+\item $\rho_\iota^{-2}$ has height $\le 2 x_1 \le 2\,\mathrm{budget}$ since $q_2$ is ramified and $(\xi_\iota)$ is regular;
+\item the fourth factor, multiplied by $c_0 \bar c_0$ (whose conjugates are $\le \exp(2\,\mathrm{budget})$), has $\iota_\ell$-norm at most $\ell^{2 s_{\mathrm{fin}}^{\mathrm{tot}}(\ell)}$, and $\sum_{\ell \in T} 2 s_{\mathrm{fin}}^{\mathrm{tot}}(\ell)\log\ell \le \sum_{\tau \in \Phi} s_{\mathrm{fin}}(\kappa_\tau, \tau)$ for every finite set $T$ of primes~\cite{PaperI}; hence its height is $\le 2\,\mathrm{budget} + \sum_{\tau \in \Phi} s_{\mathrm{fin}}(\kappa_\tau, \tau)$.
+\end{enumerate}
+Since $\operatorname{Nm}(Q_\iota)^{2z-1} \in \N$ has $\iota_\ell$-norm $\le 1$, adding the four heights yields
+\[
+\mathrm{budget} + \mathrm{budget} + 2\,\mathrm{budget} + 2\,\mathrm{budget} - \sum_{\tau \in \Phi} \bigl(s_\infty(\kappa_\tau) - s_{\mathrm{fin}}(\kappa_\tau, \tau)\bigr) = 6\,\mathrm{budget} - h_{\mathrm{dir}}.
+\]
+
+(b) Recall from Definition~\ref{def:exchange-pairs} in Section~\ref{sec:onelift-full} that $\Gamma_j(\vartheta)$ is the product over the three exchange pairs $(\nu_\bullet, z_\bullet)$ ($\bullet \in \{*, +, -\}$) with signs $(s_*, s_+, s_-) = (+1, +1, -1)$ of $L_*^{M_{\mathrm{ch}}\cup Q}((\nu_\bullet \vartheta^{s_\bullet})^{-1}, z_\bullet)$, where $L_*^S(\mu, z_\bullet) = (\prod_{w \in S} q_w)^{z_\bullet^2} \prod_{1 \le u \le z_\bullet} |L^S(u, \mu)|^2$. Since $Q$ is disjoint from $M_{\mathrm{ch}}$, each factor equals
+\[
+\operatorname{Nm}(Q)^{z_\bullet^2}\,L_*^{M_{\mathrm{ch}}}(\nu_\bullet^{-1}, z_\bullet)\,\prod_{u=1}^{z_\bullet} \operatorname{ratio}_{(\nu_\bullet, u)}(\vartheta, s_\bullet)^2.
+\]
+For $\bullet = *$, $z_* = 7(m/2) + k/2$; the $k/2$ indices $7(m/2) < u \le 7(m/2) + k/2$ give main pairs for $j$, while the remaining $7(m/2)$ indices together with $z_+ = m$ and $z_- = m/2$ give $7(m/2) + m + m/2 = 5m$ ramified pairs (since $m$ and $k$ are even and $\chi_M^{\pm j}$ is nontrivial on $M_{\mathrm{ch}}$). Setting $e = \sum_{\bullet \in \{*,+,-\}} z_\bullet^2$ gives~(b).
+
+(c) By~(b), $\Gamma_j(\xi_\iota^j)^{-1}\Gamma_j(1)$ equals $\operatorname{Nm}(Q_\iota)^{-e}$ times the square of the product of $k/2$ inverse main-pair ratios and $5m$ inverse ramified-pair ratios. By~(a), each main pair contributes height $\le 6\,\mathrm{budget} - h_{\mathrm{dir}}$; by regularity, each ramified pair contributes height $\le x_1$. Squaring multiplies the sum by $2$, giving $2\bigl((k/2)(6\,\mathrm{budget} - h_{\mathrm{dir}}) + 5m x_1\bigr) = 10 m x_1 + k(6\,\mathrm{budget} - h_{\mathrm{dir}})$. Since $\operatorname{Nm}(Q_\iota)$ is coprime to $\ell$, multiplication by $\operatorname{Nm}(Q_\iota)^{-e}$ preserves the height bound.
+\end{proof}
+
+\subsection{Summary: rank-one character lifts and Hecke-value heights (O2)}\label{subsec:hecke-values}
+
+\begin{proposition}[Rank-one lifts, integral measures, and (O2) heights]\label{prop:o2-constituents}
+Let $p = (\nu, z)$ be a critical pair with $z \ge 2$ and $\vartheta$ a tame character of modulus $Q$.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{($L$-value norm and integral measures.)} One has $L^{\mathrm{alg}}(p, \vartheta) > 0$, and there is a nonzero constant $A_p$ independent of $\vartheta$ such that
+\[
+L^{\mathrm{alg}}(p, \vartheta) = A_p\,L^{M_{\mathrm{ch}} \cup Q}\bigl(z, (\nu\vartheta)^{-1}\bigr),
+\]
+where $L^S(s, \mu)$ omits Euler factors at $S \cup \overline{S}$. Hence $\operatorname{ratio}_p(\vartheta) = L^{\mathrm{alg}}(p, \vartheta)/L^{\mathrm{alg}}(p, 1) = L^{\mathrm{int}}(p, \vartheta)/L^{\mathrm{int}}(p, 1)$. Moreover, $\vartheta' \mapsto L^{\mathrm{int}}(p, \vartheta')$ is an integral measure at $Q$ (given by a finite $\mathcal{O}_{\C,\operatorname{Nm}(Q)}$-linear combination of group elements in $U(1)(\mathbb{A}_E)$). For $z = 1$, inserting a split prime $v$ into the determinant theta period multiplies it by $\prod_{l < N}(1 - q_v^l \alpha_{\mathrm{Frob}}(v)^{-1})$.
+\item \emph{(Untwisted height via empty-row comparison.)} For every $\sigma \in \operatorname{Aut}(\C/K)$, there is a constant $c_\sigma$ depending only on $\sigma$ and $2z$ such that
+\[
+\log\bigl|\sigma(\|\varphi_{p,1}\|^2)\bigr| = c_\sigma + r_\sigma + \sum_{\tau \in \Phi} s_\infty(c_\tau - z)
+\]
+with $r_\sigma \ge -4f$, and $r_\sigma \le 4f$ whenever $p$ is flat ($c_\tau = z$ for all $\tau$). Comparing a main pair $p$ with a flat pair $q$ of the same rank $2z$ cancels $c_\sigma$ and gives height at most $\mathrm{budget} - \sum_{\tau \in \Phi} s_\infty(\kappa_\tau)$ for the constant family $\|\varphi_{p,1}\|^2$.
+\item \emph{(Test form, central action, and twisted heights.)} For a main pair $p$ and a flat pair $q_2 = (\nu_2, 2)$ on $4$ indices, there is $c_0 \neq 0$ with $|\sigma(c_0)| \le \exp(f m b / k + 3 x^{34})$ for all $\sigma \in \operatorname{Aut}(\C)$ such that for every prime $\ell \nmid \operatorname{Nm}(Q)$ and embedding $\iota_\ell : \C \hookrightarrow \C_\ell$, some test form $\Xi$ (integral above $\ell$ and orthogonal to false lifts) satisfies
+\[
+\bigl|\iota_\ell\bigl(c_0 \operatorname{ratio}_{q_2}(\vartheta)\bigr)\bigr|\,\ell^{-s_{\mathrm{fin}}^{\mathrm{tot}}(\ell)} \le \bigl|\iota_\ell\langle\Xi, \varphi_{p,\vartheta}\rangle\bigr|.
+\]
+Combining this with the central $U(1)$-action denominator bound on the line $\C\varphi_{p,\vartheta}$ yields height at most $6\,\mathrm{budget} - h_{\mathrm{dir}}$ for $\operatorname{ratio}_p(\xi_\iota^j)^{-1}$ along any regular family $(\xi_\iota)$, and consequently height at most $10 m x_1 + k(6\,\mathrm{budget} - h_{\mathrm{dir}})$ for $\Gamma_j(\xi_\iota^j)^{-1}\Gamma_j(1)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(a) is proved above in Theorem~\ref{thm:char-lift-norm}(c), Proposition~\ref{prop:alg-part-int}(d), and Proposition~\ref{prop:period-at-one}(b). Part~(b) is proved in Proposition~\ref{prop:alg-part-size}(b), (d). Part~(c) is proved in Proposition~\ref{prop:four-block-seesaw}(c), Proposition~\ref{prop:central-action}(d), and Theorem~\ref{thm:onelift-hecke-full}(a), (c).
+\end{proof}

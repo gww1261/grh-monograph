@@ -1,0 +1,20 @@
+\section{Introduction}\label{sec:pV-intro}
+
+This paper is \textbf{Paper~V}, the finale of the strictly acyclic five-paper monograph series establishing the Generalized Riemann Hypothesis ($\mathrm{GRH}$) for all Dirichlet $L$-functions and the Riemann Hypothesis ($\mathrm{RH}$) via the Alp\"oge--Claude method (originally formalized in~\cite{GRHLean}). Building exclusively on Papers~I--IV~\cite{PaperI,PaperII,PaperIII,PaperIV} with zero forward citations, the present paper completes the proof in two parts.
+
+\paragraph{Part~I: Proof of Theorem~C (Sections~\ref{sec:heights}--\ref{sec:thmC}).}
+Part~I proves Theorem~C (Theorem~\ref{thm:C-standalone}), which provides a lower bound for the combined archimedean covolume $c$ and $\ell$-adic index $\delta$ of any nearly spanning family of linearly independent vectors in the target space $\mathcal T$:
+\[
+d_T \bigl(\main - 3 f a L^4\bigr) \le c + 2\delta.
+\]
+The proof proceeds in strict bottom-up order:
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Adelic heights and twisted lattices} (Section~\ref{sec:heights}): we establish the adelic height calculus, the product formula, and the twisted-lattice comparison theorem (Theorem~\ref{thm:cov-index}).
+\item \emph{Exchange theorem and chain determinant} (Sections~\ref{sec:exchange}, \ref{sec:chaininputs}, \ref{sec:chaindet}): we prove the equivariant exchange identity comparing paired theta lifts across definite unitary towers and deduce the exact factorization of the chain Gram determinant $Z(\vartheta)/Z(1)$ into quotient ratios of Hecke $L$-values and single-lift Gram determinants $Z_j(\vartheta)/Z_j(1)$ (Theorem~\ref{thm:chaindet}).
+\item \emph{Deep-level vanishing and auxiliary forms} (Sections~\ref{sec:deeplevel-and-gaps}, \ref{sec:auxinputs}, \ref{sec:aux}): using the discrete-series Laplace asymptotics of Paper~II~\cite{PaperII}, we prove deep-level Poincar\'e period vanishing and construct spanning auxiliary forms of bounded archimedean norm and turn-ratio denominators (Theorem~\ref{thm:aux}).
+\item \emph{False lifts, comparison operators, Hecke $L$-values, and the cost of one lift} (Sections~\ref{sec:false-lifts}, \ref{sec:onelift-full}, \ref{sec:onelift-constituents}, \ref{sec:oneliftinputs}, \ref{sec:onelift}): we prove vanishing of false-lift periods along the hyperbolic tower, construct the three-exchange comparison operator on glued lattices, bound the heights of rank-one Hecke $L$-values, and deduce that for any regular family $(\xi_\iota)$ (supplied by Paper~IV~\cite{PaperIV}), the single-lift ratio $Z_j(1)/Z_j(\xi_\iota)$ has height at most $d_T(f a L^4/m - k h_{\mathrm{dir}})$ (Theorem~\ref{thm:onelift}).
+\item \emph{Assembly of Theorem~C} (Section~\ref{sec:thmC}): we combine Theorems~\ref{thm:chaindet}, \ref{thm:aux}, and~\ref{thm:onelift} via the twisted-lattice comparison inequality (Theorem~\ref{thm:cov-index}) to complete the proof of Theorem~C.
+\end{enumerate}
+
+\paragraph{Part~II: Unconditional Deduction of GRH and RH (Sections~\ref{sec:statements}--\ref{sec:ABC}).}
+Part~II establishes the analytic and arithmetic reduction from Theorems~A, B, and~C to $\mathrm{GRH}$ and $\mathrm{RH}$. After recording the passage from $\mathrm{GRH}_{>1/2}$ to $\mathrm{GRH}$ and $\mathrm{RH}$ via the functional equation (Section~\ref{sec:statements}), we analyze the weighted prime remainder $R_q(x)$ and its Laplace transform (Section~\ref{sec:primesum}), and prove Landau's singularity lemma and the one-sided zero-free criterion (Section~\ref{sec:landau}). Combining Theorem~A (Paper~I~\cite{PaperI}), Theorem~B (Paper~III~\cite{PaperIII}), and Theorem~C (Part~I) yields the main inequality $m\,\rem \le f a L^5$ (Section~\ref{sec:main}), which implies $R_{q_0}(y) \le y^{-1/2+\varepsilon}$ for all large $y$ and hence $\mathrm{GRH}_{>1/2}$, $\mathrm{GRH}$, and $\mathrm{RH}$ unconditionally (Section~\ref{sec:onesided}). Section~\ref{sec:ABC} summarizes the acyclic dependency architecture of the five-paper series.

@@ -1,0 +1,409 @@
+\section{The seesaw inputs (S1)--(S6)}\label{sec:seesawinputs}
+
+\subsection{The graded spaces, lower chain, and cited facts}\label{subsec:ss-lib}
+Write $m=2\varrho+2$. For $k\le m-1$ the space $Y_k$ is presented as
+\[
+Y_k=X_k\oplus J_{s_k},\qquad s_k=m-1-k,
+\]
+where $X_k$ has an orthonormal basis (grade $0$) and the \emph{string} $J_s$ has basis $e_0,\dots,e_{s-1}$ with $\langle e_i,e_{s-1-i}\rangle=1$, except
+$\langle e_{(s-1)/2},e_{(s-1)/2}\rangle=-N$ for the middle vector when $s$ is odd; $e_i$ has grade $s-1-2i$. The lattice of $Y_k$ is the
+graded lattice in which, for odd $s$, the last vector of $X_k$ is glued to the middle string vector; it is unimodular as $N=\pi\bar\pi$.
+$Y_m$ is the definite space spanned by the basis of $X_m$ without its last vector. The \emph{unipotent subgroup} $U_k\subset U(Y_k)$ raises grades; the
+\emph{Bessel subgroup} is $R_k=U_k\rtimes U(X_k)$, with the generic character $\psi_U$ of $U_k$ given by the constant $-(\jmath M\delta_E)^{-1}$ of the grading (where $\jmath=\sqrt{-d}\in K$ is the purely imaginary generator and $\delta_E$ is the generator of the different of $E/K$ associated with the additive character $\psi$). The
+\emph{string map} $T_k:Y_k\to Y_{k+1}$ kills $X_k$ and sends each string vector to a multiple of the string vector with the same number; $T_k^\dagger T_k$ and
+$T_kT_k^\dagger$ are the shifts.
+
+For each $Y_j$, write $J^\circ\subset U(Y_j)(\mathbb A_f)$ for the stabiliser of its graded lattice, $J_\vartheta(Y_j)\le J^\circ$ for the subgroup of elements reducing to $1$ at the chosen places above $M$ and at $Q(\vartheta)$, and $J_M:=J_1(Y_0)\le J^\circ$ for the principal level subgroup at $Y_0$ reducing to $1$ at the chosen places above $M$. Let $2\varsigma$ denote the target discrete-series Harish-Chandra parameter on $Y_0$ matching the lift weights of Section~\ref{sec:objects}. For a source form $\varphi$ and a linear form $t$ on its values let $\mathcal W_\varphi(uh)=\psi_U(u)\,t\bigl(\rho(h_\infty^{-1})\varphi(h_f)\bigr)$ on $R_0(\mathbb A)$. The
+\emph{Poincar\'e map} $\mathcal P=\mathcal P_{g,t}$ sends $\varphi$ to the form on $Y_0$ (discrete series of parameter $2\varsigma$, level $J_M$) that represents the
+Bessel period $z\mapsto\int_{[R_0]}\mathcal W_\varphi\,z$ in the Petersson product. The \emph{lower chain} $\Theta_\vartheta=\iota_{m-1}\circ\dots\circ\iota_0$
+is the composite of the theta lifts $\iota_j:Y_j\to Y_{j+1}$ twisted by $\vartheta^{j+1}$, with datum $\Phi_{Y}^{\mathrm{pt}}$ (the indicator of the
+inclusion modulo the level places, the vacuum elsewhere), normalised by the index $[J^\circ:J_\vartheta(Y_j)]$. The \emph{descent} $\iota_j^*$ is the transposed lift times the same index.
+
+In general, a \emph{grading} $Y$ of a hermitian space $V$ presents its basis as a definite part $X$ (grade $0$) plus a string of $s$ vectors as above. Its \emph{Bessel group} $R=U\rtimes U(X)$ has the generic character $\psi_U$ on $U$. A function $W$ on $R(\mathbb A)$ is
+\emph{equivariant} if $W(ur)=\psi_U(u)W(r)$ and $W$ is left invariant under $R(F)$. For a finite point $x$, $\Lambda'=\Lambda_V(x)$ is the lattice of $x$.
+Then $\Lambda'^+$ is its projection to $X^\perp$ (the span of the string), and $\Lambda'^-=\Lambda'\cap X^\perp$. A lattice is \emph{graded} if it contains the
+graded parts of its vectors.
+\begin{itemize}
+\item[(P1)] (\emph{Theta adjointness}; \cite{Weil}, \cite[\S I, Prop.~1.1]{Rallis}, \cite{HKS1996}.) For a theta kernel with datum $\Phi$ on $\mathrm{Hom}(V,V')$, lifting and descending are
+transposes: $\int_{[G']}z\cdot\Theta_\Phi f=\int_{[G]}\Theta^*_\Phi z\cdot f$, with $\Theta^*_\Phi z(g)=\int_{[G']}z(h)\,\theta(\omega(g,h)\Phi)\,dh$. Forms on the
+definite groups are rapidly decreasing, since $G(\mathbb R)$ is compact \cite[Prop.~1.4]{Gross}.
+\item[(P2)] (\emph{One unfolding step}; \cite{Rallis}, \cite[Ch.~III--IV]{Kudla1996}.) Let $Y,Y'$ be gradings with strings of lengths $s$ and
+$s-1$, and $W$ equivariant on $R$. Define
+\[ \mathcal{U}(W)(h)=\int_{R(F)\backslash R(\mathbb A)}W(r)\,\mathrm{CT}_{T}(\omega(r,h)\Phi)\,dr, \]
+where $\mathrm{CT}_T$ is the constant term at the string map $T$ along the maps that raise grades. Then
+$\int_{[R]}W\cdot\Theta^*_\Phi z=\int_{R'(F)\backslash U(V')(\mathbb A)}\mathcal{U}(W)\,z$ for rapidly decreasing $z$, and the right side converges
+absolutely. $\mathcal{U}(W)$ is again equivariant for $R'$.
+\item[(P3)] (\emph{Constant terms and zero terms}; \cite{Weil}, \cite[Ch.~I]{Kudla1996}.) For a Witt splitting along the maps of positive degree, the constant term is the
+theta value of the zero term (the mean along the isotropic part). The zero term of a pure tensor is the pure tensor of the
+archimedean and finite zero terms.
+\item[(P4)] (\emph{Lattices of points}.) The dual of $\Lambda'^-$ in $X^\perp$ is $\Lambda'^+$. Hence a lower
+bound $\bar q^k\Lambda^-\subseteq\Lambda'^-$ gives $q^k\Lambda'^+\subseteq\Lambda^+$. Every orbit of $R_{\rm fin}$ contains a point
+with graded lattice ($E$ contains the $5040$-th roots of unity). Elements of $R_{\rm fin}$ do not lower grades.
+\item[(P5)] (\emph{Vanishing of descents}; \cite{Rallis,KR}, \cite[Ch.~III]{Kudla1996}.) The theta descent of an automorphic form kills the constant terms outside the
+classes that survive, so only the translates of the agreeing classes contribute to (P2).
+\end{itemize}
+
+\noindent\emph{Applicability to our dual pairs, lattices, and normalizations.} Each seesaw step in Subsection~\ref{subsec:ss-lib} involves a unitary dual pair $(U(V),U(V'))$ over the totally real subfield $E^+$ of the CM field $E$, with $V=Y_j$ and $V'=Y_{j+1}$ carrying string gradings of lengths $s$ and $s-1$, and with the metaplectic cover split via the Hecke character $\vartheta^{j+1}\upsilon^{\lfloor\mathrm{rk}/2\rfloor}$ of \cite{HKS1996}. At the archimedean places, our Schwartz data are pure Gaussian--polynomial Fock-model tensors and the definite group $U(Y_m)(\R)$ is compact \cite[Prop.~1.4]{Gross}, guaranteeing rapid decrease and absolute convergence of the integrals in (P1)--(P2) (so Fubini's theorem applies to theta adjointness and unfolding). At the finite places, our data are finite combinations of translates of characteristic functions of standard lattices in the Schr\"odinger/lattice model \cite{Weil}, \cite[Ch.~I]{Kudla1996}, invariant under the open compact level subgroups $J_\vartheta(Y_j)\subset J^\circ$; the Haar measure normalizations $[J^\circ:J_\vartheta(Y_j)]$ match across stages and Witt-splitting zero terms factor as pure archimedean and finite tensors in (P3). Finally, since $\psi_U$ is generic on the unipotent radical $U$ of the string grading and the string length drops by $1$ at each stage, the Rallis tower unfolding \cite[\S I]{Rallis}, \cite[Ch.~III--IV]{Kudla1996} and constant-term vanishing \cite{KR} apply directly in (P2) and (P5).
+
+\subsection{(S1): lift and descent}
+\begin{proposition}[(S1)]\label{prop:S1}
+For $j<m$ and a conjugate form $z$ on $Y_{j+1}$, the descent $\iota_j^*z(g)=[J^\circ:J_\vartheta(Y_j)]\int_{[G_{j+1}]}z(h)\,\theta(\omega(g,h)\Phi_{Y})\,dh$ satisfies
+$\int_{[G_{j+1}]}z\cdot\iota_jf=\int_{[G_j]}\iota_j^*z\cdot f$, and it has level $J_\vartheta(Y_j)$.
+\end{proposition}
+\begin{proof}
+The datum $\Phi_{Y}$ is an arrow for the swapped kernel, so (P1) applies with the same normalising index on
+both sides. For the level: the finite part $\Phi_{Y}^{\mathrm{pt}}$ is the indicator of the inclusion matrix modulo the level places, times the vacuum elsewhere. It
+is fixed by $(u,1)$ for $u\in J_\vartheta(Y_j)$. The twisting characters contribute $1$, since $u$ reduces to $1$ at the level places. The archimedean part is
+not touched. Rapid decrease does not depend on the twist.
+\end{proof}
+
+\subsection{(S2): the unfolding stages}
+Fix $\vartheta$, a source form $\varphi$ with a linear form $t$, and outer variables $g_k=(\xi_k,y_k)$. Put $\mathcal W^{\rm on}_0=\mathcal W_\varphi$. Put
+$\mathcal W_{k+1}=\mathcal{U}(\mathcal W^{\rm on}_k)$ for the datum of lift $k+1$ moved by $g_k$, and
+$\mathcal W^{\rm on}_{k+1}(\gamma)=\mathcal W_{k+1}(\gamma g_{k+1})$ on $R_{k+1}$.
+
+\begin{proposition}[(S2)]\label{prop:S2}
+Each $\mathcal W^{\rm on}_k$ is equivariant on $R_k$, and $\mathcal W_{k+1}$ depends only on $g_0,\dots,g_k$. For a conjugate form $z$ on $Y_{k+1}$ (which is automorphic and rapidly decreasing),
+\[ \int_{[R_k]}\mathcal W^{\rm on}_k(r)\,(\iota_k^*z)(rg_k)\,dr=[J^\circ:J_\vartheta(Y_k)]\int_{R_{k+1}(F)\backslash U(Y_{k+1})(\mathbb A)}\mathcal W_{k+1}\,z, \]
+and the right side converges absolutely.
+\end{proposition}
+\begin{proof}
+Equivariance holds by induction: $\mathcal W_\varphi$ is equivariant, and (P2) keeps equivariance. Right translation by $g_{k+1}$
+commutes with left translation by $R_{k+1}$. The integral identity is (P2) for the moved datum. The descent at $rg_k$ is the theta integral of
+Proposition~\ref{prop:S1} for the datum moved by $g_k$.
+\end{proof}
+
+\subsection{(S4): double steps}
+\begin{proposition}[(S4)]\label{prop:S4}
+Fix archimedean outer variables $\xi$, an archimedean point $x\in U(Y_{2i+2})(\R)$, and a linear form $t$. For each $i\le\varrho$ there is a linear form $l$, independent of $\vartheta,\varphi,y,g$, such that $\mathcal W_{2i+2}\bigl(\mathrm{incl}(g)(x,y_{2i+2})\bigr)$ is the coefficient at $l$ of $\Theta\varphi$ at the image of $g$ in $U(X_{2i+2})$. Here $\Theta$ is the chain of
+the first $i+1$ double lifts $X_{2i'}\to X_{2i'+1}\to X_{2i'+2}$ with the evaluated data $\mathrm{ev}_{i'}(y)$.
+\end{proposition}
+\begin{proof}
+Induction on $i$. The statement for stage $2i$ says that $\mathcal W^{\rm on}_{2i}$ is the equivariant function $f_{\mathrm{src}}(l,\psi)$ with $\psi=\Theta_{<i}\varphi$. For
+$i=0$ this is the definition.
+
+\emph{Two steps.} The function $\mathcal W_{2i+2}$ is an iterated integral over $R_{2i}$ and $R_{2i+1}$ of $\mathcal W^{\rm on}_{2i}$ times the product of two
+constant terms. By (P3) this product is $z^{-1}$ times the zero term, along the splitting of $\mathrm{Hom}(Y_{2i+1},Y_{2i}^-\oplus Y_{2i+2})$, of the join of the two
+data, translated by the stacked map $S=(T^*,T')$. Two facts make this work:
+\begin{itemize}
+\item $S$ is isotropic: $-TT^*+T'^*T'=0$, as both products depend only on $Y_{2i+1}$ and the common grading constant;
+\item a unipotent $n$ moves $S$ by a map of positive degree plus the grade-zero map $c\cdot(n-1)_{\rm grade\ one,X'}$ into an isotropic half of the hyperbolic
+planes. So the integrals over the two unipotent groups become the zero term along the planes.
+\end{itemize}
+What remains is a double theta integral over $U(X_{2i})\times U(X_{2i+1})$. Its datum is a pure
+tensor: a real vector $v$, independent of $\vartheta$ and $y$, times the evaluated finite datum $\mathrm{ev}_i(y)$ carried by the canonical tensor-product identification $\mathcal{T}_{\to}:\mathcal S(\mathrm{Hom}(X',X))\otimes\mathcal S(\mathrm{Hom}(X',X''))\xrightarrow{\sim}\mathcal S(\mathrm{Hom}(X',X^-\oplus X''))$ on each consecutive pair of edges. The characters act on the real factor only through their weights.
+
+\emph{Double lift.} The double theta integral against a coefficient of $\psi$ is a coefficient $l''$ of the double lift of $\psi$ with datum
+$\mathrm{ev}_i(y)$ (with (F1)). Since $\mathcal W_{2i+2}$ is equivariant, it is determined by its values on the image of
+$U(X_{2i+2})$. This gives the statement at $2i+2$ and the form $f_{\mathrm{src}}(l'',\Theta_{\le i}\varphi)$ at the next even stage.
+\end{proof}
+
+\subsection{(S3): cuts}
+\subsubsection{Integrals as weighted sums over cosets}
+Let $H$ be a group with subgroups $S$, $A$ and $J$, and let $T\subseteq H/J$ be finite. The \emph{cover multiplicity} $\mu_T(t)$ is the
+number of classes $r(S\cap A)\in S/(S\cap A)$ with $r^{-1}t\in T$; it is $0$ if this number is infinite.
+
+\begin{lemma}\label{lem:cover}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item $\mu_T$ is constant on $S$-orbits.
+\item Let $C\subseteq H/J$ meet each $S$-orbit at most once, and let $T=(S\cap A)C$. At $t\in C$, $\mu_T(t)=[Z:Z\cap A]$, where $Z$ is the stabiliser of $t$ in $S$.
+\item If every element of a group $G$ has its $q^n$-th power in a subgroup $K$ of finite index, then $[G:K]$ divides a power of $q$.
+\item Let $J\le A$ be levels in the finite adelic unitary group $G_f=U(V)(\mathbb A_f)$, and let $(xux^{-1})^{q^n}\in A$ for all $u\in J$. Then the index of $Z\cap A$ in the stabiliser $Z$ of $xJ$ in
+$S$ divides a power of $q$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Left translation by $p^{-1}$ carries the classes counted at $pt$ to those counted at $t$.
+
+(b) The classes counted at $t$ are the $Z$-orbit of the trivial class of $S/(S\cap A)$, because $C$ meets the orbit of $t$ only at $t$.
+
+(c) Pass to the finite quotient of $G$ by the normal core of $K$. There every element has order dividing $q^n$, so by Cauchy's theorem every prime dividing the order of the quotient divides $q$; hence its order, and therefore $[G:K]$, divides a power of $q$.
+
+(d) $Z$ lies in the compact group $xJx^{-1}$, and $A$ is open, so the index is finite. Since $Z\subseteq xJx^{-1}$, the hypothesis puts $q^n$-th powers of $Z$ into
+$A$. Apply (c) to $Z$ and $K=Z\cap A$.
+\end{proof}
+
+\begin{proposition}[Existence of cuts]\label{prop:cut-exist}
+Let $J\le A\le B$ be subgroups of $G_f$ with $J,A$ levels. Let $D$ be compact with $D\subseteq B$, and for each $x\in D$ let some $n$ satisfy
+$(xux^{-1})^{q^n}\in A$ for all $u\in J$. Let $\mathcal W$ be a property of points that forces their $S$-orbit to meet $D$. Then there is a finite
+$T\subseteq G_f/J$ with three properties: it is stable under $S\cap A$; its points lie in $B$; and $\mu_T$ divides a power of $q$ at the points of $T$ and at
+every $x$ with $\mathcal W(x)$.
+\end{proposition}
+\begin{proof}
+Let $C$ be a set of representatives of the $S$-orbits that meet $DJ/J$, chosen in $DJ/J$, and let $T=(S\cap A)C$. Then $T$ lies in the image of the compact set
+$AD$ modulo the open subgroup $J$, so it is finite. Since $A\le B$, $T\subseteq B$. By Lemma~\ref{lem:cover}(b), at $t\in C$ we have $\mu_T(t)=[Z:Z\cap A]$, which
+divides a power of $q$ by (d). By (a) the same holds on the $S$-orbits of $C$. These contain $T$ and every point with $\mathcal W$.
+\end{proof}
+
+\begin{proposition}[Integral over a cut]\label{prop:cut-integral}
+Let $Y$ be a grading with Bessel group $R$, $A$ a level, and $a$ a function on the archimedean group. There is a constant $\kappa$ with the following
+property. Let $J$ be a level and $T\subseteq G_f/J$ finite and stable under $R_{\rm fin}\cap A$. Let $f$ be continuous, left $R(F)$-invariant and integrable on
+$R(F)\backslash G(\mathbb A)$. Suppose that $\mu_T\ne0$ at the finite part of each point where $f\ne0$, and that for $t$ with finite part in $T$ the period
+$\int_{R(F)\backslash R(\mathbb A)}f(rt)\,dr$ equals $[J^\circ:J]\,a(t_\infty)\,b(t_f)$. Then
+\[ \int_{R(F)\backslash G(\mathbb A)}f=\kappa\sum_{t\in T}b(t)/\mu_T(t). \]
+\end{proposition}
+\begin{proof}
+Choose a cutoff $\beta\ge0$ on the archimedean group with integral $1$ over each $R_\infty$-orbit. Let $\eta$ be the Haar measure on $R_{\rm fin}$ giving
+$R_{\rm fin}\cap A$ mass one. Put $\psi(x)=\int_{R_{\rm fin}}\mathbf 1_T(u^{-1}x)/\mu_T(u^{-1}x)\,d\eta(u)$. By (a) of Lemma~\ref{lem:cover} this is $1$ where $\mu_T(x)\ne0$
+and $0$ elsewhere: the integrand is the constant $1/\mu_T(x)$ on a union of $\mu_T(x)$ cosets of $R_{\rm fin}\cap A$. So the weight $w(g)=\beta(g_\infty)\,\mathbf 1_T(g_f)/\mu_T(g_f)$ (taken as $0$ outside $T$) has
+integral $1$ over each $R$-orbit in $U=\{\mu_T\ne0\}$ and $0$ elsewhere.
+
+Unfolding in stages along $R\subseteq G$ gives $\int_{R(F)\backslash G}f=\int w(t)\,\mathrm{period}(t)\,dt$. The period factors, and so does the weight. The archimedean part gives a constant depending
+only on $a$ and $\beta$. The finite part is $\int_{G_f}\mathbf 1_T(x)b(x)/\mu_T(x)\,dx$, up to the index factor. Since $J$ has volume $1/[J^\circ:J]$, this is
+$\sum_{t\in T}b(t)/\mu_T(t)$ divided by $[J^\circ:J]$, which cancels the index in the period.
+\end{proof}
+
+\subsubsection{The cut points}
+\begin{lemma}\label{lem:stage-cut}
+For each $j\le2\varrho+1$ there is a cut $\Omega_j\subseteq G_j/J_\vartheta(Y_j)$ with four properties:
+\begin{itemize}
+\item it is stable under $R_j\cap J^\circ$;
+\item its points are integral at the places prime to $q=\mathrm{Nm}\,Q(\vartheta)$;
+\item on it, $\mu_j=\mu_{\Omega_j}$ divides a power of $q$;
+\item $\mu_j\ne0$ at every $x$ whose $R_j$-orbit has a point with graded lattice satisfying the bounds $\bar q^j\Lambda^-\subseteq\Lambda'^-$ and
+$q^j\Lambda'^-\subseteq\Lambda^-$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+If $x$ is integral at every place outside $Q\cup\bar Q$, then $(xux^{-1})^{q^n}\in J^\circ$ for $u\in J_\vartheta(Y_j)$ and large $n$. At $w\in Q$ conjugation by $x$
+keeps elements close to $1$ integral, and high powers of $u\equiv1$ are close to $1$ by lifting the exponent. The points with bounded lattices form finitely
+many cosets $cJ^\circ$ with $c$ supported on $Q\cup\bar Q$. Take $D$ their union, $B$ the points integral away from $q$, $A=J^\circ$, and apply
+Proposition~\ref{prop:cut-exist}.
+\end{proof}
+
+Put $\Omega_0=J_M/J_\vartheta(Y_0)$ with $\mu_0=1$.
+
+For $k\le m$, write ${\Sigma_{\mathrm{cut}}}_k(S)=\sum_{c_0\in\Omega_0}\cdots\sum_{c_{k-1}\in\Omega_{k-1}}S(c)\prod_{j<k}\mu_j(c_j)^{-1}$ for the $k$-stage weighted cut sum.
+
+\begin{lemma}\label{lem:cutsum}
+(a) Translation by the image of $\mathrm{level}(X_j)$ permutes $\Omega_j$ and keeps $\mu_j$. Hence $\Sigma_{\mathrm{cut}}$ is invariant under translation of $S$ by such
+tuples.
+(b) ${\Sigma_{\mathrm{cut}}}_k(S)$ is a combination of values of $S$ at tuples integral away from $q$, with coefficients integral away from $q$. If $Q(\vartheta)=\emptyset$,
+the absolute sum of the conjugates of the coefficients is at most $M^{fn_m^2\cdot k}$.
+\end{lemma}
+\begin{proof}
+(a) The image of $\mathrm{level}(X_j)$ lies in $R_j\cap J^\circ$, which permutes the cut.
+The multiplicity is constant on $R_j$-orbits. For the cut sum ${\Sigma_{\mathrm{cut}}}_k$, induct on $k$: $h_k$ drops out of the last sum, and the induction hypothesis applies to the tuple with
+$h_k$ replaced by $1$.
+
+(b) The coefficients are products of $1/\mu_j$, and $\mu_j$ divides a power of $q$. If $Q=\emptyset$, then $q=1$ and $\mu_j=1$ on the cut. The cut points lie in
+$J^\circ$ and the principal level of $\pi_M$ lies in $J_\vartheta$, so $\#\Omega_j\le M^{fn_m^2}$.
+\end{proof}
+
+\subsubsection{The support lemma}
+Let $q$ also denote a finite idele generating $Q(\vartheta)$, a unit at the places above $N$, and $\mathfrak a=(a)$ with $a=\alpha/\bar c$ for
+the chosen idele $c$ of $\pi_M$.
+
+\begin{lemma}\label{lem:standard-lines}
+The lattice $\Lambda$ of $1$ in $Y_k$ has the graded basis of Subsection~\ref{subsec:ss-lib}: it consists of the vectors of $X$, the string vectors $e_b$ times
+$a_{\mathrm{line}}(b)$, and, for odd $s$, the vector $e_X/\bar\pi+u\,z/(\pi\bar\pi)$ in place of the last vector $e_X$ of $X$, where $z$ is the middle string vector. Here
+$a_{\mathrm{line}}(b)$ is $u$ for odd $s$, and $ua^{-1}$ or $u\bar a$ on the first or second half of the string for even $s$.
+\begin{enumerate}[label=(\alph*)]
+\item $\Lambda^-$ is the sum of the lines $a_{\mathrm{line}}(b)\hat{\mathcal O}e_b$.
+\item $\Lambda^+$ is the same, except that the middle line is divided by $N$.
+\item The string map satisfies $T_k\Lambda_k^+=a\,\Lambda^-_{k+1}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Membership in $\Lambda$ is a triangular system: the coordinates on $X$ are integral; the last coordinate times $\bar\pi$ (odd $s$) is integral; and the string
+coordinates divided by $a_{\mathrm{line}}$ are integral, except that the middle one is glued to the last coordinate.
+
+(a) Intersecting with $X^\perp$ kills the last coordinate, which removes the gluing.
+
+(b) Projecting frees the last coordinate. Its contribution $u/(\pi\bar\pi)=u/N$ at the middle line gives the factor $N^{-1}$.
+
+(c) $T$ sends $e_b$ to $c'e_b$ with the grading constant $c'$, which has the valuations of $a\bar a$. The scales
+$(a/\bar a)^{\lfloor(s+2)/2\rfloor}$ of the two gradings differ by one factor $a/\bar a$ or none. A line-by-line comparison gives $a$.
+The middle line of $\Lambda^+$ disappears under $T$, as the next string has no middle vector of the same number.
+\end{proof}
+
+\begin{lemma}[Frequency]\label{lem:frequency}
+Let the constant term at $T$ of the translate by $(x,x')$ of $t\otimes f$ be nonzero, where $f$ is fixed by the finite Heisenberg operators of
+$b\hat{\mathcal O}^{\iota'\times\iota}$. Let $r\in R_{\rm fin}$ and $r'\in R'_{\rm fin}$ make the lattices of $rx$ and $r'x'$ graded. Then
+$(\bar b/\alpha)\,T\,\Lambda'^+(rx)\subseteq\Lambda'^-(r'x')$.
+\end{lemma}
+\begin{proof}
+By (P3) the constant term is a theta value of the zero term along a splitting by the maps of positive degree. So the finite zero term of $f$, translated by
+$(x,x')$ and then by $T$, does not vanish, and $T$ lies in its support. Invariance under
+$b\hat{\mathcal O}$ forces the finite coordinates of $T$, modulo maps of positive degree, to be $\bar b^{-1}$ times a vector of the dual lattice. In rational
+coordinates this gives a matrix $W$ mapping $\Lambda(x)$ into $\Lambda(x')$ with $W\equiv(\bar b/\alpha)T$ modulo maps that do not lower grades.
+
+Move $W$ to the graded points: $r'Wr^{-1}$ has the same property, since Bessel elements do not lower grades. The
+homogeneous part of degree $-1$ of a map between graded lattices still maps one into the other, and that part is $(\bar b/\alpha)T$. Finally, $T$ kills $X$
+and takes values in $X'^\perp$, so the projection of a lattice vector to $X^\perp$ goes to $\Lambda'^-$.
+\end{proof}
+
+\begin{lemma}[Sandwich]\label{lem:sandwich}
+(a) If $T\Lambda^+=a M^-$, $q^k\Lambda'^-\subseteq\Lambda^-$ and $(\bar q/a)T\Lambda'^+\subseteq M'^-$, then $\bar q^{k+1}M^-\subseteq M'^-$.
+(b) If $\bar q^k\Lambda^-\subseteq\Lambda'^-$, with $q$ a unit above $N$, then either $q^k\Lambda'^-\subseteq\Lambda^-$, or $s$ is odd and $\Lambda'$ \emph{splits} along $X$ at a
+place $w\mid N$ (there $\Lambda'^+=\Lambda'^-$).
+\end{lemma}
+\begin{proof}
+(a) Duality (P4) turns the upper bound $q^k\Lambda'^-\subseteq\Lambda^-$ into $\Lambda^+\subseteq\bar q^{-k}\Lambda'^+$, that is $\bar q^k\Lambda^+\subseteq\Lambda'^+$. Hence
+$\bar q^{k+1}M^-=(\bar q/a)\,T(\bar q^k\Lambda^+)\subseteq(\bar q/a)\,T\Lambda'^+\subseteq M'^-$.
+
+(b) Duality turns the lower bound into $q^k\Lambda'^+\subseteq\Lambda^+$. If the upper bound fails, some $y\in\Lambda'^-$ has $q^ky\in\Lambda^+\setminus\Lambda^-$. By
+Lemma~\ref{lem:standard-lines}(a),(b) this forces $s$ odd, and $q^ky$ generates $\Lambda^+$ over $\Lambda^-$ at a place $w\mid N$, where the middle coordinate
+has a pole. At $w$, where $q$ is a unit,
+$\Lambda'^+\subseteq q^{-k}\Lambda^+=q^{-k}(\Lambda^-+\hat{\mathcal O}q^ky)\subseteq\Lambda'^-$, using the lower bound. So $\Lambda'$ splits at $w$, and then also at $\bar w$.
+\end{proof}
+
+\begin{lemma}[Ramification]\label{lem:ram-vanish}
+If $\varphi$ is ramified and the lattice of $x$ splits along $X_{2j+2}$ at a place $w\mid\pi_N$, then $\mathcal W_{2j+2}$ vanishes on $R_{2j+2}(a,x)$.
+\end{lemma}
+\begin{proof}
+If $\Lambda'$ splits at $w$, the integral scalings of $X$ supported at $w,\bar w$ preserve $\Lambda'$. So $x^{-1}z_wx$ lies in the level, where $z_w$ is a scaling at $w\mid\pi_N$ of order $N-1$ modulo $w$ (so ramified source forms have mean zero under its powers, Section~\ref{subsec:forms}). By the double-step formula (Proposition~\ref{prop:S4}), $\mathcal W_{2j+2}$ at $\gamma(a,x)$ is a
+coefficient of a chain of lifts of $\varphi$. Since $\omega(1,z_w)$ fixes the data on the last lift, this chain is invariant under $z_w$. As $\varphi$ is
+ramified, its mean over the powers of $z_w$ is $0$, so the chain annihilates $\varphi$.
+\end{proof}
+
+\begin{theorem}[Support lemma]\label{thm:support}
+Let $\varphi$ be ramified and $y_0\in J_M$. If $\mathcal W_j(a,x)\ne0$ and $r'\in R_{j,\rm fin}$ makes the lattice of $r'x$ graded, then $\bar q^j\Lambda^-\subseteq\Lambda'^-$ and
+$q^j\Lambda'^-\subseteq\Lambda^-$ for $\Lambda'$ the lattice of $r'x$.
+\end{theorem}
+\begin{proof}
+Induction on $j=k+1$. Since $\mathcal W_{k+1}(a,x)$ is an integral, some $\gamma\in R_k$ has both $\mathcal W^{\rm on}_k(\gamma)\ne0$ and a nonzero constant term at
+$(\gamma g_k,(a,x))$. The orbit of $(\gamma g_k)_f$ has a graded point with the bounds for $k$. For $k=0$ this holds because $y_0$ is integral; for $k>0$ it is the induction hypothesis, by (P4). Then:
+\begin{itemize}
+\item the Frequency Lemma~\ref{lem:frequency}, with $b$ the generator of the modulus, gives $(\bar q/a)\,T\Lambda'^+_k\subseteq\Lambda'^-_{k+1}$;
+\item the Sandwich Lemma~\ref{lem:sandwich}(a), with Lemma~\ref{lem:standard-lines}(c), gives the lower bound at $k+1$;
+\item Lemma~\ref{lem:sandwich}(b) gives the upper bound, unless $k+1$ is even and $\Lambda'$ splits at a place above $\pi_N$, which
+Lemma~\ref{lem:ram-vanish} excludes.
+\end{itemize}
+\end{proof}
+
+\noindent\emph{Proof of (S3).} The cuts are Lemma~\ref{lem:stage-cut}. The support lemma (Theorem~\ref{thm:support}) shows that $\mu_j\ne0$ on the support of
+$\mathcal W_j$. Proposition~\ref{prop:cut-integral} gives the integral formula. $\square$
+
+\subsection{(S5): the top}
+\begin{proposition}[(S5)]\label{prop:S5}
+For every linear form $t$ on the values of forms on $X_m$ there is $C$ with the following property. If $F(\mathrm{incl}\,k)=t(\psi(\mathrm{diag}(k,1)))$ on $U(Y_m)$, then
+$\int_{[G_m]}F\bar x=C\langle x,\mathrm{res}_{Y_m}\psi\rangle$ for every form $x$ on $Y_m$.
+\end{proposition}
+\begin{proof}
+$Y_m$ is the standard definite space, and its last grading splits off no isotropic vectors. So the Bessel group is all of $U(Y_m)$, and the hypothesis
+describes $F$ everywhere (after relabelling along the last index). Write $\bar x$ as the pairing of its algebraic form with translates of the highest
+vector. The integral of a matrix coefficient $h\mapsto t(\psi(\mathrm{diag}(h,1)))$ against it is, by Schur orthogonality on the compact group $U(Y_m)(\R)$ \cite[Lecture~2]{FH}, a
+constant times the mean over the finite classes of the pairing of $x$ with the branched values of $\psi$ (cf.\ \cite[Prop.~4.3]{Gross}). Both sides reduce to the same mean. The inner product
+is that mean divided by the dimension, and $\mathrm{res}_{Y_m}$ is the branching matrix divided by the normalising scalar $c=\prod_\tau\tau(\bar\pi_N)^{-n_\tau}$.
+\end{proof}
+
+\subsection{(S6): admissibility}\label{subsec:S6}
+
+\begin{definition}
+Let $v$ be a family of vectors indexed by a set $A$, $n\in\N$, $d\in\N$, $p$ a proposition and $B\ge0$. A vector $z$ is an \emph{admissible combination} of
+$v$ (denominator $d$ away from $n$, size $B$ under $p$) if $z=\sum_{x\in A}r_xv_x$ with finitely many $r_x\ne0$, every $dr_x$ integral at the primes not dividing $n$, and,
+if $p$ holds, $\sum_x|\sigma(r_x)|\le B$ for every $\sigma\in\mathrm{Aut}(\C)$. Translations are restricted to the vectors $x$ with $d_ix_i$ integral at the places not dividing $n$.
+\end{definition}
+
+\begin{lemma}\label{lem:adm-basic}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Substitution: if $z$ is admissible in $v$, and each $v_x$ is admissible in $w$, then $z$ is admissible in $w$. Denominators and sizes multiply. Hence
+scalars, bilinear maps and pure tensors keep admissibility.
+\item If $g$ is integral away from $q$, then $\omega(1,g)$ takes the translate of the vacuum by $x$ to a combination of translates by vectors with the same
+denominators. The coefficients are roots of unity times the multiplier $\Delta_f(g^{-1})^{-1}$, a unit away from $q$. If $q=1$, then $g$ is integral and there is
+one term of modulus $1$.
+\item Let $d\in\mathcal O_E$ satisfy $dq\in\mathfrak m$, and let $\Psi$ be a function modulo $\mathfrak m$ with values integral away from $q$. Then the Schr\"odinger operator of $\Psi$, applied to a vector $u$, is an admissible combination of Heisenberg translates of the projection of $u$ at the places of $\mathfrak m$: the translations have denominator $\bar d$ away from $q$, the coefficients times $N(d)^{\#n}$ are integral away from $q$, and the size is $\sum|\sigma\Psi|$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Expand and collect: $z=\sum_x r_x\sum_yr'_{x,y}w_y$. Products of coefficients have the product denominators, and the absolute sums multiply.
+
+(b) The operator $\omega(1,g)$ of a finite point permutes lattice translates up to roots of unity and the multiplier, by the lattice model of the Weil
+representation \cite{Weil}, \cite[Ch.~I]{Kudla1996}.
+
+(c) Expand $\Psi$ in indicators of points. The vector attached to the indicator of $a$ is a mean of roots of unity times translates of the projection.
+\end{proof}
+
+\begin{lemma}\label{lem:adm-data}
+Let the points $y_k$ be integral away from $q$.
+\begin{enumerate}[label=(\alph*)]
+\item The moved datum $\omega(y_k,y_{k+1})\,\Phi_{Y}^{\mathrm{pt}}$ is an admissible combination of translates of the vacuum by matrices $x$ with $\bar\pi_Mx$ integral away from
+$q$. The denominator is the number of matrices modulo $\pi_M$, and the size is $1$ if $Q=\emptyset$.
+\item The join of two translated vacua on consecutive edges is a root of unity times a translate of the vacuum of
+$\mathrm{Hom}(Y_{k+1},Y_k^-\oplus Y_{k+2})$. Its first block is $-c\,t_1^*$ with $c$ of norm $-1$, and its second block is $t_2$. So the join of the two moved data is
+admissible in translates with denominators $\pi_M$ on the rows of $Y_k$ and $\bar\pi_M$ on those of $Y_{k+2}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) $\Phi_{Y}^{\mathrm{pt}}$ is the Schr\"odinger operator of the indicator of the class of the inclusion matrix modulo the modulus, which divides $\pi_M\,\mathrm{Nm}Q$, applied to the vacuum. Apply Lemma~\ref{lem:adm-basic}(c). Then move by $(y_k,y_{k+1})$: this acts as a character value, a
+quotient of weighted characters at determinants, times the Weil action of one finite point. Apply (b) of the same lemma.
+
+(b) The vacuum of the join space is the join of the vacua, and Heisenberg translations multiply up to the semicharacter.
+\end{proof}
+
+\paragraph{The neighbour lattice.} Fix a pair of edges $Y\to Y'\to Y''$ with definite parts indexed by $X\oplus\mathrm{Unit}$, $X'$ and $X''\oplus\mathrm{Unit}$. Let
+$e,e''$ be the last vectors, $P$ one place of each conjugate pair above $N$, $N=\pi\bar\pi$, $\eta$ a unit of norm $-1$, and $j$ the idempotent of $P$. Put:
+\begin{itemize}
+\item $\rho=e+\bar\eta\bar je''$, a unit vector;
+\item $A$ the adele that is $\pi-1$ at $P$, $\bar\pi^{-1}-1$ at $\bar P$, and $0$ elsewhere, so that $1+A$ has norm one;
+\item $\gamma=1+A\rho\rho^*$, a unitary that scales $\rho$ by $1+A$ and fixes $\rho^\perp$.
+\end{itemize}
+The \emph{neighbour lattice} is $\gamma\kappa$ applied to the standard lattice of $\mathrm{Hom}(X',X^-\oplus X'')$, where $\kappa$ are scaling factors equal to $1$ or $\delta=c/\bar c$. It is a neighbour at $N$ of the standard lattice, and the standard lattice with scaled rows away from $N$. Its classes modulo integral points are
+represented by $n(y)+t$, where $n(y)$ has rows $\eta\bar y/N$ at $e$ and $-\bar y/N$ at $e''$ for residues $y$ modulo $N$ at $P$, and
+$t$ runs over representatives of the neighbour lattice vanishing above $N$.
+
+\begin{lemma}\label{lem:lattice-lift}
+Let $L$ be the lattice of the vacuum of $\mathrm{Hom}(Y',Y^-\oplus Y'')$ and $I$ the isotropic subspace of the splitting of the pair. Assume that the neighbour vectors lift
+to the lattice of $Y^-\oplus Y''$. Then the image of $L\cap I^\perp$ in $I^\perp/I$ is the neighbour lattice.
+\end{lemma}
+\begin{proof}
+Let $U=\gamma\kappa\otimes 1_{X'}$, so the neighbour lattice is $U(L_0)$ where $L_0$ is the standard integral lattice of $\mathrm{Hom}(X',X^-\oplus X'')$. Define the lifting matrix $B$ by $Bx=A'xR$, where:
+\begin{itemize}
+\item each column of $A'$ lifts the corresponding column of $\gamma\kappa$ from $X^-\oplus X''$ to $Y^-\oplus Y''$ with plane coefficient $u\,c$, where $u$ is the scale factor and $c$ is the inner product of the column with $\rho=e+\bar\eta\bar je''$;
+\item $R$ consists of the grade-zero rows of the adelic point of $Y'$ at $X'\oplus\mathrm{Unit}$, which is an integral matrix.
+\end{itemize}
+We verify the three structural identities of $B$:
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Integrality}. Since $N=\pi\bar\pi$ is split squarefree with places $P$, the idempotents $j,\bar j$ are orthogonal and $(1-j)/\pi$ is integral. Each column of $\gamma=1+A\rho\rho^*$ satisfies the gluing congruence $\bar\eta\bar j$-compatibility at $P$ and $\bar P$, and $\kappa$ is a unit at every place above $N$. By the neighbour-lifting hypothesis, the lifted columns of $A'$ are integral at all finite places; since $R$ is integral, $B$ maps $L_0$ into $L$.
+\item \emph{Inclusion $U(L_0)\subseteq (L\cap I^\perp)/I$}. For every $x\in L_0$, the positive-grade coordinates of $Bx$ vanish while its grade-zero block is precisely $\gamma\kappa x$ and its plane block lies in $I=\mathrm{im}(\text{stacked string map})$. Hence $Bx\in L\cap I^\perp$ and its coset in $I^\perp/I$ is $\gamma\kappa x=Ux$.
+\item \emph{Reverse inclusion $(L\cap I^\perp)/I\subseteq U(L_0)$}. Let $y\in L\cap I^\perp$. Since $B^*$ annihilates the stacked string map, $B^*y$ depends only on the class $[y]\in I^\perp/I$. Because $B$ is integral, $B^*y\in L_0$. On the other hand, on $I^\perp/I$ the matrix $B^*B$ reduces to $(\gamma\kappa)^*(\gamma\kappa)=1$ (as $\gamma$ is unitary and $\kappa\bar\kappa=1$), so $U(B^*y)=[y]$. Thus $[y]\in U(L_0)$.
+\end{enumerate}
+Combining (ii) and (iii) yields $(L\cap I^\perp)/I=U(L_0)$.
+\end{proof}
+
+For a consecutive pair of edges with Schwartz spaces $\mathcal S(\mathrm{Hom}(X',X))$ and $\mathcal S(\mathrm{Hom}(X',X''))$, let $\mathcal{G}_{\mathrm{dl}}$ denote the double-lift gluing operator $\mathrm{Glue}$ of Section~\ref{subsec:atN} (summing Heisenberg translates by $(-u/N,-\bar u/N)$ over $u\in((\Z/N)^P)^{\mathrm{rk}(X')}$), and write $\tau_{\mathrm{gl}}(t_1,t_2):=\mathcal{G}_{\mathrm{dl}}(\omega(t_1)\mathrm{vac}_1\otimes\omega(t_2)\mathrm{vac}_2)$ for the glued double-lift translate; for a tuple $t=(t_0,\dots,t_{m-1})$ across all $\varrho+1$ pairs, set $\mathrm{vac}_{\mathrm{gl}}(t):=\bigotimes_{i=0}^\varrho\tau_{\mathrm{gl}}(t_{2i},t_{2i+1})$.
+
+\begin{theorem}[Finite evaluation]\label{thm:fin-eval}
+Assume $N=\pi\bar\pi$ is a split prime at $P$, $\kappa$ is a scaling at $M$ (each entry $1$ or $\delta$ of norm $1$, trivial above $N$), $Y'$ spans the graded lattice, every neighbour vector lifts to the lattice of $Y^-\oplus Y''$, and the denominators of joined indices match through $\kappa$. There is $C$ such that, for $n$ prime to $N$, the finite
+evaluation $\mathrm{ev}_{\mathrm{fin}}$ (identified with a vector in $\mathcal S(\mathrm{Hom}(X',X))\otimes\mathcal S(\mathrm{Hom}(X',X''))$ via $\mathcal{T}_{\to}^{-1}$) sends the vacuum translated by $y$, with denominators $\beta$ on $Y^-$ and $\bar\beta$ on $Y''$ away from $n$, to an admissible combination of
+the vectors $C\cdot\tau_{\mathrm{gl}}(t_1,t_2)$ with $\bar\beta t_1$, $\bar\beta t_2$ integral away from $n$. The denominator depends only on $\beta$ and the ranks, and the
+size is $1$.
+\end{theorem}
+\begin{proof}
+\emph{Step 1: clearing places above $N$}. Let $l=(j+\bar j)y$ be the component of $y$ at the places above $N$. Since $\gcd(N,n)=1$, every place $w\mid N$ does not divide $n$, and the denominator $\beta$ (and $\bar\beta$) is a unit at $w$. Hence $l$ is integral at all finite places ($l\in L$), so $y'=y-l$ has the same denominators as $y$, vanishes above $N$, and shifts the vacuum translate only by a root of unity $\zeta_1$ (the Heisenberg cocycle of $-l$).
+
+\emph{Step 2: applying $\mathrm{ev}_{\mathrm{fin}}$ and projecting}. The operator $\mathrm{ev}_{\mathrm{fin}}$ translates by the stacked string map, takes the finite zero term along the isotropic subspace $I$, and contracts the tensor factor. On $\omega(y')\mathrm{vac}$, the zero term vanishes unless $y'$ pairs trivially with $I$; otherwise it equals a root of unity $\zeta_2$ times the translate by $z=\iota^*y'$ of the zero term of $\mathrm{vac}$. By the denominator-matching hypothesis, $\iota^*$ preserves the block denominator condition ($\beta$ on $X^-$ and $\bar\beta$ on $X''$ away from $n$), and $z$ still vanishes above $N$.
+
+\emph{Step 3: decomposing the neighbour-lattice vacuum}. By Lemma~\ref{lem:lattice-lift}, the zero term of $\mathrm{vac}$ is the vacuum vector of the neighbour lattice $U(L_0)$. Decomposing $U(L_0)$ into cosets of $L_0\cap U(L_0)$ separates the places above $N$ (represented by the matrices $n(u)$ for $u:X'\to P\to\Z/N\Z$, supported at $\bar P$) from the away-from-$N$ coset quotient (represented by a finite set of vectors $t$ vanishing above $N$). Thus the neighbour-lattice vacuum is a nonzero rational multiple $C_0$ of $\sum_{u,t}\omega(n(u)+t)\mathrm{vac}_{\rm std}$.
+
+\emph{Step 4: commuting translations and identifying $\mathcal{G}_{\mathrm{dl}}$}. Since $n(u)$ is supported at $\bar P$ while $z$ and $t$ vanish above $N$, their symplectic pairings vanish identically, so $\omega(n(u))$ commutes with $\omega(z)$ and $\omega(t)$, and $\omega(n(u)+t)=\omega(n(u))\omega(t)$. For each coset representative $t$, let $z_t=z+t$; splitting $z_t$ into $t_1=\eta\overline{z_t|_{\rm left}}$ on the first edge and $t_2=z_t|_{\rm right}$ on the second edge gives $\bar\beta t_1,\bar\beta t_2$ integral away from $n$, and $\omega(z_t)\mathrm{vac}_{\rm std}=\zeta_t\,\mathcal{T}_{\to}(\omega(t_1)\mathrm{vac}_1\otimes\omega(t_2)\mathrm{vac}_2)$ with $\zeta_t$ a root of unity. Summing $\omega(n(u))$ over $u:X'\to P\to\Z/N\Z$ acts on the first edge by the pole column $-u/N$ and on the second edge by the pole row $-\bar u/N$, with trivial semicharacter phase, which is precisely $\mathcal{T}_{\to}\circ\mathcal{G}_{\mathrm{dl}}$. Thus
+\[
+\sum_u\omega(n(u))\omega(z_t)\mathrm{vac}_{\rm std}=\zeta'_t\,\mathcal{T}_{\to}\bigl(\tau_{\mathrm{gl}}(t_1,t_2)\bigr).
+\]
+Averaging over the finite set of away-from-$N$ coset representatives $t\in U(L_0)_{(N)}/(L_0\cap U(L_0))_{(N)}$ (whose cardinality depends only on the norm of $\beta$ and the ranks, since only rows scaled by $\delta$ can fail to be integral) yields an admissible combination of $C\cdot\tau_{\mathrm{gl}}(t_1,t_2)$ with size $1$ and denominator depending only on $\beta$ and the ranks.
+\end{proof}
+
+\begin{lemma}\label{lem:mid-last}
+The hypotheses of Theorem~\ref{thm:fin-eval} hold in the chain, as follows.
+\begin{itemize}
+\item For the middle pairs ($i<\varrho$, strings of odd length $s_{2i}=m-1-2i\ge 3$): take $\kappa=1$. The isotropic vector $z+z''$ carries the gluing, and the inclusion keeps blocks.
+\item For the last pair (strings of lengths $1,0,0$, so no plane): take $\kappa$ equal to $\delta$ at $e''$ and $1$ elsewhere. Here $e''=z/p$ (with $p=N$ the level prime), and $\bar\beta\delta$ has the valuations of $\beta$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+Each neighbour vector $(c,x)$ has its lift's coordinates integral by the triangular description of the graded lattice. The required compatibility identities $s u=\bar\eta\delta u''$ hold for both the middle pairs (with $\kappa=1$) and the last pair (with $\kappa(e'')=\delta$). The denominators match because $\beta=\pi_M$, $\delta=c/\bar c$, and $\bar\beta\delta\sim\beta$.
+\end{proof}
+
+\begin{proposition}[(S6)]\label{prop:S6}
+There is $C$ such that for $y$ integral away from $q$, $\varphi_y=\bigotimes_i\mathrm{ev}_i(y)$ is an admissible combination of the vectors $C\cdot\mathrm{vac}_{\mathrm{gl}}(t)$, over tuples $t$
+with denominator $\bar\pi_M$ away from $q$. The denominator is $(M^{fn_m^2})^{2m}$, and the size is $1$ if $Q(\vartheta)=\emptyset$.
+\end{proposition}
+\begin{proof}
+For each pair, Lemma~\ref{lem:adm-data}(b) writes the join of the moved data as an admissible combination of translated vacua. Theorem~\ref{thm:fin-eval} and
+Lemma~\ref{lem:mid-last} turn each translate into glued translates, and Lemma~\ref{lem:adm-basic}(a) composes. The numbers of matrices modulo $\pi_M$ of the three shapes
+multiply to a divisor of $(M^{fn_m^2})^4$. Tensor over the $\varrho+1$ pairs, and divide each constant by the
+factors that relate the integral vacuum to the vacuum.
+\end{proof}

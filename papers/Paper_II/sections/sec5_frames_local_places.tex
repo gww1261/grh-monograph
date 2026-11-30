@@ -1,0 +1,667 @@
+\section{Local realizations of sieve systems: archimedean band limits, top-floor pairings, and finite-place fixed lines}\label{sec:frames-local}
+
+We now instantiate the abstract gauge, Plancherel, depth-separation, and dyadic-shell machinery of Section~\ref{sec:frames-foundations} at both archimedean and finite places. Throughout, we fix a shape $\mathfrak{s}$ with $\varrho$ hyperbolic planes, frame length $n=\varrho+1$, middle definite block $X_0$ of rank $k=|\kappa|$, and total rank $r=2\varrho+k+1$. For a place $A$ with involution $a\mapsto a^*$, additive character $\psi$, modulus $|\cdot|_A$, and Plancherel kernel constant $c_A$, and a Hermitian form $T$ of shape $\mathfrak{s}$ with unitary group $G=U(J_T)$, we write $G^{(l)}$ for the floor subgroup fixing $e_0,\dots,e_{l-1},e_0^*,\dots,e_{l-1}^*$, $R^{(l)}$ for the partial unitriangular group on $e_0,\dots,e_{l-1}$, $U_{(<l)}$ for the unipotent radical below floor $l$, $U=U_{(<\varrho)}$ for the Bessel unipotent group, $H=G^{(n)}$ for the fixer of the entire frame $f=(e_0,\dots,e_{\varrho-1},z)$, and $Z_T(x)=(h(f_a,xf_b))_{0\le a,b<n}$ for the frame Gram matrix of $x\in G$. Given a place datum $F$ with level unit $g_F\in A^\times$, compact box $K_F\subset G$, floor measures $\theta_l$, Heisenberg measures $\eta_l$, partial group measures $m_j=(\eta_{j-1}*\theta_{j-1})*\cdots*(\eta_0*\theta_0)$ (with $m_0=\delta_1$), quotient measure $\theta_{\ge j}=\theta_{\varrho+1}*\cdots*\theta_j$, and total group measure $M=(\eta_{\varrho+1}*\theta_{\varrho+1})*\cdots*(\eta_0*\theta_0)$, we construct the local sieve systems and prove their band-limit and fixed-line bounds.
+
+\subsection{Floor densities, cut Bessel forms, and abstract descent}\label{frb:subsec-densities}
+
+We first introduce the floor forms attached to a cut Bessel function on an arbitrary place datum $F$ and establish their majorants, compact-support bounds, and floor-by-floor descent.
+
+\begin{definition}[Floor forms, majorants, and deep vectors]\label{frb:def-floor-forms}
+Let $F$ be a place datum for $T$ over $A$, and let $p,q:\N\to A^\times$ be sequences of units. For $j\in\N$, define the \emph{head density}
+\begin{align*}
+\kappa_j(p,q) &= \prod_{a=0}^{j-1} |p_a q_a|_A^{d_a/2},
+&
+d_a &= k+1+2(\varrho-(a+1)).
+\end{align*}
+A bounded measurable function $W:G\to \C^I$ (with $I$ finite) is a \emph{Bessel function of frequency $\eta\in A^\times$} if $W(ux)=\psi(\eta\,\sigma(u))W(x)$ for all $u\in U$ and $x\in G$, where $\sigma(u)$ is the superdiagonal simple-root sum of $u$. It is \emph{cut for $F$} if it has frequency $g_F^{-1}$ and every $x\in G$ with $W(x)\neq 0$ admits $u\in U$ with $ux\in K_F$. Write $k_d(g,y)=\langle W(g), W(dy)\rangle$ for $d\in G$, and set $w_p=w(j,p)$ and $d_{p,q}=w_q^{-1}w_p$. Define:
+\begin{enumerate}[label=(\roman*)]
+\item the \emph{pairing norm} $\mathcal{P}_F(W)=\iint_{G\times G} |\langle W(x),W(y)\rangle|^2\,d\theta_{\ge 0}(x)\,d\theta_{\ge 0}(y)$;
+\item the \emph{partial correlation product} at $x,d,w,g\in G$,
+\begin{align*}
+\Pi_{j}(W;x,d,w,g) &= \mathcal{C}_j(k_1;g,gx)\,\overline{\mathcal{C}_j(k_d;w^{-1}g,w^{-1}gx)},
+\end{align*}
+where $\mathcal{C}_j(k;g,y)=\int_G k(\sigma g,\sigma y)\,d\theta_{\ge j}(\sigma)$ is the partial correlation from floor $j$;
+\item for a weight $\omega:G\to\C$, the \emph{form integrand}, \emph{floor form}, $L^1$ \emph{integrand norm}, and \emph{form majorant}:
+\begin{align*}
+\Phi_{j,\omega}(x,g) &= \iint_{G\times G} \omega(\sigma\tau^{-1})\,\Pi_{j+1}(W;x,d_{p,q},\sigma w_p\tau^{-1},\sigma g)\,d\theta_j(\tau)\,d\theta_j(\sigma),\\
+\mathcal{I}_j(p,q;W,\omega) &= \kappa_j(p,q)\iint_{G\times G} \Phi_{j,\omega}(x,g)\,dM(x)\,dm_j(g),\\
+\mathcal{F}_j(x;\omega) &= \int_G |\Phi_{j,\omega}(x,g)|\,dm_j(g),\\
+\mathcal{M}_j(x) &= \int_G \mathcal{L}_j(k_1;g,gx)\,\mathcal{L}_j(k_{d_{p,q}};w_p^{-1}g,w_p^{-1}gx)\,dm_j(g),
+\end{align*}
+where $\mathcal{L}_j(k;g,y)=\int_G |\mathcal{C}_{j+1}(k;\sigma g,\sigma y)|\,d\theta_j(\sigma)$ is the pivot $L^1$ norm;
+\item for a gauge $\Gamma$ on $F$, the \emph{weighted square product}
+\begin{align*}
+\mathcal{W}_{\Gamma,j}(x) &= \Bigl(\prod_{a=0}^{j-1}\mu_{\mathrm{fl},a}(p_a^{-1})\Bigr)^2 C_{\mathrm{fl},\Gamma}^3\,\mathcal{Q}_0(k_1;x)\,\mathcal{Q}_j(k_{d_{p,q}};x),
+\end{align*}
+where $\mu_{\mathrm{fl},a}(u)=|u|_A^{d_a+1/2}$, $C_{\mathrm{fl},\Gamma}$ is the floor constant of $\Gamma$, and $\mathcal{Q}_l(k;x)$ is the second moment of Section~\ref{sec:frames-foundations}.
+\end{enumerate}
+A point $y\in G$ is \emph{active} at $x$ (for $j,p,q,W$) if $\langle W(y),W(yx)\rangle\neq 0$ and both $w_p^{-1}y$ and $w_q^{-1}yx$ are near $K_F$ at floor $j$. We say $x$ \emph{has a deep vector of depth $D$} (written $\mathrm{Deep}_{F,j}(x;D)$) if every active $y$ admits $a\in\{j,\dots,\varrho-1\}$ with $\mathrm{depth}_{F,a}(y,x)\ge D$.
+\end{definition}
+
+\begin{lemma}[Majorant domination, compact support, and leading minors]\label{frb:lem-form-majorant-support}
+Let $W$ be cut for $F$ and $\Gamma$ a gauge on $F$.
+\begin{enumerate}[label=(\alph*)]
+\item For any $\omega:G\to\C$, $|\mathcal{I}_j(p,q;W,\omega)|\le \kappa_j(p,q)\int_G \mathcal{F}_j(x;\omega)\,dM(x)$, and if $|\omega|\le 1$ everywhere then $\mathcal{F}_j(x;\omega)\le \mathcal{M}_j(x)$ for all $x\in G$.
+\item If $J_\mu(\gamma)=\int_G W(y)\otimes W(\gamma^{-1}y)^*\,d\mu(y)\neq 0$ for a measure $\mu$ on $G$, then every leading minor of order $l\le n$ of $Z_T(\gamma)$ lies in $\mathcal{O}_{\mathrm{sz},\Gamma}(9n)$.
+\item If $p$ is a $\Gamma$-head of length $\varrho$, $x\in G^{(\varrho)}$, $W(y)\neq 0$, and $W((w_p x)^{-1}y)\neq 0$, then every matrix entry of $y$ lies in $\mathcal{O}_{\mathrm{sz},\Gamma}(60n^2)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Moving the absolute value inside the double integral defining $\mathcal{I}_j$ and applying Tonelli's theorem yields $|\mathcal{I}_j(p,q;W,\omega)|\le \kappa_j(p,q)\int_G \mathcal{F}_j(x;\omega)\,dM(x)$. When $|\omega|\le 1$, for each $g,\sigma,\tau\in G$ we have
+\begin{align*}
+|\omega(\sigma\tau^{-1})\Pi_{j+1}(W;x,d_{p,q},\sigma w_p\tau^{-1},\sigma g)|
+&\le |\mathcal{C}_{j+1}(k_1;\sigma g,\sigma gx)|\,|\mathcal{C}_{j+1}(k_{d_{p,q}};\tau w_p^{-1}g,\tau w_p^{-1}gx)|.
+\end{align*}
+Integrating in $\tau$ and $\sigma$ against $\theta_j$ separates into $\mathcal{L}_j(k_1;g,gx)\mathcal{L}_j(k_{d_{p,q}};w_p^{-1}g,w_p^{-1}gx)$, and integrating over $g$ against $m_j$ gives $\mathcal{F}_j(x;\omega)\le \mathcal{M}_j(x)$.
+
+(b) Since $J_\mu(\gamma)\neq 0$, there exists $y\in G$ with $W(y)\neq 0$ and $W(\gamma^{-1}y)\neq 0$. Because $W$ is cut and $U\le R^{(n)}$, both $y$ and $\gamma^{-1}y$ are near $K_F$ at floor $n$. By the leading-minor bound of Section~\ref{sec:frames-foundations}, every leading minor of order $l\le n$ of $Z_T(\gamma)$ lies in $\mathcal{O}_{\mathrm{sz},\Gamma}(9n)$.
+
+(c) Since $W(y)\neq 0$, there exists $u\in U=U_{(<\varrho)}\le R^{(\varrho)}$ with $uy\in K_F$. Since $W((w_px)^{-1}y)\neq 0$, the element $x^{-1}w_p^{-1}y$ is near $K_F$ at floor $\varrho$, and because $x^{-1}\in G^{(\varrho)}$ normalizes $R^{(\varrho)}$ and acts trivially on the first $\varrho$ hyperbolic planes, $w_p^{-1}y$ is also near $K_F$ at floor $\varrho$. The unipotent-solving lemma for $\Gamma$-heads of Section~\ref{sec:frames-foundations} therefore places all matrix entries of $y$ in $\mathcal{O}_{\mathrm{sz},\Gamma}(60n^2)$.
+\end{proof}
+
+\begin{proposition}[Orbital inner products, pairing kernels, and the bottom floor]\label{frb:prop-orbital-inner-bottom}
+Let $W$ be cut for $F$ and $\Gamma$ a gauge on $F$.
+\begin{enumerate}[label=(\alph*)]
+\item If $W$ is continuous, $\mu$ is a Haar measure on $G$, $p,q$ are $\Gamma$-heads of length $\varrho$, and $x\in G^{(\varrho)}$, then
+\begin{align*}
+\langle J_\mu(w_p x), J_\mu(w_q x)\rangle
+&= \iint_{G\times G} \langle W(y_1),W(y_2)\rangle\,\overline{\langle W((w_px)^{-1}y_1), W((w_qx)^{-1}y_2)\rangle}\,d\mu(y_1)\,d\mu(y_2).
+\end{align*}
+\item For every $j\in\N$ and $p,q:\N\to A^\times$, the kernel $k_{d_{p,q}}$ is a pairing kernel at floor $j$ in the sense of Section~\ref{sec:frames-foundations}; in particular $k_1$ is a pairing kernel at floor $j$.
+\item For all $p,q$, the bottom-floor form with weight $1$ satisfies
+\begin{align*}
+\mathcal{I}_0(p,q;W,1) &= \int_G |\mathcal{C}_0(k_1;1,z)|^2\,dM(z).
+\end{align*}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) For $r\in\{p,q\}$ and $(i_1,i_2)\in I\times I$, the function $f_{r,i_1,i_2}(y)=W(y)_{i_1}\overline{W((w_rx)^{-1}y)_{i_2}}$ is continuous and vanishes outside the compact set $\{y\in G : y\in\mathcal{O}_{\mathrm{sz},\Gamma}(60n^2)^{r\times r}\}$ by Lemma~\ref{frb:lem-form-majorant-support}(c), hence is $\mu$-integrable. Expanding the inner product on $\C^{I\times I}$ and applying Fubini's theorem to $\overline{f_{p,i_1,i_2}(y_1)}f_{q,i_1,i_2}(y_2)$ gives
+\begin{align*}
+\sum_{i_1,i_2\in I}\overline{\int_G f_{p,i_1,i_2}\,d\mu}\int_G f_{q,i_1,i_2}\,d\mu
+&= \iint_{G\times G} \sum_{i_1,i_2\in I} \overline{W(y_1)_{i_1}}W(y_2)_{i_1}\\
+&\qquad \times W((w_px)^{-1}y_1)_{i_2}\overline{W((w_qx)^{-1}y_2)_{i_2}}\,d\mu(y_1)\,d\mu(y_2),
+\end{align*}
+which factors into the stated integrand.
+
+(b) Measurability and boundedness of $k_{d_{p,q}}$ follow from those of $W$. Left translation by $u,v\in U_{(<l)}$ transforms $k_{d_{p,q}}$ by the Bessel character because $d_{p,q}$ is diagonal on the first $j$ hyperbolic pairs and commutes with $G^{(j)}$. Compact support on $U\cdot K_F$ ensures that $\mathcal{C}_j(k_{d_{p,q}};g,y)=0$ unless $g$ is near $K_F$ at floor $j$, and the mass bound follows from $\Gamma$ and boundedness of $W$. Taking $p=q=1$ gives the statement for $k_1$.
+
+(c) By (b) and the floor recursion for partial correlations, $\Phi_{j,1}(x,g)=\Pi_j(W;x,d_{p,q},w_p,g)$. At $j=0$, we have $\kappa_0(p,q)=1$, $m_0=\delta_1$, $w_p=1$, and $d_{p,q}=1$, so $\Phi_{0,1}(z,1)=|\mathcal{C}_0(k_1;1,z)|^2$, and integrating over $z\in G$ against $M$ yields the identity.
+\end{proof}
+
+\begin{theorem}[Abstract floor-by-floor descent]\label{frb:thm-abstract-descent}
+Let $W$ be cut for $F$, $\Gamma$ a gauge on $F$, $a<\varrho$, $t\in\C$, and $\varphi:A\to\C$ measurable with $|\varphi|\le 1$. Assume $\int_G \mathcal{M}_a(x)\,dM(x)<\infty$. Writing $p_{a,c},q_{a,c}$ for $p,q$ with entry $a$ replaced by $c$ (and $1$ if $c\notin A^\times$), the function $f(c)=\varphi(c)\,t\,\mathcal{I}_{a+1}(p_{a,c},q_{a,c};W,1)$ is integrable on $A$ and satisfies
+\begin{align*}
+\int_A f(c)\,dc &= t\,\mathcal{I}_a(p,q;W, x\mapsto \varphi(Z_T(x)_{a,a})).
+\end{align*}
+In particular, for every $\eta\in A$, taking $\varphi(c)=\psi(\eta c)$ gives the Fourier descent identity between floor $a+1$ and floor $a$.
+\end{theorem}
+\begin{proof}
+Observe first that for any $b<n$ and $h\in R^{(b+1)}\cap G^{(b)}$, the element $h$ fixes the frame vector $f_b$, so $Z_T(hy)_{b,b}=h(hf_b,hyf_b)=Z_T(y)_{b,b}$ and $Z_T(yh)_{b,b}=h(f_b,yhf_b)=Z_T(y)_{b,b}$. For $a<\varrho$, the floor measure $\theta_a$ is the convolution of the pushforward of $|c|_A^{d_a}\,dc$ under $c\mapsto w_{\mathrm{fl},a}(c)^{-1}$ with the Heisenberg measure $\eta_a$, where $\eta_a$ is supported on $R^{(a+1)}\cap G^{(a)}$. Set $\chi(x)=\varphi(Z_T(x)_{a,a})$; then $\chi$ is bi-invariant under $R^{(a+1)}\cap G^{(a)}$ and satisfies $\chi(w_{\mathrm{fl},a}(c))=\varphi(c)$. For $c\in A^\times$ (which has full measure in $A$), we have $w(a+1,p_{a,c})=w(a,p)w_{\mathrm{fl},a}(c)$, $d_{p_{a,c},q_{a,c}}=d_{p,q}$, $\kappa_{a+1}(p_{a,c},q_{a,c})=\kappa_a(p,q)|c|_A^{d_a}$, and $m_{a+1}=(\eta_a*\theta_a)*m_a$. Under the measure-preserving substitution $\tau=w_{\mathrm{fl},a}(c)^{-1}n\sigma$ and $g'=n\sigma g$ (with $n$ distributed by $\eta_a$ and $\sigma$ by $\theta_a$), the bi-invariance of $\chi$ gives $\chi(\sigma\tau^{-1})=\chi(w_{\mathrm{fl},a}(c))=\varphi(c)$, while Proposition~\ref{frb:prop-orbital-inner-bottom}(b) identifies the product integrand of $\mathcal{I}_{a+1}$ with that of $\Phi_{a,\chi}$. Because $|\varphi|\le 1$ and $\int_G \mathcal{M}_a\,dM<\infty$, the joint integrand is absolutely integrable by Lemma~\ref{frb:lem-form-majorant-support}(a), so Fubini's theorem yields both integrability of $f$ and the stated equality. Setting $\varphi(c)=\psi(\eta c)$ (which satisfies $|\varphi(c)|=1$) gives the final claim.
+\end{proof}
+
+\subsection{The archimedean place datum, Haar ratio, and complex gauge}\label{frb:subsec-real-gauge}
+
+At an archimedean place $A=\C$, the form $J_1$ of shape $\mathfrak{s}$ has $\varrho$ hyperbolic pairs $(e_a,e_a^*)$, an orthonormal block $X_0$ indexed by $\kappa$ of rank $k$, and $z$ with $h(z,z)=-1$; its unitary group is $G_1=U(J_1)$. The place structure on $\C$ has $\tau=1/2$, skew unit $\delta=i/2$ (so $\tau\delta^{-1}=-i$), skew measure pushed forward from Lebesgue measure via $r\mapsto ir$, modulus $|x|_\C=|x|^2$, character $\psi(x)=\exp(x-\bar{x})$, and Plancherel constant $c_\C=\pi^2$.
+
+\begin{lemma}[Dual-column Gaussian and unipotent Haar measure]\label{frb:lem-dual-column-gaussian}
+For $l\le \varrho$ and $g\in G_1$, define the dual-column Gaussian
+\begin{align*}
+\mathcal{G}_l(g) &= \exp\biggl(-\pi\sum_{b=0}^{l-1}\Bigl(\sum_{\mathrm{fl}(i)>b}|(ge_b^*)_i|^2 + (\im(ge_b^*)_{e_b})^2\Bigr)\biggr).
+\end{align*}
+Then:
+\begin{enumerate}[label=(\alph*)]
+\item For every $a<\varrho$, $\nu\in U_{(<a)}$, vector $v$ supported on floors $>a$, and skew-adjoint $\beta=ir$ ($r\in\R$), the Heisenberg element $n_a(v,\beta)$ satisfies $\mathcal{G}_{a+1}(\nu\,n_a(v,\beta))=\exp(-\pi(|v|_2^2+r^2))\,\mathcal{G}_a(\nu)$.
+\item For all $l\le\varrho$, $\int_{G_1}\mathcal{G}_l\,d(\eta_0*\cdots*\eta_{l-1})=1$.
+\item For all $y\in G_1$,
+\begin{align*}
+\mathcal{G}_\varrho(y^{-1})
+&= \exp\biggl(-\pi\Bigl(\sum_{(a,i)\,\mathrm{free}}|y_{e_a,i}|^2+\sum_{a<\varrho}(\im y_{e_a,e_a^*})^2\Bigr)\biggr),
+\end{align*}
+so $\int_U \mathcal{G}_\varrho(y^{-1})\,d\mu_U(y)=1$, and consequently $\eta_0*\cdots*\eta_{\varrho-1}=\mu_U$ on $G_1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The Heisenberg element $n_a(v,\beta)$ fixes $e_b^*$ for $b<a$ and sends $e_a^*$ to $e_a^*+v+(\beta-\frac{1}{2}h(v,v))e_a$. Since $h(v,v)\in\R$, the imaginary part of the $e_a$-coordinate is $\im\beta=r$, and all coordinates at $e_b^*$ ($b<a$) vanish. Left multiplication by $\nu\in U_{(<a)}$ preserves every coordinate of floor $\ge a$ on vectors with zero $e_b^*$-entries for $b<a$, so column $e_a^*$ of $\nu\,n_a(v,\beta)$ has free entries $v$ and imaginary $e_a$-entry $r$, while columns $e_b^*$ ($b<a$) agree with those of $\nu$. Splitting off $b=a$ yields the factorization.
+
+(b) Induct on $l$. For $l=0$ the convolution is $\delta_1$ and $\mathcal{G}_0=1$. For $l=a+1$, since $\eta_0*\cdots*\eta_{a-1}$ is supported on $U_{(<a)}$, Fubini's theorem and (a) factor the integral into $\int \exp(-\pi(|v|_2^2+r^2))\,dv\,dr=1$ times $\int \mathcal{G}_a\,d(\eta_0*\cdots*\eta_{a-1})=1$.
+
+(c) Since $y^{-1}=J_1 y^* J_1$, column $e_a^*$ of $y^{-1}$ equals row $e_a$ of $y$ up to conjugation, signs, and swapping $e_b\leftrightarrow e_b^*$, which gives the stated formula for $\mathcal{G}_\varrho(y^{-1})$. Because $\mu_U$ pushes forward to Lebesgue measure on the free entries and $\im y_{e_a,e_a^*}$, we obtain $\int_U \mathcal{G}_\varrho(y^{-1})\,d\mu_U(y)=1$. Writing $\eta=\eta_0*\cdots*\eta_{\varrho-1}$, both $\eta$ and $\mu_U$ are bi-invariant under $U$. For any measurable $f:G_1\to[0,\infty]$, right invariance of $\eta$ and left invariance of $\mu_U$ give
+\begin{align*}
+\int_{G_1} f\,d\eta &= \int_U \int_{G_1} \mathcal{G}_\varrho(y^{-1})f(xy)\,d\eta(x)\,d\mu_U(y)
+= \int_{G_1}\int_U \mathcal{G}_\varrho(y^{-1}x)f(y)\,d\mu_U(y)\,d\eta(x)
+= \int_U f\,d\mu_U,
+\end{align*}
+using $\int \mathcal{G}_\varrho(y^{-1}x)\,d\eta(x)=\int \mathcal{G}_\varrho\,d\eta=1$. Thus $\eta=\mu_U$.
+\end{proof}
+
+\begin{definition}[Complex place datum and Haar ratio]\label{frb:def-complex-datum}
+Say that parameters $(\rho,s,b)$ satisfy the \emph{real-place size hypotheses} for $\mathfrak{s}$ if
+\begin{align*}
+\rho &= b^{6n+2}\ge 8r, & k &= s+3n+6\ge n^7, & s &> 10^9 n^3, & \varrho &\ge 10^8, & b &\ge 2.
+\end{align*}
+Under these hypotheses, define the \emph{complex place datum} $F_\C$ for $J_1$ by setting $g_{F_\C}=1$, $K_{F_\C}=\{x\in G_1:\|x\|_{\mathrm{op}}\le\rho\}$, close pairs $\mathcal{C}_\C=\{(u_1,u_2):|u_1|_2^2+|u_2|_2^2<1\}$, all positions allowed, $\mu_H$ the normalized Haar measure on $U(\kappa)\hookrightarrow G_1$, and $\theta_\varrho=\mathrm{law}_\varrho*\mu_H$, where $\mathrm{law}_\varrho$ is the pushforward of the top cell density under $c\mapsto \sigma_\varrho(c)^{-1}$ (with $\sigma_\varrho(c)$ the boost of parameter $c/\min(1,|c|)$ for $c\neq 0$). Since the total group measure $M$ of $F_\C$ is right-invariant on $G_1$, there exists a unique constant $\lambda_{\mathrm{H}}\in[0,\infty]$, the \emph{Haar ratio}, such that $M=\lambda_{\mathrm{H}}\,dg$ for the reference Haar measure $dg$ on $G_1$.
+\end{definition}
+
+\begin{proposition}[Haar ratio bound and common orthonormal subspaces]\label{frb:prop-haar-ratio-common-subspace}
+Assume the real-place size hypotheses of Definition~\ref{frb:def-complex-datum}.
+\begin{enumerate}[label=(\alph*)]
+\item The Haar ratio satisfies $0<\lambda_{\mathrm{H}}\le \mathrm{vol}\,U(r)/\mathrm{vol}\,U(k)<\infty$. For every measurable left-$U$-invariant $f:G_1\to[0,\infty]$,
+\begin{align*}
+\int_{G_1} f\,d\theta_{\ge 0} &= \lambda_{\mathrm{H}}\int_{U\backslash G_1} f\,d\mu_{U\backslash G_1}.
+\end{align*}
+\item Let $I_{\mathrm{free}}$ be the free orthonormal index set of $F_\C$ (of cardinality $d_{\mathrm{free}}=s+1+3n\le \rho$) and $e_{\mathrm{or}}:\C^{I_{\mathrm{free}}}\to \C^{r}$ its isometric inclusion. Given $x,y\in G_1$, a matrix $v\in\C^{m\times I_{\mathrm{free}}}$ with $m\le n$, and $d\in\N$ with $d+3n\le d_{\mathrm{free}}$, there exists $O\in \C^{I_{\mathrm{free}}\times d}$ with $O^*O=1$, $vO=0$, and $J_1(g\,e_{\mathrm{or}}O)=g\,e_{\mathrm{or}}O$ for $g\in\{x^{-1},(xy)^{-1}\}$.
+\item For any $L\ge\rho$, $x,y\in G_1$, and $v\in\C^{\varrho\times I_{\mathrm{free}}}$, the function $\varphi(u)=36/|O^*u|_2^2$ (for $O$ of rank $d=s+1$ from (b)) is a common bound for the set of common vectors $W(x,y,v)$ with loss $L^2$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) By induction over floors $l<\varrho$, the pushforward of $2^{-2l}(m_l)^{-1}$ under $g\mapsto gE_l$ (where $E_l$ is the tuple of basis vectors of floors $<l$) is bounded above by the Gram-fiber measure over the Gram matrix of $E_l$; adding the top floor $z$ multiplies by one further factor $2^{-1}$, and convolving with $\mu_H$ on $U(X_0)$ yields
+\begin{align*}
+M^{-1} &= 2^{2\varrho+1}\bigl((2^{-2\varrho}m_\varrho^{-1}*2^{-1}\theta_\varrho^{-1})*\mu_H\bigr)
+\le 2^{2\varrho+1}\cdot\frac{\mathrm{vol}\,U(r)}{2^{2\varrho+1}\mathrm{vol}\,U(k)}\,dg
+= \frac{\mathrm{vol}\,U(r)}{\mathrm{vol}\,U(k)}\,dg.
+\end{align*}
+Since $dg$ is inversion-invariant and the compact ball $\{g:\|g\|_{\mathrm{op}}\le 2\}$ has positive finite measure, comparing masses on this ball gives $\lambda_{\mathrm{H}}\le \mathrm{vol}\,U(r)/\mathrm{vol}\,U(k)$. Positivity $\lambda_{\mathrm{H}}>0$ follows from $M\neq 0$. By Lemma~\ref{frb:lem-dual-column-gaussian}(c), $M=\mu_U*\theta_{\ge 0}=\lambda_{\mathrm{H}}\,dg$, so $(g,u)\mapsto ug$ pushes $\theta_{\ge 0}\times \mu_U$ forward to $\lambda_{\mathrm{H}}\,dg$, which implies $\int f\,d\theta_{\ge 0}=\lambda_{\mathrm{H}}\int f\,d\mu_{U\backslash G_1}$ for every left-$U$-invariant $f$.
+
+(b) A vector $w\in\C^r$ satisfies $J_1 w=w$ if and only if $w_{e_a}=w_{e_a^*}$ for all $a<\varrho$ and $w_z=0$, which imposes $\varrho+1=n$ linear equations. Combining $vw=0$ ($\le n$ rows) with the $J_1$-fixedness equations for $x^{-1}e_{\mathrm{or}}w$ and $(xy)^{-1}e_{\mathrm{or}}w$ ($n$ rows each) produces a matrix $C$ of rank at most $3n$. Since $\mathrm{rk}(C)+d\le d_{\mathrm{free}}$, there is a unitary matrix $Q$ on $\C^{I_{\mathrm{free}}}$ whose last $d$ columns lie in $\ker C$; taking $O$ to be these $d$ columns gives $O^*O=1$, $vO=0$, and $J_1 g e_{\mathrm{or}}O = g e_{\mathrm{or}}O$ for $g\in\{x^{-1},(xy)^{-1}\}$.
+
+(c) For $t\in\C^d$ with $|t|_2<1/\sqrt{2}$, $w=Ot$ satisfies $vw=0$ and $|g e_{\mathrm{or}}w|_2^2=h(g e_{\mathrm{or}}w, g e_{\mathrm{or}}w)=|t|_2^2<1/2$ for both $g\in\{x^{-1},(xy)^{-1}\}$, so $w\in W(x,y,v)$. Thus $\langle u, W(x,y,v)\rangle$ contains the disc of radius $|O^*u|_2/2$, whose inverse area is at most $4/(\pi|O^*u|_2^2)\le 36/|O^*u|_2^2=\varphi(u)$. Conversely, if $|c|\cdot\langle u, W(x,y,v)\rangle$ lies in the set of product differences (which is contained in the unit disc), then $|c|\le 2/|O^*u|_2$, so the area of such $c$ is at most $4\pi/|O^*u|_2^2\le \varphi(u)$. Finally, rotating by $Q$ and integrating $\varphi(u)^s=(36/|O^*u|_2^2)^s$ in polar coordinates over the $d=s+1$ coordinates (using $\int_0^R (36/r)^s\,\mathrm{sph}_{s+1}(r)\,dr$) on the box $|u_i|\le L^j$ yields the required bound $(L^2)^{99n(j+1)}$.
+\end{proof}
+
+\begin{theorem}[Complex gauge, leading minors, and real depth]\label{frb:thm-complex-gauge-depth}
+Assume the real-place size hypotheses and let $L\ge\rho$.
+\begin{enumerate}[label=(\alph*)]
+\item Setting $\mathcal{O}_{\mathrm{sz},L}(j)=\{x\in\C:|x|\le L^j\}$ and $\Lambda_L=L^2$ defines a gauge $\Gamma_L$ on $F_\C$. In particular, if $y$ and $\gamma^{-1}y$ are near $K_{F_\C}$ at floor $l$, then every leading minor of order $j\le l$ of $Z_{J_1}(\gamma)$ has modulus at most $\rho^{9n}$.
+\item Define $|y|_g=|g^{-1}y|_2$, the quotient length $|y|_{g,l}=\inf\{|y'|_g:y'-y\in\mathrm{span}\{e_0,\dots,e_{l-1}\}\}$, and the real depth
+\begin{align*}
+d_{\R,a}(g,g') &= \inf\bigl\{|\zeta|_{g,a}^2+|\zeta|_{g',a}^2 : \zeta\perp e_0,\dots,e_{a-1},\ \langle e_a,\zeta\rangle=1\bigr\}.
+\end{align*}
+Then the stable-product set is the open disc $\mathfrak{d}_a(x,y)=\{c\in\C : |c|^2 d_{\R,a}(x,xy)<1\}$, and the abstract depth of $F_\C$ is $\mathrm{depth}_{F_\C,a}(x,y)=d_{\R,a}(x,xy)/\pi$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) From $\rho\ge 8r\ge 4$ we have $L\ge 4$, hence $\Lambda_L=L^2\ge 2$. Closure under multiplication is $|xy|\le L^{i+j}$; sums of at most $r+1\le 8r\le L$ terms of size $j$ have modulus at most $(r+1)L^j\le L^{j+1}$; the box $K_{F_\C}$ has operator norm $\le\rho\le L$, so every entry has modulus $\le L$; close pairs satisfy $|u_1|_2^2+|u_2|_2^2<1$, so $|u_{1,i}|,|u_{2,i}|\le 1\le L$ and $|u_{1,i}-u_{2,i}|\le 2\le L$; scaling by $L^{-(i+2)}$ sends vectors of size $i$ into $\mathcal{C}_\C$ since $2r(L^i/L^{i+2})^2=2rL^{-4}\le 2r/(4\cdot 8r)<1$; the Lebesgue area of $\{|x|\le L^j\}$ is $\pi L^{2j}\le 4L^{2j}\le (L^2)^{j+1}$; the sphere disintegration on $\C^2$ has density $4\pi^2(L^j)^2\le L^2\cdot L^2\cdot (L^j)^4=(L^2)^{2(j+1)}$; and Proposition~\ref{frb:prop-haar-ratio-common-subspace}(c) supplies the common bound. The leading-minor bound follows from $\Gamma_\rho$ and Section~\ref{sec:frames-foundations}.
+
+(b) For $c=0$, $\omega=\omega'=0$ witnesses $0\in\mathfrak{d}_a(x,y)$. For $c\neq 0$, rescaling $\omega=c\zeta$, $\omega'=c\zeta'$ converts the condition $|\omega|_x^2+|\omega'|_{xy}^2<1$ with $\zeta\equiv\zeta'\pmod{\mathrm{span}\{e_0,\dots,e_{a-1}\}}$, $\zeta\perp e_0,\dots,e_{a-1}$, and $\langle e_a,\zeta\rangle=1$ into $|\zeta|_x^2+|\zeta'|_{xy}^2<|c|^{-2}$, which holds for some $(\zeta,\zeta')$ if and only if $d_{\R,a}(x,xy)<|c|^{-2}$, i.e., $|c|^2 d_{\R,a}(x,xy)<1$. When $d=d_{\R,a}(x,xy)=0$, $\mathfrak{d}_a(x,y)=\C$ has infinite area and inverse area $0=d/\pi$; when $d>0$, $\mathfrak{d}_a(x,y)$ is the open disc of radius $d^{-1/2}$ and area $\pi/d$, whose inverse is $d/\pi$.
+\end{proof}
+
+\subsection{Archimedean dyadic shells and band-limited sieve systems}\label{frb:subsec-real-shells}
+
+Let $F,W\in C(G_1,\C^I)$ be a cut Bessel pair of base $b$ and decay degree $f$ for an irreducible unitary representation $\mathrm{rep}$ of $U(\kappa)$ on $\C^I$, satisfying the real-place size hypotheses of Definition~\ref{frb:def-complex-datum}. Thus $F$ vanishes where the Bessel length exceeds $\rho=b^{6n+2}$, $\|F-W\|_{L^2(U\backslash G_1)}\le b^{-r^3 f}|I|^{1/2}$, and $\|F\|_{L^2(U\backslash G_1)}^2\le |I|=\|W\|_{L^2(U\backslash G_1)}^2$. Set
+\begin{align*}
+c_{\mathrm{form}} &= \frac{\mathrm{vol}\,U(k)}{\mathrm{vol}\,U(r)\,(\lambda_{\mathrm{H}}|I|)^2},
+&
+\Theta_{\mathrm{vol}} &= \pi^{(2\varrho+1)k}\frac{\mathrm{vol}\,U(k)}{\mathrm{vol}\,U(r)}.
+\end{align*}
+For $R>0$ and $K\in\N$, recall the head weight $w_R(K,j,p)=\prod_{l=1}^j \max(1,|\prod_{a<l}p_a|^{-1})^K$ if $|\prod_{a<l}p_a|\le R$ for all $l\le j$ (and $0$ otherwise), and the damped power $\mathrm{dp}(K,u)=u^K\min(1,u)^6$.
+
+\begin{lemma}[Position balls, dyadic shells, and real depth separation]\label{frb:lem-real-shell-depth}
+For $T\ge 1$, define the position ball $B_{\mathrm{pos}}(T)=\{x\in G_1:\forall a,c,\ |(x-1)_{a,c}|\le T^{99n}\}$, and for $i\in\N$, the dyadic shell $S_{\R,i}=\{x\in G_1 : i=\min\{l\in\N:\forall a,c,\ |(x-1)_{a,c}|\le 2^l\}\}$. Then:
+\begin{enumerate}[label=(\alph*)]
+\item For any $j,K\in\N$ and $p,q:\N\to\C^\times$, there exists $L\ge\rho$ such that $p,q$ are $\Gamma_L$-heads of length $j$ and, whenever $|\prod_{a<l}p_a|,|\prod_{a<l}q_a|\le R$ for all $l\le j$, one has $L^K\le \rho^K w_R(K,j,p)w_R(K,j,q)$.
+\item The pairing norm satisfies $\mathcal{P}_{F_\C}(F)\le \lambda_{\mathrm{H}}^2|I|$, and for every $j\le\varrho$, the floor mass bound holds with $V=(\pi\rho^{24})^k\rho^{9999n}\ge 1$.
+\item If $j\le\varrho$, $p,q$ are $\Gamma_L$-heads ($L\ge\rho$), $T\ge L^{11n}$, $T^{-1}\le \tau/2$, and $x\notin B_{\mathrm{pos}}(T)$, then $\mathrm{Deep}_{F_\C,j}(x;\tau^{-2})$ holds. Consequently, every $S_{\R,i}$ is a shell of height $H=2^i$ for $\Gamma_L$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Take $L=\max\bigl(\{\rho\}\cup\{|\prod_{a<l}p_a|^{-1},|\prod_{a<l}q_a|^{-1}:l\le j\}\bigr)$. Using $\max(M,u)^K\le M^K\max(1,u)^K$ for $M\ge 1$ inductively over $l=1,\dots,j$ yields $L^K\le \rho^K w_R(K,j,p)w_R(K,j,q)$.
+
+(b) Because $\mathrm{rep}$ is irreducible, $\int_{U\backslash G_1}|\langle v,F(y)\rangle|^2\,d\mu_{U\backslash G_1}(y)\le |v|_2^2$ for every $v\in\C^I$. Applying Proposition~\ref{frb:prop-haar-ratio-common-subspace}(a) twice yields
+\begin{align*}
+\mathcal{P}_{F_\C}(F) &\le \int_{G_1}\lambda_{\mathrm{H}}|F(x)|_2^2\,d\theta_{\ge 0}(x)
+= \lambda_{\mathrm{H}}^2\int_{U\backslash G_1}|F(x)|_2^2\,d\mu_{U\backslash G_1}(x)
+\le \lambda_{\mathrm{H}}^2|I|.
+\end{align*}
+For the floor mass, the abstract floor-mass bound of Section~\ref{sec:frames-foundations} in $\Gamma_\rho$ (loss $\rho^2$) gives mass at most $(\rho^2)^{99n\cdot 13}((\rho^2)^{12})^{k-5}=(\rho^{24})^{k-5}\rho^{2574n}\le (\pi\rho^{24})^k\rho^{9999n}=V$.
+
+(c) Suppose $y$ is active at $x\notin B_{\mathrm{pos}}(T)$ and $d_{\R,a}(y,yx)<T^2$ for all $a\ge j$. Then $T^{-1}\in\mathfrak{d}_a(y,x)$ for all $a\ge j$ by Theorem~\ref{frb:thm-complex-gauge-depth}(b), and in $\Gamma_T$ (which satisfies $\mathcal{O}_{\mathrm{sz},L}(10n)\subseteq\mathcal{O}_{\mathrm{sz},T}(1)$ since $T\ge L^{11n}$) the stable-product matrix-size theorem of Section~\ref{sec:frames-foundations} gives $|(x-1)_{a,c}|\le T^{99n}$, contradicting $x\notin B_{\mathrm{pos}}(T)$. Hence some $a\ge j$ satisfies $d_{\R,a}(y,yx)\ge T^2$, so $\mathrm{depth}_{F_\C,a}(y,x)=d_{\R,a}(y,yx)/\pi\ge T^2/4\ge \tau^{-2}$ using $\pi\le 4$ and $T^{-1}\le\tau/2$. Finally, $S_{\R,i}$ is covered by the single gauge $\Gamma_{L\cdot 2^i}$ (loss $L^2 2^{2i}$), and if $0<\tau<1$ satisfies $(L^2)^{1200n^2}\le \tau^{400n^2}2^i$, setting $T=L^{11n+1}/\tau$ gives $2T^{99n}\le L^{(11n+1)99n+1}\tau^{-99n}\le L^{2400n^2}\tau^{-400n^2}\le 2^i$ (since $L\ge 2$), whence $x\notin B_{\mathrm{pos}}(T)$ by minimality of $i$, and $T^{-1}=\tau/L^{11n+1}\le\tau/2$, giving $\mathrm{Deep}_{F_\C,j}(x;\tau^{-2})$.
+\end{proof}
+
+\begin{proposition}[Archimedean shell summation and damped-power decay]\label{frb:prop-real-shell-summation}
+Let $j\le\varrho$, $L\ge\rho$, $p,q$ be $\Gamma_L$-heads of length $j$, and $t\ge 1$.
+\begin{enumerate}[label=(\alph*)]
+\item If $\varphi:G_1\to[0,\infty]$ satisfies $\varphi\le\mathcal{M}_j$ and, when $t>1$, $\varphi(x)^2\le (V/t^s)^2\mathcal{W}_{\Gamma_L,j}(x)$ for all $x\in G_1$ (with $V=(\pi\rho^{24})^k\rho^{9999n}$), then
+\begin{align*}
+|I|\,c_{\mathrm{form}}\,\kappa_j(p,q)\int_{G_1}\varphi(x)\,dM(x)
+&\le \Theta_{\mathrm{vol}}\,L^{10^9 n^4}\rho^{24k} t^{10^8 n^4} t^{-s}.
+\end{align*}
+\item In particular, $\int_{G_1}\mathcal{M}_j\,dM<\infty$, and over the complement of $B_{\mathrm{pos}}(tL^{11n})$,
+\begin{align*}
+c_{\mathrm{form}}\,\kappa_j(p,q)\int_{B_{\mathrm{pos}}(tL^{11n})^c}\mathcal{M}_j(x)\,dM(x)
+&\le \Theta_{\mathrm{vol}}\,L^{10^9 n^4}\rho^{24k} t^{10^8 n^4} t^{-s}.
+\end{align*}
+\item If $|\omega|\le 1$, $y\in\C^\times$, and every gauge $\Gamma$ for which $p$ is a head of length $j$ satisfies $\mathcal{F}_j(x;\omega)^2\le (\pi/|y|)^{2(k-5)}\mathcal{W}_{\Gamma,j}(x)$ for all $x\in G_1$, then with $R=b^{60n^2}$,
+\begin{align*}
+|I|\,\bigl|c_{\mathrm{form}}\,\mathcal{I}_j(p,q;F,\omega)\bigr|
+&\le \Theta_{\mathrm{vol}}\,b^{2000n^9}\,\mathrm{dp}(k-n^7,|y|^{-1})\,w_R(n^6,j,p)\,w_R(n^6,j,q).
+\end{align*}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Since $k=s+3n+6\ge n^7$ and $\varrho\ge 10^8$, we have $s\ge 10^{10}n^4$; write $s=10^8 n^4+r$ with $r\ge 0$. Because $F_\C$ has volume exponent $s\ge 9\cdot 10^7 n^4+r$ and $G_1=\bigcup_{i\ge 0}S_{\R,i}$, the abstract dyadic shell-summation theorem of Section~\ref{sec:frames-foundations} applied to Lemma~\ref{frb:lem-real-shell-depth}(c) yields
+\begin{align*}
+\kappa_j(p,q)\int_{G_1}\varphi\,dM
+&\le V\,t^{-r}(L^2)^{4\cdot 10^8 n^4}\cdot \pi^{2(k-5)\varrho}\mathcal{P}_{F_\C}(F).
+\end{align*}
+By Lemma~\ref{frb:lem-real-shell-depth}(b), $\mathcal{P}_{F_\C}(F)\le \lambda_{\mathrm{H}}^2|I|$. Multiplying by $|I|c_{\mathrm{form}}$ cancels $\lambda_{\mathrm{H}}^2|I|^2$, leaving $\mathrm{vol}\,U(k)/\mathrm{vol}\,U(r)$ times
+\begin{align*}
+\pi^k\rho^{24k}\rho^{9999n} L^{8\cdot 10^8 n^4}\pi^{2(k-5)\varrho} t^{-r}
+&\le \pi^{(2\varrho+1)k}\rho^{24k} L^{9999n+8\cdot 10^8 n^4} t^{10^8 n^4-s}\\
+&\le \pi^{(2\varrho+1)k}\rho^{24k} L^{10^9 n^4} t^{10^8 n^4} t^{-s},
+\end{align*}
+where we used $\rho\le L$ and $9999n+8\cdot 10^8 n^4\le 10^9 n^4$.
+
+(b) Taking $\varphi=\mathcal{M}_j$ and $t=1$ in (a) gives a finite upper bound while $|I|c_{\mathrm{form}}\kappa_j(p,q)>0$, so $\int_{G_1}\mathcal{M}_j\,dM<\infty$. For $x\notin B_{\mathrm{pos}}(tL^{11n})$, we have $(tL^{11n})^{-1}\le t^{-1}/2$ (since $L\ge 2$), so Lemma~\ref{frb:lem-real-shell-depth}(c) gives $\mathrm{Deep}_{F_\C,j}(x;t^2)$, and the deep-vector gain of Section~\ref{sec:frames-foundations} yields $\mathcal{M}_j(x)^2\le (V/t^s)^2\mathcal{W}_{\Gamma_L,j}(x)$. Applying (a) to $\varphi=\mathbf{1}_{B_{\mathrm{pos}}(tL^{11n})^c}\mathcal{M}_j$ and dropping $|I|\ge 1$ proves the remote bound.
+
+(c) If $|\prod_{a<l}p_a|>R$ or $|\prod_{a<l}q_a|>R$ for some $l\le j$, then since $\rho^{9n}=b^{9n(6n+2)}\le b^{60n^2}=R$, Theorem~\ref{frb:thm-complex-gauge-depth}(a) forces $\mathcal{M}_j\equiv 0$, hence $\mathcal{I}_j=0$ by Lemma~\ref{frb:lem-form-majorant-support}(a). Otherwise, Lemma~\ref{frb:lem-real-shell-depth}(a) supplies $L\ge\rho$ with $p,q$ both $\Gamma_L$-heads and $L^{n^6}\le \rho^{n^6}H_0$, where $H_0=w_R(n^6,j,p)w_R(n^6,j,q)$. Set $t=\max(1,\rho^{24}|y|)$. When $t>1$, we have $t=\rho^{24}|y|\ge 1$ and $s\le k-5\le k$, so
+\begin{align*}
+\Bigl(\frac{\pi}{|y|}\Bigr)^{2(k-5)}
+&= \biggl(\frac{(\pi\rho^{24})^{k-5}}{(\rho^{24}|y|)^{k-5}}\biggr)^2
+\le \biggl(\frac{(\pi\rho^{24})^k\rho^{9999n}}{t^s}\biggr)^2
+= \Bigl(\frac{V}{t^s}\Bigr)^2.
+\end{align*}
+Applying Lemma~\ref{frb:lem-form-majorant-support}(a) and part (a) to $\varphi=\mathcal{F}_j(\cdot;\omega)$ bounds $|I|\,|c_{\mathrm{form}}\mathcal{I}_j|$ by $\Theta_{\mathrm{vol}}L^{10^9 n^4}\rho^{24k}t^{10^8 n^4-s}$. Writing $k=n^7+K_0$, we have $10^9 n^4\le n^6$ and $10^8 n^4+K_0+6\le s$ (since $\varrho\ge 10^8$), while $\rho^{n^6+24n^7}\le b^{(6n+2)(n^6+24n^7)}\le b^{2000n^9}$, $\rho^{24}/t\le |y|^{-1}$, and $t^{-1}\le \min(1,|y|^{-1})$. Thus
+\begin{align*}
+L^{10^9 n^4}\rho^{24k}t^{10^8 n^4-s}
+&\le \rho^{n^6+24n^7}H_0\,\Bigl(\frac{\rho^{24}}{t}\Bigr)^{K_0}t^{-6}
+\le b^{2000n^9}\,\mathrm{dp}(k-n^7,|y|^{-1})\,H_0,
+\end{align*}
+completing the proof.
+\end{proof}
+
+\begin{lemma}[Normalized cell integral and top-floor descent at $\C$]\label{frb:lem-real-top-descent}
+With $c_G = \frac{\mathrm{vol}\,U(k)}{\mathrm{vol}\,U(r)}\cdot\frac{2\pi^k}{(k-1)!}$, define for $p:\N\to\C^\times$ and $\sigma\in G^{(\varrho)}$ the normalized orbital integral
+\[
+\Xi_\sigma(p) = \frac{\sqrt{c_G}}{|I|}\,\kappa_\varrho(p,1)\,\bigl(|p_\varrho|^2-1\bigr)_+^{(k-1)/2}\,J_{dg}(w_p\sigma)\in\C^{I\times I},
+\]
+and set $\Xi(p)=\Xi_{\sigma_\varrho(p_\varrho)}(p)$. Then:
+\begin{enumerate}[label=(\alph*)]
+\item $\Xi$ is continuous on $(\C^\times)^\N$.
+\item If $\sigma\in G^{(\varrho)}$ satisfies $h(z,\sigma z)=p_\varrho=q_\varrho$, then $\langle\Xi(p),\Xi(q)\rangle=\langle\Xi_\sigma(p),\Xi_\sigma(q)\rangle$.
+\item For all $p,q:\N\to\C^\times$ and every measurable $\varphi:\C\to\C$ with $|\varphi|\le 1$, the function $\Phi(c)=\varphi(c)\langle\Xi(p_{\varrho,c}),\Xi(q_{\varrho,c})\rangle$ is integrable on $\C$ and satisfies
+\begin{align*}
+\int_\C \Phi(c)\,dc &= c_{\mathrm{form}}\,\mathcal{I}_\varrho(p,q;F, x\mapsto \varphi(Z_{J_1}(x)_{\varrho,\varrho})).
+\end{align*}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Fix $p\in(\C^\times)^\N$ and pick $L\ge\rho$ so $p$ is a $\Gamma_L$-head of length $\varrho$. On a neighborhood of $p$, every $c$ is a $\Gamma_{L+1}$-head of length $\varrho$. By Lemma~\ref{frb:lem-form-majorant-support}(c), the integrand of $J_{dg}(w(c)\sigma_\varrho(c_\varrho))$ vanishes outside the fixed compact set $\{y\in G_1:y\in\mathcal{O}_{\mathrm{sz},L+1}(60n^2)^{r\times r}\}$ and depends jointly continuously on $(c,y)$ since $\sigma_\varrho$ is continuous on $\C^\times$. Thus $\Xi$ is continuous at $p$.
+
+(b) If $|p_\varrho|\le 1$, the normalizing factor $(|p_\varrho|^2-1)_+^{(k-1)/2}$ vanishes on both sides. If $|p_\varrho|>1$, the Cartan decomposition in $G^{(\varrho)}$ writes $\sigma=k_1\sigma_\varrho(p_\varrho)k_2$ with $k_1,k_2\in U(\kappa)$. Expanding both sides via Proposition~\ref{frb:prop-orbital-inner-bottom}(a), translating $(y_1,y_2)\mapsto(k_1y_1,k_1y_2)$ on the right, and using that $U(\kappa)$ commutes with $w_p,w_q$ and acts unitarily on $F$ (hence preserves inner products of values of $F$) cancels $k_1$ and $k_2$.
+
+(c) On floor $\varrho$, $\theta_\varrho=\mathrm{law}_\varrho*\mu_H$ with $\mu_H$ supported on $H=R^{(n)}\cap G^{(\varrho)}$. Since $\int_{G_1}\mathcal{M}_\varrho\,dM<\infty$ by Proposition~\ref{frb:prop-real-shell-summation}(b), the proof of Theorem~\ref{frb:thm-abstract-descent} applies with $b=\varrho$ and $\zeta=\mu_H$. Using $M=\lambda_{\mathrm{H}}\,dg$ and the $U(\kappa)$-invariance of inner products of values of $F$, the partial correlation product above floor $\varrho$ collapses to $\langle F(y),F(yx)\rangle\langle F(\sigma^{-1}w_q^{-1}yx),F(\sigma^{-1}w_p^{-1}y)\rangle$, whose double integral over $G_1\times G_1$ equals $\lambda_{\mathrm{H}}^2\langle J_{dg}(w_p\sigma),J_{dg}(w_q\sigma)\rangle$ by Proposition~\ref{frb:prop-orbital-inner-bottom}(a). Multiplying by $c_{\mathrm{form}}\kappa_\varrho(p,q)$ and the top-floor cell density $\frac{2\pi^k}{(k-1)!}(|c|^2-1)_+^{k-1}$ cancels $\lambda_{\mathrm{H}}^2$ and reproduces $\langle\Xi(p_{\varrho,c}),\Xi(q_{\varrho,c})\rangle$ for every $c\in\C^\times$.
+\end{proof}
+
+\begin{proposition}[Archimedean bottom-floor mass bound]\label{frb:prop-real-bottom-mass}
+Let $\deg_v>0$ and $f\ge 4000n$. Assume:
+\begin{enumerate}[label=(\roman*)]
+\item $\int_{G_1}|\langle W, R(x)W\rangle_{U\backslash G_1}|^2\,dg(x)\le |I|^2/\deg_v$;
+\item $\deg_v\,\Theta_{\mathrm{vol}}\le b^{4r^2}$;
+\item $\deg_v\,\mathrm{vol}_{dg}\{g\in G_1:\|g\|_{\mathrm{op}}\le T\}\le T^{9r^2}b^{99r^2}$ for all $T\ge 1$.
+\end{enumerate}
+Then for all $p,q:\N\to\C^\times$,
+\begin{align*}
+\bigl|c_{\mathrm{form}}\,\mathcal{I}_0(p,q;F,1)\bigr| &\le \frac{1+b^{-10}}{\deg_v}.
+\end{align*}
+\end{proposition}
+\begin{proof}
+Write $P(A,B;x)=\int_{U\backslash G_1}\langle A(y),B(yx)\rangle\,d\mu_{U\backslash G_1}(y)$. Since $F-W$ is a Bessel function of type $\mathrm{rep}$ and right translation preserves $L^2(U\backslash G_1)$-norms of Bessel functions, Cauchy--Schwarz gives
+\begin{align*}
+|P(F,F;x)-P(W,W;x)|
+&\le |P(F-W,F;x)|+|P(W,F-W;x)|
+\le 2\,b^{-r^3 f}|I|
+\end{align*}
+for every $x\in G_1$. Set $C=B_{\mathrm{pos}}(b^{6r}\rho^{11n})$ and $T=b^{700nr}$. For $x\in C$, the operator-norm bound $\|x-1\|_{\mathrm{op}}\le r^2(b^{6r}\rho^{11n})^{99n}$, combined with $r^2+1\le\rho^2$, $\rho\le b^{7n}$, and $10^9 n^3\le r$, yields
+\begin{align*}
+\|x\|_{\mathrm{op}} &\le \|x-1\|_{\mathrm{op}}+1 \le \rho^2(b^{6r}\rho^{11n})^{99n} \le b^{14n+594nr+7623n^3} \le b^{700nr} = T.
+\end{align*}
+Thus by (iii), $\mathrm{vol}_{dg}(C)\le T^{9r^2}b^{99r^2}/\deg_v$. Since $f\ge 4000n$ and $b\ge 2$, the exponent $E=2+6300nr^3+99r^2$ satisfies $E+24\le 2r^3 f$, whence
+\begin{align*}
+(2b^{-r^3 f})^2 T^{9r^2}b^{99r^2} &\le b^{E-2r^3 f} \le b^{-24}.
+\end{align*}
+By Minkowski's inequality in $L^2(C,dg)$ and (i),
+\begin{align*}
+\Bigl(\int_C |P(F,F;x)|^2\,dg(x)\Bigr)^{1/2}
+&\le \frac{|I|}{\sqrt{\deg_v}} + 2b^{-r^3 f}|I|\sqrt{\mathrm{vol}_{dg}(C)}
+\le \frac{(1+b^{-12})|I|}{\sqrt{\deg_v}}.
+\end{align*}
+By Proposition~\ref{frb:prop-orbital-inner-bottom}(c) and Proposition~\ref{frb:prop-haar-ratio-common-subspace}(a), $\mathcal{I}_0(p,q;F,1)=\int_{G_1}|\lambda_{\mathrm{H}}P(F,F;x)|^2\,\lambda_{\mathrm{H}}\,dg(x)$. Splitting $G_1=C\cup C^c$, on $C$ we use $c_{\mathrm{form}}\lambda_{\mathrm{H}}^3|I|^2=\lambda_{\mathrm{H}}\mathrm{vol}\,U(k)/\mathrm{vol}\,U(r)\le 1$ (Proposition~\ref{frb:prop-haar-ratio-common-subspace}(a)) to get at most $(1+b^{-12})^2/\deg_v$. On $C^c$, Proposition~\ref{frb:prop-real-shell-summation}(b) with $L=\rho$ and $t=b^{6r}$ bounds the contribution by $\Theta_{\mathrm{vol}}\rho^{10^9 n^4+24k}b^{6r(10^8 n^4-s)}$. Using (ii), $\rho\le b^{7n}$, $r=s+5n+5$, $k=s+3n+6$, and $s\ge 10^{10}n^4$, the total $b$-exponent satisfies $4r^2+7n(10^9 n^4+24k)+6r\cdot 10^8 n^4+12\le 6rs$, so the $C^c$ term is at most $b^{-12}/\deg_v$. Finally, for $b\ge 2$,
+\begin{align*}
+(1+b^{-12})^2+b^{-12} &= 1+(3+b^{-12})b^{-2}b^{-10} \le 1+4\cdot 2^{-2}b^{-10} = 1+b^{-10},
+\end{align*}
+which yields the claimed bound.
+\end{proof}
+
+\begin{theorem}[Archimedean band-limited sieve system]\label{frb:thm-real-local-bounds}
+Under the hypotheses of Proposition~\ref{frb:prop-real-bottom-mass}, define $J_i(p,q)=c_{\mathrm{form}}\mathcal{I}_i(p,q;F,1)$ for $0\le i\le\varrho$ and $J_{\varrho+1}(p,q)=\langle\Xi(p),\Xi(q)\rangle$. Then $(J_i)_{0\le i\le\varrho+1}$ satisfies all local band-limit bounds at base $b$ and formal degree $\deg_v$:
+\begin{enumerate}[label=(\alph*)]
+\item For every $i\le\varrho$ and $\xi\in\C$, $c\mapsto \psi(\xi c)J_{i+1}(p_{i,c},q_{i,c})$ is integrable on $\C$, and its integral $J_i^\xi(p,q)=\int_\C \psi(\xi c)J_{i+1}(p_{i,c},q_{i,c})\,dc$ equals $J_i(p,q)$ at $\xi=0$ and for $\xi\neq 0$ satisfies $|J_i^\xi(p,q)|\le \Theta_{\mathrm{vol}}b^{2000n^9}\mathrm{dp}(k-n^7,|\xi|^{-1})w_R(n^6,i,p)w_R(n^6,i,q)$ ($R=b^{60n^2}$).
+\item For every $i<\varrho$ with $\nu=p_i^{-1}-q_i^{-1}\neq 0$, $|J_{i+1}(p,q)|\le \Theta_{\mathrm{vol}}b^{2000n^9}\mathrm{dp}(k-n^7,|\nu|^{-1})w_R(n^6,i+1,p)w_R(n^6,i+1,q)$.
+\item $|J_0(p,q)|\le (1+b^{-10})/\deg_v$, $J_{\varrho+1}$ is continuous and positive semidefinite, and $J_{\varrho+1}(p,q)=\langle\Xi_\sigma(p),\Xi_\sigma(q)\rangle$ whenever $\sigma\in G^{(\varrho)}$ satisfies $h(z,\sigma z)=p_\varrho=q_\varrho$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) For $i<\varrho$, Theorem~\ref{frb:thm-abstract-descent} (with $\int_{G_1}\mathcal{M}_i\,dM<\infty$ from Proposition~\ref{frb:prop-real-shell-summation}(b)) expresses the $\psi(\xi c)$-transform of $J_{i+1}$ as $c_{\mathrm{form}}\mathcal{I}_i(p,q;F,\psi(\xi Z_{J_1}(\cdot)_{i,i}))$; for $i=\varrho$, Lemma~\ref{frb:lem-real-top-descent}(c) gives the same identity. At $\xi=0$, $\psi(0)=1$ recovers $J_i(p,q)$. For $\xi\neq 0$, the local Plancherel bound of Section~\ref{sec:frames-foundations} supplies the hypothesis of Proposition~\ref{frb:prop-real-shell-summation}(c) with $y=\xi$, and dropping $|I|\ge 1$ gives the decay bound.
+
+(b) For $i+1\le\varrho$ and $\nu=p_i^{-1}-q_i^{-1}\neq 0$, the unequal-head Plancherel bound of Section~\ref{sec:frames-foundations} supplies the hypothesis of Proposition~\ref{frb:prop-real-shell-summation}(c) with $\omega=1$ and $y=\nu$; dropping $|I|\ge 1$ gives the decay bound.
+
+(c) The bottom-floor bound is Proposition~\ref{frb:prop-real-bottom-mass}. Since $J_{\varrho+1}(p,q)=\langle\Xi(p),\Xi(q)\rangle$ is a Gram form of the continuous map $\Xi$, it is continuous and positive semidefinite by Lemma~\ref{frb:lem-real-top-descent}(a), and the invariance for $\sigma\in G^{(\varrho)}$ is Lemma~\ref{frb:lem-real-top-descent}(b).
+\end{proof}
+
+\begin{corollary}[Local sieve systems for discrete-series Bessel systems]\label{frb:cor-bessel-sieve}
+Every Bessel system $\mathcal{B}$ of shape $\mathfrak{s}$ and parameters $(b, f)$ (Definition~\ref{bes:def-bessel-system}) with $f \ge 4000n$ satisfying the real-place size hypotheses of Definition~\ref{frb:def-complex-datum}---in particular each $\mathcal{B}_v$ ($v \in \Phi$) constructed in Theorem~\ref{bes:thm-filling-data}---carries the archimedean band-limited sieve system $(J_i)_{0 \le i \le \varrho+1}$ of Theorem~\ref{frb:thm-real-local-bounds} at base $b$ and formal degree $\deg(\mathcal{B})$.
+\end{corollary}
+\begin{proof}
+The cut-pair, representation, degree-positivity, and local norm/volume hypotheses (i)--(iii) of Proposition~\ref{frb:prop-real-bottom-mass} are included directly in Definition~\ref{bes:def-bessel-system}, while $f \ge 4000n$ and the real-place size hypotheses of Definition~\ref{frb:def-complex-datum} are assumed directly for $\mathcal{B}$ (and hold for each $\mathcal{B}_v$ of Theorem~\ref{bes:thm-filling-data} by admissibility of the global data $\mathcal{D}$~\cite[Section~2]{PaperI}, together with Theorem~\ref{bes:thm-filling-data}(i)). Theorem~\ref{frb:thm-real-local-bounds} therefore applies directly.
+\end{proof}
+
+\subsection{Standard-level lattice data and finite Bessel vectors}\label{frb:subsec-finite-bessel}
+
+We now turn to a finite place $A$ (a finite product of non-archimedean completions of a CM field $E$, read as one semilocal ring with involution $a\mapsto a^*$, ring of integers $R=\mathcal{O}_A$ of volume $1$, unit group $R^\times$, self-dual additive character $\psi$ trivial on $R$, and Plancherel constant $c_A=1$). For an ideal $I\subseteq R$ of finite index, write $[R:I]$ for its index, and $\zeta_R(m)=\sum_{I}[R:I]^{-m}$ for the ideal zeta sum.
+
+\begin{definition}[Lattice data, congruence subgroups, and large lattice data]\label{frb:def-lattice-datum}
+Let $N\in R$ satisfy $N^*=N$, and let $T_N$ be the middle form of shape $\mathfrak{s}$ in the unimodular lattice basis of $X_0\oplus Az$ from Paper~I~\cite{PaperI} (with $\det T_N\in R^\times$, $h(z,z)=-N$, and a distinguished integral isotropic basis vector $e_{k_0}\in R^r$ satisfying $h(-e_{k_0},z)=1$). For $\pi\in A^\times$ with $\pi\pi^*=N$, $t\in A$, and $x\in A^\kappa$, define the \emph{tail vector} $v_{\mathrm{tail}}(\pi,t,x)\in A^{r}$ as the coordinate vector of $x-N^{-1}tz$ in the lattice basis; it satisfies $h(v_{\mathrm{tail}},v_{\mathrm{tail}})=x^*x-N^{-1}tt^*$ and $h(z,v_{\mathrm{tail}})=t$. For a place datum $F$ on $T$ over $A$, define its \emph{principal congruence subgroup}
+\begin{align*}
+K(g_F) &= \{k\in U(J_T)\cap \mathrm{GL}_r(R) : g_F^{-1}(k-1)\in M_r(R)\},
+\end{align*}
+write $K=K(1)$, and set $\mathcal{C}_g=\{(\omega_1,\omega_2)\in (A^r)^2 : \omega_1\in R^r,\ g^{-1}(\omega_1-\omega_2)\in R^r\}$. A place datum $F$ is a \emph{lattice datum} if $J_T$ is unimodular over $R$, the frame basis matrix is integral, $g_F\in R$ with $g_F^*=g_F$, $K_F=K$, $\theta_\varrho(K)\ge\mathrm{vol}(R^\times)$, $\mu_H(K)=1$, $\mathcal{C}_F=\mathcal{C}_{g_F}$, the allowed positions are $\mathrm{pos}_F=\{y^{-1}uy:y\in G,u\in U\}\cdot K(g_F)$, and there exists an isotropic vector $u$ with $h(u,z)=1$. A lattice datum with $m+1$ further hyperbolic pairs and orthonormal index set $\iota$ is a \emph{large lattice datum} if
+\begin{align*}
+\zeta_R(m)^n &\le 1+2^{-n}, & m &< 9n, & |\iota| &\ge 53n,
+\end{align*}
+$\psi(x+x^*)=1$ for all $x\in A$, and $G=U(J_T)$ is unimodular.
+\end{definition}
+
+\begin{proposition}[Existence of lattice data, finite gauges, and congruence masses]\label{frb:prop-standard-level-gauge-masses}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item For any $N,g\in A^\times\cap R$ with $N^*=N$, $g^*=g$, and $k=|\iota|+2m+1$, there exists a lattice datum $F$ for $T_N$ with $g_F=g$.
+\item Let $F$ be a large lattice datum and $\alpha\in A^\times\cap R$ with $\alpha^*=\alpha$. Setting $\mathcal{O}_{\mathrm{sz},\alpha}(j)=\alpha^{-j}R$ and $\Lambda_\alpha=2/|\alpha|_A$ defines a gauge $\Gamma_\alpha$ on $F$. In particular, if $y$ and $\gamma^{-1}y$ are near $K$ at floor $l$, then every leading minor of order $j\le l$ of $Z_T(\gamma)$ lies in $R$.
+\item For any $g\in A^\times\cap R$ with $g^*=g$, $a<\varrho$, and subgroup $S\le U_{(<a)}$, we have $\eta_a(\{y\in G:\exists u\in S,\ uy\in K(g)\})=\mu_{\mathrm{fl},a}(g)=|g|_A^{d_a+1/2}$. Consequently, for every $j\le\varrho$ and every s-finite measure $\theta$ on $G$ and $c\in G$,
+\begin{align*}
+(\eta_0*\cdots*\eta_{j-1})(K(g)) &= \prod_{l=0}^{j-1}\mu_{\mathrm{fl},l}(g),\\
+(\eta_0*\cdots*\eta_{\varrho-1}*\theta)(K(g)c^{-1}) &= \Bigl(\prod_{l=0}^{\varrho-1}\mu_{\mathrm{fl},l}(g)\Bigr)\,\theta(U K(g)c^{-1}).
+\end{align*}
+\item For a large lattice datum $F$, $\mathrm{vol}(R^\times)^n\le M(K)\le 1+2^{-n}$, and $M$ is a Haar measure on $G$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) By the construction of the lattice basis of $T_N$ (Definition~\ref{frb:def-lattice-datum}), $J_{T_N}$ is unimodular over $R$ and the vector $u=-e_{k_0}\in R^r$ is isotropic with $h(u,z)=1$. Let $Q_z=\{e\in A^r:\forall i\text{ with }\mathrm{fl}(i)<\varrho,\ e_i=0,\ \text{and }h(e,e)=h(z,z)\}$ be the last-vector quadric. By Witt's theorem over $A$ (since $N\in A^\times$), the orbit map $\pi_\varrho:G^{(\varrho)}\to Q_z$, $\sigma\mapsto \sigma^{-1}z$, is surjective; since $K\cap G^{(\varrho)}$ is compact open, we may choose a Borel section $s:Q_z\to G^{(\varrho)}$ with $s((K\cap G^{(\varrho)})^{-1}z)\subseteq K\cap G^{(\varrho)}$ and set $\theta=s_*\sigma_{\mathrm{fl},\varrho}$. Using an integral hyperbolic basis $B$ of $T_N$ (and the flat chart on its first hyperbolic pair, or the torus scaling the pair spanned by $u$ and $z$), the $K\cap G^{(\varrho)}$-orbit of $z$ contains a flat-chart image of $R^\times\times R^{k-1}\times (R\cap A_{\mathrm{skew}})$ of $\sigma_{\mathrm{fl},\varrho}$-measure at least $\mathrm{vol}(R^\times)$, giving $\theta(K)\ge\mathrm{vol}(R^\times)$, while Haar measure on $H=G^{(n)}$ normalized by $\mu_H(K)=1$ supplies $\mu_H$. The set $\mathcal{C}_g$ is open, contains $0$, and has compact closure as the image of $R^r\times R^r$ under $(w_1,w_2)\mapsto(w_1,w_1-gw_2)$. Thus all axioms of a lattice datum hold.
+
+(b) Since $\alpha\in R$, $|\alpha|_A\le 1$, so $\Lambda_\alpha=2/|\alpha|_A\ge 2$, and $|\alpha^j|_A^{-1}\le \Lambda_\alpha^j$. Ring closure, compactness of $\alpha^{-j}R$, and integrality of $J_T,J_T^{-1},g_F$ and $K$ follow directly from $\alpha\in R$. Scaling by $c=\alpha^{i+1}$ maps size-$i$ vectors into $\mathcal{C}_{g_F}$ because $\alpha\cdot g_F^{-1}\in R$ when $g_F^{-1}$ has size $1$ (or via the gauge axiom). The volume of $\alpha^{-j}R$ is $|\alpha^j|_A^{-1}\le\Lambda_\alpha^j$. On each block of rank $p_{\mathrm{blk}}=2m+2$, the quadric disintegration over $A$ gives mass at most $\zeta_R(m)|\alpha^j|_A^{-(2m+1)}\le \Lambda_\alpha^{j(2m+1)+1}\le \Lambda_\alpha^{p_{\mathrm{blk}}(j+1)}$ since $\zeta_R(m)\le 2\le\Lambda_\alpha$. Finally, for $(\omega_1,\omega_2),(\omega_1',\omega_2')\in\mathcal{C}_{g_F}$ we have $(h(\omega_1,\omega_1')-h(\omega_2,\omega_2'))/g_F\in R$, so $\mathcal{D}_F\subseteq R$. Given $g\in K$, $z=y^{-1}uyk\in\mathrm{pos}_F$ ($y\in G$, $u\in U$, $k\in K(g_F)$), and $v\in M_{\varrho\times d_{\mathrm{free}}}(A)$, the linear map $C(\omega)=(v\omega,\,(u^{-1}-1)yg^{-1}E_{X'}\omega)$ has rank at most $\varrho+2\varrho=3\varrho<3n$ (as $u^{-1}-1$ maps $\mathrm{span}\{e_0,\dots,e_{\varrho-1}\}\oplus(X_0\oplus Az)$ into $\mathrm{span}\{e_0,\dots,e_{\varrho-1}\}$ of rank $\varrho$, while its restriction to the complementary $\varrho$-dimensional subspace $\mathrm{span}\{e_0^*,\dots,e_{\varrho-1}^*\}$ has rank at most $\varrho$, giving $\operatorname{rk}(u^{-1}-1)\le 2\varrho$). For $\omega\in\ker(C)\cap R^{I_{\mathrm{free},F}}$, we have $(gz)^{-1}E_{X'}\omega=k^{-1}g^{-1}E_{X'}\omega$, hence $g^{-1}E_{X'}\omega\in R^r$ and $g_F^{-1}(g^{-1}E_{X'}\omega-(gz)^{-1}E_{X'}\omega)=g_F^{-1}(1-k^{-1})g^{-1}E_{X'}\omega\in R^r$, so $\ker(C)\cap R^{I_{\mathrm{free},F}}\subseteq W_F(g,z,v)$. Since $R$ is a finite product of DVRs, $\ker(C)\cap R^{I_{\mathrm{free},F}}$ is a direct summand of $R^{I_{\mathrm{free},F}}$ of rank $d\ge d_{\mathrm{free}}-3\varrho$; choosing $Q\in\mathrm{GL}_{I_{\mathrm{free},F}}(R)$ whose first $d$ columns $O$ span $\ker(C)\cap R^{I_{\mathrm{free},F}}$ and setting $\varphi(u)=\|O^*u\|_\infty^{-1}$ (product over local factors of the inverse maximum coordinate modulus) bounds both $\mathrm{vol}(\{\langle u,\omega\rangle:\omega\in W_F(g,z,v)\})^{-1}$ and $\mathrm{vol}(\{c\in A:\forall\omega\in W_F(g,z,v),\,\langle cu,\omega\rangle\in\mathcal{D}_F\})$ by $\mathrm{vol}(O^*u\cdot R^d)^{-1}=\varphi(u)$. Changing variables by $Q^*\in\mathrm{GL}_{I_{\mathrm{free},F}}(R)$ and using $d-s_{\mathrm{vol}}\ge m+4>m$ and $d_{\mathrm{free}}-s_{\mathrm{vol}}=3n+1+m\le 13n$ gives $\int_{\alpha^{-j}R^{I_{\mathrm{free},F}}}\varphi(u)^{s_{\mathrm{vol}}}\,du \le \zeta_R(m)\,|\alpha|_A^{-j(3n+1+m)}\le \Lambda_\alpha^{99n(j+1)}$, verifying the common bound. Applying $\Gamma_1$ (where every size set is $R$) yields integrality of leading minors.
+
+(c) An element $n_a(v,\beta)$ of the Heisenberg group of floor $a$ satisfies $S\cdot n_a(v,\beta)\cap K(g)\neq\emptyset$ if and only if $g^{-1}v$ and $g^{-1}\beta$ are integral (since $S\le U_{(<a)}$ fixes coordinates of floor $\ge a$ on column $e_a^*$). Under the Heisenberg chart, the preimage is therefore $(gR)^{d_a}\times (gR\cap A_{\mathrm{skew}})$, whose product measure is $|g|_A^{d_a}\cdot |g|_A^{1/2}=\mu_{\mathrm{fl},a}(g)$. Induction on $j$ via unfolding proves the first identity, and applying unfolding to $\eta_0*\cdots*\eta_{\varrho-1}*\theta$ on $K(g)c^{-1}$ gives the second (since $U_{(<\varrho)}=U$).
+
+(d) In $\Gamma_1$, every floor $l<n$ has floor mass bounded by $\zeta_R(m)$ (solving the quadric equation in one block while the other coordinates range over $R$ of volume $1$). Unfolding at level $g=1$ gives $M(K)\le \theta_{\ge 0}(\{y:\text{near at }\varrho+2\})\le \zeta_R(m)^n\le 1+2^{-n}$. Conversely, $K$ is a subgroup, so $(\sigma*\theta)(K)\ge\sigma(K)\theta(K)$; each Weyl law gives $K$ mass at least $\mathrm{vol}(R^\times)$ (since $w_{\mathrm{fl},l}(u)\in K$ and $|u|_A=1$ for $u\in R^\times$), each $\eta_l(K)=1$, and $\theta_\varrho(K)\ge\mathrm{vol}(R^\times)$, yielding $M(K)\ge\mathrm{vol}(R^\times)^n$ by induction from the top floor. Since $G$ is unimodular and $M$ is right-invariant, $M=d\cdot\nu$ for a Haar measure $\nu$; $M\neq 0$ gives $d>0$, and $\nu(K)>0$ with $M(K)\le 1+2^{-n}<\infty$ gives $d<\infty$, so $M$ is a Haar measure.
+\end{proof}
+
+\begin{definition}[Extended Bessel character and finite Bessel vector]\label{frb:def-finite-bessel-vector}
+For $g\in A^\times$, define $\chi_g:G\to\C$ by setting $\chi_g(z)=\psi(g^{-1}\sigma(u))$ if $z\in uK(g)$ for some $u\in U$, and $\chi_g(z)=0$ otherwise. Let $F$ be a large lattice datum with level $g_F$. Write $m_U=\prod_{l=0}^{\varrho-1}\mu_{\mathrm{fl},l}(g_F)$ for the \emph{unipotent mass}. An \emph{intermediate group} for $F$ is a subgroup $Z\le G$ with $K(g_F)\le Z\le K$; since $K(g_F)$ is open in the compact group $K$, the right coset space $\mathcal{Q}_Z=K(g_F)\backslash Z$ is finite. Define the \emph{mass integral}, \emph{mass ratio}, and \emph{finite Bessel vector} $W_Z:G\to \C^{\mathcal{Q}_Z}$ by
+\begin{align*}
+\kappa_F(Z) &= \int_G \Bigl|\int_Z \chi_{g_F}(yxy^{-1})\,dM(y)\Bigr|^2\,dM(x),
+&
+r_{\mathrm{mass}}(Z) &= \frac{M(Z)\,M(K(g_F))}{m_U^2},
+\end{align*}
+and $(W_Z(y))_{K(g_F)z}=\chi_{g_F}(yz^{-1})$ (for a chosen coset representative $z\in Z$).
+\end{definition}
+
+\begin{theorem}[Properties and norms of the finite Bessel vector]\label{frb:thm-bessel-vector-norms}
+Let $F$ be a large lattice datum and $Z$ an intermediate group ($K(g_F)\le Z\le K$).
+\begin{enumerate}[label=(\alph*)]
+\item $\chi_{g_F}$ is well-defined, continuous, right-$K(g_F)$-invariant, $|\chi_{g_F}|\le 1$, and satisfies $\chi_{g_F}(xy)=\psi(g_F^{-1}\sigma(u))\chi_{g_F}(y)$ whenever $x\in R^{(n)}$ and $x\in uK(g_F)$ with $u\in U$.
+\item $W_Z$ is a continuous cut Bessel function for $F$, right-invariant under $K(g_F)$ and left-invariant under $H\cap K(g_F)$.
+\item Writing $\nu_U=\eta_0*\cdots*\eta_{\varrho-1}$, for all $y,x\in G$ we have the unipotent unfolding identity
+\begin{align*}
+m_U\langle W_Z(y),W_Z(yx)\rangle &= \int_G \mathbf{1}_Z(uy)\,\chi_{g_F}(uyx(uy)^{-1})\,d\nu_U(u).
+\end{align*}
+\item For all $y\in G$, $m_U|W_Z(y)|_2^2=\nu_U(\{u\in G:uy\in Z\})\le 1$. Moreover,
+\begin{align*}
+m_U\int_G |W_Z(y)|_2^2\,d\theta_{\ge 0}(y) &= M(Z),
+&
+\mathcal{P}_F(W_Z)\,m_U &\le r_{\mathrm{mass}}(Z),
+\end{align*}
+and for every $x\in G$, $\bigl|\int_Z \chi_{g_F}(yxy^{-1})\,dM(y)\bigr| = m_U\,|\mathcal{C}_0(k_1;1,x)|$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) If $u,v\in U$ satisfy $u^{-1}z,v^{-1}z\in K(g_F)$, then $v^{-1}u\in U\cap K(g_F)$, so $g_F^{-1}\sigma(v^{-1}u)\in R$ and $\psi(g_F^{-1}\sigma(v^{-1}u))=1$; additivity of $\sigma$ on $U$ gives $\psi(g_F^{-1}\sigma(u))=\psi(g_F^{-1}\sigma(v))$. Right-$K(g_F)$-invariance is immediate and implies continuity because $K(g_F)$ is open. If $x\in R^{(n)}$ and $x\in uK(g_F)$, then $x$ normalizes $U$ and preserves $\sigma$ under conjugation, so $y\in vK(g_F)$ iff $xy\in (xvx^{-1}u)K(g_F)$ with $\sigma(xvx^{-1}u)=\sigma(u)+\sigma(v)$.
+
+(b) Each coordinate of $W_Z$ has modulus $\le 1$ and is continuous by (a). Left $U$-equivariance follows from (a) since $U\le R^{(n)}$. If $W_Z(y)\neq 0$, some coset $K(g_F)z$ has $yz^{-1}\in uK(g_F)$, hence $u^{-1}y\in K(g_F)z\subseteq K=K_F$, so $W_Z$ is cut. Right-$K(g_F)$-invariance holds because $Z\le K$ normalizes $K(g_F)$, and left-$(H\cap K(g_F))$-invariance follows from (a) with $u=1$ since $H\le R^{(n)}$.
+
+(c) For $c=K(g_F)z\in\mathcal{Q}_Z$, set $S_c=\{u\in G:uyz^{-1}\in K(g_F)\}$ and $a_c=W_Z(yx)_c\overline{W_Z(y)_c}$. For $u\in U$, we have $uy\in Z$ iff $u$ lies in a unique $S_d$; on $S_d$, writing $uy=kz$ with $k\in K(g_F)$, the Bessel character of $u$ cancels between $W_Z(yx)_d$ and $\overline{W_Z(y)_d}$ to leave $\chi_{g_F}(uyx(uy)^{-1})=a_d$. Thus on $U$ (which supports $\nu_U$), the integrand equals $\sum_{c\in\mathcal{Q}_Z} a_c\mathbf{1}_{S_c}(u)$. By Proposition~\ref{frb:prop-standard-level-gauge-masses}(c), $\nu_U(S_c)=m_U$ whenever $S_c\neq\emptyset$ (which holds whenever $a_c\neq 0$). Integrating over $u$ yields (c).
+
+(d) Setting $x=1$ in (c) and using $\chi_{g_F}(1)=1$ gives $m_U|W_Z(y)|_2^2=\nu_U(\{u:uy\in Z\})\le \nu_U(\{u:uy\in K\})\le 1$, since at level $1$ all floor moduli equal $1$ by Proposition~\ref{frb:prop-standard-level-gauge-masses}(c). Integrating over $y$ against $\theta_{\ge 0}$ and using $M=\nu_U*\theta_{\ge 0}$ gives $m_U\int_G |W_Z|^2\,d\theta_{\ge 0}=M(Z)$. For fixed $x$ with $W_Z(x)\neq 0$, pick $u\in U$ with $ux\in K$; if $\langle W_Z(x),W_Z(y)\rangle\neq 0$, then $y\in S=\{y:\exists v\in U,\ vy(ux)^{-1}\in K(g_F)\}$, which has $\theta_{\ge 0}(S)=M(K(g_F))/m_U$ by right invariance of $M$ and Proposition~\ref{frb:prop-standard-level-gauge-masses}(c). On $S$, Cauchy--Schwarz and $m_U|W_Z(y)|_2^2\le 1$ give $m_U|\langle W_Z(x),W_Z(y)\rangle|^2\le |W_Z(x)|_2^2$. Integrating in $y$ gives $m_U^2\int_G |\langle W_Z(x),W_Z(y)\rangle|^2\,d\theta_{\ge 0}(y)\le |W_Z(x)|_2^2 M(K(g_F))$, and integrating in $x$ against $\theta_{\ge 0}$ gives $\mathcal{P}_F(W_Z)m_U^3\le M(Z)M(K(g_F))$, i.e., $\mathcal{P}_F(W_Z)m_U\le r_{\mathrm{mass}}(Z)$. Finally, integrating (c) over $y$ against $\theta_{\ge 0}$ and using $M=\nu_U*\theta_{\ge 0}$ yields $\int_Z \chi_{g_F}(zxz^{-1})\,dM(z)=m_U\mathcal{C}_0(k_1;1,x)$.
+\end{proof}
+
+\subsection{Top-floor pairings and last-entry densities at finite places}\label{frb:subsec-top-floor}
+
+We keep a large lattice datum $F$ and an intermediate group $Z$ over the finite place $A$.
+
+\begin{proposition}[Scaled orbital integrals and top-floor unfolding]\label{frb:prop-scaled-orbital-top}
+For $p:\N\to A^\times$ and $l\in G$, define the scaled orbital integral $\Xi_Z(p,l)=\kappa_\varrho(p,1)\,J_M(w_p l^{-1})\in \C^{\mathcal{Q}_Z\times\mathcal{Q}_Z}$ (with $W=W_Z$). Then:
+\begin{enumerate}[label=(\alph*)]
+\item $\Xi_Z(p,l)$ is locally constant in $(p,l)$ on $(\N\to A^\times)\times G^{(\varrho)}$: for every $p$, there is a neighborhood of $(p,1)$ on which $\Xi_Z(r,ls)=\Xi_Z(p,l)$ for all $l,s\in G^{(\varrho)}$.
+\item For each $p$, $\Xi_Z(p,l)$ vanishes on $G^{(\varrho)}$ outside a compact subset of $G$.
+\item For all $p,q:\N\to A^\times$ and $\xi\in A$, the function $f(l)=\psi(\xi Z_T(l^{-1})_{\varrho,\varrho})\langle\Xi_Z(p,l),\Xi_Z(q,l)\rangle$ is integrable against $\mu_H*\theta_\varrho$ and satisfies
+\begin{align*}
+\mathcal{I}_\varrho(p,q;W_Z, x\mapsto \psi(\xi Z_T(x)_{\varrho,\varrho})) &= \int_G f(l)\,d(\mu_H*\theta_\varrho)(l).
+\end{align*}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Choose an integral self-conjugate unit $\alpha\in A^\times\cap R$ so that all $r$ in a neighborhood of $p$ are $\Gamma_\alpha$-heads of length $\varrho$ and satisfy $p_j^{-1}r_j\in R^\times$ for $j<\varrho$ (which keeps $\kappa_\varrho(r,1)=\kappa_\varrho(p,1)$). By Lemma~\ref{frb:lem-form-majorant-support}(c), if $W_Z(y)\neq 0$ and $W_Z((w_r(ls)^{-1})^{-1}y)\neq 0$ (or similarly for $(p,l)$), then $y$ lies in the compact set $C=\{y\in G:y\in\mathcal{O}_{\mathrm{sz},\alpha}(60n^2)^{r\times r}\}$. Since $K(g_F)$ is open, on a neighborhood of $(p,1)$ every $y\in C$ satisfies $y^{-1}w_p s w_r^{-1}y\in K(g_F)$. Because $W_Z$ is right-$K(g_F)$-invariant (Theorem~\ref{frb:thm-bessel-vector-norms}(b)), $W_Z((w_r(ls)^{-1})^{-1}y)=W_Z((w_p l^{-1})^{-1}y)$ whenever $W_Z(y)\neq 0$, giving $\Xi_Z(r,ls)=\Xi_Z(p,l)$.
+
+(b) Fix $\Gamma_\alpha$ with $p$ a $\Gamma_\alpha$-head of length $\varrho$, and let $S=\{y\in G:y\in\mathcal{O}_{\mathrm{sz},\alpha}(60n^2)^{r\times r}\}$, which is compact. If $\Xi_Z(p,l)\neq 0$ for $l\in G^{(\varrho)}$, some $y\in G$ has $W_Z(y)\neq 0$ and $W_Z(y')\neq 0$ where $y'=(w_pl^{-1})^{-1}y$. Lemma~\ref{frb:lem-form-majorant-support}(c) gives $y\in S$; swapping roles with the conjugate head $p^*$ and link $l$ gives $y'\in S$. Hence $l=y'y^{-1}w_p$ lies in the compact image of $S\times S$.
+
+(c) For $l\in G^{(\varrho)}$, Proposition~\ref{frb:prop-orbital-inner-bottom}(a) expands $\langle\Xi_Z(p,l),\Xi_Z(q,l)\rangle$ as $\kappa_\varrho(p,q)$ times the $(M\times M)$-integral of the unfolded pairing $\langle W_Z(y_1),W_Z(y_2)\rangle\langle W_Z((w_ql^{-1})^{-1}y_2),W_Z((w_pl^{-1})^{-1}y_1)\rangle$. Since $l\in G^{(\varrho)}$ commutes with $w_p,w_q$ and $\varphi(x)=\psi(\xi Z_T(x)_{\varrho,\varrho})$ is bi-$H$-invariant, the measure-preserving change of variables identifying $\mu_H*\theta_\varrho$ and $M\times M$ with the six-fold product $(\mu_H\times\theta_\varrho\times\mu_H\times\theta_\varrho\times M\times m_\varrho)$ carries $\varphi(l^{-1})$ times the unfolded pairing to the integrand of $\mathcal{I}_\varrho(p,q;W_Z,\varphi)$. Compact support in $(l,y_1,y_2)$ gives joint integrability, and Fubini's theorem yields the equality.
+\end{proof}
+
+\begin{proposition}[Fiber pairing, congruence-coset bound, and step extension]\label{frb:prop-fiber-pairing-step}
+Recall the last-vector quadric $Q_z=\{e\in A^r:\forall i\text{ with }\mathrm{fl}(i)<\varrho,\ e_i=0,\ \text{and }h(e,e)=h(z,z)\}$. Define the \emph{fiber pairing} $\mathcal{B}_Z(p,q;e)=\int_G \langle\Xi_Z(p,kl),\Xi_Z(q,kl)\rangle\,d\mu_H(k)$ if $e=l^{-1}z$ for some $l\in G^{(\varrho)}$ (and $0$ off the $G^{(\varrho)}$-orbit of $z$). Then:
+\begin{enumerate}[label=(\alph*)]
+\item $\mathcal{B}_Z(p,q;e)$ is well-defined independent of the choice of $l\in G^{(\varrho)}$ with $l^{-1}z=e$.
+\item For any finite family of heads $(\omega_a)_{a\in\mathcal{J}}$ and any positive semidefinite matrix $R\in\C^{\mathcal{J}\times\mathcal{J}}$, the sum $\sum_{a,b\in\mathcal{J}}R_{ab}\mathcal{B}_Z(\omega_a,\omega_b;e)$ is a nonnegative real number. Moreover, if $(l_\theta)_{\theta\in\Theta}\subset G^{(\varrho)}$ satisfy $l_\theta^{-1}z=e$ and lie in distinct right cosets of $K(g_F)$, then
+\begin{align*}
+\mu_H(K(g_F))\sum_{\theta\in\Theta}\sum_{a,b\in\mathcal{J}}R_{ab}\langle\Xi_Z(\omega_a,l_\theta),\Xi_Z(\omega_b,l_\theta)\rangle
+&\le \sum_{a,b\in\mathcal{J}}R_{ab}\mathcal{B}_Z(\omega_a,\omega_b;e).
+\end{align*}
+\item Assuming $A^\times$ is open in $A$, there exists a compactly supported function $\Phi:A^r\to\C$, invariant under small translations and under $H\cap K(g_F)$, such that $\Phi(e)=\mathcal{B}_Z(p,q;e)$ for all $e\in Q_z$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) If $l,l'\in G^{(\varrho)}$ satisfy $l'^{-1}z=l^{-1}z$, then $l'l^{-1}\in H$, and right invariance of $\mu_H$ under $H$ gives $\int_G \langle\Xi_Z(p,kl'),\Xi_Z(q,kl')\rangle\,d\mu_H(k)=\int_G \langle\Xi_Z(p,kl),\Xi_Z(q,kl)\rangle\,d\mu_H(k)$.
+
+(b) For every $l\in G$, expanding the inner product over $c\in\mathcal{Q}_Z\times\mathcal{Q}_Z$ expresses $\mathcal{Q}_R(l)=\sum_{a,b}R_{ab}\langle\Xi_Z(\omega_a,l),\Xi_Z(\omega_b,l)\rangle$ as $\sum_c v_c^*Rv_c\ge 0$, where $(v_c)_a=\Xi_Z(\omega_a,l)_c$. Integrating over $k\in H$ against $\mu_H$ proves nonnegativity of $\sum_{a,b}R_{ab}\mathcal{B}_Z(\omega_a,\omega_b;e)$. For the coset bound, fix $l_0=l_{\theta_0}$ and set $\beta_\theta=l_0l_\theta^{-1}\in H$. The cosets $K(g_F)\beta_\theta^{-1}$ are pairwise disjoint because $\beta_\theta^{-1}\beta_{\theta'}=l_\theta l_{\theta'}^{-1}\notin K(g_F)$ for $\theta\neq\theta'$. Whenever $g\in H$ satisfies $g\beta_\theta\in K(g_F)$, left-$(H\cap K(g_F))$-invariance of $\Xi_Z$ (from Theorem~\ref{frb:thm-bessel-vector-norms}(b)) gives $\Xi_Z(r,gl_0)=\Xi_Z(r,(g\beta_\theta)l_\theta)=\Xi_Z(r,l_\theta)$, hence $\mathcal{Q}_R(gl_0)=\mathcal{Q}_R(l_\theta)$. Thus
+\begin{align*}
+\mu_H(K(g_F))\sum_{\theta\in\Theta}\mathcal{Q}_R(l_\theta)
+&= \int_H \sum_{\theta\in\Theta}\mathbf{1}_{K(g_F)}(g\beta_\theta)\mathcal{Q}_R(l_\theta)\,d\mu_H(g)\\
+&\le \int_H \mathcal{Q}_R(gl_0)\,d\mu_H(g)
+= \sum_{a,b}R_{ab}\mathcal{B}_Z(\omega_a,\omega_b;e).
+\end{align*}
+
+(c) By Proposition~\ref{frb:prop-scaled-orbital-top}(b), $\mathcal{B}_Z(p,q;\cdot)$ vanishes off $C_0=\{l^{-1}z:l\in C\}$ for a compact $C\subseteq G^{(\varrho)}$; it is $(H\cap K(g_F))$-invariant by Theorem~\ref{frb:thm-bessel-vector-norms}(b) and right invariance of $\mu_H$, and locally constant along $Q_z$ at every point of $C_0$ via a local section of $l\mapsto l^{-1}z$ (using openness of $A^\times$) and Proposition~\ref{frb:prop-scaled-orbital-top}(a). By compactness of $C_0$, there is a small unit $u\in A^\times$ such that $\mathcal{B}_Z(p,q;\cdot)$ is constant on $(y+uR^r)\cap Q_z$ for all $y\in C_0$. Defining $\Phi(x)=\mathcal{B}_Z(p,q;y)$ on $y+uR^r$ whenever $\mathcal{B}_Z(p,q;y)\neq 0$ and $\Phi(x)=0$ elsewhere gives a compactly supported $(uR^r)$-translation-invariant extension; since $H\cap K(g_F)\le\mathrm{GL}_r(R)$ preserves $uR^r$, $\Phi$ is also $(H\cap K(g_F))$-invariant.
+\end{proof}
+
+\begin{theorem}[Last-entry density: continuity, positivity, and Fourier descent]\label{frb:thm-last-entry-density}
+Let $F$ be a large lattice datum for $T_N$ with $A^\times$ open in $A$, $\pi\in A^\times$ with $\pi\pi^*=N$, and $Z$ an intermediate group. Define the \emph{last-entry density}
+\begin{align*}
+\mathcal{D}_\pi(Z;p,q) &= |\pi|_A^{-1}\int_{A^\kappa} \mathcal{B}_Z(p,q; v_{\mathrm{tail}}(\pi,p_\varrho,x))\,d\sigma_{\mathrm{sph}}(p_\varrho;x),
+\end{align*}
+where $\sigma_{\mathrm{sph}}(t;\cdot)$ is the fiber measure $dx/d(x^*x)$ on the sphere $x^*x=t\bar{t}/N-N$. Then:
+\begin{enumerate}[label=(\alph*)]
+\item $\mathcal{D}_\pi(Z;p,q)$ is continuous in $(p,q)\in(A^\times)^\N\times(A^\times)^\N$.
+\item For any finite family of heads $(\omega_a)_{a\in\mathcal{J}}$ with common last entry $\omega_{a,\varrho}=t$ and any positive semidefinite matrix $R\in\C^{\mathcal{J}\times\mathcal{J}}$, the sum $\sum_{a,b\in\mathcal{J}}R_{ab}\mathcal{D}_\pi(Z;\omega_a,\omega_b)$ is a nonnegative real number equal to $|\pi|_A^{-1}\int_{A^\kappa}\sum_{a,b}R_{ab}\mathcal{B}_Z(\omega_a,\omega_b;v_{\mathrm{tail}}(\pi,t,x))\,d\sigma_{\mathrm{sph}}(t;x)$.
+\item For all $p,q:\N\to A^\times$ and $\xi\in A$, the function $t\mapsto \psi(\xi t)\mathcal{D}_\pi(Z;p_{\varrho,t},q_{\varrho,t})$ is integrable on $A$ and satisfies
+\begin{align*}
+\int_A \psi(\xi t)\,\mathcal{D}_\pi(Z;p_{\varrho,t},q_{\varrho,t})\,dt
+&= \mathcal{I}_\varrho(p,q;W_Z, x\mapsto \psi(\xi Z_{T_N}(x)_{\varrho,\varrho})).
+\end{align*}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Near any $(p,q)$, Proposition~\ref{frb:prop-scaled-orbital-top}(a) ensures that $\mathcal{B}_Z(p',q';e)=\mathcal{B}_Z(p,q;e)$ for all $e\in Q_z$, so $\mathcal{D}_\pi(Z;p',q')$ depends only on $t'=p'_\varrho$ via the integral of the compactly supported step extension $\Phi$ of Proposition~\ref{frb:prop-fiber-pairing-step}(c) over the sphere $x^*x=t'\bar{t}'/N-N$. Since $|\kappa|\ge 2$ (from $|\iota|\ge 53n$), the sphere-fiber integral of a compactly supported locally constant function varies continuously in $t'$.
+
+(b) Because $\Phi$ is compactly supported and locally constant, $x\mapsto \mathcal{B}_Z(\omega_a,\omega_b;v_{\mathrm{tail}}(\pi,t,x))$ is $\sigma_{\mathrm{sph}}(t;\cdot)$-integrable for all $a,b$. Linearity of the integral moves the finite sum inside, where the integrand is nonnegative at every $x$ by Proposition~\ref{frb:prop-fiber-pairing-step}(b), yielding both nonnegativity and the exact integral identity.
+
+(c) Let $\Phi$ be the step extension of $\mathcal{B}_Z(p,q;\cdot)$ from Proposition~\ref{frb:prop-fiber-pairing-step}(c). By Proposition~\ref{frb:prop-scaled-orbital-top}(c), the right-hand side equals $\int_G \psi(\xi Z_{T_N}(l^{-1})_{\varrho,\varrho})\langle\Xi_Z(p,l),\Xi_Z(q,l)\rangle\,d(\mu_H*\theta_\varrho)(l)$. For $k\in H$ and $l\in G^{(\varrho)}$, $Z_{T_N}((kl)^{-1})_{\varrho,\varrho}=h(z,l^{-1}z)$, so Fubini's theorem integrates out $k\in H$ to produce $\int_{Q_z}\psi(\xi h(z,e))\Phi(e)\,d\sigma_{\mathrm{quad}}(e)$, where $\sigma_{\mathrm{quad}}$ is the pushforward of $\theta_\varrho$ under $l\mapsto l^{-1}z$. Disintegrating $\sigma_{\mathrm{quad}}$ along the coordinate $t=h(z,e)$ via $e=v_{\mathrm{tail}}(\pi,t,x)$ (whose Jacobian supplies $|\pi|_A^{-1}\,dt\,d\sigma_{\mathrm{sph}}(t;x)$) yields $\int_A \psi(\xi t)\mathcal{D}_\pi(Z;p_{\varrho,t},q_{\varrho,t})\,dt$.
+\end{proof}
+
+\subsection{Finite-place depth, denominator-ideal shells, and fixed-line saving}\label{frb:subsec-finite-shells-fixed}
+
+We now derive the finite-place depth bounds, denominator-ideal dyadic shells, frequency decay, and fixed-line mass-integral saving. Throughout this subsection, $F$ is a large lattice datum and $Z$ an intermediate group ($K(g_F)\le Z\le K$). For $\xi\in A^\times$, write $\mathrm{ind}(\xi)=|\xi|_A^{-1}$ and $D_R(\xi)=[R:R\cap\xi^{-1}R]$; for a head $p$ and $K\in\N$, $w_{\mathrm{fin}}(K,j,p)$ is the finite head weight $\mathrm{ind}(\beta)^{K/2}$ of the least common integral multiple $\beta$ of the leading products $\prod_{a<l}p_a$ ($l\le j$).
+
+\begin{proposition}[Finite depth, integral leading products, and deep-vector forcing]\label{frb:prop-finite-depth-heads}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item If $B\ge 2$ satisfies $\mathrm{vol}(R\setminus R^\times)\le B^{-1}$, then $M(K)\ge 2^{-n}$.
+\item For every $a<\varrho$ and $x,y\in G$, $\mathfrak{d}_a(x,y)=cR$ for some $c\in A^\times$. If $x$ is near $K$ at floor $a+1$, then $\mathfrak{d}_a(x,y)=I\subseteq R$ is an ideal of finite index and $\mathrm{depth}_{F,a}(x,y)=[R:I]$.
+\item If $j\le\varrho$ and $\mathcal{M}_j(x)\neq 0$ for some $x\in G$, then $x\in\mathrm{pos}_F$, every leading product $\prod_{a<l}p_a$ and $\prod_{a<l}q_a$ ($l\le j$) lies in $R$, and for any $K\in\N$ there exists an integral self-conjugate unit $\alpha\in A^\times\cap R$ such that $p,q$ are $\Gamma_\alpha$-heads of length $j$, $g_F^{-1}\in\mathcal{O}_{\mathrm{sz},\alpha}(1)$ (if $j\neq 0$), $p_i^{-1}-q_i^{-1}\in\mathcal{O}_{\mathrm{sz},\alpha}(1)$ for all $i<j$, and for every $E\in\N$ with $4E\le K$,
+\begin{align*}
+\Lambda_\alpha^E &\le \Bigl(\frac{2}{|g_F|_A}\Bigr)^K w_{\mathrm{fin}}(K,j,p)\,w_{\mathrm{fin}}(K,j,q).
+\end{align*}
+\item Let $\Gamma=\Gamma_\alpha$ with $p,q$ both $\Gamma$-heads of length $j\le\varrho$ and $g_F^{-1}\in\mathcal{O}_{\mathrm{sz},\alpha}(1)$ (if $j\neq 0$). Suppose $c\in A^\times$ generates the ideal of common denominators in $R$ of $g_F^{-1}(x-1)$, and $\sigma<1$ satisfies $|c|_A\Lambda_\alpha^{990n^2}\le \sigma^{400n^2}$. Then for every $y$ active at $x$, there exists $i\in\{j,\dots,\varrho-1\}$ with $\mathrm{vol}(\mathfrak{d}_i(y,x))\le\sigma^2$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Since $\mathrm{vol}(R)=1$ and $\mathrm{vol}(R\setminus R^\times)\le B^{-1}\le 1/2$, we have $\mathrm{vol}(R^\times)\ge 1/2$, so Proposition~\ref{frb:prop-standard-level-gauge-masses}(d) gives $M(K)\ge\mathrm{vol}(R^\times)^n\ge 2^{-n}$.
+
+(b) A stable vector $w$ with lift $w+d$ satisfies $(x^{-1}w,(xy)^{-1}(w+d))\in\mathcal{C}_{g_F}$ iff $X(w,d)\in R^{2r}$ for the block matrix $X=\bigl(\begin{smallmatrix}x^{-1}&0\\ g_F^{-1}(x^{-1}-(xy)^{-1})&-g_F^{-1}(xy)^{-1}\end{smallmatrix}\bigr)$, which has a left inverse over $A$. Ordering coordinates so that $w_{e_a^*}$ is the unique leading coordinate beyond the orthogonality/congruence constraints, the leading-coordinate lemma over a semilocal ring yields $c\in A^\times$ with $\mathfrak{d}_a(x,y)=cR$. If $\xi\in R^{(a+1)}$ has $\xi x\in K$, then $\xi w=(\xi x)(x^{-1}w)\in R^r$ and $(\xi w)_{e_a^*}=w_{e_a^*}$, so $\mathfrak{d}_a(x,y)\subseteq R$ is an ideal $I=cR$ of index $|c|_A^{-1}=\mathrm{vol}(I)^{-1}=\mathrm{depth}_{F,a}(x,y)$.
+
+(c) Nonvanishing of $\mathcal{M}_j(x)$ yields $y$ and $\sigma\in G^{(j)}$ with $\langle W_Z(\sigma y),W_Z(\sigma yx)\rangle\neq 0$, whence $u(\sigma y)\in K$ and $(u\sigma y)^{-1}(v\sigma yx)\in K(g_F)$ for some $u,v\in U$; factoring $x=(\sigma y)^{-1}(v^{-1}u)(\sigma y)\cdot(u\sigma y)^{-1}(v\sigma yx)$ shows $x\in\mathrm{pos}_F$. Moreover, $\sigma y$ and $w_p^{-1}\sigma y$ (and similarly for $q$) are near $K$ at floor $j$, so Proposition~\ref{frb:prop-standard-level-gauge-masses}(b) shows all leading products lie in $R$. Let $\beta,\gamma\in A^\times\cap R$ be integral common multiples of the leading products and entries of $p,q$ realizing $w_{\mathrm{fin}}(K,j,p)=\mathrm{ind}(\beta)^{K/2}$ and $w_{\mathrm{fin}}(K,j,q)=\mathrm{ind}(\gamma)^{K/2}$, and set $\alpha=g_F(\beta\gamma)^*\beta\gamma\in R$. Then $\alpha^*=\alpha$, $g_F,\beta,\gamma$ all divide $\alpha$, and $|\alpha|_A=|g_F|_A(|\beta|_A|\gamma|_A)^2$, so for $4E\le K$,
+\begin{align*}
+\Lambda_\alpha^E &= \Bigl(\frac{2}{|g_F|_A|\beta|_A^2|\gamma|_A^2}\Bigr)^E
+\le \Bigl(\frac{2}{|g_F|_A}\Bigr)^K |\beta|_A^{-K/2}|\gamma|_A^{-K/2}
+= \Bigl(\frac{2}{|g_F|_A}\Bigr)^K w_{\mathrm{fin}}(K,j,p)\,w_{\mathrm{fin}}(K,j,q).
+\end{align*}
+
+(d) Suppose for contradiction that $\mathrm{vol}(\mathfrak{d}_i(y,x))>\sigma^2$ for all $i\ge j$. By (b), each $\mathfrak{d}_i(y,x)$ contains an integral unit $d_i\in R$ with $|d_i|_A\ge\mathrm{vol}(\mathfrak{d}_i(y,x))>\sigma^2$. Taking $C=\prod_{i=j}^{\varrho-1}d_i^*d_i$ (or a self-conjugate common multiple of the $d_i$) gives $C\in A^\times\cap R$ with $C^*=C$, $C/d_i\in R$, and $|C|_A\ge\sigma^{4n}$. In the gauge $\Gamma'=\Gamma_{\alpha^{10n}C}$, we have $\mathcal{O}_{\mathrm{sz},\alpha}(10n)\subseteq\mathcal{O}_{\mathrm{sz},\Gamma'}(1)$ and $d_i^{-1}\in\mathcal{O}_{\mathrm{sz},\Gamma'}(1)$ for all $i\ge j$. The stable-product matrix-size theorem of Section~\ref{sec:frames-foundations} therefore yields $(\alpha^{10n}C)^{99n}g_F^{-1}(x-1)\in M_r(R)$. By the denominator property of $c$, $c^{-1}(\alpha^{10n}C)^{99n}\in R$, so $|c^{-1}C^{99n}|_A\le \Lambda_\alpha^{990n^2}$. Hence
+\begin{align*}
+|C^{99n}|_A &= |c|_A\,|c^{-1}C^{99n}|_A \le |c|_A\Lambda_\alpha^{990n^2} \le \sigma^{400n^2} \le \sigma\,(\sigma^{4n})^{99n} \le \sigma\,|C^{99n}|_A,
+\end{align*}
+contradicting $\sigma<1$ and $|C^{99n}|_A\in(0,\infty)$.
+\end{proof}
+
+\begin{proposition}[Denominator-ideal dyadic shells and finite-place decay]\label{frb:prop-finite-shells-decay}
+For an ideal $J\subseteq R$, define the ideal shell $S_J=\{x\in\mathrm{pos}_F : \{\varepsilon\in R : \varepsilon g_F^{-1}(x-1)\in M_r(R)\}=J\}$, and for $t\in\N$ the dyadic shell $S_{\mathrm{fin},t}=\bigcup_{[R:J]\neq 0,\,\lceil\log_2[R:J]\rceil=t}S_J$.
+\begin{enumerate}[label=(\alph*)]
+\item Let $\Gamma=\Gamma_\alpha$ satisfy the hypotheses of Proposition~\ref{frb:prop-finite-depth-heads}(d). Then every $S_{\mathrm{fin},t}$ is a shell of height $2^t$ for $\Gamma$.
+\item If $r_0+10^8 n^4\le k$, $f\le\mathcal{M}_j$, and (when $e<1$) $f(x)^2\le e^{2v_F}\mathcal{W}_{\Gamma,j}(x)$ on $\mathrm{pos}_F$ (with $v_F$ the volume exponent of $F$), then
+\begin{align*}
+\kappa_j(p,q)\int_G f(x)\,dM(x) &\le \min(1,e)^{r_0}\,r_{\mathrm{mass}}(Z)\,\Lambda_\alpha^{10^9 n^4}.
+\end{align*}
+In particular, $\int_G\mathcal{M}_j\,dM<\infty$ whenever $10^8 n^4\le k$.
+\item Let $j\le\varrho$, $t_0+10^{10}n^4\le k$, and $K\ge 10^{10}n^4$. Suppose either $\omega(x)=\psi(\xi Z_T(x)_{j,j})$ for $\xi\in A^\times$, or $j=i+1$, $\omega=1$, and $\xi=g_F^{-1}(p_i^{-1}-q_i^{-1})\in A^\times$. Then
+\begin{align*}
+\bigl|\mathcal{I}_j(p,q;W_Z,\omega)\bigr|
+&\le r_{\mathrm{mass}}(Z)\,\mathrm{ind}(\xi)^{t_0/2}\,D_R(\xi)^{-6}\,\Bigl(\frac{2}{|g_F|_A}\Bigr)^K w_{\mathrm{fin}}(K,j,p)\,w_{\mathrm{fin}}(K,j,q).
+\end{align*}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) For each $J$ with $[R:J]\le 2^t$, if $S_J\neq\emptyset$ then $J=cR$ with $c\in A^\times\cap R$ and $[R:J]=|c|_A^{-1}$. The gauge $\Gamma_{c^*c}$ contains $S_J$ in its size-$1$ positions and has loss $2/|c|_A^2\le \Lambda_\alpha[R:J]^2\le\Lambda_\alpha 2^{2t}$. Since $\zeta_R(m)\le 2$ and $m<9n$, the number of ideals with $[R:J]\le 2^t$ is at most $2(2^t)^m\le 2(2^t)^{9n}$. Finally, if $\sigma<1$ satisfies $\Lambda_\alpha^{1200n^2}\le\sigma^{400n^2}2^t$, then for $x\in S_J\subseteq S_{\mathrm{fin},t}$ we have $2^t\le 2[R:J]=2|c|_A^{-1}$, so $|c|_A\Lambda_\alpha^{990n^2}\le \Lambda_\alpha^{1200n^2}/2^t\le \sigma^{400n^2}$, and Proposition~\ref{frb:prop-finite-depth-heads}(d) gives $\mathrm{Deep}_{F,j}(x;\sigma^{-2})$.
+
+(b) Every $x\in\mathrm{pos}_F$ has a principal denominator ideal $J=cR$ of finite index, so $\mathrm{supp}(f)\subseteq\bigcup_{t\ge 0}S_{\mathrm{fin},t}$. The volume exponent satisfies $v_F\ge 9\cdot 10^7 n^4+r_0$, the floor mass in $\Gamma_1$ is bounded by $2^{99\cdot 13n}$, and Theorem~\ref{frb:thm-bessel-vector-norms}(d) gives $\mathcal{P}_F(W_Z)m_U\le r_{\mathrm{mass}}(Z)$. Applying the abstract shell-summation theorem of Section~\ref{sec:frames-foundations} to (a) yields
+\begin{align*}
+\kappa_j(p,q)\int_G f\,dM
+&\le 2^{99\cdot 13n}\min(1,e)^{r_0}\Lambda_\alpha^{4\cdot 10^8 n^4}r_{\mathrm{mass}}(Z)
+\le \min(1,e)^{r_0}\,r_{\mathrm{mass}}(Z)\,\Lambda_\alpha^{10^9 n^4},
+\end{align*}
+using $2\le\Lambda_\alpha$ and $1287n+4\cdot 10^8 n^4\le 10^9 n^4$. Taking $f=\mathcal{M}_j$ and $e=1$ in a gauge from Proposition~\ref{frb:prop-finite-depth-heads}(c) proves $\int_G\mathcal{M}_j\,dM<\infty$.
+
+(c) If $\mathcal{M}_j\equiv 0$, the result is trivial. Otherwise let $\Gamma=\Gamma_\alpha$ be given by Proposition~\ref{frb:prop-finite-depth-heads}(c), and set $\beta=\alpha^{200n^2}$. In the character case, pick a common divisor $\eta\in A^\times$ of $\xi$ and $\beta$ with $\eta\equiv\xi\pmod{\beta R}$ and set $w=\eta^{-1}\beta$; then $\psi(\xi z)=\psi(\eta z)$ on $\mathcal{O}_{\mathrm{sz},\alpha}(200n^2)$, $w,\xi w,\xi\eta^{-1}\in R$, and $\min(1,\mathrm{ind}(\eta)^{1/2})^2\le |\eta|_A^{-1}=|w|_A|\beta^{-1}|_A$. In the unequal-head case, $\xi\in\mathcal{O}_{\mathrm{sz},\alpha}(2)\subseteq\mathcal{O}_{\mathrm{sz},\alpha}(200n^2)$, so taking $\eta=\xi$ and $w=\beta$ gives $w,\xi w,\xi\eta^{-1}\in R$ and $\min(1,\mathrm{ind}(\eta)^{1/2})^2\le 1=|w|_A|\beta^{-1}|_A$. In both cases, whenever $e=\mathrm{ind}(\eta)^{1/2}<1$, the local Plancherel bound of Section~\ref{sec:frames-foundations} (with $c_A=1$) gives $\mathcal{F}_j(x;\omega)^2\le e^{2v_F}\mathcal{W}_{\Gamma,j}(x)$ (while if $e\ge 1$, the bound with $\min(1,e)=1$ holds trivially from $\mathcal{F}_j\le\mathcal{M}_j$ and $e=1$ in part~(b)). Since $wR\subseteq R\cap\xi^{-1}R$, we have $|w|_A\le D_R(\xi)^{-1}$; since $\xi\eta^{-1}\in R$, $\mathrm{ind}(\eta)\le\mathrm{ind}(\xi)$; and $|\beta^{-1}|_A\le \Lambda_\alpha^{200n^2}$. Therefore
+\begin{align*}
+\min(1,e)^{t_0+12} &\le \mathrm{ind}(\xi)^{t_0/2}\bigl(D_R(\xi)^{-1}\Lambda_\alpha^{200n^2}\bigr)^6.
+\end{align*}
+Applying Lemma~\ref{frb:lem-form-majorant-support}(a) and part (b) with $r_0=t_0+12$, we obtain total $\Lambda_\alpha$-exponent $E=1200n^2+10^9 n^4\le K/4$, and substituting the bound of Proposition~\ref{frb:prop-finite-depth-heads}(c) for $\Lambda_\alpha^E$ yields (c).
+\end{proof}
+
+\begin{proposition}[Complement of $K(g_F)$ and mass-integral decomposition]\label{frb:prop-outside-congruence-mass}
+Let $Q\ge 2$ satisfy $|c|_A\le Q^{-1}$ for every $c\in A^\times\cap R$ with $c^{-1}\notin R$, and let $t+2\cdot 10^9 n^4\le k$. Then:
+\begin{enumerate}[label=(\alph*)]
+\item For every $x\notin K(g_F)$, $\mathrm{Deep}_{F,0}(x;Q)$ holds, and $\int_{K(g_F)^c}\mathcal{M}_0(x)\,dM(x)\le Q^{-t}r_{\mathrm{mass}}(Z)$.
+\item The mass integral satisfies
+\begin{align*}
+\kappa_F(Z) &\le M(Z)\,M(K(g_F))\,\bigl(M(Z)+Q^{-t}\bigr).
+\end{align*}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) If $y$ is active at $x\notin K(g_F)$ and $\mathrm{vol}(\mathfrak{d}_a(y,x))>Q^{-1}$ for all $a<\varrho$, then the integral generator $c_a\in\mathfrak{d}_a(y,x)$ of Proposition~\ref{frb:prop-finite-depth-heads}(b) satisfies $|c_a|_A>Q^{-1}$, hence $c_a^{-1}\in R$. Applying the stable-product matrix-size theorem of Section~\ref{sec:frames-foundations} in $\Gamma_1$ shows $g_F^{-1}(x-1)\in M_r(R)$, so $x\in K(g_F)$, a contradiction. Thus $\mathrm{Deep}_{F,0}(x;Q)$ holds for all $x\notin K(g_F)$. Applying Proposition~\ref{frb:prop-finite-shells-decay}(b) in $\Gamma_1$ (loss $2$, $j=0$, $\kappa_0=1$) to $f=\mathbf{1}_{K(g_F)^c}\mathcal{M}_0$ with $e=Q^{-1}$ and $r_0=t+N$ ($N=10^9 n^4$) yields
+\begin{align*}
+\int_{K(g_F)^c}\mathcal{M}_0\,dM &\le Q^{-(t+N)}r_{\mathrm{mass}}(Z)\,2^N
+= Q^{-t}r_{\mathrm{mass}}(Z)\,(2Q^{-1})^N \le Q^{-t}r_{\mathrm{mass}}(Z),
+\end{align*}
+since $Q\ge 2$.
+
+(b) Split $\kappa_F(Z)$ over $K(g_F)$ and $K(g_F)^c$. For $x\in K(g_F)$ and $y\in Z\le K$, $yxy^{-1}\in K(g_F)$ so $\chi_{g_F}(yxy^{-1})=1$, and thus the $K(g_F)$-integral equals $M(Z)^2 M(K(g_F))$. On $K(g_F)^c$, Theorem~\ref{frb:thm-bessel-vector-norms}(d) and the majorant bound give $|\int_Z \chi_{g_F}(yxy^{-1})\,dM(y)|^2=m_U^2|\mathcal{C}_0(k_1;1,x)|^2\le m_U^2\mathcal{M}_0(x)$. Integrating over $K(g_F)^c$ and applying (a) with $r_{\mathrm{mass}}(Z)m_U^2=M(Z)M(K(g_F))$ gives
+\begin{align*}
+\kappa_F(Z) &\le M(Z)^2 M(K(g_F)) + Q^{-t}r_{\mathrm{mass}}(Z)m_U^2
+= M(Z)\,M(K(g_F))\,\bigl(M(Z)+Q^{-t}\bigr). \qedhere
+\end{align*}
+\end{proof}
+
+Finally, let $S$ be an admissible filling of shape $\mathfrak{s}$ over the CM field $E$ with base $b\ge 1000$, level primes $p_0,p_1\ge b^{10}$, chosen places $\mathcal{P}_0,\mathcal{P}_1$ above $p_0,p_1$ (each of cardinality equal to the number of infinite places of $E$, with $4\cdot|\mathcal{P}_0|\le b$), level idele $M_{\mathrm{lev}}=p_0p_1$, and conjugation-stable finite set of finite places $T$ of $E$. Let $F$ be a filling datum on $A=\prod_{w\in T}E_w$ (so $F$ is a large lattice datum with $g_F$ the $T$-component of $M_{\mathrm{lev}}$ and $\psi$ the $T$-component of the global additive character).
+
+\begin{lemma}[Single-place fixed-line saving]\label{frb:lem-fixed-line-one-place}
+Write $\mathcal{P}_{\mathrm{ch}}=\bigcup_{i\in\{0,1\}}\{w,\bar{w}:w\in\mathcal{P}_i\}$.
+\begin{enumerate}[label=(\alph*)]
+\item If $T\subseteq\mathcal{P}_{\mathrm{ch}}$, then $B=b^9\ge 2$ satisfies $\mathrm{vol}(R\setminus R^\times)\le B^{-1}$.
+\item If $B\ge 2$ and $B^{t+1}z\le k_0$ in $[0,\infty]$, then $(z+B^{-(t+1)}k_0)B^t\le k_0$.
+\item Suppose $T\subseteq\mathcal{P}_{\mathrm{ch}}$ and $Z$ is an intermediate group for $F$ with $[K:Z]=p_0^r-1$. Then
+\begin{align*}
+\kappa_F(Z)\,M(K)\,b^{6k} &\le \kappa_F(K)\,M(Z).
+\end{align*}
+\item Let $S_g\subseteq\mathcal{P}_0$, let $(d_w)_{w\in\mathcal{P}_0}$ be nonzero frame vectors modulo $w$ or $\bar{w}$, and assume $M_{\mathrm{lev}}^{-1}$ is integral off $T_0$. If $o\in S_g\cup\{\emptyset\}$ and $T=\{j\in T_0:j=w\text{ or }\bar{j}=w\}$ when $o=w$ (arbitrary when $o=\emptyset$), then there exists an intermediate group $Z$ containing the $T$-components of the global fixer of $(d_w)_{w\in S_g}$ such that $\kappa_F(Z)M(K)B_o\le\kappa_F(K)M(Z)$, where $B_o=b^{6k}$ if $o\in S_g$ and $B_o=1$ if $o=\emptyset$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Almost every $y\in A$ is a unit; if $y\in R\setminus R^\times$, some component $y_w$ ($w\in T$) lies in the maximal ideal of $\mathcal{O}_{E_w}$, which has measure $q_w^{-1}\le b^{-10}$. Since $|T|\le 4|\mathcal{P}_0|\le b$, a union bound gives $\mathrm{vol}(R\setminus R^\times)\le |T|b^{-10}\le b^{-9}=B^{-1}$, and $b\ge 1000$ gives $B\ge 2$.
+
+(b) Multiplying by $2\le B$ gives $(z+B^{-(t+1)}k_0)B^t\cdot 2\le (z+B^{-(t+1)}k_0)B^{t+1}=B^{t+1}z+k_0\le 2k_0$, and dividing by $2$ yields the claim.
+
+(c) Set $B=b^9$ and $t=k-10^{10}n^4$. From $k\ge n^7$, $10^{10}n^4\le n^6$, and $3n^6+12\le n^7$, we have $t+1+n+2\cdot 10^9 n^4\le k$, $6k\le 9t$, and $t+1<r$. Since $B=b^9\le b^{10}\le p_0$ and $t+1<r$, we get $B^{t+1}\le p_0^{t+1}\le p_0^r-1=[K:Z]$, whence $B^{t+1}M(Z)\le M(K)$. Every integral unit $c\in A^\times\cap R$ with $c^{-1}\notin R$ satisfies $cR\subseteq R\setminus R^\times$, so $|c|_A\le\mathrm{vol}(R\setminus R^\times)\le B^{-1}$ by (a). By Proposition~\ref{frb:prop-finite-depth-heads}(a), $M(K)\ge 2^{-n}\ge B^{-n}$, so Proposition~\ref{frb:prop-outside-congruence-mass}(b) with $Q=B$ and exponent $t+1+n$ gives
+\begin{align*}
+\kappa_F(Z) &\le M(Z)\,M(K(g_F))\,\bigl(M(Z)+B^{-(t+1+n)}\bigr)
+\le M(Z)\,M(K(g_F))\,\bigl(M(Z)+B^{-(t+1)}M(K)\bigr).
+\end{align*}
+On the other hand, restricting $\kappa_F(K)$ to $K(g_F)$ gives $M(K)^2 M(K(g_F))\le\kappa_F(K)$. Since $b^{6k}\le b^{9t}=B^t$, applying (b) with $z=M(Z)$ and $k_0=M(K)$ yields
+\begin{align*}
+\kappa_F(Z)\,M(K)\,b^{6k}
+&\le M(Z)\,M(K(g_F))\,M(K)\,\bigl(M(Z)+B^{-(t+1)}M(K)\bigr)B^t\\
+&\le M(Z)\,M(K(g_F))\,M(K)^2
+\le \kappa_F(K)\,M(Z).
+\end{align*}
+
+(d) If $o=\emptyset$, take $Z=K$. If $o=w\in S_g$, then $w\in T\subseteq\mathcal{P}_{\mathrm{ch}}$. Let $H_w$ be the preimage in the global lattice stabilizer $K_{\mathrm{ad}}$ of the stabilizer of $d_w$ in $\mathrm{GL}_r(\mathbb{F}_{p_0})$. Since the reduction map $K_{\mathrm{ad}}\to \prod_{i,v}\mathrm{GL}_r(\mathbb{F}_{p_i})$ is surjective and the stabilizer of a nonzero vector in $\mathrm{GL}_r(\mathbb{F}_{p_0})$ has index $p_0^r-1$, we have $[K_{\mathrm{ad}}:H_w]=p_0^r-1$. Let $p_T:K_{\mathrm{ad}}\to K$ be the surjective projection to $T$, and set $Z=p_T(H_w)$. Every element of $p_T^{-1}(K(g_F))$ reduces to $1$ at $w$, hence lies in $H_w$; thus $K(g_F)\le Z\le K$ and $[K:Z]=[K_{\mathrm{ad}}:H_w]=p_0^r-1$. Applying (c) gives $\kappa_F(Z)M(K)b^{6k}\le \kappa_F(K)M(Z)$.
+\end{proof}
+
+\begin{theorem}[Multi-place fiber factorization and fixed-line saving]\label{frb:thm-fixed-line-places}
+Let $S$ be an admissible filling over $E$, $T$ a conjugation-stable finite set of finite places of $E$ such that $M_{\mathrm{lev}}^{-1}$ is integral off $T$, $F$ a filling datum on $A=\prod_{w\in T}E_w$, $S_g\subseteq\mathcal{P}_0$, and $(d_w)_{w\in\mathcal{P}_0}$ nonzero frame vectors. Then:
+\begin{enumerate}[label=(\alph*)]
+\item For any partition $T=\bigsqcup_{i\in\mathcal{I}}T_i$ into conjugation-stable subsets with filling data $F_i$ on $A_i=\prod_{w\in T_i}E_w$, the canonical isomorphism $\pi_{\mathrm{fib}}:G\xrightarrow{\sim}\prod_{i\in\mathcal{I}}G_i$ satisfies $\chi_{g_F}(x)=\prod_{i\in\mathcal{I}}\chi_{g_{F_i}}(\pi_{\mathrm{fib}}(x)_i)$, and there exists $t\in(0,\infty)$ such that for every product subgroup $Z=\pi_{\mathrm{fib}}^{-1}(\prod_{i\in\mathcal{I}}Y_i)$,
+\begin{align*}
+M(Z) &= t\prod_{i\in\mathcal{I}}M_i(Y_i),
+&
+\kappa_F(Z) &= t^3\prod_{i\in\mathcal{I}}\kappa_{F_i}(Y_i).
+\end{align*}
+\item There exists an intermediate group $Z$ ($K(g_F)\le Z\le K$) containing the $T$-components of the global fixer of $(d_w)_{w\in S_g}$ such that
+\begin{align*}
+\kappa_F(Z)\,M(K)\,b^{6k|S_g|} &\le \kappa_F(K)\,M(Z).
+\end{align*}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Because $A\cong\prod_i A_i$ as rings with involution and $\psi=\prod_i\psi_i$, the map $\pi_{\mathrm{fib}}$ is a topological group isomorphism preserving $U$, $\sigma$, and $K(g)$ (since $g_F=(g_{F_i})_i$). Thus $x\in uK(g_F)$ iff $\pi_{\mathrm{fib}}(x)_i\in u_iK(g_{F_i})$ for every $i$, giving the fiber factorization $\chi_{g_F}(x)=\prod_i\chi_{g_{F_i}}(\pi_{\mathrm{fib}}(x)_i)$. The pushforward $(\pi_{\mathrm{fib}})_*M$ is right-invariant on $\prod_i G_i$, hence equals $t\cdot\prod_i M_i$ for a constant $t\in(0,\infty)$. Immediately $M(Z)=t\prod_i M_i(Y_i)$. For each $x\in G$, Fubini's theorem on $\prod_i Y_i$ gives
+\begin{align*}
+\int_Z \chi_{g_F}(yxy^{-1})\,dM(y)
+&= t\prod_{i\in\mathcal{I}}\int_{Y_i}\chi_{g_{F_i}}(y_i\pi_{\mathrm{fib}}(x)_iy_i^{-1})\,dM_i(y_i).
+\end{align*}
+Taking squared moduli and integrating over $x\in G$ via $(\pi_{\mathrm{fib}})_*M=t\prod_i M_i$ and Tonelli's theorem gives $\kappa_F(Z)=t^2\cdot t\prod_i\kappa_{F_i}(Y_i)=t^3\prod_i\kappa_{F_i}(Y_i)$.
+
+(b) Partition $T$ by $\mathcal{I}=S_g\cup\{\emptyset\}$, where $T_w=T\cap\{w,\bar{w}\}$ for $w\in S_g$ and $T_\emptyset=T\setminus\bigcup_{w\in S_g}\{w,\bar{w}\}$; since the chosen places in $\mathcal{P}_0$ are pairwise non-conjugate, these fibers are pairwise disjoint and conjugation-stable. Choose a filling datum $F_i$ on each $T_i$, and let $Z_i$ be the intermediate group given by Lemma~\ref{frb:lem-fixed-line-one-place}(d) with saving factor $B_i=b^{6k}$ for $i\in S_g$ and $B_\emptyset=1$. Set $Z=\pi_{\mathrm{fib}}^{-1}(\prod_{i\in\mathcal{I}}Z_i)$. Then $K(g_F)\le Z\le K$, $Z$ contains the $T$-components of the global fixer because each $Z_i$ contains the $T_i$-components, and by (a),
+\begin{align*}
+\kappa_F(Z)\,M(K)\,b^{6k|S_g|}
+&= t^4\prod_{i\in\mathcal{I}}\bigl(\kappa_{F_i}(Z_i)\,M_i(K_i)\,B_i\bigr)
+\le t^4\prod_{i\in\mathcal{I}}\bigl(\kappa_{F_i}(K_i)\,M_i(Z_i)\bigr)
+= \kappa_F(K)\,M(Z),
+\end{align*}
+completing the proof.
+\end{proof}

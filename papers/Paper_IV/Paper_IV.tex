@@ -1,0 +1,82 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{array,booktabs,longtable}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{notation}[theorem]{Notation}
+
+\newcommand{\lean}[1]{{\ttfamily\small\def\_{\textunderscore\allowbreak}#1}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\hgt}{\operatorname{ht}}
+\newcommand{\rem}{\mathrm{rem}}
+\newcommand{\main}{\mathrm{main}}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\Nm}{\operatorname{Nm}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Mat}{\operatorname{M}}
+\newcommand{\Fitt}{\operatorname{Fitt}}
+
+\title[Paper IV: Arithmetic Congruences and Regular Families]{The Riemann Hypothesis via the Alp\"oge--Claude Method,\\Paper~IV: Arithmetic Congruences --- Galois Representations, Tied Selmer Descent, Ribet's Method, and Local Crystalline Losses}
+\author{Joowon Seo}
+\date{29 November 2026}
+\subjclass[2020]{11M26, 11F80, 11R34, 11F33}
+\thanks{Prepared in collaboration with Claude Opus 5.5 and Gemini 4 Neon. This five-paper monograph series provides a human-readable mathematical exposition of the Alp\"oge--Claude proof of the Generalized Riemann Hypothesis and the Riemann Hypothesis~\cite{Alpoge}, corresponding to the Lean~4 formalization \texttt{grh-lean} by L.~Sernau et al.\ (Anthropic) and Claude~\cite{GRHLean} (commit \texttt{72fead10}, Lean~v4.35.0, Mathlib commit \texttt{56a00585}), released under the Apache License~2.0 (Copyright~2026 Anthropic, PBC)}
+
+\raggedbottom
+\begin{document}
+\sloppy
+\begin{abstract}
+This paper is the fourth part of the strictly acyclic five-paper monograph series establishing the Generalized Riemann Hypothesis for Dirichlet $L$-functions via the Alp\"oge--Claude method. Depending solely on the admissible data, scale ledger, algebraic modular forms, and theta lifts of Paper~I, we prove the existence of regular families of $m$-fold anticyclotomic twists with few congruences. In strict bottom-up order, we construct conjugate self-dual Galois representations and main summands attached to theta lifts, prove a simultaneous tied Selmer descent and Stickelberger twisting theorem along one-dimensional anticyclotomic lines, establish uniform local crystalline and tame cup-product orthogonality bounds via $p$-adic Hodge theory and local Tate duality, and execute Ribet's method to first order via Amitsur's block identity, Kummer maps, and triangle primes to bound orthogonal-projection denominators. Summing the resulting local defect and error bounds against $\log \ell$ over all primes verifies that the total logarithmic denominator fits inside the global budget $f a L^3 / (mk)$.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\input{sections/sec1_intro}
+\input{sections/sec2_galois}
+\input{sections/sec3a_selmer_descent}
+\input{sections/sec3b_selmer_twisting}
+\input{sections/sec5a_lifting_charts}
+\input{sections/sec5b_lifting_cup}
+\input{sections/sec6_localloss}
+\input{sections/sec4a_ribet_traces}
+\input{sections/sec4b_ribet_denom}
+\input{sections/sec7_regular}
+
+\appendix
+\input{sections/appendix_lean}
+
+\renewcommand{\sectionname}{}
+\input{sections/refs}
+\end{document}

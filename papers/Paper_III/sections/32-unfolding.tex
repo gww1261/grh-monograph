@@ -1,0 +1,289 @@
+\section{Unfolding the Poincar\'e series}\label{sec:unfolding}
+
+In this section we construct the global Poincar\'e series attached to a graded hermitian space fitting the admissible filling data $S$, establish its automorphy and discrete-series type, unfold its Petersson inner products into the block amplitude sums of Subsection~\ref{subsec:e1ab}, identify it with the Bessel-period Poincar\'e map of Paper~I~\cite{PaperI}, and deduce input~(B1) of Section~\ref{sec:spanning}.
+
+\subsection{Filling data, fitting spaces, and source-form coordinates}\label{subsec:fitting}
+
+Keep the notation of Section~\ref{sec:unfolding-inputs}: $E$ is a CM field of degree $2f$ containing $\mu_{5040}$, $\Phi$ is its set of $f$ infinite places, $\mathfrak s$ is the shape with $\varrho$ hyperbolic planes and definite middle summand $X_0 = E^\kappa$ of rank $k = |\kappa|$, and $S$ is admissible filling data of shape $\mathfrak s$ with prime level $N$, level primes $p_0, p_1$ ($M = p_0 p_1$), chosen split places $\mathcal W = \mathcal W_0 \sqcup \mathcal W_1$, and scale parameter $b \ge 1000$. Let $G_S = U(V_S)$ be the unitary group of $V_S = H^\varrho \oplus X_0 \oplus E z_N$ ($h(z_N, z_N) = -N$), $K \le G_S(\mathbb A_f)$ the lattice stabilizer in the lattice basis of $S$, $K(M) \le K$ the principal congruence subgroup modulo $\mathcal W$, $\bar G = K / K(M)$, $U \le G_S$ the Bessel unipotent subgroup, $R_0 = U \rtimes H$ the Bessel subgroup ($H = U(X_0)$), $\mathcal C$ the finite set of double coset classes of $H$ at the source level $K_{\mathrm{src}}$, and $h_c \in H(\mathbb A_f)$ ($c \in \mathcal C$) fixed class representatives (which we identify with $\iota_H(h_c) \in G_S(\mathbb A_f)$ whenever multiplying inside $G_S(\mathbb A_f)$). At the infinite places, $G_1$ is the complex unitary group of the normalized form of shape $\mathfrak s$ (with $h(z,z) = -1$), $G_\infty = \prod_{v \in \Phi} G_1$, $W = (W_i)_{i \in \mathcal I}$ is the full global Bessel function on $G_\infty$ (product over $v \in \Phi$ of the local Bessel functions $W_v$ of Paper~II~\cite{PaperII}), and for each $c \in \mathcal C$, $U_c = \{u \in U(F) : h_c^{-1} u h_c \in K(M)\}$ with $U_c$-cutoff $\beta_c \ge 0$ of unipotent covolume $\nu > 0$.
+
+Let $V$ be a hermitian space over $E$ with sign signature $\varepsilon$ on the Bessel index set, discrete subgroup $\Gamma = G_V(F) \le G_V(\mathbb A)$, standard adelic unitary group $G_V(\mathbb A) = G_{V,\infty} \times G_V(\mathbb A_f)$, standard maximal compact subgroup $K_{\mathrm{std}} \le G_V(\mathbb A_f)$, and principal level $J = K_{\mathrm{std}}(M) \le K_{\mathrm{std}}$ (the open normal subgroup of integral matrices reducing to $1$ at every $w \in \mathcal W$). Let $Y$ be a grading of $V$ of level $N$, definite summand $\kappa$, and string length $2\varrho + 1$ (Paper~I~\cite{PaperI}), with unipotent radical $U_Y(\mathbb A)$, Bessel subgroup $R(\mathbb A) = U_Y(\mathbb A) \rtimes H(\mathbb A)$, rational points $R(F)$, real points $R(F_\infty)$, finite points $R(\mathbb A_f)$, inclusion $\iota_X : H(\mathbb A) \hookrightarrow R(\mathbb A)$, and generic unipotent character $\psi_U$ with constant $c_{\mathrm{gen}}$. Let $l = (l_v)_{v \in \Phi}$ be a family of Harish-Chandra parameters of signature $\varepsilon$, $e_l$ the associated discrete-series type kernel on $G_{V,\infty}$, $kw = (kw_v)_{v \in \Phi}$ the weight of algebraic modular forms on $H$~\cite{Gross}, and $\eta \in H(\mathbb A_f)$.
+
+\begin{definition}[Fitting a filling]\label{def:fits}
+We say that $(V, Y, \eta)$ \emph{fits} the filling data $S$ with type $(l, kw)$ if:
+\begin{enumerate}[label=(\roman*)]
+\item at each infinite place $v \in \Phi$, the local Bessel system of $S$ at $v$ has discrete-series type $(l_v, kw_v)$ (Paper~II~\cite{PaperII});
+\item the grading $Y$ labels the basis of $V$ via the standard Bessel index bijection;
+\item the discrete-series type kernel $e_l$ on $G_{V,\infty}$ is idempotent;
+\item the finite basepoint $x_{\mathrm{fin}}$ of $V$ satisfies $x_{\mathrm{fin}} = u \cdot \iota_H(\eta) \cdot B_{\mathrm{lat}} \cdot k_0$ for some finite idele $u \in \mathbb A_f^\times$ and some integral matrix $k_0 \in \mathrm{GL}_r(\widehat{\mathcal O}_E)$ reducing to $1$ at every chosen place $w \in \mathcal W$, where $B_{\mathrm{lat}}$ is the lattice basis matrix of $S$;
+\item the element $\eta$ lies in the center of $H(\mathbb A_f)$.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[Group, measure, and level identifications under a fit]\label{lem:fits-identifications}
+Suppose $(V, Y, \eta)$ fits $S$ with type $(l, kw)$. Then:
+\begin{enumerate}[label=(\alph*)]
+\item The rational Gram matrix of $V$ coincides with the rational Gram matrix $J_S$ of $S$. Consequently, the rational embedding yields a group isomorphism $\alpha_{\mathrm{rat}} : G_S(F) \xrightarrow{\sim} \Gamma$, and passing to rational coordinates yields an adelic group isomorphism $\alpha_{\mathbb A} : G_V(\mathbb A) \xrightarrow{\sim} G_S(\mathbb A)$ satisfying $\alpha_{\mathbb A}(\alpha_{\mathrm{rat}}(\gamma)) = \gamma_{\mathbb A}$ for all $\gamma \in G_S(F)$.
+\item At the infinite places, the map $\alpha_\infty : G_{V,\infty} \xrightarrow{\sim} G_\infty$ sending $(g_v)_{v \in \Phi}$ to $(d_v^{-1} x_v g_v p^{-1})_{v \in \Phi}$ (where $x_v$ is the infinite component of the basepoint of $V$, $d_v$ is the diagonal basis-scaling matrix of $S$ at $v$, and $p$ is the fixed unitary sign frame) is a measure-preserving homeomorphism satisfying
+\[
+\alpha_\infty((g g')_\infty) \;=\; \alpha_{\mathbb A}(g)_\infty\,\alpha_\infty(g'_\infty)
+\qquad (g, g' \in G_V(\mathbb A)).
+\]
+\item At the finite places, conjugating by $x_{\mathrm{fin}}$, changing to the lattice basis $B_{\mathrm{lat}}$, and conjugating by $\iota_H(\eta)^{-1}$ defines an isomorphism $\psi : G_V(\mathbb A_f) \xrightarrow{\sim} G_S(\mathbb A_f)$ satisfying $\psi(g_f) = \iota_H(\eta)^{-1} \alpha_{\mathbb A}(g)_f \iota_H(\eta)$ for all $g \in G_V(\mathbb A)$. Moreover, $\psi(k) = k_0 k k_0^{-1}$ for the integral matrix $k_0 \equiv 1 \pmod{\mathcal W}$ of Definition~\ref{def:fits}(iv), so $\psi$ restricts to $K_{\mathrm{std}} \xrightarrow{\sim} K$, preserves reductions modulo $\mathcal W$, and restricts to $J \xrightarrow{\sim} K(M)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Comparing the block Gram matrix of the grading $Y$ entry by entry with $J_S$ using Definition~\ref{def:fits}(ii) gives $J_V = J_S$. Since $\Gamma$ is the image of $U(J_V)(F)$ in $G_V(\mathbb A)$ via conjugation by the basepoint $x_V$, we obtain $\alpha_{\mathrm{rat}}$ and $\alpha_{\mathbb A}$, and the conjugations by $x_V$ and $x_V^{-1}$ cancel in $\alpha_{\mathbb A}(\alpha_{\mathrm{rat}}(\gamma)) = \gamma_{\mathbb A}$.
+
+(b) At each $v \in \Phi$, $x_v^* J_S x_v$ is the diagonal sign matrix $\mathrm{diag}(\varepsilon)$, while $d_v$ carries $J_S$ to the normalized form of $G_1$ and $p$ carries $\mathrm{diag}(\varepsilon)$ to the same normalized form. Hence $d_v^{-1} x_v p^{-1}$ belongs to $G_1$, so $\alpha_\infty$ is a product of frame isomorphisms followed by left translations in $G_1$, therefore a measure-preserving homeomorphism. Direct multiplication of change-of-basis matrices yields the equivariance identity.
+
+(c) Substituting $x_{\mathrm{fin}} = u\,\iota_H(\eta)\,B_{\mathrm{lat}}\,k_0$ cancels the scalar $u$ and the factors $\iota_H(\eta)$ and $B_{\mathrm{lat}}$, leaving $\psi(k) = k_0 k k_0^{-1}$. Since $k_0 \in \mathrm{GL}_r(\widehat{\mathcal O}_E)$ and $k_0 \equiv 1 \pmod{\mathcal W}$, conjugation by $k_0$ preserves integrality and acts trivially on reduction modulo every $w \in \mathcal W$, identifying $K_{\mathrm{std}}$ with $K$ and $J$ with $K(M)$.
+\end{proof}
+
+\begin{lemma}[Subgroup correspondence and source-form coordinates]\label{lem:fits-subgroups-coords}
+Suppose $(V, Y, \eta)$ fits $S$ with type $(l, kw)$.
+\begin{enumerate}[label=(\alph*)]
+\item Under $\alpha_{\mathbb A}$, the unipotent radical $U_Y(\mathbb A)$ corresponds to $U(\mathbb A)$, the Bessel group $R(\mathbb A)$ corresponds to $R_0(\mathbb A)$, and $\iota_X(a)$ ($a \in H(\mathbb A)$) maps to the block embedding $\iota_H(a)$ on $X_0$. At the finite places, $\psi(\iota_{X,\mathrm{fin}}(a)) = \iota_H(a)$ for all $a \in H(\mathbb A_f)$ (by centrality of $\eta$), so $\iota_{X,\mathrm{fin}}(a) \in K_{\mathrm{std}} \iff \iota_H(a) \in K$ and $\iota_{X,\mathrm{fin}}(a) \in J \iff \iota_H(a) \in K(M)$.
+\item There exists a $\C$-linear isomorphism $\Theta : W_{kw} \xrightarrow{\sim} \C^{\mathcal I}$ from the algebraic weight space $W_{kw}$ on $X_0$ to the global Bessel coordinate space $\C^{\mathcal I}$ intertwining the Schur representation of $(g_v^T)_{v \in \Phi}$ with right multiplication by $\bigotimes_{v \in \Phi} \rho_v(g_v)$.
+\item Evaluating an algebraic modular form $\varphi \in \mathcal A(H, K_{\mathrm{src}}, kw)$ at the class representatives $h_c$ ($c \in \mathcal C$) and applying $\Theta$ defines a $\C$-linear isomorphism
+\[
+\Phi_{\mathrm{src}} \;:\; \mathcal A(H, K_{\mathrm{src}}, kw) \;\xrightarrow{\;\sim\;}\; \ell^2(\mathcal C \times \mathcal I).
+\]
+In particular, $\dim_\C \mathcal A(H, K_{\mathrm{src}}, kw) = D_X = |\mathcal C| \cdot \dim_\C W_{kw} > 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) In the standard Bessel indexing, the grading weight of index $i$ is $2(\varrho - \mathrm{lev}(i))$, so the entrywise conditions defining $U_Y(\mathbb A)$ and $R(\mathbb A)$ match those of $U(\mathbb A)$ and $R_0(\mathbb A)$ verbatim. Comparing block matrices gives $\alpha_{\mathbb A}(\iota_X(a)) = \iota_H(a)$, and since $\eta$ is central in $H(\mathbb A_f)$, conjugation by $\iota_H(\eta)^{-1}$ fixes $\iota_H(a_f)$, yielding $\psi(\iota_{X,\mathrm{fin}}(a_f)) = \iota_H(a_f)$. The level equivalences follow from Lemma~\ref{lem:fits-identifications}(c).
+
+(b) At each infinite place $v \in \Phi$, Definition~\ref{def:fits}(i) yields an invertible matrix $A_v$ intertwining $\rho_v(g_v)$ with the transpose of the local Schur matrix of $g_v^T$ (Paper~II~\cite{PaperII}). Taking the Kronecker product $M = \bigotimes_{v \in \Phi} A_v$ over $v \in \Phi$ and setting $\Theta(x) = x M$ gives the desired linear isomorphism.
+
+(c) Because the source level $K_{\mathrm{src}}$ is free (each class stabilizer is trivial), evaluation at the class representatives $h_c$ ($c \in \mathcal C$) is a linear isomorphism $\mathcal A(H, K_{\mathrm{src}}, kw) \xrightarrow{\sim} \prod_{c \in \mathcal C} W_{kw}$. Composing coordinatewise with $\Theta$ gives $\Phi_{\mathrm{src}}$ and the dimension formula $D_X = |\mathcal C|\cdot|\mathcal I| = |\mathcal C|\cdot \dim_\C W_{kw} > 0$.
+\end{proof}
+
+We summarize the three unfolding inputs established in Section~\ref{sec:unfolding-inputs} and Paper~II~\cite{PaperII} that are used in the remainder of this section:
+\begin{itemize}
+\item[(U1)] The graded space $(Y_0, Y, \eta_0)$ of Theorem~B fits the admissible filling data $S = D_{\mathrm{fill}}$, yielding the identifications of Lemmas~\ref{lem:fits-identifications} and~\ref{lem:fits-subgroups-coords} (Proposition~\ref{prop:u1-u3}(a)).
+\item[(U2)] The $U_c$-cutoffs $\beta_c$ exist with constant unipotent covolume $\nu > 0$ (Theorem~\ref{thm:unipotent-covolume} and Proposition~\ref{prop:u1-u3}(b)), and the full Bessel function $W$ is fixed by right convolution with $e_l$ (Paper~II~\cite{PaperII}) and admits the reproducing integral formula over $R(F_\infty)$ (Theorem~\ref{thm:bessel-integral} and Proposition~\ref{prop:u1-u3}(b)).
+\item[(U3)] For every $c \in \mathcal C$ and $s \in \bar G$, $\sum_{d,\gamma} \beta_d(\gamma_\infty^{-1} y) \prod_{v \in \Phi} \|W_v((\gamma_\infty^{-1} y)_v)\| \le C$ uniformly in $y \in G_\infty$, and the amplitude majorant sums converge absolutely (Proposition~\ref{prop:amplitude-convergence}).
+\end{itemize}
+
+\subsection{Poincar\'e series and unfolding of Petersson products}\label{subsec:poincare-unfolding}
+
+Fix a fit $(V, Y, \eta)$ of admissible filling data $S$. For each class $c \in \mathcal C$, define the finite-adelic class point $x_c = \psi^{-1}(\iota_H(\eta)^{-1} h_c) \in G_V(\mathbb A_f)$. For $a = (c, i) \in \mathcal C \times \mathcal I$, define the cut-off Bessel function $\phi_a : G_V(\mathbb A) \to \C$ by
+\[
+\phi_a(g) \;=\;
+\begin{cases}
+\beta_c(\alpha_\infty(g_\infty))\,W_i(\alpha_\infty(g_\infty)) & \text{if } x_c^{-1} g_f \in J, \\
+0 & \text{otherwise.}
+\end{cases}
+\]
+For any vector $\varphi \in \ell^2(\mathcal C \times \mathcal I)$, define the \emph{Poincar\'e series}
+\[
+\mathcal P\varphi(g) \;=\; \sum_{a \in \mathcal C \times \mathcal I} \varphi_a \sum_{\gamma \in \Gamma} \phi_a(\gamma g)
+\qquad (g \in G_V(\mathbb A)).
+\]
+Write $\mathcal P_a = \mathcal P(e_a)$ for the Poincar\'e series of the standard basis vector at $a = (c, i)$.
+
+\begin{lemma}[Summation, convergence, and unfolding/folding]\label{lem:cut-bessel-summation}
+Assume $(V, Y, \eta)$ fits admissible filling data $S$, and let $a = (c, i) \in \mathcal C \times \mathcal I$.
+\begin{enumerate}[label=(\alph*)]
+\item For every $\gamma \in G_S(F)$ and $g \in G_V(\mathbb A)$, setting $y = \gamma_\infty \alpha_\infty(g_\infty)$,
+\[
+\phi_a(\alpha_{\mathrm{rat}}(\gamma) g) \;=\;
+\begin{cases}
+\beta_c(y)\,W_i(y) & \text{if } h_c^{-1}\gamma_f \iota_H(\eta)\psi(g_f) \in K(M), \\
+0 & \text{otherwise.}
+\end{cases}
+\]
+\item Summing over $U_c$ recovers the uncut Bessel function:
+\[
+\sum_{u \in U_c} \phi_a(\alpha_{\mathrm{rat}}(u) g) \;=\;
+\begin{cases}
+W_i(\alpha_\infty(g_\infty)) & \text{if } h_c^{-1}\iota_H(\eta)\psi(g_f) \in K(M), \\
+0 & \text{otherwise.}
+\end{cases}
+\]
+\item There exists a finite constant $M_a \ge 0$ such that $\sum_{\gamma \in \Gamma} |\phi_a(\gamma g)| \le M_a$ for all $g \in G_V(\mathbb A)$. Consequently, $\phi_a \in L^1(G_V(\mathbb A))$.
+\item For any bounded automorphic form $z$ on $V$ (of any archimedean type), $z \cdot \mathcal P\varphi \in L^1(\Gamma \backslash G_V(\mathbb A))$ and
+\[
+\int_{\Gamma \backslash G_V(\mathbb A)} z(g)\,\mathcal P\varphi(g)\,dg
+\;=\; \sum_{a \in \mathcal C \times \mathcal I} \varphi_a \int_{G_V(\mathbb A)} z(g)\,\phi_a(g)\,dg.
+\]
+If moreover $z$ is right $J$-invariant, then
+\[
+\int_{\Gamma \backslash G_V(\mathbb A)} z(g)\,\mathcal P\varphi(g)\,dg
+\;=\; \mathrm{vol}(J) \sum_{c \in \mathcal C} \int_{G_{V,\infty}} \beta_c(\alpha_\infty(x))
+\Bigl(\sum_{i \in \mathcal I} \varphi_{(c,i)}\,W_i(\alpha_\infty(x))\Bigr) z(x, x_c)\,dx.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By Lemma~\ref{lem:fits-identifications}(b)--(c), we have $\alpha_\infty((\alpha_{\mathrm{rat}}(\gamma)g)_\infty) = \gamma_\infty \alpha_\infty(g_\infty)$ and
+\[
+\psi((\alpha_{\mathrm{rat}}(\gamma)g)_f) \;=\; \iota_H(\eta)^{-1}\gamma_f\iota_H(\eta)\psi(g_f).
+\]
+ Applying $\psi$ to the condition $x_c^{-1}(\alpha_{\mathrm{rat}}(\gamma)g)_f \in J$ gives $h_c^{-1}\gamma_f\iota_H(\eta)\psi(g_f) \in K(M)$.
+
+(b) For $u \in U_c$, we have $h_c^{-1} u_f h_c \in K(M)$, so the level condition in~(a) is independent of $u$, and $W_i(u_\infty y) = W_i(y)$ since $\psi_U(u) = 1$. Since $\sum_{u \in U_c} \beta_c(u_\infty y) = 1$, summing~(a) over $u \in U_c$ yields the claim.
+
+(c) By~(U3) (Proposition~\ref{prop:amplitude-convergence}(b) with $T = G_S(F)$ and $s = 1$), there is a finite $M_a$ bounding $\sum_{\gamma \in \mathrm{terms}(c, 1, c)} \beta_c(\gamma_\infty^{-1} y)\prod_v \|W_v((\gamma_\infty^{-1} y)_v)\|$ uniformly in $y \in G_\infty$. Fix $g \in G_V(\mathbb A)$. If no $\delta \in G_S(F)$ satisfies $h_c^{-1}\delta_f\iota_H(\eta)\psi(g_f) \in K(M)$, then every term in $\sum_{\gamma \in \Gamma} |\phi_a(\gamma g)|$ vanishes. Otherwise fix one such $\delta$; then any surviving term $\delta' = \gamma^{-1}\delta$ satisfies $h_c^{-1}\gamma_f h_c \in K(M)$, i.e.\ $\gamma \in \mathrm{terms}(c, 1, c)$. Bounding $|W_i(y)| \le \prod_v \|W_v(y_v)\|$ and setting $y = \delta_\infty \alpha_\infty(g_\infty)$ gives $\sum_{\gamma \in \Gamma} |\phi_a(\gamma g)| \le M_a$. Since $\Gamma \backslash G_V(\mathbb A)$ has finite volume, integrating the uniform bound over $\Gamma \backslash G_V(\mathbb A)$ shows $\phi_a \in L^1(G_V(\mathbb A))$.
+
+(d) Since $z$ is bounded and measurable and $\phi_a \in L^1(G_V(\mathbb A))$, $z \phi_a \in L^1(G_V(\mathbb A))$. Because $z$ is left $\Gamma$-invariant, unfolding the $\Gamma$-sum gives $\int_{\Gamma \backslash G_V(\mathbb A)} z(g)\sum_\gamma \phi_a(\gamma g)\,dg = \int_{G_V(\mathbb A)} z(g)\phi_a(g)\,dg$, and summing over the finite set $\mathcal C \times \mathcal I$ proves the first identity. If $z$ is right $J$-invariant, then on the support $x_c J$ of $\phi_{(c,i)}(x, \cdot)$ we have $z(x, g_f) = z(x, x_c)$, so the finite-adelic integral factors out as $\int_{G_V(\mathbb A_f)} \mathbf 1_{x_c J}(g_f)\,dg_f = \mathrm{vol}(J)$, yielding the folding formula.
+\end{proof}
+
+\begin{lemma}[Automorphy and discrete-series type of the Poincar\'e series]\label{lem:poincare-form}
+For every $\varphi \in \ell^2(\mathcal C \times \mathcal I)$, $\mathcal P\varphi$ is an automorphic form on $V$ of discrete-series type $e_l$ and principal level $J$, depending $\C$-linearly on $\varphi$.
+\end{lemma}
+
+\begin{proof}
+It suffices by linearity to show that for each $a = (c, i) \in \mathcal C \times \mathcal I$, the series $\mathcal P_a(g) = \sum_{\gamma \in \Gamma} \phi_a(\gamma g)$ lies in the space of forms of type $e_l$ and level $J$. Clearly $\phi_a$ is measurable and right $J$-invariant (as $x_c^{-1} g_f k \in J \iff x_c^{-1} g_f \in J$ for $k \in J$). Group the sum over $\Gamma \cong G_S(F)$ into right cosets $q \in U_c \backslash G_S(F)$:
+\[
+\mathcal P_a(g) \;=\; \sum_{q \in U_c \backslash G_S(F)} F_q(g),
+\qquad
+F_q(g) \;=\; \sum_{u \in U_c} \phi_a(\alpha_{\mathrm{rat}}(u)\,\delta_q g),
+\]
+where $\delta_q \in \Gamma$ represents $q$. By Lemma~\ref{lem:cut-bessel-summation}(c), $\sum_q |F_q(g)| \le \sum_\gamma |\phi_a(\gamma g)| \le M_a$ uniformly in $g$. By Lemma~\ref{lem:cut-bessel-summation}(b), each $F_q(g)$ is either $0$ or $W_i(\alpha_\infty((\delta_q g)_\infty))$ depending only on the finite part of $\delta_q g$. At the infinite places, for any $x \in G_{V,\infty}$,
+\[
+\int_{G_{V,\infty}} e_l(z)\,W_i(\alpha_\infty(x z))\,dz
+\;=\; \prod_{v \in \Phi} \int_{G_{V,v}} e_{l_v}(z_v)\,W_{v, i_v}(\alpha_\infty(x)_v\,p z_v p^{-1})\,dz_v
+\;=\; W_i(\alpha_\infty(x)),
+\]
+because each local Bessel function $W_v$ is reproduced by right convolution with the discrete-series kernel $e_{l_v}$ (Definition~\ref{def:fits}(i), Paper~II~\cite{PaperII}). Hence right convolution with $e_l$ fixes every $F_q$. Because $e_l$ is an idempotent integrable kernel (Definition~\ref{def:fits}(iii)) and $\sum_q |F_q(g)| \le M_a$ is uniformly bounded, dominated convergence passes right convolution with $e_l$ through the sum over $q$, proving that $\mathcal P_a$ is continuous, bounded, left $\Gamma$-invariant, right $J$-invariant, and fixed by right convolution with $e_l$.
+\end{proof}
+
+\begin{theorem}[Unfolding of Petersson inner products]\label{thm:petersson-poincare}
+Assume $(V, Y, \eta)$ fits admissible filling data $S$. For all $a = (c, i)$, $a' = (c', i') \in \mathcal C \times \mathcal I$ and every $k \in K_{\mathrm{std}}$ with reduction $s \in \bar G$ modulo $\mathcal W$,
+\[
+\langle \rho(k)\mathcal P_{a'},\, \mathcal P_a \rangle
+\;=\; \mathrm{vol}(J) \cdot A_{G_S(F)}^{\mathrm{full}}(c, s, c')_{i, i'},
+\]
+where $\langle f_1, f_2 \rangle = \int_{\Gamma \backslash G_V(\mathbb A)} \overline{f_1(g)}\,f_2(g)\,dg$ is the Petersson inner product (conjugate-linear in the first argument) and $(\rho(k)f)(g) = f(g \cdot (1, k))$.
+\end{theorem}
+
+\begin{proof}
+Set $z = \rho(k)\mathcal P_{a'}$. Because $J$ is normal in $K_{\mathrm{std}}$, $z$ is right $J$-invariant, and hence $\bar z$ is a bounded automorphic form of conjugate type $\bar e_l$ and level $J$. Applying the folding formula of Lemma~\ref{lem:cut-bessel-summation}(d) to $\bar z$ and $\mathcal P_a$ gives
+\[
+\langle z, \mathcal P_a \rangle
+\;=\; \int_{\Gamma \backslash G_V(\mathbb A)} \overline{z(g)}\,\mathcal P_a(g)\,dg
+\;=\; \mathrm{vol}(J) \int_{G_{V,\infty}} \beta_c(\alpha_\infty(x))\,W_i(\alpha_\infty(x))\,\overline{z(x, x_c)}\,dx.
+\]
+We now evaluate $z(x, x_c) = \mathcal P_{a'}(x, x_c k) = \sum_{\gamma \in G_S(F)} \phi_{a'}(\alpha_{\mathrm{rat}}(\gamma^{-1})(x, x_c k))$, substituting $\gamma \mapsto \gamma^{-1}$. By Lemma~\ref{lem:fits-identifications}(c), $k' = \psi(k) \in K$ has reduction $s$ modulo $\mathcal W$, and $\iota_H(\eta)\psi(x_c) = h_c$. By Lemma~\ref{lem:cut-bessel-summation}(a), the term $\gamma^{-1}$ survives if and only if
+\[
+h_{c'}^{-1} \gamma_f^{-1} h_c k' \;\in\; K(M).
+\]
+Writing $h_{c'}^{-1}\gamma_f^{-1} h_c k' = (h_c^{-1}\gamma_f h_{c'})^{-1} k'$, this holds if and only if $h_c^{-1}\gamma_f h_{c'} \in k' K(M) \subseteq K$, i.e.\ if and only if $\gamma \in \mathrm{terms}(c, s, c')$. Hence
+\[
+z(x, x_c) \;=\; \sum_{\gamma \in \mathrm{terms}(c, s, c')} \beta_{c'}(\gamma_\infty^{-1}\alpha_\infty(x))\,W_{i'}(\gamma_\infty^{-1}\alpha_\infty(x)).
+\]
+Substituting this into the integral above and changing variables via the measure-preserving homeomorphism $y = \alpha_\infty(x)$ (Lemma~\ref{lem:fits-identifications}(b)) yields
+\[
+\langle z, \mathcal P_a \rangle
+\;=\; \mathrm{vol}(J) \int_{G_\infty} \sum_{\gamma \in \mathrm{terms}(c, s, c')} \beta_c(y)\,\beta_{c'}(\gamma_\infty^{-1} y)\,W_i(y)\,\overline{W_{i'}(\gamma_\infty^{-1} y)}\,dy.
+\]
+By~(U3) (Proposition~\ref{prop:amplitude-convergence}(b)), the sum of integrals of the norms of the summands is finite, so Fubini's theorem exchanges the integral and the sum over $\gamma \in \mathrm{terms}(c, s, c')$, giving $\mathrm{vol}(J) \cdot A_{G_S(F)}^{\mathrm{full}}(c, s, c')_{i, i'}$.
+\end{proof}
+
+\subsection{The Poincar\'e series as a Bessel period and proof of (B1)}\label{subsec:series-period}
+
+We now compare the Poincar\'e series $\mathcal P$ with the Bessel-period Poincar\'e map $\mathcal P_{g_0, t}$ of Paper~I~\cite{PaperI}. Let $\jmath \in E^\times$ be the pure imaginary generator ($\bar\jmath = -\jmath$) of the standard Weil data on $E$, and assume the character-matching condition
+\begin{equation}\label{eq:char-match}
+\jmath \cdot c_{\mathrm{gen}} \;=\; -(M\varpi)^{-1}.
+\end{equation}
+On $R(\mathbb A)$, let $\chi : R(\mathbb A) \to \C^\times$ be the adelic Bessel character defined by
+\[
+\chi(r) \;=\; \psi_{\mathrm{std}}\bigl(-(M\varpi)^{-1}\sigma(\alpha_{\mathbb A}(r))\bigr),
+\]
+where $\sigma$ is the sum of the simple-root entries and $\psi_{\mathrm{std}}$ is the standard additive character of $\mathbb A_E / E$. For a linear form $t : W_{kw} \to \C$ and an algebraic form $\varphi \in \mathcal A(H, K_{\mathrm{src}}, kw)$, recall from Paper~I~\cite{PaperI} the equivariant function $\mathcal W_{t, \varphi}(u a) = \psi_U(u)\,t(\check a_\infty^{-1}\varphi(a_f))$ on $R(\mathbb A) = U_Y(\mathbb A) \rtimes H(\mathbb A)$, where $\check a_\infty$ denotes the conjugate Weyl representation. Write $J' = R(\mathbb A_f) \cap J$, and for $c \in \mathcal C$ and $s \in R(F_\infty)$ write $(s, x_c) \in R(\mathbb A)$ (noting $x_c = \iota_{X,\mathrm{fin}}(h_c \eta^{-1}) \in R(\mathbb A_f)$).
+
+\begin{lemma}[Character matching, $J'$-invariance, and class decomposition of {$[R]$}]\label{lem:bessel-char-and-classes}
+Assume $(V, Y, \eta)$ fits admissible filling data $S$ and that~\eqref{eq:char-match} holds.
+\begin{enumerate}[label=(\alph*)]
+\item The character $\chi$ is multiplicative on $R(\mathbb A)$, trivial on $\iota_X(H(\mathbb A))$, and agrees with $\psi_U$ on $U_Y(\mathbb A)$. Consequently, $\mathcal W_{t, \varphi}(r) = \chi(r)\,t(\check a_\infty^{-1}\varphi(a_f))$ for $r \in R(\mathbb A)$ with Levi part $a = (a_\infty, a_f) \in H(\mathbb A)$.
+\item Every $k \in J'$ factors as $(1, k) = u\,\iota_X(1, a)$ with $u \in U_Y(\mathbb A)$, $a \in K_{\mathrm{src}}$, and $\chi(u) = 1$. Consequently, for any $\psi \in \mathcal A(H, K_{\mathrm{src}}, kw)$ and $t : W_{kw} \to \C$, the function $\mathcal W = \mathcal W_{t, \eta\psi}$ is right $J'$-invariant on $R(\mathbb A)$.
+\item Define the measurable weight $w_c(r) = \beta_c(\alpha_\infty(r_\infty))$ if $x_c^{-1} r_f \in J$ and $0$ otherwise ($r \in R(\mathbb A)$). Then $\sum_{c \in \mathcal C} w_c$ is a cutoff for the left action of $R(F)$ on $R(\mathbb A)$. Moreover, there exists a nonzero constant $\mathrm{vol}(J') \in \R^\times$ such that for every measurable function $F$ on $R(\mathbb A)$ that is left $R(F)$-invariant, right $J'$-invariant, and integrable on $[R] = R(F) \backslash R(\mathbb A)$, each $s \mapsto \beta_c(\alpha_\infty(s)) F(s, x_c)$ is integrable on $R(F_\infty)$ and
+\[
+\int_{[R]} F(r)\,dr \;=\; \mathrm{vol}(J') \sum_{c \in \mathcal C} \int_{R(F_\infty)} \beta_c(\alpha_\infty(s))\,F(s, x_c)\,ds.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Multiplicativity and triviality on $\iota_X(H(\mathbb A))$ follow from the additivity of the simple-root sum on $R_0(\mathbb A)$ and its vanishing on $H(\mathbb A)$. By Definition~\ref{def:fits}(ii), the shift matrix of the grading $Y$ equals $c_{\mathrm{gen}}$ times the Bessel character matrix, so for $u \in U_Y(\mathbb A)$ the trace equals $c_{\mathrm{gen}}(\sigma - \bar\sigma)$. Since $\bar\jmath = -\jmath$ and $\bar c_{\mathrm{gen}} = c_{\mathrm{gen}}$,
+\[
+\frac{\jmath}{2}\cdot c_{\mathrm{gen}}(\sigma - \bar\sigma)
+\;=\; \frac{1}{2}\bigl(\jmath c_{\mathrm{gen}}\sigma + \overline{\jmath c_{\mathrm{gen}}\sigma}\bigr).
+\]
+Since $\psi_{\mathrm{std}}(\tfrac12(z + \bar z)) = \psi_{\mathrm{std}}(z)$, condition~\eqref{eq:char-match} gives $\psi_U(u) = \psi_{\mathrm{std}}(-(M\varpi)^{-1}\sigma) = \chi(u)$.
+
+(b) Write $a \in H(\mathbb A_f)$ for the finite Levi part of $(1, k)$ and $u = (1, k\,\iota_{X,\mathrm{fin}}(a)^{-1}) \in U_Y(\mathbb A)$. Applying $\psi$ gives $\psi(u_f)\,\iota_H(a) \in K(M)$ with $\psi(u_f) \in U(\mathbb A_f)$ (since $\iota_H(\eta)^{-1}$ normalizes $U$), which forces the Levi factor $\iota_H(a) \in K(M)$, hence $a \in K_{\mathrm{src}}$ and $\psi(u_f) \in K(M)$. Therefore $\psi_U(\alpha_{\mathbb A}(u)_f) = 1$; since $u_\infty = 1$, $\chi(u) = 1$. Since $\eta$ is central, $a \in K_{\mathrm{src}}$ fixes $\eta\psi$, so part~(a) gives $\mathcal W(r \cdot (1, k)) = \mathcal W(r)$.
+
+(c) For any $r = n\,\iota_X(a) \in R(\mathbb A)$ with $n \in U_Y(\mathbb A)$ and $a \in H(\mathbb A)$, write $a_f \eta = \delta h_c k_1$ with $\delta \in H(F)$, $c \in \mathcal C$, and $k_1 \in K_{\mathrm{src}}$, and approximate $n_f$ modulo $K(M)$ by a rational unipotent $u \in U(F)$ (strong approximation in $U$). Setting $\gamma = \iota_X(\delta^{-1})\alpha_{\mathrm{rat}}(u^{-1}) \in R(F)$ places $(\gamma r)_f$ in $x_c J$. Next, if $r_f \in x_d J$ and $(\gamma r)_f \in x_c J$ for $\gamma \in R(F)$, then writing $\gamma = \alpha_{\mathrm{rat}}(\sigma)$ gives $\sigma \in R_0(F)$ with $h_c^{-1}\sigma h_d \in K(M)$, which forces $c = d$ and $\sigma \in U_d$. Hence on every $R(F)$-orbit, only one class $d$ and the elements of $U_d$ contribute to $\sum_{\gamma \in R(F)} \sum_{c \in \mathcal C} w_c(\gamma r)$, reducing it to $\sum_{u \in U_d} \beta_d(u_\infty \alpha_\infty(r_\infty)) = 1$. Using $\sum_c w_c$ to compute $\int_{[R]} F$, each summand $w_c F$ is supported on $R(F_\infty) \times x_c J'$, where $F$ is independent of the $J'$-variable, so integrating out $J'$ produces $\mathrm{vol}(J') \neq 0$ times the stated sum over $c \in \mathcal C$.
+\end{proof}
+
+\begin{lemma}[Integral formula for $W$ and moving the $U_c$-quotient]\label{lem:integral-formula-swap}
+Assume $(V, Y, \eta)$ fits admissible filling data $S$ and that~\eqref{eq:char-match} holds.
+\begin{enumerate}[label=(\alph*)]
+\item There exist $g_0 \in G_{V,\infty}$ and a linear form $t : W_{kw} \to \C$ such that for every $\psi \in \mathcal A(H, K_{\mathrm{src}}, kw)$, every $c \in \mathcal C$, and every $x \in G_{V,\infty}$,
+\[
+\sum_{i \in \mathcal I} \Theta(\psi(h_c))_i\,W_i(\alpha_\infty(x))
+\;=\; \int_{R(F_\infty)} \overline{e_l(g_0^{-1} s^{-1} x)}\,\mathcal W_{t, \eta\psi}(s, x_c)\,ds.
+\]
+\item Let $e$ be a continuous integrable kernel on $G_{V,\infty}$, $y$ a form on $V$ of type $e$ and level $J$, $c \in \mathcal C$, and $W_0 : R(F_\infty) \to \C$ measurable, left $U_c$-invariant, and integrable against $\beta_c \circ \alpha_\infty$. Then
+\begin{multline*}
+\int_{G_{V,\infty}} \beta_c(\alpha_\infty(x)) \Bigl(\int_{R(F_\infty)} e(g_0^{-1} s^{-1} x)\,W_0(s)\,ds\Bigr) y(x, x_c)\,dx \\
+\;=\; \int_{R(F_\infty)} \beta_c(\alpha_\infty(s))\,W_0(s)\,y(s g_0, x_c)\,ds.
+\end{multline*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By~(U2) (Theorem~\ref{thm:bessel-integral} of Section~\ref{sec:unfolding-inputs}, built on the local Bessel formula of Paper~II~\cite{PaperII}), there exist $g_0 \in G_{V,\infty}$ and $t$ expressing $\Theta(\psi(h_c)) \cdot W(\alpha_\infty(x))$ as an integral over $R(F_\infty)$ with variable $s^{-1}$. Inverting $s \mapsto s^{-1}$ (which preserves Haar measure since $R(F_\infty)$ is unimodular) and using Lemma~\ref{lem:bessel-char-and-classes}(a) to identify $\chi(s^{-1}, 1)^{-1} = \chi(s, 1)$ and $\mathcal W_{t, \eta\psi}(s, x_c) = \chi(s, 1)\,t(\check a_\infty^{-1}\psi(h_c))$ yields the stated formula.
+
+(b) Put $F(s, x) = W_0(s)\,e(g_0^{-1} s^{-1} x)\,y(x, x_c)$ on $R(F_\infty) \times G_{V,\infty}$. For any $u \in U_c$, we have $\alpha_{\mathrm{rat}}(u)(x, x_c) = (u_\infty x, x_c)(1, k)$ with $k = x_c^{-1} u_f x_c \in J'$, so $y(u_\infty x, x_c) = y(x, x_c)$ by left $\Gamma$-invariance and right $J$-invariance of $y$. Combined with left $U_c$-invariance of $W_0$, $F$ is diagonally $U_c$-invariant: $F(u_\infty s, u_\infty x) = F(s, x)$. Since $y$ is bounded, $e \in L^1(G_{V,\infty})$, and $(\beta_c \circ \alpha_\infty) W_0 \in L^1(R(F_\infty))$, the function $\beta_c(\alpha_\infty(s)) F(s, x)$ is integrable on $R(F_\infty) \times G_{V,\infty}$. Moving the $U_c$-cutoff $\beta_c \circ \alpha_\infty$ from the $x$-variable to the $s$-variable (both have $U_c$-orbit sum $1$ and $F$ is $U_c$-invariant) exchanges the integrals, and the inner $x$-integral $\int_{G_{V,\infty}} e(g_0^{-1} s^{-1} x)\,y(x, x_c)\,dx = \int_{G_{V,\infty}} e(z)\,y(s g_0 z, x_c)\,dz$ reproduces $y(s g_0, x_c)$ because $y$ has type $e$.
+\end{proof}
+
+\begin{theorem}[Poincar\'e series and the Bessel-period map]\label{thm:series-period}\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Assume $(V, Y, \eta)$ fits admissible filling data $S$ and~\eqref{eq:char-match} holds. Then there exist $g_0 \in G_{V,\infty}$ and a linear form $t : W_{kw} \to \C$ such that for every source form $\psi$ in $\mathcal A(H, K_{\mathrm{src}}, kw)$ and every form $y$ on $V$ of conjugate type $\bar e_l$ and level $J$,
+\[
+\int_{\Gamma \backslash G_V(\mathbb A)} y(g)\,\mathcal P(\Phi_{\mathrm{src}}(\psi))(g)\,dg
+\;=\; \int_{[R]} \mathcal W_{t, \eta\psi}(r)\,y(r \cdot (g_0, 1))\,dr.
+\]
+\item For the admissible data $D$ of Theorem~B (with graded space $Y_0$, central scaling element $\eta_0 = u_0^{-1} I_\kappa$, and source-form coordinate isomorphism $\Phi_D(\varphi) = \Phi_{\mathrm{src}}(\eta_0^{-1}\varphi)$), there exist $g_0 \in G_{Y_0, \infty}$ and a linear form $t$ such that the Bessel-period Poincar\'e map $\mathcal P_{g_0, t}$ of Paper~I~\cite{PaperI} satisfies
+\[
+\mathcal P_{g_0, t} \;=\; \mathcal P \circ \Phi_D.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Choose $g_0$ and $t_0$ from Lemma~\ref{lem:integral-formula-swap}(a) and $\mathrm{vol}(J') \neq 0$ from Lemma~\ref{lem:bessel-char-and-classes}(c), and set $t = (\mathrm{vol}(J)/\mathrm{vol}(J'))\,t_0$. Let $\mathcal W = \mathcal W_{t_0, \eta\psi}$. By Lemma~\ref{lem:bessel-char-and-classes}(b), $\mathcal W$ is continuous, left $R(F)$-invariant, and right $J'$-invariant; since $[R]$ is compact, $\mathcal W \in L^1([R])$, so Lemma~\ref{lem:bessel-char-and-classes}(c) shows that each $s \mapsto \beta_c(\alpha_\infty(s))\mathcal W(s, x_c)$ is integrable on $R(F_\infty)$. Moreover, for $u \in U_c$, $\alpha_{\mathrm{rat}}(u)(s, x_c) = (u_\infty s, x_c)(1, k)$ with $k \in J'$, so $\mathcal W(u_\infty s, x_c) = \mathcal W(s, x_c)$. Likewise $F(r) = \mathcal W(r)\,y(r \cdot (g_0, 1))$ is left $R(F)$-invariant, right $J'$-invariant, and integrable on $[R]$. Applying Lemma~\ref{lem:cut-bessel-summation}(d) (folding), Lemma~\ref{lem:integral-formula-swap}(a) (integral formula), Lemma~\ref{lem:integral-formula-swap}(b) (moving the $U_c$-quotient with $e = \bar e_l$), and Lemma~\ref{lem:bessel-char-and-classes}(c) (reassembling $[R]$) in sequence gives
+\begin{align*}
+\int_{\Gamma \backslash G_V(\mathbb A)} y\,\mathcal P(\Phi_{\mathrm{src}}(\psi))
+&\;=\; \mathrm{vol}(J) \sum_{c \in \mathcal C} \int_{G_{V,\infty}} \beta_c(\alpha_\infty(x)) \\
+&\qquad \times \Bigl(\int_{R(F_\infty)} \overline{e_l(g_0^{-1} s^{-1} x)}\,\mathcal W(s, x_c)\,ds\Bigr) y(x, x_c)\,dx \\
+&\;=\; \mathrm{vol}(J) \sum_{c \in \mathcal C} \int_{R(F_\infty)} \beta_c(\alpha_\infty(s))\,\mathcal W(s, x_c)\,y(s g_0, x_c)\,ds \\
+&\;=\; \frac{\mathrm{vol}(J)}{\mathrm{vol}(J')} \int_{[R]} \mathcal W(r)\,y(r \cdot (g_0, 1))\,dr
+\;=\; \int_{[R]} \mathcal W_{t, \eta\psi}(r)\,y(r \cdot (g_0, 1))\,dr.
+\end{align*}
+
+(b) For the admissible data $D$, the grading $Y_0$ fits $S = D_{\mathrm{fill}}$ by~(U1) with central element $\eta_0$, and the grading constant satisfies $\jmath \cdot c_{\mathrm{gen}} = -(M\varpi)^{-1}$ by construction. Let $g_0$ and $t$ be given by part~(a). For any source form $\varphi$ and any form $f$ on $Y_0$ of type $e_l$ and level $J$, set $\psi = \eta_0^{-1}\varphi$ (so $\eta_0\psi = \varphi$) and $y = \bar f$ (which has conjugate type $\bar e_l$ and level $J$). By the Riesz-representation definition of $\mathcal P_{g_0, t}$ (Paper~I~\cite{PaperI}) and part~(a),
+\begin{align*}
+\langle f,\, \mathcal P_{g_0, t}\varphi \rangle
+&\;=\; \int_{[R]} \mathcal W_{t, \varphi}(r)\,\overline{f(r \cdot (g_0, 1))}\,dr \\
+&\;=\; \int_{\Gamma \backslash G_{Y_0}(\mathbb A)} \overline{f(g)}\,\mathcal P(\Phi_D(\varphi))(g)\,dg
+\;=\; \langle f,\, \mathcal P(\Phi_D(\varphi)) \rangle.
+\end{align*}
+Since this holds for every $f$ in the finite-dimensional Hilbert space of forms of type $e_l$ and level $J$, we conclude that $\mathcal P_{g_0, t} = \mathcal P \circ \Phi_D$.
+\end{proof}
+
+\begin{proof}[Proof of (B1)]
+Fix the choice of $(g_0, t)$ from Theorem~\ref{thm:series-period}(b) and define the scaled Poincar\'e operator $P = c_{\mathrm{sc}}\,\mathcal P_{g_0, t} \circ \Phi_D^{-1} = c_{\mathrm{sc}}\,\mathcal P$ on $\ell^2(\mathcal C \times \mathcal I)$, where $c_{\mathrm{sc}} = (\mathrm{vol}(J)\,\nu)^{-1/2} > 0$, so that $c_{\mathrm{sc}}^2\,\mathrm{vol}(J) = \nu^{-1}$. For any $s \in \bar G$, lift $s$ to $k \in K_{\mathrm{std}}$ (which exists by surjectivity of reduction on $K_{\mathrm{std}}$). By Theorem~\ref{thm:petersson-poincare}, for all $a = (c, i)$ and $a' = (c', i')$ in $\mathcal C \times \mathcal I$,
+\begin{align*}
+(P^* \rho(s) P)_{a, a'} &\;=\; \langle P e_a,\, \rho(k) P e_{a'} \rangle \;=\; c_{\mathrm{sc}}^2 \overline{\langle \rho(k)\mathcal P_{a'},\, \mathcal P_a \rangle} \\
+&\;=\; c_{\mathrm{sc}}^2\,\mathrm{vol}(J)\,\overline{A_{G_S(F)}^{\mathrm{full}}(c, s, c')_{i, i'}} \;=\; \nu^{-1}\,\overline{A_{G_S(F)}^{\mathrm{full}}(c, s, c')_{i, i'}}.
+\end{align*}
+Thus the $(c, c')$-block of $P_s = P^*\rho(s)P$ is $\nu^{-1}\overline{A(c, s, c')}$, which is precisely~(B1) of Section~\ref{sec:spanning}.
+\end{proof}

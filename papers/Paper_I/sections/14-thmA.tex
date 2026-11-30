@@ -1,0 +1,61 @@
+\section{Statement and proof of Theorem A}\label{sec:thmA}
+
+We now state Theorem~A in complete, self-contained form and assemble its proof from the three main inputs established in Sections~\ref{sec:seesaw} and~\ref{sec:size}: the seesaw identity (Proposition~\ref{prop:seesaw}), short source forms (Proposition~\ref{prop:size}), and good-part bounds (Proposition~\ref{prop:goodproj}).
+
+Recall that for $F\in\mathcal F(Y_m)$, $\|F\|_\sigma^2=\sum_c \mathcal N_W(\sigma(F(c)))$ is the global squared Weyl norm over the finite double-coset classes $c$ of $U(Y_m)$ at the standard level. We say that a finite family $(y_i)_{i=1}^n$ in $\mathcal T$ has \emph{logarithmic index} at most $B$ in the target lattice of $\mathcal T$ if there exist non-negative integers $(e_l)_l$ (zero for all but finitely many primes $l$) with $\sum_l e_l\log l\le B$ such that, for every prime $l$ and every embedding $\iota\mid l$, there is an $n\times n$ matrix $M$ over $\mathcal O_\iota$ with $\det M\mid l^{e_l}$ whose rows $\sum_{j=1}^n M_{ij}y_j$ are $\iota$-integral in the target lattice (note that block-diagonal concatenation immediately yields subadditivity under finite partitions of the family).
+
+\begin{theoremA}[Shortness and integrality of normalised Poincar\'e images]\label{thm:A}
+Let $P=(q_0,d)$ be parameters (Definition~\ref{def:params}) and let $D$ be admissible data for $P$ (Definition~\ref{def:data}), with scales $x,x_1,b$, $L=\log b$, $a=xb$, $f=\#\Phi$, lift count $m$, source rank $k$, finite group $\bar G$, ramified source forms $\mathcal S$ with integral lattice $\mathcal S^{\rm int}$, target space $\mathcal T$ with target lattice (Section~\ref{subsec:forms}), normalised Poincar\'e maps $\mathfrak p_g:\mathcal S\to\mathcal T$ ($g\in\bar G$), and trivial-twist chain of $m$ theta lifts $\Theta_1:\mathcal T\to\mathcal F(Y_m)$. Let $\main$ and $\rem$ be the main amount and total remainder of Definition~\ref{def:amounts}. Then:
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Archimedean upper bound / spanning by short forms)} The complex vector space $\mathcal S$ is spanned by the subset of integral ramified source forms $\phi\in\mathcal S^{\rm int}$ satisfying
+\[
+\|\Theta_1(\mathfrak p_g\phi)\|_\sigma^2\;\le\;\exp\bigl(\main-m\,\rem+faL^4\bigr)
+\]
+for every $g\in\bar G$ and every field automorphism $\sigma\in\mathrm{Aut}(\C)$.
+\item \emph{(Logarithmic index in the target lattice)} For every finite subset $t\subset\bar G$ and every finite family $(y_i)_{i=1}^n$ in $\mathcal T$ such that each $y_i$ lies in $\mathfrak p_g(\mathcal S^{\rm int})$ for some $g\in t$, the logarithmic index of $(y_i)_{i=1}^n$ in the target lattice of $\mathcal T$ is at most
+\[
+\#t\cdot\dim_\C\mathcal S\cdot 2faL^3.
+\]
+\end{enumerate}
+All constants in (a) and (b) are absolute once $D$ satisfies Definition~\ref{def:data} (in particular $\log\log b\ge 10^{12}C_P$).
+\end{theoremA}
+
+
+\begin{lemma}\label{lem:cB}
+Let $g_l=\lfloor\mathrm{gain}_l-\mathrm{err}_l\rfloor$ and $c_B=\prod_{l}l^{-g_l}$ over the non-split primes $l<x_1$ and $l=N$. Then
+$\|c_B\|_l=l^{g_l}$ for every prime $l$, and $\log c_B\le-\sum_{l\ \text{non-split},\,l<x_1}\mathrm{gain}_l\log l+faL^3+b$.
+\end{lemma}
+\begin{proof}
+The first claim is the definition. For the second, $-\lfloor t\rfloor\le-t+1$, so
+$\log c_B\le\sum_l(-\mathrm{gain}_l+\mathrm{err}_l+1)\log l$; $\sum\mathrm{err}_l\log l\le faL^3$ (Theorem~\ref{thm:comp-div}), $\mathrm{gain}_N\ge0$, and
+$\sum_{l<x_1}\log l+\log N\le2x_1+30mL\le b$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem A(a)]
+Let $\phi$ be short (Proposition~\ref{prop:size}); these span. Fix $g$, $\sigma$, and let $z=c_{\rm ss}^{-1}\mathcal P\phi$. By
+Proposition~\ref{prop:seesaw} with $\vartheta=1$, $\Theta_1z=B_{1,\Psi}\phi$, so its values have squared norm $\le e^{\beta+faL^3}$ with
+$\beta=\main-m\,\rem+2\sum\mathrm{gain}_l\log l+faL^3$. By Proposition~\ref{prop:goodproj},
+$\|\Theta_1(\#\bar G e_0gz)\|^2_\sigma\le e^{x^{99}+\beta+faL^3}$. Now $\mathfrak p_g\phi=c_B\cdot\#\bar Ge_0gz$ with $c_B\in\Q_{>0}$, so
+$\|\Theta_1\mathfrak p_g\phi\|_\sigma^2=e^{2\log c_B}\|\Theta_1(\#\bar Ge_0gz)\|_\sigma^2$, and by Lemma~\ref{lem:cB} the gains cancel:
+\[
+\log\|\Theta_1\mathfrak p_g\phi\|_\sigma^2\le\main-m\,\rem+x^{99}+4faL^3+2b\le\main-m\,\rem+faL^4,
+\]
+since $x^{99}+4faL^3+2b\le faL^4$ (as $f\ge x^{11}$, $a=xb$, $L$ large).
+\end{proof}
+
+\begin{lemma}\label{lem:np-integral}
+Let $\iota\mid l$, and suppose $B_{\vartheta,\Psi}\phi$ has valuation $\ge\mathrm{gain}_l-\mathrm{err}_l$ at $\iota$ for all twists $\vartheta$ of level prime to $l$ and
+all chain data. Then $\mathfrak p_g\phi$ is integral at $\iota$ in the target lattice.
+\end{lemma}
+\begin{proof}
+As $g_l\le\mathrm{gain}_l-\mathrm{err}_l$, $B_\vartheta\phi$ is $l^{g_l}$ times an integral form, and $v_\iota(c_B)=-g_l$; so
+$c_B\Theta_\vartheta z=c_BB_\vartheta\phi$ is integral (Proposition~\ref{prop:seesaw}). By Proposition~\ref{prop:goodproj}, so is
+$\Theta_\vartheta(c_B\#\bar Ge_0gz)=\Theta_\vartheta\mathfrak p_g\phi$, for every $m$-fold twist of level prime to $l$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem A(b)]
+First fix one $g$. For $\iota\mid l$, Theorem~\ref{thm:comp-div} gives a module $S_l$ of
+colength dividing $l^{j}$ with $j\le\mathrm{err}_l\dim\mathcal S_{\rm all}$ in the integral ramified source forms, on which the hypothesis of
+Lemma~\ref{lem:np-integral} holds; so $\mathfrak p_g$ maps $S_l$ into the integral vectors, and $\mathfrak p_g(\mathcal S^{\rm int})$ has colength dividing $l^j$ in
+the sense of $l$-adic colength (Section~\ref{sec:elemdiv}). Since $\dim\mathcal S_{\rm all}\le2\dim\mathcal S$ (the ramified part $\mathcal S$ satisfies $\dim\mathcal S\ge(1-f/(N-1))\dim\mathcal S_{\rm all}\ge\frac12\dim\mathcal S_{\rm all}$, as each $1-T_w$ has kernel of dimension at most $\frac{1}{N-1}\dim\mathcal S_{\rm all}$), summing the $l$-adic logarithmic colengths $j\log l\le 2\dim\mathcal S\cdot\mathrm{err}_l\log l$ over all primes $l$ and applying $\sum_l\mathrm{err}_l\log l\le faL^3$ (Theorem~\ref{thm:comp-div}) bounds the logarithmic index of any finite family in $\mathfrak p_g(\mathcal S^{\rm int})$ by $\dim\mathcal S\cdot 2faL^3$. Finally, for a family spread over the translates $g\in t$, partitioning the family by $g\in t$ and using subadditivity of logarithmic index under finite unions of submodules yields the bound $\#t\cdot\dim\mathcal S\cdot 2faL^3$.
+\end{proof}

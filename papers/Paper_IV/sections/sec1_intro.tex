@@ -1,0 +1,103 @@
+\section{Introduction and statement of the main theorem}\label{sec:intro}
+
+This paper is the fourth part of the five-paper monograph series establishing the Generalized Riemann Hypothesis for Dirichlet $L$-functions via the Alp\"oge--Claude method (cf.\ \cite{Alpoge,GRHLean}). Its logical dependence is strictly acyclic: it builds solely on the admissible data, scale ledger, algebraic modular forms, theta lifts, and grid objects constructed in Paper~I~\cite{PaperI}, together with standard results from the published literature on automorphic Galois representations, class field theory, Iwasawa theory, and $p$-adic Hodge theory.
+
+The overarching goal of this paper is to prove the existence of a \emph{regular family of $m$-fold twists} for every admissible datum $D$ of Paper~I~\cite{PaperI}. Informally, for each rational prime $\ell$ and each field isomorphism $\iota\colon \C \xrightarrow{\sim} \overline{\Q}_\ell$, we must construct an anticyclotomic $m$-fold twist $\tau$ of modulus prime to $\ell$ whose first $m$ powers $\vartheta = \tau^j$ ($1 \le j \le m$) simultaneously satisfy two global arithmetic smallness properties:
+\begin{enumerate}
+\item[(i)] the inverse ratios of partial $L$-values attached to all ramified critical pairs have uniformly bounded $\iota$-adic height at most $x_1$;
+\item[(ii)] the $\ell$-adic denominators of the orthogonal projections onto the spaces of good theta lifts (for every descent step $1 \le j \le m$) and onto the one-dimensional lift lines of all main pairs are cleared by operators whose logarithmic determinant bounds sum, over all primes $\ell$, to at most the global denominator budget $f a L^3/(mk)$ afforded by the height inequalities of Paper~I~\cite{PaperI}.
+\end{enumerate}
+
+\subsection{Admissible data and notation recalled from Paper~I}\label{intro:subsec-notation}
+
+We recall briefly the fixed parameters and objects attached to an admissible datum $D$ from Paper~I~\cite{PaperI}, maintaining exact compatibility of constants and scales.
+
+\begin{notation}[Parameters, fields, and scales]\label{intro:not-scales}
+Let $P$ be a tuple of base parameters and $D$ an admissible datum for $P$ in the sense of Paper~I~\cite{PaperI}. Attached to $D$ are:
+\begin{itemize}
+\item A CM number field $E = K(\zeta_{q_1}) \subset \overline{\Q}$ containing a primitive $5040$-th root of unity, with quadratic imaginary subfield $K = \Q(\sqrt{-d})$, cyclotomic conductor $N_{\mathrm{cyc}} = q_1 d$, and a chosen CM type $\Phi$ of cardinality $f = [E:\Q]/2$. For any complex embedding $\sigma\colon E \hookrightarrow \C$, we set $\operatorname{sgn}_{\Phi}(\sigma) = 1$ if $\sigma \in \Phi$ and $\operatorname{sgn}_{\Phi}(\sigma) = -1$ otherwise.
+\item Primary integer scales: the prime-sum length $x$, the secondary scale $x_1$, the lift count $m \le 2\sqrt{x}$, the rank parameters $r$, $k = r + 1 - m \ge x^5/2$, and $t = 5r$, the half-gap $h_2 = r^8$, the gap $\Delta = 2h_2$, the degree $f \ge x^{11}$, the large weight $b = \exp(L) \ge x_1^{10^6}$ (where $L = \log b$ satisfies $\log\log b \ge 10^{12} C_P$), the auxiliary weight $a = xb$, the off-weight $w_{\mathrm{off}}$ at non-$b$-places, and the denominator budget
+\[
+\mathcal{B}(D) \;=\; \frac{f a L^3}{mk}.
+\]
+\item Two distinct split level primes $p_0, p_1$ with product $M = p_0 p_1$, together with a finite set of chosen finite places of $E$ lying above $M$ and an auxiliary level prime $N$. For any prime $\ell$, the set of \emph{bad places} $\Sigma_{\mathrm{bad}}(\ell)$ consists of all finite places of $E$ dividing $\ell p_0 p_1 N$.
+\item A sparse subset $\Phi_b \subset \Phi$ of infinite places (the \emph{$b$-places}), where the lift weight $w_j(v)$ at step $1 \le j \le m$ is anchored at $b + j\Delta + h_2$, whereas at $v \in \Phi \setminus \Phi_b$ it is anchored at $w_{\mathrm{off}} + j\Delta + h_2$.
+\item Hermitian spaces $W_j$ ($1 \le j \le m$, with $W_m$ definite) of rank $r$ over $E$, equipped with algebraic modular forms of principal level at the chosen places, a central idempotent $e_0$ cutting out the space of \emph{good forms} on $W_j$, and for each twist $\vartheta$ and $1 \le j \le m$ a theta-lift map $u_j(\vartheta)$ from good forms on $W_j$ into algebraic modular forms on a definite hermitian space $V_j$ of rank $n = r + t$ with descent pair $O_j(\vartheta)$.
+\item The group-order constant
+\[
+n_{\mathrm{Aut}} \;=\; \prod_{w} \bigl|\mathrm{GL}_{rt}(\mathbb{F}_{q_w})\bigr|,
+\]
+taken over the residue fields $\mathbb{F}_{q_w}$ of the chosen places $w$, and the class number $h_1 = |\mathrm{Cl}_{U(1)}(J_M)|$ of the definite unitary group $U(1)$ at the chosen compact open level $J_M$.
+\end{itemize}
+\end{notation}
+
+\begin{definition}[Twists, $m$-fold twists, and clearing operators]\label{intro:def-regular}
+Let $D$ be an admissible datum.
+\begin{enumerate}
+\item[(a)] A \emph{twist} $\vartheta$ for $D$ is an anticyclotomic algebraic Hecke character of $E^\times \backslash \mathbb{A}_E^\times$ of finite tame conductor supported on a finite set $Q(\vartheta)$ of finite places of $E$. An \emph{$m$-fold twist} $\tau$ is a twist whose tame part $\psi$ satisfies $\psi_w^j \neq 1$ for every $w \in Q(\tau)$ and every $1 \le j \le m$; we write $\tau^j$ for its $j$-th power and $\mathrm{Nm}\,Q(\tau) = \prod_{w \in Q(\tau)} q_w$ for the norm product of its modulus.
+\item[(b)] A \emph{critical pair} $p = (\nu, z)$ for $D$ consists of an integer $1 \le z \le t$ and an algebraic Hecke character $\nu$ of $U(1)(\mathbb{A}_E)$ of weight $-c$ satisfying $z \le c_\tau \le 4b$ for every $\tau \in \Phi$, whose tame part is supported on the set $\mathcal{S}_{\mathrm{ch}}$ of chosen places dividing $M = p_0 p_1$. For a critical pair $p = (\nu, z)$, a twist $\vartheta$, and a sign $s \in \{\pm 1\}$, the \emph{partial $L$-value ratio} is
+\[
+\mathrm{ratio}_p(\vartheta, s) \;=\; \frac{\bigl|L^{\mathcal{S}_{\mathrm{ch}} \cup Q(\vartheta)}(z, (\nu \vartheta^s)^{-1})\bigr|}{\bigl|L^{\mathcal{S}_{\mathrm{ch}}}(z, \nu^{-1})\bigr|},
+\]
+where $\mathcal{S}_{\mathrm{ch}}$ is the set of chosen places dividing $M = p_0 p_1$ and the superscript indicates omission of the Euler factors at the listed places and their complex conjugates.
+The pair $p$ is \emph{ramified} if the tame part of $\nu$ is nontrivial at every chosen place in $\mathcal{S}_{\mathrm{ch}}$; it is a \emph{main pair} for $1 \le j \le m$ if in addition $m < z \le r$, its tame part equals the $j$-th power of the fixed local character family $\chi_M$, and its weight $-c$ satisfies $w_j(v) + r - t \le c(v) \le w_j(v)$ at every $v \in \Phi$ (note that $r < t = 5r$ and $w_j(v) \le b + m\Delta + h_2 \le 4b$, so every main pair is a ramified critical pair).
+\item[(c)] Fix a prime $\ell$, a fixed algebraic closure $\overline{\Q}_\ell$ of $\Q_\ell$, and a field isomorphism $\iota\colon \C \xrightarrow{\sim} \overline{\Q}_\ell$ (which exists since both fields are algebraically closed of characteristic $0$ and transcendence degree $2^{\aleph_0}$ over $\Q$), a descent pair $O$ of source rank $r_0 \in \{1, r\}$, an idempotent $e$, a subspace $Z$ of algebraic forms on the target space of $O$, and a real number $\beta \ge 0$. We say that the orthogonal projection $\mathrm{pr}_Z$ has \emph{denominator bounded by $\beta$ at $\iota$} if there exists a $\C$-linear operator $\Lambda \in \mathrm{End}_\C(Z)$ such that:
+\begin{enumerate}
+\item[(i)] $\bigl|\iota(\det \Lambda)\bigr|_\ell \ge \exp\!\bigl(-(\dim_\C Z)\cdot r_0 \cdot \beta\bigr)$;
+\item[(ii)] for every $\iota$-integral algebraic form $y$ orthogonal to the false lifts associated with $e$, the image $\Lambda(\mathrm{pr}_Z y)$ is $\iota$-integral.
+\end{enumerate}
+\item[(d)] A twist $\vartheta$ has \emph{denominators bounded by $\beta$ at $(\ell, \iota, j)$} if the orthogonal projection onto $\mathrm{range}\,u_j(\vartheta)$ has denominator bounded by $\beta$ at $\iota$ (with $r_0 = r$ and $e = e_0$), and for every main pair $p$ for $j$ (with one-dimensional trivial-lift line $Z_p$), the inner product $\langle y, \mathrm{pr}_{Z_p}(y')\rangle$ of any test form $y$ integral at all places above $\ell$ and any $\iota$-integral test form $y'$ orthogonal to false lifts is bounded in $\iota$-adic norm by $\exp(\beta)$.
+\item[(e)] A family $\kappa = (\ell, \iota) \mapsto \tau_\kappa$ of $m$-fold twists, indexed by all pairs $\kappa = (\ell, \iota)$ consisting of a rational prime $\ell$ and a field isomorphism $\iota\colon \C \xrightarrow{\sim} \overline{\Q}_\ell$ onto a fixed algebraic closure $\overline{\Q}_\ell$ of $\Q_\ell$, is a \emph{regular family} for $D$ if:
+\begin{enumerate}
+\item[(i)] for every $\kappa = (\ell, \iota)$, the prime $\ell$ is coprime to $\mathrm{Nm}\,Q(\tau_\kappa)$;
+\item[(ii)] for every $1 \le j \le m$, every ramified critical pair $p$, and every sign $s \in \{\pm 1\}$, the family $\kappa \mapsto \mathrm{ratio}_p(\tau_\kappa^j, s)^{-1}$ has logarithmic height at most $x_1$ (with archimedean multiplier $1$);
+\item[(iii)] for every $1 \le j \le m$, there exists a function $\gamma\colon \{\text{primes}\} \to \R_{\ge 0}$ such that
+\[
+\sum_{\ell \in T} \gamma(\ell) \;\le\; \mathcal{B}(D) \;=\; \frac{f a L^3}{mk}
+\]
+for every finite set $T$ of primes, and such that for every $\kappa = (\ell, \iota)$, the twist $\tau_\kappa^j$ has denominators bounded by $\gamma(\ell)$ at $(\ell, \iota, j)$.
+\end{enumerate}
+\end{enumerate}
+\end{definition}
+
+\subsection{Statement of the main theorem}\label{intro:subsec-main-thm}
+
+The principal result of Paper~IV is the following standalone theorem, which establishes the existence of a regular family of $m$-fold twists for every admissible datum.
+
+\begin{theorem}[Existence of regular families of $m$-fold twists]\label{thm:main-regular}
+Let $D$ be any admissible datum in the sense of Paper~I~\cite{PaperI}. For each prime $\ell$, set
+\[
+e_\ell \;=\; (4f + 3)\,r\,v_\ell(n_{\mathrm{Aut}}) + 2^{-\ell},
+\]
+\[
+\lambda_\ell \;=\; v_\ell\!\left((2b)!\left(\prod_{b - 30 h_2^3 < n \le b + 30 h_2^3} n\right)^{h_2^3}\right),
+\qquad
+\delta_\ell \;=\; 10^6 \frac{m}{k}\bigl(b\,v_\ell(M) + \lambda_\ell\bigr),
+\]
+and $\mathrm{ldb}_\ell = 4f\,\delta_\ell$. Then there exists a family $\kappa = (\ell, \iota) \mapsto \tau_\kappa$ of $m$-fold twists for $D$ that is regular in the sense of Definition~\ref{intro:def-regular}(e). More precisely, for every pair $\kappa = (\ell, \iota)$:
+\begin{enumerate}
+\item[(1)] $\gcd(\ell, \mathrm{Nm}\,Q(\tau_\kappa)) = 1$;
+\item[(2)] for every $1 \le j \le m$, every ramified critical pair $p$, and every sign $s \in \{\pm 1\}$,
+\[
+\bigl|\iota\bigl(\mathrm{ratio}_p(\tau_\kappa^j, s)^{-1}\bigr)\bigr|_\ell \;\le\; \exp(e_\ell \log \ell),
+\]
+with $\sum_{\ell \in T} e_\ell \log \ell \le x^{999} \le x_1$ for every finite set $T$ of primes;
+\item[(3)] for every $1 \le j \le m$, the twist $\tau_\kappa^j$ has denominators bounded by $\gamma(\ell) = \bigl(\mathrm{cb}_\ell + v_\ell(h_1)\bigr)\log \ell$ at $(\ell, \iota, j)$, where $\mathrm{cb}_\ell = \mathrm{ldb}_\ell + (1 + 2t)e_\ell + \mathrm{err}_\ell + v_\ell(n_{\mathrm{Aut}})$ is the explicit clearing bound of Section~\ref{sec:ribet} and
+\[
+\sum_{\ell \in T} \gamma(\ell) \;\le\; \frac{f a L^3}{mk}
+\]
+for every finite set $T$ of primes.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Architecture of the proof}\label{intro:subsec-architecture}
+
+The proof of Theorem~\ref{thm:main-regular} rests on four autonomous pillars, proved in strict bottom-up order across Sections~\ref{sec:galois}--\ref{sec:ribet} and assembled in Section~\ref{sec:regular}:
+
+\begin{itemize}
+\item \textbf{Section~\ref{sec:galois} (Attached Galois representations and main summands).} Using base change for definite unitary groups and Galois attachment \cite{Labesse,Shin}, we attach conjugate self-dual $\ell$-adic Galois representations to good eigenforms on $W_m$ and to theta lifts on $V_j$. We verify local-global compatibility at the chosen places, prove that every good Hecke eigensystem on $W_m$ and every main pair admits a main summand satisfying the big-image and Hodge--Tate weight hypotheses, and show that the lift space $\mathrm{range}\,u_j(\vartheta)$ is spanned by lift generators attached to finitely many twist-independent eigensystems.
+\item \textbf{Section~\ref{sec:twisting} (Tied Selmer descent, Stickelberger systems, and the twisting theorem).} We develop a simultaneous tied Selmer descent over finite families of Galois lattices using Greenberg--Wiles duality and Chebotarev's density theorem. By pulling back both the Selmer equations and integral $L$-value Stickelberger measures along one-dimensional anticyclotomic lines and evaluating the resulting polynomials at $\ell$-power roots of unity via Newton-polygon pigeonhole bounds, we construct for each $(\ell, \iota)$ an $m$-fold twist $\tau$ whose powers simultaneously keep all twisted Selmer groups short (of normalized length $\le e_\ell$) and all inverse partial $L$-value ratios bounded by $\ell^{e_\ell}$.
+\item \textbf{Sections~\ref{sec:lifting}--\ref{sec:localloss} ($p$-adic Hodge lifting, cup-product orthogonality, and local crystalline losses).} In Section~\ref{sec:lifting}, we establish local cup-product orthogonality bounds for crystalline and tame lattices over Kummer charts via depth-step operators, Hodge-basis expansions, long-gap Taylor lifts, safe moves, and the Frobenius walk. In Section~\ref{sec:localloss}, we combine the Artin--Rees graph subrepresentation, local Tate duality, Bloch--Kato rank double-counting, and the scale conditions of Paper~I~\cite{PaperI} to bound the total crystalline colength above $\ell$ uniformly by $r\,\mathrm{ldb}_\ell = 4fr\,\delta_\ell$.
+\item \textbf{Section~\ref{sec:ribet} (First-order deformations and Ribet's method for denominators).} We construct first-order Ribet elements using Amitsur's block-matrix formula \cite{Amitsur} and tied trace relations on Hecke algebras. Combining auxiliary-prime ties, Kummer maps over $E(\zeta_{5040})$, triangle primes eliminating even Tate-twist cocycles, and Fitting-ideal bounds, we construct clearing operators $\Lambda$ whose determinant valuation is controlled by the twisted Selmer length, the ramification error $e_\ell$, an explicit negligible error $\mathrm{err}_\ell$, and the local crystalline colength above $\ell$.
+\item \textbf{Section~\ref{sec:regular} (Prime-sum bounds and proof of Theorem~\ref{thm:main-regular}).} Finally, we sum the local defect bounds, twist errors, denominator errors, and $U(1)$ class-number valuations against $\log \ell$ over arbitrary finite sets of primes, verify that the total fits inside the denominator budget $faL^3/(mk)$, and complete the proof of Theorem~\ref{thm:main-regular}.
+\end{itemize}

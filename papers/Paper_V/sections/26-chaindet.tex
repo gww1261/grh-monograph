@@ -1,0 +1,273 @@
+\section{The chain determinant}\label{sec:chaindet}
+
+This section proves the factorization of the chain determinant (Theorem~\ref{thm:chaindet}) from the three inputs (D1)--(D3) established in Section~\ref{sec:chaininputs}. We first relate the Gram determinant of a linear map to that of its Gram operator (Lemma~\ref{lem:volume}) and record the positivity and determinant formula for each single lift. Next we compare the level index $[K_0(Y_m) : J_\vartheta(Y_m)]$ with the triangle weights $N_n(\vartheta)$, compare the lower chain $\iota_\vartheta$ with the weighted chain of the $z = \mathrm{false}$ triangle, and deduce both the injectivity of $\iota_\vartheta$ and the operator Gram identity $\Theta_\vartheta^* \Theta_\vartheta = c(\vartheta)\,c_Q^m\,R(\vartheta)$ (Theorem~\ref{thm:chain-gram}). Taking determinants cancels the factor $c_Q^m$ and the Rallis determinants $\det R_j(\vartheta)$, proving Theorem~\ref{thm:chaindet}. We conclude with the height bound on the resulting $L$-value ratio factor for small-ratio twist families and the spanning of each single-lift image by lifts of good Hecke eigenforms.
+
+\subsection{Volumes, good forms, and single-lift determinants}\label{subsec:volumes}
+
+For a $\C$-linear map $u : U \to V$ between finite-dimensional complex inner product spaces, its \emph{volume} (squared norm determinant) is $\det(u^* u) \in \R_{\ge 0}$.
+
+\begin{lemma}\label{lem:volume}
+Let $u : U \to V$ be a $\C$-linear map between finite-dimensional complex inner product spaces, $S \in \operatorname{End}_\C(U)$, and $a \in \C$. If $\langle u x, u y \rangle = a\,\langle x, S y \rangle$ for all $x, y \in U$, then
+\[
+\det(u^* u) = a^{\dim_\C U}\,\det S.
+\]
+\end{lemma}
+\begin{proof}
+For all $x, y \in U$, the definition of the adjoint $u^*$ gives
+\[
+\langle x, (u^* u)y \rangle = \langle u x, u y \rangle = a\,\langle x, S y \rangle = \langle x, (a S)y \rangle.
+\]
+By non-degeneracy of the inner product on $U$, we obtain the operator identity $u^* u = a S$ in $\operatorname{End}_\C(U)$. Taking determinants on the $(\dim_\C U)$-dimensional space $U$ yields $\det(u^* u) = \det(a S) = a^{\dim_\C U}\det S$.
+\end{proof}
+
+Let $e_0$ be the central idempotent in the group algebra $\C[G_M]$ of $G_M = \prod_{w \in M} GL_r(k_w)$ defined as the sum of the orthogonal idempotents $e_c$ over all good tuple families $c$~\cite{PaperI,PaperIII}. For any rank-$r$ Hermitian space $W$ (such as $Y_0$ or $W_j$), the space of \emph{good forms} on $W$ is $\mathcal{A}_{\mathrm{good}}(W) = e_0\,\mathcal{A}_{J_M}(W)$; the space of \emph{target forms} is $\mathcal{T} = \mathcal{A}_{\mathrm{good}}(Y_0)$, of dimension $d_T = \dim_\C \mathcal{T}$.
+
+For a tame character $\xi$ and $1 \le j \le m$, let $u_{j,\xi} : \mathcal{A}_{\mathrm{good}}(W_j) \to \mathcal{A}(V_j; K_{V_j}, c_{V_j}, \rho_j)$ denote the restriction of the single lift $\Theta_{j,\xi}$ of Subsection~\ref{subsec:D1} to $\mathcal{A}_{\mathrm{good}}(W_j)$, and let $R_j(\xi) \in \operatorname{End}_\C(\mathcal{T})$ denote the restriction of the Rallis operator $R_{j,\xi}$ (Proposition~\ref{prop:D1}(i)) to $\mathcal{T}$. For an $m$-fold twist $\vartheta$, put
+\[
+Z_j(\vartheta) = \det\bigl(u_{j,\vartheta^j}^*\,u_{j,\vartheta^j}\bigr),
+\qquad
+R(\vartheta) = R_1(\vartheta) R_2(\vartheta^2) \cdots R_m(\vartheta^m) \in \operatorname{End}_\C(\mathcal{T}).
+\]
+Similarly, let $\iota_\vartheta : \mathcal{A}_{J_M}(Y_0) \to \mathcal{A}(Y_m; J_\vartheta(Y_m), c_{\mathrm{last}}, \rho_{Y_m})$ be the lower chain of $m$ theta lifts from $Y_0$ to the definite space $Y_m$, let $\Theta_\vartheta = \iota_\vartheta|_{\mathcal{T}}$ be its restriction to the target forms, and put
+\[
+Z(\vartheta) = \det(\Theta_\vartheta^* \Theta_\vartheta).
+\]
+Recall from Lemma~\ref{lem:block-datum-mass}(iv) the twist factor
+\[
+c_Q = (\mathrm{Nm}\,Q)^{rt} \prod_{w \in Q} \prod_{i=t+1}^{t+r} \bigl(1 - q_w^{-i}\bigr),
+\]
+which depends only on the ramified set $Q = Q(\vartheta)$ and hence takes the same value for all powers $\vartheta^j$ ($1 \le j \le m$) of an $m$-fold twist $\vartheta$. Also write
+\[
+\mathrm{quot}(\vartheta) = \prod_{1 \le i < j \le m} \mathrm{quot}_{i,j}(\vartheta).
+\]
+
+\begin{proposition}[Positivity and determinant of one lift]\label{prop:single-lift-det}
+Fix $1 \le j \le m$.
+\begin{enumerate}[label=(\roman*)]
+\item For every tame character $\xi$, $\det(u_{j,\xi}^* u_{j,\xi}) > 0$. In particular, $Z_j(\vartheta) > 0$ for every $m$-fold twist $\vartheta$.
+\item There exists a nonzero constant $A_j \in \C^\times$, independent of $\xi$, such that for every tame character $\xi$,
+\[
+\det(u_{j,\xi}^* u_{j,\xi}) = (A_j c_Q)^{d_T}\,\det R_j(\xi).
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) By Proposition~\ref{prop:D1}(iii), $\Theta_{j,\xi}$ is injective on $\mathcal{A}_{J_M}(W_j)$, so its restriction $u_{j,\xi}$ to $\mathcal{A}_{\mathrm{good}}(W_j)$ is injective. Therefore $u_{j,\xi}^* u_{j,\xi}$ is strictly positive definite, and $\det(u_{j,\xi}^* u_{j,\xi}) > 0$. Specializing to $\xi = \vartheta^j$ gives $Z_j(\vartheta) > 0$.
+
+(ii) By Proposition~\ref{prop:D1}(iv), there exists $A_j \in \C^\times$ (independent of $\xi$) such that $\Theta_{j,\xi}^* \Theta_{j,\xi} = A_j c_Q\,R_{j,\xi}$ on $\mathcal{A}_{J_M}(W_j)$. Since $R_{j,\xi}$ is a spherical Hecke operator away from $M \cup Q$, it commutes with $G_M$ and hence preserves $\mathcal{A}_{\mathrm{good}}(W_j)$. Thus for all $x, y \in \mathcal{A}_{\mathrm{good}}(W_j)$,
+\[
+\langle u_{j,\xi} x, u_{j,\xi} y \rangle_{V_j}
+  = \langle x, \Theta_{j,\xi}^* \Theta_{j,\xi} y \rangle_{W_j}
+  = A_j c_Q\,\langle x, R_{j,\xi} y \rangle_{W_j}.
+\]
+By Lemma~\ref{lem:volume}, $\det(u_{j,\xi}^* u_{j,\xi}) = (A_j c_Q)^{\dim \mathcal{A}_{\mathrm{good}}(W_j)} \det(R_{j,\xi}|_{\mathcal{A}_{\mathrm{good}}(W_j)})$. By the equality of multiplicities between $Y_0$ and $W_j$~\cite{PaperIII}, $\dim \mathcal{A}_{\mathrm{good}}(W_j) = \dim \mathcal{T} = d_T$ and $\det(R_{j,\xi}|_{\mathcal{A}_{\mathrm{good}}(W_j)}) = \det R_j(\xi)$, which yields~(ii).
+\end{proof}
+
+\subsection{Level index comparison, injectivity, and the Gram form of the chain}\label{subsec:chain-gram}
+
+We now specialize the triangle of Theorem~\ref{thm:D3} to $z = \mathrm{false}$, writing $N_n(\vartheta) = N_{\mathrm{false}, n}(\vartheta) = |GL_{Y_n}(\mathcal{O}_E / \varpi Q)|$ for the triangle weights and $X_{\vartheta,0,m} : F_{0,0} \to F_{0,m}$ for the weighted $m$-chain of row $0$.
+
+\begin{lemma}[Index of the last level and inner product of the lower chain]\label{lem:last-level-index}\leavevmode
+\begin{enumerate}[label=(\roman*)]
+\item For every commutative ring $R$, the opposite parabolic subgroup $P_{\iota,1}(R) \le GL_{Y_1}(R)$ stabilizing the $Y_0$-block and the block upper-triangular subgroup $P_1(R) \le GL_{Y_1}(R)$ (Definition~\ref{def:parabolic-block}) have the same index in $GL_{Y_1}(R)$.
+\item For every $m$-fold twist $\vartheta$,
+\begin{align*}
+[K_0(Y_m) : J_\vartheta(Y_m)]
+  &= \biggl(\prod_{w \in M} |GL_{Y_m}(k_w)|\biggr) \cdot
+     \prod_{w \in Q} [GL_{Y_m}(k_w) : P_m(k_w)], \\
+N_n(\vartheta)
+  &= \biggl(\prod_{w \in M} |GL_{Y_n}(k_w)|\biggr) \cdot
+     \prod_{w \in Q} |GL_{Y_n}(k_w)| \qquad (n \in \N).
+\end{align*}
+\item There exist a constant $\gamma_0 \in \C$ and an integer $l \in \Z$, independent of $\vartheta$, such that for every $m$-fold twist $\vartheta$,
+\[
+[K_0(Y_m) : J_\vartheta(Y_m)]
+  = \gamma_0\,(\mathrm{Nm}\,Q(\vartheta))^l\,\delta(O_{1,\vartheta})^m\,
+    \frac{N_m(\vartheta)}{N_0(\vartheta)\,N_1(\vartheta)^m},
+\]
+where $\delta(O_{1,\vartheta})$ is the Gram factor of Lemma~\ref{lem:block-datum-mass}(iv) for the first descent pair $O_{1,\vartheta}$.
+\item For every $m$-fold twist $\vartheta$ and all $x, y \in \mathcal{A}_{J_M}(Y_0)$,
+\[
+\langle \iota_\vartheta x, \iota_\vartheta y \rangle_{Y_m}
+  = [K_0(Y_m) : J_\vartheta(Y_m)] \cdot d_{Y_m} \cdot
+    \langle X_{\vartheta,0,m} x, X_{\vartheta,0,m} y \rangle_{F_{0,m}},
+\]
+where $d_{Y_m} = |\Omega_{Y_m}(\kappa_{Y_m})|$ is the dimension of the algebraic weight representation on $Y_m$.
+\item For every $m$-fold twist $\vartheta$, the chain $\iota_\vartheta : \mathcal{A}_{J_M}(Y_0) \to \mathcal{A}(Y_m; J_\vartheta(Y_m), c_{\mathrm{last}}, \rho_{Y_m})$ is injective, and consequently $Z(\vartheta) > 0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) The transpose map swaps matrices with vanishing lower-left block and matrices with vanishing upper-right block, giving an anti-automorphism of $GL_{Y_1}(R)$ taking $P_1(R)$ onto $P_{\iota,1}(R)$ and hence preserving index.
+
+(ii) By definition, $J_\vartheta(Y_m) \le K_0(Y_m)$ is principal at every $w \in M$ (index $|GL_{Y_m}(k_w)|$) and block upper triangular of type $P_m(k_w)$ at every $w \in Q$ (index $[GL_{Y_m}(k_w) : P_m(k_w)]$), and full at all other places. The formula for $N_n(\vartheta) = |GL_{Y_n}(\mathcal{O}_E / \varpi Q)|$ follows from the Chinese remainder theorem for the squarefree modulus $\varpi Q$.
+
+(iii) By Proposition~\ref{prop:parabolic-card}(ii) (with $N = Y_0$ of size $r$ and $T = \{1, \dots, t\}$), there exist integers $k_n \in \N$ ($n \in \N$) independent of $w$ such that for every $w \in Q$,
+\[
+|P_n(k_w)| = |GL_r(k_w)|\,|GL_t(k_w)|^n\,q_w^{k_n}.
+\]
+By Lagrange's theorem, $|GL_{Y_n}(k_w)| = [GL_{Y_n}(k_w) : P_n(k_w)]\,|GL_r(k_w)|\,|GL_t(k_w)|^n\,q_w^{k_n}$. Using~(i), the $w$-component ($w \in Q$) of $\delta(O_{1,\vartheta})$ is $[GL_{Y_1}(k_w) : P_1(k_w)]\,|GL_r(k_w)|\,q_w^{rt}$. Computing the $w$-component ($w \in Q$) of $\delta(O_{1,\vartheta})^m\,N_m(\vartheta)/(N_0(\vartheta) N_1(\vartheta)^m)$ gives
+\begin{align*}
+&\frac{\bigl([GL_{Y_1}(k_w) : P_1(k_w)]\,|GL_r(k_w)|\,q_w^{rt}\bigr)^m
+       \cdot [GL_{Y_m}(k_w) : P_m(k_w)]\,|GL_r(k_w)|\,|GL_t(k_w)|^m\,q_w^{k_m}}
+      {|GL_r(k_w)| \cdot \bigl([GL_{Y_1}(k_w) : P_1(k_w)]\,|GL_r(k_w)|\,|GL_t(k_w)|\,q_w^{k_1}\bigr)^m} \\
+&\qquad = [GL_{Y_m}(k_w) : P_m(k_w)] \cdot q_w^{k_m + m(rt - k_1)}.
+\end{align*}
+Putting $l = (k_1 - rt)m - k_m \in \Z$, the product over $w \in Q$ equals $(\mathrm{Nm}\,Q(\vartheta))^{-l}\prod_{w \in Q}[GL_{Y_m}(k_w) : P_m(k_w)]$. Meanwhile, the factors over $w \in M$ do not depend on $\vartheta$, so setting
+\[
+\gamma_0 = N_0(1)\,\biggl(\frac{N_1(1)}{\delta(O_{1,1})}\biggr)^m
+\]
+(noting that $Q(1) = \emptyset$ and the $w \in M$ factors of $N_m(1)$ match those of $[K_0(Y_m) : J_\vartheta(Y_m)]$) balances the $M$-factors identically and establishes~(iii).
+
+(iv) The scalar automorphic function on $Y_m$ attached to the algebraic form $\iota_\vartheta v$ ($v \in \mathcal{A}_{J_M}(Y_0)$) coincides with $X_{\vartheta,0,m} v$, because each step of the lower chain is weighted by the index of the principal level of $\varpi Q$, which is $N_n(\vartheta)$. Passing from the class-sum inner product on $\mathcal{A}(Y_m; J_\vartheta(Y_m), c_{\mathrm{last}}, \rho_{Y_m})$ to the Petersson inner product on $F_{0,m}$ multiplies by $[K_0(Y_m) : J_\vartheta(Y_m)]\,d_{Y_m}$, proving~(iv).
+
+(v) If $\iota_\vartheta y = 0$ for some $y \in \mathcal{A}_{J_M}(Y_0)$, then~(iv) gives $[K_0(Y_m) : J_\vartheta(Y_m)]\,d_{Y_m}\,\|X_{\vartheta,0,m} y\|^2 = 0$. Since both $[K_0(Y_m) : J_\vartheta(Y_m)]$ and $d_{Y_m}$ are positive, $X_{\vartheta,0,m} y = 0$. By Theorem~\ref{thm:D3}(i) and Lemma~\ref{lem:chain-step}(i) (applied at $i = 0$, $n = m$), $y = 0$. Thus $\iota_\vartheta$ is injective, hence its restriction $\Theta_\vartheta = \iota_\vartheta|_{\mathcal{T}}$ is injective, and $Z(\vartheta) = \det(\Theta_\vartheta^* \Theta_\vartheta) > 0$.
+\end{proof}
+
+\begin{lemma}[Gram form of the weighted chain]\label{lem:weighted-chain-gram}
+There exists $\kappa : \vartheta \mapsto \kappa(\vartheta) \in \C$ with $\kappa \sim_{\mathrm{Nm}} \mathrm{quot}$ such that for every $m$-fold twist $\vartheta$ and all $x, y \in \mathcal{T}$,
+\[
+\langle X_{\vartheta,0,m} x, X_{\vartheta,0,m} y \rangle_{F_{0,m}}
+  = \kappa(\vartheta)\,\frac{N_0(\vartheta)\,N_1(\vartheta)^m}{N_m(\vartheta)}\,
+    \frac{1}{|M_{Y_1 \times Y_0}(\mathcal{O}_E / \varpi Q)|^m}\,\langle x, R(\vartheta) y \rangle_{Y_0}.
+\]
+\end{lemma}
+\begin{proof}
+Apply Theorem~\ref{thm:D2} to the $z = \mathrm{false}$ triangle of Theorem~\ref{thm:D3}, taking $U = \mathcal{T}$, $s : \mathcal{T} \hookrightarrow \mathcal{A}_{J_M}(Y_0) = V$ the inclusion, and
+\[
+S_{\vartheta,i} = |M_{Y_1 \times Y_0}(\mathcal{O}_E / \varpi Q)|^{-1}\,R_{i+1}(\vartheta^{i+1}) \in \operatorname{End}_\C(\mathcal{T})
+\qquad (0 \le i < m).
+\]
+For each $0 \le i < m$, Lemma~\ref{lem:first-lift}(iii)(b) and Proposition~\ref{prop:D1}(i) give a constant $C_i \in \C$ (independent of $\vartheta$, hence $C_i \sim_{\mathrm{Nm}} 1$ by Lemma~\ref{lem:moduli-calculus}(iii)) such that for all $x \in V$ and $y \in \mathcal{T}$,
+\[
+N_0(\vartheta)\,\langle a_{\vartheta,i,0}(j_i x), a_{\vartheta,i,0}(j_i y) \rangle
+  = C_i\,\langle x, S_{\vartheta,i} y \rangle_{Y_0}.
+\]
+Theorem~\ref{thm:D2} at $(0, m)$ therefore yields $\kappa$ with $\kappa \sim_{\mathrm{Nm}} \prod_{r=1}^{m} \prod_{k=r+1}^{m} \mathrm{quot}_{r,k} = \mathrm{quot}$ such that
+\[
+\langle X_{\vartheta,0,m} x, X_{\vartheta,0,m} y \rangle_{F_{0,m}}
+  = \kappa(\vartheta)\,\frac{N_0(\vartheta)\,N_1(\vartheta)^m}{N_m(\vartheta)}\,
+    \langle x, S_{\vartheta,0} S_{\vartheta,1} \cdots S_{\vartheta,m-1} y \rangle_{Y_0}.
+\]
+Factoring out the scalar $|M_{Y_1 \times Y_0}(\mathcal{O}_E / \varpi Q)|^{-m}$ from $S_{\vartheta,0} \cdots S_{\vartheta,m-1} = |M_{Y_1 \times Y_0}(\mathcal{O}_E / \varpi Q)|^{-m} R(\vartheta)$ gives the lemma.
+\end{proof}
+
+\begin{theorem}[Gram form of the chain]\label{thm:chain-gram}\leavevmode
+\begin{enumerate}[label=(\roman*)]
+\item There exist $c_1 : \vartheta \mapsto c_1(\vartheta) \in \C$ with $c_1 \sim_{\mathrm{Nm}} \mathrm{quot}$ such that for every $m$-fold twist $\vartheta$ and all $x, y \in \mathcal{T}$,
+\[
+\langle \Theta_\vartheta x, \Theta_\vartheta y \rangle_{Y_m}
+  = c_1(\vartheta)\,c_Q^m\,\langle x, R(\vartheta) y \rangle_{Y_0}.
+\]
+\item There exist a constant $C > 0$, an integer $e \in \Z$, and a function $c : \vartheta \mapsto c(\vartheta) \in \C$ such that for every $m$-fold twist $\vartheta$,
+\[
+|c(\vartheta)| = C\,(\mathrm{Nm}\,Q(\vartheta))^{e/2}\,\mathrm{quot}(\vartheta)
+\qquad \text{and} \qquad
+\Theta_\vartheta^* \Theta_\vartheta = c(\vartheta)\,c_Q^m\,R(\vartheta) \quad \text{on } \mathcal{T}.
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Let $\kappa \sim_{\mathrm{Nm}} \mathrm{quot}$ be from Lemma~\ref{lem:weighted-chain-gram}, and let $\gamma_0 \in \C$, $l \in \Z$ be from Lemma~\ref{lem:last-level-index}(iii). By Lemma~\ref{lem:block-datum-mass}(iv),
+\[
+\frac{\delta(O_{1,\vartheta})}{|M_{Y_1 \times Y_0}(\mathcal{O}_E / \varpi Q)|} = c_M \cdot c_Q,
+\]
+where $c_M$ depends only on the chosen places $M$ and ranks $r, t$, hence is independent of $\vartheta$. Combining Lemma~\ref{lem:last-level-index}(iii)--(iv) with Lemma~\ref{lem:weighted-chain-gram}, the weights $N_0(\vartheta)$, $N_1(\vartheta)^m$, and $N_m(\vartheta)$ cancel identically:
+\begin{align*}
+\langle \Theta_\vartheta x, \Theta_\vartheta y \rangle_{Y_m}
+  &= \gamma_0\,(\mathrm{Nm}\,Q(\vartheta))^l\,\delta(O_{1,\vartheta})^m\,
+     \frac{N_m(\vartheta)}{N_0(\vartheta)\,N_1(\vartheta)^m} \cdot d_{Y_m} \\
+  &\quad \cdot \kappa(\vartheta)\,\frac{N_0(\vartheta)\,N_1(\vartheta)^m}{N_m(\vartheta)}\,
+     \frac{1}{|M_{Y_1 \times Y_0}(\mathcal{O}_E / \varpi Q)|^m}\,\langle x, R(\vartheta) y \rangle_{Y_0} \\
+  &= \bigl(\kappa(\vartheta)\,d_{Y_m}\,\gamma_0\,c_M^m\,(\mathrm{Nm}\,Q(\vartheta))^l\bigr)\,
+     c_Q^m\,\langle x, R(\vartheta) y \rangle_{Y_0}.
+\end{align*}
+Put $c_1(\vartheta) = \kappa(\vartheta)\,f_{\mathrm{idx}}(\vartheta)$, where $f_{\mathrm{idx}}(\vartheta) = d_{Y_m}\,\gamma_0\,c_M^m\,(\mathrm{Nm}\,Q(\vartheta))^l$. Since $|f_{\mathrm{idx}}(\vartheta)|^2 = |d_{Y_m}\gamma_0 c_M^m|^2\,(\mathrm{Nm}\,Q(\vartheta))^{2l}$, we have $f_{\mathrm{idx}} \sim_{\mathrm{Nm}} 1$, and Lemma~\ref{lem:moduli-calculus}(iii) gives $c_1 = \kappa f_{\mathrm{idx}} \sim_{\mathrm{Nm}} \mathrm{quot}$.
+
+(ii) By Lemma~\ref{lem:moduli-calculus}(v), each $\mathrm{quot}_{i,j}$ ($1 \le i < j \le m$) is nonnegative and equals $1$ at $\vartheta = 1$, so $\mathrm{quot}(\vartheta) \ge 0$ for all $\vartheta$ and $\mathrm{quot}(1) = 1$. Consider two cases for $c_1(1)$:
+\begin{itemize}
+\item \emph{Case 1: $c_1(1) = 0$.} Then for every $y \in \mathcal{T}$, part~(i) at $\vartheta = 1$ gives $\|\Theta_1 y\|^2 = 0$, so $\Theta_1 y = 0$. Since $\Theta_1$ is injective by Lemma~\ref{lem:last-level-index}(v), we conclude $\mathcal{T} = \{0\}$. Hence every endomorphism of $\mathcal{T}$ is $0$, so taking $C = 1 > 0$, $e = 0$, and $c(\vartheta) = \mathrm{quot}(\vartheta) \ge 0$ satisfies both $|c(\vartheta)| = 1 \cdot (\mathrm{Nm}\,Q(\vartheta))^0 \mathrm{quot}(\vartheta)$ and $\Theta_\vartheta^* \Theta_\vartheta = 0 = c(\vartheta) c_Q^m R(\vartheta)$.
+\item \emph{Case 2: $c_1(1) \neq 0$.} Since $c_1 \sim_{\mathrm{Nm}} \mathrm{quot}$, $\mathrm{quot} \ge 0$, $\mathrm{quot}(1) = 1$, and $c_1(1) \neq 0$, Lemma~\ref{lem:moduli-calculus}(iv) yields $e \in \Z$ such that $|c_1(\vartheta)/c_1(1)| = (\mathrm{Nm}\,Q(\vartheta))^{e/2}\mathrm{quot}(\vartheta)$ for all $\vartheta$. Setting $C = |c_1(1)| > 0$ and $c = c_1$, we have $|c(\vartheta)| = C\,(\mathrm{Nm}\,Q(\vartheta))^{e/2}\mathrm{quot}(\vartheta)$, and~(i) directly yields $\Theta_\vartheta^* \Theta_\vartheta = c(\vartheta)\,c_Q^m\,R(\vartheta)$ on $\mathcal{T}$. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:chaindet}, height bound, and eigenform spanning}\label{subsec:chaindet-proof}
+
+\begin{proposition}[Unnormalized factorization of the chain determinant]\label{prop:chaindet-unnorm}
+There exist a constant $C_0 > 0$ and an integer $e \in \Z$ such that for every $m$-fold twist $\vartheta$,
+\[
+Z(\vartheta)
+  = \Bigl(C_0\,(\mathrm{Nm}\,Q(\vartheta))^{e/2}\,\mathrm{quot}(\vartheta)\Bigr)^{d_T}
+    \prod_{j=1}^{m} Z_j(\vartheta).
+\]
+\end{proposition}
+\begin{proof}
+Let $C > 0$, $e \in \Z$, and $c(\vartheta)$ be given by Theorem~\ref{thm:chain-gram}(ii), and let $A_1, \dots, A_m \in \C^\times$ be given by Proposition~\ref{prop:single-lift-det}(ii). Set $A = \prod_{j=1}^m A_j \neq 0$ and $C_0 = C / |A| > 0$. For any $m$-fold twist $\vartheta$, taking determinants in $\Theta_\vartheta^* \Theta_\vartheta = c(\vartheta)\,c_Q^m\,R(\vartheta)$ and using $\det R(\vartheta) = \prod_{j=1}^m \det R_j(\vartheta^j)$ together with $Z_j(\vartheta) = (A_j c_Q)^{d_T}\det R_j(\vartheta^j)$ (Proposition~\ref{prop:single-lift-det}(ii)), we compute
+\begin{align*}
+Z(\vartheta)
+  &= \det(\Theta_\vartheta^* \Theta_\vartheta)
+   = \bigl(c(\vartheta)\,c_Q^m\bigr)^{d_T} \prod_{j=1}^{m} \det R_j(\vartheta^j) \\
+  &= \biggl(\frac{c(\vartheta)}{A}\biggr)^{d_T}
+     \prod_{j=1}^{m} \bigl((A_j c_Q)^{d_T}\,\det R_j(\vartheta^j)\bigr)
+   = \biggl(\frac{c(\vartheta)}{A}\biggr)^{d_T} \prod_{j=1}^{m} Z_j(\vartheta),
+\end{align*}
+where the factors $c_Q^{m d_T}$ and $A^{d_T}$ cancel. Since $Z(\vartheta) > 0$ (Lemma~\ref{lem:last-level-index}(v)) and $Z_j(\vartheta) > 0$ (Proposition~\ref{prop:single-lift-det}(i)), every determinant equals its absolute value. Taking absolute values of both sides and substituting $|c(\vartheta)| / |A| = (C/|A|)\,(\mathrm{Nm}\,Q(\vartheta))^{e/2}\,\mathrm{quot}(\vartheta) = C_0\,(\mathrm{Nm}\,Q(\vartheta))^{e/2}\,\mathrm{quot}(\vartheta)$ yields the proposition.
+\end{proof}
+
+\begin{theorem}[Factorization of the chain determinant]\label{thm:chaindet}
+There exists an integer $e \in \Z$ such that, for every $m$-fold twist $\vartheta$, the chain determinant $Z(\vartheta)$ is positive and satisfies
+\[
+\frac{Z(\vartheta)}{Z(1)}
+= \Biggl(\mathrm{Nm}\,Q(\vartheta)^{e/2} \prod_{1 \le i < j \le m} \mathrm{quot}_{i,j}(\vartheta)\Biggr)^{d_T}
+\prod_{j=1}^m \frac{Z_j(\vartheta)}{Z_j(1)}.
+\]
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:last-level-index}(v) and Proposition~\ref{prop:single-lift-det}(i), $Z(\vartheta) > 0$ and $Z_j(\vartheta) > 0$ for every $m$-fold twist $\vartheta$ and $1 \le j \le m$. Let $C_0 > 0$ and $e \in \Z$ be as in Proposition~\ref{prop:chaindet-unnorm}. Evaluating at the trivial twist $\vartheta = 1$, where $\mathrm{Nm}\,Q(1) = 1$ and $\mathrm{quot}(1) = 1$ (Lemma~\ref{lem:moduli-calculus}(v)), gives
+\[
+Z(1) = C_0^{d_T} \prod_{j=1}^{m} Z_j(1).
+\]
+Dividing the identity of Proposition~\ref{prop:chaindet-unnorm} for $\vartheta$ by the identity for $1$ cancels $C_0^{d_T} > 0$ and yields
+\[
+\frac{Z(\vartheta)}{Z(1)}
+  = \Bigl((\mathrm{Nm}\,Q(\vartheta))^{e/2} \prod_{1 \le i < j \le m} \mathrm{quot}_{i,j}(\vartheta)\Bigr)^{d_T}
+    \prod_{j=1}^{m} \frac{Z_j(\vartheta)}{Z_j(1)},
+\]
+completing the proof of Theorem~\ref{thm:chaindet}.
+\end{proof}
+
+We record two further consequences needed in the height analysis of Section~\ref{sec:thmC} and the spanning arguments of Section~\ref{sec:onelift}.
+
+\begin{corollary}[Height bound for the chain-ratio factor]\label{cor:chain-ratio-height}
+Let $(\theta_\iota)$ be a family of $m$-fold twists with small ratios (Lemma~\ref{lem:moduli-calculus}(vii)) and $e \in \Z$. Then the family
+\[
+\iota \longmapsto \biggl((\mathrm{Nm}\,Q(\theta_\iota))^{e/2}
+  \prod_{1 \le i < j \le m} \mathrm{quot}_{i,j}(\theta_\iota)\biggr)^{-1}
+\]
+has height at most $m^2\,t\,x_1$.
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{lem:moduli-calculus}(v), each $\mathrm{quot}_{i,j}$ ($1 \le i < j \le m$) is a ramified ratio. The index set $S = \{(i,j) : 1 \le i < j \le m\}$ has cardinality $\binom{m}{2} \le m^2$. Applying Lemma~\ref{lem:moduli-calculus}(vii) yields a height bound of $|S|\,t\,x_1 \le m^2\,t\,x_1$.
+\end{proof}
+
+\begin{proposition}[Spanning of single-lift images by good Hecke eigenforms]\label{prop:goodlift-span}
+Let $\vartheta$ be a tame character and $1 \le j \le m$.
+\begin{enumerate}[label=(\roman*)]
+\item For any representation $f$ of $\C[G_M]$ on a complex vector space and any good tuple family $c$, $\operatorname{im}(f(e_c)) \subseteq \operatorname{im}(f(e_0))$.
+\item For every $x \in \C[G_M]$ and $y \in \mathcal{A}_{J_M}(W_j)$, the lift $\Theta_{j,\vartheta}$ intertwines the $\C[G_M]$-actions: $\Theta_{j,\vartheta}(x \cdot y) = \rho_{\mathrm{fin}}(x)(\Theta_{j,\vartheta} y)$.
+\item Let $N \subseteq \mathcal{A}(V_j; K_{V_j}, c_{V_j}, \rho_j)$ be a subspace containing $\Theta_{j,\vartheta} y$ for every good Hecke eigenform $y \in \mathcal{A}_{\mathrm{good}}(W_j)$ whose lift $\Theta_{j,\vartheta} y$ lies in $\operatorname{im}(\rho_{\mathrm{fin}}(e_c))$ for some good tuple family $c$. Then $\operatorname{im}(u_{j,\vartheta}) \subseteq N$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) Because the idempotents $e_c$ over good tuple families are pairwise orthogonal and $e_0 = \sum_c e_c$ is central, $e_0 e_c = e_c$. Applying $f$ gives $f(e_0)f(e_c) = f(e_c)$, whence $\operatorname{im}(f(e_c)) \subseteq \operatorname{im}(f(e_0))$.
+
+(ii) Writing $x = \sum_{s \in G_M} x_s [s] \in \C[G_M]$ and applying linearity together with the $G_M$-equivariance of $\Theta_{j,\vartheta}$ from Proposition~\ref{prop:D1}(ii) yields
+\[
+\Theta_{j,\vartheta}(x \cdot y)
+  = \sum_{s \in G_M} x_s\,\Theta_{j,\vartheta}(s \cdot y)
+  = \sum_{s \in G_M} x_s\,\rho_{\mathrm{fin}}(s)(\Theta_{j,\vartheta} y)
+  = \rho_{\mathrm{fin}}(x)(\Theta_{j,\vartheta} y).
+\]
+
+(iii) Since $\mathcal{A}_{\mathrm{good}}(W_j) = e_0\,\mathcal{A}_{J_M}(W_j)$ and the joint Hecke eigenspaces span $\mathcal{A}_{J_M}(W_j)$, it suffices to show that $\Theta_{j,\vartheta}(e_0 y) \in N$ for every Hecke eigenform $y \in \mathcal{A}_{J_M}(W_j)$. Expanding $e_0 = \sum_c e_c$ gives $\Theta_{j,\vartheta}(e_0 y) = \sum_c \Theta_{j,\vartheta}(e_c y)$. For each good tuple family $c$, the vector $y_c = e_c y$ lies in $\mathcal{A}_{\mathrm{good}}(W_j)$ by~(i), remains in the same joint Hecke eigenspace (since the $G_M$-action at $M$ commutes with the Hecke operators away from $M$), and satisfies $\Theta_{j,\vartheta}(y_c) = \rho_{\mathrm{fin}}(e_c)(\Theta_{j,\vartheta} y) \in \operatorname{im}(\rho_{\mathrm{fin}}(e_c))$ by~(ii). By hypothesis each $\Theta_{j,\vartheta}(y_c) \in N$, so their sum $\Theta_{j,\vartheta}(e_0 y)$ lies in $N$.
+\end{proof}

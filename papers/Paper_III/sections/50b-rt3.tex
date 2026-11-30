@@ -1,0 +1,408 @@
+\subsection{Input (RT3): Siegel's lemma, sublattice counts, frame counts, and the pair sum}\label{subsec:rt3-count}
+
+Throughout this subsection we keep the standing notation of Paper~I~\cite{PaperI} and Section~\ref{sec:unfolding-inputs}: $E$ is a CM number field containing a primitive $5040$-th root of unity, with $f$ infinite places $\Sigma_\infty$, chosen complex embeddings $\Phi_v : E \hookrightarrow \C$ for $v \in \Sigma_\infty$, ring of integers $\mathcal O_E$, root discriminant $\mathrm{rd}_E$, finite adeles $\mathbb A_f = \mathbb A_{E,f}$, and integral finite adeles $\widehat{\mathcal O} = \widehat{\mathcal O}_E$. The hermitian space has shape parameters $(\varrho, k)$ with $n = \varrho + 1$, isotropic subspace $A = \langle e_0, \dots, e_{\varrho-1} \rangle$, dual isotropic basis $e_0^*, \dots, e_{\varrho-1}^*$, anisotropic definite summand $X_0 = E^\kappa$ ($|\kappa| = k$, with distinguished coordinate $k_0 \in \kappa$), and standard frame $f_{\mathrm{std}} = (e_0, \dots, e_{\varrho-1}, z)$ where $\langle z, z \rangle = -N$. Admissible filling data (in the sense of Section~\ref{sec:unfolding-inputs} and Paper~I~\cite{PaperI}) carry size parameter $b \ge 1000$, prime $N = \pi \bar\pi \ge 5$ (with finite idele $\bar\pi \in \widehat{\mathcal O} \cap \mathbb A_f^\times$), congruence level $M = p_0 p_1 \ge b^{19}$ with $M \le b^{23}$, discriminant threshold $H = b^{n^3 f}$, and tail scale $\tau = b^{kf/4}$. For a finite adelic element $a \in \mathbb A_f$, we write $[a]$ for its generalized index, namely the reciprocal of the Haar scaling factor of multiplication by $a$ on $\mathbb A_f$ when $a \in \mathbb A_f^\times$, and $0$ otherwise; for $z \in E^\times$ embedded diagonally in $\mathbb A_f^\times$, $[z] = |\mathrm{Nm}_{E/\Q}(z)|$.
+
+\subsubsection{Adelic sublattice bases, Siegel's lemma, and the subspace height zeta function}\label{subsubsec:siegel}
+
+We begin by establishing primitive adelic bases and discriminants for sublattices of $E^\sigma$, together with an explicit hermitian version of Siegel's lemma over CM fields (compare Bombieri--Vaaler~\cite{BV}, Bost~\cite{Bost}, and Gaudron~\cite{Gaudron}) and a convergent bound for the height zeta function of subspaces of fixed codimension.
+
+\begin{lemma}[Kernel extensions and primitive adelic bases]\label{lem:primitive-basis}
+Let $P$ and $\sigma$ be finite index sets.
+\begin{enumerate}[label=(\alph*)]
+\item Let $K$ be a field, $A \in M_{\sigma \times P}(K)$, $x \in M_{P \times \sigma}(K)$ with $\det(Ax) \neq 0$, and $L \subseteq K^P$ a subspace containing the column span $\mathrm{col}(x)$. Put $s = \dim_K(L \cap \ker A)$. Then there exists $y \in M_{P \times s}(K)$ whose columns form a basis of $L \cap \ker A$ such that the concatenated matrix $(x \mid y)$ is left-invertible and satisfies $\mathrm{col}(x \mid y) = L$, $Ay = 0$, and $y t \in \mathrm{col}(x) \implies t = 0$.
+\item Let $H \in M_{P \times \sigma}(\mathbb A_f)$ have a left inverse $L_H \in M_{\sigma \times P}(\mathbb A_f)$ with $L_H H = 1$. For every $E$-subspace $V \subseteq E^\sigma$ of dimension $s$, there exist a left-invertible matrix $y \in M_{\sigma \times s}(E)$ with $\mathrm{col}(y) = V$ and $a \in \mathrm{GL}_s(\mathbb A_f)$ such that $m = ya$ has the property that $Hm$ is primitive over $\widehat{\mathcal O}$ (that is, $Hm$ has entries in $\widehat{\mathcal O}$ and admits a left inverse over $\widehat{\mathcal O}$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Choose a left-invertible matrix $y \in M_{P \times s}(K)$ whose columns form a basis of $L \cap \ker A$, with left inverse $\ell \in M_{s \times P}(K)$ satisfying $\ell y = 1$. Then $\mathrm{col}(y) \subseteq L$ and $Ay = 0$. Set $C = (Ax)^{-1} A \in M_{\sigma \times P}(K)$. Then $Cx = 1$ and $Cy = 0$, whence $(\ell - \ell x C) x = 0$ and $(\ell - \ell x C) y = \ell y = 1$. In block form,
+\[
+\begin{pmatrix} C \\ \ell - \ell x C \end{pmatrix} (x \mid y) = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix},
+\]
+so $(x \mid y)$ is left-invertible. Clearly $\mathrm{col}(x \mid y) \subseteq L$. Conversely, for any $v \in L$, we have $A(v - x C v) = Av - (Ax)(Ax)^{-1}Av = 0$, so $v - x C v \in L \cap \ker A = \mathrm{col}(y)$; writing $v - xCv = yd$ yields $v = x(Cv) + yd \in \mathrm{col}(x \mid y)$. Finally, if $yt = xr$, applying $\ell - \ell x C$ on the left gives $t = (\ell - \ell x C)xr = 0$.
+
+(b) Choose a left-invertible $y \in M_{\sigma \times s}(E)$ with $\mathrm{col}(y) = V$ and left inverse $\ell \in M_{s \times \sigma}(E)$. Embed $y$ and $\ell$ into matrices over $\mathbb A_f$; then $(\ell L_H)(H y) = \ell (L_H H) y = \ell y = 1$, so $Hy \in M_{P \times s}(\mathbb A_f)$ is left-invertible. Since $\widehat{\mathcal O}$ is a product of discrete valuation rings, the preimage lattice $\{v \in \mathbb A_f^s : Hyv \in \widehat{\mathcal O}^P\}$ is a free $\widehat{\mathcal O}$-module of rank $s$ of the form $a \widehat{\mathcal O}^s$ for some $a \in \mathrm{GL}_s(\mathbb A_f)$, and the resulting matrix $H(ya) = (Hy)a$ has entries in $\widehat{\mathcal O}$ and an $\widehat{\mathcal O}$-integral left inverse.
+\end{proof}
+
+Fix $H \in M_{P \times \sigma}(\mathbb A_f)$ with left inverse $L_H$, and for each subspace $V \subseteq E^\sigma$ of dimension $s$ fix a choice $m = m_H(V) = ya$ given by Lemma~\ref{lem:primitive-basis}(b). The $\widehat{\mathcal O}$-module $\Lambda_H(V) = m \widehat{\mathcal O}^s$ is the \emph{saturated lattice} of $V$ with respect to $H$, and its \emph{discriminant} is defined by
+\[
+d_H(V) = \sqrt{[\det(m^* m)]}.
+\]
+The next lemma records how $d_H(V)$ transforms under change of basis and bounds sublattice indices.
+
+\begin{lemma}[Change of basis and discriminant-index bound]\label{lem:sublattice-disc-index}
+Let $L_H H = 1$ as in Lemma~\ref{lem:primitive-basis}(b), let $V \subseteq E^\sigma$ have dimension $s$, and let $m = m_H(V)$.
+\begin{enumerate}[label=(\alph*)]
+\item If $x \in M_{\sigma \times s}(E)$ satisfies $\mathrm{col}(x) \subseteq V$ and $\det(x^* x) \neq 0$, then for every $w \in \mathrm{GL}_s(\mathbb A_f)$ there exists $A \in \mathrm{GL}_s(\mathbb A_f)$ with $xw = mA$.
+\item Whenever $xw = mA$ with $x \in M_{\sigma \times s}(E)$ and $w, A \in M_{s \times s}(\mathbb A_f)$, one has
+\[
+d_H(V)^2 [\det A]^2 = [\det(x^* x)]\, [\det w]^2.
+\]
+In particular, if $\mathrm{col}(x) \subseteq V$ and $\det(x^* x) \neq 0$, then $d_H(V) > 0$.
+\item Let $Y \in M_{\tau \times P}(\mathbb A_f)$ and let $K \subseteq \mathbb A_f^\tau$ be an $\widehat{\mathcal O}$-submodule. Denote by $i_H(V; Y, K) = [Y H \Lambda_H(V) : K \cap Y H \Lambda_H(V)]$ the relative index. If $x \in M_{\sigma \times s}(E)$ has $\mathrm{col}(x) \subseteq V$ and $\det(x^* x) \neq 0$, and $w \in \mathrm{GL}_s(\mathbb A_f)$ is such that $Hxw$ is $\widehat{\mathcal O}$-integral and every column of $YHxw$ lies in $K$, then $d_H(V) > 0$, $i_H(V; Y, K) \ge 1$ is finite, and
+\[
+\bigl(d_H(V) \cdot i_H(V; Y, K)\bigr)^2 \le [\det(x^* x)]\, [\det w]^2.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Write $m = ya$ with $\mathrm{col}(y) = V$. Since $\mathrm{col}(x) \subseteq V = \mathrm{col}(y)$, there exists $B \in M_{s \times s}(E)$ with $yB = x$. Then $x^* x = B^* (y^* y) B$, so $\det(x^* x) \neq 0$ implies $\det B \neq 0$. Viewing $B \in \mathrm{GL}_s(\mathbb A_f)$ and setting $A = a^{-1} B w$ gives $mA = ya a^{-1} B w = yBw = xw$.
+
+(b) Taking Gram matrices in $mA = xw$ gives $A^* (m^* m) A = w^* (x^* x) w$. Since the generalized index satisfies $[\det(C^* D C)] = [\det D][\det C]^2$ for square finite adelic matrices (using $[\bar c] = [c]$ on a CM field), taking $[\det(\cdot)]$ of both sides gives $[\det(m^* m)] [\det A]^2 = [\det(x^* x)] [\det w]^2$. Since $[\det(m^* m)] \ge 0$, we have $d_H(V)^2 = [\det(m^* m)]$. When $\det(x^* x) \neq 0$ and $w = 1$, part~(a) provides $A \in \mathrm{GL}_s(\mathbb A_f)$, and the right-hand side is $|\mathrm{Nm}_{E/\Q}(\det(x^* x))| > 0$, forcing $d_H(V) > 0$.
+
+(c) Choose $A \in \mathrm{GL}_s(\mathbb A_f)$ with $xw = mA$ by (a). Since $Hm$ is primitive over $\widehat{\mathcal O}$, it admits an $\widehat{\mathcal O}$-integral left inverse $p$, whence $A = p(HmA) = p(Hxw)$ is $\widehat{\mathcal O}$-integral. Therefore $n_A := [\widehat{\mathcal O}^s : A \widehat{\mathcal O}^s] = [\det A] \ge 1$ is a positive integer. By hypothesis, the $\widehat{\mathcal O}$-linear map $v \mapsto Y H m v$ sends $A \widehat{\mathcal O}^s$ into $K$ and maps $\widehat{\mathcal O}^s$ onto $Y H \Lambda_H(V)$. Consequently, $i_H(V; Y, K)$ divides $n_A$, so $1 \le i_H(V; Y, K) \le n_A = [\det A]$. Combining this with (b) yields $(d_H(V) i_H(V; Y, K))^2 \le d_H(V)^2 [\det A]^2 = [\det(x^* x)] [\det w]^2$.
+\end{proof}
+
+We now specialize to the definite hermitian space $X_0 = E^\kappa$ ($|\kappa| = k$) with standard form $\langle v, w \rangle = v^* w$, and a finite adelic unitary matrix $u \in G(\mathbb A_f)$ (so $u^* u = 1$). Taking $H = u^{-1}$ (with left inverse $u$), the saturated lattice of a subspace $T \subseteq E^\kappa$ is $(T \otimes_E \mathbb A_f) \cap u \widehat{\mathcal O}^\kappa$, and we write $d(T) = d_{u^{-1}}(T)$.
+
+\begin{lemma}[Jacobi's identity and archimedean orthonormalization]\label{lem:jacobi-orthonorm}
+Let $u \in G(\mathbb A_f)$ be unitary on $E^\kappa$, and let $t + s = k$.
+\begin{enumerate}[label=(\alph*)]
+\item Let $x \in M_{\kappa \times t}(E)$ and $y \in M_{\kappa \times s}(E)$ satisfy $x^* y = 0$, and let $b \in \mathrm{GL}_t(\mathbb A_f)$ and $a \in \mathrm{GL}_s(\mathbb A_f)$ be such that $u^{-1} x b$ and $u^{-1} y a$ are primitive over $\widehat{\mathcal O}$. Then
+\[
+[\det a]^2 \, |\mathrm{Nm}_{E/\Q}(\det(y^* y))| = [\det((xb)^*(xb))].
+\]
+\item Let $y \in M_{\kappa \times s}(E)$ be left-invertible, and for each $v \in \Sigma_\infty$ choose $r_v \in \mathrm{GL}_s(\C)$ such that the columns of $\Phi_v(y) r_v$ are orthonormal: $(\Phi_v(y) r_v)^* (\Phi_v(y) r_v) = 1$. Then for every $a \in \mathrm{GL}_s(\mathbb A_f)$, the adelic matrix $(r, a) \in \mathrm{GL}_s(\mathbb A_E)$ satisfies
+\[
+|\det(r, a)|_{\mathbb A} \, \sqrt{[\det a]^2 \, |\mathrm{Nm}_{E/\Q}(\det(y^* y))|} = 1,
+\]
+and for every $c \in E^s$ the Euclidean norm of $yc$ over all infinite places is
+\[
+\|yc\|_\infty := \biggl(\sum_{v \in \Sigma_\infty} \|\Phi_v(yc)\|_2^2\biggr)^{1/2} = \biggl(\sum_{v \in \Sigma_\infty} \sum_{i=1}^s |((r_v)^{-1} \Phi_v(c))_i|^2\biggr)^{1/2}.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Set $m = xb$ and $w = ya$. Because $u^{-1}$ is unitary, $(u^{-1} A)^* (u^{-1} B) = A^* B$ for all finite adelic matrices $A, B$ with $\kappa$ rows; in particular $(u^{-1} m)^*(u^{-1} w) = b^* (x^* y) a = 0$. Since $u^{-1} m$ is primitive over $\widehat{\mathcal O}$, its preimage lattice $\{v \in \mathbb A_f^t : u^{-1} m v \in \widehat{\mathcal O}^\kappa\}$ equals $\widehat{\mathcal O}^t$, so its relative index over $\widehat{\mathcal O}^t$ is $1$. Applying Jacobi's complementary-minor identity for the unimodular form $I_\kappa$ to the orthogonal primitive blocks $u^{-1} m$ and $u^{-1} w$ (whose column counts sum to $t + s = k$) gives
+\[
+[\det((u^{-1} w)^* (u^{-1} w))] = [\det((u^{-1} m)^* (u^{-1} m))].
+\]
+Dropping $u^{-1}$ on both sides and expanding $w^* w = a^* (y^* y) a$ yields
+\[
+[\det a]^2 \, [\det(y^* y)] = [\det(m^* m)].
+\]
+Since $\det(y^* y) \in E$, its generalized index equals $|\mathrm{Nm}_{E/\Q}(\det(y^* y))|$.
+
+(b) At each $v \in \Sigma_\infty$, the relation $r_v^* \Phi_v(y^* y) r_v = 1$ yields $|\det r_v|^2 |\Phi_v(\det(y^* y))| = 1$. Taking the product over all $v \in \Sigma_\infty$ and using $|\mathrm{Nm}_{E/\Q}(z)| = \prod_v |\Phi_v(z)|^2$ (since each $v \in \Sigma_\infty$ is complex) gives
+\[
+|\mathrm{Nm}_{E/\Q}(\det(y^* y))| = \biggl(\prod_{v \in \Sigma_\infty} |\det r_v|^2\biggr)^{-2}.
+\]
+Meanwhile $|\det a|_{\mathbb A_f} = [\det a]^{-1}$, so $|\det(r, a)|_{\mathbb A} = \bigl(\prod_v |\det r_v|^2\bigr) [\det a]^{-1}$, which cancels $\sqrt{[\det a]^2 |\mathrm{Nm}_{E/\Q}(\det(y^* y))|} = [\det a] (\prod_v |\det r_v|^2)^{-1}$ to give $1$. For the norm identity, at each $v \in \Sigma_\infty$ the matrix $\Phi_v(y) r_v$ is an isometry $\C^s \to \C^\kappa$, so
+\[
+\|\Phi_v(yc)\|_2^2 = \|\Phi_v(y) r_v (r_v)^{-1} \Phi_v(c)\|_2^2 = \|(r_v)^{-1} \Phi_v(c)\|_2^2.
+\]
+Summing over $v \in \Sigma_\infty$ gives the claimed formula.
+\end{proof}
+
+We can now prove Siegel's lemma for subspaces of $E^\kappa$ and the resulting bound on the height zeta function.
+
+\begin{lemma}[Siegel's lemma and subspace height zeta function]\label{lem:siegel-subspaces}
+Let $u \in G(\mathbb A_f)$ be unitary on $X_0 = E^\kappa$ ($k = |\kappa|$), and for any subspace $T \subseteq E^\kappa$ let $d(T)$ be the discriminant of $(T \otimes_E \mathbb A_f) \cap u \widehat{\mathcal O}^\kappa$.
+\begin{enumerate}[label=(\alph*)]
+\item Every subspace $T \subseteq E^\kappa$ of codimension $s$ is the hermitian orthogonal complement of $s$ nonzero vectors $X_1, \dots, X_s \in E^\kappa \cap u \widehat{\mathcal O}^\kappa$ satisfying
+\[
+\biggl(\prod_{i=1}^s \|X_i\|_\infty\biggr)^{2f} \le (8 f s \, \mathrm{rd}_E)^{fs}\, d(T).
+\]
+\item Summing over all $E$-subspaces $T \subseteq E^\kappa$ of codimension $s$,
+\[
+\sum_{\mathrm{codim}(T) = s} d(T)^{-(k+1)} \le (200 f k \, \mathrm{rd}_E)^{f(k+1)s}.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Write $t = \dim_E T$, so $t + s = k$. By Lemma~\ref{lem:primitive-basis}(b), choose a primitive basis $m = xb$ of $(T \otimes_E \mathbb A_f) \cap u \widehat{\mathcal O}^\kappa$, with $x \in M_{\kappa \times t}(E)$ left-invertible, $\mathrm{col}(x) = T$, $b \in \mathrm{GL}_t(\mathbb A_f)$, and $u^{-1} m$ primitive over $\widehat{\mathcal O}$. Since $x$ is left-invertible, $x^* : E^\kappa \to E^t$ is surjective, so $\dim_E(\ker x^*) = k - t = s$. Applying Lemma~\ref{lem:primitive-basis}(b) to $\ker x^*$, choose a left-invertible $y \in M_{\kappa \times s}(E)$ with left inverse $\ell \in M_{s \times \kappa}(E)$, $\mathrm{col}(y) = \ker x^*$, and $a \in \mathrm{GL}_s(\mathbb A_f)$ such that $u^{-1} ya$ is primitive over $\widehat{\mathcal O}$. Since $x^* y = 0$, Lemma~\ref{lem:jacobi-orthonorm}(a) gives
+\[
+[\det a]^2 \, |\mathrm{Nm}_{E/\Q}(\det(y^* y))| = [\det(m^* m)] = d(T)^2.
+\]
+At each infinite place $v \in \Sigma_\infty$, the columns of $\Phi_v(y)$ are linearly independent (as $\Phi_v(\ell) \Phi_v(y) = 1$), so Gram--Schmidt orthonormalization yields $r_v \in \mathrm{GL}_s(\C)$ with $(\Phi_v(y) r_v)^* (\Phi_v(y) r_v) = 1$. By Lemma~\ref{lem:jacobi-orthonorm}(b), $|\det(r, a)|_{\mathbb A} \, d(T) = 1$.
+
+Now apply the adelic form of Minkowski's second theorem (Bombieri--Vaaler~\cite{BV}, Theorem~3; compare Bost~\cite{Bost}, \S4.1 and Gaudron~\cite{Gaudron}, Th\'eor\`eme~1.1) to the adelic hermitian vector bundle on $E^s$ defined by $(r, a) \in \mathrm{GL}_s(\mathbb A_E)$: there exists $B \in \mathrm{GL}_s(E)$ whose rows $B_1, \dots, B_s \in E^s$ satisfy $a^{-1} B^{\mathsf T} \in M_{s \times s}(\widehat{\mathcal O})$ and
+\[
+|\det(r, a)|_{\mathbb A} \prod_{i=1}^s \biggl(\sum_{v \in \Sigma_\infty} \|(r_v)^{-1} \Phi_v(B_i)\|_2^2\biggr)^{f} \le (2 f s \, \mathrm{rd}_E)^{fs}.
+\]
+Set $X_i = y B_i \in E^\kappa$ for $1 \le i \le s$, and let $X \in M_{s \times \kappa}(E)$ be the matrix with rows $X_1, \dots, X_s$, so $X^{\mathsf T} = y B^{\mathsf T}$. We verify the three required properties:
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Orthogonality:} Since $y^* x = 0$ and $\det B \neq 0$, clearly $T = \mathrm{col}(x) \subseteq \ker((y B^{\mathsf T})^*)$. Conversely, since $\mathrm{col}(y) = \ker x^*$, choose $f_0, g_0$ with $y f_0 + g_0 x^* = 1$, hence $f_0^* y^* + x g_0^* = 1$. If $(y B^{\mathsf T})^* v = 0$, multiplying by $((B^{\mathsf T})^*)^{-1}$ gives $y^* v = 0$, so $v = (f_0^* y^* + x g_0^*) v = x(g_0^* v) \in T$. Thus $\ker((X^{\mathsf T})^*) = T$.
+\item \emph{Lattice membership and nonvanishing:} Because $u^{-1} y a$ and $a^{-1} B^{\mathsf T}$ are both $\widehat{\mathcal O}$-integral, their product $u^{-1} y B^{\mathsf T} = (u^{-1} y a)(a^{-1} B^{\mathsf T})$ is $\widehat{\mathcal O}$-integral; its $i$-th column is $u^{-1} X_i$, so $X_i \in E^\kappa \cap u \widehat{\mathcal O}^\kappa$. Moreover, if $y B_i = 0$ then $B_i = \ell y B_i = 0$, contradicting $\det B \neq 0$; hence $X_i \neq 0$.
+\item \emph{Norm product bound:} By Lemma~\ref{lem:jacobi-orthonorm}(b), the $i$-th factor in Minkowski's inequality is $\|y B_i\|_\infty^{2f} = \|X_i\|_\infty^{2f}$. Multiplying by $d(T) = |\det(r, a)|_{\mathbb A}^{-1}$ and using $2 \le 8$ gives
+\[
+\biggl(\prod_{i=1}^s \|X_i\|_\infty\biggr)^{2f} \le (2 f s \, \mathrm{rd}_E)^{fs} \, d(T) \le (8 f s \, \mathrm{rd}_E)^{fs} \, d(T).
+\]
+\end{enumerate}
+
+(b) Set $n_0 = f(k+1)$, $C = (8 f k \, \mathrm{rd}_E)^{n_0}$, and $L = (E^\kappa \cap u \widehat{\mathcal O}^\kappa) \setminus \{0\}$. For every nonzero $x \in E^\kappa \cap u \widehat{\mathcal O}^\kappa$, the hermitian norm $x^* x$ is a totally positive algebraic integer (since $u$ is unitary and $u^{-1} x \in \widehat{\mathcal O}^\kappa$), so by the arithmetic--geometric mean inequality its Euclidean norm over all infinite places satisfies $\|x\|_\infty \ge 1$. For any subspace $T \subseteq E^\kappa$ of codimension $s \le k$, part~(a) provides a tuple $(X_1, \dots, X_s) \in L^s$ with $T = \ker((X^{\mathsf T})^*)$ and, writing $P = \prod_{i=1}^s \|X_i\|_\infty \ge 1$,
+\[
+P^{2 n_0} = (P^{2f})^{k+1} \le \bigl((8 f k \, \mathrm{rd}_E)^{fs} d(T)\bigr)^{k+1} = C^s \, d(T)^{k+1}.
+\]
+Inverting gives
+\[
+d(T)^{-(k+1)} \le \frac{C^s}{P^{2n_0}} = \prod_{i=1}^s \mathrm{wt}(X_i), \qquad \mathrm{wt}(x) := \|x\|_\infty^{-2n_0} C.
+\]
+Since $T$ is uniquely recovered from $(X_1, \dots, X_s)$ as its hermitian orthogonal complement, the map $T \mapsto (X_1, \dots, X_s) \in L^s$ is injective, whence
+\[
+\sum_{\mathrm{codim}(T) = s} d(T)^{-(k+1)} \le \sum_{(X_1, \dots, X_s) \in L^s} \prod_{i=1}^s \mathrm{wt}(X_i) = \biggl(\sum_{x \in L} \mathrm{wt}(x)\biggr)^s.
+\]
+Under the embedding $x \mapsto (\Phi_v(x))_{v \in \Sigma_\infty}$ into $\C^{\Sigma_\infty \times \kappa} \cong \R^{2fk}$, distinct points $x, y \in L$ satisfy $x - y \in L$, hence $\|x - y\|_\infty \ge 1$; thus $L$ is $1$-separated in $\R^{2fk}$ with all points of norm at least $1$. Because the exponent $2n_0 = 2fk + 2f$ exceeds the real dimension $2fk$ by at least $2$, comparing balls of radius $1/2$ around points in dyadic shells yields the standard $1$-separated sphere-packing bound
+\[
+\sum_{x \in L} \|x\|_\infty^{-2n_0} \le 5^{2n_0} = 25^{n_0}.
+\]
+Multiplying by $C = (8 f k \, \mathrm{rd}_E)^{n_0}$ and using $25 \cdot 8 = 200$ gives $\sum_{x \in L} \mathrm{wt}(x) \le (200 f k \, \mathrm{rd}_E)^{n_0}$. Raising to the $s$-th power completes the proof.
+\end{proof}
+
+\subsubsection{Frame geometry, shared vectors, and unipotent moves}\label{subsubsec:frame-moves}
+
+We now develop the algebraic and analytic tools needed to count near terms modulo the group $U_c^0$ of rational unipotent elements of level $M$ for the class $c$ that fix every vector of the standard frame $f_{\mathrm{std}} = (e_0, \dots, e_{\varrho-1}, z)$ (we call elements of $U_c^0$ \emph{moves}). For any $\gamma \in G(E)$, write $F(\gamma) = \gamma f_{\mathrm{std}}$ for the image frame, $Z(\gamma) = f_{\mathrm{std}}^* J F(\gamma) \in M_{n \times n}(E)$ for its matrix of hermitian products with $f_{\mathrm{std}}$, $\Xi_0(\gamma) \in M_{\varrho \times n}(E)$ for the first $\varrho$ rows of $Z(\gamma)$, and $F_{X_0}(\gamma) \in M_{\kappa \times n}(E)$ for the $X_0$-coordinates of $F(\gamma)$. For a cell rank $0 \le j \le \varrho + 1$, let $Y_j(Z) \in M_{n \times n}(E)$ denote the \emph{padded leading matrix} whose first $j$ rows coincide with those of $Z$ and whose remaining rows coincide with those of the identity matrix $I_n$; its determinant is the $j$-th leading principal minor $\delta_j(Z) = \det Y_j(Z)$. We also define the \emph{shared-vector matrix} $S_j(\gamma) \in M_{\varrho \times n}(E)$ to have isotropic ($e_0, \dots, e_{\varrho-1}$) coordinates of column $k$ of $F(\gamma) \operatorname{adj}(Y_j(Z(\gamma)))$ for $k \ge j$, and $0$ in columns $k < j$.
+
+\begin{lemma}[Short $X_0$-parts, rigidity, and uniform frame independence]\label{lem:frame-short-indep}
+Assume the filling data are admissible.
+\begin{enumerate}[label=(\alph*)]
+\item Let $\gamma \in G(E)$ have cell rank $j$, with $Z = Z(\gamma)$ and $Y = Y_j(Z)$. For every index $0 \le k \le \varrho$ such that $k \ge j$ or $k = \varrho$, the vector $y = F(\gamma) Y^{-1} e_k$ has zero $e^*$-coordinates and satisfies
+\[
+5 \sum_{i \in \kappa} |\Phi_v(y_i)|^2 \le 1 \qquad (\forall v \in \Sigma_\infty).
+\]
+\item Let $t \in \bar R_0$ be a label. If $(c', \gamma)$ and $(c'', \gamma')$ are near terms for $c$ of label $t$ and there exist moves $u, u' \in U_c^0$ such that $F(u \gamma) = F(u' \gamma')$, then $(c', \gamma) = (c'', \gamma')$.
+\item If $y_v \in G_v$ satisfies $\|y_v^{-1} f_a\|_2 \le b^{37n}$ for all $a$ and $\ell_{\mathrm{Bes}}(y_v) \le b^{7n}$, then for every $x \in \C^n$ and every $0 \le a \le \varrho$,
+\[
+|x_a| \le b^{46 n^2} \biggl\|\sum_{l=0}^\varrho x_l \, y_v^{-1} f_l\biggr\|_2.
+\]
+\item If $\gamma \in G(E)$ is near and has cell rank $j$, then $S_j(u\gamma) = S_j(\gamma)$ for every $u \in U_c^0$, every entry of $S_j(\gamma)$ is in $\mathcal O_E$ whenever $\gamma$ is a term over $(c, s, c')$, and at every $v \in \Sigma_\infty$,
+\[
+|\Phi_v(S_j(\gamma)_{a, k})| \le b^{182 n^2} \qquad (0 \le a < \varrho,\ 0 \le k \le \varrho).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $k \ge j$, the cell-rank condition guarantees that column $k$ of $F(\gamma) Y^{-1}$ lies in $\mathrm{span}(f_{\mathrm{std}})$, whose $e^*$- and $X_0$-coordinates both vanish. Otherwise $k = \varrho < j$, so $j = \varrho + 1$ and $Y = Z$; setting $x = Z^{-1} e_\varrho$, we have $Z x = e_\varrho$. Hence $y = F(\gamma) x$ is orthogonal to $e_0, \dots, e_{\varrho-1}$ (so its $e^*$-coordinates vanish) and satisfies $\langle z, y \rangle = 1$, while $\langle y, y \rangle = \langle f_{\mathrm{std}} x, f_{\mathrm{std}} x \rangle = -N |x_\varrho|^2$. Writing out the hermitian form on $y$ gives $N \sum_{i \in \kappa} |\Phi_v(y_i)|^2 = 1 - (N |\Phi_v(x_\varrho)|)^2 \le 1$, and $5 \le N$ yields the bound.
+
+(b) Since $u, u' \in U_c^0$ lie over $(c, 1, c)$, $u\gamma$ lies over $(c, s, c')$ and $u'\gamma'$ lies over $(c, s', c'')$ for the reductions $s, s'$ of $\gamma, \gamma'$. Equality of frames $F(u\gamma) = F(u'\gamma')$ forces $(s')^{-1} s \in \bar R_0$; since $s$ and $s'$ have the same label $t \in \bar R_0$ (the second component in the coset decomposition of $\bar G$ modulo $\bar R_0$), we obtain $s' = s$. Therefore $c' = c''$ and $(u\gamma)^{-1}(u'\gamma') \in U_{c'}^0$, so $\gamma$ and $\gamma'$ lie in the same $(U_c^0, U_{c'}^0)$ double coset. Because near terms are chosen representatives of their double cosets, $\gamma = \gamma'$.
+
+(c) By definition of $\ell_{\mathrm{Bes}}(y_v) \le b^{7n}$, there exists $u \in U_v$ with operator norm $\|u y_v\| \le b^{7n}$. Let $T \in M_{n \times n}(\C)$ be the unitriangular matrix of $u$ on the frame $f_{\mathrm{std}}$. For any $x \in \C^n$ and $0 \le i \le \varrho$,
+\[
+|(Tx)_i| = \biggl|\sum_{l=0}^\varrho x_l \, u_{f_i, f_l}\biggr| \le \|u y_v\| \biggl\|\sum_{l=0}^\varrho x_l \, y_v^{-1} f_l\biggr\|_2 \le b^{7n} \biggl\|\sum_{l=0}^\varrho x_l \, y_v^{-1} f_l\biggr\|_2.
+\]
+Evaluating at $x = e_k$ gives $|T_{ik}| \le b^{7n} \|y_v^{-1} f_k\|_2 \le b^{44n}$. Any $\varrho \times \varrho$ minor of a matrix with entries bounded by $B$ has modulus at most $(\varrho^2 B)^\varrho$, so using $\varrho \le b$ we obtain $|(\operatorname{adj} T)_{ai}| \le (\varrho^2 b^{44n})^\varrho \le b^{(2 + 44n)\varrho}$. Since $\det T = 1$, $x = (\operatorname{adj} T) T x$, and therefore
+\[
+|x_a| \le (\varrho + 1) b^{(2 + 44n)\varrho} b^{7n} \biggl\|\sum_{l=0}^\varrho x_l \, y_v^{-1} f_l\biggr\|_2 \le b^{1 + (2+44n)\varrho + 7n} \biggl\|\sum_{l=0}^\varrho x_l \, y_v^{-1} f_l\biggr\|_2.
+\]
+Using $\varrho \ge 10^5$ and $n = \varrho + 1$, one verifies $1 + (2 + 44n)\varrho + 7n \le 46 n^2$.
+
+(d) If $u \in U_c^0$, then $Z(u\gamma) = Z(\gamma)$, and for $k \ge j$ the column $F(\gamma) \operatorname{adj}(Y) e_k$ lies in $\mathrm{span}(f_{\mathrm{std}})$, which is fixed pointwise by $u$; hence $S_j(u\gamma) = S_j(\gamma)$. If $\gamma$ is a term over $(c, s, c')$, then both $Z(\gamma)$ (hence $\operatorname{adj} Y$) and the isotropic rows of $F(\gamma)$ are $\mathcal O_E$-integral, so $S_j(\gamma)$ is $\mathcal O_E$-integral. Finally, for a near $\gamma$, pick $y \in G_\infty$ such that both $y$ and $\gamma^{-1} y$ are boxed. By Proposition~\ref{prop:boxed-points}(c), $y_v$ and $(\gamma^{-1} y)_v$ lie in the frame box of radius $b^{37n}$ and satisfy $\ell_{\mathrm{Bes}}(y_v) \le b^{6n+2} \le b^{7n}$. For $k \ge j$, write $f_{\mathrm{std}} w = F(\gamma) \operatorname{adj}(Y) e_k$ with $w \in E^n$, so $S_j(\gamma)_{a, k} = w_a$. Since $|\Phi_v(Z_{im})| \le b^{134n}$ for near $\gamma$, the adjugate bound gives $|\Phi_v((\operatorname{adj} Y)_{ik})| \le b^{(2 + 134n)\varrho}$. Passing to archimedean coordinates normalized by $\sigma_v(f_i)$ gives the vector identity
+\[
+\sum_{i=0}^\varrho \frac{\Phi_v(w_i)}{\sigma_v(f_i)} y_v^{-1} f_i = \sum_{i=0}^\varrho \frac{\Phi_v((\operatorname{adj} Y)_{ik})}{\sigma_v(f_i)} (\gamma^{-1} y)_v^{-1} f_i.
+\]
+Since $|\sigma_v(f_a) / \sigma_v(f_i)| \le b^{23\varrho}$ (from $1 \le |m_v| \le b^{23}$), the right-hand side has norm at most $b^{(2+134n)\varrho} \cdot b^{1 + 23\varrho + 37n} / |\sigma_v(f_a)|$. Applying part~(c) to the left-hand side and cancelling $|\sigma_v(f_a)|^{-1}$ gives
+\[
+|\Phi_v(w_a)| \le b^{46n^2 + (2+134n)\varrho + 1 + 23\varrho + 37n} \le b^{182 n^2}. \qedhere
+\]
+\end{proof}
+
+Next we construct the two families of unipotent moves in $U_c^0$ that equate congruent frames: isotropic moves (controlled by the frame modulus $d_j'(Z) = M \det(Y_j(Z) Y_j(Z)^*) = M \delta_j(Z) \overline{\delta_j(Z)}$) and $X_0$-moves (controlled by $d_j(Z) = M \delta_j(Z)$).
+
+\begin{proposition}[Isotropic moves via skew-hermitian lifting]\label{prop:isotropic-moves}
+Assume the filling data are admissible, and let $c \in \mathcal C$. Let $\gamma, \gamma' \in G(E)$ have the same $\mathcal O_E$-integral frame-product matrix $Z = Z(\gamma) = Z(\gamma')$ with $\delta = \delta_j(Z) \neq 0$, the same shared vectors $S_j(\gamma') = S_j(\gamma)$, and identical coordinates outside the first $\varrho$ (isotropic) rows: $F(\gamma') - F(\gamma) = \begin{pmatrix} \xi \\ 0 \end{pmatrix}$ with $\xi \in M_{\varrho \times n}(E)$. If $\xi = d_j'(Z) X$ for an $\mathcal O_E$-integral matrix $X \in M_{\varrho \times n}(E)$, then there exists a move $r \in U_c^0$ such that $F(r\gamma) = F(\gamma')$.
+\end{proposition}
+
+\begin{proof}
+Let $P = \Xi_0(\gamma) \in M_{\varrho \times n}(E)$ be the first $\varrho$ rows of $Z$, $Y = Y_j(Z)$, and $\alpha \in M_{n \times \varrho}(E)$ the first $\varrho$ columns of $\operatorname{adj}(Y)$. Since $F(\gamma)$ and $F(\gamma') = F(\gamma) + \binom{\xi}{0}$ have the same Gram matrix and the isotropic subspace $A$ is totally isotropic, expanding $(F(\gamma) + \binom{\xi}{0})^* J (F(\gamma) + \binom{\xi}{0}) = F(\gamma)^* J F(\gamma)$ yields $\xi^* P + P^* \xi = 0$. Since $d_j'(Z) = M \delta \bar\delta \in E^\times$ is real (fixed by conjugation), dividing by $d_j'(Z)$ gives
+\[
+X^* P = - P^* X.
+\]
+We claim that $X \alpha P = \delta X$. Indeed, every column $k \ge j$ of $\xi \operatorname{adj}(Y)$ vanishes because $S_j(\gamma') = S_j(\gamma)$, so $(X \operatorname{adj}(Y))_{ik} = 0$ for all $k \ge j$. If $k = \varrho < j$, then $j = \varrho + 1$ and $Y = Z$, so $P \operatorname{adj}(Y) = (\delta I_\varrho \mid 0)$; in particular $P \operatorname{adj}(Y) e_\varrho = 0$ and $P \alpha = \delta I_\varrho$. Using $P^* X = -X^* P$, we get $(P^* X) \operatorname{adj}(Y) e_\varrho = -X^* P \operatorname{adj}(Y) e_\varrho = 0$, and multiplying on the left by $\alpha^*$ gives
+\[
+\bar\delta \, X \operatorname{adj}(Y) e_\varrho = (P \alpha)^* X \operatorname{adj}(Y) e_\varrho = \alpha^* (P^* X) \operatorname{adj}(Y) e_\varrho = 0.
+\]
+Since $\delta \neq 0$, column $\varrho$ of $X \operatorname{adj}(Y)$ vanishes too. Because the rows of $Y$ indexed by $k < \min(j, \varrho)$ are rows of $P$, it follows that $X \alpha P = X \operatorname{adj}(Y) Y = \delta X$.
+
+Now define the $\varrho \times \varrho$ matrix
+\[
+\sigma = \bar\delta X \alpha - \delta (X \alpha)^* - \alpha^* (P^* X) \alpha.
+\]
+Since $P, X, \alpha, \delta$ are all $\mathcal O_E$-integral and $\mathcal O_E$ is stable under complex conjugation, $\sigma$ is $\mathcal O_E$-integral. Using $X^* P = -P^* X$, a direct computation shows $\sigma^* = -\sigma$ (skew-hermitian) and
+\[
+\sigma P = \bar\delta (X \alpha P) - \delta \alpha^* (X^* P) - \alpha^* (P^* X) \alpha P = (\delta \bar\delta) X + \delta \alpha^* (P^* X) - \delta \alpha^* (P^* X) = (\delta \bar\delta) X.
+\]
+Multiplying by $M$ gives $M \sigma P = d_j'(Z) X = \xi$. The Eichler unipotent element $r = 1 + M \iota_A \sigma \iota_A^* J$ (where $\iota_A$ embeds $A$ into the ambient space) lies in $U_c^0$ because $\sigma$ is $\mathcal O_E$-integral and skew-hermitian, and satisfies $F(r\gamma) = F(\gamma) + \binom{M \sigma P}{0} = F(\gamma) + \binom{\xi}{0} = F(\gamma')$.
+\end{proof}
+
+\begin{proposition}[Lifts of a sublattice, $X_0$-moves, and congruences modulo $M\delta$]\label{prop:x0-moves}
+Assume the filling data are admissible, and let $c \in \mathcal C$.
+\begin{enumerate}[label=(\alph*)]
+\item For any $\eta \in M_{\kappa \times \varrho}(E)$ whose columns lie in $\Lambda_c \cap X_0$, there exists a move $u \in U_c^0$ such that for all $\gamma \in G(E)$,
+\[
+F_{X_0}(u\gamma) = F_{X_0}(\gamma) - M \eta \Xi_0(\gamma).
+\]
+\item Let $L \subseteq \Lambda_c \cap X_0$ be a lattice of rank $r$ and corank $l = k - r$, with basis $m = ya$ ($y \in M_{\kappa \times r}(E)$ left-invertible, $a \in \mathrm{GL}_r(\mathbb A_f)$). Then:
+\begin{enumerate}[label=(\roman*)]
+\item The row lattice $\mathrm{col}_{\widehat{\mathcal O}}((m^* m)^{\mathsf T})$ has index $\mathrm{disc}(L)^2$ in $\widehat{\mathcal O}^r$.
+\item If $L \subseteq L_\gamma = L(c, c', \gamma)$, there exists a rational lift $w \in M_{\varrho \times r}(E)$ such that $wa$ is $\widehat{\mathcal O}$-integral and $F_{X_0}(\gamma)^* y + M \Xi_0(\gamma)^* w = 0$.
+\item If $w \in M_{\varrho \times r}(E)$ is a lift for $\gamma$ and $w' \in M_{\varrho \times r}(E)$ is any matrix whose rows satisfy $(w' a)_i - (w a)_i \in \mathrm{col}_{\widehat{\mathcal O}}((m^* m)^{\mathsf T})$ for all $1 \le i \le \varrho$, then there exists $u \in U_c^0$ with $F_{X_0}(u\gamma)^* y = -M \Xi_0(\gamma)^* w'$.
+\item The orthogonal complement lattice $P = \Lambda_c \cap X_0 \cap L^\perp$ has rank $l$, and for every integral finite idele $d \in \widehat{\mathcal O} \cap \mathbb A_f^\times$, $[P : dP] = [d]^l$.
+\end{enumerate}
+\item Let $\gamma, \gamma' \in G(E)$ both have cell rank $j$ and the same $\mathcal O_E$-integral frame-product matrix $Z$ with $\delta = \delta_j(Z) \neq 0$. If every column of $F_{X_0}(\gamma') - F_{X_0}(\gamma)$ lies in $(M\delta) (\Lambda_c \cap X_0)$, then there exists $u \in U_c^0$ such that $F_{X_0}(u\gamma') = F_{X_0}(\gamma)$.
+\item If $\gamma \in G(E)$ is near and $0 \le j \le \varrho + 1$, then both $d = M \delta_j(Z(\gamma))$ and $d' = d_j'(Z(\gamma)) = M \delta_j(Z(\gamma)) \overline{\delta_j(Z(\gamma))}$ satisfy $[d] \le b^{2n^3 f}$ and $[d'] \le b^{2n^3 f}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Embed $\eta$ into the $X_0$-block of $M_{\mathrm{amb} \times \varrho}(E)$ as $v$; then $v$ is orthogonal to $f_{\mathrm{std}}$ and has columns in $\Lambda_c$. The Eichler unipotent transformation constructed from $v$ lies in $U_c^0$ and acts on $X_0$-coordinates by subtracting $M \eta (\iota_A^* J F(\gamma)) = M \eta \Xi_0(\gamma)$.
+
+(b) For (i), since $L \subseteq \Lambda_c \cap X_0$, the Gram matrix $\Gamma = m^* m$ is $\widehat{\mathcal O}$-integral and invertible, so $[\widehat{\mathcal O}^r : \Gamma^{\mathsf T} \widehat{\mathcal O}^r] = [\det \Gamma^{\mathsf T}] = [\det \Gamma] = \mathrm{disc}(L)^2$.
+
+For (ii), by definition of $L_\gamma$, each column of $F_{X_0}(\gamma)^* m$ lies in the $\widehat{\mathcal O}$-column span of $M \Xi_0(\gamma)^*$, giving an $\widehat{\mathcal O}$-integral matrix $W \in M_{\varrho \times r}(\mathbb A_f)$ with $M \Xi_0(\gamma)^* W = F_{X_0}(\gamma)^* m$. Thus $s = -W a^{-1}$ solves the rational linear system $M \Xi_0(\gamma)^* s = -F_{X_0}(\gamma)^* y$ over $\mathbb A_f$ and lies in the open set $\{s : sa \in M_{\varrho \times r}(\widehat{\mathcal O})\}$. Writing $1 = y_0 e_0 + b_0 (M \Xi_0(\gamma)^*)$ with $y_0$ a basis of $\ker(M \Xi_0(\gamma)^*)$ and using density of $E$ in $\mathbb A_f$ to approximate $e_0 s$ by a rational matrix $t$ yields a rational solution $w = y_0 t + b_0 (-F_{X_0}(\gamma)^* y)$ with $wa$ integral and $F_{X_0}(\gamma)^* y + M \Xi_0(\gamma)^* w = 0$.
+
+For (iii), write $(m^* m)^{\mathsf T} T = ((w' - w)a)^{\mathsf T}$ with $T \in M_{r \times \varrho}(\widehat{\mathcal O})$, and set $t = (T^{\mathsf T})^*$, so $w' - w = (mt)^* y$ over $\mathbb A_f$. Defining the rational matrix $\eta = y (y^* y)^{-1} (w' - w)^* \in M_{\kappa \times \varrho}(E)$, we have $\eta^* y = w' - w$ and, over $\mathbb A_f$, $\eta = y(y^* y)^{-1} y^* m t = mt$ (since $m = ya$). Because $m$ has columns in $\Lambda_c \cap X_0$ and $t$ is $\widehat{\mathcal O}$-integral, the columns of $\eta$ lie in $\Lambda_c \cap X_0$. Applying part~(a) to $\eta$ gives $u \in U_c^0$ with
+\[
+F_{X_0}(u\gamma)^* y = F_{X_0}(\gamma)^* y - M \Xi_0(\gamma)^* \eta^* y = -M \Xi_0(\gamma)^* w - M \Xi_0(\gamma)^*(w' - w) = -M \Xi_0(\gamma)^* w'.
+\]
+
+For (iv), $P$ is the saturated lattice of $\ker y^*$ (which has dimension $k - r = l$) with respect to $C_c$. If $m_P$ is a primitive basis of $P$, then $dP$ has basis $m_P (d I_l)$, so $[P : dP] = [\det(d I_l)] = [d]^l$.
+
+(c) Set $Y = Y_j(Z)$ and $v = F_{X_0}(\gamma') - F_{X_0}(\gamma)$. By hypothesis $(M\delta)^{-1} v$ has columns in $\Lambda_c \cap X_0$, and $\operatorname{adj}(Y)$ is $\mathcal O_E$-integral; hence $\eta' := (M\delta)^{-1} v \operatorname{adj}(Y)$ has columns in $\Lambda_c \cap X_0$, and $v Y^{-1} = M \eta'$ also has columns in $\Lambda_c \cap X_0$. For any $k \ge j$ or $k = \varrho$, Lemma~\ref{lem:frame-short-indep}(a) shows that column $k$ of $v Y^{-1}$ is the difference of two vectors of squared norm $\le 1/5$ at every $w \in \Sigma_\infty$, so its squared norm is at most $2(1/5 + 1/5) = 4/5 < 1$ at every $w$. As in Proposition~\ref{prop:column-lattice}(b), a vector of $\Lambda_c \cap X_0$ with squared norm $< 1$ at every $w$ vanishes; hence columns $k \ge j$ and $k = \varrho$ of $\eta'$ vanish. Letting $\eta \in M_{\kappa \times \varrho}(E)$ be the first $\varrho$ columns of $\eta'$, we get $v = (v Y^{-1}) Y = M \eta' Y = M \eta \Xi_0(\gamma)$. Applying part~(a) to $\eta$ yields $u \in U_c^0$ with $F_{X_0}(u\gamma') = F_{X_0}(\gamma') - M \eta \Xi_0(\gamma) = F_{X_0}(\gamma)$.
+
+(d) For a near $\gamma$, $|\Phi_v(\delta)|^2 \le b^{270 n^2}$ at every $v \in \Sigma_\infty$ and $M \le b^{23}$. Therefore
+\[
+|\Phi_v(M\delta)|^2 \le b^{46 + 270n^2}, \qquad |\Phi_v(M\delta\bar\delta)|^2 \le b^{46 + 540n^2}.
+\]
+Since $300 n^2 \le n^3$ for admissible data, both exponents are at most $2n^3$. Taking the product over all $v \in \Sigma_\infty$ gives $[M\delta] \le b^{2n^3 f}$ and $[M\delta\bar\delta] \le b^{2n^3 f}$.
+\end{proof}
+
+\subsubsection{Three-round frame counting over a lattice}\label{subsubsec:frame-count}
+
+We assemble the moves of Propositions~\ref{prop:isotropic-moves} and~\ref{prop:x0-moves} via the colouring principle: if a map $\varphi : A \to Y$ has $|\mathrm{im}(\varphi)| \le N_1$ and every fibre has size $\le N_2$, then $|A| \le N_1 N_2$; in particular, if $K, K'$ are $\widehat{\mathcal O}$-modules with finite relative index $[K' : K \cap K']$ and $f : A \to (K')^\iota$ is a family such that every subset of $A$ pairwise congruent modulo $K$ has size $\le x$, then $|A| \le [K' : K \cap K']^{|\iota|} x$.
+
+Call a set $B$ of pairs $(c', \gamma)$ a \emph{frame set} for $c$ if every $\gamma$ is near, lies over $(c, s, c')$ for some $s$, and satisfies the separation property: for any $(c', \gamma), (c'', \gamma') \in B$, if $F(u\gamma) = F(u'\gamma')$ for moves $u, u' \in U_c^0$, then $(c', \gamma) = (c'', \gamma')$.
+
+\begin{proposition}[Counting frames over a lattice of bounded discriminant]\label{prop:frames-over-lattice}
+Assume the filling data are admissible. Let $c \in \mathcal C$, let $L \subseteq \Lambda_c \cap X_0$ be a lattice of rank $r$, corank $l = k - r$, and discriminant $\mathrm{disc}(L) \le H = b^{n^3 f}$, and let $B$ be a frame set for $c$ whose elements all have a cell rank and satisfy $L \subseteq L_\gamma$. Then
+\[
+|B| \le b^{2000 n^6 (l + 1) f}.
+\]
+In particular, for every label $t \in \bar R_0$, at most $b^{2000 n^6 (l + 1) f}$ near terms $(c', \gamma)$ for $c$ of label $t$ satisfy $L \subseteq L_\gamma$.
+\end{proposition}
+
+\begin{proof}
+Write $L = \mathrm{col}_{\widehat{\mathcal O}}(ya)$ with $y \in M_{\kappa \times r}(E)$ left-invertible and $a \in \mathrm{GL}_r(\mathbb A_f)$, and put $N_0 = b^{2n^3 f}$. We partition $B$ in five successive stages using the colouring principle:
+
+\emph{Stage 0 (Cell rank and frame products).} There are $\varrho + 2 \le b^2 \le b^{2f}$ possible cell ranks $j$. Fix $j$ and pass to a subset $B_1 \subseteq B$ of constant cell rank $j$. For $(c', \gamma) \in B_1$, the matrix $Z(\gamma) \in M_{n \times n}(E)$ has $\mathcal O_E$-integral entries bounded by $b^{134n}$ at every $v \in \Sigma_\infty$. By Lemma~\ref{lem:section-packing}(b) (with $|\iota| = n^2$) and $1 + 2b^{134n} \le b^{135n}$ (as $b \ge 1000$), there are at most $(b^{135n})^{2n^2 f} = b^{270 n^3 f}$ choices for $Z(\gamma)$. Fix $Z$ and pass to a nonempty subset $B_2 \subseteq B_1$ with $Z(\gamma) = Z$ and $\delta = \delta_j(Z) \neq 0$. Set $d = M\delta$ and $d' = d_j'(Z) = M\delta\bar\delta$; by Proposition~\ref{prop:x0-moves}(d), $[d] \le N_0$ and $[d'] \le N_0$, and also $\mathrm{disc}(L)^2 \le H^2 = N_0$.
+
+\emph{Stage 1 (Lifts of $L$).} By Proposition~\ref{prop:x0-moves}(b)(ii), each $p = (c', \gamma) \in B_2$ admits a rational lift $w_p \in M_{\varrho \times r}(E)$ with $w_p a$ integral. Colour $B_2$ by the $\varrho$ rows of $w_p a \in (\widehat{\mathcal O}^r)^\varrho$ modulo $\mathrm{col}_{\widehat{\mathcal O}}((m^* m)^{\mathsf T})$, which has index $\mathrm{disc}(L)^2 \le N_0$ by Proposition~\ref{prop:x0-moves}(b)(i). This introduces a factor of at most $\mathrm{disc}(L)^{2\varrho} \le N_0^\varrho$. On each nonempty colour class $B_3 \subseteq B_2$, fix $p_1 \in B_3$; by Proposition~\ref{prop:x0-moves}(b)(iii), for every $p \in B_3$ there exists a move $u_p \in U_c^0$ such that $F_{X_0}(u_p \gamma)^* y = F_{X_0}(u_{p_1} \gamma_1)^* y$.
+
+\emph{Stage 2 ($X_0$-part of the frame).} On $B_3$, put $x_p = F_{X_0}(u_p \gamma)$. For every $p \in B_3$, the $n$ columns of $x_p - x_{p_1}$ lie in $\Lambda_c \cap X_0$ (as $u_p \gamma$ and $u_{p_1} \gamma_1$ have the same $Z$, hence the same $z$-coordinate) and are orthogonal to $y$, so they lie in $P = \Lambda_c \cap X_0 \cap L^\perp$. Colour $B_3$ by the $n$ columns of $x_p - x_{p_1}$ modulo $dP$, which has index $[d]^l \le N_0^l$ by Proposition~\ref{prop:x0-moves}(b)(iv). This introduces a factor of at most $[d]^{ln} \le N_0^{ln}$. On each nonempty colour class $B_4 \subseteq B_3$, fix $p_2 \in B_4$; for every $p \in B_4$ the columns of $x_p - x_{p_2}$ lie in $d(\Lambda_c \cap X_0)$, so Proposition~\ref{prop:x0-moves}(c) yields $v_p \in U_c^0$ with $F_{X_0}(v_p u_p \gamma) = x_{p_2}$. Setting $u_p' = v_p u_p \in U_c^0$, all elements of $B_4$ have the same moved $X_0$-part.
+
+\emph{Stage 3 (Shared vectors and isotropic part).} By Lemma~\ref{lem:frame-short-indep}(d), for $p \in B_4$ the matrix $S_j(\gamma) \in M_{\varrho \times n}(E)$ has $\mathcal O_E$-integral entries bounded by $b^{182 n^2}$ at every $v \in \Sigma_\infty$. By Lemma~\ref{lem:section-packing}(b) (with $|\iota| = \varrho n$) and $1 + 2b^{182 n^2} \le b^{183 n^2}$, there are at most $b^{366 n^4 f}$ choices for $S_j(\gamma)$. Fix $S_j$ and pass to $B_5 \subseteq B_4$. Colour $B_5$ by the $\varrho$ isotropic rows of $F(u_p' \gamma)$ (which are $\widehat{\mathcal O}$-integral) modulo $d' \widehat{\mathcal O}^n$, of index $[d']^n \le N_0^n$; this introduces a factor of at most $[d']^{n\varrho} \le N_0^{n\varrho}$. If $p, q \in B_5$ lie in the same colour class, then $u_p' \gamma$ and $u_q' \gamma'$ have the same $Z$, the same shared vectors (by $U_c^0$-invariance), the same $X_0$-part (hence identical coordinates outside the isotropic rows, since $Z$ fixes the $z$- and $e^*$-rows), and isotropic rows congruent modulo $d'$. By Proposition~\ref{prop:isotropic-moves}, there exists $r_0 \in U_c^0$ with $F(r_0 u_p' \gamma) = F(u_q' \gamma')$, whence $p = q$ by the frame-set separation property. Thus each colour class in $B_5$ has size at most $1$.
+
+Multiplying the factors across all stages yields
+\[
+|B| \le b^{2f} \cdot b^{270 n^3 f} \cdot N_0^\varrho \cdot N_0^{ln} \cdot b^{366 n^4 f} \cdot N_0^{n\varrho} = b^{\bigl(2 + 270n^3 + 366n^4 + 2n^3(\varrho + ln + n\varrho)\bigr) f}.
+\]
+Since $n = \varrho + 1 \ge 1$, the bracketed coefficient is bounded by $2000 n^6 (l + 1)$, giving $|B| \le b^{2000 n^6 (l + 1) f}$. Finally, by Lemma~\ref{lem:frame-short-indep}(b), the set of near terms $(c', \gamma)$ for $c$ of fixed label $t \in \bar R_0$ with $L \subseteq L_\gamma$ is a frame set for $c$, yielding the second assertion.
+\end{proof}
+
+\subsubsection{Class averaging and sums over lattices of given corank}\label{subsubsec:corank-sum}
+
+To sum $\mathrm{disc}(L)^{-k}$ over all classes $c \in \mathcal C$ and all lattices $L \subseteq \Lambda_c \cap X_0$ of corank $l$ and discriminant at most $H = b^{n^3 f}$, we exploit the level-$\bar\pi$ condition defining $\Lambda_c \cap X_0$: if $g_c \in G(\mathbb A_f)$ represents $c$, then $v \in \Lambda_c \cap X_0$ if and only if $g_c^{-1} v \in \widehat{\mathcal O}^\kappa$ and $(g_c^{-1} v)_{k_0} \in \bar\pi \widehat{\mathcal O}$. Let $K_{\mathrm{std}} \subset G(\mathbb A_f)$ be the stabilizer of $\widehat{\mathcal O}^\kappa$, and let $K_{\mathrm{stab}} \subseteq K_{\mathrm{std}}$ be the subgroup of elements whose $k_0$-th row of the inverse is congruent to $e_{k_0}^{\mathsf T}$ modulo $\bar\pi$. Set $\Phi = K_{\mathrm{std}} / K_{\mathrm{stab}}$.
+
+\begin{lemma}[Class averaging and linear forms vanishing modulo $\bar\pi$]\label{lem:class-avg-forms}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Let $A$ be a finite nonempty set with a map $a : A \to G(\mathbb A_f)$, let $f : \mathcal C \to [0, \infty]$, and let $C_0 \ge 0$. If $\sum_{\varphi \in A} f([u a(\varphi)]) \le |A| C_0$ for every $u \in G(\mathbb A_f)$, then $\sum_{c \in \mathcal C} f(c) \le |\mathcal C| C_0$.
+\item Let $m \in M_{\kappa \times r}(\mathbb A_f)$ be primitive over $\widehat{\mathcal O}$ with $r + l = k$, let $A \in \mathrm{GL}_r(\mathbb A_f)$ be $\widehat{\mathcal O}$-integral, and let $d \in \widehat{\mathcal O} \cap \mathbb A_f^\times$. Let $B$ be a set and $Y : B \to \widehat{\mathcal O}^\kappa$ a map such that for every $a \in B$, $Y(a)^{\mathsf T} m A \in d \widehat{\mathcal O}^r$, and whenever $Y(a) - Y(b) \in d \widehat{\mathcal O}^\kappa$ one has $a = b$. Then
+\[
+|B| \le [\det A]\, [d]^l.
+\]
+\item Let $u \in G(\mathbb A_f)$ and choose a representative $y_\varphi \in K_{\mathrm{std}}$ in each coset $\varphi \in \Phi$. For any lattice $L \subseteq u \widehat{\mathcal O}^\kappa$ of rank $r$ and corank $l = k - r$, there exists an $r$-dimensional subspace $V \subseteq E^\kappa$ such that $L$ has finite index $i = [\Lambda_V : L]$ in the saturated lattice $\Lambda_V = (V \otimes_E \mathbb A_f) \cap u \widehat{\mathcal O}^\kappa$, $\mathrm{disc}(L) = d(V) \cdot i$, and at most $i (N^f)^l$ cosets $\varphi \in \Phi$ have the property that row $k_0$ of $y_\varphi^{-1} u^{-1}$ maps $L$ into $\bar\pi \widehat{\mathcal O}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since every class $c = [g]$ appears as $[u a(\varphi_0)]$ for $u = g a(\varphi_0)^{-1}$, $f(c) < \infty$ for all $c \in \mathcal C$. Consider the smooth function $\delta(g) = C_0 - f([g])$ on $G(E) \backslash G(\mathbb A_f) / K_{\mathrm{src}}$. By hypothesis $\sum_{\varphi \in A} \delta(g a(\varphi)) \ge 0$ for all $g \in G(\mathbb A_f)$. Integrating over $G(E) \backslash G(\mathbb A_f) / K_{\mathrm{src}}$ and using right-translation invariance of the class integral (since $K_{\mathrm{src}}$ is neat, so every class carries equal mass) gives
+\[
+0 \le \int \sum_{\varphi \in A} \delta(g a(\varphi)) \, dg = |A| \int \delta(g) \, dg = |A| \sum_{c \in \mathcal C} (C_0 - f(c)).
+\]
+Dividing by $|A| > 0$ yields $\sum_{c \in \mathcal C} f(c) \le |\mathcal C| C_0$.
+
+(b) Because $m$ is primitive over $\widehat{\mathcal O}$, we may extend it to a unimodular matrix $U \in \mathrm{GL}_\kappa(\widehat{\mathcal O})$ whose first $r$ columns form $m$. For $a \in B$, set $W(a) = d^{-1} Y(a)^{\mathsf T} m A \in \widehat{\mathcal O}^r$ and let $R(a) \in \widehat{\mathcal O}^l$ be the tuple of values of $Y(a)^{\mathsf T}$ on the remaining $l$ columns of $U$. Note that if $W(a) - W(b) \in A^{\mathsf T} \widehat{\mathcal O}^r$ and $R(a) - R(b) \in d \widehat{\mathcal O}^l$, then writing $W(a) - W(b) = A^{\mathsf T} s$ with $s \in \widehat{\mathcal O}^r$ gives $d^{-1}(Y(a) - Y(b))^{\mathsf T} m = s^{\mathsf T} \in \widehat{\mathcal O}^r$, so $d^{-1}(Y(a) - Y(b))^{\mathsf T} U \in \widehat{\mathcal O}^\kappa$, whence $Y(a) - Y(b) \in d \widehat{\mathcal O}^\kappa$ and therefore $a = b$. Colouring $B$ first by $W(a)$ modulo $A^{\mathsf T} \widehat{\mathcal O}^r$ (index $[\det A]$) and then by $R(a)$ modulo $d \widehat{\mathcal O}^l$ (index $[d]^l$) gives $|B| \le [\det A] [d]^l$.
+
+(c) Write $L = \mathrm{col}_{\widehat{\mathcal O}}(m_V A)$ where $m_V$ is a primitive basis of the saturated lattice $\Lambda_V = (V \otimes_E \mathbb A_f) \cap u \widehat{\mathcal O}^\kappa$ for $V = E \cdot L$ ($\dim_E V = r$) and $A \in \mathrm{GL}_r(\mathbb A_f)$ is $\widehat{\mathcal O}$-integral. Then $i = [\Lambda_V : L] = [\det A] \ge 1$ and $\mathrm{disc}(L) = d(V) [\det A] = d(V) i$. Let $B \subseteq \Phi$ be the set of cosets $\varphi$ such that row $k_0$ of $y_\varphi^{-1} u^{-1}$ maps $L$ into $\bar\pi \widehat{\mathcal O}$, and let $Y(\varphi) \in \widehat{\mathcal O}^\kappa$ be row $k_0$ of $y_\varphi^{-1}$. Then $Y(\varphi)^{\mathsf T} (u^{-1} m_V) A \in \bar\pi \widehat{\mathcal O}^r$. Moreover, if $Y(\varphi) - Y(\varphi') \in \bar\pi \widehat{\mathcal O}^\kappa$, then $(y_\varphi^{-1} - y_{\varphi'}^{-1}) y_{\varphi'}$ has $k_0$-th row divisible by $\bar\pi$, so $y_\varphi^{-1} y_{\varphi'} \in K_{\mathrm{stab}}$ and hence $\varphi = \varphi'$. Since $[\bar\pi]^2 = [\bar\pi \pi] = [N] = N^{2f}$ gives $[\bar\pi] = N^f$, part~(b) applied to the primitive matrix $u^{-1} m_V$ and $d = \bar\pi$ yields $|B| \le [\det A] [\bar\pi]^l = i (N^f)^l$.
+\end{proof}
+
+\begin{proposition}[Sum over lattices of fixed corank across all classes]\label{prop:corank-sum}
+Assume the filling data are admissible, and let $r + l = k$. Then
+\[
+\sum_{c \in \mathcal C} \sum_{\substack{L \subseteq \Lambda_c \cap X_0 \\ \mathrm{rk}(L) = r,\ \mathrm{disc}(L) \le H}} \mathrm{disc}(L)^{-k} \le \frac{|\mathcal C|}{N^{kf}} \tau^{l+1}.
+\]
+\end{proposition}
+
+\begin{proof}
+By admissibility, $|\Phi| = [K_{\mathrm{std}} : K_{\mathrm{stab}}] \ge (N^k / b)^f > 0$, so $\Phi$ is finite and nonempty. By Lemma~\ref{lem:class-avg-forms}(a) applied to the map $\varphi \mapsto \varphi_{\mathrm{rep}} \in K_{\mathrm{std}}$, it suffices to fix $u \in G(\mathbb A_f)$ and prove
+\[
+\sum_{\varphi \in \Phi} \sum_{\substack{L \subseteq \Lambda_{[u \varphi_{\mathrm{rep}}]} \cap X_0 \\ \mathrm{rk}(L) = r,\ \mathrm{disc}(L) \le H}} \mathrm{disc}(L)^{-k} \le \frac{|\Phi|}{N^{kf}} \tau^{l+1}.
+\]
+For each $\varphi \in \Phi$, the chosen class representative of $[u \varphi_{\mathrm{rep}}]$ has the form $\eta_\varphi u y_\varphi$ with $\eta_\varphi \in G(E)$ and $y_\varphi \in K_{\mathrm{std}}$ lying in the coset $\varphi$ (because $K_{\mathrm{src}} \subseteq K_{\mathrm{stab}}$). Multiplication by the rational isometry $\eta_\varphi^{-1}$ injects lattices $L \subseteq \Lambda_{[u \varphi_{\mathrm{rep}}]} \cap X_0$ of rank $r$ and discriminant $\le H$ into lattices $L' \subseteq u \widehat{\mathcal O}^\kappa$ of the same rank and discriminant on which row $k_0$ of $y_\varphi^{-1} u^{-1}$ vanishes modulo $\bar\pi$. Interchanging the sum over $\varphi \in \Phi$ and $L' \subseteq u \widehat{\mathcal O}^\kappa$, Lemma~\ref{lem:class-avg-forms}(c) assigns to each $L'$ a subspace $V = E \cdot L'$ of dimension $r$ (codimension $l$) with $L' \subseteq \Lambda_V$, index $i = [\Lambda_V : L'] \ge 1$, discriminant $d(V) i \le H$ (with $d(V) \ge 1$ since $u$ is unitary), and at most $i (N^f)^l$ contributing cosets $\varphi$.
+
+Set $\mu = 2\varrho + 4$. For any reals $d, i \ge 1$ with $di \le H$ and $r \le k$, we have $i \le H$, $d^{k+1} \le d^{k+\mu+1}$, and $i^{r+\mu} \le i^{k+\mu+1}$, whence
+\[
+i (di)^{-k} = i (di)^{\mu + 1} d^{-(k+\mu+1)} i^{-(k+\mu+1)} \le H^{\mu + 2} d^{-(k+1)} i^{-(r+\mu)}.
+\]
+Summing over all $L'$ grouped by $V$ gives
+\[
+\sum_{\varphi \in \Phi} \sum_{L} \mathrm{disc}(L)^{-k} \le (N^f)^l H^{2\varrho + 6} \sum_{\mathrm{codim}(V) = l} d(V)^{-(k+1)} \sum_{\substack{M \subseteq \Lambda_V \\ [\Lambda_V : M] < \infty}} [\Lambda_V : M]^{-(r + 2\varrho + 4)}.
+\]
+For each $V$, the inner sublattice zeta sum is bounded by $\zeta_{\widehat{\mathcal O}}(2\varrho + 4)^r \le 2^r \le 2^k$ (as $\zeta_{\widehat{\mathcal O}}(2\varrho + 4)^{\varrho + 1} \le 2$ from the degree bound on $E$ in Paper~I~\cite{PaperI}). Applying Lemma~\ref{lem:siegel-subspaces}(b) to the sum over $V$ yields
+\[
+\sum_{\varphi \in \Phi} \sum_{L} \mathrm{disc}(L)^{-k} \le (N^f)^l H^{2\varrho + 6} \, (200 f k \, \mathrm{rd}_E)^{f(k+1)l} \, 2^k.
+\]
+We now absorb these factors into $\tau^{l+1} / b^f$. First, by admissibility we have $2 \le b$ and $k \le f$, so $2^k \le b^f$; moreover $1 + n^3(2\varrho + 6) + 1 \le 8n^9 \le 10^5 n^9$, so
+\[
+b^f H^{2\varrho + 6} 2^k \le b^{(1 + n^3(2\varrho + 6) + 1) f} \le b^{10^5 n^9 f} \le \tau.
+\]
+Second, write $X = 200 f k \, \mathrm{rd}_E$; by admissibility $N \le b^{60n}$, $X^{1000} \le b$, and $1000(2\varrho + 2) \le k$, which implies $60n \cdot 1000 + (k + 1) \le 250 k$. Raising to the $1000$-th power gives
+\[
+\bigl(N^f X^{f(k+1)}\bigr)^{1000} = \bigl(N^{1000} (X^{1000})^{k+1}\bigr)^f \le \bigl(b^{60n \cdot 1000} b^{k+1}\bigr)^f \le b^{250 k f} = (\tau^4)^{250} = \tau^{1000},
+\]
+so $N^f X^{f(k+1)} \le \tau$. Combining the two estimates yields
+\[
+(N^f)^l H^{2\varrho + 6} X^{f(k+1)l} 2^k = \frac{b^f H^{2\varrho + 6} 2^k \cdot (N^f X^{f(k+1)})^l}{b^f} \le \frac{\tau^{l+1}}{b^f}.
+\]
+Finally, since $|\Phi| \ge (N^k / b)^f = N^{kf} / b^f$, we have $\tau^{l+1} / b^f \le |\Phi| \tau^{l+1} / N^{kf}$, completing the proof.
+\end{proof}
+
+\subsubsection{Assembly of Input (RT3)}\label{subsubsec:rt3-assembly}
+
+For classes $c, c' \in \mathcal C$ and corank $l \ge 0$, let $\mathcal P_l(c, c')$ denote the set of near pairs $(\gamma, \gamma')$ over an agreeing block $(c, s, c')$ whose common lattice $L_{12} = L_\gamma \cap L_{\gamma'} \cap \mathrm{clink}(\gamma, \gamma')$ has corank $l$ (that is, $\dim_E \mathrm{clink}(\gamma, \gamma') + l = k$) and discriminant $d = \mathrm{disc}(L_{12}) \le H = b^{n^3 f}$. Recall the counting scale $n_p = |\bar R_0| \cdot |\mathcal C| / N^{kf}$.
+
+\begin{theorem}[Input (RT3): lattice count and pair-discriminant sum]\label{thm:rt3-count}
+Assume the filling data are admissible.
+\begin{enumerate}[label=(\alph*)]
+\item For each class $c \in \mathcal C$, label $t \in \bar R_0$, and lattice $L \subseteq \Lambda_c \cap X_0$ of corank $l = k - r$ and discriminant $\mathrm{disc}(L) \le H$, at most $b^{2000 n^6 (l + 1) f}$ near terms $(c', \gamma)$ for $c$ of label $t$ satisfy $L \subseteq L_\gamma$.
+\item For every $r + l = k$,
+\[
+\sum_{c \in \mathcal C} \sum_{\substack{L \subseteq \Lambda_c \cap X_0 \\ \mathrm{rk}(L) = r,\ \mathrm{disc}(L) \le H}} \mathrm{disc}(L)^{-k} \le \frac{|\mathcal C|}{N^{kf}} \tau^{l+1}.
+\]
+\item For every $l \le n^3$,
+\[
+\sum_{c, c' \in \mathcal C} \sum_{(\gamma, \gamma') \in \mathcal P_l(c, c')} \mathrm{disc}(L_{12})^{-k} \le \tau^{l+2} n_p.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Parts~(a) and~(b) are Proposition~\ref{prop:frames-over-lattice} and Proposition~\ref{prop:corank-sum}, respectively.
+
+For part~(c), if $l > k$ then $\mathcal P_l(c, c')$ is empty for all $c, c'$ and the bound is trivial. Assume $l \le k$ and set $r = k - l$. Fix $c \in \mathcal C$. For every $c' \in \mathcal C$ and $(\gamma, \gamma') \in \mathcal P_l(c, c')$, both terms lie over a common agreeing block $(c, s, c')$, so they share the label $t \in \bar R_0$ of $s$, and their common lattice $L_{12} \subseteq \Lambda_c \cap X_0$ has rank $r$, discriminant $\le H$, and satisfies $L_{12} \subseteq L_\gamma$ and $L_{12} \subseteq L_{\gamma'}$. Consider the injective map $(c', (\gamma, \gamma')) \mapsto ((c', \gamma), (c', \gamma'))$. For each fixed pair $(t, L)$ with $t \in \bar R_0$ and $L \subseteq \Lambda_c \cap X_0$ of rank $r$ and $\mathrm{disc}(L) \le H$, let $\mathcal T(t, L)$ be the set of near terms $(c', \gamma)$ for $c$ of label $t$ with $L \subseteq L_\gamma$. Every $(c', (\gamma, \gamma'))$ with label $t$ and common lattice $L$ maps into $\mathcal T(t, L) \times \mathcal T(t, L)$. By part~(a), $|\mathcal T(t, L)| \le b^{e}$ with $e = 2000 n^6 (l + 1) f$. Because $l \le n^3$ and $n \ge 1$,
+\[
+2e = 4000 n^6 (l + 1) f \le 4000 n^6 (2 n^3) f = 8000 n^9 f \le 10^5 n^9 f,
+\]
+whence $|\mathcal T(t, L) \times \mathcal T(t, L)| \le b^{2e} \le b^{10^5 n^9 f} \le \tau$. Grouping the sum over $(c', (\gamma, \gamma'))$ by $(t, L)$ therefore gives
+\[
+\sum_{c' \in \mathcal C} \sum_{(\gamma, \gamma') \in \mathcal P_l(c, c')} \mathrm{disc}(L_{12})^{-k} \le |\bar R_0| \cdot \biggl(\sum_{\substack{L \subseteq \Lambda_c \cap X_0 \\ \mathrm{rk}(L) = r,\ \mathrm{disc}(L) \le H}} \mathrm{disc}(L)^{-k}\biggr) \cdot \tau.
+\]
+Summing over all $c \in \mathcal C$ and applying part~(b) yields
+\[
+\sum_{c, c' \in \mathcal C} \sum_{(\gamma, \gamma') \in \mathcal P_l(c, c')} \mathrm{disc}(L_{12})^{-k} \le |\bar R_0| \cdot \frac{|\mathcal C|}{N^{kf}} \tau^{l+1} \cdot \tau = \tau^{l+2} n_p.
+\]
+\end{proof}

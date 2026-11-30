@@ -1,0 +1,966 @@
+\section{Remaining-term inputs (RT1)--(RT3)}\label{sec:remaining-inputs}
+
+Throughout this section we work with admissible filling data of shape $(\varrho,\kappa)$ over a CM field $E$ containing a primitive $5040$th root of unity, as established in Papers~I and~II~\cite{PaperI,PaperII}. Write $k=|\kappa|$, $n=\varrho+1$, and $f$ for the number of infinite places of $E$, with a chosen complex embedding $\Phi_v\colon E\hookrightarrow \C$ at each infinite place $v$ and $|\alpha|_v=|\Phi_v(\alpha)|$. Let $\mathbb{A}_f$ be the ring of finite adeles of $E$ and $\widehat{\mathcal{O}}_E\subset \mathbb{A}_f$ its subring of integral finite adeles. For a finite adele $u\in\mathbb{A}_f$, we write $[u]\in\R_{\ge 0}$ for its generalized index, defined as the inverse of the Haar-measure scaling factor of multiplication by $u$ when $u\in\mathbb{A}_f^\times$, and $0$ otherwise; for $\alpha\in E^\times$, $[\alpha]=|\mathrm{Nm}_{E/\Q}(\alpha)|=\prod_v|\alpha|_v^2$.
+
+The ambient hermitian space $V$ over $E$ has basis $e_0,\dots,e_{\varrho-1};\, x_1,\dots,x_k,z;\, e_0^*,\dots,e_{\varrho-1}^*$ with Gram matrix $J_0$ consisting of $\varrho$ hyperbolic planes $(e_a,e_a^*)$ around the middle block $T_0=\operatorname{diag}(I_k,-N)$, where $N$ is the level prime of the filling. Set $X_0=\operatorname{span}_E(x_1,\dots,x_k)$, $A=\operatorname{span}_E(e_0,\dots,e_{\varrho-1})$, $A^+=A\oplus Ez$, and let $f_{\mathrm{std}}=(e_0,\dots,e_{\varrho-1},z)$ denote the standard frame. Let $G=U(V,J_0)$, let $\mathcal{C}$ be the finite set of classes of the definite unitary group $U(X_0)$ with chosen adelic representatives $h_c$ and lattices $\Lambda_c=h_c\Lambda_0$, and let $T_c$ be the unimodular middle Gram matrix of $\Lambda_c$ with hyperbolic extension $J_c$. For $\gamma\in G(E)$ and $c,c'\in\mathcal{C}$, set $k_\gamma=h_c^{-1}\gamma h_{c'}\in G(\mathbb{A}_f)$. Let $M=p_0p_1$ be the congruence level, $b\ge 1000$ the size parameter, $\tau=b^{kf/4}$ the tail scale, $\bar G$ the finite residue group modulo the chosen level places, and $\Gamma(c,s,c')$ the set of rational $\gamma\in G(E)$ for which $k_\gamma$ stabilizes $\Lambda_0$ and reduces to $s\in\bar G$. Write $U_c$ for the rational unipotent group of class $c$ and $U_c^0\le U_c$ for its subgroup fixing every vector of the frame $f_{\mathrm{std}}$. Let $C_c\colon X_0(\mathbb{A}_f)\to \mathbb{A}_f^{k+1}$ be the matrix expressing the standard orthonormal basis of $X_0$ in the middle lattice basis of $\Lambda_c$, so that $C_c^* T_c C_c=I_k$, and write $\Lambda_c\cap X_0=\{v\in X_0(\mathbb{A}_f): C_c v\in \widehat{\mathcal{O}}_E^{k+1}\}$.
+
+
+\subsection{Shared box, lattice, and link-discriminant preliminaries}\label{subsec:rt-prelims}
+
+\subsubsection{Residue domains, boxed points, and the column lattice}\label{subsubsec:box-column}
+
+We next construct the measurable fundamental domain for $M\mathcal O_E$ at infinity, establish the uniform frame bounds on boxed points, and prove that the column lattice of $\Lambda_c \cap X_0$ has covolume at least $1$.
+
+\begin{lemma}[Measurable coset sections and integral vector packing]\label{lem:section-packing}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Let $V$ be a standard Borel abelian group with measurable addition, $L \subseteq V$ a countable subgroup, and $B \subseteq V$ a measurable set meeting every coset $L + w$ in a finite nonempty set. Then there exists a measurable subset $D \subseteq B$ containing a unique representative of every coset $L + w$.
+\item Let $\iota$ be a finite set, $r \ge 0$, and $F : A \to E^\iota$ an injective map on a set $A$ such that for every $a \in A$ and $i \in \iota$, $F(a)_i \in \mathcal O_E$ and $|\Phi_v(F(a)_i)| \le r$ for all $v \in \Sigma_\infty$. Then
+\[
+|A| \le (1 + 2r)^{2|\iota| f}.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since $V$ is standard Borel, there exists a Borel embedding $\psi : V \hookrightarrow \R$. For each $\ell \in L$, the set $S_\ell = \{w \in V : \ell + w \in B \implies \psi(w) \le \psi(\ell + w)\}$ is measurable. Set $D = B \cap \bigcap_{\ell \in L} S_\ell$; since $L$ is countable, $D$ is measurable and $D \subseteq B$. For any $w \in V$, the finite nonempty set $\{\ell \in L : \ell + w \in B\}$ attains a minimum of $\ell \mapsto \psi(\ell + w)$ at some $\ell_0 \in L$. Then $\ell_0 + w \in D$, and if $\ell + w \in D$ as well, then $\psi(\ell + w) = \psi(\ell_0 + w)$, whence $\ell + w = \ell_0 + w$ by injectivity of $\psi$, so $\ell = \ell_0$.
+
+(b) Embed $A$ into $\C^{\iota \times \Sigma_\infty} \cong \R^{2|\iota|f}$ via $\widetilde F(a)_{(i,v)} = \Phi_v(F(a)_i)$, endowed with the complex sup-norm $\|w\|_\infty = \max_{(i,v)} |w_{i,v}|$. By hypothesis $\|\widetilde F(a)\|_\infty \le r$ for all $a \in A$. If $a \neq a'$ in $A$, injectivity of $F$ gives some $i \in \iota$ with $F(a)_i - F(a')_i \in \mathcal O_E \setminus \{0\}$. Since a nonzero algebraic integer has norm at least $1$, it cannot have all archimedean conjugates strictly less than $1$; hence $\|\widetilde F(a) - \widetilde F(a')\|_\infty \ge 1$. Packing disjoint polydisks (products of open disks of radius $1/2$ in $\C$, each of Lebesgue measure $(\pi/4)^{|\iota|f}$) inside the polydisk of radius $r + 1/2$ (of Lebesgue measure $(\pi(r+1/2)^2)^{|\iota|f}$) gives $|A| \le \bigl(\pi(r+1/2)^2 / (\pi/4)\bigr)^{|\iota|f} = (1 + 2r)^{2|\iota|f}$.
+\end{proof}
+
+\begin{proposition}[Residue domain, boxed points, and uniform frame bounds]\label{prop:boxed-points}
+For admissible filling data:
+\begin{enumerate}[label=(\alph*)]
+\item There exists a measurable set $D \subseteq \C^{\Sigma_\infty}$ of unique coset representatives for $\C^{\Sigma_\infty} / M\mathcal O_E$ (embedded via $x \mapsto (\Phi_v(Mx))_v$) such that $|w_v| \le b^{26}$ for every $w \in D$ and $v \in \Sigma_\infty$.
+\item Fix such a domain $D$. Call an archimedean point $y = (y_v)_{v \in \Sigma_\infty} \in G_\infty$ \emph{reduced} if every strictly superdiagonal entry of its rational Gram--Schmidt triangular matrix lies in $D$, and \emph{boxed} if it is reduced and satisfies the cut condition $\ell_{\mathrm{Bes}}(y_v) \le b^{6n+2}$ at every $v \in \Sigma_\infty$. Then the set of boxed points is measurable and left-invariant under $U_\infty^0$.
+\item At every boxed point $y$ and every $v \in \Sigma_\infty$, each entry of the Gram--Schmidt matrix of $y_v$ has modulus at most $b^{26}$, and every frame vector $y_v^{-1} f_a$ ($0 \le a \le \varrho$) satisfies
+\[
+\|y_v^{-1} f_a\|_2 \le b^{27} \ell_{\mathrm{Bes}}(y_v) \le b^{37 n}.
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Let $B = \{w \in \C^{\Sigma_\infty} : |w_v| \le b^{26}\ \forall v \in \Sigma_\infty\}$. By the strong approximation bound for the different generator $\delta_E \in \mathfrak D_{E/\Q}$ (Paper~I~\cite{PaperI}), for any $w \in \C^{\Sigma_\infty}$ there exists $a \in \mathcal O_E$ such that
+\[
+\bigl|-w_v / M - \Phi_v(a)\bigr| \le (2f)^2 |\Phi_v(\delta_E)| \qquad (\forall v \in \Sigma_\infty).
+\]
+Multiplying by $M$ and using the admissibility bounds $M \le b^{23}$, $2f \le b$, and $|\Phi_v(\delta_E)| \le b$ gives $|\Phi_v(Ma) + w_v| \le b^{23} \cdot b^2 \cdot b = b^{26}$, so $(M\mathcal O_E + w) \cap B$ is nonempty. Moreover, if $|\Phi_v(Ma) + w_v| \le b^{26}$ for all $v$, then $|\Phi_v(Ma)| \le b^{26} + \|w\|_\infty$, so Lemma~\ref{lem:section-packing}(b) (with $|\iota| = 1$) shows that $(M\mathcal O_E + w) \cap B$ is finite. Applying Lemma~\ref{lem:section-packing}(a) to the countable subgroup $M\mathcal O_E \subset \C^{\Sigma_\infty}$ yields the measurable fundamental domain $D \subseteq B$.
+
+(b) The entries of the rational Gram--Schmidt triangular matrix are measurable functions of $y$, and $y \mapsto \ell_{\mathrm{Bes}}(y_v)$ is measurable; hence the reduced points and the boxed points are measurable. Any $u \in U_\infty^0$ fixes every frame vector $f_a$, so $y \mapsto u y$ leaves the Gram--Schmidt frame and its triangular matrix unchanged, while $u_v \in U_\infty$ preserves $\ell_{\mathrm{Bes}}(y_v)$. Thus the set of boxed points is left-invariant under $U_\infty^0$.
+
+(c) At each $v \in \Sigma_\infty$, the basis scale of the $a$-th frame vector is $\sigma_v(f_a) = m_v^{\varrho - a} / \sqrt{N}$, where $|m_v| \ge 1$ by admissibility. Hence for $a \le b'$,
+\[
+\biggl|\frac{\sigma_v(f_{b'})}{\sigma_v(f_a)}\biggr| = |m_v|^{a - b'} \le 1.
+\]
+The $(a, b')$-entry of the unscaled Gram--Schmidt matrix of $y_v$ is $R_{a, b'}(y)_v \cdot (\sigma_v(f_{b'}) / \sigma_v(f_a))$, where $R(y)$ is the rational triangular matrix (which is unitriangular). For $a < b'$, $R_{a, b'}(y) \in D$ has modulus $\le b^{26}$; for $a = b'$ the entry is $1 \le b^{26}$; and for $a > b'$ it is $0$. Expanding $y_v^{-1} f_{b'}$ in the Gram--Schmidt orthogonal frame $g_0, \dots, g_\varrho$ (each of norm $\le \ell_{\mathrm{Bes}}(y_v)$, Paper~II~\cite{PaperII}) and using $\varrho + 1 \le b$ gives
+\[
+\|y_v^{-1} f_{b'}\|_2 \le \sum_{a=0}^\varrho b^{26} \ell_{\mathrm{Bes}}(y_v) = (\varrho + 1) b^{26} \ell_{\mathrm{Bes}}(y_v) \le b^{27} \ell_{\mathrm{Bes}}(y_v).
+\]
+On boxed points $\ell_{\mathrm{Bes}}(y_v) \le b^{6n+2}$, so $b^{27} \ell_{\mathrm{Bes}}(y_v) \le b^{6n + 29} \le b^{37 n}$ since $n \ge 1$.
+\end{proof}
+
+We also record the covolume property of the column lattice used in the orbit-averaging stage of Input~(RT1). For a finite set $\iota$ and a class $c \in \mathcal C$, let $L_{\mathrm{col}}(\iota, c) \subset \prod_{v \in \Sigma_\infty} \C^{\iota \times \kappa}$ be the image of the additive group of matrices $q \in M_{\kappa \times \iota}(E)$ whose columns lie in $\Lambda_c \cap X_0$ under the map $\iota_\infty(q)_{v,l,a} = \overline{\Phi_v(q_{al})}$.
+
+\begin{proposition}[Discreteness and covolume of the column lattice]\label{prop:column-lattice}
+For admissible filling data, any finite set $\iota$, and any class $c \in \mathcal C$:
+\begin{enumerate}[label=(\alph*)]
+\item For every $x \in \mathcal O_E$, the half-trace $\sum_{v \in \Sigma_\infty} \operatorname{Re} \Phi_v(x)$ is an integer.
+\item The subgroup $L_{\mathrm{col}}(\iota, c)$ is a discrete full-rank $\Z$-lattice in $\prod_{v \in \Sigma_\infty} \C^{\iota \times \kappa}$, and the standard Euclidean inner product of any two of its points is an integer. Consequently, $L_{\mathrm{col}}(\iota, c)$ admits a measurable additive fundamental domain whose Lebesgue measure is finite and at least $1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Since $E$ contains a primitive $5040$-th root of unity, there exists $\alpha \in \mathcal O_E$ with $\alpha^2 = -1$ and $\bar\alpha = -\alpha$. Both $p = \mathrm{Tr}_{E/\Q}(x) = \sum_v 2 \operatorname{Re}\Phi_v(x)$ and $q = \mathrm{Tr}_{E/\Q}(\alpha x) = \sum_v 2 \operatorname{Re}\Phi_v(\alpha x)$ lie in $\Z$. For each $v \in \Sigma_\infty$, $\Phi_v(\alpha) \in \{i, -i\}$; set $t_v = \Phi_v(x)$ if $\Phi_v(\alpha) = i$ and $t_v = \overline{\Phi_v(x)}$ if $\Phi_v(\alpha) = -i$. In both cases $t_v = \operatorname{Re}\Phi_v(x) - i \operatorname{Re}\Phi_v(\alpha x)$, so
+\[
+\sum_{v \in \Sigma_\infty} t_v = \frac{p - q i}{2}.
+\]
+Each $t_v$ is an algebraic integer, so $\sum_v t_v$ is an algebraic integer, and hence its squared modulus $(p^2 + q^2)/4 \in \Q$ is an algebraic integer, therefore an integer. Thus $4 \mid p^2 + q^2$, which forces $p$ to be even, so $\sum_v \operatorname{Re}\Phi_v(x) = p/2 \in \Z$.
+
+(b) Let $q, q' \in M_{\kappa \times \iota}(E)$ have columns in $\Lambda_c \cap X_0$. Since the class coordinate matrix $C_c$ maps $\Lambda_c \cap X_0$ into $\widehat{\mathcal O}$-integral vectors and satisfies $C_c^* J_{\mathrm{mid}} C_c = 1$ with $J_{\mathrm{mid}}$ unimodular over $\widehat{\mathcal O}$, the matrix $q^* q' = (C_c q)^* J_{\mathrm{mid}} (C_c q')$ is $\widehat{\mathcal O}$-integral, so every entry $(q^* q')_{l, l'}$ lies in $\mathcal O_E$.
+
+To see that $L_{\mathrm{col}}(\iota, c)$ is discrete, suppose $\sum_{a \in \kappa} |\Phi_v(q_{al})|^2 < 1$ for all $v \in \Sigma_\infty$ and $l \in \iota$. Then for each $l$, $(q^* q)_{ll} \in \mathcal O_E$ has $|\Phi_v((q^* q)_{ll})| < 1$ for all $v$, so $(q^* q)_{ll} = 0$; since the hermitian form on $X_0$ is positive definite, the $l$-th column of $q$ is zero. Thus the open neighborhood $\{x : \sum_a |x_{v,l,a}|^2 < 1\ \forall v,l\}$ meets $L_{\mathrm{col}}(\iota, c)$ only at $0$.
+
+To see that $L_{\mathrm{col}}(\iota, c)$ spans $\prod_v \C^{\iota \times \kappa}$ over $\R$, note that for any $q \in M_{\kappa \times \iota}(E)$ there exists a positive integer $N_q$ such that $C_c (N_q q)$ is $\widehat{\mathcal O}$-integral, so $\iota_\infty(q) = N_q^{-1} \iota_\infty(N_q q)$ lies in the $\R$-span of $L_{\mathrm{col}}(\iota, c)$. Since $E$ is dense in $\C^{\Sigma_\infty}$, the image $\iota_\infty(M_{\kappa \times \iota}(E))$ is dense in $\prod_v \C^{\iota \times \kappa}$; because a subspace of a finite-dimensional real vector space is closed, the $\R$-span is the whole space.
+
+Finally, in the standard real basis $(1, i)$ on each complex coordinate, the Euclidean inner product of $\iota_\infty(q)$ and $\iota_\infty(q')$ is
+\[
+\sum_{v \in \Sigma_\infty} \sum_{l \in \iota} \sum_{a \in \kappa} \operatorname{Re}\bigl(\Phi_v(\overline{q_{al}} q'_{al})\bigr) = \sum_{v \in \Sigma_\infty} \operatorname{Re}\Phi_v\biggl(\sum_{l \in \iota} (q^* q')_{ll}\biggr),
+\]
+which is an integer by part~(a) since $\sum_l (q^* q')_{ll} \in \mathcal O_E$. An integral full-rank lattice in Euclidean space has Gram matrix in $M_d(\Z)$ of positive integer determinant, hence covolume $\sqrt{\det} \ge 1$, and admits a measurable fundamental domain of finite measure $\ge 1$.
+\end{proof}
+
+
+\subsubsection{Term data, cell ranks, gauges, and orbit sizes}\label{subsubsec:rt1-data}
+
+For $\gamma\in G(E)$, let $Z(\gamma)=f_{\mathrm{std}}^* J_0 (\gamma f_{\mathrm{std}})\in M_{n\times n}(E)$ be the matrix of hermitian products of $f_{\mathrm{std}}$ with $\gamma f_{\mathrm{std}}$, and let $\delta_l(\gamma)$ ($0\le l\le n$) be its leading principal $l\times l$ minor. The \emph{frame discriminant} is
+\[
+\mathsf{g}(\gamma) \;=\; |\delta_n(\gamma)|^2 - N^2|\delta_\varrho(\gamma)|^2 \;\in\; E,
+\]
+where $|x|^2=x\bar{x}$ for the CM conjugation on $E$, and its archimedean norm product is $\mathrm{Nm}(\mathsf{g}(\gamma))=\prod_v |\mathsf{g}(\gamma)|_v$. We say that $\gamma$ has \emph{cell rank} $j\in\{0,1,\dots,\varrho+1\}$ if:
+\begin{enumerate}[label=(\roman*)]
+\item a norm-one pair occurs from index $j$ on, meaning there exists $\zeta\in E$ with $\zeta\bar{\zeta}=1$ such that for every $a\in\{j,\dots,\varrho\}$ the flags of $f_{\mathrm{std}}$ and $\gamma f_{\mathrm{std}}$ share a vector with leading coefficients $\zeta$ and $1$ at index $a$;
+\item the leading minor $\delta_j(\gamma)$ is nonzero; and
+\item $\mathsf{g}(\gamma)\ne 0$ if and only if $j=\varrho+1$.
+\end{enumerate}
+
+\begin{lemma}[Uniqueness of cell rank]\label{lem:cellrank-unique}
+Every element $\gamma\in G(E)$ has at most one cell rank $j\in\{0,1,\dots,\varrho+1\}$.
+\end{lemma}
+\begin{proof}
+Suppose $\gamma$ has cell ranks $j<j'$. By condition~(iii), $\mathsf{g}(\gamma)\ne 0$ forces both $j$ and $j'$ to equal $\varrho+1$, so we must have $j'\le\varrho$. Setting $i=j'-1\ge j$, condition~(i) for $j$ provides vectors $x,y\in E^n$ with $f_{\mathrm{std}} x=(\gamma f_{\mathrm{std}})y$, $y_i=1$, and $x_a=y_a=0$ for all $a>i$. By the Gram identity for $f_{\mathrm{std}}$, the product $Z(\gamma)y$ equals $(0,\dots,0,-N x_{\varrho})^{\top}$. Since $i<\varrho$, the first $j'$ entries of $Z(\gamma)y$ vanish, while $y$ is supported on the first $j'$ coordinates and $y_i=1\ne 0$. Hence the leading $j'\times j'$ submatrix of $Z(\gamma)$ has nontrivial kernel, contradicting $\delta_{j'}(\gamma)\ne 0$.
+\end{proof}
+
+We now assemble the lattices, indices, and gauges attached to a term $\gamma$ of cell rank $j$ over classes $c,c'\in\mathcal{C}$.
+
+\begin{definition}[Term lattices, gauges, and orbit sizes]\label{def:rt1-data}
+Let $\gamma,\gamma'\in G(E)$ and $c,c'\in\mathcal{C}$, and write $k_\gamma=h_c^{-1}\gamma h_{c'}$.
+\begin{enumerate}[label=(\alph*)]
+\item The \emph{term lattice} $L_\gamma=L_\gamma(c,c')\subset \Lambda_c\cap X_0$ consists of all $v\in \Lambda_c\cap X_0$ whose middle-frame products with $k_\gamma f_{\mathrm{std}}$ lie in $M$ times the $\widehat{\mathcal{O}}_E$-span of the conjugate-transposed isotropic rows of the lattice frame Gram matrix $Z_{\Lambda}(k_\gamma)=f_{\mathrm{std}}^* J_c (k_\gamma f_{\mathrm{std}})$.
+\item Let $\operatorname{link}(\gamma)\subset (X_0\oplus Ez)^2$ be the $(k+1)$-dimensional subspace of pairs of middle coordinates of $(t,\gamma^{-1}t)$ for $t\in(A+\gamma A)^\perp$, and let
+\[
+\mathrm{clink}(\gamma,\gamma') \;=\; \bigl\{x\in X_0 : \exists\, y\in X_0\text{ with }((x,0),(y,0))\in\operatorname{link}(\gamma)\cap\operatorname{link}(\gamma')\bigr\}
+\]
+be the \emph{common link}. Write $L_\gamma^{(12)}=(\Lambda_c\cap \mathrm{clink}(\gamma,\gamma'))\cap L_\gamma$ for the \emph{common part}, $L_{12}=L_\gamma^{(12)}\cap L_{\gamma'}$ for the \emph{pair lattice}, $d(L_{12})=\mathrm{disc}_{\dim \mathrm{clink}(\gamma,\gamma')}(L_{12})$ for the \emph{pair discriminant}, and
+\[
+c^+(\gamma,\gamma') \;=\; k+1-\dim_E\bigl(\operatorname{link}(\gamma)\cap\operatorname{link}(\gamma')\bigr)
+\]
+for the \emph{link corank}.
+\item For $\gamma$ of cell rank $j$, put $i=\min(\varrho,j)$ and $(j-\varrho)_+=\max(0,j-\varrho)$. Define the \emph{normalized minor norm}
+\[
+\mu_j(\gamma) \;=\; \frac{|\mathrm{Nm}_{E/\Q}(\delta_j(\gamma))|}{N^{2(j-\varrho)_+ f}},
+\]
+and let $\delta_*(\gamma)$ be the principal minor of $Z(\gamma)$ on the subframe indices $\{0,\dots,j-1\}\cup\{\varrho\}$. Let $i_j(k_\gamma)$ be the index, in the $\widehat{\mathcal{O}}_E$-lattice spanned by the first $\varrho$ (isotropic) columns of $Z_\Lambda(k_\gamma)^*$ (equivalently, the conjugate-transposed isotropic rows of $Z_\Lambda(k_\gamma)$), of the sublattice spanned by the columns with index $<j$. Let $t(k_\gamma)=[\Lambda_0\cap(A+k_\gamma A):(\Lambda_0\cap A)+k_\gamma(\Lambda_0\cap A)]$ be the \emph{torsion index}. Define the three gauges
+\begin{align*}
+\mathfrak{g}^\sharp_j(c,c',\gamma) &\;=\; \frac{|\mathrm{Nm}_{E/\Q}(\delta_*(\gamma))|}{i_j(k_\gamma)\,i_j(k_\gamma^{-1})\,N^f}, &
+\mathfrak{g}^{\max}_j(c,c',\gamma) &\;=\; \max\bigl(\mathfrak{g}^\sharp_j(c,c',\gamma),\,\mathrm{Nm}(\mathsf{g}(\gamma))\bigr), \\
+G_j(c,c',\gamma) &\;=\; M^{2\min(\varrho,j)f}\,\mathfrak{g}^{\max}_j(c,c',\gamma),
+\end{align*}
+and the discriminant bound $H=b^{n^3 f}$.
+\item A term $\gamma$ is \emph{near} if there exists an archimedean point $y\in G_\infty$ such that both $y$ and $\gamma^{-1}y$ are boxed in the sense of Proposition~\ref{prop:boxed-points}. A \emph{near representative} is a near term $\gamma$ that is the chosen representative of its double coset $U_c^0\gamma U_{c'}^0$ and possesses a cell rank $j$. For $T\subset G(E)$, denote by $\mathcal{R}(T;c,s,c')$ the set of near representatives $\gamma\in T\cap\Gamma(c,s,c')$ when $s$ agrees (the unipotent character matches on integral $u,u'$ with $\bar{u}s=s\bar{u}'$), and $\emptyset$ otherwise.
+\item Let $\mathcal{D}_{\mathrm{main}}$ and $\mathcal{D}_{\mathrm{id}}$ be the main and identity second moments from Definition~\ref{def:filling-data} of Section~\ref{sec:unfolding-inputs}, and let $n_p=|\bar{R}_0|\,|\mathcal{C}|\,N^{-kf}$ be the pair-count scale. Define the \emph{cell-rank second moment}
+\[
+\mathcal{D}_j \;=\; \begin{cases} \mathcal{D}_{\mathrm{main}}, & j=\varrho+1,\\ \mathcal{D}_{\mathrm{id}}/\tau^{16}, & j\le\varrho,\end{cases}
+\]
+the \emph{orbit bound}
+\[
+\sigma_j(x) \;=\; \tau^2\left(\frac{\mathcal{D}_j}{n_p\bigl(M^{2\min(\varrho,j)f}x\bigr)^k}\right)^{1/2} \qquad (x>0),
+\]
+and the \emph{size} of a term $\gamma$ of cell rank $j$ by $\mathrm{size}_{c,c'}(\gamma)=\sigma_j\bigl(\mathfrak{g}^{\max}_j(c,c',\gamma)\bigr)$.
+\end{enumerate}
+\end{definition}
+
+
+\subsubsection{Forms on links, Liouville's inequality, and bordered determinants}\label{subsubsec:rt2-bordered}
+
+We begin with the adelic Liouville inequality for totally positive Gram determinants and the algebraic structure of the link forms.
+
+\begin{lemma}[Liouville inequality for Gram determinants]\label{lem:liouville-gram}
+Let $Q\in M_{m\times m}(E)$ be hermitian and positive definite at every complex embedding $\Phi_v$. Let $a,b\in M_{m\times r}(E)$ satisfy $\det(a^* Q b)\ne 0$, and let $v,v'\in \mathrm{GL}_r(\mathbb{A}_f)$. If $x\ge 0$ satisfies $x\le [\det(v^* a^* Q b v')]$ whenever $\det(v^* a^* Q b v')\in\mathbb{A}_f^\times$, then
+\[
+x^2 \;\le\; [\det v]^2\,|\mathrm{Nm}_{E/\Q}\det(a^* Q a)|\,|\mathrm{Nm}_{E/\Q}\det(b^* Q b)|\,[\det v']^2.
+\]
+\end{lemma}
+\begin{proof}
+At each infinite place $v$, the block Gram matrix $\begin{pmatrix} a^*Qa & a^*Qb \\ b^*Qa & b^*Qb\end{pmatrix}$ is positive semidefinite under $\Phi_v$, so the Cauchy--Schwarz determinant inequality for positive-semidefinite block matrices yields $|\det(a^*Qb)|_v^2 \le |\det(a^*Qa)|_v\,|\det(b^*Qb)|_v$. Taking the product of squares over all infinite places $v$ gives
+\[
+|\mathrm{Nm}_{E/\Q}\det(a^* Q b)|^2 \;\le\; |\mathrm{Nm}_{E/\Q}\det(a^* Q a)|\,|\mathrm{Nm}_{E/\Q}\det(b^* Q b)|.
+\]
+On the other hand, $\det(a^*Qb)\ne 0$ implies $\det(v^*a^*Qbv')\in\mathbb{A}_f^\times$ with generalized index $[\det v]\,|\mathrm{Nm}_{E/\Q}\det(a^*Qb)|\,[\det v']$. Squaring $x\le [\det v]\,|\mathrm{Nm}_{E/\Q}\det(a^*Qb)|\,[\det v']$ and applying the norm bound proves the lemma.
+\end{proof}
+
+Recall that $T_0=\operatorname{diag}(I_k,-N)$ is the middle Gram matrix on $X_0\oplus Ez$, and let $Q_+=\operatorname{diag}(I_k,N)$ be the positive-definite Gram matrix on $X_0\perp E z^+$ (where $h_+(z^+,z^+)=N$). Let $L_z\in M_{2\times 2(k+1)}(E)$ be the block-diagonal matrix with two copies of the $z$-row of $T_0$, so $L_z$ evaluates the $T_0$-product with $z$ on each half of a pair in $(X_0\oplus Ez)^2$. Define the \emph{link form} and the \emph{link metric} on $(X_0\oplus Ez)^2$ by
+\[
+h_{\mathrm{link}} \;=\; \operatorname{diag}(T_0,-T_0), \qquad
+Q_{\mathrm{link}} \;=\; \frac{1}{2}\operatorname{diag}(T_0,T_0) + N^{-1} L_z^* L_z \;=\; \frac{1}{2}\operatorname{diag}(Q_+,Q_+).
+\]
+For a matrix $v$ of $r$ linearly independent columns in $(X_0\oplus Ez)^2$ over $E$ and $e\in\mathrm{GL}_r(\mathbb{A}_f)$, define the \emph{squared link discriminant}
+\[
+D_{\mathrm{link}}(v,e) \;=\; |\mathrm{Nm}_{E/\Q}\det(v^* Q_{\mathrm{link}} v)|\,[\det e]^2.
+\]
+Let $\pi_\gamma\colon V\to (X_0\oplus Ez)^2$ be the map sending $t\in V$ to the pair of middle coordinates of $(t,\gamma^{-1}t)$, so $\operatorname{link}(\gamma)=\pi_\gamma((A+\gamma A)^\perp)$. For a pair $p=(y_0+\lambda' z,\,y_0'+\lambda z)\in(X_0\oplus Ez)^2$, define its \emph{source} $s(p)=y_0+\lambda z^+$ and \emph{target} $t(p)=y_0'+\lambda' z^+$ in $X_0\perp Ez^+$.
+
+\begin{lemma}[Isotropy and isometry on the link]\label{lem:link-forms}
+Let $\gamma,\gamma'\in G(E)$.
+\begin{enumerate}[label=(\alph*)]
+\item For any matrices $t,t'$ whose columns are $J_0$-orthogonal to $A+\gamma A$ and $A+\gamma' A$ respectively, and any $a,b\in E$,
+\[
+(\pi_\gamma t)^* \operatorname{diag}(aT_0,-bT_0) (\pi_{\gamma'} t') \;=\; a(t^* J_0 t') - b(t^* J_0 \gamma\gamma'^{-1} t').
+\]
+In particular, $h_{\mathrm{link}}$ vanishes identically on $\operatorname{link}(\gamma)\times\operatorname{link}(\gamma)$.
+\item The matrix $Q_{\mathrm{link}}$ is positive definite at every infinite place. For all $p,q\in(X_0\oplus Ez)^2$,
+\[
+p^* Q_{\mathrm{link}} q \;=\; \frac{1}{2}\bigl(s(p)^* Q_+ s(q) + t(p)^* Q_+ t(q)\bigr).
+\]
+When $p,q\in\operatorname{link}(\gamma)$, one has $t(p)=\Upsilon_\gamma s(p)$ for the link isometry $\Upsilon_\gamma$ of $(X_0\perp Ez^+, Q_+)$, so $p^* Q_{\mathrm{link}} q = s(p)^* Q_+ s(q)$, and $\det(v^* Q_{\mathrm{link}} v)\ne 0$ whenever $v$ has linearly independent columns.
+\item For any $t$ orthogonal to both frames $f_{\mathrm{std}}$ and $k_\gamma f_{\mathrm{std}}$, the isotropic rows of $Z_\Lambda(k_\gamma)$ satisfy
+\[
+Z_{\Lambda,\mathrm{iso}}(k_\gamma)^* (-t_A) \;=\; \mathrm{mid}(k_\gamma)^* T_c\, t_{\mathrm{mid}},
+\]
+where $t_A$ and $t_{\mathrm{mid}}$ are the $A$- and middle-coordinate blocks of $t$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Since $t\perp(A+\gamma A)$, the $e^*$-coordinates of both $t$ and $\gamma^{-1}t$ vanish, and similarly for $t'$ and $\gamma'^{-1}t'$. On vectors with vanishing $e^*$-coordinates, $J_0$ reduces to $T_0$ on the middle block. Applying the isometry $\gamma^{-1}$ to the second term gives $t^* J_0(\gamma\gamma'^{-1}t') = (\gamma^{-1}t)^* J_0(\gamma'^{-1}t')$, proving the identity. Taking $\gamma=\gamma'$ and $a=b=1$ gives $h_{\mathrm{link}}|_{\operatorname{link}(\gamma)}=0$.
+
+(b) Diagonal inspection shows $Q_{\mathrm{link}}=\frac{1}{2}\operatorname{diag}(Q_+,Q_+)$, which is diagonal with entries $1/2$ and $N/2>0$, hence totally positive definite. Rearranging the $z$-coordinates between $p_1,p_2$ yields the average of $s$ and $t$. On $\operatorname{link}(\gamma)$, $\Upsilon_\gamma$ preserves $Q_+$, so $t(p)^* Q_+ t(q) = s(p)^* Q_+ s(q)$.
+
+(c) Orthogonality of $t$ to $A$ forces $t_{A^*}=0$; then $0=(k_\gamma f_{\mathrm{std}})^* J_c t = Z_{\Lambda,\mathrm{iso}}(k_\gamma)^* t_A + \mathrm{mid}(k_\gamma)^* T_c\, t_{\mathrm{mid}}$.
+\end{proof}
+
+\begin{lemma}[Padded leading matrix and subframe minor norm]\label{lem:subframe-minor-norm}
+Let $\gamma\in G(E)$ have cell rank $j\in\{0,\dots,\varrho+1\}$, and let $\widetilde{Z}_j(\gamma)\in M_{n\times n}(E)$ be the matrix obtained by keeping the first $j$ rows of $Z(\gamma)$ and replacing the remaining rows by the corresponding rows of $I_n$.
+\begin{enumerate}[label=(\alph*)]
+\item $\det\widetilde{Z}_j(\gamma) = \delta_j(\gamma)\ne 0$. For every $b\in\{j,\dots,\varrho\}$, column $b$ of $\widetilde{Z}_j(\gamma)^{-1}$ defines a vector $(\gamma f_{\mathrm{std}})y$ lying in $\operatorname{span}_E(f_{\mathrm{std}})$.
+\item If $B\in M_{n\times n}(E)$ and $y\in E^n$ satisfy $By = e_i$, then replacing row $i$ of $B$ by any row vector $r$ yields $\det B[i\leftarrow r] = (r\cdot y)\det B$.
+\item The subframe minor $\delta_*(\gamma)$ satisfies $|\mathrm{Nm}_{E/\Q}(\delta_*(\gamma))| = N^{2f}\mu_j(\gamma)$. In particular, $\delta_*(\gamma)\ne 0$, and
+\[
+\mathfrak{g}^\sharp_j(c,c',\gamma) \;=\; \frac{N^f\,\mu_j(\gamma)}{i_j(k_\gamma)\,i_j(k_\gamma^{-1})}, \qquad
+\mathfrak{g}^{\max}_j(c,c',\gamma) \;=\; \frac{\max\bigl(\mathrm{Nm}(\mathsf{g}(\gamma)),\,N^f\mu_j(\gamma)\bigr)}{i_j(k_\gamma)\,i_j(k_\gamma^{-1})}.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Expanding $\det\widetilde{Z}_j(\gamma)$ along the bottom $n-j$ rows of $I_n$ leaves $\delta_j(\gamma)\ne 0$. For $b\ge j$, the norm-one pair condition gives $w,x\in E^n$ with $f_{\mathrm{std}} w=(\gamma f_{\mathrm{std}})x$ and $x_a=\delta_{ab}$ for $a\ge j$. Since $Z(\gamma)x=(0,\dots,0,-N w_\varrho)^\top$ and every $a<j\le b$ satisfies $a<\varrho$, we have $\widetilde{Z}_j(\gamma)x = e_b$, so $x$ is column $b$ of $\widetilde{Z}_j(\gamma)^{-1}$.
+
+(b) Multiplying $By=e_i$ by $\operatorname{adj}(B)$ gives $\operatorname{adj}(B)e_i = (\det B)y$. By Cramer's rule, $\det B[i\leftarrow r] = (r\,\operatorname{adj}(B))\cdot e_i = r\cdot (\det B)y = (r\cdot y)\det B$.
+
+(c) Replacing row $\varrho$ of $\widetilde{Z}_j(\gamma)$ by row $\varrho$ of $Z(\gamma)$ keeps the rows indexed by $\{0,\dots,j-1\}\cup\{\varrho\}$ and puts identity rows elsewhere, so its determinant equals $\delta_*(\gamma)$. If $j=\varrho+1$, no row changes and $\delta_*(\gamma)=\delta_n(\gamma)$, whose norm is $N^{2f}\mu_{\varrho+1}(\gamma)$ by definition of $\mu_{\varrho+1}$. If $j\le\varrho$, let $y$ be column $\varrho$ of $\widetilde{Z}_j(\gamma)^{-1}$. By~(a), $f_{\mathrm{std}}x=(\gamma f_{\mathrm{std}})y$ for some $x\in E^n$, with $y_\varrho=1$ and $|x_\varrho|_v = |y_\varrho|_v = 1$ at every infinite place $v$ (since $\gamma$ preserves $J_0$). The last entry of $Z(\gamma)y$ is $-N x_\varrho$, so by~(b), $\delta_*(\gamma) = (-N x_\varrho) \delta_j(\gamma)$. Taking $|\mathrm{Nm}_{E/\Q}(\cdot)|$ yields $N^{2f}|\mathrm{Nm}_{E/\Q}(\delta_j(\gamma))| = N^{2f}\mu_j(\gamma)$. Because $\mu_j(\gamma)>0$, $\delta_*(\gamma)\ne 0$. Substituting $|\mathrm{Nm}_{E/\Q}(\delta_*(\gamma))|=N^{2f}\mu_j(\gamma)$ into the definition of $\mathfrak{g}^\sharp_j$ cancels one factor of $N^f$, and for $\mathfrak{g}^{\max}_j$ we note that if $\mathsf{g}(\gamma)\ne 0$ then $j=\varrho+1$ and $i_{\varrho+1}=1$.
+\end{proof}
+
+\subsubsection{Adelic lattice discriminants and submodule zeta bounds}\label{subsubsec:rt2-discriminants}
+
+An $\widehat{\mathcal{O}}_E$-submodule $L\subset \mathbb{A}_f^k$ is a \emph{lattice of rank $r$} if $L = \mathrm{col}_{\widehat{\mathcal{O}}_E}(x a)$ for some $x\in M_{k\times r}(E)$ with left inverse over $E$ and some $a\in\mathrm{GL}_r(\mathbb{A}_f)$. Its \emph{discriminant} is defined by
+\[
+\mathrm{disc}_r(L) \;=\; \bigl[\det\bigl((xa)^*(xa)\bigr)\bigr]^{1/2}.
+\]
+
+\begin{proposition}[Properties of adelic lattice discriminants and Hey-type zeta bound]\label{prop:discriminants}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Well-definedness and positivity)} If $L=\mathrm{col}_{\widehat{\mathcal{O}}_E}(xa)$ is a lattice of rank $r$, then $\mathrm{disc}_r(L)>0$ and does not depend on the choice of basis $xa$. Moreover, any $E$-unitary matrix $\eta$ ($\eta^*\eta=I_k$) maps $L$ to a rank-$r$ lattice with $\mathrm{disc}_r(\eta L)=\mathrm{disc}_r(L)$.
+\item \emph{(Finite-index sublattices)} If $M\le L$ has finite index $[L:M]<\infty$, then $M$ is a lattice of rank $r$ and $\mathrm{disc}_r(M)=\mathrm{disc}_r(L)\,[L:M]$.
+\item \emph{(Saturated factorization)} Let $H\in M_{p\times k}(\mathbb{A}_f)$ have a left inverse $H'$, and for any $E$-subspace $V\subset E^k$ let $L_{\mathrm{sat}}(V)$ be the saturated lattice of $V$ with primitive basis $S_V$ (so $H S_V$ is primitive over $\widehat{\mathcal{O}}_E$). Every rank-$r$ lattice $L\subset \mathrm{preimage}_{\widehat{\mathcal{O}}_E}(H)$ equals $\mathrm{col}_{\widehat{\mathcal{O}}_E}(S_W A)$ for a unique $r$-dimensional subspace $W\subset E^k$ and an integral $A\in\mathrm{GL}_r(\mathbb{A}_f)\cap M_r(\widehat{\mathcal{O}}_E)$, with $\mathrm{disc}_r(L)=\mathrm{disc}_r(L_{\mathrm{sat}}(W))\,[\det A]$.
+\item \emph{(Submodule zeta bound)} For any rank-$r$ lattice $L\subset\mathbb{A}_f^k$ and any integer $\mu\ge 1$,
+\[
+\sum_{\substack{M\le L\\ [L:M]<\infty}} [L:M]^{-(r+\mu)} \;\le\; \zeta_{\widehat{\mathcal{O}}_E}(\mu)^r, \qquad
+\zeta_{\widehat{\mathcal{O}}_E}(\mu) \;=\; \sum_{\substack{I\triangleleft \widehat{\mathcal{O}}_E\\ [\widehat{\mathcal{O}}_E:I]<\infty}} [\widehat{\mathcal{O}}_E:I]^{-\mu}.
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Any two bases $B,C$ of $L$ with left inverses satisfy $C=BU$ and $B=CV$ with $U,V\in M_r(\widehat{\mathcal{O}}_E)$ and $UV=I_r$, so $U\in\mathrm{GL}_r(\widehat{\mathcal{O}}_E)$ has $[\det U]=1$, giving $[\det(C^*C)]=[\det U]^2[\det(B^*B)]=[\det(B^*B)]$. Since $x$ has a left inverse over $E$, $x^*x$ is positive definite at every complex embedding, so $\det(x^*x)\in E^\times$ and $[\det((xa)^*(xa))]=|\mathrm{Nm}_{E/\Q}\det(x^*x)|\,[\det a]^2>0$. Unitary invariance is immediate from $(\eta xa)^*(\eta xa)=(xa)^*(xa)$.
+
+(b) In the coordinates of a basis $B=xa$ of $L$, $M$ corresponds to a finite-index $\widehat{\mathcal{O}}_E$-submodule $M_0\le \widehat{\mathcal{O}}_E^r$ of index $N_0=[L:M]\ge 1$. Then $N_0\widehat{\mathcal{O}}_E^r\le M_0$, so $M_0$ is generated over $\widehat{\mathcal{O}}_E$ by $N_0 I_r$ together with finitely many coset representatives. Because $(\widehat{\mathcal{O}}_E,\mathbb{A}_f)$ is a valuation pair (for any $u,w\in\mathbb{A}_f$ there is an idempotent $e\in\widehat{\mathcal{O}}_E$ such that $u,w$ are $\widehat{\mathcal{O}}_E$-multiples of $(1-e)u+ew$), column operations over $\mathrm{GL}(\widehat{\mathcal{O}}_E)$ clear excess columns, writing $M_0=\mathrm{col}_{\widehat{\mathcal{O}}_E}(D)$ for a square $D\in M_r(\widehat{\mathcal{O}}_E)$. Since $N_0 I_r = DU$ for some integral $U$, $D\in\mathrm{GL}_r(\mathbb{A}_f)$, with $[\det D] = [\widehat{\mathcal{O}}_E^r : M_0] = [L:M]$. Thus $M=\mathrm{col}_{\widehat{\mathcal{O}}_E}(x(aD))$ has rank $r$ and $\mathrm{disc}_r(M) = \mathrm{disc}_r(L)[\det D] = \mathrm{disc}_r(L)[L:M]$.
+
+(c) Write $L=\mathrm{col}_{\widehat{\mathcal{O}}_E}(xa)$, let $W=\operatorname{span}_E(x)$, and write $S_W = y b$. Then $x = y T$ for $T\in\mathrm{GL}_r(E)$, so $xa = S_W A$ with $A=b^{-1}Ta\in\mathrm{GL}_r(\mathbb{A}_f)$. Since $H S_W$ is primitive, it admits an integral left inverse $p$, and $A = p(H(xa))$ is integral because $L\le \mathrm{preimage}_{\widehat{\mathcal{O}}_E}(H)$. The discriminant formula follows from $[\det((S_W A)^*(S_W A))]=[\det(S_W^* S_W)][\det A]^2$.
+
+(d) Every finite-index ideal $I\triangleleft \widehat{\mathcal{O}}_E$ contains its index $m=[\widehat{\mathcal{O}}_E:I]\ge 1$, hence is generated by a finite-index ideal of the Noetherian ring $\mathcal{O}_E$, so $I$ is finitely generated; since the valuation-pair property makes $\widehat{\mathcal{O}}_E$ a B\'ezout ring, every finite-index ideal $I\triangleleft \widehat{\mathcal{O}}_E$ is principal. For any commutative ring $R$ whose finite-index ideals are principal and any $R$-module $N$, a finite-index submodule $M\le R\times N$ is uniquely determined by its projection $I=(g)\triangleleft R$, its intersection $M'=M\cap(\{0\}\times N)$, and the class $c\in N/M'$ of an element $n$ with $(g,n)\in M$, with $[R\times N:M]=[R:I][N:M']$. Summing $[R\times N:M]^{-(s+1)}$ over $I,M',c$ lowers the exponent on $[N:M']$ by $1$ (since $|N/M'|=[N:M']$), giving $\zeta_{R\times N}(s+1)\le \zeta_R(s+1)\zeta_N(s)$. Inducting on $r$ yields $\zeta_{R^r}(r+\mu)\le \zeta_R(\mu)^r$, and pulling back along the surjection $\widehat{\mathcal{O}}_E^r\twoheadrightarrow L$ proves~(d).
+\end{proof}
+
+
+\subsubsection{Orthogonal lifts and the lattice of a link}\label{subsubsec:rt2-link-lattice}
+
+Let $\gamma\in\Gamma(c,s,c')$ have cell rank $j$, and let $I_\gamma=A\cap\gamma A$. Denote by $L^1\subset \operatorname{link}(\gamma)$ the lattice of images under $\pi_\gamma$ of vectors in $\Lambda_c\cap(A+\gamma A)^\perp$, and by $L_\gamma^+\subset L^1$ the sublattice of images of vectors whose $A$-coordinates are divisible by $M$ (we say such columns \emph{have level lifts}). Let $J_{\ge j} = \{b\in\{0,\dots,\varrho-1\}: b\ge j\}$ and $J_{<j} = \{a\in\{0,\dots,\varrho-1\}: a<j\}$, and let $E^*_{\ge j}$ be the matrix with columns $\{e_b^* : b\in J_{\ge j}\}$.
+
+\begin{definition}[Orthogonal lift]\label{def:orthogonal-lift}
+Let $v$ be a matrix with columns in $\operatorname{link}(\gamma)$. An \emph{orthogonal lift} of $v$ at cell rank $j$ is a block matrix $u=(u_1\mid u_2)$ over $E$ (with $u_1$ indexed by $J_{\ge j}$) such that:
+\[
+(A\mid \gamma A)^* J_0 u = 0, \qquad \pi_\gamma u = (0\mid v), \qquad (E^*_{\ge j})^* J_0 u = (I\mid 0).
+\]
+\end{definition}
+
+\begin{lemma}[Existence, bordered isometry, and quotient-index divisibility]\label{lem:orthogonal-lifts}
+Let $\gamma\in\Gamma(c,s,c')$ have cell rank $j$, and let $v$ be a basis matrix of $\operatorname{link}(\gamma)$.
+\begin{enumerate}[label=(\alph*)]
+\item There exists an orthogonal lift $u=(u_1\mid u_2)$ of $v$ at cell rank $j$. Its first block $u_1$ lies in $I_\gamma$, is $J_0$-orthogonal to both frames $f_{\mathrm{std}},\gamma f_{\mathrm{std}}$ and to all of $u$, and extends to an $E$-basis $(u_1\mid y)$ of $I_\gamma^\perp$ of dimension $(2\varrho+k+1)-|J_{\ge j}|$.
+\item \emph{(Bordered isometry)} With $P_z = (z\mid \gamma z)$,
+\[
+u_2^* J_0 u_2 + N^{-1}(P_z^* J_0 u_2)^*(P_z^* J_0 u_2) \;=\; v^* Q_{\mathrm{link}} v.
+\]
+\item \emph{(Bordered Gram determinant)} Let $F_j=(e_a,\gamma e_a)_{a\in J_{<j}}$. The bordered Gram matrix
+\[
+G_{\mathrm{bord}} \;=\; (F_j\mid P_z)^* J_0 (F_j\mid P_z) + \operatorname{diag}(0,\,N I_2)
+\]
+satisfies $|\mathrm{Nm}_{E/\Q}(\det G_{\mathrm{bord}})| = |\mathrm{Nm}_{E/\Q}(\delta_*(\gamma))|^2$.
+\item \emph{(Index divisibility in the unimodular quotient)} Let $(\iota, B, q)$ be a quotient basis of the unimodular lattice $(\Lambda_0\cap I^\perp)/(\Lambda_0\cap I)$ (where $\iota$ is an integral basis of $\Lambda_0\cap I$ lying in $\mathrm{col}_{\widehat{\mathcal{O}}_E}(A\mid k_\gamma A)$ and orthogonal to $(f_{\mathrm{std}}\mid k_\gamma f_{\mathrm{std}})$). Assume the classes $q(F_j(k_\gamma))$ span $q(A\mid k_\gamma A)$ over $\mathbb{A}_f$. Then the product $i_j(k_\gamma)\,i_j(k_\gamma^{-1})\,t(k_\gamma)$ divides the index of integral coefficient vectors in $\mathrm{preimage}_{\widehat{\mathcal{O}}_E}(q F_j(k_\gamma))$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) By the norm-one pair property for $\gamma^{-1}$, for any $d\in E^\varrho$ there exists a vector in $I_\gamma = A\cap\gamma A$ whose $e_a$-coordinates agree with $d_a$ for all $a\ge j$. For each column $c_b$ of $(0\mid v)$, choose $t\in(A+\gamma A)^\perp$ with $\pi_\gamma t = c_b$ and add a vector of $I_\gamma$ so that the $e_a$-coordinates ($a\ge j$) match the $b$th column of $(I\mid 0)$; since $I_\gamma\subset\ker\pi_\gamma\cap(A+\gamma A)^\perp$, this yields $u=(u_1\mid u_2)$. From $\pi_\gamma u_1=0$ and $u_1\perp A$, $u_1$ has vanishing middle and $e^*$-coordinates, so $u_1\subset A$; by Lemma~\ref{lem:link-forms}(c), $u_1\perp\gamma f_{\mathrm{std}}$, so $u_1\subset I_\gamma$ and $u_1\perp(f_{\mathrm{std}}\mid \gamma f_{\mathrm{std}})$ and $u_1\perp u$. Since $(E^*_{\ge j})^* J_0 u_1 = I$, the pairing with $u_1$ is surjective onto $E^{J_{\ge j}}$, giving $\dim I_\gamma^\perp = (2\varrho+k+1)-|J_{\ge j}|$.
+
+(b) Applying Lemma~\ref{lem:link-forms}(a) to $t=t'=u_2$ with $a=1/2$, $b=-1/2$ gives $u_2^* J_0 u_2 = v^*(\frac{1}{2}\operatorname{diag}(T_0,T_0))v$, while $P_z^* J_0 u_2 = L_z \pi_\gamma u_2 = L_z v$. Adding $N^{-1}(L_z v)^*(L_z v)$ yields $v^* Q_{\mathrm{link}} v$.
+
+(c) Reordering the columns of $(F_j\mid P_z)$ into the two subframe lists $(e_a,z)_{a\in J_{<j}}$ and $(\gamma e_a,\gamma z)_{a\in J_{<j}}$, adding $N$ to the $(z,z)$ and $(\gamma z,\gamma z)$ diagonal entries cancels the $-N$ self-products of $z$ and $\gamma z$. Swapping the two row blocks transforms $G_{\mathrm{bord}}$ into $\operatorname{diag}(C^*, C)$, where $C$ is the subframe block of $Z(\gamma)$ with $\det C = \delta_*(\gamma)$. Hence $\pm\det G_{\mathrm{bord}} = \overline{\delta_*(\gamma)}\,\delta_*(\gamma)$, whose norm is $|\mathrm{Nm}_{E/\Q}(\delta_*(\gamma))|^2$.
+
+(d) Set $P=q(A\mid k_\gamma A)$ and form the chain of $\widehat{\mathcal{O}}_E$-lattices $L_1\le L_2\le L_3\le L_4$ in the quotient space, where $L_1=\mathrm{col}_{\widehat{\mathcal{O}}_E}(q F_j(k_\gamma))$ uses $e_a,k_\gamma e_a$ ($a\in J_{<j}$), $L_2$ adds all $e_a$ ($a<\varrho$), $L_3=\mathrm{col}_{\widehat{\mathcal{O}}_E}(P)$ adds all $k_\gamma e_a$ ($a<\varrho$), and $L_4 = \widehat{\mathcal{O}}_E^\mu \cap \operatorname{span}_{\mathbb{A}_f}(P)$. Pairing with the $k_\gamma f_{\mathrm{std}}$-frame projects $L_1\le L_2$ onto the $\widehat{\mathcal{O}}_E$-column lattice of $Z_{\Lambda,\mathrm{iso}}(k_\gamma)^*$ with sublattice indexed by $J_{<j}$, so $i_j(k_\gamma)\mid [L_2:L_1]$. Symmetrically, pairing with the $f_{\mathrm{std}}$-frame gives $i_j(k_\gamma^{-1})\mid [L_3:L_2]$. Next, lifting via $B$ shows that any integral vector in $A+k_\gamma A$ differs from $B q$ by an element of $\Lambda_0\cap I\subset\mathrm{col}_{\widehat{\mathcal{O}}_E}(A\mid k_\gamma A)$, so $t(k_\gamma)\mid [L_4:L_3]$. Multiplying gives $i_j(k_\gamma)i_j(k_\gamma^{-1})t(k_\gamma)\mid [L_4:L_1]$, and since $\operatorname{span}(P)=\operatorname{span}(q F_j(k_\gamma))$, pulling back along $q F_j(k_\gamma)$ shows $[L_4:L_1]$ divides $[\mathrm{preimage}_{\widehat{\mathcal{O}}_E}(q F_j(k_\gamma)) : \widehat{\mathcal{O}}_E^{2|J_{<j}|}]$.
+\end{proof}
+
+\begin{proposition}[Discriminants of $L^1$ and $L_\gamma^+$]\label{prop:link-lattice}
+Let $\gamma\in\Gamma(c,s,c')$ have cell rank $j$, and let $v$ be a basis matrix of $\operatorname{link}(\gamma)$ (so $v$ has $k+1$ linearly independent columns).
+\begin{enumerate}[label=(\alph*)]
+\item There exists $e\in\mathrm{GL}_{k+1}(\mathbb{A}_f)$ such that the columns of $v e$ lie in $L^1$ (have integral lifts) and
+\[
+D_{\mathrm{link}}(v,e)\,\bigl(i_j(k_\gamma)\,i_j(k_\gamma^{-1})\,t(k_\gamma)\bigr)^2 \;\le\; \mu_j(\gamma)^2,
+\]
+with $i_j(k_\gamma), i_j(k_\gamma^{-1}), t(k_\gamma)$ all finite and positive (hence $\mathfrak{g}^{\max}_j(c,c',\gamma)>0$).
+\item There exists $e'\in\mathrm{GL}_{k+1}(\mathbb{A}_f)$ such that the columns of $v e'$ lie in $L_\gamma^+$ (have level lifts) and
+\[
+t(k_\gamma)^2\, D_{\mathrm{link}}(v,e') \;\le\; \left(\frac{M^{2\min(\varrho,j)f}\,\mathfrak{g}^\sharp_j(c,c',\gamma)}{N^f}\right)^2.
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Take an orthogonal lift $u=(u_1\mid u_2)$ of $v$ by Lemma~\ref{lem:orthogonal-lifts}(a). In the lattice coordinates of $\Lambda_c$, choose a basis $\iota=u_1 a$ of $\Lambda_c\cap I_\gamma$ and a unimodular quotient basis $(\iota,B,q)$ of $(\Lambda_c\cap I_\gamma^\perp)/(\Lambda_c\cap I_\gamma)$ with unimodular Gram matrix $J_{\mathrm{q}}=B^* J_c B$ of rank $\mu = 2|J_{<j}|+(k+1)$. Let $q_2 = q(u_2)$ be the classes of $u_2$ and choose $e\in\mathrm{GL}_{k+1}(\mathbb{A}_f)$ so that $n = q_2 e$ is primitive over $\widehat{\mathcal{O}}_E$. Then $B n$ gives integral lifts of $ve$ in $\Lambda_c\cap(A+\gamma A)^\perp$.
+
+Now apply Jacobi's complementary-minor identity in the unimodular quotient $(J_{\mathrm{q}})$ after adjoining two orthogonal vectors $z',z''$ of norm $N$ (equivalently, replacing $J_{\mathrm{q}}$ by the bordered form $J_{\mathrm{q}} + N^{-1} J_{\mathrm{q}} p p^* J_{\mathrm{q}}$ where $p=q(P_z)$). The classes $F = q(F_j(k_\gamma))$ are $J_{\mathrm{q}}$-orthogonal to $n$ and of complementary rank $2|J_{<j}| = \mu-(k+1)$. By Lemma~\ref{lem:orthogonal-lifts}(b), $n^*(J_{\mathrm{q}}+N^{-1}J_{\mathrm{q}}pp^*J_{\mathrm{q}})n = e^*(v^* Q_{\mathrm{link}} v)e$, while the bordered Gram matrix of $(F\mid p)$ is $G_{\mathrm{bord}}$, which has generalized index $[\det G_{\mathrm{bord}}] = (N^{2f}\mu_j(\gamma))^2\ne 0$ by Lemma~\ref{lem:orthogonal-lifts}(c) and Lemma~\ref{lem:subframe-minor-norm}(c). Jacobi's identity therefore yields that $F$ spans $q(A\mid k_\gamma A)$ and that
+\[
+D_{\mathrm{link}}(v,e)\cdot \ell^2 \cdot (N^{2f})^2 \;=\; \bigl(N^{2f}\mu_j(\gamma)\bigr)^2,
+\]
+where $\ell = [\mathrm{preimage}_{\widehat{\mathcal{O}}_E}(F):\widehat{\mathcal{O}}_E^{2|J_{<j}|}]$. Canceling $(N^{2f})^2$ gives $D_{\mathrm{link}}(v,e)\ell^2 = \mu_j(\gamma)^2$. Since $\mu_j(\gamma)>0$, we have $\ell\ne 0$. By Lemma~\ref{lem:orthogonal-lifts}(d), $w=i_j(k_\gamma)i_j(k_\gamma^{-1})t(k_\gamma)$ divides $\ell$, so $0<w\le \ell$ and $D_{\mathrm{link}}(v,e)w^2 \le \mu_j(\gamma)^2$.
+
+(b) Let $t w$ be the integral lifts of $ve$ from~(a), and let $m\in M_{\varrho\times(k+1)}(\widehat{\mathcal{O}}_E)$ be the $A$-coordinate block of $t w$ in $\Lambda_c$-coordinates. Let $P = Z_{\Lambda,\mathrm{iso}}(k_\gamma)^*$ and $L_{\mathrm{iso}}=\mathrm{col}_{\widehat{\mathcal{O}}_E}(P)$. Since the sublattice $L_{\mathrm{iso},<j}$ spanned by the $|J_{<j}|=\min(\varrho,j)$ columns $a<j$ has finite index $i_j(k_\gamma)$ in $L_{\mathrm{iso}}$, we have $[L_{\mathrm{iso}}:M L_{\mathrm{iso}}] = [L_{\mathrm{iso},<j}:M L_{\mathrm{iso},<j}]$, which divides $[\widehat{\mathcal{O}}_E^{\min(\varrho,j)}:M\widehat{\mathcal{O}}_E^{\min(\varrho,j)}] = M^{2\min(\varrho,j)f}$. Pulling back $M L_{\mathrm{iso}}$ along $x\mapsto Pmx$ gives a finite-index sublattice $K\le \widehat{\mathcal{O}}_E^{k+1}$ of index dividing $M^{2\min(\varrho,j)f}$. By Proposition~\ref{prop:discriminants}(b), $K=\mathrm{col}_{\widehat{\mathcal{O}}_E}(B)$ for an integral $B\in\mathrm{GL}_{k+1}(\mathbb{A}_f)$ with $[\det B]\le M^{2\min(\varrho,j)f}$.
+
+Set $e'=e B$. For every column of $twB$, its $A$-part agrees modulo $M(\Lambda_c\cap A)$ with a vector in $A$ orthogonal to $\gamma f_{\mathrm{std}}$, which must lie in $I_\gamma$ (since $\delta_j(\gamma)\ne 0$ and the rows $b\ge j$ are fixed by $u_1$). Subtracting that $I_\gamma$-correction leaves the image in $\operatorname{link}(\gamma)$ unchanged while making the $A$-part divisible by $M$; hence $v e'$ has level lifts. Finally, using $D_{\mathrm{link}}(v,e')=D_{\mathrm{link}}(v,e)[\det B]^2$, part~(a), and $\mathfrak{g}^\sharp_j = N^f\mu_j(\gamma)/(i_j(k_\gamma)i_j(k_\gamma^{-1}))$, we obtain
+\[
+t(k_\gamma)^2 D_{\mathrm{link}}(v,e') \;\le\; M^{4\min(\varrho,j)f}\,\frac{\mu_j(\gamma)^2}{(i_j(k_\gamma)i_j(k_\gamma^{-1}))^2} \;=\; \left(\frac{M^{2\min(\varrho,j)f}\,\mathfrak{g}^\sharp_j(c,c',\gamma)}{N^f}\right)^2. \qedhere
+\]
+\end{proof}
+
+
+\subsection{Input (RT1): Schur's test, real-place volume ratios, and the orbit bound}\label{subsec:rt1-schur}
+
+\subsubsection{Near-term bounds and the top-rank pairing constant}\label{subsubsec:rt1-pairing}
+
+\begin{lemma}[Integrality on $\Lambda_c\cap X_0$ and near-term size bounds]\label{lem:rt1-basic-bounds}
+Let $c\in\mathcal{C}$ and $\gamma\in G(E)$.
+\begin{enumerate}[label=(\alph*)]
+\item For any two matrices $m,m'$ over $\mathbb{A}_f$ such that $C_c m$ and $C_c m'$ have entries in $\widehat{\mathcal{O}}_E$, the Gram matrix $m^*m'$ has entries in $\widehat{\mathcal{O}}_E$. Consequently, $\mathrm{disc}(\Lambda_c\cap V)\ge 1$ for every $E$-subspace $V\subset X_0$.
+\item At every infinite place $v$, $|\mathsf{g}(\gamma)|_v\le |\delta_n(\gamma)|_v^2$. If $\gamma$ is near, then $\mathrm{Nm}(\mathsf{g}(\gamma))\le b^{270 n^2 f}$.
+\item One has $n_p\le \mathcal{D}_{\mathrm{main}}$. Moreover, if $\gamma$ is near and $\mathrm{Nm}(\mathsf{g}(\gamma))\ge 1$, then
+\[
+b^{-k^3 f} \;\le\; \sigma_{\varrho+1}\bigl(\mathrm{Nm}(\mathsf{g}(\gamma))\bigr).
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Since $C_c^* T_c C_c=I_k$, we have $m^*m'=(C_c m)^* T_c (C_c m')$, which has entries in $\widehat{\mathcal{O}}_E$ because $T_c$ is unimodular over $\widehat{\mathcal{O}}_E$. Applying this to a saturated basis $m$ of $\Lambda_c\cap V$ shows $\det(m^*m)\in\widehat{\mathcal{O}}_E\cap\mathbb{A}_f^\times$, so $[\det(m^*m)]\ge 1$ and hence $\mathrm{disc}(\Lambda_c\cap V)=[\det(m^*m)]^{1/2}\ge 1$.
+
+(b) At each infinite place $v$, the frame-discriminant nonnegativity identity $\Phi_v(\mathsf{g}(\gamma))\ge 0$ (Paper~II~\cite{PaperII}) gives $|\mathsf{g}(\gamma)|_v = |\delta_n(\gamma)|_v^2 - (N|\delta_\varrho(\gamma)|_v)^2 \le |\delta_n(\gamma)|_v^2$. For a near term $\gamma$, the archimedean box bound (Proposition~\ref{prop:boxed-points}(c)) gives $|\delta_n(\gamma)|_v^2\le b^{270 n^2}$ at every place $v$; taking the product over all $f$ places yields $\mathrm{Nm}(\mathsf{g}(\gamma))\le b^{270 n^2 f}$.
+
+(c) By admissibility, $\tau^{44}\mathcal{D}_{\mathrm{id}}\le \mathcal{D}_{\mathrm{main}}$ and $\tau\ge 1$, while $n_p=|\bar{R}_0|\,|\mathcal{C}|\,N^{-kf}\le |\bar{R}_0|\,|\mathcal{C}|\,d_B = \mathcal{D}_{\mathrm{id}}$ (where $d_B$ is the number of Bessel coordinates). Thus $n_p\le \mathcal{D}_{\mathrm{main}}$. When $\gamma$ is near and $x=\mathrm{Nm}(\mathsf{g}(\gamma))\ge 1$, we use $M\le b^{23}$ and $x\le b^{270 n^2 f}$ from (b):
+\[
+M^{2\varrho f k} x^k \;\le\; b^{(46\varrho + 270 n^2)kf} \;\le\; b^{2 k^3 f},
+\]
+since $k\ge 1000(2\varrho+2)^9$ ensures $46\varrho + 270 n^2 \le 2k^2$. As $\tau\ge 1$ and $\mathcal{D}_{\mathrm{main}}/n_p\ge 1$, we obtain
+\[
+\sigma_{\varrho+1}(x)^2 \;=\; \tau^4\,\frac{\mathcal{D}_{\mathrm{main}}}{n_p M^{2\varrho fk} x^k} \;\ge\; \frac{1}{b^{2k^3 f}},
+\]
+and taking square roots proves $b^{-k^3 f}\le \sigma_{\varrho+1}(x)$.
+\end{proof}
+
+We next bound the global product of the local open-cell pairing bounds $B_{\mathrm{pair}}(\gamma_v)^2$ established in Paper~II~\cite{PaperII}. At each infinite place $v$ and index $a\in\{0,\dots,\varrho\}$, let $s_{v,a}=m_v^{2(\varrho-a)}/N$ be the squared frame scale, where $1\le |m_v|\le b^{23}$ is the archimedean scale ratio, and let $\rho=b^{37n}$ be the frame-box radius of Proposition~\ref{prop:boxed-points}(c). Define the $\gamma$-independent pairing constant
+\[
+C_{\mathrm{pair}} \;=\; \prod_v \left(\frac{\rho^{9n}}{s_v^2}\right)^{10^5 n^4} \frac{d_{B,v}^2}{\deg_v\cdot c_G\cdot (s_v^2/2)^{k-1}}, \qquad s_v = \prod_{a=0}^{\varrho} s_{v,a},
+\]
+where $d_{B,v}$ and $\deg_v$ are the index cardinality and formal degree of the local Bessel system at $v$, and $c_G>0$ is the unitary-group volume quotient from Paper~II~\cite{PaperII}. Write $d_B=\prod_v d_{B,v}$, $\deg=\prod_v\deg_v$, and $\Lambda_{\mathrm{sc}}=\prod_v\prod_{a=0}^{\varrho} s_{v,a}^{k+2(\varrho-a)}$.
+
+\begin{proposition}[Open-cell pairing constant and top-rank bound]\label{prop:pairing-bound-top}
+For admissible filling data:
+\begin{enumerate}[label=(\alph*)]
+\item For every $\gamma\in G(E)$ with $\mathsf{g}(\gamma)\neq 0$, $\prod_v B_{\mathrm{pair}}(\gamma_v)^2 = C_{\mathrm{pair}}\cdot \mathrm{Nm}(\mathsf{g}(\gamma))^{-(10^5 n^4 + k - 1)}$.
+\item At every infinite place $v$, $b^{-60 n^2}\le s_v\le b^{46 n^2}$ and $\prod_{a=0}^{\varrho} s_{v,a}^{k+2(\varrho-a)}\le s_v^k\, b^{92 n^3}$.
+\item The global constant satisfies
+\[
+C_{\mathrm{pair}} \;\le\; \left(\frac{\nu\tau^2}{2}\right)^2 \frac{\mathcal{D}_{\mathrm{main}}}{n_p\, M^{2\varrho fk}}.
+\]
+Consequently, whenever $\mathrm{Nm}(\mathsf{g}(\gamma))\ge 1$,
+\[
+\prod_v B_{\mathrm{pair}}(\gamma_v)^2 \;\le\; \left(\frac{\nu\,\sigma_{\varrho+1}(\mathrm{Nm}(\mathsf{g}(\gamma)))}{2}\right)^2.
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) This is immediate by factoring out $|\mathsf{g}(\gamma)|_v^{-(10^5 n^4 + k - 1)}$ from the local formula for $B_{\mathrm{pair}}(\gamma_v)^2$ in Paper~II~\cite{PaperII} and taking the product over all $f$ infinite places $v$.
+
+(b) Since $1\le |m_v|\le b^{23}$ and $1\le N\le b^{60 n}$, each $s_{v,a}=m_v^{2(\varrho-a)}/N$ satisfies $b^{-60n}\le s_{v,a}\le b^{46n}$. Taking the product over $a=0,\dots,\varrho$ (there are $n$ factors) gives $b^{-60n^2}\le s_v\le b^{46n^2}$. For the weighted product, $s_{v,a}^{2(\varrho-a)}\le (b^{46n})^{2n}=b^{92n^2}$, so multiplying over $n$ indices yields $\prod_a s_{v,a}^{k+2(\varrho-a)} = s_v^k\prod_a s_{v,a}^{2(\varrho-a)} \le s_v^k\, b^{92n^3}$.
+
+(c) Using (b) and $\rho=b^{37n}$, we have $\rho^{9n}/s_v^2 \le b^{(333+120)n^2}=b^{453 n^2}$ and $s_v^2\le b^{92n^2}$. Substituting these into the $v$-factor of $C_{\mathrm{pair}}$ and using $2^{k-1}\le 2^k$ and $s_v^k \ge b^{-92n^3}\prod_a s_{v,a}^{k+2(\varrho-a)}$ yields
+\[
+C_{\mathrm{pair}} \;\le\; 2^{kf}\, b^{ef}\,\frac{d_B^2}{\deg\cdot c_G^f\cdot \Lambda_{\mathrm{sc}}^2},
+\qquad e = 453\cdot 10^5 n^6 + 92 n^2 + 184 n^3.
+\]
+Since $n\ge 10^5+1>1000$, we have $e\le 10^5 n^9$, so $b^{ef}\le \tau$ by admissibility. Next, set $x=200 fk\,\mathrm{rd}_E$, where $\mathrm{rd}_E=|\mathrm{disc}(E)|^{1/(2f)}\ge 1$ is the root discriminant. By admissibility, $x^{1000}\le b$, whence $x^{4kf}\le \tau$ (as $(x^{4kf})^{250} = x^{1000kf}\le b^{kf}=\tau^4\le \tau^{250}$). From $\mathrm{vol}(\widehat{\mathcal{O}}_E) = 2^f/|\mathrm{disc}(E)|^{1/2} = (2/\mathrm{rd}_E)^f\ge x^{-f}$, $(k-1)!\le k^k\le x^k$, $\pi\ge 2$, and $n\le k$, the Siegel constant $a_{\mathrm{S}}=(\pi^k/((k-1)!N^k))^f|\mathrm{disc}(E)|^{1/4}\mathrm{vol}(\widehat{\mathcal{O}}_E)^k$ satisfies $a_{\mathrm{S}}\,\mathrm{vol}(\widehat{\mathcal{O}}_E)^n \ge x^{-3kf}N^{-kf}$. Because the unipotent order $M^{f\varrho(2k+2\varrho+1)}$ is at least $M^{2\varrho fk}$ and $2\le x$, it follows that
+\[
+2^{kf}\, n_p\, M^{2\varrho fk} \;\le\; \tau\, a_*\,\mathrm{vol}(\widehat{\mathcal{O}}_E)^n,
+\]
+where $a_* = |\bar{R}_0|\,|\mathcal{C}|\,M^{f\varrho(2k+2\varrho+1)}\,a_{\mathrm{S}}$ is the scaled Siegel constant. By the admissibility bound comparing $d_B^2/(\deg\,c_G^f\,\Lambda_{\mathrm{sc}}^2)$ with $a_*\,\mathrm{vol}(\widehat{\mathcal{O}}_E)^n$, we obtain
+\[
+C_{\mathrm{pair}}\cdot n_p M^{2\varrho fk} \;\le\; 2\tau^2 \nu^2 \mathcal{D}_{\mathrm{main}} \;\le\; \left(\frac{\nu\tau^2}{2}\right)^2 \mathcal{D}_{\mathrm{main}},
+\]
+where the last step uses $\tau^2\ge b\ge 1000\ge 8$. Finally, for $x=\mathrm{Nm}(\mathsf{g}(\gamma))\ge 1$, the exponent satisfies $10^5 n^4 + k - 1 \ge k$, so $x^{-(10^5 n^4 + k - 1)}\le x^{-k}$, and combining (a) with the bound on $C_{\mathrm{pair}}$ yields $(\nu\sigma_{\varrho+1}(x)/2)^2$.
+\end{proof}
+
+
+\subsubsection{The Schur weight at one real place}\label{subsubsec:rt1-real-place}
+
+Fix one infinite place $v$ and pass to the local unitary group $G_1 = U(J_1)$ over $\C$, where $J_1$ is the involutory hermitian form ($J_1^2=I$, $J_1^*=J_1$) of signature $(k+\varrho, \varrho+1)$ obtained after rescaling the frame to unit length: $f_{\mathrm{std}}=(e_0,\dots,e_{\varrho-1},z)$ has $f_{\mathrm{std}}^* J_1 f_{\mathrm{std}}=\operatorname{diag}(0,\dots,0,-1)$, and $V_-=\ker(J_1+I)$ is the $(-1)$-eigenspace of $J_1$, spanned by the columns of $(I-J_1)f_{\mathrm{std}}$. Let $U^0\le U\le G_1$ be the local unipotent subgroup fixing $f_{\mathrm{std}}$ pointwise, and let $D\in M_{(2\varrho+k+1)\times k}(\C)$ be the matrix whose columns are the standard orthonormal basis of $X_0$.
+
+\begin{definition}[Frame volume and volume ratio]\label{def:volume-ratio}
+For $y,\gamma\in G_1$, define the \emph{frame volume}
+\[
+\mathrm{vol}_{f_{\mathrm{std}}}(y) \;=\; \bigl|\det\bigl(((I-J_1)f_{\mathrm{std}})^* y^{-1} f_{\mathrm{std}}\bigr)\bigr|
+\]
+and the \emph{volume ratio} $\nu(\gamma,y)=\mathrm{vol}_{f_{\mathrm{std}}}(\gamma^{-1}y)/\mathrm{vol}_{f_{\mathrm{std}}}(y)$.
+\end{definition}
+
+\begin{lemma}[Positivity and symmetry of the volume ratio]\label{lem:volume-ratio-props}
+For all $\gamma,y\in G_1$:
+\begin{enumerate}[label=(\alph*)]
+\item $\mathrm{vol}_{f_{\mathrm{std}}}(y)>0$, so $\nu(\gamma,y)>0$.
+\item $\nu(\gamma^{-1},\gamma^{-1}y)=\nu(\gamma,y)^{-1}$.
+\item If $u\in U^0$, then $\mathrm{vol}_{f_{\mathrm{std}}}(uy)=\mathrm{vol}_{f_{\mathrm{std}}}(y)$ and $\nu(\gamma,uy)=\nu(u^{-1}\gamma,y)$.
+\item Let $B_y = (((I-J_1)f_{\mathrm{std}})^* y^{-1} f_{\mathrm{std}})^{-1} ((I-J_1)f_{\mathrm{std}})^* y^{-1}$. Then $B_y f_{\mathrm{std}} = I_n$, $J_1 B_y^* = -y(I-J_1)f_{\mathrm{std}} (((I-J_1)f_{\mathrm{std}})^* y^{-1} f_{\mathrm{std}})^{-*}$, and $\nu(\gamma,y)=|\det(B_y \gamma f_{\mathrm{std}})|$. Moreover, any matrix $\omega$ whose columns lie in $y V_-$ satisfies $\omega = J_1 B_y^*(f_{\mathrm{std}}^* J_1 \omega)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Suppose $((I-J_1)f_{\mathrm{std}})^* y^{-1} f_{\mathrm{std}} x = 0$ for some $x\in\C^n$, and set $w=y^{-1}f_{\mathrm{std}} x$. Direct evaluation in the basis of $V$ shows that $((I-J_1)f_{\mathrm{std}})^* w=0$ forces $J_1 w=w$. Since $y^{-1}\in U(J_1)$, we obtain
+\[
+w^* w \;=\; w^* J_1 w \;=\; (f_{\mathrm{std}} x)^* J_1 (f_{\mathrm{std}} x) \;=\; -|x_\varrho|^2 \;\le\; 0,
+\]
+whence $w=0$, so $f_{\mathrm{std}} x=0$ and thus $x=0$ since $f_{\mathrm{std}}^* f_{\mathrm{std}}=I_n$. Therefore the determinant is nonzero.
+
+(b) Immediate from $\nu(\gamma^{-1},\gamma^{-1}y)=\mathrm{vol}_{f_{\mathrm{std}}}(\gamma\gamma^{-1}y)/\mathrm{vol}_{f_{\mathrm{std}}}(\gamma^{-1}y)=\mathrm{vol}_{f_{\mathrm{std}}}(y)/\mathrm{vol}_{f_{\mathrm{std}}}(\gamma^{-1}y)=\nu(\gamma,y)^{-1}$.
+
+(c) If $u\in U^0$, then $u^{-1}f_{\mathrm{std}}=f_{\mathrm{std}}$, so $(uy)^{-1}f_{\mathrm{std}}=y^{-1}u^{-1}f_{\mathrm{std}}=y^{-1}f_{\mathrm{std}}$, giving $\mathrm{vol}_{f_{\mathrm{std}}}(uy)=\mathrm{vol}_{f_{\mathrm{std}}}(y)$ and $\nu(\gamma,uy)=\mathrm{vol}_{f_{\mathrm{std}}}(\gamma^{-1}uy)/\mathrm{vol}_{f_{\mathrm{std}}}(uy)=\mathrm{vol}_{f_{\mathrm{std}}}((u^{-1}\gamma)^{-1}y)/\mathrm{vol}_{f_{\mathrm{std}}}(y)=\nu(u^{-1}\gamma,y)$.
+
+(d) The identity $B_y f_{\mathrm{std}}=I_n$ is immediate from the definition, and $\nu(\gamma,y)=|\det(B_y\gamma f_{\mathrm{std}})|$ follows from the multiplicativity of determinants. Using $J_1 y^{-*}=y J_1$ and $J_1(I-J_1)f_{\mathrm{std}}=-(I-J_1)f_{\mathrm{std}}$, we get $J_1 B_y^* = -y(I-J_1)f_{\mathrm{std}} M^{-*}$ where $M=((I-J_1)f_{\mathrm{std}})^* y^{-1}f_{\mathrm{std}}$. If $y^{-1}\omega\in V_-$, then $y^{-1}\omega=(I-J_1)f_{\mathrm{std}} a$ for some matrix $a$, so $f_{\mathrm{std}}^* J_1\omega = f_{\mathrm{std}}^* J_1 y(I-J_1)f_{\mathrm{std}} a = -M^* a$, and multiplying on the left by $J_1 B_y^*$ recovers $\omega$.
+\end{proof}
+
+Now let $j\le n=\varrho+1$ and set $i=\min(\varrho,j)$. Denote by $f_i = (e_0,\dots,e_{i-1},z)$ the $(i+1)$-vector subframe, by $Z=\mathrm{Gram}_{f_{\mathrm{std}}}(\gamma)=f_{\mathrm{std}}^* J_1\gamma f_{\mathrm{std}}$ the real frame Gram matrix, and by $B_i(Z)$ the $(i+1)\times(i+1)$ principal submatrix of $Z$ on the indices of $f_i$.
+
+\begin{lemma}[Determinant reduction and negative bases]\label{lem:neg-basis-volume}
+Let $N\in M_{n\times n}(\C)$, let $E_i\in M_{n\times(i+1)}(\C)$ be the column-inclusion matrix of the subframe indices, and suppose $p\in M_{n\times(i+1)}(\C)$ satisfies $p^* E_i = I_{i+1}$. If for every index $b\notin\mathrm{im}(E_i)$ there exist $x,x'\in\C^n$ with $Nx'=x$, $p^*x=0$, $|x_b|=1$, $x'_b=1$, and $x_a=x'_a=0$ for all $a>b$, then $|\det N|=|\det(p^* N E_i)|$.
+
+In particular, suppose a norm-one pair occurs for $\gamma\in G_1$ from level $j$ on, and let $\omega\in M_{(2\varrho+k+1)\times(i+1)}(\C)$ be a \emph{negative basis} at $(\gamma,y)$: its columns lie in $yV_-$, are $J_1$-orthogonal to $I=A\cap\gamma A$, and satisfy $\det(f_i^* J_1\omega)\ne 0$. Then
+\[
+\nu(\gamma,y) \;=\; \frac{|\det((\gamma f_i)^* J_1 \omega)|}{|\det(f_i^* J_1 \omega)|}.
+\]
+\end{lemma}
+\begin{proof}
+Set $M = I_n + (NE_i - E_i)p^*$. For $b$ in the subframe range, $M e_b = N e_b$, while for $b$ outside the subframe range, $p^*x=0$ gives $Mx=x=Nx'$. Collecting the column vectors $(x)$ and $(x')$ into matrices $X,X'$ yields $N X' = M X$. Both $X$ and $X'$ are upper triangular with diagonal entries of modulus $1$ (and equal to $1$ for $X'$), so $|\det N|=|\det M|$. By Sylvester's determinant identity $\det(I_n + UV)=\det(I_{i+1}+VU)$, we have $\det M = \det(I_{i+1} + p^*(NE_i - E_i)) = \det(p^* N E_i)$, proving the first claim.
+
+For the second claim, apply this to $N=B_y\gamma f_{\mathrm{std}}$ and $p = P(E_i^* P)^{-1}$ where $P=f_{\mathrm{std}}^* J_1\omega$. Since $E_i^* P = f_i^* J_1\omega$ is invertible, $p^* E_i=I_{i+1}$. Every index $b$ outside the subframe satisfies $j\le b<\varrho$, so the norm-one pair hypothesis yields $x,x'$ with $\gamma f_{\mathrm{std}} x'=f_{\mathrm{std}} x$, $|x_b|=|\zeta|=1$, $x'_b=1$, and $x_a=x'_a=0$ for $a>b$ (hence $x_\varrho=0$, so $f_{\mathrm{std}} x\in I$). Then $Nx' = B_y f_{\mathrm{std}} x = x$ and $p^*x = (E_i^* P)^{-*}P^* x = 0$ by orthogonality of $\omega$ to $I$. Thus
+\[
+\nu(\gamma,y) \;=\; |\det N| \;=\; |\det(p^* N E_i)| \;=\; \frac{|\det((NE_i)^* P)|}{|\det(E_i^* P)|}.
+\]
+Finally, Lemma~\ref{lem:volume-ratio-props}(d) gives $\omega = J_1 B_y^* P$, whence $(\gamma f_i)^* J_1\omega = (\gamma f_i)^* B_y^* P = (NE_i)^* P$, completing the proof.
+\end{proof}
+
+\begin{lemma}[Existence and box bound for triangular bases]\label{lem:triangular-basis}
+Suppose $\det B_i(Z)\ne 0$, and put $P_{\mathrm{dual}}(Z)=Z E_i B_i(Z)^{-1}$. For every $y\in G_1$ there exists a \emph{triangular basis} $(\omega,L)$ at $y$: $\omega$ has columns in $yV_-$ with $\omega^* J_1\omega = -I_{i+1}$, $f_{\mathrm{std}}^* J_1\omega = P_{\mathrm{dual}}(Z)L$, and $L\in M_{(i+1)\times(i+1)}(\C)$ is invertible and lower triangular. Moreover:
+\begin{enumerate}[label=(\alph*)]
+\item If $Z=f_{\mathrm{std}}^* J_1\gamma f_{\mathrm{std}}$, then $\omega$ is a negative basis at $(\gamma,y)$ and $f_i^* J_1\omega = L$.
+\item If $y$ lies in the frame box of radius $\rho$ (meaning $\|y^{-1}f_a\|\le \rho$ for all $a$), then $|\det L|\le \rho^{i+1}$.
+\item If a norm-one pair occurs for $\gamma$ from level $j\le n$ on and $Z=f_{\mathrm{std}}^* J_1\gamma f_{\mathrm{std}}$, then $|\det B_i(Z)| = |\delta_j(Z)|$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Set $\omega_0 = J_1 B_y^* P_{\mathrm{dual}}(Z)$ and $W=y^{-1}\omega_0$. Then $J_1 W=-W$, $f_{\mathrm{std}}^* J_1\omega_0 = P_{\mathrm{dual}}(Z)$, and $\omega_0^* J_1\omega_0 = -W^* W$. Because $E_i^*(f_{\mathrm{std}}^* J_1 y)W = E_i^* P_{\mathrm{dual}}(Z) = I_{i+1}$, $W$ has full column rank and $W^* W$ is positive definite. Gram--Schmidt orthogonalization produces an invertible lower-triangular matrix $L$ with $L^*(W^* W)L=I_{i+1}$. Setting $\omega=\omega_0 L$ gives a triangular basis.
+
+(a) We have $f_i^* J_1\omega = E_i^* P_{\mathrm{dual}}(Z)L = L$, whose determinant is nonzero. If $f_{\mathrm{std}} x = \gamma f_{\mathrm{std}} x'\in A$ (so $x_\varrho=0$), then preserving $J_1$ gives $|x'_\varrho|=|x_\varrho|=0$, whence $Z^* x = (0,\dots,0,-x'_\varrho)^\top = 0$ and thus $(f_{\mathrm{std}}^* J_1\omega)^* x = L^* B_i(Z)^{-*} E_i^* Z^* x = 0$.
+
+(b) Since $W_L = y^{-1}\omega$ satisfies $W_L^* W_L = I_{i+1}$ and $J_1 W_L = -W_L$, its columns are Euclidean unit vectors. For every $a,l$, $L_{al} = (y^{-1}f_{i,a})^* J_1 (y^{-1}\omega_l) = -\langle y^{-1}f_{i,a}, y^{-1}\omega_l\rangle$, so $|L_{ll}|\le \|y^{-1}f_{i,l}\|\le\rho$. Since $L$ is lower triangular, $|\det L| = \prod_{l=0}^i |L_{ll}| \le \rho^{i+1}$.
+
+(c) If $j=n$, then $i=\varrho$ and $B_i(Z)=Z$, so the claim is tautological. If $j\le\varrho$, then $i=j$. The norm-one pair hypothesis yields $x\in\C^n$ and $c\in\C^{i+1}$ with $|x_\varrho|=1$, $c_i=1$, $(\gamma f_i)c = f_{\mathrm{std}} x$, and $B_i(Z)c = (0,\dots,0,-x_\varrho)^\top$. By Cramer's rule, replacing the last column of $B_i(Z)$ by $B_i(Z)c$ leaves $\det B_i(Z)$ unchanged (as $c_i=1$). Expanding along the last column gives $\det B_i(Z) = (-x_\varrho)\delta_i(Z)$, and taking moduli yields $|\det B_i(Z)| = |\delta_j(Z)|$.
+\end{proof}
+
+For a triangular basis $(\omega,L)$ at $y$, define the image basis $\omega' = (\gamma f_i) B_i(Z)^{-1} L$ and the $X_0$-difference matrix
+\[
+v_y \;=\; \Delta_{X_0}(\gamma,Z,\omega,L) \;=\; D^*(\omega' - \omega) \;\in\; M_{k\times(i+1)}(\C).
+\]
+
+\begin{proposition}[Ostrowski--Taussky lower bound and affine translates]\label{prop:ostrowski-volume}
+Let $(\omega,L)$ be a triangular basis at $y\in G_1$ for $Z=f_{\mathrm{std}}^* J_1\gamma f_{\mathrm{std}}$ with $\det B_i(Z)\ne 0$, and assume a norm-one pair occurs for $\gamma$ from level $j\le n$ on.
+\begin{enumerate}[label=(\alph*)]
+\item The difference $\omega'-\omega$ is $J_1$-orthogonal to $f_{\mathrm{std}}$, so $v_y^* v_y = (\omega'-\omega)^* J_1(\omega'-\omega)$, and
+\[
+|\det B_i(Z)|\cdot \det(I_k + v_y v_y^*) \;\le\; 2^{i+1}\,|\det L|^2\,\nu(\gamma,y).
+\]
+\item If $\gamma_0\in G_1$ also satisfies $f_{\mathrm{std}}^* J_1\gamma_0 f_{\mathrm{std}} = Z$ and the $X_0$-parts of the moved subframes satisfy $D^*\gamma f_i = D^*\gamma_0 f_i + A^* B_i(Z)_{(i)}$ (where $B_i(Z)_{(i)}$ denotes the first $i$ rows of $B_i(Z)$ and $A\in M_{i\times k}(\C)$), then
+\[
+\Delta_{X_0}(\gamma,Z,\omega,L) \;=\; \Delta_{X_0}(\gamma_0,Z,\omega,L) + A^* L_{(i)}.
+\]
+In particular, left multiplication by $u(a,b)^{-1}\in U^0$ adds $a^*$ times the isotropic rows of $Z$ to $D^*\gamma f_{\mathrm{std}}$.
+\item If $y$ has Bessel length at most $\theta$, then the last diagonal entry of $L$ and the last column $v_{y,i}$ of $v_y$ satisfy
+\[
+|L_{ii}|^2 \;\le\; \theta^{2(j-i)}\bigl(1+\|v_{y,i}\|^2\bigr).
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Since $f_{\mathrm{std}}^* J_1\omega' = Z E_i B_i(Z)^{-1} L = P_{\mathrm{dual}}(Z)L = f_{\mathrm{std}}^* J_1\omega$, the columns of $\omega'-\omega$ are $J_1$-orthogonal to $f_{\mathrm{std}}$, so their $e^*$- and $z$-coordinates vanish; thus $(\omega'-\omega)^* J_1(\omega'-\omega) = v_y^* v_y$. Put $K=\omega^* J_1\omega'$. Expanding $v_y^* v_y = \omega'^* J_1\omega' - K - K^* + \omega^* J_1\omega$ and using $\omega^* J_1\omega = -I_{i+1}$ gives
+\[
+(-K) + (-K)^* - (I_{i+1} + v_y^* v_y) \;=\; -\omega'^* J_1\omega' \;\ge\; 0,
+\]
+because $J_1$ is negative semidefinite on $\operatorname{span}(\gamma f_{\mathrm{std}})$. By the Ostrowski--Taussky inequality (applied to the positive-definite matrix $I_{i+1}+v_y^* v_y$ and $-K$), $\det(I_{i+1}+v_y^* v_y) \le 2^{i+1}|\det(-K)|$. On the other hand, by Lemma~\ref{lem:neg-basis-volume} and Lemma~\ref{lem:triangular-basis}(a),
+\[
+|\det(-K)| \;=\; \frac{|\det((\gamma f_i)^* J_1\omega)|\cdot |\det L|}{|\det B_i(Z)|} \;=\; \frac{\nu(\gamma,y)\,|\det L|^2}{|\det B_i(Z)|}.
+\]
+Since $\det(I_k+v_y v_y^*)=\det(I_{i+1}+v_y^* v_y)$, multiplying by $|\det B_i(Z)|$ gives the claimed inequality.
+
+(b) Multiplying $D^*\gamma f_i = D^*\gamma_0 f_i + A^* B_i(Z)_{(i)}$ on the right by $B_i(Z)^{-1}L$ and noting $B_i(Z)_{(i)} B_i(Z)^{-1}L = L_{(i)}$ yields the affine shift formula. The action of $u(a,b)^{-1}$ follows directly from $u(a,b)^{-1}=J_1 u(a,b)^* J_1$ and block multiplication.
+
+(c) If $j=n$, then $i=\varrho$, $j-i=1$, and $1+\|v_{y,i}\|^2\ge 1$. Choose $u\in U$ with $\|uy\|\le\theta$. Since $u^{-1}$ is unitriangular on the frame and $L$ is lower triangular, $(u^{-1}z)^* J_1 \omega_i = z^* J_1 \omega_i = L_{ii}$. Hence $|L_{ii}| = |\langle (uy)^{-1}z, y^{-1}\omega_i\rangle| \le \|(uy)^{-1}z\| \le \|uy\| \le \theta$.
+
+If $j\le\varrho$, then $i=j$ and $j-i=0$. Let $x,c$ be the shared vector from the proof of Lemma~\ref{lem:triangular-basis}(c) with $|x_\varrho|=1$, $(\gamma f_i)c=f_{\mathrm{std}} x$, and $B_i(Z)c = (0,\dots,0,-x_\varrho)^\top$. Because $L$ is lower triangular, its last column is $L_{ii} e_i$, so $B_i(Z)^{-1} L e_i = t c$ with $t=-L_{ii}/x_\varrho$ ($|t|=|L_{ii}|$). Thus $\omega'_i = f_{\mathrm{std}}(tx)$, which is $J_1$-orthogonal to $\omega'_i-\omega_i$ (as $\omega'-\omega\perp f_{\mathrm{std}}$) and has $\omega'_i{}^* J_1\omega'_i = -|t x_\varrho|^2 = -|L_{ii}|^2$. Expanding $-1 = \omega_i^* J_1\omega_i = (\omega'_i-\omega_i)^* J_1(\omega'_i-\omega_i) + \omega'_i{}^* J_1\omega'_i$ yields $-1 = \|v_{y,i}\|^2 - |L_{ii}|^2$, i.e., $|L_{ii}|^2 = 1 + \|v_{y,i}\|^2$.
+\end{proof}
+
+\begin{proposition}[Integrable local majorant via Hua's integral]\label{prop:real-place-majorant}
+Let $y\in G_1$ lie in the frame box of radius $\rho$ and have Bessel length $\le\theta$, let $k\ge 7$, and let $\gamma_0\in G_1$ have $Z=f_{\mathrm{std}}^* J_1\gamma_0 f_{\mathrm{std}}$ with $\det B_i(Z)\ne 0$ and a norm-one pair from level $j\le n$ on ($i=\min(\varrho,j)$). Then there exists a measurable function $\varphi\colon M_{i\times k}(\C)\to [0,\infty]$ such that:
+\begin{enumerate}[label=(\alph*)]
+\item $\displaystyle\int_{M_{i\times k}(\C)} \varphi(A)\,dA \;\le\; \frac{(2\rho^2)^{(i+1)i}\,\bigl(2^{i+1}\theta^{2(j-i)}\bigr)^k}{|\det B_i(Z)|^{k+i}}$;
+\item for every $\gamma\in G_1$ and $A\in M_{i\times k}(\C)$ such that $f_{\mathrm{std}}^* J_1\gamma f_{\mathrm{std}}=Z$, a norm-one pair occurs for $\gamma$ from level $j$ on, and $D^*\gamma f_i = D^*\gamma_0 f_i + A^* B_i(Z)_{(i)}$, one has $\nu(\gamma,y)^{-(k+i)}\le \varphi(A)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Take a triangular basis $(\omega,L)$ at $y$ for $Z$ by Lemma~\ref{lem:triangular-basis}, and set $v_0=\Delta_{X_0}(\gamma_0,Z,\omega,L)$. Let $L_1\in M_{i\times i}(\C)$ be the leading $i\times i$ block of $L$, let $c_0\in M_{i\times k}(\C)$ be the conjugate transpose of the first $i$ columns of $v_0$, and set $G_0 = I_k + v_{0,i} v_{0,i}^* > 0$. By Proposition~\ref{prop:ostrowski-volume}(b), for any translate $\gamma$ with shift $A$, the last column of $v_y$ is still $v_{0,i}$ (since $L_{l,i}=0$ for $l<i$), while the first $i$ columns are $(L_1^* A + c_0)^*$. Hence
+\[
+I_k + v_y v_y^* \;=\; G_0 + (L_1^* A + c_0)^*(L_1^* A + c_0).
+\]
+Put $C_1 = (2^{i+1}|\det L|^2/|\det B_i(Z)|)^{k+i}$ and define
+\[
+\varphi(A) \;=\; C_1\,\det\bigl(G_0 + (L_1^* A + c_0)^*(L_1^* A + c_0)\bigr)^{-(k+i)}.
+\]
+Part~(b) follows immediately from Proposition~\ref{prop:ostrowski-volume}(a) by inverting and raising to the $(k+i)$th power. For part~(a), since $k\ge 7$, Hua's matrix integral over $M_{i\times k}(\C)$ (evaluated by changing variables $A\mapsto L_1^{-*}(A-c_0)$ with real Jacobian $|\det L_1|^{-2k}$ and factoring out $G_0$) gives
+\[
+\int_{M_{i\times k}(\C)} \varphi(A)\,dA \;\le\; C_1\,|\det L_1|^{-2k}\,(\det G_0)^{-k}.
+\]
+Because $|\det L| = |\det L_1|\cdot |L_{ii}|$, we may rewrite
+\[
+C_1\,|\det L_1|^{-2k}\,(\det G_0)^{-k} \;=\; \frac{\bigl(2^{i+1}|\det L|^2\bigr)^i \cdot \bigl(2^{i+1}|L_{ii}|^2/\det G_0\bigr)^k}{|\det B_i(Z)|^{k+i}}.
+\]
+Now $|\det L|\le \rho^{i+1}$ by Lemma~\ref{lem:triangular-basis}(b), and $\det G_0 = 1 + \|v_{0,i}\|^2$, so $|L_{ii}|^2/\det G_0 \le \theta^{2(j-i)}$ by Proposition~\ref{prop:ostrowski-volume}(c). Substituting both bounds yields (a).
+\end{proof}
+
+\subsubsection{Schur's test and integration in stages}\label{subsubsec:rt1-schur-test}
+
+Let $\beta_c^{\mathrm{box}}$ be the class cutoff $\beta_c$ restricted to the set of boxed points in $G_\infty$, and let $\|W^\flat(y)\|^2 = \prod_v \|W_v^\flat(y_v)\|^2$ be the squared norm of the cut Bessel vector. For $c,c'\in\mathcal{C}$, $\gamma\in G(E)$, and $i\in\N$, define the \emph{Schur weight} and \emph{Schur integral}
+\begin{align*}
+w(c',\gamma,i;y) &\;=\; \beta_{c'}^{\mathrm{box}}(\gamma^{-1}y)\,\prod_v \nu_v(\gamma_v,y_v)^{-(k+i)}, \\
+I_{\mathrm{Schur}}(c,c',\gamma,i) &\;=\; \int_{G_\infty} \beta_c^{\mathrm{box}}(y)\,\|W^\flat(y)\|^2\,w(c',\gamma,i;y)\,dy.
+\end{align*}
+Let $M_{\mathrm{cut}}(c,c',\gamma) = \int_{G_\infty}\beta_c(y)\beta_{c'}(\gamma^{-1}y)\|K^{\mathrm{cut}}_\gamma(y)\|\,dy$ be the amplitude majorant of $\gamma$.
+
+\begin{lemma}[Cauchy--Schwarz with inverted weight]\label{lem:schur-cs}
+For all $c,c'\in\mathcal{C}$, $\gamma\in G(E)$, and $i\in\N$,
+\[
+M_{\mathrm{cut}}(c,c',\gamma)^2 \;\le\; I_{\mathrm{Schur}}(c,c',\gamma,i)\cdot I_{\mathrm{Schur}}(c',c,\gamma^{-1},i).
+\]
+\end{lemma}
+\begin{proof}
+Whenever the integrand of $M_{\mathrm{cut}}(c,c',\gamma)$ is nonzero at $y\in G_\infty$, both $W^\flat(y)$ and $W^\flat(\gamma^{-1}y)$ are nonzero, so $y$ and $\gamma^{-1}y$ lie in the cut at every infinite place; since $\beta_c(y)>0$ and $\beta_{c'}(\gamma^{-1}y)>0$, both points are boxed, whence $\beta_c(y)=\beta_c^{\mathrm{box}}(y)$ and $\beta_{c'}(\gamma^{-1}y)=\beta_{c'}^{\mathrm{box}}(\gamma^{-1}y)$. By Lemma~\ref{lem:volume-ratio-props}(b),
+\[
+\prod_v \nu_v(\gamma_v,y_v)^{-(k+i)}\cdot \prod_v \nu_v(\gamma_v^{-1},\gamma_v^{-1}y_v)^{-(k+i)} \;=\; 1.
+\]
+Since $\|K^{\mathrm{cut}}_\gamma(y)\| = \|W^\flat(y)\|\,\|W^\flat(\gamma^{-1}y)\|$, the integrand of $M_{\mathrm{cut}}(c,c',\gamma)$ is pointwise bounded by the geometric mean of $\beta_c^{\mathrm{box}}(y)\|W^\flat(y)\|^2 w(c',\gamma,i;y)$ and $\beta_{c'}^{\mathrm{box}}(\gamma^{-1}y)\|W^\flat(\gamma^{-1}y)\|^2 w(c,\gamma^{-1},i;\gamma^{-1}y)$. Applying the Cauchy--Schwarz inequality and substituting $y\mapsto \gamma^{-1}y$ in the second integral (using left-invariance of Haar measure on $G_\infty$) proves the lemma.
+\end{proof}
+
+\begin{lemma}[Integration in stages]\label{lem:integration-stages}
+Let $c\in\mathcal{C}$ and let $F\colon G_\infty\to [0,\infty]$ be measurable and left-invariant under $U_c^0$. Let $(X,m)$ be a $\sigma$-finite measure space, $B\subset X$ a measurable set with $0<m(B)<\infty$, and $s\colon X\to U_\infty^0$ a measurable map. If there exists $C\in[0,\infty]$ such that
+\[
+\int_B F\bigl(u\, s(x)\, y\bigr)\,dm(x) \;\le\; m(B)\, C
+\]
+for all $u\in U_\infty^0$ and all boxed points $y\in G_\infty$, then
+\[
+\int_{G_\infty} \beta_c^{\mathrm{box}}(y)\,\|W^\flat(y)\|^2\, F(y)\,dy \;\le\; C\,\nu\, d_B.
+\]
+\end{lemma}
+\begin{proof}
+We first record an abstract averaging principle on any unimodular group $H$ with Haar measure $\mu_H$ and countable subgroup $\Gamma\le H$: if $p\colon H\to[0,\infty]$ satisfies $\sum_{\gamma\in\Gamma}p(\gamma u)=1$ and $F_0\colon H\to[0,\infty]$ is left $\Gamma$-invariant, then for every $t\in H$,
+\begin{align*}
+\int_H p(u)F_0(u)\,d\mu_H(u) &\;=\; \int_H p(ut)F_0(ut)\,d\mu_H(u) \\
+&\;=\; \sum_{\gamma\in\Gamma}\int_H p(ut)F_0(ut)p(\gamma^{-1}u)\,d\mu_H(u) \\
+&\;=\; \sum_{\gamma\in\Gamma}\int_H p(\gamma ut)F_0(ut)p(u)\,d\mu_H(u) \;=\; \int_H F_0(ut)p(u)\,d\mu_H(u),
+\end{align*}
+using right-invariance, inserting $\sum_\gamma p(\gamma^{-1}u)=1$, substituting $u\mapsto \gamma u$ in each summand, and applying $\Gamma$-invariance of $F_0$. Integrating against $t=s(x)$ over $x\in B$ and applying Tonelli's theorem shows that $\int_B F_0(us(x))\,dm(x)\le m(B)C$ for all $u$ implies $\int_H p(u)F_0(u)\,d\mu_H(u)\le C\int_H p(u)\,d\mu_H(u)$.
+
+Now write $\beta_c(y)=p(y)\omega(y)$, where $\omega$ is the reduced-point indicator (left-invariant under the frame-fixer) and $p$ satisfies $\sum_{\gamma\in U_c^0}p(\gamma y)=1$. Disintegrate Haar measure on $G_\infty$ along $U_\infty^0$-orbits $y=u a$. On each orbit, $\omega(ua)=\omega(a)$, $\|W^\flat(ua)\|^2=\|W^\flat(a)\|^2$ (since $U_\infty$ acts on $W^\flat$ by a unitary character), and $ua$ is boxed if and only if $a$ is boxed. For boxed $a$, applying the abstract averaging principle on $H=U_\infty^0$ with $\Gamma=U_c^0$ and $F_0(u)=F(ua)$ gives $\int_{U_\infty^0} p(ua)F(ua)\,du \le C\int_{U_\infty^0} p(ua)\,du$. Multiplying by $\omega(a)\|W^\flat(a)\|^2$ and integrating over the orbit space yields
+\[
+\int_{G_\infty}\beta_c^{\mathrm{box}}(y)\|W^\flat(y)\|^2 F(y)\,dy \;\le\; C\int_{G_\infty}\beta_c(y)\|W^\flat(y)\|^2\,dy.
+\]
+Finally, by the unfolding identity for $\beta_c$ and the local cut-pair norm bound $\int_{U\backslash G_1}\|W_v^\flat\|^2\le d_{B,v}$ from Paper~II~\cite{PaperII}, $\int_{G_\infty}\beta_c(y)\|W^\flat(y)\|^2\,dy \le \nu\prod_v d_{B,v} = \nu d_B$.
+\end{proof}
+
+\subsubsection{Schur's test on one double-coset orbit}\label{subsubsec:rt1-schur-orbit}
+
+Fix $\gamma\in\Gamma(c,s,c')$ of cell rank $j\ge 1$ and put $i=\min(\varrho,j)$. Every $\delta\in U_c^0\gamma U_{c'}^0$ has the same cell rank $j$, the same frame-product matrix $Z(\delta)=Z(\gamma)$, and lies in $\Gamma(c,s,c')$. We say that $p\in G(E)$ is a \emph{lattice translate} of $p_0\in G(E)$ by $l\in M_{k\times i}(E)$ if the columns of $l$ lie in $\Lambda_c\cap X_0$ and, modulo the isotropic space $A$, the frame image of $p$ equals that of $p_0$ shifted in $X_0$ by $M l$ times the first $i$ isotropic rows of $Z(\gamma)$.
+
+\begin{lemma}[Orbit decomposition into lattice translates and fibre packing]\label{lem:orbit-translate-packing}
+Let $\gamma\in\Gamma(c,s,c')$ have cell rank $j\ge 1$ and set $i=\min(\varrho,j)$.
+\begin{enumerate}[label=(\alph*)]
+\item For any $\delta\in U_c^0\gamma U_{c'}^0$, every row of the middle-frame difference $\mathrm{mid}(k_\delta)-\mathrm{mid}(k_\gamma)$ has conjugate in $M$ times the $\widehat{\mathcal{O}}_E$-span of the columns of $Z_{\Lambda,\mathrm{iso}}(k_\gamma)^*$. Coloring the $k$ rows in a basis of $\Lambda_c\cap X_0$ modulo $M$ times the first $i$ columns of $Z_{\Lambda,\mathrm{iso}}(k_\gamma)^*$ partitions the orbit $U_c^0\gamma U_{c'}^0$ into at most $i_j(k_\gamma)^k$ subsets $B$, each consisting of lattice translates of a chosen base point $p_0\in B$.
+\item On any such subset $B$ with base point $p_0$ and translate map $l\colon B\to (\Lambda_c\cap X_0)^i$, for any fixed $q\in(\Lambda_c\cap X_0)^i$ and $y\in G_\infty$, if $\prod_v\nu_v(p_v,y_v)^{-(k+i)}\le C$ for all $p\in B$ with $l(p)=q$, then
+\[
+\sum_{\substack{p\in B\\ l(p)=q}} w(c',p,i;y) \;\le\; \tau\, C.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Write $\delta = u\gamma x$ with $u\in U_c^0$, $x\in U_{c'}^0$. Since $x$ fixes $f_{\mathrm{std}}$, $k_\delta f_{\mathrm{std}} = u' k_\gamma f_{\mathrm{std}}$ where $u'=h_c^{-1}u h_c$ is unipotent and satisfies $M^{-1}(u'-I)\in M_{(2\varrho+k+1)}(\widehat{\mathcal{O}}_E)$. Because $u'$ is unipotent, the middle rows of $u'-I$ are supported on the $e^*$-columns, and multiplying against $k_\gamma f_{\mathrm{std}}$ pairs those columns with the isotropic rows of $Z_\Lambda(k_\gamma)$. Thus each conjugate row of $\mathrm{mid}(k_\delta)-\mathrm{mid}(k_\gamma)$ lies in $M\cdot \Lambda_{\mathrm{iso}}$, where $\Lambda_{\mathrm{iso}}$ is the $\widehat{\mathcal{O}}_E$-span of all $\varrho$ columns of $Z_{\Lambda,\mathrm{iso}}(k_\gamma)^*$. Letting $\Lambda_{\mathrm{iso},<j}\le \Lambda_{\mathrm{iso}}$ be the sublattice spanned by the first $i$ columns, we have $[M\Lambda_{\mathrm{iso}}:M\Lambda_{\mathrm{iso},<j}]=i_j(k_\gamma)$, which is finite and positive by Proposition~\ref{prop:link-lattice}(a). Choosing a basis of $\Lambda_c\cap X_0$ (of rank $k$) and partitioning the orbit by the coset of its $k$ rows in $(M\Lambda_{\mathrm{iso}}/M\Lambda_{\mathrm{iso},<j})^k$ yields at most $i_j(k_\gamma)^k$ parts. If $p,p_0$ lie in the same part, let $x\in M_{k\times n}(E)$ be the rational $X_0$-coordinate difference of the frames of $p$ and $p_0$; then $C_c x = M W^* \xi$ for an integral $W$, where $\xi$ consists of the first $i$ isotropic rows of $Z(\gamma)$. Because $\delta_j(\gamma)\ne 0$, $\xi$ has a right inverse $\xi'$ over $E$, forcing $l=M^{-1}x\xi'$ to be rational with $C_c l = W^*$ integral, so $p$ is a lattice translate of $p_0$.
+
+(b) Two elements $p,p_1\in B$ with $l(p)=l(p_1)=q$ have identical frame images modulo $A$, so at every infinite place $v$, the difference of their moved frame vectors $(p_v^{-1}y_v)^{-1}f_{\mathrm{std}} - (p_{1,v}^{-1}y_v)^{-1}f_{\mathrm{std}} = y_v^{-1}(p_v - p_{1,v})f_{\mathrm{std}}$ lies in the real subspace $V_y$ of $n$-tuples of vectors in $\operatorname{span}_\C(y_v^{-1}e_0,\dots,y_v^{-1}e_{\varrho-1})$. Since $\dim_\R V_y \le 2 f n\varrho$, we have $6n^2\dim_\R V_y \le 10^5 n^9 f$, so the sphere-packing bound for class cutoffs over boxed points (Theorem~\ref{thm:frame-packing} of Section~\ref{sec:unfolding-inputs}) gives $\sum_{p\in B,\, l(p)=q}\beta_{c'}^{\mathrm{box}}(p^{-1}y)\le b^{6n^2\dim_\R V_y}\le \tau$, proving (b).
+\end{proof}
+
+To convert the sum over the lattice $(\Lambda_c\cap X_0)^i$ into an integral, define at each infinite place $v$ the diagonal rescaling matrix $S_j(v)=\operatorname{diag}\bigl(M/\mathrm{sc}_v(e_l)\bigr)_{l<i}$, where $\mathrm{sc}_v(e_l)=m_v^{\varrho-l}/\sqrt{N}$, and for $x=(x_v)_v\in \prod_v M_{i\times k}(\C)$ define the Eichler shift $s_j(x)\in U_\infty^0$ at place $v$ as the unipotent element with parameter $(E_{\le i} S_j(v)^* x_v, 0)$. Define the local kernel bound
+\[
+K_j(\gamma,v) \;=\; |\det S_j(v)|^{-2k}\,\frac{(2\rho^2)^{(i+1)i}\bigl(2^{i+1}(b^{6n+2})^{2(j-i)}\bigr)^k}{|\det B_i(Z_v)|^{k+i}}.
+\]
+
+\begin{proposition}[Orbit Schur integral and orbit bound]\label{prop:schur-orbit}
+Let $\gamma\in\Gamma(c,s,c')$ have cell rank $j\ge 1$ and put $i=\min(\varrho,j)$.
+\begin{enumerate}[label=(\alph*)]
+\item The product of local kernel bounds satisfies
+\[
+\prod_v K_j(\gamma,v) \;\le\; \tau\left(\frac{b^{13}}{M^2}\right)^{ikf} \mu_j(\gamma)^{-k/2}.
+\]
+\item Summing the Schur integral over the orbit $O = U_c^0\gamma U_{c'}^0$ gives
+\[
+\sum_{\delta\in O} I_{\mathrm{Schur}}(c,c',\delta,i) \;\le\; \nu\,d_B\,\tau^2\left(\frac{b^{13}}{M^2}\right)^{ikf}\left(\frac{i_j(k_\gamma)}{\sqrt{\mu_j(\gamma)}}\right)^k.
+\]
+\item Squaring the sum of amplitude majorants over $O$ gives
+\[
+\left(\sum_{\delta\in O} M_{\mathrm{cut}}(c,c',\delta)\right)^2 \;\le\; \left(\nu\, d_B\,\tau^2\left(\frac{b^{13}}{M^2}\right)^{ikf}\right)^2 \left(\frac{N^f}{\mathfrak{g}^\sharp_j(c,c',\gamma)}\right)^k.
+\]
+Consequently, if $\mathrm{Nm}(\mathsf{g}(\gamma))\le N^f\mu_j(\gamma)$, then
+\[
+\sum_{\delta\in O} M_{\mathrm{cut}}(c,c',\delta) \;\le\; \nu\,\sigma_j\bigl(\mathfrak{g}^{\max}_j(c,c',\gamma)\bigr).
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) At each infinite place $v$, put $w_v=|m_v|^{\sum_{a<j}(\varrho-a)}\ge 1$ and $\delta_v=|\delta_j(\gamma)|_v>0$. By rescaling the frame, $|\det B_i(Z_v)| = (w_v^2/N^j)\delta_v$ (using Lemma~\ref{lem:triangular-basis}(c)), while $|\det S_j(v)| = (M\sqrt{N})^i/w_v$ (the index $a=\varrho$, when $j=\varrho+1$, contributes $0$ to $\sum_{a<j}(\varrho-a)$). Hence $|\det S_j(v)|^{-2} = w_v^2/(M^{2i}N^i)$. Writing $N^j = N^{(j-\varrho)_+} N^i$, the factor $w_v^{2k}$ cancels identically and we drop $w_v^{-2i}\le 1$:
+\[
+K_j(\gamma,v) \;\le\; \left(\frac{(2\rho^2)^{i+1} N^j}{\delta_v}\right)^i \left(\frac{2^{i+1}(b^{6n+2})^{2(j-\varrho)_+} N^{(j-\varrho)_+}}{M^{2i}\delta_v}\right)^k.
+\]
+Because $b\ge 1000\ge 4$ and $i\ge 1$ (with $i=\varrho\ge 10^5$ when $j=\varrho+1$), one checks directly that $2^{i+1}(b^{6n+2})^{2(j-\varrho)_+} \le b^{13 i}$. Taking the product over all $f$ infinite places $v$ and setting $P=\prod_v \delta_v$: since $\delta_j(\gamma)$ is a nonzero algebraic integer, $P\ge 1$, while $\sqrt{\mu_j(\gamma)} = P / N^{(j-\varrho)_+ f}$. Moreover, $(2\rho^2)^{i+1}N^j \le b^{(74n+1)n + 60n^2} \le b^{135 n^2}$, so its $(fi)$th power divided by $P^i\ge 1$ is at most $b^{135 n^2\varrho f}\le \tau$. Combining these estimates yields (a).
+
+(b) Let $F(y)=\sum_{p\in O} w(c',p,i;y)$, which is left-invariant under $U_c^0$ because $U_c^0$ permutes $O$ and preserves $\mathrm{vol}_{f_{\mathrm{std}}}$. Let $\mathcal{L}\subset \prod_v M_{i\times k}(\C)$ be the lattice obtained by embedding $(\Lambda_c\cap X_0)^i$ via conjugate columns at infinity, and by Proposition~\ref{prop:column-lattice}(b) let $D$ be a measurable fundamental domain for $\mathcal{L}$ of finite volume $\mathrm{vol}(D)\ge 1$. For any $u\in U_\infty^0$ and boxed $y\in G_\infty$ (which lies in the frame box of radius $\rho=b^{37n}$ by Proposition~\ref{prop:boxed-points}(c)), decompose $O$ into at most $i_j(k_\gamma)^k$ translate subsets $B$ by Lemma~\ref{lem:orbit-translate-packing}(a). On each $B$ with base point $p_0$, Proposition~\ref{prop:real-place-majorant} applied at $u_v^{-1}p_{0,v}$ with change of variables $A\mapsto S_j(v)^* A$ (Jacobian $|\det S_j(v)|^{-2k}$) produces measurable $\varphi_v$ with $\int\varphi_v\le K_j(\gamma,v)$ such that $\nu_v(p_v, u_v s_j(x)_v y_v)^{-(k+i)}\le \varphi_v((\iota(l(p))+x)_v)$, where $\iota(l(p))\in\mathcal{L}$ is the embedded lattice point. Setting $\varphi(x)=\prod_v\varphi_v(x_v)$ and summing over fibres of $l$ via Lemma~\ref{lem:orbit-translate-packing}(b) yields
+\[
+\sum_{p\in B} w\bigl(c',p,i; u s_j(x) y\bigr) \;\le\; \tau \sum_{w\in\mathcal{L}} \varphi(w+x).
+\]
+Integrating over $x\in D$ unfolds the sum over $\mathcal{L}$ to $\int \varphi \le \prod_v K_j(\gamma,v)$. Summing over the $\le i_j(k_\gamma)^k$ parts $B$ and using $\mathrm{vol}(D)\ge 1$ gives
+\[
+\int_D F\bigl(u s_j(x) y\bigr)\,dx \;\le\; \mathrm{vol}(D)\cdot i_j(k_\gamma)^k \tau \prod_v K_j(\gamma,v).
+\]
+Applying Lemma~\ref{lem:integration-stages} and substituting (a) proves (b).
+
+(c) By Lemma~\ref{lem:schur-cs} and Cauchy--Schwarz over the countable set $O$,
+\[
+\left(\sum_{\delta\in O} M_{\mathrm{cut}}(c,c',\delta)\right)^2 \;\le\; \left(\sum_{\delta\in O} I_{\mathrm{Schur}}(c,c',\delta,i)\right)\left(\sum_{\delta\in O} I_{\mathrm{Schur}}(c',c,\delta^{-1},i)\right).
+\]
+Inversion maps $O$ injectively into $U_{c'}^0 \gamma^{-1} U_c^0$, preserves cell rank $j$ and $\mu_j$, and replaces $k_\gamma$ by $k_\gamma^{-1}$. Applying (b) to both factors and using $\mathfrak{g}^\sharp_j(c,c',\gamma) = N^f\mu_j(\gamma)/(i_j(k_\gamma)i_j(k_\gamma^{-1}))$ (by Lemma~\ref{lem:subframe-minor-norm}(c) and Proposition~\ref{prop:link-lattice}(a)) gives the first inequality.
+
+Finally, assume $\mathrm{Nm}(\mathsf{g}(\gamma))\le N^f\mu_j(\gamma)$, so $\mathfrak{g}^{\max}_j=\mathfrak{g}^\sharp_j$. We have $b^{13}/M^2 \le (b^4 M)^{-1}$ (since $M\ge b^{19}\ge b^{17}$), $d_B\le b^{2kf}=\tau^8$, and
+\[
+\tau^{8-32i}\,\mathcal{D}_{\mathrm{id}} \;\le\; \mathcal{D}_j
+\]
+(at $j=\varrho+1$, $\tau^{8-32\varrho}\le \tau^{44}\le \mathcal{D}_{\mathrm{main}}/\mathcal{D}_{\mathrm{id}}$; for $1\le j\le\varrho$, $i=j\ge 1$ gives $\tau^{8-32i}\le \tau^{-24}\le \tau^{-16}$). Since $\tau^{32 i} = b^{8ikf} = ((b^4)^{ikf})^2$ and $\mathcal{D}_{\mathrm{id}}/(n_p d_B) = N^{kf}$, substituting these bounds into the first inequality of (c) yields
+\[
+\left(\sum_{\delta\in O} M_{\mathrm{cut}}(c,c',\delta)\right)^2 \;\le\; \nu^2\,\tau^4\,\frac{\mathcal{D}_j}{n_p\bigl(M^{2if}\mathfrak{g}^{\max}_j\bigr)^k} \;=\; \bigl(\nu\,\sigma_j(\mathfrak{g}^{\max}_j)\bigr)^2,
+\]
+and taking square roots completes the proof.
+\end{proof}
+
+\subsubsection{Second moments, cut transfer, and proof of Input (RT1)}\label{subsubsec:rt1-size}
+
+For any family of blocks $A(c,s,c')$ in a normed group and any subset $\Omega\subset\bar G$, define its \emph{second moment}
+\[
+\mathcal{E}(A,\Omega) \;=\; \frac{1}{\nu^2}\sum_{c,c'\in\mathcal{C}}\sum_{s\in\Omega}\|A(c,s,c')\|^2.
+\]
+For $T\subset G(E)$, write $A_T^{\mathrm{full}}(c,s,c')$ and $A_T^{\mathrm{cut}}(c,s,c')$ for the amplitude sums of $T\cap\Gamma(c,s,c')$ with the full and cut Bessel kernels, respectively.
+
+\begin{lemma}[Subadditivity and transfer to cut Bessel functions]\label{lem:second-moment-cut}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item For any two families $A,B$ and any $\Omega\subset\bar G$, $\sqrt{\mathcal{E}(A+B,\Omega)}\le \sqrt{\mathcal{E}(A,\Omega)}+\sqrt{\mathcal{E}(B,\Omega)}$.
+\item For any subset $U\subset G(E)$ and any $\Omega\subset\bar G$,
+\[
+\mathcal{E}\bigl(A_U^{\mathrm{full}} - A_U^{\mathrm{cut}},\,\Omega\bigr) \;\le\; b^{-40}\,\mathcal{D}_{\mathrm{id}}.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) View $\nu\sqrt{\mathcal{E}(A,\Omega)}$ as the $\ell^2$-norm of the tuple $(A(c,s,c'))_{(c,c',s)\in\mathcal{C}\times\mathcal{C}\times\Omega}$ and apply the triangle inequality.
+
+(b) For fixed $c\in\mathcal{C}$ and $s\in\bar G$, the tail estimate from Proposition~\ref{prop:amplitude-convergence} of Section~\ref{sec:unfolding-inputs} gives
+\[
+\sum_{c'\in\mathcal{C}}\bigl\|A_U^{\mathrm{full}}(c,s,c') - A_U^{\mathrm{cut}}(c,s,c')\bigr\| \;\le\; \frac{\nu}{2\, b^{k^3 f}} \;=:\; \eta.
+\]
+Hence $\sum_{c'}\|A_U^{\mathrm{full}}-A_U^{\mathrm{cut}}\|^2 \le \eta^2$. Now $|\bar G|\le M^{(2\varrho+k+1)^2 f}\le b^{23(2\varrho+k+1)^2 f}$. Since $k\ge 1000(2\varrho+2)$ and $f\ge 1$, we have $23(2\varrho+k+1)^2 f + 40 \le 2 k^3 f$, so $|\bar G|\,b^{40} \le (2 b^{k^3 f})^2$ and therefore $|\bar G|\,\eta^2/\nu^2 \le b^{-40}$. Summing over $c\in\mathcal{C}$ and noting $|\mathcal{C}|\le \mathcal{D}_{\mathrm{id}}$ yields $\mathcal{E}(A_U^{\mathrm{full}}-A_U^{\mathrm{cut}},\Omega)\le b^{-40}\mathcal{D}_{\mathrm{id}}$.
+\end{proof}
+
+\begin{lemma}[Open-cell block bound]\label{lem:open-cell-block}
+Let $T\subset G(E)$ be stable under $U(E)$ on both sides and suppose $\mathsf{g}(\gamma)\ne 0$ for every $\gamma\in T$. Then for all $c,c'\in\mathcal{C}$ and $s\in\bar G$,
+\[
+\bigl\|A_T^{\mathrm{cut}}(c,s,c')\bigr\| \;\le\; \nu\sum_{\substack{\gamma\in T\cap\Gamma(c,s,c')\\ \gamma\text{ near rep.}}} \sigma_{\varrho+1}\bigl(\mathrm{Nm}(\mathsf{g}(\gamma))\bigr).
+\]
+\end{lemma}
+\begin{proof}
+First, if $p\in U_c^0$ and $w\in U_{c'}$ satisfy $p\gamma=\gamma w$, then $w\gamma^{-1}=\gamma^{-1}p$ fixes the moved frame $\gamma^{-1}f_{\mathrm{std}}$. Because $\mathsf{g}(\gamma)\ne 0$, the matrix $Z(\gamma^{-1})=Z(\gamma)^*$ is invertible, so the columns of $\gamma^{-1}f_{\mathrm{std}}$ span a subspace whose dual coordinates form $I_\varrho$; a unipotent element fixing such a subspace must be $w=1$, and hence $p=1$. Thus $U_c^0\times U_{c'}$ acts freely on the double coset $U_c^0\gamma U_{c'}$.
+
+Choose in each double coset $U_c^0\gamma U_{c'}$ a representative $\rho$, selecting a near representative (for $U_c^0\backslash G/U_{c'}^0$) whenever the double coset contains one. Let $\omega$ be the reduced-point indicator (a box partition of unity for $U_c$ modulo $U_c^0$), and define $\varphi(\gamma,y)=\mathbf{1}_{\rho([\gamma])=\gamma}\,\omega(y)$, where $[\gamma]=U_c^0\gamma U_{c'}$. By freeness of the action and the partition property of $\omega$, $\sum_{(u,u')\in U_c\times U_{c'}}\varphi(u\gamma u'^{-1},uy)=1$ for every $\gamma\in T$. Unfolding the amplitude sum (Lemma~\ref{lem:cutoff-invariance-48a} and Proposition~\ref{prop:amplitude-convergence} of Section~\ref{sec:unfolding-inputs}) gives
+\[
+A_T^{\mathrm{cut}}(c,s,c') \;=\; \sum_{\gamma\in T\cap\Gamma(c,s,c')} \int_{G_\infty} \varphi(\gamma,y)\, K_\gamma^{\mathrm{cut}}(y)\,dy,
+\]
+with total cut-difference tail $\sum_\gamma\int \varphi(\gamma,y)\|K_\gamma^{\mathrm{full}}(y)-K_\gamma^{\mathrm{cut}}(y)\|\,dy \le \nu b^{-k^3 f}/2$.
+
+Only representatives $\gamma=\rho$ contribute. If $\gamma$ is not a near representative, then by our maximal choice no element of $U_c^0\gamma U_{c'}$ is a near representative; hence $K_\gamma^{\mathrm{cut}}(y)=0$ at every reduced point $y$ (otherwise translating $\gamma^{-1}y$ into the box by $U_{c'}$ would produce a near representative in $U_c^0\gamma U_{c'}$), so the integral vanishes. If $\gamma$ is a near representative, then by Proposition~\ref{prop:boxed-points}(c) the archimedean points lie in the frame box of radius $\rho=b^{37n}$ and $\mathsf{g}(\gamma)$ is a nonzero algebraic integer, so $\mathrm{Nm}(\mathsf{g}(\gamma))\ge 1$. Applying the open-cell pairing bound from Paper~II~\cite{PaperII} together with Proposition~\ref{prop:pairing-bound-top}(c) bounds the integral by $\frac{1}{2}\nu\sigma_{\varrho+1}(\mathrm{Nm}(\mathsf{g}(\gamma)))$ plus the tail integral; by Lemma~\ref{lem:rt1-basic-bounds}(c), the tail integral is also at most $\frac{1}{2}\nu b^{-k^3 f}\le \frac{1}{2}\nu\sigma_{\varrho+1}(\mathrm{Nm}(\mathsf{g}(\gamma)))$. Summing over $\gamma$ finishes the proof.
+\end{proof}
+
+We now combine all ingredients of Subsection~\ref{subsec:rt1-schur} into Input~(RT1).
+
+\begin{proposition}[Schur's test and the orbit bound (RT1)]\label{prop:rt1-schur}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Cauchy--Schwarz)} For all $c,c'\in\mathcal{C}$, $\gamma\in G(E)$, and $i\in\N$,
+\[
+M_{\mathrm{cut}}(c,c',\gamma)^2 \;\le\; I_{\mathrm{Schur}}(c,c',\gamma,i)\cdot I_{\mathrm{Schur}}(c',c,\gamma^{-1},i).
+\]
+\item \emph{(Integration in stages)} Let $(X,m)$ be a $\sigma$-finite measure space, $B\subset X$ a measurable set with $0<m(B)<\infty$, and $s\colon X\to U_\infty^0$ a measurable map. If $F\colon G_\infty\to[0,\infty]$ is measurable and left $U_c^0$-invariant, and $\int_B F(u s(x)y)\,dm(x)\le m(B)C$ for all $u\in U_\infty^0$ and all boxed $y\in G_\infty$, then
+\[
+\int_{G_\infty}\beta_c^{\mathrm{box}}(y)\,\|W^\flat(y)\|^2\,F(y)\,dy \;\le\; C\,\nu\,d_B.
+\]
+\item \emph{(Orbit bound)} Let $T,T'\subset\Gamma^*$ be stable under $U(E)$ on both sides, where $\Gamma^*$ consists of all $\gamma\in G(E)$ with $\mathsf{g}(\gamma)\ne 0$, together with those with $\mathsf{g}(\gamma)=0$ that move $A$ and satisfy the unipotent-character agreement condition. Then for every block $(c,s,c')$,
+\[
+\bigl\|A_T^{\mathrm{cut}}(c,s,c')\bigr\| \;\le\; \nu \sum_{\gamma\in\mathcal{R}(T;c,s,c')} \mathrm{size}_{c,c'}(\gamma),
+\]
+and hence
+\[
+\bigl\|A_T^{\mathrm{cut}}(c,s,c')\bigr\|\,\bigl\|A_{T'}^{\mathrm{cut}}(c,s,c')\bigr\| \;\le\; \nu^2 \sum_{\gamma\in\mathcal{R}(T;c,s,c')}\sum_{\gamma'\in\mathcal{R}(T';c,s,c')} \mathrm{size}_{c,c'}(\gamma)\,\mathrm{size}_{c,c'}(\gamma').
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Parts~(a) and~(b) are Lemma~\ref{lem:schur-cs} and Lemma~\ref{lem:integration-stages}. For~(c), every $\gamma\in\Gamma^*$ possesses a unique cell rank $j\in\{1,\dots,\varrho+1\}$ (cell rank $0$ fixes $A$, which is excluded from $\Gamma^*$). Partitioning $T$ into stable pieces $T_j=\{\gamma\in T: \text{cell rank } j\}$ and applying the triangle inequality reduces to a single cell rank $j\ge 1$. If $s$ does not agree, then $A_{T_j}^{\mathrm{cut}}(c,s,c')=0$ and $\mathcal{R}(T_j;c,s,c')=\emptyset$. Assume $s$ agrees, and split $T_j$ into the two stable subsets
+\[
+T_j^+ \;=\; \bigl\{\gamma\in T_j : \mathrm{Nm}(\mathsf{g}(\gamma)) > N^f \mu_j(\gamma)\bigr\}, \qquad
+T_j^- \;=\; T_j\setminus T_j^+.
+\]
+On $T_j^+$, we have $\mathsf{g}(\gamma)\ne 0$, forcing $j=\varrho+1$, $i_{\varrho+1}=1$, and $\mathfrak{g}^{\max}_{\varrho+1}=\mathrm{Nm}(\mathsf{g}(\gamma))$; Lemma~\ref{lem:open-cell-block} bounds $\|A_{T_j^+}^{\mathrm{cut}}(c,s,c')\|$ by $\nu\sum_{\gamma\in\mathcal{R}(T_j^+;c,s,c')}\mathrm{size}_{c,c'}(\gamma)$. On $T_j^-$, group the sum of amplitude majorants by $U_c^0\times U_{c'}^0$-double cosets: if a double coset has nonzero sum, some element has nonzero majorant and is therefore near (by~(a) with $i=0$), so the chosen representative $\delta$ of that double coset is a near representative in $T_j^-$. Applying Proposition~\ref{prop:schur-orbit}(c) to each such orbit bounds $\|A_{T_j^-}^{\mathrm{cut}}(c,s,c')\|$ by $\nu\sum_{\gamma\in\mathcal{R}(T_j^-;c,s,c')}\mathrm{size}_{c,c'}(\gamma)$. Adding the bounds for $T_j^+$ and $T_j^-$, summing over $j$, and multiplying the resulting bounds for $T$ and $T'$ proves~(c).
+\end{proof}
+
+
+\subsection{Input (RT2): Link vectors, splitting, and the three-step gain}\label{subsec:rt2-gain}
+
+\subsubsection{Denominators: bases modulo $I_\gamma$}\label{subsubsec:rt2-denominators}
+
+Set $I_\gamma = A\cap \gamma A$ and recall $A^+=A\oplus Ez=\operatorname{span}_E(f_{\mathrm{std}})$. For $\gamma$ of cell rank $j$, let $S_j=\{0,\dots,j-1\}\cup\{\varrho\}$ be the subframe index set.
+
+\begin{proposition}[Subframe bases of $A^+/I_\gamma$ and $\gamma A^+/I_\gamma$]\label{prop:denominators}
+Let $\gamma\in G(E)$ have cell rank $j\in\{0,\dots,\varrho+1\}$. Then the subframe vectors $\{e_a : a\in J_{<j}\}\cup\{z\}$ form an $E$-basis of $A^+/I_\gamma$, and their images $\{\gamma e_a : a\in J_{<j}\}\cup\{\gamma z\}$ form an $E$-basis of $\gamma A^+/I_\gamma$. Moreover, the two quotients pair nondegenerately under $J_0$, with Gram determinant $\delta_*(\gamma)\ne 0$.
+\end{proposition}
+\begin{proof}
+We use the general criterion: for a subspace $I\le\operatorname{span}(F)$, the columns indexed by $S_j$ form a basis of $\operatorname{span}(F)/I$ if (1) no nonzero combination of columns in $S_j$ lies in $I$, and (2) every coefficient tuple outside $S_j$ extends to a combination of all columns lying in $I$.
+
+For $\gamma A^+/I_\gamma$: suppose $(\gamma f_{\mathrm{std}})x'\in I_\gamma$ with $x'_a=0$ for $a\notin S_j$. Since $(\gamma f_{\mathrm{std}})x'\in \gamma A$, we have $x'_\varrho=0$, so $x'_a=0$ for all $a\ge j$. Since $(\gamma f_{\mathrm{std}})x'\in A\subset A^+$, there exists $x\in E^n$ with $f_{\mathrm{std}} x=(\gamma f_{\mathrm{std}})x'$. If $j=\varrho+1$, then $\mathsf{g}(\gamma)\ne 0$ implies $A^+\cap\gamma A^+=\{0\}$, forcing $x'=0$. If $j\le\varrho$, then $Z(\gamma)x'=(0,\dots,0,-N x_\varrho)^\top$ vanishes on all indices $a<j\le\varrho$; hence $\widetilde{Z}_j(\gamma)x'=0$, so $x'=0$ as $\det\widetilde{Z}_j(\gamma)=\delta_j(\gamma)\ne 0$. This proves~(1). For~(2), if $j=\varrho+1$ then $S_j$ is all indices and~(2) is vacuous. If $j\le\varrho$, then $\mathsf{g}(\gamma)=0$, so $\gamma A = \gamma A_{<j} + I_\gamma$ (from the flag structure of cell rank $j$); decomposing any vector of $\gamma A$ along $\gamma A_{<j}+I_\gamma$ adjusts only indices $a<j$, leaving indices $a\notin S_j$ unchanged and proving~(2).
+
+For $A^+/I_\gamma$: since $\gamma^{-1}$ carries $I_\gamma$ onto $I_{\gamma^{-1}}$ and has the same cell rank $j$, condition~(1) for $A^+/I_\gamma$ follows immediately from~(1) applied to $\gamma^{-1}$, while~(2) follows symmetrically from $A = A_{<j}+I_\gamma$ when $\mathsf{g}(\gamma)=0$. Finally, nondegeneracy of the pairing is $\delta_*(\gamma)\ne 0$ from Lemma~\ref{lem:subframe-minor-norm}(c).
+\end{proof}
+
+\subsubsection{The distinguished link vectors $z^+$ and $\Upsilon_\gamma^{-1}z^+$}\label{subsubsec:rt2-link-vectors}
+
+In the positive-definite space $(X_0\perp Ez^+, Q_+)$, let $w_1=z^+$ and $w_2=\Upsilon_\gamma^{-1}z^+$, and denote by $W_\gamma=(w_1\mid w_2)\in M_{(k+1)\times 2}(E)$ the matrix with these two columns. Write $X_0^\gamma = X_0\cap\Upsilon_\gamma^{-1}X_0$, and let $\pi_+^\gamma\colon (A+\gamma A)^\perp \to X_0\perp Ez^+$ be the composition $s\circ\pi_\gamma$.
+
+\begin{proposition}[Gram matrix, determinant, and orthogonality of $z^+$ and $\Upsilon_\gamma^{-1}z^+$]\label{prop:link-vectors}
+Let $\gamma\in G(E)$ have cell rank $j\in\{0,\dots,\varrho+1\}$, and let $u\in E$ be the $z^+$-coordinate of $\Upsilon_\gamma^{-1}z^+$.
+\begin{enumerate}[label=(\alph*)]
+\item For every $a\in X_0\perp Ez^+$, $W_\gamma^* Q_+ a = (N a_{z^+},\, N(\Upsilon_\gamma a)_{z^+})^\top$. In particular, $\ker(W_\gamma^* Q_+) = X_0^\gamma$, and for $y\in(A+\gamma A)^\perp$, $W_\gamma^* Q_+ \pi_+^\gamma(y) = -(h(\gamma z,y),\, h(z,y))^\top$. If $\gamma\in\Gamma(c,s,c')$, these pairings are integral for all $y\in\Lambda_c\cap(A+\gamma A)^\perp$.
+\item A vector $v\in X_0$ belongs to $X_0^\gamma$ and lifts to $y\in\Lambda_c\cap(A+\gamma A)^\perp$ with $A$-part in $M(\Lambda_c\cap A)$ if and only if $v\in\Lambda_c\cap X_0$ and some vector in $v + M(\Lambda_c\cap A)$ is $J_0$-orthogonal to $\gamma f_{\mathrm{std}}$.
+\item The Gram matrix of $(z^+,\Upsilon_\gamma^{-1}z^+)$ for $Q_+$ is
+\[
+W_\gamma^* Q_+ W_\gamma \;=\; \begin{pmatrix} N & N u \\ N\bar{u} & N \end{pmatrix},
+\]
+and the frame discriminant satisfies $\mathsf{g}(\gamma) = |\delta_j(\gamma)|^2(1-|u|^2)$. Consequently,
+\[
+\det(W_\gamma^* Q_+ W_\gamma)\cdot |\delta_j(\gamma)|^2 \;=\; N^2\,\mathsf{g}(\gamma).
+\]
+\item If $\mathsf{g}(\gamma)=0$, then $\Upsilon_\gamma^{-1}z^+ = \mu z^+$ for some $\mu\in E$ with $|\mu|=1$. If $\mathsf{g}(\gamma)\ne 0$, then $z^+$ and $\Upsilon_\gamma^{-1}z^+$ are linearly independent over $E$, and
+\[
+\prod_v |\det(W_\gamma^* Q_+ W_\gamma)|_v \;=\; \frac{N^f\,\mathrm{Nm}(\mathsf{g}(\gamma))}{\mathfrak{g}^\sharp_{\varrho+1}(c,c',\gamma)}.
+\]
+\item Let $\varepsilon_\gamma = (\varepsilon_1\mid\varepsilon_2)$ be the two pairs in $\operatorname{link}(\gamma)$ with sources $-\Upsilon_\gamma^{-1}z^+$ and $-z^+$. For any matrix $w$ with columns in $\operatorname{link}(\gamma)$, $\varepsilon_\gamma^* Q_{\mathrm{link}} w = L_z w$, and $\varepsilon_\gamma^* Q_{\mathrm{link}} \varepsilon_\gamma$ is $W_\gamma^* Q_+ W_\gamma$ with the two indices swapped.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Since $\Upsilon_\gamma$ is a $Q_+$-isometry, $h_+(w_2,a) = h_+(z^+,\Upsilon_\gamma a) = N(\Upsilon_\gamma a)_{z^+}$, while $h_+(w_1,a)=N a_{z^+}$. Thus $W_\gamma^* Q_+ a = 0$ if and only if $a\in X_0$ and $\Upsilon_\gamma a\in X_0$, i.e., $a\in X_0^\gamma$. For $y\in(A+\gamma A)^\perp$, $(\pi_+^\gamma y)_{z^+}=(\gamma^{-1}y)_z = -N^{-1}h(\gamma z,y)$ and $(\Upsilon_\gamma\pi_+^\gamma y)_{z^+}=y_z = -N^{-1}h(z,y)$. When $\gamma\in\Gamma(c,s,c')$, $k_\gamma$ stabilizes $\Lambda_0$, so $h(z,y)$ and $h(\gamma z,y)$ lie in $\widehat{\mathcal{O}}_E$ for all $y\in\Lambda_c$.
+
+(b) For $y\in(A+\gamma A)^\perp$, $\pi_+^\gamma(y) = (y_{X_0}, (\gamma^{-1}y)_z)$ and $(\Upsilon_\gamma\pi_+^\gamma y)_{z^+}=y_z$. Hence $\pi_+^\gamma(y)=(v,0)$ with $v\in X_0^\gamma$ holds if and only if $y = a + v$ for some $a\in A$ with $(\gamma^{-1}y)_{e^*}=0$ and $(\gamma^{-1}y)_z=0$, i.e., $a+v$ is $J_0$-orthogonal to $\gamma f_{\mathrm{std}}$. Integrality of $y\in\Lambda_c$ with $a\in M(\Lambda_c\cap A)$ matches $v\in\Lambda_c\cap X_0$ and $a\in M(\Lambda_c\cap A)$.
+
+(c)--(d) The entries of $W_\gamma^* Q_+ W_\gamma$ follow directly from~(a) and $h_+(w_2,w_2)=h_+(z^+,z^+)=N$, giving $\det(W_\gamma^* Q_+ W_\gamma)=N^2(1-|u|^2)$. If $\mathsf{g}(\gamma)=0$, then $X_0^\gamma=X_0$, so $w_2\perp X_0$ by~(a), whence $w_2=u z^+$; preserving norm $N$ gives $|u|^2=1$, so both sides of $\mathsf{g}(\gamma)=|\delta_j(\gamma)|^2(1-|u|^2)$ vanish. If $\mathsf{g}(\gamma)\ne 0$, then $j=\varrho+1$ and $\delta_n(\gamma)=\det Z(\gamma)\ne 0$. By Cramer's rule there exists $y\in E^n$ with $Z(\gamma)y = (0,\dots,0,\delta_n(\gamma))^\top$ and $y_\varrho = \delta_\varrho(\gamma)$. Then $\Upsilon_\gamma$ sends $-(N/\delta_n(\gamma))((\gamma f_{\mathrm{std}} y)_{X_0} + \delta_\varrho(\gamma) z^+)$ to $z^+$, so $u = -N \delta_\varrho(\gamma)/\delta_n(\gamma)$, yielding
+\[
+|\delta_n(\gamma)|^2(1-|u|^2) \;=\; |\delta_n(\gamma)|^2 - N^2|\delta_\varrho(\gamma)|^2 \;=\; \mathsf{g}(\gamma).
+\]
+Hence $\det(W_\gamma^* Q_+ W_\gamma) = N^2\mathsf{g}(\gamma)/|\delta_n(\gamma)|^2\ne 0$, proving linear independence of $z^+,\Upsilon_\gamma^{-1}z^+$. Taking the product of $|\cdot|_v$ over all $f$ infinite places and recalling $\mathfrak{g}^\sharp_{\varrho+1} = \prod_v|\delta_n(\gamma)|_v^2/N^f$ gives the product formula in~(d).
+
+(e) By Lemma~\ref{lem:link-forms}(b), on $\operatorname{link}(\gamma)$ the pairing $Q_{\mathrm{link}}$ reduces to $Q_+$ on sources; inserting $s(\varepsilon_1)=-w_2$, $s(\varepsilon_2)=-w_1$ and applying~(a) yields $\varepsilon_\gamma^* Q_{\mathrm{link}} w = L_z w$ and the Gram identity.
+\end{proof}
+
+
+\subsubsection{The cut: splitting a link along a second link}\label{subsubsec:rt2-cut}
+
+To descend from $L_\gamma^+$ to the common part $L_\gamma^{(12)}\subset \mathrm{clink}(\gamma,\gamma')$, we split $\operatorname{link}(\gamma)$ orthogonally into three pieces for $Q_{\mathrm{link}}$: the kernel $m$ of $L_z$ in $\operatorname{link}(\gamma)\cap\operatorname{link}(\gamma')$ (whose $X_0$-projection is $\mathrm{clink}(\gamma,\gamma')$), a complement $u$ of rank $r\le 1+(j-\varrho)_+$ inside $\operatorname{link}(\gamma)\cap\operatorname{link}(\gamma')$, and a complement $y$ of rank $c^+(\gamma,\gamma')$ inside $\operatorname{link}(\gamma)$.
+
+\begin{lemma}[Orthogonal block splitting, $z$-form bound, and $X_0$-comparison]\label{lem:cut-pieces}
+Let $\gamma\in\Gamma(c,s,c')$ have cell rank $j$, where $s\in\bar G$ agrees, and let $x\in\N$ satisfy $x\le \mathcal{N}_{\mathrm{meet}}(s)$ (the product of the norms of the places where $s$ meets).
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Orthogonal splitting)} If $m^* Q_{\mathrm{link}} y = 0$ and $(m\mid y)g_0$ has level lifts, then there exist $a\in\mathrm{GL}(\mathbb{A}_f)$, $v\in\mathrm{GL}(\mathbb{A}_f)$, and an adelic shear $\xi$ such that $ma$ and $m\xi+yv$ have level lifts and $D_{\mathrm{link}}(m,a)\,D_{\mathrm{link}}(y,v) = D_{\mathrm{link}}((m\mid y),g_0)$.
+\item \emph{(The $u$-piece)} Let $y$ have $r$ columns in $\operatorname{link}(\gamma)$ with $r\le 1+(j-\varrho)_+$ and $r=2$ whenever $x\ne 1$. Suppose $L_z y$ has a left inverse, and $L_z w = (L_z y)v$ for some $v\in\mathrm{GL}_r(\mathbb{A}_f)$ and some matrix $w$ with integral lifts. Then
+\[
+x^2\,\mu_j(\gamma)^2 \;\le\; D_{\mathrm{link}}(y,v)\,\max\bigl(\mathrm{Nm}(\mathsf{g}(\gamma)),\,N^f\mu_j(\gamma)\bigr)^2.
+\]
+\item \emph{(The $m$-piece)} Let $m$ have $r$ linearly independent columns in $\operatorname{link}(\gamma)$ with $L_z m = 0$, let $p$ be the $X_0$-part of its first half, and set $V=\operatorname{span}_E(p)$. If $ma$ has level lifts for $a\in\mathrm{GL}_r(\mathbb{A}_f)$, then $r=\dim_E V$, $L=(\Lambda_c\cap V)\cap L_\gamma$ is a lattice of rank $r$, and $\mathrm{disc}_r(L)^2 \le D_{\mathrm{link}}(m,a)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Choose an integral $V\in\mathrm{GL}(\widehat{\mathcal{O}}_E)$ making $g_0 V = \begin{pmatrix} a & \xi \\ 0 & v\end{pmatrix}$ block upper triangular. Since $V$ is integral, $(m\mid y)g_0 V = (ma\mid m\xi+yv)$ retains level lifts, $[\det g_0]=[\det a][\det v]$, and $m^* Q_{\mathrm{link}} y = 0$ makes $\det((m\mid y)^* Q_{\mathrm{link}}(m\mid y))$ factor as $\det(m^* Q_{\mathrm{link}} m)\det(y^* Q_{\mathrm{link}} y)$.
+
+(b) By Proposition~\ref{prop:link-vectors}(e), $L_z y = \varepsilon_\gamma^* Q_{\mathrm{link}} y$. Since $L_z y$ has rank $r$, there exists an injection $\rho\colon\{1,\dots,r\}\hookrightarrow\{1,2\}$ such that $(L_z y)_\rho$ is invertible. Put $e=(\varepsilon_\gamma)_\rho$. Then $e^* Q_{\mathrm{link}} y v = (L_z w)_\rho$. Because $w$ has integral lifts, $(L_z w)_\rho$ is integral (its entries are pairings of integral lifts with $z$ and $k_\gamma z$), so $[\det(L_z w)_\rho]\ge 1$; moreover, when $x\ne 1$, we have $r=2$ so $\rho$ is bijective and the meet-norm divisibility for agreeing $s$ yields $[\det(L_z w)_\rho]\ge x$. By Lemma~\ref{lem:liouville-gram},
+\[
+x^2 \;\le\; D_{\mathrm{link}}(y,v)\,|\mathrm{Nm}_{E/\Q}\det(e^* Q_{\mathrm{link}} e)|.
+\]
+Now $e^* Q_{\mathrm{link}} e$ is an $r\times r$ principal submatrix of $W_\gamma^* Q_+ W_\gamma$. Checking the three cases $r=0,1,2$ using Proposition~\ref{prop:link-vectors}(c)--(d) and $\mathfrak{g}^\sharp_{\varrho+1}(c,c',\gamma) = N^f\mu_{\varrho+1}(\gamma)$: the determinant is $1$ for $r=0$ (giving $\mu_j(\gamma)^2 \le (N^f\mu_j(\gamma))^2$), $N$ (of norm $N^{2f}$) for $r=1$ (giving $(N^f\mu_j(\gamma))^2$), and for $r=2$ (allowed only when $j=\varrho+1$), squaring the product formula of Proposition~\ref{prop:link-vectors}(d) gives $|\mathrm{Nm}_{E/\Q}\det(W_\gamma^* Q_+ W_\gamma)| = \bigl(\prod_v |\det(W_\gamma^* Q_+ W_\gamma)|_v\bigr)^2 = \mathrm{Nm}(\mathsf{g}(\gamma))^2 / \mu_{\varrho+1}(\gamma)^2$, so $|\mathrm{Nm}_{E/\Q}\det(W_\gamma^* Q_+ W_\gamma)|\cdot \mu_{\varrho+1}(\gamma)^2 = \mathrm{Nm}(\mathsf{g}(\gamma))^2$. In all three cases,
+\[
+|\mathrm{Nm}_{E/\Q}\det(e^* Q_{\mathrm{link}} e)|\,\mu_j(\gamma)^2 \;\le\; \max\bigl(\mathrm{Nm}(\mathsf{g}(\gamma)),\,N^f\mu_j(\gamma)\bigr)^2.
+\]
+Multiplying the Liouville bound by $\mu_j(\gamma)^2$ proves~(b).
+
+(c) Since $L_z m=0$ and $\operatorname{span}(m)\le\operatorname{link}(\gamma)$, $m^* Q_{\mathrm{link}} m = p^* p$, so $\det(p^*p)\ne 0$, $p$ has a left inverse, and $r=\dim_E V$. Let $n$ be the level lifts of $ma$ in $\Lambda_c$-coordinates. Because $L_z(ma)=0$, $n$ is orthogonal to both frames $f_{\mathrm{std}}$ and $k_\gamma f_{\mathrm{std}}$, and its middle part is $C_c(pa)$, which is integral; by Lemma~\ref{lem:link-forms}(c), the products of $C_c(pa)$ with $\mathrm{mid}(k_\gamma)$ equal $Z_{\Lambda,\mathrm{iso}}(k_\gamma)^*(-n_A)$, which lies in $M\cdot\mathrm{col}_{\widehat{\mathcal{O}}_E}(Z_{\Lambda,\mathrm{iso}}(k_\gamma)^*)$ because $n_A$ is divisible by $M$. Thus every column of $pa$ belongs to $L=(\Lambda_c\cap V)\cap L_\gamma$. Hence $[(\Lambda_c\cap V):L]$ is finite and bounded by $\mathrm{disc}_r(\mathrm{col}_{\widehat{\mathcal{O}}_E}(pa))/\mathrm{disc}_r(\Lambda_c\cap V) = D_{\mathrm{link}}(m,a)^{1/2}/\mathrm{disc}_r(\Lambda_c\cap V)$. Applying Proposition~\ref{prop:discriminants}(b) gives $\mathrm{disc}_r(L)^2 \le D_{\mathrm{link}}(m,a)$.
+\end{proof}
+
+\begin{proposition}[Existence of a link splitting and block-congruence integrality]\label{prop:link-splitting}
+Let $\gamma,\gamma'\in\Gamma(c,s,c')$ where $s\in\bar G$ agrees, let $\gamma$ have cell rank $j$, and put $c^+=c^+(\gamma,\gamma')$. Let $x\in\N$ satisfy $x\le \mathcal{N}_{\mathrm{meet}}(s)$ and suppose $x\ne 1$ implies $j=\varrho+1$ and $c^+=0$.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Link splitting)} There exist a spanning matrix $m_{\mathrm{com}}$ of $\operatorname{link}(\gamma)\cap\operatorname{link}(\gamma')$, a basis $y$ of a complement of $\operatorname{link}(\gamma)\cap\operatorname{link}(\gamma')$ in $\operatorname{link}(\gamma)$ (of rank $c^+$), an adelic basis $v\in\mathrm{GL}_{c^+}(\mathbb{A}_f)$, and a shear $\xi$ such that $m_{\mathrm{com}}\xi + yv$ has integral lifts, $L_\gamma^{(12)}$ is a lattice of full rank $\dim_E \mathrm{clink}(\gamma,\gamma')$, and
+\[
+\bigl(t(k_\gamma)\,\mathrm{disc}(L_\gamma^{(12)})\, x\bigr)^2\, D_{\mathrm{link}}(y,v) \;\le\; G_j(c,c',\gamma)^2.
+\]
+\item \emph{(Congruence integrality)} If $w,w'$ have integral lifts for $\gamma,\gamma'\in\Gamma(c,s,c')$ respectively, then $w^*(M^{-1}h_{\mathrm{link}})w'$ has entries in $\widehat{\mathcal{O}}_E$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Choose an $E$-basis $m$ of $\operatorname{link}(\gamma)\cap\operatorname{link}(\gamma')\cap\ker(L_z)$, extend it $Q_{\mathrm{link}}$-orthogonally by $u$ (of rank $r$) to a basis $(m\mid u)$ of $\operatorname{link}(\gamma)\cap\operatorname{link}(\gamma')$, and extend $(m\mid u)$ $Q_{\mathrm{link}}$-orthogonally by $y$ (of rank $c^+$) to a basis $((m\mid u)\mid y)$ of $\operatorname{link}(\gamma)$. By Proposition~\ref{prop:link-lattice}(b), there exists $g_0\in\mathrm{GL}_{k+1}(\mathbb{A}_f)$ such that $((m\mid u)\mid y)g_0$ has level lifts and
+\[
+t(k_\gamma)^2\, D_{\mathrm{link}}\bigl(((m\mid u)\mid y),g_0\bigr) \;\le\; \left(\frac{M^{2\min(\varrho,j)f}\,\mathfrak{g}^\sharp_j(c,c',\gamma)}{N^f}\right)^2.
+\]
+Apply Lemma~\ref{lem:cut-pieces}(a) twice to split $((m\mid u)\mid y)g_0$ into $ma$, $m\xi_0+u v_0$, and $(m\mid u)\xi+yv$ with level lifts and
+\[
+D_{\mathrm{link}}(m,a)\,D_{\mathrm{link}}(u,v_0)\,D_{\mathrm{link}}(y,v) \;=\; D_{\mathrm{link}}\bigl(((m\mid u)\mid y),g_0\bigr).
+\]
+By Lemma~\ref{lem:cut-pieces}(c), $L_\gamma^{(12)}$ is a full lattice in $\mathrm{clink}(\gamma,\gamma')$ with $\mathrm{disc}(L_\gamma^{(12)})^2\le D_{\mathrm{link}}(m,a)$. From $\dim X_0^\gamma + (j-\varrho)_+ = k$ and $\dim X_0^\gamma + \dim(\operatorname{link}(\gamma)\cap\operatorname{link}(\gamma')) \le \dim \mathrm{clink}(\gamma,\gamma') + (k+1)$, we obtain $r\le 1+(j-\varrho)_+$, with $r=2$ whenever $j=\varrho+1$ and $c^+=0$. Since $L_z m = 0$, $L_z u$ is injective and $L_z(m\xi_0+uv_0)=(L_z u)v_0$; hence Lemma~\ref{lem:cut-pieces}(b) gives $x^2\mu_j(\gamma)^2 \le D_{\mathrm{link}}(u,v_0)\,G_0^2$, where $G_0=\max(\mathrm{Nm}(\mathsf{g}(\gamma)), N^f\mu_j(\gamma))$. Multiplying the inequalities for $m$, $u$, and $y$ yields
+\begin{align*}
+\bigl(t(k_\gamma)\,\mathrm{disc}(L_\gamma^{(12)})\, x\bigr)^2\, D_{\mathrm{link}}(y,v)\,\mu_j(\gamma)^2
+&\;\le\; t(k_\gamma)^2\, D_{\mathrm{link}}\bigl(((m\mid u)\mid y),g_0\bigr)\,G_0^2 \\
+&\;\le\; \left(\frac{M^{2\min(\varrho,j)f}\,\mathfrak{g}^\sharp_j(c,c',\gamma)}{N^f}\right)^2 G_0^2 \;=\; G_j(c,c',\gamma)^2\,\mu_j(\gamma)^2,
+\end{align*}
+where the last equality uses Lemma~\ref{lem:subframe-minor-norm}(c). Canceling $\mu_j(\gamma)^2>0$ proves~(a).
+
+(b) Let $n,n'$ be integral lifts of $w,w'$ in $\Lambda_c$-coordinates, and put $\delta=\gamma\gamma'^{-1}$ and $k_{\delta}=h_c^{-1}\delta h_c$. Because $\gamma,\gamma'\in\Gamma(c,s,c')$, we have $\delta\in\Gamma(c,1,c)$, so $M^{-1}(k_\delta - I)$ has entries in $\widehat{\mathcal{O}}_E$. By Lemma~\ref{lem:link-forms}(a) with $a=b=M^{-1}$,
+\[
+w^*(M^{-1}h_{\mathrm{link}})w' \;=\; M^{-1}(n^* J_c n' - n^* J_c k_\delta n') \;=\; -n^* J_c\bigl(M^{-1}(k_\delta - I)\bigr)n',
+\]
+which is a product of matrices with entries in $\widehat{\mathcal{O}}_E$.
+\end{proof}
+
+\subsubsection{The congruence, the torsion index, and proof of Input (RT2)}\label{subsubsec:rt2-gain}
+
+\begin{lemma}[Congruence lower bound on complement discriminants]\label{lem:congruence-bound}
+Let $\gamma,\gamma'\in\Gamma(c,s,c')$, and let $(m_{\mathrm{com}},y,v,\xi)$ and $(m'_{\mathrm{com}},y',v',\xi')$ be link splittings for $(\gamma,\gamma')$ and $(\gamma',\gamma)$ of rank $c^+=c^+(\gamma,\gamma')$. Then
+\[
+\left(\frac{2}{M}\right)^{4 c^+ f} D_{\mathrm{link}}(y,v)\,D_{\mathrm{link}}(y',v') \;\ge\; 1.
+\]
+\end{lemma}
+\begin{proof}
+First, let $b,b'\in M_{(k+1)\times c^+}(E)$ satisfy $b'^* Q_+ b' = b^* Q_+ b$ (i.e., $b'=ub$ for a $Q_+$-isometry $u$). Setting $\Theta = 2 b^* Q_+ b$, we have $\Theta + \Theta^* - (b-b')^* Q_+(b-b') = (b+b')^* Q_+(b+b') \ge 0$ at every infinite place $w$. By the Ostrowski--Taussky inequality at each place $w$,
+\[
+|\det((b-b')^* Q_+(b-b'))|_w \;\le\; 2^{c^+}|\det\Theta|_w \;=\; 4^{c^+}|\det(b^* Q_+ b)|_w.
+\]
+Taking the product of squares over all $f$ infinite places gives $|\mathrm{Nm}_{E/\Q}\det((b-b')^* Q_+(b-b'))| \le 4^{2 c^+ f}|\mathrm{Nm}_{E/\Q}\det(b^* Q_+ b)|$.
+
+Now put $a=s(y)$, $b=s(y')$, and $b'=\Upsilon_\gamma^{-1}\Upsilon_{\gamma'} b$. Since $\Upsilon_\gamma$ and $\Upsilon_{\gamma'}$ are $Q_+$-isometries, $b'^* Q_+ b' = b^* Q_+ b$, and by Lemma~\ref{lem:link-forms}(b), $y^* Q_{\mathrm{link}} y = a^* Q_+ a$, $y'^* Q_{\mathrm{link}} y' = b^* Q_+ b$, and $y^* h_{\mathrm{link}} y' = a^* Q_+ (b - b')$. Furthermore, $\det(y^* h_{\mathrm{link}} y')\ne 0$: if $y^* h_{\mathrm{link}} y' t = 0$, then $y't\in\operatorname{link}(\gamma')$ is $h_{\mathrm{link}}$-orthogonal to both $m_{\mathrm{com}}\subset\operatorname{link}(\gamma')$ and $y$, hence to all of $\operatorname{link}(\gamma)$, which is Lagrangian for $h_{\mathrm{link}}$, forcing $y't\in\operatorname{link}(\gamma)\cap\operatorname{link}(\gamma')$ and thus $t=0$.
+
+By Proposition~\ref{prop:link-splitting}(b), the pairing of $m_{\mathrm{com}}\xi+yv$ with $m'_{\mathrm{com}}\xi'+y'v'$ under $M^{-1}h_{\mathrm{link}}$ is integral. Because $h_{\mathrm{link}}$ vanishes on $\operatorname{link}(\gamma)$ and $\operatorname{link}(\gamma')$, all cross terms involving $m_{\mathrm{com}}$ or $m'_{\mathrm{com}}$ vanish, leaving $v^*(M^{-1}y^* h_{\mathrm{link}} y')v'$ integral. Applying Lemma~\ref{lem:liouville-gram} to $(M^{-1}a)$ and $(b-b')$ with $x=1$ gives
+\[
+1 \;\le\; [\det v]^2\, M^{-4c^+ f}\,|\mathrm{Nm}_{E/\Q}\det(a^* Q_+ a)|\,4^{2c^+ f}\,|\mathrm{Nm}_{E/\Q}\det(b^* Q_+ b)|\,[\det v']^2,
+\]
+which simplifies to $(2/M)^{4c^+ f} D_{\mathrm{link}}(y,v)\,D_{\mathrm{link}}(y',v')\ge 1$.
+\end{proof}
+
+\begin{lemma}[Torsion-index divisibility]\label{lem:torsion-index-dvd}
+Let $\gamma,\gamma'\in\Gamma(c,s,c')$. Then the index $[L_\gamma^{(12)} : L_{12}]$ divides $t(k_{\gamma'})$. Consequently, if $\gamma,\gamma'$ have cell ranks $j,j'$ and $s$ agrees, then $L_{12}$ is a full lattice in $\mathrm{clink}(\gamma,\gamma')$ satisfying
+\[
+1 \;\le\; d(L_{12}) \;\le\; \mathrm{disc}\bigl(L_\gamma^{(12)}\bigr)\,t(k_{\gamma'}).
+\]
+\end{lemma}
+\begin{proof}
+We first establish the rational statement: if $t = a + v \in A\oplus X_0$ has $v\in \mathrm{clink}(\gamma,\gamma')$ and $t\perp \gamma f_{\mathrm{std}}$, then $(\gamma'\gamma^{-1}-I)t \in A + \gamma' A$. Indeed, since $v\in \mathrm{clink}(\gamma,\gamma')\subset X_0^{\gamma'}$, there exists $t'\in v + A$ orthogonal to $\gamma' f_{\mathrm{std}}$; because the link isometries $\Upsilon_\gamma$ and $\Upsilon_{\gamma'}$ agree on $v$, $\gamma^{-1}t - \gamma'^{-1}t' \in A$, and hence
+\[
+\gamma'\gamma^{-1} t - t \;=\; (t' - t) + \gamma'(\gamma^{-1}t - \gamma'^{-1}t') \;\in\; A + \gamma' A.
+\]
+Choosing a basis $p$ of $\mathrm{clink}(\gamma,\gamma')$ and writing $P=(e_0,\dots,e_{\varrho-1}\mid p)$ and $Q=(\gamma f_{\mathrm{std}})^* J_0 P$, this yields a matrix identity $(\gamma'\gamma^{-1}-I)P = (A\mid \gamma' A)W + Z Q$ over $E$, which extends directly to finite adeles in $\Lambda_c$-coordinates: for every $v\in\Lambda_c\cap \mathrm{clink}(\gamma,\gamma')$ and $y = a + C_c v$ with $y\perp k_\gamma f_{\mathrm{std}}$, one has $(k_{\gamma'\gamma^{-1}}-I)y \in \operatorname{span}_{\mathbb{A}_f}(A\mid k_{\gamma'} A)$.
+
+Now take any $v\in L_\gamma^{(12)}$. By definition of $L_\gamma$, there exists $a\in\Lambda_0\cap A$ such that $y = -Ma + C_c v \in\Lambda_0$ is $J_c$-orthogonal to $k_\gamma f_{\mathrm{std}}$. Put $m = k_{\gamma'\gamma^{-1}}$. Since $\gamma,\gamma'\in\Gamma(c,s,c')$, $M^{-1}(m-I)$ is integral, and $my$ is $J_c$-orthogonal to $k_{\gamma'} f_{\mathrm{std}} = m k_\gamma f_{\mathrm{std}}$. Hence $w = -M^{-1}(m-I)y$ lies in $\Lambda_0\cap(A+k_{\gamma'}A)$ and satisfies
+\[
+M(k_{\gamma'} f_{\mathrm{std}})^* J_c w \;=\; (k_{\gamma'} f_{\mathrm{std}})^* J_c y \;=\; -M\, Z_{\Lambda,\mathrm{iso}}(k_{\gamma'})^* a + \mathrm{mid}(k_{\gamma'})^* T_c C_c v.
+\]
+Thus the image of $L_\gamma^{(12)}$ under $\psi(v)=\mathrm{mid}(k_{\gamma'})^* T_c C_c v$ is contained in
+\[
+M\,(k_{\gamma'}f_{\mathrm{std}})^* J_c\bigl(\Lambda_0\cap(A+k_{\gamma'}A)\bigr) \;+\; M\,\mathrm{col}_{\widehat{\mathcal{O}}_E}\bigl(Z_{\Lambda,\mathrm{iso}}(k_{\gamma'})^*\bigr).
+\]
+On the other hand, the linear map $x\mapsto M(k_{\gamma'}f_{\mathrm{std}})^* J_c x$ sends $\Lambda_0\cap A$ into $M\,\mathrm{col}_{\widehat{\mathcal{O}}_E}(Z_{\Lambda,\mathrm{iso}}(k_{\gamma'})^*)$ and kills $k_{\gamma'}(\Lambda_0\cap A)$ (as $k_{\gamma'}$ is an isometry and $A$ is isotropic). Therefore $[L_\gamma^{(12)} : L_{12}] = [\psi(L_\gamma^{(12)}) : \psi(L_\gamma^{(12)})\cap M\mathrm{col}_{\widehat{\mathcal{O}}_E}(Z_{\Lambda,\mathrm{iso}}(k_{\gamma'})^*)]$ divides $[\Lambda_0\cap(A+k_{\gamma'}A):(\Lambda_0\cap A)+k_{\gamma'}(\Lambda_0\cap A)] = t(k_{\gamma'})$.
+
+When $\gamma,\gamma'$ have cell ranks and $s$ agrees, $L_\gamma^{(12)}$ is a full lattice in $\mathrm{clink}(\gamma,\gamma')$ by Proposition~\ref{prop:link-splitting}(a) and $t(k_{\gamma'})>0$ is finite by Proposition~\ref{prop:link-lattice}(a). Hence $[L_\gamma^{(12)}:L_{12}]$ is finite and at most $t(k_{\gamma'})$, so Proposition~\ref{prop:discriminants}(b) gives that $L_{12}$ is a full lattice with $d(L_{12}) = \mathrm{disc}(L_\gamma^{(12)})[L_\gamma^{(12)}:L_{12}] \le \mathrm{disc}(L_\gamma^{(12)})t(k_{\gamma'})$. Finally, $L_{12}\subset \Lambda_c\cap X_0$, so Proposition~\ref{prop:discriminants}(c) and Lemma~\ref{lem:rt1-basic-bounds}(a) yield $d(L_{12})\ge 1$.
+\end{proof}
+
+We now assemble the three steps---the cut (Proposition~\ref{prop:link-splitting}), the congruence (Lemma~\ref{lem:congruence-bound}), and the torsion-index bound (Lemma~\ref{lem:torsion-index-dvd})---to prove Input~(RT2), together with the near-term bound on the level gauge.
+
+\begin{theorem}[Three-step link gain (RT2) and near-term gauge bound]\label{thm:rt2-gain}
+Let $\gamma,\gamma'\in\Gamma(c,s,c')$ be rational terms of cell ranks $j,j'$ over one block $(c,s,c')$ whose residue $s\in\bar G$ agrees, and let $x\in\N$ satisfy $x\le \mathcal{N}_{\mathrm{meet}}(s)$. Put $c^+=c^+(\gamma,\gamma')$, and write $\mathbf{1}_{\varrho<j,\,c^+=0}(x)=x$ if $j=\varrho+1$ and $c^+=0$, and $1$ otherwise.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Congruence and cut)} The common parts satisfy
+\[
+t(k_\gamma)\,\mathrm{disc}\bigl(L_\gamma^{(12)}\bigr)\cdot t(k_{\gamma'})\,\mathrm{disc}\bigl(L_{\gamma'}^{(12)}\bigr)\cdot \mathbf{1}_{\varrho<j,\,c^+=0}(x)^2
+\;\le\; \left(\frac{2}{M}\right)^{2 c^+ f} G_j(c,c',\gamma)\,G_{j'}(c,c',\gamma').
+\]
+\item \emph{(Link gain, Input (RT2))} The common lattice $L_{12}$ is a full lattice in $\mathrm{clink}(\gamma,\gamma')$ with $\operatorname{codim}_{X_0}(\mathrm{clink}(\gamma,\gamma')) \le c^+ + (j-\varrho)_+$, and its discriminant satisfies
+\[
+\Bigl(d(L_{12})\cdot \mathbf{1}_{\varrho<j,\,c^+=0}(x)\Bigr)^2 \;\le\; \left(\frac{2}{M}\right)^{2 c^+ f} G_j(c,c',\gamma)\,G_{j'}(c,c',\gamma').
+\]
+\item \emph{(Near-term gauge bound)} If $\gamma\in\Gamma(c,s,c')$ is near and has cell rank $j$, then $G_j(c,c',\gamma) \le b^{n^3 f}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Set $X = \mathbf{1}_{\varrho<j,\,c^+=0}(x)\le \mathcal{N}_{\mathrm{meet}}(s)$. Whenever $X\ne 1$, we have $j=\varrho+1$ and $c^+=0$, so $\operatorname{link}(\gamma)=\operatorname{link}(\gamma')$; hence $X_0^\gamma = X_0^{\gamma'}$ has codimension $1$ in $X_0$, forcing $\mathsf{g}(\gamma')\ne 0$ and thus $j'=\varrho+1$ as well. Proposition~\ref{prop:link-splitting}(a) therefore provides link splittings $D$ for $(\gamma,\gamma',X)$ and $D'$ for $(\gamma',\gamma,X)$ of rank $c^+$. Write $d=t(k_\gamma)\mathrm{disc}(L_\gamma^{(12)})$ and $d'=t(k_{\gamma'})\mathrm{disc}(L_{\gamma'}^{(12)})$. Multiplying $(d d' X^2)^2$ by the congruence bound $1\le (2/M)^{4c^+ f} D_{\mathrm{link}}(y,v)D_{\mathrm{link}}(y',v')$ of Lemma~\ref{lem:congruence-bound} and applying the splitting bounds of Proposition~\ref{prop:link-splitting}(a) gives
+\begin{align*}
+(d\, d'\, X^2)^2 &\;\le\; \left(\frac{2}{M}\right)^{4 c^+ f} \bigl((d X)^2 D_{\mathrm{link}}(y,v)\bigr)\,\bigl((d' X)^2 D_{\mathrm{link}}(y',v')\bigr) \\
+&\;\le\; \left(\frac{2}{M}\right)^{4 c^+ f} G_j(c,c',\gamma)^2\,G_{j'}(c,c',\gamma')^2.
+\end{align*}
+Taking square roots (both sides are nonnegative) proves~(a).
+
+(b) The codimension bound $\operatorname{codim}_{X_0}(\mathrm{clink}(\gamma,\gamma')) \le c^+ + (j-\varrho)_+$ follows immediately from $\dim X_0^\gamma + (j-\varrho)_+ = k$ and $\dim X_0^\gamma + (k+1-c^+) \le \dim \mathrm{clink}(\gamma,\gamma') + (k+1)$. By Lemma~\ref{lem:torsion-index-dvd} applied to $(\gamma,\gamma')$ and to $(\gamma',\gamma)$ (using symmetry $L_{12}(\gamma,\gamma')=L_{12}(\gamma',\gamma)$),
+\[
+d(L_{12}) \;\le\; \mathrm{disc}\bigl(L_\gamma^{(12)}\bigr)\,t(k_{\gamma'}) \qquad\text{and}\qquad
+d(L_{12}) \;\le\; \mathrm{disc}\bigl(L_{\gamma'}^{(12)}\bigr)\,t(k_\gamma).
+\]
+Multiplying these two inequalities yields
+\[
+d(L_{12})^2 \;\le\; t(k_\gamma)\,\mathrm{disc}\bigl(L_\gamma^{(12)}\bigr)\cdot t(k_{\gamma'})\,\mathrm{disc}\bigl(L_{\gamma'}^{(12)}\bigr),
+\]
+in which the torsion indices swap partners and match the left-hand side of~(a). Multiplying by $\mathbf{1}_{\varrho<j,\,c^+=0}(x)^2$ and applying~(a) proves~(b).
+
+(c) For a near term $\gamma$ of cell rank $j$, Lemma~\ref{lem:rt1-basic-bounds}(b) and the box bound on leading minors give $\mathrm{Nm}(\mathsf{g}(\gamma))\le b^{270 n^2 f}$ and $\mu_j(\gamma)\le \prod_v |\delta_j(\gamma)|_v^2 \le b^{270 n^2 f}$. Since $i_j(k_\gamma)\ge 1$ and $i_j(k_\gamma^{-1})\ge 1$ (Proposition~\ref{prop:link-lattice}(a)), $N\le b^{60 n}$, and $M\le b^{23}$, Lemma~\ref{lem:subframe-minor-norm}(c) yields
+\[
+G_j(c,c',\gamma) \;\le\; (b^{23})^{2\min(\varrho,j)f}\, (b^{60 n})^f\, b^{270 n^2 f} \;=\; b^{(46\min(\varrho,j) + 60 n + 270 n^2)f}.
+\]
+Because $\min(\varrho,j)\le n\le n^2$ and $376 n^2\le n^3$ (as $n>10^5$), the exponent is at most $n^3 f$, giving $G_j(c,c',\gamma)\le b^{n^3 f}$.
+\end{proof}

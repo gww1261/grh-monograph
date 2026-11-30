@@ -1,0 +1,269 @@
+\section{The remaining terms}\label{sec:remaining-terms}
+
+In this section we combine the three remaining-term inputs of Section~\ref{sec:remaining-inputs}---the Schur-test orbit bound (RT1) (Proposition~\ref{prop:rt1-schur}), the three-step link gain (RT2) (Theorem~\ref{thm:rt2-gain}), and the lattice and pair count (RT3) (Theorem~\ref{thm:rt3-count})---to establish Estimates~(E1c) and~(E5) invoked in Section~\ref{sec:secondmoment}. Together with the main-term sieve bounds of Section~\ref{sec:mainterm}, these two estimates complete the proofs of Estimates~(E1), (M1), (M2), and~(M4) in Section~\ref{sec:secondmoment} (Estimate~(M3) being proved in Section~\ref{sec:secondmoment} from Theorem~\ref{thm:singular-minor} of Section~\ref{sec:positivetype}).
+
+\subsection{Near representatives, sizes, and the three remaining-term inputs}\label{subsec:rt-setup}
+
+We keep the notation of Sections~\ref{sec:unfolding}--\ref{sec:remaining-inputs}. Here $E$ is a CM field containing a primitive $5040$-th root of unity with $f$ infinite places, the filling data are admissible with scale parameter $b \ge 1000$, congruence level $M = p_0 p_1$ ($b^{19} \le M \le b^{23}$), prime $N \ge 5$, shape parameters $(\varrho, k)$ with $n = \varrho + 1$ and $\varrho \ge 10^5$, tail scale $\tau = b^{kf/4}$ (so $\tau^4 = b^{kf}$), discriminant bound $H = b^{n^3 f}$, counting scale $n_p = |\bar R_0| \cdot |\mathcal C| / N^{kf}$, unipotent covolume $\nu > 0$, identity second moment $\mathcal D_{\mathrm{id}}$, and main second moment $\mathcal D_{\mathrm{main}}$. We write $W^\flat$ for the cut Bessel function and $\Gamma^* \subset G(E)$ for the set of remaining terms.
+
+A subset $T \subseteq \Gamma^*$ is \emph{stable} if it is invariant under both left and right multiplication by the rational points $U(E)$ of the Bessel unipotent group. For classes $c, c' \in \mathcal C$ with chosen representatives $h_c, h_{c'}$ and a reduction $s \in \bar G$, a rational element $\gamma \in G(E)$ \emph{lies over the block} $(c, s, c')$ if $h_c^{-1} \gamma h_{c'}$ stabilizes the standard lattice and has reduction $s$ modulo the chosen places above $M$. Note that $h_c^{-1} \gamma h_{c'}$ uniquely determines its reduction $s$, so a given $\gamma$ lies over $(c, s, c')$ for at most one $s \in \bar G$.
+
+A \emph{near representative} of $T$ over $(c, s, c')$ is an element $\gamma \in T$ lying over $(c, s, c')$ such that:
+\begin{enumerate}[label=(\roman*)]
+\item $s$ \emph{agrees} (the unipotent character takes equal values on integral $u, u'$ with $\bar u s = s \bar u'$);
+\item $\gamma$ is \emph{near} (there exists an archimedean point $y \in G_\infty$ such that both $y$ and $\gamma^{-1} y$ are boxed in the sense of Proposition~\ref{prop:boxed-points});
+\item $\gamma$ is the chosen representative of its $(U_c^0, U_{c'}^0)$ double coset; and
+\item $\gamma$ has a well-defined cell rank $j = j(\gamma) \in \{0, 1, \dots, \varrho + 1\}$.
+\end{enumerate}
+We write $\mathcal R(T; c, s, c')$ for the set of near representatives of $T$ over $(c, s, c')$. The \emph{size} of $\gamma$ over $(c, c')$ is defined by
+\[
+\mathrm{size}_{c,c'}(\gamma) = \tau^2 \biggl(\frac{\mathcal D_{j(\gamma)}}{n_p \, G_{j(\gamma)}(c, c', \gamma)^k}\biggr)^{1/2},
+\]
+where $\mathcal D_j$ is the cell-rank second moment ($\mathcal D_{\varrho+1} = \mathcal D_{\mathrm{main}}$ and $\mathcal D_j = \tau^{-16} \mathcal D_{\mathrm{id}}$ for $j \le \varrho$) and $G_j(c, c', \gamma) > 0$ is the level gauge of $\gamma$ at cell rank $j$.
+
+A \emph{near pair over an agreeing block} for $(c, c')$ is a pair $(\gamma, \gamma') \in G(E) \times G(E)$ of near, double-coset-chosen elements with cell ranks $j = j(\gamma)$ and $j' = j(\gamma')$ that lie over a common block $(c, s, c')$ whose reduction $s$ agrees. Associated to $(\gamma, \gamma')$ are:
+\begin{itemize}
+\item the \emph{link corank} $i = \mathrm{codim}_{\mathrm{link}(\gamma)}(\mathrm{link}(\gamma) \cap \mathrm{link}(\gamma'))$;
+\item the \emph{common link} $\mathrm{clink}(\gamma, \gamma') \subseteq X_0$ and the \emph{common lattice} $L_{12} = L_\gamma \cap L_{\gamma'} \cap \mathrm{clink}(\gamma, \gamma') \subseteq \Lambda_c \cap X_0$;
+\item the \emph{corank} $l = k - \dim_E \mathrm{clink}(\gamma, \gamma')$ and the \emph{pair discriminant} $d = \mathrm{disc}(L_{12}) \ge 1$.
+\end{itemize}
+We recall from Section~\ref{sec:remaining-inputs} the three inputs used below:
+\begin{enumerate}[label=(RT\arabic*)]
+\item \emph{Orbit bound (Proposition~\ref{prop:rt1-schur}):} For stable $T, T' \subseteq \Gamma^*$ and any block $(c, s, c')$,
+\[
+\|A_T^{\mathrm{cut}}(c, s, c')\| \, \|A_{T'}^{\mathrm{cut}}(c, s, c')\| \le \nu^2 \sum_{\gamma \in \mathcal R(T; c, s, c')} \sum_{\gamma' \in \mathcal R(T'; c, s, c')} \mathrm{size}_{c,c'}(\gamma) \, \mathrm{size}_{c,c'}(\gamma').
+\]
+\item \emph{Link gain (Theorem~\ref{thm:rt2-gain}):} For any near pair $(\gamma, \gamma')$ over an agreeing block $(c, s, c')$ and any $x$ with $0 < x \le \mathcal N_{\mathrm{meet}}(s)$ (the norm of the product of places above $M$ where $s$ meets),
+\[
+\bigl(d \cdot \mathbf 1_{\varrho < j,\, i = 0}(x)\bigr)^2 \le \biggl(\frac{2}{M}\biggr)^{2 i f} G_j(c, c', \gamma) \, G_{j'}(c, c', \gamma'),
+\]
+where $\mathbf 1_{\varrho < j,\, i = 0}(x) = x$ if $j = \varrho + 1$ and $i = 0$, and $1$ otherwise. In particular (taking $x = 1 \le \mathcal N_{\mathrm{meet}}(s)$), one always has $d^2 \le (2/M)^{2if} G_j(c,c',\gamma) G_{j'}(c,c',\gamma')$.
+\item \emph{Pair-discriminant count (Theorem~\ref{thm:rt3-count}(c)):} For every corank $0 \le l \le n^3$,
+\[
+\sum_{c, c' \in \mathcal C} \sum_{(\gamma, \gamma') \in \mathcal P_l(c, c')} \mathrm{disc}(L_{12})^{-k} \le \tau^{l+2} n_p,
+\]
+where $\mathcal P_l(c, c')$ is the set of near pairs over agreeing blocks for $(c, c')$ with common-lattice corank $l$ and discriminant $d \le H$.
+\end{enumerate}
+
+\subsection{A priori corank bounds and the abstract pair-size sum}\label{subsec:rt-abstract-sum}
+
+We first show that every near pair over an agreeing block automatically satisfies $l \le n^3$ and $d \le H$, and then establish the abstract pair-size summation bound (Proposition~\ref{prop:rt-abstract-sum}).
+
+\begin{lemma}[A priori corank and discriminant bounds]\label{lem:apriori-corank}
+Let $(\gamma, \gamma')$ be a near pair over an agreeing block $(c, s, c')$, with common-lattice corank $l = k - \dim_E \mathrm{clink}(\gamma, \gamma')$ and pair discriminant $d = \mathrm{disc}(L_{12})$. Then
+\[
+l \le n^3 \qquad \text{and} \qquad d \le H = b^{n^3 f}.
+\]
+In particular, $(\gamma, \gamma') \in \mathcal P_l(c, c')$.
+\end{lemma}
+
+\begin{proof}
+Let $j = j(\gamma)$, $j' = j(\gamma')$, and $i$ be the link corank of $(\gamma, \gamma')$. Since $\gamma$ and $\gamma'$ are near, their level gauges satisfy $0 < G_j(c,c',\gamma) \le H$ and $0 < G_{j'}(c,c',\gamma') \le H$. By admissibility, $2 \le b$ and $M \ge b^{19}$, so $2 b^{18} \le b^{19} \le M$, which gives $2 / M \le b^{-18}$. Applying Input~(RT2) with $x = 1$ yields
+\[
+\bigl(b^{18 i f} d\bigr)^2 = d^2 (b^{18})^{2 i f} \le \biggl(\frac{2}{M}\biggr)^{2 i f} G_j(c,c',\gamma) G_{j'}(c,c',\gamma') (b^{18})^{2 i f} \le H^2.
+\]
+Taking square roots (both sides are nonnegative) gives $b^{18 i f} d \le H = b^{n^3 f}$. Since $b^{18 i f} \ge 1$, this immediately implies $d \le H$. Since $d \ge 1$, it also gives $b^{18 i f} \le b^{n^3 f}$, hence $18 i f \le n^3 f$ and therefore $18 i \le n^3$.
+
+By Theorem~\ref{thm:rt2-gain}(b), $k \le \dim_E \mathrm{clink}(\gamma, \gamma') + i + \max(j - \varrho, 0)$, so $l \le i + 1$ because $j \le \varrho + 1$. Since $18 i \le n^3$ and $n = \varrho + 1 \ge 10^5 + 1$, we have $l \le i + 1 \le n^3 / 18 + 1 \le n^3$.
+\end{proof}
+
+\begin{lemma}[Pointwise size product and corank count]\label{lem:pointwise-size}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Let $(\gamma, \gamma')$ be a near pair over an agreeing block $(c, s, c')$ with common-lattice corank $l$ and discriminant $d$. Let $\eta > 0$, $D \ge 0$, and $B \ge 0$ satisfy $(d\eta)^2 \le G_j(c,c',\gamma) G_{j'}(c,c',\gamma')$, $\mathcal D_j \le D$, $\mathcal D_{j'} \le D$, and $\tau^{l+6} D \eta^{-k} \le B$. Then
+\[
+\mathrm{size}_{c,c'}(\gamma) \, \mathrm{size}_{c,c'}(\gamma') \le \frac{\tau^4 D}{n_p \, \eta^k} d^{-k} \le \frac{B}{\tau^{l+2} n_p} d^{-k}.
+\]
+\item For admissible filling data, $n^3 + 1 \le \tau$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Put $G = G_j(c,c',\gamma) > 0$ and $G' = G_{j'}(c,c',\gamma') > 0$. By definition of $\mathrm{size}_{c,c'}$,
+\[
+\mathrm{size}_{c,c'}(\gamma)^2 = \frac{\tau^4 \mathcal D_j}{n_p G^k} \le \frac{\tau^4 D}{n_p G^k}, \qquad \mathrm{size}_{c,c'}(\gamma')^2 \le \frac{\tau^4 D}{n_p (G')^k}.
+\]
+Multiplying these two inequalities and applying $(d\eta)^2 \le G G'$ gives
+\[
+\bigl(\mathrm{size}_{c,c'}(\gamma) \, \mathrm{size}_{c,c'}(\gamma')\bigr)^2 \le \frac{(\tau^4 D / n_p)^2}{(G G')^k} \le \frac{(\tau^4 D / n_p)^2}{((d\eta)^2)^k} = \biggl(\frac{\tau^4 D}{n_p \eta^k} d^{-k}\biggr)^2.
+\]
+Taking square roots establishes the first inequality. For the second, rewrite
+\[
+\frac{\tau^4 D}{n_p \eta^k} = \frac{\tau^{l+6} D \eta^{-k}}{\tau^{l+2} n_p} \le \frac{B}{\tau^{l+2} n_p}.
+\]
+
+(b) Since $n = \varrho + 1 \le b$ and $2 \le b$, we have $n^3 + 1 \le b^3 + b^3 = 2 b^3 \le b^4 \le b^{10^5 n^9 f} \le \tau$.
+\end{proof}
+
+\begin{proposition}[Abstract pair-size sum]\label{prop:rt-abstract-sum}
+For all classes $c, c' \in \mathcal C$, let $P(c, c')$ be a set of near pairs over agreeing blocks for $(c, c')$. Let $B \ge 0$, and suppose that for every $c, c' \in \mathcal C$ and every $(\gamma, \gamma') \in P(c, c')$ (with common-lattice corank $l$ and discriminant $d$) there exist $\eta > 0$ and $D \ge 0$ such that
+\[
+(d\eta)^2 \le G_j(c,c',\gamma) G_{j'}(c,c',\gamma'), \qquad \mathcal D_j, \mathcal D_{j'} \le D, \qquad \tau^{l+6} D \eta^{-k} \le B.
+\]
+Then
+\[
+\sum_{c, c' \in \mathcal C} \sum_{(\gamma, \gamma') \in P(c, c')} \mathrm{size}_{c,c'}(\gamma) \, \mathrm{size}_{c,c'}(\gamma') \le \tau B.
+\]
+\end{proposition}
+
+\begin{proof}
+For each $0 \le l \le n^3$, define the weight
+\[
+w_l(c, c'; \gamma, \gamma') = \frac{B}{\tau^{l+2} n_p} \mathrm{disc}(L_{12})^{-k}.
+\]
+By Lemmas~\ref{lem:apriori-corank} and~\ref{lem:pointwise-size}(a), every $(\gamma, \gamma') \in P(c, c')$ has corank $l \in \{0, \dots, n^3\}$, lies in $\mathcal P_l(c, c')$, and satisfies $\mathrm{size}_{c,c'}(\gamma) \mathrm{size}_{c,c'}(\gamma') \le w_l(c, c'; \gamma, \gamma')$. Consequently,
+\[
+\mathrm{size}_{c,c'}(\gamma) \mathrm{size}_{c,c'}(\gamma') \le \sum_{l=0}^{n^3} \mathbf 1_{\mathcal P_l(c, c')}(\gamma, \gamma') \, w_l(c, c'; \gamma, \gamma').
+\]
+Summing over $(\gamma, \gamma') \in P(c, c')$, extending the inner sum to all $(\gamma, \gamma') \in \mathcal P_l(c, c')$, and interchanging the finite sum over $l$ with the sums over $c, c' \in \mathcal C$ gives
+\begin{align*}
+\sum_{c, c' \in \mathcal C} \sum_{(\gamma, \gamma') \in P(c, c')} \mathrm{size}_{c,c'}(\gamma) \, \mathrm{size}_{c,c'}(\gamma') &\le \sum_{l=0}^{n^3} \frac{B}{\tau^{l+2} n_p} \sum_{c, c' \in \mathcal C} \sum_{(\gamma, \gamma') \in \mathcal P_l(c, c')} \mathrm{disc}(L_{12})^{-k}.
+\end{align*}
+By Input~(RT3) (Theorem~\ref{thm:rt3-count}(c)), the double sum over $c, c'$ and $\mathcal P_l(c, c')$ is at most $\tau^{l+2} n_p$, so each of the $n^3 + 1$ terms in the sum over $l$ is at most $B$. Applying Lemma~\ref{lem:pointwise-size}(b) yields a total of at most $(n^3 + 1) B \le \tau B$.
+\end{proof}
+
+\subsection{Link classes and the two pair-sum theorems}\label{subsec:rt-pairs}
+
+Two terms $\gamma, \gamma' \in G(E)$ lie in the \emph{same link class} if $\mathsf g(\gamma) \neq 0$, $\mathsf g(\gamma') \neq 0$, and $\mathrm{link}(\gamma) = \mathrm{link}(\gamma')$. Before summing over pairs outside and inside the same link class, we record the two elementary parameter comparisons driving the bounds.
+
+\begin{lemma}[Cell-rank moments and corank decay]\label{lem:corank-decay}
+Assume the filling data are admissible.
+\begin{enumerate}[label=(\alph*)]
+\item For every cell rank $j \in \{0, 1, \dots, \varrho + 1\}$, $\mathcal D_j \le \mathcal D_{\mathrm{main}}$.
+\item For all integers $i \ge 1$ and $l \le i + 1$,
+\[
+\tau^{l+6} \, \mathcal D_{\mathrm{main}} \, \biggl(\frac{M}{2}\biggr)^{-i k f} \le \tau^{-10} \, \mathcal D_{\mathrm{id}}.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $j = \varrho + 1$, then $\mathcal D_j = \mathcal D_{\mathrm{main}}$ by definition. If $j \le \varrho$, then using $\tau \ge 1$ and the standing lower bound $\tau^{44} \mathcal D_{\mathrm{id}} \le \mathcal D_{\mathrm{main}}$, we have
+\[
+\mathcal D_j = \tau^{-16} \mathcal D_{\mathrm{id}} \le \mathcal D_{\mathrm{id}} \le \tau^{44} \mathcal D_{\mathrm{id}} \le \mathcal D_{\mathrm{main}}.
+\]
+
+(b) Set $m = kf$ and $x = \tau (2/M)^m$. Since $2 \le b$ and $M \ge b^{19}$, we have $2b \le b^2 \le b^{19} \le M$, and since $\tau \ge 1$ and $\tau^4 = b^m$,
+\[
+x \le \tau^4 (2/M)^m = \biggl(\frac{2b}{M}\biggr)^m \le 1.
+\]
+Using $l \le i + 1$, $i \ge 1$ (so $x^i \le x$), and the standing upper bound $\mathcal D_{\mathrm{main}} \le (M / b^6)^m \mathcal D_{\mathrm{id}}$, we compute
+\begin{align*}
+\tau^{l+6} \, \mathcal D_{\mathrm{main}} \biggl(\frac{M}{2}\biggr)^{-im}
+&\le \tau^{i+7} \, \mathcal D_{\mathrm{main}} \biggl(\frac{2}{M}\biggr)^{im} = \tau^7 x^i \, \mathcal D_{\mathrm{main}} \\
+&\le \tau^7 x \biggl(\frac{M}{b^6}\biggr)^m \mathcal D_{\mathrm{id}} = \tau^8 \biggl(\frac{2}{b^6}\biggr)^m \mathcal D_{\mathrm{id}} \\
+&\le \tau^8 \biggl(\frac{b}{b^6}\biggr)^m \mathcal D_{\mathrm{id}} = \tau^8 b^{-5m} \mathcal D_{\mathrm{id}} = \tau^{-12} \mathcal D_{\mathrm{id}} \le \tau^{-10} \mathcal D_{\mathrm{id}},
+\end{align*}
+where in the last line we used $b^m = \tau^4$, so $\tau^8 b^{-5m} = \tau^{8 - 20} = \tau^{-12} \le \tau^{-10}$.
+\end{proof}
+
+\begin{theorem}[Pair sums off and on the link diagonal]\label{thm:rt-pairs}
+Assume the filling data are admissible.
+\begin{enumerate}[label=(\roman*)]
+\item Summing over all classes $c, c' \in \mathcal C$ and all near pairs $(\gamma, \gamma')$ over agreeing blocks for $(c, c')$ that do not lie in the same link class (meaning either $\mathrm{link}(\gamma) \neq \mathrm{link}(\gamma')$ or $\mathsf g = 0$ for at least one of $\gamma, \gamma'$),
+\[
+\sum_{c, c' \in \mathcal C} \sum_{\substack{(\gamma, \gamma')\text{ near pair} \\ \text{not same link class}}} \mathrm{size}_{c,c'}(\gamma) \, \mathrm{size}_{c,c'}(\gamma') \le b^{-kf} \mathcal D_{\mathrm{id}}.
+\]
+\item Let $z \ge 1$ be an integer. Summing over all classes $c, c' \in \mathcal C$ and all near pairs $(\gamma, \gamma')$ over agreeing blocks $(c, s, c')$ that lie in the same link class and satisfy $z \le \mathcal N_{\mathrm{meet}}(s)$,
+\[
+\sum_{c, c' \in \mathcal C} \sum_{\substack{(\gamma, \gamma')\text{ near pair} \\ \text{same link class},\ \mathcal N_{\mathrm{meet}}(s) \ge z}} \mathrm{size}_{c,c'}(\gamma) \, \mathrm{size}_{c,c'}(\gamma') \le \biggl(\frac{b^{2f}}{z}\biggr)^k \mathcal D_{\mathrm{main}}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) We apply Proposition~\ref{prop:rt-abstract-sum} with $B = \tau^{-10} \mathcal D_{\mathrm{id}}$. Note that $\tau B = \tau^{-9} \mathcal D_{\mathrm{id}} \le \tau^{-4} \mathcal D_{\mathrm{id}} = b^{-kf} \mathcal D_{\mathrm{id}}$ since $\tau \ge 1$ and $\tau^4 = b^{kf}$. Fix a near pair $(\gamma, \gamma')$ over an agreeing block $(c, s, c')$ not in the same link class, with cell ranks $j, j'$, link corank $i$, common-lattice corank $l$, and discriminant $d$. We distinguish two cases:
+
+\emph{Case 1: $i = 0$.} Then $\mathrm{link}(\gamma) = \mathrm{link}(\gamma')$. For two terms with the same link, $\mathsf g(\gamma) = 0$ if and only if $\mathsf g(\gamma') = 0$ (cf.\ the proof of Theorem~\ref{thm:rt2-gain}(a)); because $(\gamma, \gamma')$ is not in the same link class, both $\mathsf g(\gamma) = 0$ and $\mathsf g(\gamma') = 0$. By the definition of cell rank, $\mathsf g(\gamma) \neq 0 \iff j = \varrho + 1$, so $j \le \varrho$ and $j' \le \varrho$. Hence $\mathcal D_j = \mathcal D_{j'} = \tau^{-16} \mathcal D_{\mathrm{id}}$, and (with $\dim_E \mathrm{link}(\gamma) = k + 1$) the link-splitting inequality $k \le \dim_E \mathrm{clink}(\gamma, \gamma') + i + \max(j - \varrho, 0)$ forces $l = 0$. Taking $\eta = 1$ and $D = \tau^{-16} \mathcal D_{\mathrm{id}}$, Input~(RT2) with $x = 1$ gives $(d \cdot 1)^2 \le G_j G_{j'}$, and $\tau^{0 + 6} D \cdot 1^{-k} = \tau^{-10} \mathcal D_{\mathrm{id}} = B$.
+
+\emph{Case 2: $i \ge 1$.} Here $l \le i + \max(j - \varrho, 0) \le i + 1$. Take $\eta = (M/2)^{if} > 0$ and $D = \mathcal D_{\mathrm{main}}$. Input~(RT2) with $x = 1$ gives $d^2 \le (2/M)^{2if} G_j G_{j'}$, which rearranges to $(d\eta)^2 \le G_j G_{j'}$. By Lemma~\ref{lem:corank-decay}(a), $\mathcal D_j, \mathcal D_{j'} \le \mathcal D_{\mathrm{main}}$, and by Lemma~\ref{lem:corank-decay}(b), $\tau^{l+6} \mathcal D_{\mathrm{main}} \eta^{-k} \le \tau^{-10} \mathcal D_{\mathrm{id}} = B$.
+
+Thus Proposition~\ref{prop:rt-abstract-sum} applies and gives the bound $\tau B \le b^{-kf} \mathcal D_{\mathrm{id}}$.
+
+(ii) We apply Proposition~\ref{prop:rt-abstract-sum} with $B = \tau^7 \mathcal D_{\mathrm{main}} / z^k$, noting that
+\[
+\tau B = \frac{\tau^8 \mathcal D_{\mathrm{main}}}{z^k} = \frac{b^{2kf}}{z^k} \mathcal D_{\mathrm{main}} = \biggl(\frac{b^{2f}}{z}\biggr)^k \mathcal D_{\mathrm{main}}
+\]
+since $\tau^8 = (\tau^4)^2 = b^{2kf}$. Fix a near pair $(\gamma, \gamma')$ in the same link class over an agreeing block $(c, s, c')$ with $z \le \mathcal N_{\mathrm{meet}}(s)$ (recall that $\gamma$ uniquely determines $s$ over $(c, c')$). Since $\mathrm{link}(\gamma) = \mathrm{link}(\gamma')$ and $\mathsf g(\gamma) \neq 0$, we have $i = 0$ and $j = \varrho + 1 > \varrho$. Input~(RT2) with $x = z \le \mathcal N_{\mathrm{meet}}(s)$ therefore yields $(d z)^2 \le G_j G_{j'}$. Moreover $l \le i + (j - \varrho) = 1$. Taking $\eta = z > 0$ and $D = \mathcal D_{\mathrm{main}}$, Lemma~\ref{lem:corank-decay}(a) gives $\mathcal D_j, \mathcal D_{j'} \le \mathcal D_{\mathrm{main}}$, and since $\tau \ge 1$ and $l \le 1$,
+\[
+\tau^{l+6} \mathcal D_{\mathrm{main}} z^{-k} \le \tau^7 \mathcal D_{\mathrm{main}} z^{-k} = B.
+\]
+Proposition~\ref{prop:rt-abstract-sum} therefore gives the bound $\tau B = (b^{2f} / z)^k \mathcal D_{\mathrm{main}}$.
+\end{proof}
+
+\subsection{Square expansion and proofs of Estimates (E1c) and (E5)}\label{subsec:rt-proofs-e1c-e5}
+
+To pass from pairs of terms to squared norms of amplitude sums, we decompose any stable subset $T \subseteq \Gamma^*$ into its \emph{pieces}. Define the piece map $\pi : G(E) \to \{\mathrm{deg}\} \sqcup \{\text{subspaces } \Lambda\}$ by setting $\pi(\gamma) = \mathrm{deg}$ if $\mathsf g(\gamma) = 0$, and $\pi(\gamma) = \mathrm{link}(\gamma)$ if $\mathsf g(\gamma) \neq 0$.
+
+\begin{lemma}[Square expansion over link pieces]\label{lem:rt-square}
+Let $T \subseteq \Gamma^*$ be stable, and let $(c, s, c')$ be a block. Then
+\begin{multline*}
+\|A_T^{\mathrm{cut}}(c, s, c')\|^2 \le \sum_\Lambda \|A_{T \cap \{\mathsf g \neq 0\} \cap \mathrm{link}^{-1}(\Lambda)}^{\mathrm{cut}}(c, s, c')\|^2 \\
++ \nu^2 \sum_{\substack{(\gamma, \gamma') \in \mathcal R(T; c, s, c')^2 \\ \text{not same link class}}} \mathrm{size}_{c,c'}(\gamma) \, \mathrm{size}_{c,c'}(\gamma').
+\end{multline*}
+\end{lemma}
+
+\begin{proof}
+For each piece $\alpha$, set $T_\alpha = T \cap \pi^{-1}(\alpha)$. Because both $\mathsf g$ and $\mathrm{link}$ are bi-invariant under $U(E)$, each $T_\alpha$ is a stable subset of $\Gamma^*$. Moreover, $F = \pi(\mathcal R(T; c, s, c'))$ is finite and Proposition~\ref{prop:rt1-schur}(c) gives $A_{T_\alpha}^{\mathrm{cut}}(c, s, c') = 0$ for every $\alpha \notin F$, so the piece sums below are finite. By the triangle inequality over the partition $T = \bigsqcup_\alpha T_\alpha$,
+\[
+\|A_T^{\mathrm{cut}}(c, s, c')\|^2 \le \biggl(\sum_\alpha \|A_{T_\alpha}^{\mathrm{cut}}(c, s, c')\|\biggr)^2 = \sum_{\alpha, \alpha'} \|A_{T_\alpha}^{\mathrm{cut}}(c, s, c')\| \, \|A_{T_{\alpha'}}^{\mathrm{cut}}(c, s, c')\|.
+\]
+Split the double sum over $(\alpha, \alpha')$ into the nondegenerate diagonal $\Delta = \{(\Lambda, \Lambda)\}$ and its complement $\Delta^c$. For $\alpha = \Lambda$, we have $T_\Lambda = T \cap \{\mathsf g \neq 0\} \cap \mathrm{link}^{-1}(\Lambda)$, so the sum over $\Delta$ equals the first sum on the right-hand side.
+
+For each $(\alpha, \alpha') \in \Delta^c$, Input~(RT1) (Proposition~\ref{prop:rt1-schur}(c)) gives
+\[
+\|A_{T_\alpha}^{\mathrm{cut}}(c, s, c')\| \, \|A_{T_{\alpha'}}^{\mathrm{cut}}(c, s, c')\| \le \nu^2 \sum_{\gamma \in \mathcal R(T_\alpha; c, s, c')} \sum_{\gamma' \in \mathcal R(T_{\alpha'}; c, s, c')} \mathrm{size}_{c,c'}(\gamma) \, \mathrm{size}_{c,c'}(\gamma').
+\]
+If $\gamma \in \mathcal R(T_\alpha; c, s, c')$ and $\gamma' \in \mathcal R(T_{\alpha'}; c, s, c')$ with $(\alpha, \alpha') \in \Delta^c$, then $\gamma, \gamma' \in \mathcal R(T; c, s, c')$, $\pi(\gamma) = \alpha$, and $\pi(\gamma') = \alpha'$. Thus $(\gamma, \gamma')$ cannot lie in the same link class (otherwise $\mathsf g(\gamma) \neq 0$, $\mathsf g(\gamma') \neq 0$, and $\mathrm{link}(\gamma) = \mathrm{link}(\gamma') =: \Lambda$, forcing $(\alpha, \alpha') = (\Lambda, \Lambda) \in \Delta$). Moreover, the map $((\alpha, \alpha'), (\gamma, \gamma')) \mapsto (\gamma, \gamma')$ is injective because $(\gamma, \gamma')$ determines $(\alpha, \alpha') = (\pi(\gamma), \pi(\gamma'))$. Summing over $(\alpha, \alpha') \in \Delta^c$ therefore bounds the off-diagonal and degenerate sum by the second term on the right-hand side.
+\end{proof}
+
+We now prove Estimates~(E1c) and~(E5), which will be invoked in Section~\ref{sec:secondmoment}.
+
+\begin{theorem}[Estimate (E1c): reduction to one link]\label{thm:e1c}
+Assume the filling data are admissible. Let $\Omega \subseteq \bar G$ be a set of reductions and $w \ge 0$ a real number. Suppose the link second moment over $\Omega$ satisfies
+\[
+\sum_{c, c' \in \mathcal C} \sum_{s \in \Omega} \sum_\Lambda \|A_{\{\mathsf g \neq 0\} \cap \mathrm{link}^{-1}(\Lambda)}^{\mathrm{cut}}(c, s, c')\|^2 \le w \, \nu^2.
+\]
+Then the second moment of $\Gamma^*$ for the cut Bessel function $W^\flat$ over $\Omega$ satisfies
+\[
+\frac{1}{\nu^2} \sum_{c, c' \in \mathcal C} \sum_{s \in \Omega} \|A_{\Gamma^*}^{\mathrm{cut}}(c, s, c')\|^2 \le w + b^{-kf} \mathcal D_{\mathrm{id}}.
+\]
+\end{theorem}
+
+\begin{proof}
+Because $\Gamma^*$ is stable and contains $\{\mathsf g \neq 0\}$, we have $\Gamma^* \cap \{\mathsf g \neq 0\} = \{\mathsf g \neq 0\}$. Applying Lemma~\ref{lem:rt-square} with $T = \Gamma^*$ to each block $(c, s, c')$ with $s \in \Omega$ and summing over $c, c' \in \mathcal C$ and $s \in \Omega$ gives
+\begin{multline*}
+\sum_{c, c' \in \mathcal C} \sum_{s \in \Omega} \|A_{\Gamma^*}^{\mathrm{cut}}(c, s, c')\|^2 \le \sum_{c, c' \in \mathcal C} \sum_{s \in \Omega} \sum_\Lambda \|A_{\{\mathsf g \neq 0\} \cap \mathrm{link}^{-1}(\Lambda)}^{\mathrm{cut}}(c, s, c')\|^2 \\
++ \nu^2 \sum_{c, c' \in \mathcal C} \sum_{s \in \Omega} \sum_{\substack{(\gamma, \gamma') \in \mathcal R(\Gamma^*; c, s, c')^2 \\ \text{not same link class}}} \mathrm{size}_{c,c'}(\gamma) \, \mathrm{size}_{c,c'}(\gamma').
+\end{multline*}
+By hypothesis, the first sum on the right-hand side is at most $w \nu^2$. For the second sum, fix $c, c' \in \mathcal C$. Every $(\gamma, \gamma') \in \mathcal R(\Gamma^*; c, s, c')^2$ is a near pair over the agreeing block $(c, s, c')$. Because $\gamma$ lies over $(c, s, c')$ for at most one $s \in \bar G$, the map $(s, (\gamma, \gamma')) \mapsto (\gamma, \gamma')$ is injective from the disjoint union over $s \in \Omega$ into the set of all near pairs over agreeing blocks for $(c, c')$ that do not lie in the same link class. Consequently,
+\begin{align*}
+\sum_{c, c' \in \mathcal C} \sum_{s \in \Omega} \sum_{\substack{(\gamma, \gamma') \in \mathcal R(\Gamma^*; c, s, c')^2 \\ \text{not same link class}}} \mathrm{size}_{c,c'}(\gamma) \, \mathrm{size}_{c,c'}(\gamma')
+&\le \sum_{c, c' \in \mathcal C} \sum_{\substack{(\gamma, \gamma')\text{ near pair} \\ \text{not same link class}}} \mathrm{size}_{c,c'}(\gamma) \, \mathrm{size}_{c,c'}(\gamma') \\
+&\le b^{-kf} \mathcal D_{\mathrm{id}},
+\end{align*}
+where the last inequality is Theorem~\ref{thm:rt-pairs}(i). Combining both terms and dividing by $\nu^2 > 0$ yields the theorem.
+\end{proof}
+
+\begin{theorem}[Estimate (E5): remaining terms, one link at a time]\label{thm:e5}
+Assume the filling data are admissible. Let $\Omega \subseteq \bar G$ be a set of reductions, and let $z \ge 1$ be an integer such that $z \le \mathcal N_{\mathrm{meet}}(s)$ for every $s \in \Omega$. Then the link second moment over $\Omega$ satisfies
+\[
+\sum_{c, c' \in \mathcal C} \sum_{s \in \Omega} \sum_\Lambda \|A_{\{\mathsf g \neq 0\} \cap \mathrm{link}^{-1}(\Lambda)}^{\mathrm{cut}}(c, s, c')\|^2 \le \biggl(\frac{b^{2f}}{z}\biggr)^k \mathcal D_{\mathrm{main}} \, \nu^2.
+\]
+\end{theorem}
+
+\begin{proof}
+For each link subspace $\Lambda$, set $T_\Lambda = \{\mathsf g \neq 0\} \cap \mathrm{link}^{-1}(\Lambda)$. As noted in Lemma~\ref{lem:rt-square}, $T_\Lambda$ is a stable subset of $\Gamma^*$. Applying Input~(RT1) (Proposition~\ref{prop:rt1-schur}(c)) with $T = T' = T_\Lambda$ on each block $(c, s, c')$ gives
+\[
+\|A_{T_\Lambda}^{\mathrm{cut}}(c, s, c')\|^2 \le \nu^2 \sum_{(\gamma, \gamma') \in \mathcal R(T_\Lambda; c, s, c')^2} \mathrm{size}_{c,c'}(\gamma) \, \mathrm{size}_{c,c'}(\gamma').
+\]
+Fix $c, c' \in \mathcal C$. If $s \in \Omega$ and $(\gamma, \gamma') \in \mathcal R(T_\Lambda; c, s, c')^2$, then $(\gamma, \gamma')$ is a near pair over the agreeing block $(c, s, c')$, both $\gamma$ and $\gamma'$ have $\mathsf g \neq 0$ and $\mathrm{link}(\gamma) = \mathrm{link}(\gamma') = \Lambda$ (so they lie in the same link class), and $\mathcal N_{\mathrm{meet}}(s) \ge z$. Moreover, the map $((s, \Lambda), (\gamma, \gamma')) \mapsto (\gamma, \gamma')$ is injective because $\gamma$ uniquely determines both $s$ (as a term over $(c, s, c')$) and $\Lambda = \mathrm{link}(\gamma)$. Summing over $s \in \Omega$ and all $\Lambda$ therefore gives
+\[
+\sum_{s \in \Omega} \sum_\Lambda \|A_{T_\Lambda}^{\mathrm{cut}}(c, s, c')\|^2 \le \nu^2 \sum_{\substack{(\gamma, \gamma')\text{ near pair} \\ \text{same link class},\ \mathcal N_{\mathrm{meet}}(s) \ge z}} \mathrm{size}_{c,c'}(\gamma) \, \mathrm{size}_{c,c'}(\gamma').
+\]
+Summing over $c, c' \in \mathcal C$ and applying Theorem~\ref{thm:rt-pairs}(ii) gives the bound $(b^{2f} / z)^k \mathcal D_{\mathrm{main}} \nu^2$.
+\end{proof}
+
+\begin{remark}[Role in Section~\ref{sec:secondmoment}]\label{rem:rt-to-mainterm}
+Estimates~(E1c) and~(E5) established in Theorems~\ref{thm:e1c} and~\ref{thm:e5} supply the remaining-term inputs invoked in Section~\ref{sec:secondmoment}: Theorem~\ref{thm:e1c} completes the square-expansion estimate~(E1), while Theorem~\ref{thm:e5} bounds the non-scalar fixer sum in~(M1) (with $z = p_0^f$) and the terms off $R_0$ over the neighbourhood $\Omega_i$ of $\bar R_0$ in~(M4) (with $z = p_{1-i}^{2f} \ge (M/b)^f$).
+\end{remark}

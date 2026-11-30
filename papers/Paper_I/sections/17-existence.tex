@@ -1,0 +1,99 @@
+\section{Existence of admissible data}\label{sec:existence}
+
+\begin{lemma}[Behrend's sets]\label{lem:behrend}
+If $n,L,H\ge1$ and $(LH)^n\le o$, there is a set $S\subset[0,o)$ of at least $H^n/(nH^2)$ integers such that a congruence
+$(\alpha+\alpha')e_2\equiv\alpha e_1+\alpha'e_3\pmod o$ with $e_i\in S$, $\alpha,\alpha'>0$, $\alpha+\alpha'\le L$, forces $e_1=e_2=e_3$.
+\end{lemma}
+\begin{proof}
+Let $B=LH$. For $u\in[0,H)^n$ put $e(u)=\sum_lu_lB^l<B^n\le o$. The $H^n$ vectors have squared lengths in $[0,nH^2)$, so some sphere $|u|^2=R$ contains at
+least $H^n/(nH^2)$ of them; let $S$ be their images. Given a congruence as stated with $e_i=e(u^{(i)})$: since $(\alpha+\alpha')u_l<LH=B$ and $\alpha u_l+\alpha'u'_l<B$, both
+sides are base-$B$ expansions without carries, of value $<B^n\le o$; so they are equal as integers and digitwise:
+$(\alpha+\alpha')u^{(2)}=\alpha u^{(1)}+\alpha'u^{(3)}$. Three points of a sphere with one a proper convex combination of the other two are equal (strict convexity: expand $|(\alpha+\alpha')u^{(2)}|^2$).
+\end{proof}
+
+\begin{lemma}[A large sparse set of places]\label{lem:sparse}
+Let $n\ge 1$, $W\ge 1$, and $L_{\max}\ge 1$ satisfy
+\[
+W\le 2^s\le W^n,\qquad (2l_0(s))^n\le W,\qquad 3l_0(s)\,n\,2^n\le W^3,\qquad 2l_0(s)(L_{\max}+1)<2^s.
+\]
+Then there exists a set $T\subset\Phi$ of at least $T(s)/W^6$ places of class $-1\pmod{q_0}$ that is \emph{sparse} for all primes $\ell\le L_{\max}$: no three places $\sigma,\tau,\rho\in T$ satisfy $\tau/\sigma\equiv\pm\ell^i$ and $\rho/\sigma\equiv\pm\ell^j$ ($0<i<j<l_0(s)$) modulo the prime-to-$\ell$ part of $q_1$. In particular, for admissible data (with $L_{\max}=kt$, $0<\varepsilon<\frac1{100}$, $W=x^{\varepsilon/6}$, $x$ sufficiently large, and $n$ chosen with $2^s\le W^n$), this produces a sparse set of size $\ge T(s)/W^6$.
+\end{lemma}
+\begin{proof}
+Since $2^s/W\ge 1$ and $2^n>1$, choose $k\in\N$ such that $(2^n)^k\le 2^s/W<(2^n)^{k+1}$, and set $H=2^k$. Then $H^n W\le 2^s<2^n H^n W$. Since $2^s\le W^n$ and $W\ge 1$, we have $H^n\le H^n W\le W^n$, hence $H\le W$. Moreover,
+\[
+(2l_0(s)H)^n\;=\;(2l_0(s))^n H^n\;\le\;W\cdot\frac{2^s}{W}\;=\;2^s.
+\]
+Write $q_0=2^v u$ with $u$ odd; since $16\mid 18480\mid q_0$, we have $v\ge 4\ge 2$. Then $q_1=q_0\cdot 3l_0(s)2^s=2^{s+v}\cdot 3l_0(s)u$, so $2^{s+v}\mid q_1$. Set $g=1+3l_0(s)q_0=1+2^v a$, where $a=3l_0(s)u$ is odd. By induction on $r\ge 0$, writing $g^{2^r}=1+2^{v+r}a_r$ with $a_r$ odd gives $g^{2^{r+1}}=1+2^{v+r+1}a_r(1+2^{v+r-1}a_r)$ with $1+2^{v+r-1}a_r$ odd (as $v+r-1\ge 1$), so $v_2(g^{2^r}-1)=v+r$ for all $r\ge 0$. In particular, the multiplicative order of $g$ in $(\Z/2^{s+v}\Z)^\times$ is exactly $2^s$.
+
+Applying Behrend's Lemma~\ref{lem:behrend} with $o=2^s$, $L=2l_0(s)$, and cube side $H$ produces a subset $S\subset[0,2^s)$ of size $\#S\ge H^n/(nH^2)$ such that any congruence $(\alpha+\alpha')e_2\equiv\alpha e_1+\alpha'e_3\pmod{2^s}$ with $e_1,e_2,e_3\in S$, $\alpha,\alpha'>0$, and $\alpha+\alpha'\le 2l_0(s)$ forces $e_1=e_2=e_3$. Let $\sigma_e\in\Phi$ be the place corresponding to $-g^e\in(\Z/q_1\Z)^\times$ and set $T=\{\sigma_e:e\in S\}$. Since $g$ has order $2^s$ modulo $2^{s+v}\mid q_1$ and $S\subset[0,2^s)$, the map $e\mapsto\sigma_e$ is injective on $S$, so $\#T=\#S\ge H^n/(nH^2)$. Furthermore, $g\equiv 1\pmod{3l_0(s)q_0}$, so for every divisor $q\mid 3l_0(s)q_0$ (in particular $q=q_0$ and $q=3l_0(s)$) we have $\sigma_e\equiv -1\pmod q$ for all $e\in S$.
+
+To prove sparseness, suppose for contradiction that there exist a prime $\ell\le L_{\max}$, integers $0<i<j<l_0(s)$, places $\sigma=\sigma_{e_1},\tau=\sigma_{e_2},\rho=\sigma_{e_3}\in T$, and signs $\varepsilon,\varepsilon'\in\{\pm 1\}$ such that $\tau/\sigma\equiv\varepsilon\ell^i$ and $\rho/\sigma\equiv\varepsilon'\ell^j$ modulo the prime-to-$\ell$ part $q_1/\ell^{v_\ell(q_1)}$ of $q_1$. For any divisor $q\mid q_1$ with $\gcd(\ell,q)=1$, we have $q\mid q_1/\ell^{v_\ell(q_1)}$, so reducing modulo $q$ and squaring eliminates the signs: $(\tau/\sigma)^2\equiv\ell^{2i}\pmod q$ and $(\rho/\sigma)^2\equiv\ell^{2j}\pmod q$. We consider two cases:
+\begin{itemize}
+\item \emph{Case $\ell=2$:} Take $q=3l_0(s)=3^c$, where $c=\lfloor\log_3 s\rfloor+5\ge 5$. Then $3^c\mid q_1$ and $\gcd(2,3^c)=1$. Since $3^c\mid 3l_0(s)q_0$, every element of $T$ is $\equiv -1\pmod{3^c}$, so $\tau/\sigma\equiv 1\pmod{3^c}$. Squaring gives $4^i=2^{2i}\equiv 1\pmod{3^c}$. Now $4=1+3$ satisfies $v_3(4^{3^r}-1)=r+1$ for all $r\ge 0$: the base case $r=0$ is $v_3(3)=1$, and if $4^{3^r}=1+3^{r+1}b_r$ with $3\nmid b_r$, then $4^{3^{r+1}}=1+3^{r+2}b_r(1+3^{r+1}b_r+3^{2r+1}b_r^2)$ with $3\nmid(1+3^{r+1}b_r+3^{2r+1}b_r^2)$. Since $4\equiv 1\pmod 3$, its order in $(\Z/3^c\Z)^\times$ divides $|1+3\Z/3^c\Z|=3^{c-1}$, and $v_3(4^{3^{c-2}}-1)=c-1<c$, so $\mathrm{ord}_{3^c}(4)=3^{c-1}=l_0(s)$. Hence $4^i\equiv 1\pmod{3^c}$ forces $l_0(s)\mid i$, contradicting $0<i<l_0(s)$.
+\item \emph{Case $\ell$ odd:} Take $q=2^{s+v}$, which satisfies $2^{s+v}\mid q_1$ and $\gcd(\ell,2^{s+v})=1$. Squaring gives $g^{2(e_2-e_1)}\equiv\ell^{2i}$ and $g^{2(e_3-e_1)}\equiv\ell^{2j}\pmod{2^{s+v}}$. Raising the first congruence to the $j$-th power and the second to the $i$-th power yields $g^{2j(e_2-e_1)}\equiv\ell^{2ij}\equiv g^{2i(e_3-e_1)}\pmod{2^{s+v}}$. Since $\mathrm{ord}_{2^{s+v}}(g)=2^s$, setting $\alpha=2(j-i)>0$ and $\alpha'=2i>0$ (so $\alpha+\alpha'=2j<2l_0(s)$) gives
+\[
+(\alpha+\alpha')e_2\;\equiv\;\alpha e_1+\alpha'e_3\pmod{2^s}.
+\]
+By the Behrend property of $S$, we obtain $e_1=e_2=e_3$, hence $\tau=\sigma$. Reducing $\tau/\sigma\equiv\pm\ell^i$ modulo $2^{s+1}\mid 2^{s+v}$ and squaring gives $\ell^{2i}\equiv 1\pmod{2^{s+1}}$, i.e.\ $v_2(\ell^{2i}-1)\ge s+1$. Write $i=2^r u'$ with $u'$ odd ($r=v_2(i)\ge 0$). Since $\ell$ is odd, $\ell^2\equiv 1\pmod 4$, and because $u'$ is odd, $(\ell^2)^{u'}-1=(\ell^2-1)\sum_{m=0}^{u'-1}\ell^{2m}$ has $v_2((\ell^2)^{u'}-1)=v_2(\ell^2-1)$. Each subsequent squaring $y\mapsto y^2$ of an integer $y\equiv 1\pmod 4$ increases $v_2(y-1)$ by $1$ (since $y+1\equiv 2\pmod 4$), so
+\[
+v_2(\ell^{2i}-1)\;=\;v_2(\ell^2-1)+v_2(i)\;=\;v_2(\ell-1)+v_2(\ell+1)+v_2(i).
+\]
+As $\ell-1$ and $\ell+1$ are consecutive even integers, one of them has $v_2=1$ and the other has $2^{v_2}\le\ell+1$, whence $2^{v_2(\ell^2-1)}\le 2(\ell+1)$; also $2^{v_2(i)}\le i$. Consequently,
+\[
+2^s\;<\;2^{s+1}\;\le\;2^{v_2(\ell^{2i}-1)}\;\le\;2(\ell+1)i\;\le\;2l_0(s)(L_{\max}+1),
+\]
+contradicting the hypothesis $2l_0(s)(L_{\max}+1)<2^s$.
+\end{itemize}
+Finally, using $T(s)=3l_0(s)2^s$, $2^s<2^n H^n W$, $3l_0(s)n2^n\le W^3$, and $H\le W$, we obtain
+\[
+T(s)\;<\;3l_0(s)\cdot 2^n H^n W\;=\;\frac{H^n}{nH^2}\cdot\bigl(3l_0(s)n2^n\bigr)\cdot W\cdot H^2\;\le\;\#T\cdot W^3\cdot W\cdot W^2\;=\;\#T\cdot W^6,
+\]
+so $\#T\ge T(s)/W^6$. For admissible data, $k\le r\le 3x^5$ and $t=5r\le 15x^5$ give $kt\le 45x^{10}$, $2^s=m^{22}\ge x^{11}$, and $l_0(s)\le 81s\le 2592\log x\le 2700\log x$, so $2l_0(s)(kt+1)\le 5400(\log x)(45x^{10}+1)<x^{11}\le 2^s$.
+\end{proof}
+
+\begin{lemma}\label{lem:pigeon}
+Let $h$ be the class number of $K$. Among $h+1$ pairs $(I_i,J_i)$ of nonzero ideals of $\mathcal O_K$ with $I_iJ_i$ principal there are $i\ne j$ with $I_iJ_j$ principal.
+\end{lemma}
+\begin{proof}
+Two of the $h+1$ classes $[I_i]$ coincide, say $[I_i]=[I_j]$; then $[I_iJ_j]=[I_jJ_j]=1$.
+\end{proof}
+
+\begin{lemma}[Primes in short windows]\label{lem:windows}
+For fixed $n\ge 0$, sufficiently large $W$ (depending on $n$), every window $[U,U+W]$ with $W\le U\le W^{n+7}$, and every integer modulus $1\le q\le W^n$, there is a prime $p\equiv1\pmod q$ with $\log p\in[U,U+W]$.
+\end{lemma}
+\noindent\emph{Reference.} Siegel--Walfisz \cite[Cor.~11.21]{MV}: for $q\le(\log X)^A$, $\pi(X;q,1)=\mathrm{li}(X)/\varphi(q)+O_A(X\exp(-c\sqrt{\log X}))$; here $\log X\ge U\ge W$ and $q\le W^n$.
+
+\begin{lemma}[The principal level]\label{lem:pairnorm}
+Let $W>0$, $b=e^L$, and $(2h+2)W\le L$. If each window $[U,U+W]$, $10L\le U\le11L$, contains $\log$ of a prime $\equiv1\pmod{q_2^2}$, there are distinct such primes $p_0,p_1\in[b^{10},b^{11}]$ with
+$p_0p_1=\alpha\bar\alpha$ for an integer $\alpha$ of $K$.
+\end{lemma}
+\begin{proof}
+Take one prime $p_i$ from each of the $h+1$ disjoint windows starting at $10L+2iW$. Each splits in $K$ (as $q_2^2\equiv0\bmod d$ and $p_i\equiv1$), $p_i=\mathfrak p_i\bar{\mathfrak p}_i$.
+Apply Lemma~\ref{lem:pigeon} to $(\mathfrak p_i,\bar{\mathfrak p}_i)$: $\mathfrak p_i\bar{\mathfrak p}_j=(\alpha)$ for some $i\ne j$, and then $\alpha\bar\alpha=p_ip_j$.
+\end{proof}
+
+\begin{lemma}[The level]\label{lem:level-norm}
+A prime $N\equiv1\pmod 4$ is $y\bar y$ for an integer $y$ of $E$. Let $m\ge2$, $L\ge7$ ($b=e^L$), $W^2\le L$, $\kappa(\tau)\in[1,b]$ for all $\tau\in\Phi$, $M\in[b^{20},b^{22}]$, and $q_1d\le b$. Under the window hypothesis on $[mL,24mL]$ there is a prime $N\equiv1\pmod{q_2^2}$ with $N=y\bar y$ ($y\in\mathcal O_E$) and
+$\log N_-\le\log N\le\log N_-+\sqrt L$, where $N_-=\bar\kappa^m(M\,\mathrm{rd}_E/2\pi)^{m-1}b^{-15/2}$.
+\end{lemma}
+\begin{proof}
+Fermat: $N=u^2+v^2=(u+vi)(u-vi)$, and $i\in E$ since $4\mid q_1$. For the second claim, $\log\bar\kappa\in[0,L]$ and $\log(M\,\mathrm{rd}_E/2\pi)\in[19L,23L]$ by the ranges of $\kappa$ and $M$ and $q_1d\le b$, so $\log N_-\in[mL,24mL]$. Hence the window $[\log N_-,\log N_-+W]\subset[\log N_-,\log N_-+\sqrt L]$ contains a suitable prime.
+\end{proof}
+
+\begin{lemma}[The ranks]\label{lem:ranks}
+For $x=e^y$, $y\ge2$: the least power $m$ of $2$ with $m\ge\sqrt x$ satisfies $m\le2\sqrt x$; the least power $r$ of $3$ with $r\ge x^5$ satisfies $r\le3x^5$; and with $m=2^{e+1}$,
+$s=22(e+1)\le32\log x$.
+\end{lemma}
+\begin{proof}
+Minimality gives $m/2<\sqrt x$ and $r/3<x^5$; and $2^{e}<\sqrt x$ gives $e+1\le\frac y{2\log2}+1$, so $22(e+1)\le32y$ for $y\ge2$.
+\end{proof}
+
+\begin{proof}[Construction]
+Given $0<\varepsilon<\frac1{100}$, choose $n$ sufficiently large in terms of $\varepsilon$ and $P=(q_0,d)$ (so that $2^s\le W^n$, $q_2^2=(q_0 d)^{2(s+6)}\le W^n$, and $24mL\le W^{n+7}$ for $W=x^{\varepsilon/6}$ and large $x$), and put $W=x^{\varepsilon/6}$, a \emph{large scale} for $y=\log x$. Take $m,r,s$ by
+Lemma~\ref{lem:ranks}, $k=r+1-m$, $t=5r$, the field $E$ at $s$; $x_1=\lfloor e^W\rfloor$; $b$ the least multiple of $q_1x_1$ above $e^{W^6}$, so that
+$\log b\in[W^6,W^6+1]=[x^\varepsilon,x^\varepsilon+1]$; $a=xb$; the $b$-places $T$ by Lemma~\ref{lem:sparse}; $p_0,p_1$ by
+Lemma~\ref{lem:pairnorm}; $N$ by Lemma~\ref{lem:level-norm}. All windows used start in $[L,24mL]\subset[W,W^{n+7}]$, so Lemma~\ref{lem:windows} applies. The
+inequalities of Definition~\ref{def:data} are then checked by comparing logarithms: e.g.\ $(\log b)^{100}\le
+(x^\varepsilon+1)^{100}\le x$, $x^{10^6}\le e^{W-1}\le x_1$ since $W=x^{\varepsilon/6}\gg\log x$, $x_1^{10^6}\le e^{10^6W}\le b$, $(\log x_1)^6\le W^6\le\log b$. Finally
+$\log x_1\ge W-1\ge x^{\varepsilon/12}$ and $m\ge\sqrt x$, which is Proposition~\ref{prop:data-exist}.
+\end{proof}

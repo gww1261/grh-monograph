@@ -1,0 +1,239 @@
+
+\section{Divisibility of jets at non-split primes}\label{sec:jets}
+
+\subsection{Conventions}
+Fix a prime $p$ and an embedding $\C\to\C_p$; $v$ is the valuation of $\C_p$ with $v(p)=1$, and
+$\mathcal O$ its valuation ring. For a power series $F$ in variables $(X_x)_{x\in\Xi}$ and a polynomial
+$Q$, the \emph{jet} of $F$ along $Q$ is $\mathrm{jet}(Q,F)=(Q(\partial)F)(0)$. For a monomial
+$X^\mathbf d$, $\partial^{\mathbf d}F(0)=\mathbf d!\cdot[X^{\mathbf d}]F$ with $\mathbf d!=\prod_x d_x!$.
+
+Let $K=\Q(\sqrt{-d})$ and let $p$ be \emph{non-split} in $K$ ($\chi_K(p)\ne1$). Let $\pi_p$ be a prime of
+$K$ above $p$, $v(\pi_p)$ its valuation ($1$ if $p$ is inert, $\frac12$ if $p=d$), $q_p$ the norm of
+$\pi_p$, and
+\[
+\rho_p=\frac{v(\pi_p)}{q_p-1},\qquad\gamma_p=\frac1{p-1}-\rho_p.
+\] For inert $p$: $q_p=p^2$, $\rho_p=\frac1{p^2-1}$ and
+$\gamma_p=\frac1{p-1}-\frac1{p^2-1}=\frac p{p^2-1}=\sum_{e\ \mathrm{odd}}p^{-e}$. The set $I_p^\circ$ is the set of odd $e\ge1$ if $p$ is inert and all $e\ge0$ if $p=d$, and we set $I_p=\{e\in I_p^\circ:e\ge1\}$ (odd $e\ge1$ if $p$ is inert, all $e\ge1$ if $p=d$, and $\emptyset$ if $p$ splits in $K$).
+
+\subsection{Legendre's bound}
+\begin{lemma}\label{lem:legendre}
+For a multi-index $\mathbf d$ on a finite set $\sigma$ of total degree $l$,
+$v(\mathbf d!)\ge\frac{l}{p-1}-\#\sigma\,(1+\lfloor\log_p\max(l,1)\rfloor)$.
+\end{lemma}
+\begin{proof}
+By Legendre, $v(n!)=\frac{n-s_p(n)}{p-1}$ with $s_p(n)$ the digit sum of $n$ in base $p$, and
+$s_p(n)\le(p-1)(1+\lfloor\log_p\max(n,1)\rfloor)$. Hence $v(d_x!)\ge\frac{d_x}{p-1}-(1+\lfloor\log_p\max(l,1)\rfloor)$ for
+each $x$ (using $d_x\le l$); sum over $x\in\sigma$.
+\end{proof}
+
+\begin{lemma}\label{lem:jet-homog}
+Let $G$ be a power series over $\C_p$ whose coefficients of total degree $l$ are integral, and $Q$
+a homogeneous polynomial of degree $l$ with integral coefficients. Then
+$v(\mathrm{jet}(Q,G))\ge\frac l{p-1}-\#\sigma(1+\lfloor\log_p\max(l,1)\rfloor)$.
+\end{lemma}
+\begin{proof}
+$\mathrm{jet}(Q,G)=\sum_{|\mathbf d|=l}[X^\mathbf d]Q\cdot\mathbf d!\cdot[X^\mathbf d]G$, a sum of integral
+multiples of $\mathbf d!$ with $|\mathbf d|=l$; apply Lemma~\ref{lem:legendre} and the ultrametric
+inequality.
+\end{proof}
+
+\subsection{Diagrams, minors and the normal form}
+Let $\Phi$ be the set of infinite places of $E$, $n,n'$ finite sets of columns and rows, and
+consider matrices $z_\tau=(z_{\tau,b,a})_{b\in n',a\in n}$, $\tau\in\Phi$. A \emph{diagram} assigns to each
+$\tau$ and height $h$ a number $\kappa_\tau(h)$ of columns of height $h$; a \emph{filling} $i'$ puts a row
+$b\in n'$ into every box. For integral matrices $y_\tau$ of size $n\times\N$, the product $z_\tau y_\tau$ is an $n'\times\N$ matrix (with $\#n'$ rows and columns indexed by $\N$). Set $N=\#n'$. For each height $h<N$, selecting $h$ rows from $n'$ and the first $h$ columns $\{0,\dots,h-1\}\subset\N$ yields a well-defined $h\times h$ minor of $z_\tau y_\tau$ (which is homogeneous of degree $h$ in the entries of $z_\tau$, and vanishes identically whenever $h>\#n$, since $\operatorname{rk}(z_\tau y_\tau)\le\min(\#n',\#n)$; in all applications below, $\#n\le\#n'$ and $\kappa$ has no column of height strictly between $\#n$ and $\#n'$, so every column of height $h<N$ satisfies $h\le\#n$). The \emph{product of minors} $P_y=\Pi_{\mathrm{min}}(i',y)$ is the product over $\tau\in\Phi$ and over all diagram columns of height $h<N$ of these $h\times h$ minors; it is therefore a homogeneous polynomial in $z$ of exact degree $B=\sum_\tau\sum_{h<N}h\,\kappa_\tau(h)$ (the total number of boxes in columns of height $<N$).
+
+For $e\ge0$ the \emph{partner} of $\tau$ is $\tau'=-p^e\tau$, and the \emph{coupling} is
+$\Gamma_e=\sum_{\tau,b,a}z_{\tau,b,a}^{p^e}\,z_{-p^e\tau,b,a}$.
+
+\begin{definition}\label{def:normalform}
+$F$ has the \emph{normal form} at $p$ (for $\varpi\in\C_p$ with $v(\varpi)=\rho_p$) if
+\[
+F(\varpi z)=U(z)\cdot\exp\Bigl(\frac{\varpi^{p+1}}p\sum_{e\in I_p^\circ}\sum_{j\ge0}l_{e,j}\,\Gamma_e^{p^j}\Bigr)
+\]
+with $U$ an integral power series and integral coefficients $l_{e,j}$.
+\end{definition}
+
+The theta series of standard data of level one at a non-split prime have the normal form; this is where the
+formal group of height two of the CM elliptic curve at an inert prime enters, and is developed in full in Section~\ref{sec:normalform}.
+
+\begin{definition}\label{def:predicted}
+For a place $\tau$ let $a_\tau$ be the number of columns of height one (with $1<N$, so $a_\tau=0$ if $N\le1$), $a'_\tau$ the number of other
+columns of height $<N$, and $l_\tau$ the number of boxes in the latter. The \emph{predicted
+divisibility} is
+\[
+\mathrm{pd}(\kappa)=v(\pi_p)\sum_{e\in I_p^\circ,\,e\ge1}\ \sum_{\tau\in\Phi}\Bigl(\pos{\frac{a_\tau}{p^e}-a_{\tau'}-a'_{\tau'}}+\pos{\frac{l_\tau}{p^e}-l_{\tau'}}-\frac{a'_\tau}{p^e}\Bigr),\qquad\tau'=-p^e\tau,
+\]
+minus, if $p=d$, half of $\sum_\tau\bigl(\min(a_\tau,a_{\tau'}+a'_{\tau'})+a'_\tau+\min(l_\tau,l_{\tau'})\bigr)$ with $\tau'=-\tau$.
+We also set the unmarked deduction $\mathrm{ded}_e(\tau)=\min(\frac{a_\tau}{p^e},a_{\tau'}+a'_{\tau'})+\frac{a'_\tau}{p^e}+\min(\frac{l_\tau}{p^e},l_{\tau'})$.
+\end{definition}
+
+\begin{lemma}\label{lem:pd-identity}
+$\mathrm{pd}(\kappa)=\gamma_pB-v(\pi_p)\sum_{e\in I_p^\circ}\sum_\tau\mathrm{ded}_e(\tau)$ (unmarked deduction terms).
+\end{lemma}
+\begin{proof}
+$B=\sum_\tau(a_\tau+l_\tau)$, and $\gamma_p=v(\pi_p)\sum_{e\in I_p^\circ,e\ge1}p^{-e}$ (inert: $\sum_{e\ \rm odd}p^{-e}=\frac p{p^2-1}$;
+$p=d$: $\frac12\cdot\frac1{d-1}=\frac1{d-1}-\rho_d$). For $e\ge1$ use $\frac x{p^e}-\min(\frac x{p^e},y)=\pos{\frac x{p^e}-y}$ for the first and third
+terms of $\mathrm{ded}_e$, with $x=a_\tau,y=a_{\tau'}+a'_{\tau'}$ and $x=l_\tau,y=l_{\tau'}$; the middle term gives $-a'_\tau/p^e$. For $p=d$ the
+term $e=0$ gives $\frac12\sum_\tau(\min(a_\tau,a_{\tau'}+a'_{\tau'})+a'_\tau+\min(l_\tau,l_{\tau'}))$.
+\end{proof}
+
+The predicted divisibility is $\gamma_p$ per box, less what the couplings between partner places
+can absorb. When few boxes sit at the partners of a place, the deduction is small and each box earns
+nearly $\gamma_p=\sum_{e\ \rm odd}p^{-e}$: this is the local factor $2\log p\sum_{e\ \rm odd}(\dots)$ of
+$\Lambda_K$ at an inert prime.
+
+\begin{theorem}[The count]\label{thm:count}
+Let $p$ be non-split, $v(\varpi)=\rho_p$, and let $F$ have the normal form. Then for every filling $i'$
+and all integral $y$,
+\[
+v\bigl(\mathrm{jet}(P_y,F)\bigr)\ \ge\ \mathrm{pd}(\kappa)-\#\Phi\cdot N^3\bigl(1+\log_p\max(B,1)\bigr).
+\]
+More generally, if a set of places is
+\emph{marked} and rows carry charges $p^{w_{\tau,h,b}}$ covering the exempt pairs, then
+\[v(\mathrm{jet})+\sum_{\text{boxes}}w\ \ge\ \gamma_pB-v(\pi_p)\sum_{\substack{e\in I_p^\circ\\ e\le\log_p\max(B,1)}}\sum_\tau\mathrm{ded}^{\rm marked}_e(\tau)-\#\Phi N^3\bigl(1+\lfloor\log_p\max(B,1)\rfloor\bigr).\]
+\end{theorem}
+
+The proof occupies the rest of this section. We prove the version with marked places and charges;
+the count is the case of no marked places and $w=0$, combined with Lemma~\ref{lem:pd-identity}.
+
+\subsection{Elimination}
+\begin{lemma}\label{lem:elim}
+Let $A_1,\dots,A_r\in\mathcal O^h$ be coefficient vectors of linear forms $\ell_i(u)=A_i\cdot u$ and
+$\alpha_1,\dots,\alpha_r\in\mathcal O\setminus\{0\}$. There is $g\in M_h(\mathcal O)$ with $\det g\mid\prod_i\alpha_i$ and
+$\alpha_i\mid\ell_i(g_k)$ for every row $g_k$ of $g$ and every $i$.
+\end{lemma}
+\begin{proof}
+One form ($r=1$, $\ell=\ell_1$, $\alpha=\alpha_1$): let $a_k=\ell(e_k)$ be its values on the standard rows.
+If all $a_k$ are divisible by $\alpha$, take $g=I$. Otherwise pick $k_0$ with $v(a_{k_0})$ minimal; then
+$v(a_{k_0})<v(\alpha)$. Let $g$ have rows $e_k-(a_k/a_{k_0})e_{k_0}$ for $k\ne k_0$ (integral, value $0$) and
+$\alpha e_{k_0}$ (value $\alpha a_{k_0}$). Then $\det g=\alpha$. In general, apply this to $\ell_1$, then to the
+form $u\mapsto\ell_2(ug^{(1)})$ to get $g^{(2)}$, and so on, and take $g=g^{(r)}\cdots g^{(1)}$. Rows of $g$
+are integral combinations of rows of $g^{(i)}\cdots g^{(1)}$, so the earlier divisibilities persist, and
+$\det g=\prod\det g^{(i)}$ divides $\prod\alpha_i$.
+\end{proof}
+
+\begin{lemma}\label{lem:root}
+Let $\pi\mid p$ in $\mathcal O$ and let $\pi^{1/p^e}$ and $y_a^{1/p^e}$ be $p^e$-th roots. If
+$\pi^{1/p^e}\mid\sum_ay_a^{1/p^e}\beta_a$, then $\pi\mid\sum_a\beta_a^{p^e}y_a$.
+\end{lemma}
+\begin{proof}
+Modulo $p$, $p^e$-th powers are additive, so $\bigl(\sum_ay_a^{1/p^e}\beta_a\bigr)^{p^e}\equiv\sum_ay_a\beta_a^{p^e}\pmod p$.
+The left side is divisible by $\pi$, and so is $p$.
+\end{proof}
+
+\subsection{Choosing congruences}
+Fix $e$, a place $\sigma$ (the \emph{source}) and its partner $\sigma'=-p^e\sigma$. Let $t_\sigma=\kappa_\sigma(1)$ if $1<N$ and
+$\sigma$ is not marked, and $0$ otherwise; $r_\sigma=\sum_{h\ne1,h<N}\kappa_\sigma(h)$; $B_\sigma=\sum_{h\ne1,h<N}h\,\kappa_\sigma(h)$. A pair of
+heights ($h$ at $\sigma$, $h'$ at $\sigma'$) is \emph{exempt} if $h=1$ and either $\sigma$ is marked, or $h'=1$ and $\sigma'$ is marked. The \emph{deduction term} is
+\[
+\mathrm{ded}_e(\sigma)=\min\Bigl(\frac{t_\sigma}{p^e},\,r_{\sigma'}+t_{\sigma'}\Bigr)+\frac{r_\sigma}{p^e}+\min\Bigl(\frac{B_\sigma}{p^e},\,B_{\sigma'}\Bigr).
+\]
+A \emph{choice of congruences} decides, for each height, whether to impose on
+the rows of that height at the source (resp.\ partner): (i) \emph{entry congruences}, i.e.\ all $h$
+coordinate forms $u\mapsto u_{k}$, $k<h$; (ii) a \emph{pairing congruence}, which pairs the new direction $\sum_{k'}u_{k'}y_{\cdot,k'}$ with direction $0$ of the
+other side: at the source the form $u\mapsto\sum_a\bigl(\sum_{k'}u_{k'}y_{\sigma,a,k'}\bigr)(y_{\sigma',a,0})^{1/p^e}$, at the partner
+the form $u\mapsto\sum_a y_{\sigma,a,0}^{p^e}\sum_{k'}u_{k'}y_{\sigma',a,k'}$. Source congruences are taken modulo $\pi^{1/p^e}$, partner congruences modulo $\pi$.
+The \emph{cost} of a choice is $\sum_{h<N}\bigl(\#\text{source forms at }h\cdot\kappa_\sigma(h)/p^e+\#\text{partner forms at }h\cdot\kappa_{\sigma'}(h)\bigr)$.
+
+\begin{lemma}\label{lem:choice}
+There is a choice of cost exactly $\mathrm{ded}_e(\sigma)$ that \emph{covers} every non-exempt pair $(h,h')$,
+i.e.\ (a) partner pairing at $h'$ and $h=1$, or (b) partner entries at $h'$, or (c) source pairing at
+$h$ and $h'=1$, or (d) source entries at $h$.
+\end{lemma}
+\begin{proof}
+\emph{Pairs with $h=1$.} If $\sigma$ is marked they are exempt; impose nothing. Otherwise, if
+$t_\sigma/p^e\le r_{\sigma'}+t_{\sigma'}$, impose source entries at height $1$ (cost $t_\sigma/p^e$), covering by (d);
+else impose the partner pairing at every height $h'$, except $h'=1$ when $\sigma'$ is marked (those pairs are
+exempt), at cost $r_{\sigma'}+t_{\sigma'}$, covering by (a).
+\emph{Pairs with $h\ne1$, $h'=1$.} Impose the source pairing at every $h\ne1$ (cost $r_\sigma/p^e$), covering by (c).
+\emph{Pairs with $h\ne1$, $h'\ne1$.} If $B_\sigma/p^e\le B_{\sigma'}$ impose source entries at all $h\ne1$ (cost
+$B_\sigma/p^e$, (d)); else partner entries at all $h'\ne1$ (cost $B_{\sigma'}$, (b)).
+The three parts concern disjoint sets of (height, kind) and their costs add to $\mathrm{ded}_e(\sigma)$.
+\end{proof}
+
+\begin{proposition}[Changing the directions]\label{prop:newdir}
+Let $\pi\mid p$, let $S$ be a finite set of exponents, and let $y_\tau=(y_{\tau,a,k})$ be integral
+directions. There are $g_{\tau,h}\in M_h(\mathcal O)$ such that the new directions
+$\beta_{\tau,h,k}=\sum_{k'}(g_{\tau,h})_{kk'}\,y_{\tau,\cdot,k'}$ satisfy: for $e\in S$, $\pi$ divides
+$\langle\beta_{\tau,h,k},\beta_{\tau',h',k'}\rangle_e:=\sum_a\beta_{\tau,h,k,a}^{p^e}\beta_{\tau',h',k',a}$ for every non-exempt pair of heights
+($\tau'=-p^e\tau$); and
+\[
+\sum_\tau\sum_{h<N}\kappa_\tau(h)\,v(\det g_{\tau,h})\le v(\pi)\sum_{e\in S}\sum_\tau\mathrm{ded}_e(\tau).
+\]
+\end{proposition}
+\begin{proof}
+For each $e\in S$ and $\sigma$ take the choice of Lemma~\ref{lem:choice}. The rows of height $h$ at a place $\tau$
+receive all congruences imposed on them, as source (for the pairs $(e,\tau)$) or as partner (for the
+pairs $(e,\sigma)$ with $-p^e\sigma=\tau$). Apply Lemma~\ref{lem:elim} to all of them at once to obtain $g_{\tau,h}$ with
+$v(\det g_{\tau,h})\le\sum v(\text{moduli})$. Each source form costs $v(\pi)/p^e$ and each partner form $v(\pi)$,
+so the weighted sum is $v(\pi)\sum_{e,\sigma}\mathrm{cost}=v(\pi)\sum_{e,\sigma}\mathrm{ded}_e(\sigma)$.
+
+Divisibility, for a covered pair: (d) source entries $\equiv0\bmod\pi^{1/p^e}$ give $\beta\equiv0\bmod\pi^{1/p^e}$ and
+$\beta^{p^e}\equiv0\bmod\pi$. (b) Partner entries give $\beta'\equiv0\bmod\pi$. (c) $h'=1$: then $\beta'=c\,y'_{\cdot,0}$ with
+$c\in\mathcal O$; the source pairing congruence says $\pi^{1/p^e}\mid\sum_a(y'_{a,0})^{1/p^e}\beta_a$ (choosing the
+roots in the coefficients of the form), and Lemma~\ref{lem:root} gives $\pi\mid\langle\beta,y'_{\cdot,0}\rangle_e$, hence
+$\pi\mid\langle\beta,\beta'\rangle_e$ by linearity in $\beta'$. (a) $h=1$: $\beta=c\,y_{\cdot,0}$, so $\langle\beta,\beta'\rangle_e=c^{p^e}\sum_a y_{a,0}^{p^e}\beta'_a$,
+a linear form in $\beta'$ that the partner pairing congruence makes divisible by $\pi$.
+\end{proof}
+
+\subsection{Couplings after the change of variables}
+\begin{lemma}\label{lem:coupling-dvd}
+Let $w_{\tau,h,b}\in\Z_{\ge0}$ be charge exponents such that for every $e\in S$, $\tau\in\Phi$ ($\tau'=-p^e\tau$), $b\in n'$, and every exempt pair $(1,h')$ at $(\tau,\tau')$, at least one of $w_{\tau,1,b}$ and $w_{\tau',h',b}$ is positive. Substitute
+\[
+z_{\tau,b,a}=\sum_{h<N}\sum_{k<h}p^{w_{\tau,h,b}}\,\beta_{\tau,h,k,a}\,s_{\tau,h,k,b}
+\]
+with $\beta$ as in Proposition~\ref{prop:newdir}. Then $\pi$ divides $\Gamma_e(z(s))$ for every $e\in S$.
+\end{lemma}
+\begin{proof}
+Modulo $p$, $\bigl(\sum_oc_os_o\bigr)^{p^e}\equiv\sum_oc_o^{p^e}s_o^{p^e}$, so
+$\Gamma_e(z(s))\equiv\sum_{o,o'}\bigl(\sum_{\tau,b,a}c^{p^e}_{(\tau,b,a),o}\,c_{(\tau',b,a),o'}\bigr)s_o^{p^e}s_{o'}\pmod p$.
+Only $o=(\tau,h,k,b)$, $o'=(\tau',h',k',b)$ contribute, with coefficient
+$p^{p^ew_{\tau,h,b}+w_{\tau',h',b}}\langle\beta_{\tau,h,k},\beta_{\tau',h',k'}\rangle_e$. For non-exempt pairs $\pi$ divides the pairing;
+for exempt pairs one charge is positive, so $p$ divides the coefficient. As $\pi\mid p$, $\pi\mid\Gamma_e(z(s))$.
+\end{proof}
+
+\begin{lemma}\label{lem:nf-integral}
+Let $F$ have the normal form, let $Z$ be an integral power series vector without constant term, and
+let $\pi\in\mathcal O$ with $v(\pi)+v(\varpi^{p+1}/p)\ge\frac1{p-1}$ divide $\Gamma_e(Z)$ for every $e\in I_p^\circ$ with $e\le\log_p\max(B,1)$. Then the
+coefficients of $F(\varpi Z)$ of degree $\le B$ are integral.
+\end{lemma}
+\begin{proof}
+$F(\varpi Z)=U(Z)\exp(c_\varpi\Xi(Z))$ with $U$ integral, $c_\varpi=\varpi^{p+1}/p$, and $\Xi=\sum_{e,j}l_{e,j}\Gamma_e^{p^j}$. A term with $p^e+1>B$ has
+degree $>B$ in $Z$ (no constant term) and does not affect degrees $\le B$. The others are divisible
+by $\pi$, so in degrees $\le B$, $\Xi(Z)=\pi Y$ with $Y$ integral. Then
+$\exp(c_\varpi\pi Y)=1+\sum_{k\ge1}(c_\varpi\pi)^kY^k/k!$ and for $k\ge1$, $v((c_\varpi\pi)^k/k!)\ge\frac k{p-1}-v(k!)\ge\frac{k}{p-1}-\frac{k-1}{p-1}>0$.
+\end{proof}
+
+For a non-split $p$ and $\pi=\pi_p$, $v(\varpi^{p+1}/p)+v(\pi_p)=(p+1)\rho_p-1+v(\pi_p)=\frac1{p-1}$ in both cases
+(inert: $\frac{p+1}{p^2-1}=\frac1{p-1}$; $p=d$: $\rho_d=\frac1{2(d-1)}$, $v(\pi_d)=\frac12$), so Lemma~\ref{lem:nf-integral} applies.
+
+\subsection{The chain rule}
+\begin{lemma}\label{lem:chainrule}
+Let $P_*=\prod_{\tau}\prod_{h<N}\prod_{j<\kappa_\tau(h)}\det(s_{\tau,h,k,b})_{k<h,\ b\in\text{column }j}$, homogeneous of
+degree $B$ with integral coefficients. With the substitution of Lemma~\ref{lem:coupling-dvd},
+\[
+\mathrm{jet}\bigl(P_*,F(\varpi z(s))\bigr)=\varpi^B\,p^{\sum_{\rm boxes}w}\prod_{\tau,h}\det(g_{\tau,h})^{\kappa_\tau(h)}\cdot\mathrm{jet}(P_y,F).
+\]
+\end{lemma}
+\begin{proof}
+$\partial/\partial s_{\tau,h,k,b}=\varpi p^{w_{\tau,h,b}}\sum_a\beta_{\tau,h,k,a}\partial/\partial z_{\tau,b,a}$. The column determinant in the
+$s$-variables becomes, after this substitution, $\varpi^hp^{\sum_bw}$ times the $h\times h$ minor of $z_\tau\beta_{\tau,h}^{T}$ on
+the rows of the column, and $\beta_{\tau,h}=g_{\tau,h}y_\tau$ gives the factor $\det g_{\tau,h}$ times the minor of $z_\tau y_\tau$ on the
+first $h$ columns. Taking the product over columns gives the claim.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:count}}
+\begin{proof}
+Let $S=\{e\in I_p^\circ:e\le\log_p\max(B,1)\}$, $\pi=\pi_p$, choose $g$ by Proposition~\ref{prop:newdir}, and let
+$G(s)=F(\varpi z(s))$. By Lemmas~\ref{lem:coupling-dvd} and~\ref{lem:nf-integral}, $G$ is integral in degree $B$. By
+Lemma~\ref{lem:jet-homog} with at most $\#\Phi N^3$ variables $s$,
+$v(\mathrm{jet}(P_*,G))\ge\frac B{p-1}-\#\Phi N^3(1+\lfloor\log_p\max(B,1)\rfloor)$. By Lemma~\ref{lem:chainrule},
+\begin{align*}
+v(\mathrm{jet}(P_y,F))+\sum_{\rm boxes}w&=v(\mathrm{jet}(P_*,G))-B\rho_p-\sum\kappa_\tau(h)v(\det g_{\tau,h})\\
+&\ge\gamma_pB-v(\pi_p)\sum_{e\in S}\sum_\tau\mathrm{ded}_e(\tau)-\#\Phi N^3(1+\lfloor\log_p\max(B,1)\rfloor).
+\end{align*}
+Without marks and with $w=0$, the deduction over $S$ is at most the full (convergent, nonnegative)
+sum over $I_p^\circ$, and Lemma~\ref{lem:pd-identity} identifies $\gamma_pB$ minus it with $\mathrm{pd}(\kappa)$.
+\end{proof}
+

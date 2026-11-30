@@ -1,0 +1,61 @@
+\subsection{From pairing sides to cup-product orthogonality bounds}\label{liftp:subsec-orthogonality}
+
+We now pass from pairing sides over a Kummer chart to Galois lattices $L$ in a potentially crystalline class $\mathcal{Q} = \mathcal{C}(F, K, U)$ (defined by admissibility along a filter $F$, jump sets $U(\gamma)$ at each embedding $\gamma\colon \mathcal{O} \hookrightarrow \C_p$, and inertial annihilating polynomials $K(s)$). Recall that for a $\Gamma$-lattice $L$, the submodule $Z_f^{\perp}(\mathcal{Q}, L) \subset Z_f(L)$ consists of all crystalline cocycles $x \in Z_f(L)$ whose cup product with every $a \in Z_f(Y)$ ($Y \in \mathcal{Q}$) under every pairing $P\colon Y \times L \to (\Z/p^m\Z)(1)$ is a continuous coboundary; we write $\delta_{\mathrm{dual}}(\mathcal{Q}, L) = \mathrm{len}_{\mathcal{O}}(Z_f(L)/Z_f^{\perp}(\mathcal{Q}, L))$, and write $\mathrm{HasCupExponent}(\mathcal{Q}, L, e)$ to mean that $p^e Z_f(L) \subset Z_f^{\perp}(\mathcal{Q}, L)$.
+
+For a Kummer chart $k$ with $\Gamma' \in F$ and a root of unity $\zeta \in \mathcal{O}$ of order $p^f - 1$, assign each embedding $\gamma\colon \mathcal{O} \hookrightarrow \C_p$ to the unique letter $i \in \mathcal{L}$ with $\gamma(\zeta) = \theta([i])$, and define the letter jump set
+\[
+U_{\mathrm{let}}(U, i) \;=\; \{0\} \cup \bigcup_{\gamma(\zeta) = \theta([i])} U(\gamma).
+\]
+For any lattice $L \in \mathcal{C}(F, \bot, U)$, the \emph{universal pairing side} $S_{\mathrm{univ}}(L)$ has kernel lattice $L$, parameter lattice $C = Z_f(L)$, tautological cocycle map $\mathrm{id}_{Z_f(L)}$, and jump sets $U_{\mathrm{let}}(U, i)$.
+
+\begin{definition}[Tame inertial type]\label{liftp:def-tametype}
+A predicate $K$ on $\mathcal{O}[X]$ is a \emph{tame type} of parameters $(p, r, N)$ if $K$ holds for $X^{e'} - 1$, where $e' = \operatorname{lcm}_{1 \le j \le r}(p^j - 1)$, and for the image in $\mathcal{O}[X]$ of some monic polynomial $q \in \Z_p[X]$ of degree $\le N$.
+\end{definition}
+
+\begin{theorem}[Cup-orthogonality bounds: generic primes, sparse thick letters, arbitrary patterns, and tame types]\label{liftp:thm-cup-bounds}
+Let $\Gamma \hookrightarrow G_p$ be an open embedding, $\mathcal{O}$ the ring of integers of a finite Galois extension of $\Q_p$, and $L$ a $\Gamma$-lattice over $\mathcal{O}$.
+\begin{enumerate}
+\item[(a)] (\emph{Generic primes and few low jumps}) Let $k$ be an unramified Kummer chart for $\Gamma$ with $p \ge 5$ and $\eta \ge 1$, and suppose $L \in \mathcal{C}(\top, \bot, U')$ and $\mathcal{Q} = \mathcal{C}(\top, \bot, U)$, where at each letter $i \in \mathcal{L}$ the jump sets $U_{\mathrm{let}}(U, i)$ and $U_{\mathrm{let}}(U', i)$ fit the opposite windows $(\eta, -\varepsilon_i, b_i, W)$ and $(\eta, \varepsilon_i, b_i, W)$ with
+\[
+b_i + W + \eta \;\le\; (p - 3)a, \qquad 6(a + \eta + W) \;<\; b_i, \qquad \mathcal{N}_{\mathrm{gap}}(p, 6(a + \eta + W), b_i).
+\]
+If either $U_{\mathrm{let}}(U, i), U_{\mathrm{let}}(U', i)$ avoid $[-a, 0)$ for all $i$, or $U_{\mathrm{let}}(U', i) \subset [-\eta, 0]$ for all $i$, then $\delta_{\mathrm{dual}}(\mathcal{Q}, L) = 0$. In general, if $L$ has at most $\mu$ jumps in $[-\eta, \eta]$ at each embedding $\gamma\colon \mathcal{O} \hookrightarrow \C_p$, then
+\[
+\delta_{\mathrm{dual}}(\mathcal{Q}, L) \;\le\; 11 f \bigl(\mu(a + 1) + \mathrm{rank}_{\mathcal{O}}(L)\cdot (W + 1)\bigr)\,\mathrm{len}_{\mathcal{O}}(\mathcal{O}/p\mathcal{O}).
+\]
+\item[(b)] (\emph{Any pattern of $b$-letters}) Let $k$ be unramified with $p \ge 7$, $\eta \ge 1$, and $V + 4\eta \le M \le K$. Suppose $U_{\mathrm{let}}(U, i)$ and $U_{\mathrm{let}}(U', i)$ fit opposite windows of width $V$ starting at $b$ at $b$-letters and at $G$ ($0 < G \le b$) at other letters, with $b < K p^2$ and $2G < K p$. Then
+\[
+\mathrm{HasCupExponent}\Bigl(\mathcal{C}(\top, \bot, U),\, L,\; 10^4\bigl(K + \lfloor \log_p(2(b + M))\rfloor\bigr)\Bigr).
+\]
+\item[(c)] (\emph{Sparse $b$-letters}) Let $k$ be any Kummer chart with ramification index $e$ and different bound $d$, $\eta \ge 1$, and suppose $U_{\mathrm{let}}(U, i)$ and $U_{\mathrm{let}}(U', i)$ fit opposite windows of width $V$ and signs $\mp \varepsilon_i$ ($\varepsilon_i \in \{\pm 1\}$) starting at $b$ at $b$-letters and at $G$ ($G + V \le \eta$) at other letters. Assume that along every orbit of $i \mapsto i^p$ no three $b$-letters occur with both consecutive gaps in $[1, J]$ ($J \ge 1$), that either ($k$ is unramified, $p \ge 7$, and $10 p^J \eta \le b$) or ($\varepsilon_i$ is constant across all letters $i \in \mathcal{L}$), and that $8e \le p^{J+1}$. Setting $\delta = \lceil 2 J d (2\eta) + (2J + 4)(2\eta)/(p - 1) + 8e(b + V + \eta)/p^{J+1}\rceil$ and $M_{\mathrm{cut}} = 20(J + 1 + d)\eta + \lfloor \log_p(2(b + 5\eta))\rfloor$ (matching the bound $X$ of Theorem~\ref{liftc:thm-sparse-and-any-pattern}(a)), we obtain
+\[
+\mathrm{HasCupExponent}\bigl(\mathcal{C}(\top, \bot, U),\, L,\; 10^3(\delta + (J + 1) M_{\mathrm{cut}})\bigr).
+\]
+\item[(d)] (\emph{Tame inertial types}) Assume $\Gamma \twoheadrightarrow G_p$ is surjective, $L \in \mathcal{C}(F, s \mapsto K(s^{-1}), U')$, and for every inertial element $s \in \Gamma$, $K(s)$ is a tame type of parameters $(p, r, N)$. Suppose $U(\gamma)$ and $U'(\gamma)$ fit opposite windows $(\eta, -\varepsilon, b, W)$ and $(\eta, \varepsilon, b, W)$ for all $\gamma$, and
+\[
+b + 6(W + \eta) + r^2 (N + 1)^2 + 2 \;<\; p.
+\]
+Then
+\[
+\mathrm{HasCupExponent}\Bigl(\mathcal{C}(F, K, U),\, L,\; 3 r^2 (N + 1)^2 + 150(\eta + W + 1)\Bigr).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+To pass from universal sides to $Z_f^{\perp}(\mathcal{Q}, L)$, note that if $(c, x)$ satisfies the scaled cup-coboundary condition with exponent $e$ for $P$ for every $Y \in \mathcal{Q}$, every pairing $P$ between $S_{\mathrm{univ}}(Y)$ and $S_{\mathrm{univ}}(L)$, and every $c \in Z_f(Y)$, then directly by definition $p^e x \in Z_f^{\perp}(\mathcal{Q}, L)$. Moreover, for opposite windows $(\eta, -\varepsilon, b, W)$ and $(\eta, \varepsilon, b, W)$ with $\eta \le b$, at most one of $v \in V, v' \in V'$ lies below $-\eta$, so
+\begin{equation}\label{liftp:eq-opp-win}
+-(v + v') - 1 \;\le\; b + W + \eta, \qquad -(v + v') \;\le\; b + W + 2\eta,
+\end{equation}
+which bounds every jump of the Tate dual side $S^\vee_P$ by $b + W + \eta$.
+
+\emph{Proof of (a).} Since $b_i + W + \eta \le (p - 3)a$, every jump of $S_{\mathrm{univ}}(Y)$, $S_{\mathrm{univ}}(L)$, and $S^\vee_P$ is at most $(p - 3)a$ by \eqref{liftp:eq-opp-win}. Proposition~\ref{liftp:prop-cokernel-killers}(c) with $(s, t) = (0, a)$ shows that $E^a$ kills all three cokernels ($\kappa = 0$). Since $k$ is unramified ($d = 0$), Proposition~\ref{liftp:prop-gap-nonpos} gives $H = 0$ whenever $U, U'$ avoid $[-a, 0)$ or $U' \subset [-\eta, 0]$, proving $\delta_{\mathrm{dual}}(\mathcal{Q}, L) = 0$. In the general case with at most $\mu$ jumps in $[-\eta, \eta]$ per embedding, summing over all embeddings $\gamma$ over letter $i$ (whose counts over all $i \in \mathcal{L}$ sum to $\le [\mathcal{O}:\Z_p] = f_{\mathcal{O}} \cdot \mathrm{len}_{\mathcal{O}}(\mathcal{O}/p\mathcal{O})$) and applying the Hodge-basis submodule bound of Section~\ref{sec:lifting} (Few Low Jumps) constructs a submodule $V \subset Z_f(L)$ of colength at most $11 f(\mu(a + 1) + \mathrm{rank}_{\mathcal{O}}(L)(W + 1))\,\mathrm{len}_{\mathcal{O}}(\mathcal{O}/p\mathcal{O})$ whose elements lift to deep points and hence cup to $0$ against all $Y \in \mathcal{Q}$ by the Frobenius walk (Proposition~\ref{liftp:prop-walk}).
+
+\emph{Proof of (b) and (c).} In both cases, we apply the cut-window scheme of Section~\ref{sec:lifting} (Cut Exponent Bounds) to the universal sides $S_{\mathrm{univ}}(Y)$ and $S_{\mathrm{univ}}(L)$ and their Tate dual side $S^\vee_P$, using \eqref{liftp:eq-opp-win} to bound the jumps of $S^\vee_P$ by $b + V + \eta$ at $b$-letters and $2\eta$ (in (c)) or $G + V + \eta$ (in (b)) at non-$b$-letters. In (b), taking $J = 1$ with shift $s(i) = \max(0, \lfloor b/p \rfloor - 7K)$ when $i^p$ is a $b$-letter and $s(i) = 0$ otherwise, and cutting at the letters satisfying $s(i) < \beta(i)$ (Theorem~\ref{liftc:thm-sparse-and-any-pattern}(b)), feeds into Proposition~\ref{liftp:prop-walk} with long-gap stops of length~$2$ from Section~\ref{sec:lifting} to yield exponent $10^4(K + \lfloor\log_p(2(b+M))\rfloor)$. In (c), cutting at letters followed by $J$ non-$b$-letters ensures that every letter lies within $2J + 1$ steps of a killing cut (since no three $b$-letters have both gaps $\le J$); Proposition~\ref{liftp:prop-cokernel-killers}(d) bounds the cokernel killer at each cut by $p^\delta$, and Proposition~\ref{liftp:prop-walk} yields exponent $10^3(\delta + (J + 1)M_{\mathrm{cut}})$.
+
+\emph{Proof of (d).} Because $\Gamma \twoheadrightarrow G_p$ is surjective and $r < p$, there exists a tame Kummer chart $k_{\mathrm{tame}}$ for $\Gamma$ of ramification index $e' = \operatorname{lcm}_{1 \le j \le r}(p^j - 1) \le p^{r^2}$ and different bound $d \le 1$ (since $p \nmid e'$). Every $Y \in \mathcal{C}(F, K, U)$ is killed on inertia by $X^{e'} - 1$, so its periods are fixed by the subgroup $\Gamma_{\mathrm{tame}}$ of $k_{\mathrm{tame}}$; thus $Y$ and $L$ are crystalline over $\Gamma_{\mathrm{tame}}$. By the tame-chart cokernel bound of Section~\ref{sec:lifting} (lowering $z^\nu$ one step at a time using the monic polynomial $q \in \Z_p[X]$ of degree $\le N$), the power $p^{\kappa}$ with $\kappa = r^2(N + 1)^2$ kills the cokernels of $S_{\mathrm{univ}}(Y)$, $S_{\mathrm{univ}}(L)$, and $S^\vee_P$ at every letter (with $a = 0$, so there is no jump in $[-0, 0) = \emptyset$). Because $b + 6(W + \eta) + r^2(N + 1)^2 + 2 < p$, we have $\mathcal{N}_{\mathrm{gap}}(p, 6(\eta + W), b)$ automatically (every nonzero integer in the windows has absolute value $< p$). Applying Proposition~\ref{liftp:prop-gap-nonpos}(A) with $a = 0$, $d \le 1$, and $\kappa = r^2(N + 1)^2$ yields the cup exponent
+\[
+3\bigl(r^2(N + 1)^2 + (48(\eta + W) + 4)\cdot 1\bigr) \;\le\; 3 r^2(N + 1)^2 + 150(\eta + W + 1),
+\]
+completing the proof.
+\end{proof}

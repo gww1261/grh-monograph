@@ -1,0 +1,67 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{array,booktabs,longtable}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{notation}[theorem]{Notation}
+
+\newcommand{\lean}[1]{{\ttfamily\small\def\_{\textunderscore\allowbreak}#1}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\hgt}{\operatorname{ht}}
+\newcommand{\rem}{\mathrm{rem}}
+\newcommand{\main}{\mathrm{main}}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+
+\title[Paper II: Local Harmonic Analysis]{The Riemann Hypothesis via the Alp\"oge--Claude Method,\\Paper~II: Local Harmonic Analysis --- Discrete-Series Periods, Real Bessel Systems, and Floor-and-Shell Sieves}
+\author{Joowon Seo}
+\date{29 November 2026}
+\subjclass[2020]{11M26, 22E46, 11F70, 43A85}
+\thanks{Prepared in collaboration with Claude Opus 5.5 and Gemini 4 Neon. This five-paper monograph series provides a human-readable mathematical exposition of the Alp\"oge--Claude proof of the Generalized Riemann Hypothesis and the Riemann Hypothesis~\cite{Alpoge}, corresponding to the Lean~4 formalization \texttt{grh-lean} by L.~Sernau et al.\ (Anthropic) and Claude~\cite{GRHLean} (commit \texttt{72fead10}, Lean~v4.35.0, Mathlib commit \texttt{56a00585}), released under the Apache License~2.0 (Copyright~2026 Anthropic, PBC)}
+
+\raggedbottom
+\begin{document}
+\sloppy
+\begin{abstract}
+Paper~II of the five-paper monograph series proving GRH and RH via the Alp\"oge--Claude method. Depending only on the admissible data and objects of Paper~I, this paper proves in full, line-by-line detail all local harmonic-analysis foundations: discrete-series Gaussian shape, stationary positions, and Laplace lower bounds; real Bessel systems, explicit Gram sections, Sobolev trace bounds, and open-cell contractions; and unified floor-and-shell sieve systems, dyadic shell summation, and fixed-line mass-integral saving.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\input{sections/intro}
+\input{sections/sec2_discrete_series}
+\input{sections/sec3_bessel_systems}
+\input{sections/sec4_frames_foundations}
+\input{sections/sec5_frames_local_places}
+
+\appendix
+\input{sections/appendix_lean}
+
+\makeatletter
+\def\sectionname{}
+\makeatother
+\input{sections/refs}
+\end{document}

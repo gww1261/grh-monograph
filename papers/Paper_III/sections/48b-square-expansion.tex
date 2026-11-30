@@ -1,0 +1,195 @@
+\subsection{Amplitude sums, reduced points, link structure, and square expansion (E1a)--(E1b)}\label{subsec:e1ab}
+
+In this subsection we complete the arithmetic and geometric inputs for the square expansion of the Poincar\'e series: an elementary colouring bound for lattice orbits, unipotent equivariance and the identity block of amplitude sums, the link isometry and cell-rank stratification of rational terms, and finally the elimination of scalar cosets and the proof of inputs~(E1a)--(E1b).
+
+We continue with the notation of Subsections~\ref{subsec:filling-level}--\ref{subsec:u1-u3}: $S$ is admissible filling data of shape $\mathfrak{s} = (\varrho, \kappa, k_0)$ over the CM field $E$ containing $\mu_{5040}$, with hermitian space $V = H^\varrho \oplus X_0 \oplus E z$, 1-based Bessel frame $f_{\mathrm{fr}} = f = (e_1, \dots, e_\varrho, z)$ (we also write $z_N = z$ when emphasizing $h(z, z) = -N$), isotropic subspace $A = \mathrm{span}_E(e_1, \dots, e_\varrho)$, $A^+ = A \oplus E z$, and chosen split places $\mathcal{W} = \mathcal{W}_0 \sqcup \mathcal{W}_1$ above $M = p_0 p_1$. Write $K \le G(\mathbb{A}_f)$ for the unimodular lattice stabilizer, $K(M)$ for its principal congruence subgroup modulo $\mathcal{W}$, $\bar G = K / K(M)$, $U \le G$ for the Bessel unipotent subgroup, $H = U(X_0)$, $R_0 = U \rtimes H$, $K_{\mathrm{src}} = \iota_H^{-1}(K(M))$, and $U_c$, $U_{c,0}$, $\mathrm{terms}(c, s, c')$, $A_T^\tau(c, s, c')$ ($\tau \in \{\mathrm{full}, \mathrm{cut}\}$) as above (suppressing $\iota_\infty$ and $\iota_f$ as $\gamma_\infty, \gamma_f$ when convenient).
+
+We first record an elementary colouring principle for counting lattice orbits.
+
+\begin{lemma}[Colouring bound and index of scaled lattices]\label{lem:colouring-bound}\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Let $A$ be a set, $w : A \to [0, \infty]$ a weight, $R$ a relation on $A$, and $\varphi : A \to \beta$ a map whose image has cardinality at most $N$ such that $\varphi(a) = \varphi(b) \implies R(a,b)$. If every nonempty subset $B \subseteq A$ of pairwise $R$-related elements satisfies $\sum_{a \in B} w(a) \le X$, then $\sum_{a \in A} w(a) \le N X$.
+\item In particular, if $K \le K'$ are subgroups of an abelian group with finite index $[K' : K \cap K']$, and $f : A \to (K')^\iota$ is a map on a finite index set $\iota$ such that every nonempty $B \subseteq A$ on which $f$ is constant modulo $K$ has weight at most $X$, then $\sum_{a \in A} w(a) \le [K' : K \cap K']^{|\iota|} X$.
+\item For any finite idele $c \in \mathbb A_f^\times \cap \widehat{\mathcal O}_E$, the index of $c\widehat{\mathcal O}_E^\iota$ in $\widehat{\mathcal O}_E^\iota$ is $[\widehat{\mathcal O}_E : c\widehat{\mathcal O}_E]^{|\iota|} > 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Partition $A$ into the fibres $\varphi^{-1}(y)$ for $y \in \varphi(A)$; each fibre is nonempty and pairwise $R$-related, hence has weight at most $X$, and summing over the at most $N$ values of $y$ gives $NX$. (b) Apply~(a) to the map $a \mapsto (f(a)_i \bmod (K \cap K'))_{i \in \iota}$ into $(K'/(K \cap K'))^\iota$. (c) The lattice $c\widehat{\mathcal O}_E^\iota$ is spanned by the columns of the scalar matrix $c I_{|\iota|}$, whose determinant is $c^{|\iota|}$.
+\end{proof}
+
+\subsubsection*{Cutoff equivariance and the identity block of amplitude sums}
+
+\begin{proposition}[Cutoff invariance, unipotent equivariance, and the identity block]\label{prop:cutoff-change-and-identity}
+Let $S$ be admissible filling data and let $T \subseteq G(F)$ be stable.
+\begin{enumerate}[label=(\alph*)]
+\item Let $c, c' \in \mathcal C$, $s \in \bar G$, and let $\varphi : G(F) \times G_\infty \to [0, \infty]$ be measurable in $y$ such that $\sum_{(u, u') \in U_c \times U_{c'}} \varphi(u\gamma u'^{-1}, u_\infty y) = 1$ for all $\gamma \in T \cap \mathrm{terms}(c, s, c')$ and $y \in G_\infty$. Then each $\varphi(\gamma, y) K_\gamma^\tau(y)$ is integrable,
+\[
+A_T^\tau(c, s, c') \;=\; \sum_{\gamma \in T \cap \mathrm{terms}(c, s, c')} \int_{G_\infty} \varphi(\gamma, y)\,K_\gamma^\tau(y)\,dy,
+\]
+and $\sum_{\gamma \in T \cap \mathrm{terms}(c, s, c')} \int_{G_\infty} \varphi(\gamma, y)\|K_\gamma^\tau(y) - K_\gamma^{\mathrm{cut}}(y)\|\,dy \le \tfrac12 \nu b^{-k^3 f}$.
+\item Let $\sigma \in R_0(F) \cap \mathrm{terms}(c, t, c_1)$ and $\sigma' \in R_0(F) \cap \mathrm{terms}(c', t', c_1')$ satisfy $\gamma \in T \iff \sigma\gamma\sigma'^{-1} \in T$. If a continuous linear operator $L$ satisfies $K_{\sigma\gamma\sigma'^{-1}}^\tau(\sigma_\infty y) = L(K_\gamma^\tau(y))$, then $A_T^\tau(c, t s t'^{-1}, c') = L(A_T^\tau(c_1, s, c_1'))$. In particular, for any $u, u' \in U(\mathbb A_f) \cap K$ with reductions $\bar u, \bar u'$,
+\[
+A_T^\tau(c, \bar u s \bar u'^{-1}, c') \;=\; \psi_U(u)^{-1}\psi_U(u')\,A_T^\tau(c, s, c').
+\]
+Consequently, $A_T^\tau(c, s, c') = 0$ unless $s$ agrees (i.e.\ $\bar u s = s \bar u' \implies \psi_U(u) = \psi_U(u')$ for all $u, u' \in U(\mathbb A_f) \cap K$).
+\item For the full Bessel function at $s = 1$,
+\[
+A_{R_0}^{\mathrm{full}}(c, 1, c')_{i,j} \;=\; \nu\,\delta_{c, c'}\,\delta_{i,j}.
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) This follows directly from Lemma~\ref{lem:cutoff-invariance-48a} and Proposition~\ref{prop:amplitude-convergence}(b)--(c) (which establish integrability, cutoff invariance on $(U_c \times U_{c'})$-orbits, and the cut-tail bound $\tfrac12 \nu b^{-k^3 f}$).
+
+(b) Since $R_0$ normalizes $U$, conjugation by $\sigma$ maps $U_{c_1}$ onto $U_c$, so $\varphi(\gamma, y) = \beta_c(\sigma_\infty y)\beta_{c'}(\sigma'_\infty \gamma_\infty^{-1} y)$ is a cutoff for $U_{c_1} \times U_{c_1'}$ on $T \cap \mathrm{terms}(c_1, s, c_1')$. Applying part~(a) and substituting $\gamma \mapsto \sigma\gamma\sigma'^{-1}$ and $y \mapsto \sigma_\infty y$ gives $A_T^\tau(c, t s t'^{-1}, c') = L(A_T^\tau(c_1, s, c_1'))$. For $u, u' \in U(\mathbb A_f) \cap K$, strong approximation in $U$ produces rational $x, x' \in U(F)$ with $x \in \mathrm{terms}(c, \bar u, c)$, $x' \in \mathrm{terms}(c', \bar u', c')$, and $\psi_U(x) = \psi_U(u)$, $\psi_U(x') = \psi_U(u')$; since $K_{x\gamma x'^{-1}}^\tau(x_\infty y) = \psi_U(x)^{-1}\psi_U(x') K_\gamma^\tau(y)$ (using $|\psi_U| = 1$), the equivariance formula follows. If $\bar u s = s \bar u'$ with $\psi_U(u) \neq \psi_U(u')$, then $A_T^\tau(c, s, c')$ is multiplied by a scalar $\neq 1$ without changing, hence vanishes.
+
+(c) If $\gamma \in R_0(F) \cap \mathrm{terms}(c, 1, c')$, then $h_c^{-1}\gamma h_{c'} \in K(M) \cap R_0(\mathbb A_f)$ forces $c = c'$ and $\gamma \in U_c$. For $c \neq c'$ the sum is empty. For $c = c'$, put $\varphi(\gamma, y) = \beta_c(y)$ if $\gamma = 1$ and $0$ otherwise; this is a cutoff for $U_c \times U_c$ on $U_c$, so part~(a) collapses the sum to the single term $\gamma = 1$:
+\[
+A_{R_0}^{\mathrm{full}}(c, 1, c)_{i,j}
+\;=\; \int_{G_\infty} \beta_c(y) \prod_{v \in \Phi} W_{v, i_v}^{\mathrm{full}}(y_v)\,\overline{W_{v, j_v}^{\mathrm{full}}(y_v)}\,dy.
+\]
+Unfolding $y = u x$ over $U_\infty$ and using $\int_{U_\infty} \beta_c(ux)\,du = \nu$ together with the orthonormality $\int_{U_v \backslash G_1} W_{v, i_v}^{\mathrm{full}} \overline{W_{v, j_v}^{\mathrm{full}}} = \delta_{i_v, j_v}$ from Paper~II~\cite{PaperII} gives $\nu\,\delta_{i,j}$.
+\end{proof}
+
+\subsubsection*{Near terms, discriminants, cell ranks, and the link isometry}
+
+For $\gamma \in G(F)$, let $Z(\gamma) = (h(f_a, \gamma f_b))_{1 \le a, b \le \varrho + 1}$ be the frame Gram matrix of $f_{\mathrm{fr}} = (e_1, \dots, e_\varrho, z_N)$ against $\gamma f_{\mathrm{fr}}$, with leading principal minors $D_l(\gamma)$ ($0 \le l \le \varrho + 1$, where $D_0 = 1$ and $D_{\varrho+1} = \det Z(\gamma)$), and define the \emph{term discriminant}
+\[
+\mathsf g(\gamma) \;=\; |D_{\varrho + 1}(\gamma)|^2 - N^2 |D_\varrho(\gamma)|^2 \;\in\; E,
+\]
+where $|z|^2 = z\bar z$. A pair $(c, c') \in E^2$ \emph{occurs at index $a$} ($1 \le a \le \varrho + 1$) if there exist $x, y \in E^{\varrho + 1}$ with $f_{\mathrm{fr}} x = (\gamma f_{\mathrm{fr}}) y$, $x_a = c$, $y_a = c'$, and $x_b = y_b = 0$ for $b > a$. We say a \emph{norm-one pair occurs from $j$} ($0 \le j \le \varrho + 1$) if there exists $\zeta \in E$ with $\zeta\bar\zeta = 1$ such that $(\zeta, 1)$ occurs at every index $a > j$. An element $\gamma \in G(F)$ has \emph{cell rank $j$} ($0 \le j \le \varrho + 1$) if a norm-one pair occurs from $j$, $D_j(\gamma) \neq 0$, and $j = \varrho + 1 \iff \mathsf g(\gamma) \neq 0$. We say $\gamma$ is \emph{near} if there exists a boxed archimedean point $y$ (meaning $\|y_v^{-1} f_a\| \le b^{37 n}$ for all $v, a$) such that $\gamma_\infty^{-1} y$ is also boxed, and that $\gamma$ \emph{agrees} if $\psi_U(u) = \psi_U(u')$ for all $u, u' \in U(F)$ with $u\gamma = \gamma u'$.
+
+\begin{proposition}[Norm identity, total positivity, near bounds, and integrality]\label{prop:term-disc-near}
+Let $S$ be admissible filling data and $\gamma \in G(F)$.
+\begin{enumerate}[label=(\alph*)]
+\item Let $t = (\gamma f_{\mathrm{fr}}) y$ satisfy $Z(\gamma) y = (0, \dots, 0, D)^T$. Then $t$ has zero $e_a^*$-coordinates for all $1 \le a \le \varrho$, $-N t_{z_N} = D$, and at every infinite place $v \in \Phi$,
+\[
+N \sum_{i \in \kappa} |\Phi_v(t_{x_i})|^2 \;=\; |\Phi_v(D)|^2 - N^2 |\Phi_v(y_{\varrho+1})|^2.
+\]
+If this quantity is $\le 0$ at some place $v$, then $t \in A^+$.
+\item At every $v \in \Phi$, $\Phi_v(\mathsf g(\gamma)) \in \R_{\ge 0}$. Consequently, either $\mathsf g(\gamma)$ is totally positive and $\det Z(\gamma) \neq 0$ (in which case $\gamma$ has cell rank $\varrho + 1$), or $\mathsf g(\gamma) = 0$. Moreover, for the rescaled real frame Gram matrix $Z_v$ at $v \in \Phi$ with frame scales $s_{v,a}$,
+\[
+|\det Z_v|^2 - |D_\varrho(Z_v)|^2 \;=\; \Bigl(\prod_{a=1}^{n} s_{v,a}^2\Bigr)^2 |\Phi_v(\mathsf g(\gamma))|.
+\]
+\item If $\gamma \in \mathrm{terms}(c, s, c')$, then every entry of $Z(\gamma)$ is an algebraic integer in $\mathcal O_E$. If $\gamma$ is near, then at every $w \in \Phi$ and every $0 \le l \le \varrho + 1$,
+\[
+|\Phi_w(Z(\gamma)_{a,b})| \;\le\; b^{134 n},
+\qquad
+|\Phi_w(D_l(\gamma))|^2 \;\le\; b^{270 n^2}.
+\]
+\item If $\gamma \in \mathrm{terms}(c, s, c')$ and $u \in \mathrm{terms}(c, s', d)$ satisfy $\gamma f_{\mathrm{fr}} = u f_{\mathrm{fr}}$, then $s^{-1} s' \in \bar R_0$; if in addition $s = s'$, then $c' = d$ and $\gamma^{-1} u \in U_{c', 0}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) The first $\varrho$ rows of $Z(\gamma) y = (0,\dots,0,D)^T$ state that $h(e_a, t) = t_{e_a^*} = 0$, and the last row states that $h(z_N, t) = -N t_{z_N} = D$. Since $\gamma$ is unitary, $h(t, t) = h(f_{\mathrm{fr}} y, f_{\mathrm{fr}} y) = -N |y_{\varrho+1}|^2$. Expanding $h(t, t)$ at $v \in \Phi$ using $t_{e_a^*} = 0$ gives $\sum_{i \in \kappa} |\Phi_v(t_{x_i})|^2 - N|\Phi_v(t_{z_N})|^2 = -N|\Phi_v(y_{\varrho+1})|^2$. Multiplying by $N$ and substituting $|\Phi_v(D)| = N|\Phi_v(t_{z_N})|$ yields the identity. If the sum of squares is $\le 0$ at some $v$, then $t_{x_i} = 0$ for all $i \in \kappa$, so $t \in A^+$.
+
+(b) Applying Cramer's rule gives $y \in E^{\varrho+1}$ with $Z(\gamma) y = (0, \dots, 0, \det Z(\gamma))^T$ and $y_{\varrho+1} = D_\varrho(\gamma)$. By part~(a), $\Phi_v(\mathsf g(\gamma)) = N \sum_{i \in \kappa} |\Phi_v(t_{x_i})|^2 \ge 0$ at every $v \in \Phi$. If $\mathsf g(\gamma) \neq 0$, then $\Phi_v(\mathsf g(\gamma)) > 0$ at every $v$; if $\det Z(\gamma)$ vanished then $\Phi_v(\mathsf g(\gamma)) = -N^2 |\Phi_v(D_\varrho(\gamma))|^2 \le 0$, contradicting positivity. The rescaling identity follows because the $(a,b)$ entry of $Z_v$ scales $Z(\gamma)_{a,b}$ by $s_{v,a} s_{v,b}$, with $s_{v,n}^2 = 1/N$.
+
+(c) Since $h_c^{-1}\gamma h_{c'} \in K$ is integral in the unimodular lattice basis and $h_c, h_{c'}$ fix the frame, $Z(\gamma)$ equals the frame Gram matrix of $h_c^{-1}\gamma h_{c'}$ in the lattice basis, hence has entries in $E \cap \widehat{\mathcal O}_E = \mathcal O_E$. If $\gamma$ is near with witness $y$, the archimedean rescaling gives $|\Phi_w(Z(\gamma)_{a,b})| \le N \|y_w^{-1} f_a\| \|(\gamma_w^{-1} y_w)^{-1} f_b\| \le b^{60 n} \cdot b^{37 n} \cdot b^{37 n} = b^{134 n}$. Expanding the $l \times l$ determinant gives $|\Phi_w(D_l(\gamma))| \le l!\, b^{134 n l} \le l^l b^{134 n l} \le b^{(1 + 134 n)l}$, and squaring with $l \le n \le b$ and $2(1 + 134 n)n \le 270 n^2$ gives the minor bound.
+
+(d) Write $h_c^{-1}\gamma h_{c'} = m \in K$ and $h_c^{-1} u h_d = m' \in K$. Since $\gamma f_{\mathrm{fr}} = u f_{\mathrm{fr}}$, $m^{-1} m'$ fixes the frame, hence lies in $R_0(\mathbb A_f) \cap K$, so its reduction $s^{-1} s'$ lies in $\bar R_0$. If $s = s'$, then $\gamma^{-1} u \in R_0(F) \cap \mathrm{terms}(c', 1, d)$ fixes the frame, forcing $c' = d$ and $\gamma^{-1} u \in U_{c', 0}$.
+\end{proof}
+
+We now construct the \emph{link} and \emph{link isometry}. Set $A_\gamma^\perp = (A + \gamma A)^\perp$. A vector $t \in V$ lies in $A_\gamma^\perp$ if and only if the $e_a^*$-coordinates of both $t$ and $\gamma^{-1} t$ vanish. The \emph{link} $L(\gamma) \subseteq (X_0 \perp E z_N) \oplus (X_0 \perp E z_N)$ is the image of $A_\gamma^\perp$ under the map sending $t$ to the pair of middle blocks $(t_{\mathrm{mid}}, (\gamma^{-1} t)_{\mathrm{mid}})$. Let $X_0 \perp E z^+$ be the positive-definite space on the same underlying coordinates with $h^+(z^+, z^+) = +N$, and define the source and target projections $\pi_{\mathrm{src}}, \pi_{\mathrm{tgt}} : (X_0 \perp E z_N)^2 \to X_0 \perp E z^+$ by
+\[
+\pi_{\mathrm{src}}(y_0 + \lambda' z_N,\, y_0' + \lambda z_N) \;=\; y_0 + \lambda z^+,
+\qquad
+\pi_{\mathrm{tgt}}(y_0 + \lambda' z_N,\, y_0' + \lambda z_N) \;=\; y_0' + \lambda' z^+.
+\]
+
+\begin{proposition}[The link isometry, $U$-invariance, and vanishing of $\mathsf g(\gamma)$]\label{prop:link-isometry}
+Let $\gamma \in G(F)$.
+\begin{enumerate}[label=(\alph*)]
+\item For all $u, u' \in U(F)$, $L(u^{-1}\gamma u') = L(\gamma)$, $\mathsf g(u^{-1}\gamma u') = \mathsf g(\gamma)$, and the cell-rank sets $\{ \gamma : \gamma \text{ has cell rank } j \}$ are $U$-stable. On the big cell, for a Weyl element $w_p$ ($e_a \mapsto p_a e_a^*$) and a floor element $\sigma$ fixing the hyperbolic planes, $\mathsf g(w_p \sigma) = |d|^2(|t|^2 - N^2)$ where $d = \prod_{a=1}^\varrho p_a$ and $t = h(z_N, \sigma z_N)$, and $L(w_p \sigma) = L(w_q \tau) \iff \sigma = \tau$.
+\item We have $\dim_E L(\gamma) = k + 1$. The projections $\pi_{\mathrm{src}}, \pi_{\mathrm{tgt}}$ restrict to linear isomorphisms $L(\gamma) \xrightarrow{\sim} X_0 \perp E z^+$, and $\Upsilon_\gamma = \pi_{\mathrm{tgt}} \circ \pi_{\mathrm{src}}^{-1}$ is an isometry of the positive space $X_0 \perp E z^+$ whose graph is $L(\gamma)$. The composite $A_\gamma^\perp \to L(\gamma) \xrightarrow{\pi_{\mathrm{src}}} X_0 \perp E z^+$ is surjective with kernel $I_\gamma = A \cap \gamma A$. Moreover, $L(\gamma)$ is its own orthogonal complement for the form $h_{\mathrm{mid}} \oplus (-h_{\mathrm{mid}})$ on $(X_0 \perp E z_N)^2$.
+\item If $y = (\gamma f_{\mathrm{fr}}) c$ satisfies $Z(\gamma) c = (0, \dots, 0, c')^T$, with $X_0$-part $y_0$, then $\Upsilon_\gamma(y_0 + c_{\varrho+1} z^+) = -(c'/N) z^+$, and consequently $N\langle y_0, y_0\rangle = |c'|^2 - N^2|c_{\varrho+1}|^2$.
+\item $\mathsf g(\gamma) = 0$ if and only if $A^+ \cap \gamma A^+ \neq \{0\}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Since $u \in U(F)$ fixes the middle and $e^*$-blocks of any vector with zero $e^*$-block, $t \mapsto u^{-1} t$ maps $A_\gamma^\perp$ onto $A_{u^{-1}\gamma u'}^\perp$ preserving middle blocks, so $L(u^{-1}\gamma u') = L(\gamma)$. Left and right multiplication by $U(F)$ multiplies $Z(\gamma)$ on the left and right by lower and upper unitriangular matrices, leaving all leading minors $D_l(\gamma)$ and hence $\mathsf g(\gamma)$ unchanged; likewise the norm-one pair condition is preserved by inversion and left multiplication by $U(F)$, proving stability of each cell-rank set. For $w_p \sigma$, $Z(w_p \sigma) = \mathrm{diag}(p_1,\dots,p_\varrho, t)$, giving $\mathsf g(w_p \sigma) = |d|^2(|t|^2 - N^2)$, and $L(w_p \sigma)$ is the graph of the middle block of $\sigma$, which uniquely determines $\sigma$.
+
+(b) The kernel of $t \mapsto (t_{\mathrm{mid}}, (\gamma^{-1} t)_{\mathrm{mid}})$ on $A_\gamma^\perp$ consists of vectors whose middle and $e^*$-blocks vanish for both $t$ and $\gamma^{-1} t$, which is precisely $I_\gamma = A \cap \gamma A$. Counting dimensions via $\dim(A + \gamma A) + \dim I_\gamma = 2\varrho$ and $\dim(A + \gamma A) + \dim A_\gamma^\perp = r = k + 2\varrho + 1$ gives
+\[
+\dim L(\gamma) \;=\; \dim A_\gamma^\perp - \dim I_\gamma \;=\; r - 2\varrho \;=\; k + 1.
+\]
+For $p, q \in L(\gamma)$ coming from $t, t' \in A_\gamma^\perp$, unitarity $h(\gamma^{-1} t, \gamma^{-1} t') = h(t, t')$ rearranges, upon moving the $-N$ terms to opposite sides, to $h^+(\pi_{\mathrm{src}}(p), \pi_{\mathrm{src}}(q)) = h^+(\pi_{\mathrm{tgt}}(p), \pi_{\mathrm{tgt}}(q))$. Because $X_0 \perp E z^+$ is anisotropic (positive definite at every infinite place), $\pi_{\mathrm{src}}$ and $\pi_{\mathrm{tgt}}$ are injective on $L(\gamma)$, hence bijective by dimension count, so $\Upsilon_\gamma$ is an isometry whose graph is $L(\gamma)$. The self-orthogonality of $L(\gamma)$ for $h_{\mathrm{mid}} \oplus (-h_{\mathrm{mid}})$ follows from the identity $(h_{\mathrm{mid}} \oplus (-h_{\mathrm{mid}}))(p, q) = h^+(\pi_{\mathrm{src}}(p), \pi_{\mathrm{src}}(q)) - h^+(\pi_{\mathrm{tgt}}(p), \pi_{\mathrm{tgt}}(q))$ and anisotropy of $h^+$.
+
+(c) For $y = (\gamma f_{\mathrm{fr}}) c$ with $Z(\gamma) c = (0,\dots,0,c')^T$, Proposition~\ref{prop:term-disc-near}(a) gives $y_{e_a^*} = 0$ and $y_{z_N} = -c'/N$, while $\gamma^{-1} y = f_{\mathrm{fr}} c$ has zero $e_a^*$- and $X_0$-coordinates and $z_N$-coordinate $c_{\varrho+1}$. Thus $y \in A_\gamma^\perp$ with $\pi_{\mathrm{src}} = y_0 + c_{\varrho+1} z^+$ and $\pi_{\mathrm{tgt}} = -(c'/N) z^+$, giving $\Upsilon_\gamma(y_0 + c_{\varrho+1} z^+) = -(c'/N) z^+$. Equating norms in $X_0 \perp E z^+$ yields $N\langle y_0, y_0\rangle = |c'|^2 - N^2 |c_{\varrho+1}|^2$.
+
+(d) If $\det Z(\gamma) = 0$, then $\mathsf g(\gamma) = 0$ by Proposition~\ref{prop:term-disc-near}(b), and any nonzero $c \in \ker Z(\gamma)$ satisfies $\Upsilon_\gamma(y_0 + c_{\varrho+1} z^+) = 0$, hence $y_0 = 0$ and $y = (\gamma f_{\mathrm{fr}}) c \in A^+ \cap \gamma A^+ \setminus \{0\}$. If $\det Z(\gamma) \neq 0$, let $c$ be the last column of $\mathrm{adj}\,Z(\gamma)$, so $Z(\gamma) c = (0,\dots,0,\det Z(\gamma))^T$ and $c_{\varrho+1} = D_\varrho(\gamma)$; by part~(c), $\mathsf g(\gamma) = N\langle y_0, y_0\rangle$, which vanishes if and only if $y_0 = 0$, i.e.\ $(\gamma f_{\mathrm{fr}}) c \in A^+$. Conversely, any nonzero vector $(\gamma f_{\mathrm{fr}}) y' \in A^+ \cap \gamma A^+$ satisfies $Z(\gamma) y' = (0,\dots,0,-N x_{\varrho+1})^T$, so $y'$ is a nonzero scalar multiple of $c$ and $y_0 = 0$.
+\end{proof}
+
+\subsubsection*{Structure of a term and the remaining set $\Gamma^*$}
+
+For $\gamma \in G(F)$, set $A^+_\gamma = A^+ + \gamma A^+$, $X_0^\gamma = X_0 \cap \Upsilon_\gamma^{-1}(X_0)$, and let $\mathrm{pr}_{X_0} : (A^+_\gamma)^\perp \to X_0$ be projection onto the $X_0$-coordinates. Write $A_{\le j} = \mathrm{span}_E(e_1, \dots, e_j)$ for $0 \le j \le \varrho$. Define the \emph{remaining set}
+\[
+\Gamma^* \;=\; \{\gamma \in G(F) : \mathsf g(\gamma) \neq 0\} \;\cup\; \{\gamma \in G(F) : \gamma \text{ agrees},\; \mathsf g(\gamma) = 0,\; \gamma A \neq A\}.
+\]
+
+\begin{proposition}[Term structure, cell rank, and stability of $\Gamma^*$]\label{prop:term-structure}
+Let $\gamma \in G(F)$.
+\begin{enumerate}[label=(\alph*)]
+\item The map $\mathrm{pr}_{X_0} : (A^+_\gamma)^\perp \to X_0$ has image $X_0^\gamma$, kernel $I_\gamma = A \cap \gamma A$, and preserves the hermitian form: $\langle \mathrm{pr}_{X_0}(y), \mathrm{pr}_{X_0}(y')\rangle = h(y, y')$. Moreover, $\mathrm{rad}(A^+_\gamma) = A^+_\gamma \cap (A^+_\gamma)^\perp = I_\gamma$.
+\item If $\mathsf g(\gamma) \neq 0$, then $I_\gamma = \{0\}$ and $\dim_E X_0^\gamma = k - 1$. If $\gamma$ agrees and $\mathsf g(\gamma) = 0$, then $X_0^\gamma = X_0$, $A = A_{\le j} \oplus I_\gamma$, $\gamma A = \gamma A_{\le j} \oplus I_\gamma$, and $j = \varrho - \dim_E I_\gamma$ is the unique cell rank of $\gamma$.
+\item For all $u, u' \in U(F)$, $I_{u\gamma u'} = u I_\gamma$, $\gamma$ agrees if and only if $u\gamma u'$ agrees, and $\Gamma^*$ is $U$-stable.
+\item If a norm-one pair occurs for $\gamma$ from $0$, then $\gamma \notin \Gamma^*$. Conversely, if $\gamma$ agrees and $\gamma \notin \Gamma^*$, then a norm-one pair occurs for $\gamma$ from $0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) A vector $y$ lies in $(A^+_\gamma)^\perp$ if and only if $y \in A_\gamma^\perp$ and $y_{z_N} = (\gamma^{-1} y)_{z_N} = 0$. For such $y$, $\Upsilon_\gamma(y_0) = (\gamma^{-1} y)_0 \in X_0$, so $y_0 \in X_0^\gamma$; conversely, given $v \in X_0^\gamma$, surjectivity of $A_\gamma^\perp \to X_0 \perp E z^+$ (Proposition~\ref{prop:link-isometry}(b)) gives $y \in A_\gamma^\perp$ with $y_0 = v$ and $(\gamma^{-1} y)_{z_N} = 0$, and then $y_{z_N} = (\Upsilon_\gamma v)_{z^+} = 0$, so $y \in (A^+_\gamma)^\perp$. The kernel of $\mathrm{pr}_{X_0}$ equals $\ker(A_\gamma^\perp \to X_0 \perp E z^+) \cap (A^+_\gamma)^\perp = I_\gamma$. Since $y_{e_a^*} = y_{z_N} = 0$ on $(A^+_\gamma)^\perp$, $h(y, y') = \langle y_0, y'_0\rangle$; by positive definiteness of $X_0$, a vector in $(A^+_\gamma)^\perp$ is isotropic if and only if it lies in $I_\gamma$, which immediately gives $A^+_\gamma \cap (A^+_\gamma)^\perp = I_\gamma$.
+
+(b) If $\mathsf g(\gamma) \neq 0$, Proposition~\ref{prop:link-isometry}(d) gives $A^+ \cap \gamma A^+ = \{0\}$, so $I_\gamma = \{0\}$, $\dim A^+_\gamma = 2n$, $\dim(A^+_\gamma)^\perp = r - 2n = k - 1$, and $\dim X_0^\gamma = k - 1$ by part~(a). Now assume $\gamma$ agrees and $\mathsf g(\gamma) = 0$. By the flag-climbing theorem (Proposition~\ref{prop:climbing-global}(c) in Subsection~\ref{subsec:packing-climbing}), $\gamma$ has some cell rank $j \le \varrho$. For any $y \in A_\gamma^\perp$ with $(\gamma^{-1} y)_{z_N} = 0$, pairing $y$ with the common vector at index $\varrho + 1$ (having leading coefficients $\zeta$ and $1$, $\zeta\bar\zeta = 1$) gives $-N\bar\zeta y_{z_N} = -N(\gamma^{-1} y)_{z_N} = 0$, so $y_{z_N} = 0$ and $X_0^\gamma = X_0$. Descending induction using the shared vectors at indices $a > j$ shows $A = A_{\le j} + I_\gamma$ and $\gamma A = \gamma A_{\le j} + I_\gamma$. Moreover $j$ is the least index from which a norm-one pair occurs (a smaller index $i < j$ would place a nonzero vector supported on $\{1,\dots,j\}$ in $\ker Z(\gamma)$, contradicting $D_j(\gamma) \neq 0$), so by the flag-climbing disjointness lemma $A_{\le j} \cap \gamma A^+ = \{0\}$ and $\gamma A_{\le j} \cap A^+ = \{0\}$, whence $A = A_{\le j} \oplus I_\gamma$, $\gamma A = \gamma A_{\le j} \oplus I_\gamma$, and $j + \dim I_\gamma = \varrho$.
+
+(c) Since $u \in U(F)$ preserves $A$, $y \in A \cap u\gamma u' A \iff u^{-1} y \in A \cap \gamma A$, so $I_{u\gamma u'} = u I_\gamma$. The character $\psi_U$ is a homomorphism on $U(F)$, hence invariant under conjugation in $U(F)$, which yields $U$-bi-invariance of character agreement. Combining this with $U$-invariance of $\mathsf g(\gamma)$ and of $\dim I_\gamma$ (noting $\gamma A = A \iff \dim I_\gamma = \varrho$) shows that $\Gamma^*$ is $U$-stable.
+
+(d) If a norm-one pair occurs from $0$, the shared vector at index $1$ gives $A^+ \cap \gamma A^+ \neq \{0\}$, hence $\mathsf g(\gamma) = 0$ by Proposition~\ref{prop:link-isometry}(d); moreover $A = A_{\le 0} + I_\gamma = I_\gamma$ and $\gamma A = \gamma A_{\le 0} + I_\gamma = I_\gamma$, so $\gamma A = A$ and $\gamma \notin \Gamma^*$. Conversely, if $\gamma$ agrees and $\gamma \notin \Gamma^*$, then $\mathsf g(\gamma) = 0$ and $\gamma A = A$, so $\dim I_\gamma = \varrho$ and part~(b) gives cell rank $j = 0$, i.e.\ a norm-one pair occurs from $0$.
+\end{proof}
+
+\subsubsection*{Scalar cosets, Bessel blocks, and proof of (E1a)--(E1b)}
+
+For $\zeta \in \widehat{\mathcal O}_E$, write $\zeta \bar R_0$ for the set of $s \in \bar G$ such that there exists $t \in \bar R_0$ with $s_w = (\zeta \bmod w)\,t_w$ for all $w \in \mathcal W$. A subset $\Omega \subseteq \bar G$ \emph{avoids scalar cosets} if $\Omega \cap \zeta \bar R_0 = \emptyset$ for every $\zeta \in \mathcal O_E \setminus \{1\}$ with $\zeta\bar\zeta = 1$ (the non-trivial roots of unity of $E$, by Kronecker's theorem). An element $s \in \bar G$ is \emph{open} if there exists $w \in \mathcal W_0$ such that all leading principal $l \times l$ minors ($0 \le l < n$) of the reduced frame Gram matrix $(h(f_a, s_w f_b))_{1 \le a, b \le n}$ over $\mathbb F_w$ are nonzero. For any block-valued family $B(c, s, c')$ and $\Omega \subseteq \bar G$, define the \emph{second moment}
+\[
+\mathcal M_2(B, \Omega) \;=\; \frac{1}{\nu^2} \sum_{c, c' \in \mathcal C} \sum_{s \in \Omega} \|B(c, s, c')\|_{\mathrm{HS}}^2.
+\]
+
+\begin{lemma}[Scalar cosets and Bessel blocks]\label{lem:scalar-cosets-bessel-blocks}
+Let $S$ be admissible filling data.
+\begin{enumerate}[label=(\alph*)]
+\item If $\gamma \in \mathrm{terms}(c, s, c')$ satisfies the norm-one pair condition from $0$, then there exist $\zeta \in \mathcal O_E$ with $\zeta\bar\zeta = 1$ and $\gamma_0 \in R_0(F)$ such that $\gamma = \zeta \gamma_0$ and $s \in \zeta \bar R_0$.
+\item No element $s \in \zeta \bar R_0$ ($\zeta \in \widehat{\mathcal O}_E$) is open (its leading $1 \times 1$ frame minor vanishes at every chosen place).
+\item If $\zeta \in \mathcal O_E$ satisfies $\zeta\bar\zeta = 1$ and $\zeta \equiv 1 \pmod{w}$ for all $w \in \mathcal W_{1-i}$ (for a fixed $i \in \{0,1\}$), then $\zeta = 1$. Consequently, $\Omega_i = \{s \in \bar G : \exists t \in \bar R_0,\; s|_{\mathcal W_{1-i}} = t|_{\mathcal W_{1-i}}\} = \bar R_0 \bar G_i$ avoids scalar cosets, where $\bar G_i = \prod_{w \in \mathcal W_i} \mathrm{GL}_r(\mathbb F_w) \le \bar G$.
+\item Every $\gamma \in R_0(F)$ acts on $W^{\mathrm{full}}$ by a unitary matrix $M_\gamma$ indexed by $\mathcal I$: $W^{\mathrm{full}}(\gamma_\infty y) = M_\gamma W^{\mathrm{full}}(y)$. If $\gamma \in R_0(F) \cap \mathrm{terms}(c, s, c')$, then $A_{R_0}^{\mathrm{full}}(c, s, d) = \delta_{c', d}\,\nu M_\gamma$ for all $d \in \mathcal C$, and $A_{R_0}^{\mathrm{full}}(d, s^{-1}, c) = A_{R_0}^{\mathrm{full}}(c, s, d)^*$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $(\zeta, 1)$ with $\zeta\bar\zeta = 1$ occur at every index $1 \le a \le \varrho + 1$. Then $\gamma_0 = \zeta^{-1}\gamma$ has $(1, 1)$ occurring at every index, and induction on $b$ shows that $\gamma_0 f_b$ equals $f_b$ plus earlier frame vectors, so $\gamma_0 \in R_0(F)$. At index $1$, $\gamma e_1 = \zeta e_1$, so $\zeta$ is the $(e_1, e_1)$ entry of $\gamma$ and hence of the integral matrix $k = h_c^{-1}\gamma h_{c'} \in K$; thus $\zeta \in E \cap \widehat{\mathcal O}_E = \mathcal O_E$. Writing $k_0 = \zeta^{-1} k = h_c^{-1}\gamma_0 h_{c'} \in R_0(\mathbb A_f) \cap K$ gives $s = \bar k = \zeta \bar k_0 \in \zeta \bar R_0$.
+
+(b) Every $t \in \bar R_0$ fixes $e_1$ modulo every $w \in \mathcal W$, so $s \in \zeta \bar R_0$ sends $e_1$ to a scalar multiple of $e_1$; since $h(e_1, e_1) = 0$ (as $\varrho > 0$), the first column of the frame Gram matrix of $s_w$ vanishes, so its leading $1 \times 1$ minor is $0$.
+
+(c) Viewing $\zeta$ as a rank-$1$ unitary matrix in $U(1)$ that is integral and reduces to $1$ at every $w \in \mathcal W_{1-i}$, freeness of the principal level at $p_{1-i}$ (Proposition~\ref{prop:strong-approx-bessel}(e)) forces $\zeta = 1$. If $s \in \Omega_i \cap \zeta \bar R_0$, then comparing the $(e_1, e_1)$ entry of $s_w$ for $w \in \mathcal W_{1-i}$ gives $1 = (\zeta \bmod w) \cdot 1$, whence $\zeta = 1$.
+
+(d) Write $\gamma = u \eta$ with $u \in U(F)$ and $\eta \in H(F)$. At each $v \in \Phi$, $\eta_v$ acts on $W_v^{\mathrm{full}}$ by the unitary matrix $\rho_v(\eta_v)$ of the local Bessel system, and $u$ acts by $\psi_U(u)^{-1}$ of modulus $1$; thus $M_\gamma = \psi_U(u)^{-1} \bigotimes_{v \in \Phi} \rho_v(\eta_v)$ is unitary. Applying Proposition~\ref{prop:cutoff-change-and-identity}(b) with $\sigma = \gamma$, $\sigma' = 1$, and $L = M_\gamma \otimes 1$ moves the identity block of Proposition~\ref{prop:cutoff-change-and-identity}(c) to $(c, s, d)$, giving $A_{R_0}^{\mathrm{full}}(c, s, d) = \delta_{c', d}\,\nu M_\gamma$. Since $\gamma^{-1} \in R_0(F) \cap \mathrm{terms}(c', s^{-1}, c)$ acts by $M_\gamma^*$, the adjoint symmetry follows.
+\end{proof}
+
+We now assemble the square-expansion inputs (E1a)--(E1b).
+
+\begin{proposition}[Square-expansion inputs (E1a)--(E1b)]\label{prop:e1ab}
+Let $S$ be admissible filling data and let $\Omega \subseteq \bar G$ avoid scalar cosets.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(E1a)} For every $s \in \Omega$ and all $c, c' \in \mathcal C$, $A_{R_0^c}^\tau(c, s, c') = A_{\Gamma^*}^\tau(c, s, c')$ for $\tau \in \{\mathrm{full}, \mathrm{cut}\}$.
+\item \emph{(E1b)} For any $T \subseteq G(F)$ and any $\Omega' \subseteq \bar G$, $\mathcal M_2(A_T^{\mathrm{full}} - A_T^{\mathrm{cut}}, \Omega') \le b^{-40}\mathcal D_{\mathrm{id}}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Since every $\gamma \in R_0(F)$ satisfies the norm-one pair condition from $0$ (by writing $\gamma f_a$ in the frame $f_{\mathrm{fr}}$), Proposition~\ref{prop:term-structure}(d) gives $\Gamma^* \subseteq R_0^c$. Partition $R_0^c \setminus \Gamma^*$ into two subsets: the non-agreeing terms $B_1 = \{\gamma \in R_0^c \setminus \Gamma^* : \gamma \text{ does not agree}\}$ and the agreeing terms $B_2 = \{\gamma \in R_0^c \setminus \Gamma^* : \gamma \text{ agrees}\}$. By Proposition~\ref{prop:term-structure}(c), $B_1$ is $U$-stable, so $A_{B_1}^\tau(c, s, c') = 0$ by averaging over the unipotent group (Proposition~\ref{prop:cutoff-change-and-identity}(b) and Lemma~\ref{lem:non-agree-vanish} in Subsection~\ref{subsec:packing-climbing}). For any $\gamma \in B_2$, Proposition~\ref{prop:term-structure}(d) implies that a norm-one pair occurs from $0$; if $\gamma \in \mathrm{terms}(c, s, c')$ with $s \in \Omega$, then Lemma~\ref{lem:scalar-cosets-bessel-blocks}(a) yields $\zeta \in \mathcal O_E$ with $\zeta\bar\zeta = 1$, $\gamma \in \zeta R_0(F)$, and $s \in \zeta \bar R_0$. Because $\Omega$ avoids scalar cosets, $\zeta = 1$, contradicting $\gamma \notin R_0(F)$. Thus $B_2 \cap \mathrm{terms}(c, s, c') = \emptyset$, and $A_{R_0^c}^\tau(c, s, c') = A_{\Gamma^*}^\tau(c, s, c')$.
+
+(b) For each $c \in \mathcal C$ and $s \in \Omega'$, Proposition~\ref{prop:amplitude-convergence}(c) bounds $\sum_{c' \in \mathcal C} \|A_T^{\mathrm{full}}(c, s, c') - A_T^{\mathrm{cut}}(c, s, c')\|_{\mathrm{HS}}$ by $\tfrac12 \nu b^{-k^3 f}$, hence the sum of squares over $c'$ is at most $\tfrac14 \nu^2 b^{-2 k^3 f}$. Summing over $s \in \Omega'$ (at most $|\bar G|$ terms) and $c \in \mathcal C$ (at most $\mathcal D_{\mathrm{id}}$), and using $|\bar G| \cdot b^{-2 k^3 f} \le b^{-40}$ from the standing scale bounds, yields $\mathcal M_2(A_T^{\mathrm{full}} - A_T^{\mathrm{cut}}, \Omega') \le b^{-40}\mathcal D_{\mathrm{id}}$.
+\end{proof}

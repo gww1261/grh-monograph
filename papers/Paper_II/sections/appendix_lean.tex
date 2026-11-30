@@ -1,0 +1,130 @@
+\section{Correspondence with the Lean~4 Formalization and License Notice}\label{app:lean-correspondence}
+
+\noindent\textbf{Provenance and Apache~2.0 license notice.}
+This paper is an independent, human-readable mathematical exposition of the local harmonic-analysis components of the Alp\"oge--Claude proof of GRH and RH \cite{Alpoge}, corresponding to the Lean~4 formalization \texttt{grh-lean} \cite{GRHLean}.
+\begin{itemize}
+\item \emph{Repository \& commit:} \url{https://github.com/lsernau/grh-lean}, commit \texttt{72fead10}.
+\item \emph{Toolchain:} Lean~v4.35.0, Mathlib commit \texttt{56a00585}.
+\item \emph{License \& copyright:} The underlying Lean~4 formalization \texttt{grh-lean} is Copyright~2026 Anthropic, PBC, and is distributed under the Apache License, Version~2.0 (\url{https://www.apache.org/licenses/LICENSE-2.0}). All references to \texttt{grh-lean} module paths and theorem architecture below follow the repository layout documented in \texttt{GUIDE.md}.
+\end{itemize}
+
+\medskip
+\noindent\textbf{Section-by-section Lean~4 correspondence.}
+The table below maps Sections~\ref{sec:ds-appendix-II}--\ref{sec:frames-local} of Paper~II and all numbered results therein to their corresponding modules in \texttt{grh-lean}.
+
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.39\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}@{}}
+\toprule
+\textbf{Paper~II Section / Subsection} & \textbf{Main Results} & \textbf{Lean~4 Module Directory ({\footnotesize\lean{New/...}})} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Paper~II Section / Subsection} & \textbf{Main Results} & \textbf{Lean~4 Module Directory ({\footnotesize\lean{New/...}})} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{\small\emph{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+
+\textbf{\S\ref{sec:pII-intro}.\ Introduction} &
+Overview and dependency pointer to Paper~I \cite{PaperI} &
+Expository overview (\cite{Alpoge,GRHLean}) \\
+\midrule
+
+\textbf{\S\ref{sec:ds-appendix-II}.\ Discrete-series matrix coefficients, stationary positions, and Laplace periods} &
+Overview of $U(\varepsilon)$, Flensted-Jensen integral $\mathcal{F}_l$, matrix coefficients $c_l$; Prop.~\ref{ds:prop-large-gap-decay} &
+{\footnotesize\lean{New/\allowbreak{}Appendix/\allowbreak{}DiscreteSeries/}} \\
+\quad \S\ref{ds:subsec-minors}.\ First- and second-order minor estimates &
+Lems.~\ref{ds:lem-one-minor}, \ref{ds:lem-second-order}; Props.~\ref{ds:prop-three-exp}, \ref{ds:prop-reduced-exp} &
+{\footnotesize\lean{New/\allowbreak{}Appendix/\allowbreak{}DiscreteSeries/}} \\
+\quad \S\ref{ds:subsec-gaussian}.\ Gaussian shape of matrix coefficients &
+Def.~\ref{ds:def-qw}; Lem.~\ref{ds:lem-ktype-minors}; Thm.~\ref{ds:thm-gaussian-shape} &
+{\footnotesize\lean{New/\allowbreak{}Appendix/\allowbreak{}DiscreteSeries/}} \\
+\quad \S\ref{ds:subsec-localization}.\ Steep parameters and localization &
+Def.~\ref{ds:def-steep-laplace}; Lem.~\ref{ds:lem-row-decay-phase}; Prop.~\ref{ds:prop-localization} &
+{\footnotesize\lean{New/\allowbreak{}Appendix/\allowbreak{}DiscreteSeries/}} \\
+\quad \S\ref{ds:subsec-stationary}.\ Stationary positions via nodal polynomials &
+Def.~\ref{ds:def-positions}; Lems.~\ref{ds:lem-two-traces}, \ref{ds:lem-nodal-residues}; Thm.~\ref{ds:thm-stationary} &
+{\footnotesize\lean{New/\allowbreak{}Appendix/\allowbreak{}DiscreteSeries/}} \\
+\quad \S\ref{ds:subsec-laplace-periods}.\ Laplace's method and restriction periods &
+Lems.~\ref{ds:lem-cone-decay}, \ref{ds:lem-covering-decay}; Thm.~\ref{ds:thm-laplace-method}; Prop.~\ref{ds:prop-position-group}; Thms.~\ref{ds:thm-position-period}, \ref{ds:thm-restriction} &
+{\footnotesize\lean{New/\allowbreak{}Appendix/\allowbreak{}DiscreteSeries/}} \\
+\midrule
+
+\textbf{\S\ref{sec:bessel-full}.\ Real Bessel systems, explicit Gram sections, and open-cell contractions} &
+Archimedean Bessel framework on $G_1 = U(V_{\mathfrak{s}}, h)$ &
+{\footnotesize\lean{New/\allowbreak{}Spanning/\allowbreak{}Bessel/}} \\
+\quad \S\ref{bes:subsec-basic}.\ Bessel length and frame discriminant &
+Def.~\ref{bes:def-shape}; Lem.~\ref{bes:lem-frame-box}; Prop.~\ref{bes:prop-gram-schmidt}; Lem.~\ref{bes:lem-discriminant} &
+{\footnotesize\lean{New/\allowbreak{}Spanning/\allowbreak{}Bessel/}} \\
+\quad \S\ref{bes:subsec-average-large}.\ Bessel group and discrete-series averages &
+Prop.~\ref{bes:prop-bessel-group}; Thm.~\ref{bes:thm-stationary}; Prop.~\ref{bes:prop-average} &
+{\footnotesize\lean{New/\allowbreak{}Spanning/\allowbreak{}Bessel/}} \\
+\quad \S\ref{bes:subsec-ortho-schur}.\ Orthonormality, derivative kernels, Schur's test &
+Prop.~\ref{bes:prop-orthonormal}; Lem.~\ref{bes:lem-deriv-kernels}; Thm.~\ref{bes:thm-schur} &
+{\footnotesize\lean{New/\allowbreak{}Spanning/\allowbreak{}Bessel/}} \\
+\quad \S\ref{bes:subsec-cut-tail}.\ Decay majorants and cut-pair construction &
+Lem.~\ref{bes:lem-tail-vol}; Prop.~\ref{bes:prop-cut-tail}; Def.~\ref{bes:def-bessel-system} &
+{\footnotesize\lean{New/\allowbreak{}Spanning/\allowbreak{}Bessel/}} \\
+\quad \S\ref{bes:subsec-gram-section}.\ Explicit Gram sections on the open cell &
+Def.~\ref{bes:def-gram-section}; Prop.~\ref{bes:prop-section-bounds}; Lem.~\ref{bes:lem-cell-perturb}; Thm.~\ref{bes:thm-section-witt} &
+{\footnotesize\lean{New/\allowbreak{}Spanning/\allowbreak{}Bessel/}} \\
+\quad \S\ref{bes:subsec-mean-sobolev}.\ Mean-value measure and Sobolev trace bounds &
+Thm.~\ref{bes:thm-mean-value}; Lem.~\ref{bes:lem-unfold-logderiv}; Thm.~\ref{bes:thm-sobolev} &
+{\footnotesize\lean{New/\allowbreak{}Spanning/\allowbreak{}Bessel/}} \\
+\quad \S\ref{bes:subsec-opencell-filling}.\ Open-cell contractions and filling data &
+Lem.~\ref{bes:lem-cell-size}; Thms.~\ref{bes:thm-opencell-bound}, \ref{bes:thm-filling-data}, \ref{bes:thm-opencell-pairing} &
+{\footnotesize\lean{New/\allowbreak{}Spanning/\allowbreak{}Bessel/}} \\
+\midrule
+
+\textbf{\S\ref{sec:frames-foundations}.\ Unified floor-and-shell sieve systems} &
+Abstract local-place sieve foundations &
+{\footnotesize\lean{New/\allowbreak{}Spanning/\allowbreak{}Frames/}} \\
+\quad \S\ref{fra:subsec-levels}.\ Place data and floor measures &
+Def.~\ref{fra:def-place-datum}; Lem.~\ref{fra:lem-orbit-pushforward}; Prop.~\ref{fra:prop-measure-invariance} &
+{\footnotesize\lean{New/\allowbreak{}Spanning/\allowbreak{}Frames/}} \\
+\quad \S\ref{fra:subsec-gauges}.\ Size filtrations and two-gauge comparison &
+Def.~\ref{fra:def-size-filtration}; Lem.~\ref{fra:lem-size-calculus}; Props.~\ref{fra:prop-gauge-descent}, \ref{fra:prop-minors-heads} &
+{\footnotesize\lean{New/\allowbreak{}Spanning/\allowbreak{}Frames/}} \\
+\quad \S\ref{fra:subsec-fiber}.\ Fiber measures and top quadric &
+Lem.~\ref{fra:lem-disintegration-cont}; Prop.~\ref{fra:prop-top-quadric-fiber} &
+{\footnotesize\lean{New/\allowbreak{}Spanning/\allowbreak{}Frames/}} \\
+\quad \S\ref{fra:subsec-correlations}.\ Gauges, near points, partial correlations &
+Def.~\ref{fra:def-gauge-kernel}; Lem.~\ref{fra:lem-near-balanced}; Prop.~\ref{fra:prop-partial-corr} &
+{\footnotesize\lean{New/\allowbreak{}Spanning/\allowbreak{}Frames/}} \\
+\quad \S\ref{fra:subsec-plancherel}.\ Quadric volumes and Heisenberg Plancherel &
+Lems.~\ref{fra:lem-quadric-solved}--\ref{fra:lem-floor-mass}; Thms.~\ref{fra:thm-quadric-plancherel}, \ref{fra:thm-heisenberg-parseval} &
+{\footnotesize\lean{New/\allowbreak{}Spanning/\allowbreak{}Frames/}} \\
+\quad \S\ref{fra:subsec-depth}.\ Depth bounds and position control &
+Lem.~\ref{fra:lem-depth-invariance}; Props.~\ref{fra:prop-deep-rare}--\ref{fra:prop-bounded-depth-position} &
+{\footnotesize\lean{New/\allowbreak{}Spanning/\allowbreak{}Frames/}} \\
+\quad \S\ref{fra:subsec-shells}.\ Frame separation, gains, dyadic shells &
+Thm.~\ref{fra:thm-one-frame}; Prop.~\ref{fra:prop-frame-separation}; Thm.~\ref{fra:thm-three-gains}; Def.~\ref{fra:def-shell}; Thm.~\ref{fra:thm-dyadic-shells} &
+{\footnotesize\lean{New/\allowbreak{}Spanning/\allowbreak{}Frames/}} \\
+\midrule
+
+\textbf{\S\ref{sec:frames-local}.\ Local realizations of sieve systems} &
+Archimedean and finite-place realizations &
+{\footnotesize\lean{New/\allowbreak{}Spanning/\allowbreak{}Frames/}} \\
+\quad \S\ref{frb:subsec-densities}.\ Floor densities and abstract descent &
+Def.~\ref{frb:def-floor-forms}; Lem.~\ref{frb:lem-form-majorant-support}; Prop.~\ref{frb:prop-orbital-inner-bottom}; Thm.~\ref{frb:thm-abstract-descent} &
+{\footnotesize\lean{New/\allowbreak{}Spanning/\allowbreak{}Frames/}} \\
+\quad \S\ref{frb:subsec-real-gauge}.\ Archimedean datum and complex gauge &
+Lem.~\ref{frb:lem-dual-column-gaussian}; Def.~\ref{frb:def-complex-datum}; Prop.~\ref{frb:prop-haar-ratio-common-subspace}; Thm.~\ref{frb:thm-complex-gauge-depth} &
+{\footnotesize\lean{New/\allowbreak{}Spanning/\allowbreak{}Frames/}} \\
+\quad \S\ref{frb:subsec-real-shells}.\ Archimedean shells and band limits &
+Lem.~\ref{frb:lem-real-shell-depth}; Prop.~\ref{frb:prop-real-shell-summation}; Lem.~\ref{frb:lem-real-top-descent}; Prop.~\ref{frb:prop-real-bottom-mass}; Thm.~\ref{frb:thm-real-local-bounds}, Cor.~\ref{frb:cor-bessel-sieve} &
+{\footnotesize\lean{New/\allowbreak{}Spanning/\allowbreak{}Frames/}} \\
+\quad \S\ref{frb:subsec-finite-bessel}.\ Lattice data and finite Bessel vectors &
+Def.~\ref{frb:def-lattice-datum}; Prop.~\ref{frb:prop-standard-level-gauge-masses}; Def.~\ref{frb:def-finite-bessel-vector}; Thm.~\ref{frb:thm-bessel-vector-norms} &
+{\footnotesize\lean{New/\allowbreak{}Spanning/\allowbreak{}Frames/}} \\
+\quad \S\ref{frb:subsec-top-floor}.\ Top-floor pairings and last-entry densities &
+Props.~\ref{frb:prop-scaled-orbital-top}, \ref{frb:prop-fiber-pairing-step}; Thm.~\ref{frb:thm-last-entry-density} &
+{\footnotesize\lean{New/\allowbreak{}Spanning/\allowbreak{}Frames/}} \\
+\quad \S\ref{frb:subsec-finite-shells-fixed}.\ Finite shells and fixed-line saving &
+Props.~\ref{frb:prop-finite-depth-heads}--\ref{frb:prop-outside-congruence-mass}; Lem.~\ref{frb:lem-fixed-line-one-place}; Thm.~\ref{frb:thm-fixed-line-places} &
+{\footnotesize\lean{New/\allowbreak{}Spanning/\allowbreak{}Frames/}} \\
+
+\end{longtable}

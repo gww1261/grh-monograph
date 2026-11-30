@@ -1,0 +1,80 @@
+\section{Theorems~A, B, C and the main height inequality}\label{sec:main}
+
+Fix parameters $P = (q_0, d)$ and admissible data $D$ as in Paper~I~\cite{PaperI}, and write $L = \log b$, $d_T = \dim_{\C}\mathcal T$, and $\main = m k h_{\mathrm{dir}}$. We recall the three global theorems of the series---Theorem~A from Paper~I~\cite{PaperI}, Theorem~B from Paper~III~\cite{PaperIII}, and Theorem~C from Part~I of the present paper (Theorem~\ref{thm:C-standalone})---and deduce the main inequality $m\,\rem \le f a L^5$.
+
+\begin{theoremA}[Short forms and index bound; Paper~I~\cite{PaperI}]\label{thm:A-recall}
+For admissible data $D$, let $\mathcal S$ be the space of ramified source forms with integral submodule $\mathcal S^{\mathrm{int}}$, and let $\mathfrak p_g : \mathcal S \to \mathcal T$ ($g \in \overline{G}$) be the normalized Poincar\'e series operators.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Short forms.)} The space $\mathcal S$ is spanned over $\C$ by the forms $\phi \in \mathcal S^{\mathrm{int}}$ satisfying
+\[
+\|\Theta_1 \mathfrak p_g \phi\|_\sigma^2 \le \exp\bigl(\main - m\,\rem + f a L^4\bigr)
+\]
+for every $g \in \overline{G}$ and every field automorphism $\sigma \in \mathrm{Aut}(\C)$.
+\item \emph{(Index bound.)} For every finite subset $t \subset \overline{G}$ and every finite family $y$ in $\mathcal T$ each of whose members lies in $\mathfrak p_g(\mathcal S^{\mathrm{int}})$ for some $g \in t$, the family $y$ has index at most $(\#t)\cdot(\dim_{\C}\mathcal S)\cdot 2 f a L^3$ in the target twisted lattice.
+\end{enumerate}
+\end{theoremA}
+
+\begin{theoremB}[Spanning by translates; Paper~III~\cite{PaperIII}]\label{thm:B-recall}
+For admissible data $D$, we have $d_T \ge 1$, and there exists a finite subset $t \subset \overline{G}$ satisfying
+\[
+(\#t)\cdot \dim_{\C}\mathcal S \le 5 d_T \log(1 + 2 b^2)
+\qquad\text{and}\qquad
+\dim_{\C}\Biggl(\sum_{g \in t} \mathfrak p_g(\mathcal S)\Biggr) \ge \Bigl(1 - \frac{4}{b^2}\Bigr) d_T.
+\]
+\end{theoremB}
+
+\begin{theoremC}[Integral forms are long; Theorem~\ref{thm:C-standalone}]\label{thm:C-recall}
+For admissible data $D$, let $y_1,\dots,y_n \in \mathcal T$ be linearly independent over $\C$ with $n \ge (1 - 4/b^2)d_T$, of index at most $\delta$ and covolume at most $c$ in the target twisted lattice. Then
+\[
+d_T \bigl(\main - 3 f a L^4\bigr) \le c + 2\delta.
+\]
+\end{theoremC}
+
+\begin{theorem}[Main inequality]\label{thm:star}
+For every admissible datum $D$, Theorems~A, B, and~C imply
+\[
+m\,\rem \le f a L^5.
+\]
+\end{theorem}
+\begin{proof}
+Set $\ell_0 = f a L^4$, $\beta = \main - m\,\rem + \ell_0$, and $\eta = 10\log(1 + 2 b^2)\,f a L^3$.
+
+By Theorem~B, we have $d_T \ge 1$ and there exists a finite subset $t \subset \overline{G}$ with
+\[
+(\#t)\cdot \dim_{\C}\mathcal S \le 5 d_T \log(1 + 2 b^2)
+\]
+such that the subspace $U = \sum_{g \in t} \mathfrak p_g(\mathcal S) \subset \mathcal T$ has dimension $n = \dim_{\C} U$ satisfying $(1 - 4/b^2)d_T \le n \le d_T$. Let $\Sigma \subset \mathcal S^{\mathrm{int}}$ be the set of short integral forms supplied by Theorem~A(a). Since $\Sigma$ spans $\mathcal S$ over $\C$, the union $\bigcup_{g \in t} \mathfrak p_g(\Sigma)$ spans $U$. Extracting a basis of $U$ from this spanning set produces linearly independent vectors $y_1,\dots,y_n \in \mathcal T$ such that each $y_i$ has the form $\mathfrak p_{g_i}\phi_i$ with $g_i \in t$ and $\phi_i \in \Sigma$.
+
+\emph{Covolume upper bound.} By Theorem~A(a), each $y_i$ satisfies $\|\Theta_1 y_i\|_\sigma^2 \le e^\beta$ for every $\sigma \in \mathrm{Aut}(\C)$. Applying Lemma~\ref{lem:hadamard}(a) shows that the family $y = (y_1,\dots,y_n)$ has covolume at most $n\beta$.
+
+\emph{Index upper bound.} Since each $y_i \in \mathfrak p_{g_i}(\mathcal S^{\mathrm{int}})$ with $g_i \in t$, Theorem~A(b) implies that $y$ has index at most
+\[
+(\#t)\cdot(\dim_{\C}\mathcal S)\cdot 2 f a L^3
+\le 5 d_T \log(1 + 2 b^2)\cdot 2 f a L^3
+= d_T \eta.
+\]
+
+\emph{Comparison with Theorem~C.} Applying Theorem~C to $y_1,\dots,y_n$ with $c = n\beta$ and $\delta = d_T \eta$ gives
+\[
+d_T \bigl(\main - 3\ell_0\bigr) \le n\bigl(\main - m\,\rem + \ell_0\bigr) + 2 d_T \eta.
+\]
+From Paper~I~\cite{PaperI}, $\main + \ell_0 \ge 0$ for admissible data $D$. Since $n \le d_T$, it follows that $n(\main + \ell_0) \le d_T(\main + \ell_0)$. Substituting this upper bound into the right-hand side and cancelling $d_T \main$ from both sides yields
+\[
+n\,m\,\rem \le d_T \bigl(4\ell_0 + 2\eta\bigr).
+\]
+
+\emph{Elimination of $d_T/n$.} For admissible data $D$, $b \ge 3$ so $4/b^2 \le \tfrac{1}{2}$, whence $n \ge (1 - 4/b^2)d_T \ge \tfrac{1}{2} d_T > 0$ (as $d_T \ge 1$). Dividing by $n > 0$ and using $d_T/n \le 2$ gives
+\[
+m\,\rem \le 2\bigl(4\ell_0 + 2\eta\bigr)
+= 8 f a L^4 + 40 \log(1 + 2 b^2)\,f a L^3.
+\]
+Since $b \ge 3$, we have $1 + 2 b^2 \le b^3$, so $\log(1 + 2 b^2) \le 3\log b = 3 L$. Consequently
+\[
+m\,\rem \le (8 + 120) f a L^4 = 128 f a L^4 \le f a L^5,
+\]
+because $L = \log b \ge 128$ for all admissible data $D$ (Paper~I~\cite{PaperI}).
+\end{proof}
+
+\begin{remark}[Cancellation of the main terms]
+The main amount $\main = m k h_{\mathrm{dir}}$ appears with identical coefficient $d_T$ on both sides of the comparison between Theorem~A(a) and Theorem~C and cancels completely. Inside Theorem~A(a), the archimedean divisibility gains $2\sum_\ell \mathrm{gain}_\ell\log\ell$ cancel against the scaling factor $c_B$, while inside the definition of $\rem$ (Paper~I~\cite{PaperI}), the main logarithmic terms $\log x$, $\log x_1$, and $c_1$ of the prime sums cancel against the main scale $s_{\mathrm{main}}$.
+\end{remark}

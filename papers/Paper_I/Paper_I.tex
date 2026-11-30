@@ -1,0 +1,82 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{array,booktabs,longtable}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{notation}[theorem]{Notation}
+
+\newcommand{\lean}[1]{{\ttfamily\small\def\_{\textunderscore\allowbreak}#1}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\hgt}{\operatorname{ht}}
+\newcommand{\rem}{\mathrm{rem}}
+\newcommand{\main}{\mathrm{main}}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+\newcommand{\status}[1]{\noindent\begingroup\small\color{black!78}\textbf{Scope and Lean correspondence.}\ #1\endgroup\par\medskip}
+
+\title[Paper I: Admissible Data, Grid Objects, and Theorem A]{The Riemann Hypothesis via the Alp\"oge--Claude Method,\\Paper~I: Admissible Data, Grid Objects, and Proof of Theorem~A}
+\author{Joowon Seo}
+\date{29 November 2026}
+\subjclass[2020]{11M26, 11F70, 11F27, 11G15}
+\thanks{Prepared in collaboration with Claude Opus 5.5 and Gemini 4 Neon. This five-paper monograph series provides a human-readable mathematical exposition of the Alp\"oge--Claude proof of the Generalized Riemann Hypothesis and the Riemann Hypothesis~\cite{Alpoge}, corresponding to the Lean~4 formalization \texttt{grh-lean} by L.~Sernau et al.\ (Anthropic) and Claude~\cite{GRHLean} (commit \texttt{72fead10}, Lean~v4.35.0, Mathlib commit \texttt{56a00585}), released under the Apache License~2.0 (Copyright~2026 Anthropic, PBC)}
+
+\raggedbottom
+\begin{document}
+\sloppy
+\begin{abstract}
+Paper~I of a strictly acyclic five-paper monograph series presenting a human-readable mathematical exposition of the Alp\"oge--Claude proof of GRH and RH \cite{Alpoge,GRHLean}. Containing no forward citations to Papers~II--V and self-contained modulo standard background theorems explicitly cited where used, this paper defines the shared parameters, proves the existence of admissible data and the master logarithmic scale-inequality ledger, constructs the hermitian grid objects and integral vacuum, and proves Theorem~A in bottom-up order (jet divisibility, non-split normal forms, sharpness of jet valuations, elementary divisors, composite-lift divisibility, seesaw inputs and identity, and archimedean size bounds).
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\part{Admissible Data, Scale Ledger, and Grid Objects}
+\input{sections/intro}
+\input{sections/05-data}
+\input{sections/17-existence}
+\input{sections/scale_and_gaps}
+\input{sections/23-vacuum}
+\part{Complete Bottom-Up Proof of Theorem A}
+\input{sections/10-jets}
+\input{sections/11-normalform}
+\input{sections/12-standard}
+\input{sections/21-objects}
+\input{sections/22-level}
+\input{sections/pI_sharpness_full}
+\input{sections/37-elemdiv}
+\input{sections/p1_sharpness_objects_divisibility}
+\input{sections/15-nonexc}
+\input{sections/16-exceptional}
+\input{sections/13-composite}
+\input{sections/39-seesawinputs}
+\input{sections/24-seesaw}
+\input{sections/38-sizeinputs}
+\input{sections/25-size}
+\input{sections/14-thmA}
+
+\input{sections/appendix_lean}
+\def\sectionname{}
+\input{sections/refs}
+\end{document}

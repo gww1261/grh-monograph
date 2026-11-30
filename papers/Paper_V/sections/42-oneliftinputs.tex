@@ -1,0 +1,200 @@
+\section{The one-lift inputs (O1)--(O2)}\label{sec:oneliftinputs}
+
+Fix $1 \le j \le m$ and the descent pair $O_{j,\vartheta} = (W_j, V_j)$ at a twist $\vartheta$ of conductor $Q$, with divided splitting $V_j = V'' \oplus V^\circ$ where $V''$ is definite and $V^\circ$ is the standard definite space of rank $\le t$ (Section~\ref{sec:onelift-full}). Before assembling the comparison operator (Theorem~\ref{thm:O1}) and the Hecke-ratio height bound (Theorem~\ref{thm:O2}), we establish the general properties of point forms, Hecke adjoints, false lifts, and orthogonal projections on a descent pair $O = (W, I_n)$.
+
+\subsection{Point forms, Hecke adjoints, and projection norms on definite spaces}
+
+Let $O = (W, I_n)$ be a descent pair of ranks $r < n$ with chosen places $M$, twist places $Q$, union $S_O = M \cup Q$, level group $K_O \subset K_0(n)$, level character $\chi_O$, and space of algebraic modular forms $\mathcal{A}(O)$~\cite{Gross}. For each $\sigma \in \operatorname{Aut}(\C)$, define the $\sigma$-conjugate pairing
+\[
+\langle \varphi, \varphi' \rangle_\sigma = \sigma^{-1}\!\biggl(\mathcal{S}_{K_O}\bigl(g \mapsto \langle \sigma\circ\varphi(g), \sigma\circ\varphi'(g)\rangle_{\mathrm{Gram}}\bigr)\biggr)
+\]
+and the squared $\sigma$-norm $\|\varphi\|_\sigma^2 = \mathcal{S}_{K_O}\bigl(g \mapsto \|\sigma\circ\varphi(g)\|_{\mathrm{Gram}}^2\bigr) = \re\sigma(\langle\varphi,\varphi\rangle_\sigma)$.
+
+Recall from Proposition~\ref{prop:tested-point-forms} in Section~\ref{sec:onelift-constituents} the point forms $\delta^{\mathrm{pt}}_{h; Y, e'}(v) \in \mathcal{A}(O)$ and their inner-product and normalized-descent formulas.
+
+\begin{proposition}[Hecke adjoints and non-expansiveness of projections at every $\sigma$]\label{prop:tested-projection}
+Let $O = (W, I_n)$ be a descent pair, $e_0 \in \C[\prod_{v \in M} GL_r(k_v)]$ a central idempotent, and $Z \subset \mathcal{A}(O)$ a subspace.
+\begin{enumerate}[label=(\alph*)]
+\item For every $\sigma \in \operatorname{Aut}(\C)$, the pairing $\langle\cdot,\cdot\rangle_\sigma$ is the restriction of a right-translation-invariant pairing on smooth forms that is $(\sigma^{-1}\circ\mathrm{conj}\circ\sigma)$-semilinear in the first argument. Consequently, for every split place $w \notin S_O \cup \overline{S_O}$ and every $X \in \C$, the adjoint of $H_w(X)$ for $\langle\cdot,\cdot\rangle_\sigma$ is $H_{\bar w}(\sigma^{-1}(\overline{\sigma(X)}))$, which commutes with $H_w(X)$ (so $H_w(X)$ is normal for $\langle\cdot,\cdot\rangle_\sigma$). Moreover, $\prod_{v \in M} GL_r(k_v)$ preserves $\langle\cdot,\cdot\rangle_\sigma$, and $e_0$ is self-adjoint for $\langle\cdot,\cdot\rangle_\sigma$.
+\item For every $\sigma \in \operatorname{Aut}(\C)$, $\operatorname{im} H_w(X)$ is orthogonal to $\ker H_w(X)$ with respect to $\langle\cdot,\cdot\rangle_\sigma$, and for $\sigma = 1$ one has $(\operatorname{im} H_w(X))^\perp \subseteq \ker H_w(X)$.
+\item For any split place $w \notin S_O \cup \overline{S_O}$, define the space of \emph{false lifts} at $w$ by
+\[
+\mathcal{F}_w(e_0, Z) = \operatorname{im}(e_0) \cap \ker H_w(X_{O,w}) \cap Z.
+\]
+If $y \in \mathcal{A}(O)$ is orthogonal (for $\sigma = 1$) to $\mathcal{F}_w(e_0, Z^\perp)$ for every such $w$, then
+\[
+y \in Z + \bigl(\ker(e_0) + \operatorname{im} H_w(X_{O,w})\bigr)
+\]
+for every such $w$.
+\item Suppose $Z \subseteq \operatorname{im}(e_0) \cap \ker H_w(X_{O,w})$ for some split place $w \notin S_O \cup \overline{S_O}$. If $y \in \mathcal{A}(O)$ is orthogonal to $\mathcal{F}_{w'}(e_0, Z^\perp)$ for all split $w' \notin S_O \cup \overline{S_O}$, then the orthogonal projection $\mathrm{pr}_Z$ onto $Z$ (for $\sigma = 1$) satisfies
+\[
+\|\mathrm{pr}_Z y\|_\sigma^2 \le \|y\|_\sigma^2
+\qquad\text{for every } \sigma \in \operatorname{Aut}(\C).
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) By definition, $\langle\varphi, \varphi'\rangle_\sigma$ equals $[K_0(n) : K_O]$ times the right-translation-invariant smooth pairing built from the $\sigma$-twisted Gram form $G_\sigma(u, v) = \sigma^{-1}(\langle \sigma\circ u, \sigma\circ v\rangle_{\mathrm{Gram}})$, which is $U(I_n)(E)$-invariant because the Gram matrix has integer entries. By the general Hecke-operator adjoint identity on translation-invariant pairings, $H_w(X)$ has adjoint $H_{\bar w}(\sigma^{-1}(\overline{\sigma(X)}))$; since Hecke operators at split places off the level commute on spherical forms, $H_w(X)$ commutes with its adjoint. Each $g \in \prod_{v \in M} GL_r(k_v)$ acts as a root of unity $c$ times a right translation; since $|\sigma(c)| = 1$, $\sigma^{-1}(\overline{\sigma(c)})c = 1$, so $g$ preserves $\langle\cdot,\cdot\rangle_\sigma$. Because $e_0$ is a central idempotent in $\C[\prod_{v \in M} GL_r(k_v)]$, it is self-adjoint for every invariant pairing $\langle\cdot,\cdot\rangle_\sigma$.
+
+(b) Let $A = H_w(X)$ and let $A'$ be its $\langle\cdot,\cdot\rangle_\sigma$-adjoint from~(a), so $A A' = A' A$. If $Az = 0$, then $\langle A'z, A'z\rangle_\sigma = \langle z, A A' z\rangle_\sigma = \langle z, A' A z\rangle_\sigma = 0$, whence $A'z = 0$ (by positivity of $\|\cdot\|_\sigma^2$) and $\langle Av, z\rangle_\sigma = \langle v, A'z\rangle_\sigma = 0$. For $\sigma = 1$, if $u \in (\operatorname{im} A)^\perp$, then $\langle Au, Au\rangle_1 = \langle u, A'Au\rangle_1 = \langle u, A(A'u)\rangle_1 = 0$, so $Au = 0$.
+
+(c) Put $A = H_w(X_{O,w})$. Since $e_0$ is self-adjoint for $\sigma = 1$, $(\ker e_0)^\perp = \operatorname{im} e_0$. Together with~(b),
+\[
+\bigl(Z + (\ker e_0 + \operatorname{im} A)\bigr)^\perp = Z^\perp \cap \operatorname{im}(e_0) \cap (\operatorname{im} A)^\perp \subseteq \mathcal{F}_w(e_0, Z^\perp).
+\]
+Since $y \perp \mathcal{F}_w(e_0, Z^\perp)$, taking orthogonal complements in the finite-dimensional space $\mathcal{A}(O)$ yields $y \in Z + (\ker e_0 + \operatorname{im} A)$.
+
+(d) By~(c), write $y = z + x$ with $z \in Z$ and $x = k + Av$ ($k \in \ker e_0$, $v \in \mathcal{A}(O)$, $A = H_w(X_{O,w})$). For every $\tau \in \operatorname{Aut}(\C)$ and $z' \in Z$, since $z' \in \operatorname{im} e_0 \cap \ker A$, parts~(a) and~(b) give $\langle k, z'\rangle_\tau = \langle e_0 k, z'\rangle_\tau = 0$ and $\langle Av, z'\rangle_\tau = 0$, so $\langle x, z'\rangle_\tau = 0$. Taking $\tau = 1$ shows $z = \mathrm{pr}_Z y$. Taking $\tau = \sigma$ gives $\|y\|_\sigma^2 = \|z + x\|_\sigma^2 = \|z\|_\sigma^2 + \|x\|_\sigma^2 \ge \|z\|_\sigma^2$.
+\end{proof}
+
+\subsection{(O1): the comparison operator}
+
+We recall from Section~\ref{sec:onelift-full} the main objects for the $j$-th lift ($1 \le j \le m$) at a twist $\vartheta$:
+\begin{itemize}
+\item the \emph{carrier} $\varphi^\circ$, the theta lift of the constant function $1$ from $I_m^-$ to $S = E^{2m, m}$;
+\item the functions $\mathsf{F}_i$ on $U(W_j)(\mathbb{A}_E)$ (indexed by choices $i$), defined by integrating $\varphi^\circ$ against a theta kernel on $S$ and independent of $\vartheta$;
+\item the \emph{first factors} $\varphi''_{\vartheta, i}$ on $V''$, the \emph{gluing map} $\operatorname{glue}_\vartheta$ from tuples $(\zeta_i)$ of forms on $V^\circ$ of weight $\mu^-$ and principal level $\varpi^2$ to $\mathcal{A}(O_{j,\vartheta})$ (scaled by $M^{l_1}$ to clear the denominators of the glued lattices $\mathsf{g}_i$), and the twist-independent \emph{period lift} $\Theta^\circ = c'_1\,\operatorname{glue}_1^* \circ \Theta_{j,1}$, characterized by $\langle \zeta, \Theta^\circ y \rangle = \sum_i c_i^\circ \int_{[U(W_j)]} y(g)\,\mathsf{F}_i(g)\,\langle \zeta_i, \theta^\circ(g, \cdot) \rangle\,dg$ with $c_i^\circ = M^{l_1} c_{L_i} |\Gamma_r| c'' \neq 0$.
+\end{itemize}
+
+\begin{proposition}[Three exchanges]\label{prop:three-exchanges}
+There exist $C > 0$ and $c'_\vartheta \neq 0$ with $|c'_\vartheta|^2 = C / \Gamma_j(\vartheta)$ such that $c'_\vartheta\,\Xi_{\vartheta, i} = c''\,\mathsf{F}_i$ for all choices $i$, where $\Xi_{\vartheta, i}$ is the theta series on $U(W_j)$ of $\varphi''_{\vartheta, i}$ and $\Gamma_j(\vartheta)$ is the product of the values $L_*$ at the three exchange pairs of $j$ (the pair of the $j$-th lift and two flat pairs of tame parts $\chi_M^{\pm j}$ at $m$ and $m/2$, twisted by $\vartheta^{\pm 1}$).
+\end{proposition}
+
+\begin{proof}
+This is established in full in Section~\ref{sec:onelift-full} (Theorem~\ref{thm:onelift-3ex-full} and Proposition~\ref{prop:third-ex-theta}): two applications of the exchange theorem (Section~\ref{sec:exchange}) express the carrier $\varphi^\circ$ as a scalar multiple of a class sum of twisted square kernels on $S$, and a third exchange summed over classes of $E^{3m}$ identifies $c'_\vartheta\,\Xi_{\vartheta, i}$ with $c''\,\mathsf{F}_i$, with $|c'_\vartheta|^2 = C / \Gamma_j(\vartheta)$ determined by the three exchange pairs.
+\end{proof}
+
+\begin{proposition}[Products span]\label{prop:products-span}
+If a good form $F$ on $W_j$ satisfies $\int_{[U(W_j)]} F(g)\,\mathsf{F}_i(g)\,\theta^\circ(g, \zeta)\,dg = 0$ for all choices $i$ and all $\zeta$, then $F = 0$. Consequently, $\Theta^\circ$ is injective on good forms.
+\end{proposition}
+
+\begin{proof}
+This is Theorem~\ref{thm:products-span} of Section~\ref{sec:onelift-full}: at a peak of $\bar F$ (whose first minimum is $\ge (5b^{24})^{-1/2}$), sparse theta approximation and Fock Heisenberg decay approximate a linear combination of the $\mathsf{F}_i$ by a fixed bounded function $F_0$ with $F_0(1) \neq 0$, and large-gap discrete-series isolation contradicts $(4b^{n_*} + 1)\cdot 2 < b^{19 n_*}$. Testing $\Theta^\circ y = 0$ against tuples supported in a single coordinate $i$ yields injectivity of $\Theta^\circ$.
+\end{proof}
+
+\begin{proposition}[Periods of false lifts]\label{prop:false-lifts}
+For every good form $y$ on $W_j$, the glued form $\operatorname{glue}_\vartheta(\Theta^\circ y) \in \mathcal{A}(O_{j,\vartheta})$ is orthogonal to all false lifts $\mathcal{F}_w(e_0, (\operatorname{im}\Theta_{j,\vartheta})^\perp)$ at every split place $w$ off the level.
+\end{proposition}
+
+\begin{proof}
+By definition of $\operatorname{glue}_\vartheta$ and $\Theta^\circ$, for any false lift $\Xi \in \mathcal{F}_w(e_0, (\operatorname{im}\Theta_{j,\vartheta})^\perp)$, the pairing $\langle \Xi, \operatorname{glue}_\vartheta(\Theta^\circ y)\rangle$ expands as a finite linear combination of integrals over $[U(W_j)]$ against class sums at principal level $\varpi^2$ of inner products of divided-lattice product forms with $\Xi$. Because $\Xi \in (\operatorname{im}\Theta_{j,\vartheta})^\perp$ is killed by $\mathcal{D}_{O_{j,\vartheta}}$ (by adjointness), lies in $\operatorname{im}(e_0)$ (hence is killed by all nontrivial hyperplane sums at $M_{\mathrm{ch}}$), and is killed by $H_w(X_*)$, every such class sum vanishes by Theorem~\ref{thm:onelift-false-full}(d) (see also Theorem~\ref{thm:gluing-maps-main} of Section~\ref{sec:onelift-full}).
+\end{proof}
+
+\begin{lemma}[Adjoint gluing identity]\label{lem:glue-adjoint}
+On the space of good forms on $W_j$, one has $c'_\vartheta\,\operatorname{glue}_\vartheta^* \Theta_{j,\vartheta} = \Theta^\circ$.
+\end{lemma}
+
+\begin{proof}
+For any tuple $\zeta$ of forms on $V^\circ$ and any good form $y$ on $W_j$, adjointness of lift and descent gives
+\[
+\langle \zeta, \operatorname{glue}_\vartheta^* \Theta_{j,\vartheta} y \rangle = \langle \operatorname{glue}_\vartheta \zeta, \Theta_{j,\vartheta} y \rangle = \int_{[U(W_j)]} y(g)\,\overline{\mathcal{D}_{O_{j,\vartheta}}(\operatorname{glue}_\vartheta \zeta)(g)}\,dg.
+\]
+By the conjugate-descent formula for product forms on glued lattices (Section~\ref{sec:onelift-full}, Theorem~\ref{thm:gluing-maps-main}(c)),
+\[
+\int_{[U(W_j)]} y(g)\,\overline{\mathcal{D}_{O_{j,\vartheta}}(\operatorname{glue}_\vartheta \zeta)(g)}\,dg = \sum_i M^{l_1} c_{L_i} |\Gamma_r| \int_{[U(W_j)]} y(g)\,\Xi_{\vartheta, i}(g)\,\langle \zeta_i, \theta^\circ(g, \cdot) \rangle\,dg.
+\]
+Multiplying by $c'_\vartheta$ and applying Proposition~\ref{prop:three-exchanges} ($c'_\vartheta \Xi_{\vartheta, i} = c'' \mathsf{F}_i$) yields $\langle \zeta, c'_\vartheta \operatorname{glue}_\vartheta^* \Theta_{j,\vartheta} y \rangle = \langle \zeta, \Theta^\circ y \rangle$ for all $\zeta$.
+\end{proof}
+
+\begin{theorem}[(O1): comparison operator]\label{thm:O1}
+Let $h_k$ be the hook number of the weight $\mu^-$ on $V^\circ$, set $U_\vartheta = n_{\mathrm{Aut}} h_k^2\,\operatorname{glue}_\vartheta \operatorname{glue}_\vartheta^* \in \operatorname{End}(\mathcal{A}(O_{j,\vartheta}))$, and put $\rho_\vartheta = \Gamma_j(\vartheta)/\Gamma_j(1)$. Then:
+\begin{enumerate}[label=(\alph*)]
+\item $\rho_\vartheta \neq 0$;
+\item $\langle \Theta_{j,\vartheta} y', U_\vartheta \Theta_{j,\vartheta} y \rangle = \rho_\vartheta \langle y', U^\circ y \rangle$ for all good forms $y', y$ on $W_j$, where $U^\circ$ is positive definite and independent of $\vartheta$;
+\item $U_\vartheta$ maps $\operatorname{im}\Theta_{j,\vartheta}$ into forms orthogonal to all false lifts;
+\item $U_\vartheta$ preserves $\ell$-adic integrality at every prime $\ell \nmid \operatorname{Nm}(Q)$;
+\item $\|U_1 \varphi\|_\sigma \le \exp(3 f m b L^2)\,\|\varphi\|_\sigma$ for every $\varphi \in \mathcal{A}(O_{j,1})$ and every $\sigma \in \operatorname{Aut}(\C)$, where $L = \log b$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a)--(b) By Proposition~\ref{prop:three-exchanges}, $|c'_\vartheta|^2 = C / \Gamma_j(\vartheta)$ with $c'_\vartheta \neq 0$ and $C \neq 0$, so $\rho_\vartheta = |c'_1|^2 / |c'_\vartheta|^2 \neq 0$. By Lemma~\ref{lem:glue-adjoint},
+\[
+\langle \Theta_{j,\vartheta} y', U_\vartheta \Theta_{j,\vartheta} y \rangle = n_{\mathrm{Aut}} h_k^2\,\langle \operatorname{glue}_\vartheta^* \Theta_{j,\vartheta} y', \operatorname{glue}_\vartheta^* \Theta_{j,\vartheta} y \rangle = \frac{n_{\mathrm{Aut}} h_k^2}{|c'_\vartheta|^2}\,\langle \Theta^\circ y', \Theta^\circ y \rangle.
+\]
+Setting $U^\circ = n_{\mathrm{Aut}} h_k^2 |c'_1|^{-2} \Theta^{\circ *}\Theta^\circ$ yields~(b); $U^\circ$ is positive definite because $\Theta^\circ$ is injective by Proposition~\ref{prop:products-span}.
+
+(c) For $z = \Theta_{j,\vartheta} y$, Lemma~\ref{lem:glue-adjoint} gives $U_\vartheta z = n_{\mathrm{Aut}} h_k^2 (c'_\vartheta)^{-1} \operatorname{glue}_\vartheta(\Theta^\circ y)$, which is orthogonal to all false lifts by Proposition~\ref{prop:false-lifts}.
+
+(d) For each class $c$ of $U(V^\circ)$ at principal level $\varpi^2$, pick $\delta_c \in U(V^\circ)(E)$ such that $\delta_c c^{\mathrm{out}}$ is integral above $\ell$. Moving the integral tight frame of the Weyl module $V_{\mu^-}(V^\circ)$ by the unitary involution $\xi \mapsto \overline{\rho(\delta_c^{-1})\bar\xi}$ produces vectors $(\eta_{c,T})_T$ indexed by column fillings $T$ of $\mu^-$ such that:
+\begin{enumerate}[label=(\roman*)]
+\item $\sum_T \langle \eta_{c,T}, \xi \rangle_{\mathrm{Gram}}\,\eta_{c,T} = h_k^2 \xi$ for all $\xi$;
+\item $\rho(\delta_c)\overline{\eta_{c,T}}$ is an integer vector; and
+\item $\|\sigma\circ\eta_{c,T}\|_{\mathrm{Gram}}^2 \le h_k^2$ for every $\sigma \in \operatorname{Aut}(\C)$.
+\end{enumerate}
+Placing $\eta_{c,T}$ in coordinate $(i, c)$ and $0$ elsewhere defines a finite tight frame $(f_a)_{a \in \mathcal{I}}$ of form tuples satisfying $\sum_{a \in \mathcal{I}} \langle f_a, \zeta \rangle f_a = h_k^2 \zeta$, so
+\[
+U_\vartheta \varphi = \sum_{a \in \mathcal{I}} \bigl(n_{\mathrm{Aut}}\langle \operatorname{glue}_\vartheta f_a, \varphi \rangle\bigr)\,\operatorname{glue}_\vartheta f_a.
+\]
+By property~(ii) and the integrality of $\operatorname{glue}_\vartheta$ (Section~\ref{sec:onelift-full}, Theorem~\ref{thm:gluing-maps-main}), each $\operatorname{glue}_\vartheta f_a$ is integral at every $\ell$-adic embedding $\iota_\ell$ and its conjugate $\iota_\ell \circ \mathrm{conj}$. Because $n_{\mathrm{Aut}}$ is divisible by all stabilizer orders, each coefficient $n_{\mathrm{Aut}}\langle \operatorname{glue}_\vartheta f_a, \varphi \rangle$ is integral at $\iota_\ell$ whenever $\varphi$ is integral at $\iota_\ell$, whence $U_\vartheta \varphi$ is integral at $\iota_\ell$.
+
+(e) Taking $\delta_c = 1$ in the tight frame $(f_a)_{a \in \mathcal{I}}$ at $\vartheta = 1$, we have $\|f_a\|_\sigma^2 \le h_k^2$ for every $\sigma \in \operatorname{Aut}(\C)$ and every $a \in \mathcal{I}$. Put $A = f m b L^2$ and $S = e^{2A}\|\varphi\|_\sigma^2$. By the archimedean bound $\|\operatorname{glue}_1 \zeta\|_\sigma^2 \le e^{2A}\|\zeta\|_\sigma^2$ (Section~\ref{sec:onelift-full}, Theorem~\ref{thm:gluing-maps-main}) and Cauchy--Schwarz, each coefficient $c_a = n_{\mathrm{Aut}}\langle \operatorname{glue}_1 f_a, \varphi\rangle$ satisfies
+\[
+|\sigma(c_a)| \le n_{\mathrm{Aut}}\,\|\varphi\|_\sigma\,\sqrt{e^{2A} h_k^2} = n_{\mathrm{Aut}} h_k \sqrt{S}.
+\]
+Summing over $a \in \mathcal{I}$ by the triangle inequality gives, at every pair $(i, c)$ (letting $N_0$ be the number of pairs $(i, c)$),
+\[
+\biggl\|\sigma\circ\biggl(\sum_{a \in \mathcal{I}} c_a f_a\biggr)(i, c)\biggr\|_{\mathrm{Gram}} \le |\mathcal{I}|\,n_{\mathrm{Aut}} h_k^2 \sqrt{S},
+\]
+so $\bigl\|\sum_{a \in \mathcal{I}} c_a f_a\bigr\|_\sigma^2 \le N_0\bigl(|\mathcal{I}|\,n_{\mathrm{Aut}} h_k^2\bigr)^2 S$. From the class-number and filling bounds of~\cite{PaperI} and Section~\ref{sec:onelift-full}, $(N_0 n_{\mathrm{Aut}})^2 \le e^A$, $N_0 \le e^{A/2}$, and both the number of column fillings and $h_k$ are at most $\exp(x^{999})$ with $6 x^{999} \le A/2$, whence
+\[
+N_0\bigl(|\mathcal{I}|\,n_{\mathrm{Aut}} h_k^2\bigr)^2 \le e^{A/2} e^A \exp(6 x^{999}) \le e^{2A}.
+\]
+Applying $\|\operatorname{glue}_1(\cdot)\|_\sigma^2 \le e^{2A}\|\cdot\|_\sigma^2$ to $U_1 \varphi = \operatorname{glue}_1\bigl(\sum_a c_a f_a\bigr)$ gives
+\[
+\|U_1 \varphi\|_\sigma^2 \le e^{2A} \cdot e^{2A} \cdot S = e^{6A}\|\varphi\|_\sigma^2 = \exp(3 f m b L^2)^2 \|\varphi\|_\sigma^2. \qedhere
+\]
+\end{proof}
+
+\subsection{(O2): the height of the Hecke ratios}
+
+For a critical pair $p = (\nu, z)$ and a sign $s \in \{\pm 1\}$, recall $\operatorname{ratio}_p(\vartheta, s) = |L^{M_{\mathrm{ch}} \cup Q}(z, (\nu\vartheta^s)^{-1})| / |L^{M_{\mathrm{ch}}}(z, \nu^{-1})|$ (writing $\operatorname{ratio}_p(\vartheta) = \operatorname{ratio}_p(\vartheta, 1)$). As in~\cite{PaperIV} and Sections~\ref{sec:onelift-constituents} and~\ref{sec:thmC}, a \emph{main pair} for $j$ is a critical pair $p = (\nu, z)$ with $m < z \le r$, tame part $\chi_M^j$, and weight $-c$ satisfying $w_j(\tau) + r - t \le c_\tau \le w_j(\tau)$ for all $\tau \in \Phi$; in particular, every critical pair of the $j$-th lift with $7(m/2) < z \le 7(m/2) + k/2$ is a main pair for $j$.
+
+\begin{lemma}[Factorization of $\rho_\vartheta$ into critical-pair ratios]\label{lem:hv-ratios}
+There exist $e \in \N$, $k/2$ main pairs $p_a$ for $j$, and $5m$ ramified pairs $q_b$ with signs $s_b \in \{\pm 1\}$ (independent of $\vartheta$) such that
+\[
+\rho_\vartheta = \operatorname{Nm}(Q)^e \prod_{a=1}^{k/2} \operatorname{ratio}_{p_a}(\vartheta)^2 \prod_{b=1}^{5m} \operatorname{ratio}_{q_b}(\vartheta, s_b)^2.
+\]
+\end{lemma}
+
+\begin{proof}
+This is Theorem~\ref{thm:onelift-hecke-full}(b) of Section~\ref{sec:onelift-constituents}.
+\end{proof}
+
+\begin{proposition}[Untwisted lift norm height]\label{prop:lift-norm}
+For a main pair $p = (\nu, z)$ for $j$, the constant family $\|\varphi_{p,1}\|^2$ has height at most $\mathrm{budget} - \sum_{\tau \in \Phi} s_\infty(\kappa_\tau)$, where $s_\infty(i) = \log i! + i\log(M/\Omega)$.
+\end{proposition}
+
+\begin{proof}
+This is Proposition~\ref{prop:alg-part-size}(d) of Section~\ref{sec:onelift-constituents}.
+\end{proof}
+
+\begin{proposition}[Small pairings with test forms]\label{prop:small-pairing}
+For a main pair $p$ for $j$ and a flat pair $q_2 = (\nu_2, 2)$ on $4$ indices, there exists $c_0 \neq 0$ with $|\sigma(c_0)| \le \exp(f m b / k + 3 x^{34})$ for all $\sigma \in \operatorname{Aut}(\C)$ such that for every prime $\ell$, every $\iota_\ell : \C \hookrightarrow \C_\ell$, and every twist $\vartheta$ with $\ell \nmid \operatorname{Nm}(Q)$, some test form $\Xi$ at $\ell$ satisfies
+\[
+\bigl|\iota_\ell\bigl(c_0\,\operatorname{ratio}_{q_2}(\vartheta)\bigr)\bigr|\,\ell^{-s_{\mathrm{fin}}^{\mathrm{tot}}(\ell)} \le \bigl|\iota_\ell\langle \Xi, \varphi_{p,\vartheta}\rangle\bigr|.
+\]
+\end{proposition}
+
+\begin{proof}
+This is Proposition~\ref{prop:four-block-seesaw}(c) of Section~\ref{sec:onelift-constituents}.
+\end{proof}
+
+\begin{proposition}[Height of one main-pair inverse ratio]\label{prop:main-ratio}
+For a regular family $(\xi_\iota)$ and a main pair $p$ for $j$, the family $\iota \mapsto \operatorname{ratio}_p(\xi_\iota^j)^{-1}$ has height at most $6\,\mathrm{budget} - h_{\mathrm{dir}}$, where $h_{\mathrm{dir}} = \sum_{\tau \in \Phi}(s_\infty(\kappa_\tau) - s_{\mathrm{fin}}(\kappa_\tau, \tau))$.
+\end{proposition}
+
+\begin{proof}
+This is Theorem~\ref{thm:onelift-hecke-full}(a) of Section~\ref{sec:onelift-constituents}.
+\end{proof}
+
+\begin{theorem}[(O2): height of inverse Hecke ratios]\label{thm:O2}
+For a regular family $(\xi_\iota)$ of $m$-fold twists, the family $\iota \mapsto \rho_{\xi_\iota^j}^{-1}$ has height at most $10 m x_1 + k(6\,\mathrm{budget} - h_{\mathrm{dir}})$.
+\end{theorem}
+
+\begin{proof}
+This is Theorem~\ref{thm:onelift-hecke-full}(c) of Section~\ref{sec:onelift-constituents}, combining Lemma~\ref{lem:hv-ratios}, Proposition~\ref{prop:main-ratio}, and the height calculus of Section~\ref{sec:heights}.
+\end{proof}
+
+With Theorems~\ref{thm:O1} and~\ref{thm:O2} and the constituent proofs in Sections~\ref{sec:onelift-full} and~\ref{sec:onelift-constituents}, all inputs for the proof of Theorem~\ref{thm:onelift} in Section~\ref{sec:onelift} are established.

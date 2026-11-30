@@ -1,0 +1,260 @@
+\section{Heights, the product formula, and twisted lattices}\label{sec:heights}
+
+This section develops the adelic height calculus for families indexed by $\ell$-adic embeddings, the colength calculus over valuation rings, and the twisted-lattice comparison theorem (Theorem~\ref{thm:cov-index}), which serves as the arithmetic engine underlying Theorem~C.
+
+\subsection{Heights of families indexed by \texorpdfstring{$\ell$}{l}-adic places}
+
+Let $\mathcal I$ be the set of pairs $\iota = (\ell,\iota)$ consisting of a rational prime $\ell$ and a field isomorphism $\iota : \C \xrightarrow{\sim} \overline{\Q}_\ell$. On $\overline{\Q}_\ell$, let $\|\cdot\|$ denote the unique $\ell$-adic absolute value normalized by $\|\ell\| = \ell^{-1}$. For $\iota = (\ell,\iota) \in \mathcal I$, write $\overline{\iota} = (\ell, z \mapsto \iota(\overline{z})) \in \mathcal I$ for its complex conjugate, and $\mathcal O_\iota = \{z \in \C : \|\iota(z)\| \le 1\}$ for the corresponding valuation subring of $\C$.
+
+\begin{definition}[Height of an $\ell$-adic family]\label{def:height}
+A family $y = (y_\iota)_{\iota \in \mathcal I}$ of complex numbers has \emph{height at most $c \in \R$} if there exist $H \in \C^\times$, $\alpha \in \R$, and a function $h : \{\text{primes}\} \to [0,\infty)$ such that:
+\begin{enumerate}[label=(\roman*)]
+\item $|\sigma(H)| \le e^\alpha$ for every field automorphism $\sigma \in \mathrm{Aut}(\C)$;
+\item $\|\iota(H y_\iota)\| \le \ell^{h(\ell)}$ for every $\iota = (\ell,\iota) \in \mathcal I$;
+\item $\alpha + \sum_{\ell \in T} h(\ell)\log \ell \le c$ for every finite set $T$ of primes.
+\end{enumerate}
+\end{definition}
+
+The multiplier $H$ and the archimedean bound $\alpha$ are uniform across $\mathcal I$, whereas $y_\iota$ may vary with $\iota$: each prime $\ell$ may select its own member of the family.
+
+\begin{lemma}[Height calculus]\label{lem:height-calculus}
+Let $y, y' : \mathcal I \to \C$ be families and $c, c' \in \R$.
+\begin{enumerate}[label=(\alph*)]
+\item If $H \in \C^\times$, $\alpha \in \R$, and $e : \{\text{primes}\} \to \R$ (of arbitrary sign) satisfy $|\sigma(H)| \le e^\alpha$ for all $\sigma \in \mathrm{Aut}(\C)$, $\|\iota(H y_\iota)\| \le e^{e(\ell)}$ for all $\iota \mid \ell$, and $\alpha + \sum_{\ell \in T} e(\ell) \le c$ for every finite set $T$ of primes, then $y$ has height at most $c$.
+\item If $y$ has height at most $c \le c'$ and $\|\iota(y'_\iota)\| \le \|\iota(y_\iota)\|$ for every $\iota \in \mathcal I$, then $y'$ has height at most $c'$. In particular, if $N_\iota \in \Z_{\ge 1}$ is coprime to $\ell$ for each $\iota \mid \ell$ and $q_\iota \in \Q$, then $\iota \mapsto N_\iota^{q_\iota} y_\iota$ has height at most $c'$.
+\item If $y$ has height at most $c$ and $y'$ has height at most $c'$, then the pointwise product $y y'$ has height at most $c + c'$. By induction, for any finite product $\prod_{i \in s} y^{(i)}$ with each $y^{(i)}$ of height at most $c_i$, the product has height at most $\sum_{i \in s} c_i$; in particular, $y^n$ has height at most $n c$ for every $n \in \Z_{\ge 0}$.
+\item If $H \in \C^\times$ satisfies $|\sigma(H)| \le e^c$ for all $\sigma \in \mathrm{Aut}(\C)$, then the constant family $\iota \mapsto H^{-1}$ has height at most $c$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Define $h(\ell) = \max(e(\ell),0)/\log\ell \ge 0$. For each $\iota \mid \ell$, since $e(\ell) \le \max(e(\ell),0) = h(\ell)\log\ell$, we have $\|\iota(H y_\iota)\| \le e^{e(\ell)} \le \ell^{h(\ell)}$. For any finite set $T$ of primes, let $T_+ = \{\ell \in T : e(\ell) > 0\}$; then $\alpha + \sum_{\ell \in T} h(\ell)\log\ell = \alpha + \sum_{\ell \in T_+} e(\ell) \le c$.
+
+(b) Retain the same $(H,\alpha,h)$ from $y$: then $\|\iota(H y'_\iota)\| = \|\iota(H)\|\cdot\|\iota(y'_\iota)\| \le \|\iota(H)\|\cdot\|\iota(y_\iota)\| \le \ell^{h(\ell)}$ and $\alpha + \sum_{\ell \in T} h(\ell)\log\ell \le c \le c'$. For the second statement, write $q_\iota = a/b$ with $b \in \Z_{\ge 1}$; then $(N_\iota^{q_\iota})^b = N_\iota^a \in \Q^\times$ is an $\ell$-adic unit since $\gcd(\ell, N_\iota) = 1$, whence $\|\iota(N_\iota^{q_\iota})\|^b = \|\iota(N_\iota^a)\| = 1$ and thus $\|\iota(N_\iota^{q_\iota})\| = 1$.
+
+(c) If $(H,\alpha,h)$ witnesses height $\le c$ for $y$ and $(H',\alpha',h')$ witnesses height $\le c'$ for $y'$, then $(H H', \alpha + \alpha', h + h')$ satisfies $|\sigma(H H')| \le e^{\alpha+\alpha'}$, $\|\iota(H H' y_\iota y'_\iota)\| \le \ell^{h(\ell)+h'(\ell)}$, and $(\alpha+\alpha') + \sum_{\ell \in T}(h(\ell)+h'(\ell))\log\ell \le c + c'$. The finite-product and power statements follow by induction on $\#s$ and $n$, with the empty product having height $0$ via $H = 1$, $\alpha = 0$, $h \equiv 0$.
+
+(d) Take multiplier $H$, $\alpha = c$, and $h \equiv 0$: then $\|\iota(H \cdot H^{-1})\| = \|\iota(1)\| = 1 = \ell^0$.
+\end{proof}
+
+\begin{lemma}[Logarithmic product formula on $\Q^\times$]\label{lem:product-formula}
+For every $q \in \Q^\times$,
+\[
+\log|q| + \sum_{p} \log|q|_p = 0,
+\]
+where the sum runs over all rational primes $p$ (with only finitely many nonzero terms).
+\end{lemma}
+\begin{proof}
+By unique factorization in $\Z$, $|q| = \prod_p p^{v_p(q)}$ and $|q|_p = p^{-v_p(q)}$ for every prime $p$, with $v_p(q) = 0$ for all but finitely many $p$. Taking logarithms gives $\log|q| = \sum_p v_p(q)\log p = -\sum_p \log|q|_p$.
+\end{proof}
+
+\begin{lemma}[Algebraicity and norm bound for elements with bounded conjugates]\label{lem:alg}
+Let $H \in \C$. If the set $\{|\sigma(H)| : \sigma \in \mathrm{Aut}(\C)\}$ is bounded, then $H$ is algebraic over $\Q$. Moreover, if $F$ is an algebraically closed valued field of characteristic $0$ with $\#F = \#\C$ and $\|\iota(H)\|_F \le e^b$ for every field isomorphism $\iota : \C \xrightarrow{\sim} F$, then the field norm $N = N_{\Q(H)/\Q}(H) \in \Q$ satisfies
+\[
+\|N\|_F \le e^{n b}, \qquad n = [\Q(H):\Q].
+\]
+\end{lemma}
+\begin{proof}
+Since $\Q$ is countable and $\#\C = 2^{\aleph_0}$, the transcendence degree $\mathrm{trdeg}_{\Q}(\C)$ equals $2^{\aleph_0}$. If $H$ were transcendental over $\Q$, then for any transcendental $w \in \C$ we would have $\mathrm{trdeg}_{\Q(H)}(\C) + 1 = \mathrm{trdeg}_{\Q}(\C) = 2^{\aleph_0}$, and hence $\mathrm{trdeg}_{\Q(H)}(\C) = \mathrm{trdeg}_{\Q(w)}(\C) = 2^{\aleph_0}$. Because $\C$ is an algebraically closed extension of both $\Q(H)$ and $\Q(w)$ of the same transcendence degree, Steinitz's theorem implies that the field isomorphism $\Q(H) \xrightarrow{\sim} \Q(w)$ sending $H \mapsto w$ extends to an automorphism $\sigma \in \mathrm{Aut}(\C)$, making $|\sigma(H)| = |w|$ unbounded. Hence $H$ is algebraic over $\Q$ of finite degree $n = [\Q(H):\Q]$.
+
+For the second assertion, because $\Q(H)$ is countable and $\#\C = \#F = 2^{\aleph_0}$, both $\C$ and $F$ are algebraically closed extensions of $\Q(H)$ and $\tau(\Q(H))$, respectively, of the same transcendence degree $2^{\aleph_0}$. By Steinitz's theorem, every $\Q$-embedding $\tau : \Q(H) \hookrightarrow F$ extends to a field isomorphism $\iota : \C \xrightarrow{\sim} F$. Since $N_{\Q(H)/\Q}(H) = \prod_{\tau : \Q(H) \hookrightarrow F} \tau(H)$ in $F$, taking norms yields
+\[
+\|N\|_F = \prod_{\tau : \Q(H) \hookrightarrow F} \|\tau(H)\|_F \le \prod_{\tau} e^b = e^{n b}.\qedhere
+\]
+\end{proof}
+
+\begin{proposition}[Product formula for heights]\label{prop:height-nonneg}\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item If the constant family $\iota \mapsto 1$ has height at most $c$, then $c \ge 0$.
+\item If $z \in \C^\times$, the constant family $\iota \mapsto z$ has height at most $c$, and $|\sigma(z)| \le e^{c'}$ for every $\sigma \in \mathrm{Aut}(\C)$, then $-c \le c'$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Let $(H,\alpha,h)$ witness height $\le c$ for $y \equiv 1$. By Lemma~\ref{lem:alg} (applied with $F = \C$ and with $F = \overline{\Q}_\ell$ for each prime $\ell$), $H$ is algebraic of degree $n = [\Q(H):\Q] \ge 1$, and its norm $N = N_{\Q(H)/\Q}(H) \in \Q^\times$ satisfies $|N| \le e^{n\alpha}$ and $|N|_\ell = \|N\|_{\overline{\Q}_\ell} \le \ell^{n h(\ell)}$ for every prime $\ell$. Let $T$ be the finite set of primes dividing the numerator or denominator of $N$. By Lemma~\ref{lem:product-formula},
+\[
+0 = \log|N| + \sum_{\ell \in T} \log|N|_\ell
+\le n\alpha + \sum_{\ell \in T} n h(\ell)\log\ell
+= n\Bigl(\alpha + \sum_{\ell \in T} h(\ell)\log\ell\Bigr) \le n c.
+\]
+Dividing by $n \ge 1$ gives $c \ge 0$.
+
+(b) By Lemma~\ref{lem:height-calculus}(d), the constant family $\iota \mapsto z^{-1}$ has height at most $c'$. By Lemma~\ref{lem:height-calculus}(c), the product family $1 = z \cdot z^{-1}$ has height at most $c + c'$. Applying part~(a) yields $c + c' \ge 0$, i.e., $-c \le c'$.
+\end{proof}
+
+\subsection{Colength over valuation rings}
+
+\begin{definition}[Colength divisibility]\label{def:colength}
+Let $O$ be a commutative ring, let $V$ be an $O$-module, let $M, N \subset V$ be $O$-submodules, and let $z \in O$. We say that $M$ has \emph{colength dividing $z$ in $N$} if, for every $n \in \Z_{\ge 0}$ and every finite family $\Phi : \{1,\dots,n\} \to M$, there exists an $n \times n$ matrix $u \in M_n(O)$ such that $\det u \mid z$ in $O$ and $\sum_{k=1}^n u_{ik}\Phi_k \in N$ for all $1 \le i \le n$.
+\end{definition}
+
+\begin{lemma}[Functorial properties of colength]\label{lem:colength-calculus}
+Let $O$ be a commutative ring and $M, N, P$ submodules of $O$-modules.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Inclusion and divisibility.)} If $M \subset N$, then $M$ has colength dividing $1$ in $N$. If $M$ has colength dividing $z$ in $N$ and $z \mid z'$, then $M$ has colength dividing $z'$ in $N$.
+\item \emph{(Transitivity.)} If $M$ has colength dividing $z$ in $N$ and $N$ has colength dividing $a$ in $P$, then $M$ has colength dividing $z a$ in $P$.
+\item \emph{(Pullback and pushforward.)} If $f : U \to V$ is $O$-linear, $M' \subset f^{-1}(M)$, and $M' \cap f^{-1}(N) \subset N'$, then colength dividing $z$ for $(M,N)$ implies colength dividing $z$ for $(M',N')$. Dually, if $f : V \to U$ is $O$-linear, $M' \subset f(M) + N'$, and $f(N) \subset N'$, then colength dividing $z$ for $(M,N)$ implies colength dividing $z$ for $(M',N')$.
+\item \emph{(Composition of endomorphisms.)} If $f \in \mathrm{End}_O(V)$ satisfies $f(M) \subset M$, $M$ has colength dividing $z$ in $f(M) + a M$, and $M$ has colength dividing $z'$ in $N + a M$, then $M$ has colength dividing $z z'$ in $f(N) + a M$.
+\item \emph{(Hyperplane intersection and Smith normal form.)} If $O$ is a valuation domain, $f : V \to O$ is $O$-linear, and $a \in O$, then $M$ has colength dividing $a$ in $M \cap f^{-1}(a O)$. Consequently, for any matrix $A \in M_n(O)$ with $\det A \mid z$ and $\mathrm{im}(A) \subset L \subset O^n$, $O^n$ has colength dividing $z$ in $L$; in particular $O^n$ has colength dividing $a^n$ in $a O^n$.
+\item \emph{(Length bound over a DVR.)} If $O$ is a discrete valuation ring, $M$ is finitely generated, and $M$ has colength dividing $z$ in $N$, then the relative length $\mathrm{length}_O(M / (M \cap N))$ is at most $\mathrm{length}_O(O / z O)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Take $u = I_n$ for $M \subset N$; divisibility is transitive.
+
+(b) Given $\Phi : \{1,\dots,n\} \to M$, choose $u \in M_n(O)$ with $\det u \mid z$ and $\Psi_j = \sum_k u_{jk}\Phi_k \in N$. Then choose $u' \in M_n(O)$ with $\det u' \mid a$ and $\sum_j u'_{ij}\Psi_j \in P$. The product $u' u$ has $\det(u' u) = \det u'\,\det u \mid a z$ and $\sum_k (u' u)_{ik}\Phi_k \in P$.
+
+(c) For pullback, apply the hypothesis to $f \circ \Phi$ to get $u \in M_n(O)$ with $\det u \mid z$ and $f(\sum_k u_{ik}\Phi_k) = \sum_k u_{ik}f(\Phi_k) \in N$; since $\sum_k u_{ik}\Phi_k \in M'$, it lies in $N'$. For pushforward, write $\Phi_k = f(x_k) + y_k$ with $x_k \in M$ and $y_k \in N'$; applying the hypothesis to $(x_k)$ gives $u$ with $\det u \mid z$ and $\sum_k u_{ik} x_k \in N$, whence $\sum_k u_{ik}\Phi_k = f(\sum_k u_{ik} x_k) + \sum_k u_{ik} y_k \in f(N) + N' \subset N'$.
+
+(d) Push $(M, N + a M)$ forward by $f$: since $f(M) \subset M$, we have $f(N + a M) = f(N) + a f(M) \subset f(N) + a M$, and $f(M) + a M \subset f(M) + (f(N) + a M)$, so $f(M) + a M$ has colength dividing $z'$ in $f(N) + a M$ by (c). Composing with the hypothesis on $(M, f(M) + a M)$ via (b) yields colength dividing $z z'$.
+
+(e) For $n = 0$ take the empty matrix. For $n \ge 1$, since $O$ is a valuation domain, among the elements $f(\Phi_1),\dots,f(\Phi_n) \in O$ there is an index $p$ such that $f(\Phi_p) \mid f(\Phi_k)$ for all $k$. Write $f(\Phi_k) = c_k f(\Phi_p)$ ($c_k \in O$, $c_p = 1$). Define $u \in M_n(O)$ by row $p$ equal to $a e_p^T$ and row $i \neq p$ equal to $e_i^T - c_i e_p^T$. Then $\det u = a$, $f(\sum_k u_{pk}\Phi_k) = a f(\Phi_p) \in a O$, and $f(\sum_k u_{ik}\Phi_k) = f(\Phi_i) - c_i f(\Phi_p) = 0 \in a O$ for $i \neq p$. For $A \in M_n(O)$ with $\det A \mid z$, Smith normal form over the valuation domain $O$ writes $A = g\,\mathrm{diag}(d_1,\dots,d_n)\,g'$ with $g,g' \in \mathrm{GL}_n(O)$ and $\prod_j d_j \mid z$; applying the hyperplane bound sequentially to the coordinate functionals $x \mapsto (g^{-1}x)_j$ with $a = d_j$ and chaining by (b) gives colength dividing $\prod_j d_j \mid z$. Taking $A = a I_n$ gives $a^n$.
+
+(f) Let $\Phi_1,\dots,\Phi_n$ generate $M$, and choose $u \in M_n(O)$ with $\det u \mid z$ and $\sum_k u_{ik}\Phi_k \in N$. Write $u = Q\,\mathrm{diag}(a_1,\dots,a_n)\,P$ with $P, Q \in \mathrm{GL}_n(O)$ and $\prod_j a_j \mid z$. Then $\Psi = P \Phi$ still generates $M$, and $a_j \Psi_j \in N$ for each $j$. Hence $M/(M \cap N)$ is a quotient of $\bigoplus_{j=1}^n O/a_j O$, whose length is $\sum_{j=1}^n \mathrm{length}_O(O/a_j O) = \mathrm{length}_O(O / (\prod_j a_j)O) \le \mathrm{length}_O(O/zO)$.
+\end{proof}
+
+\subsection{Twisted lattices and the comparison theorem}
+
+\begin{definition}[Twisted lattice]\label{def:twisted}
+Let $V$ be a finite-dimensional complex vector space and let $T$ be a set of \emph{twists} containing a distinguished trivial twist $1 \in T$. A \emph{twisted lattice} on $(V,T)$ consists of:
+\begin{itemize}
+\item for each $\xi \in T$, a finite-dimensional complex inner product space $W_\xi$ and a $\C$-linear map $\Theta_\xi : V \to W_\xi$;
+\item for each rational prime $\ell$, a subset of twists \emph{allowed at $\ell$};
+\item for each $\xi \in T$ and $\iota \in \mathcal I$, an $\mathcal O_\iota$-submodule $\mathcal L_{\xi,\iota} \subset W_\xi$ of \emph{integral vectors}, such that whenever $\xi$ is allowed at the prime $\ell$ of $\iota$, one has $\|\iota\langle \phi, \phi'\rangle\| \le 1$ for all $\phi \in \mathcal L_{\xi,\overline{\iota}}$ and $\phi' \in \mathcal L_{\xi,\iota}$;
+\item a finite coordinate set $\mathcal C$, a $\C$-linear coordinate map $\mathrm{coord} : W_1 \to \C^{\mathcal C}$, and a positive definite rational matrix $G \in M_{\mathcal C}(\Q)$ such that $\langle \phi, \phi'\rangle = \mathrm{coord}(\phi)^* G\,\mathrm{coord}(\phi')$ for all $\phi, \phi' \in W_1$.
+\end{itemize}
+A vector $y \in V$ is \emph{integral at $\iota$} (with $\iota \mid \ell$) if $\Theta_\xi y \in \mathcal L_{\xi,\iota}$ for every twist $\xi \in T$ allowed at $\ell$. For $\sigma \in \mathrm{Aut}(\C)$, write $\sigma\Theta_1 y \in \C^{\mathcal C}$ for the vector obtained by applying $\sigma$ entrywise to $\mathrm{coord}(\Theta_1 y)$, and define its $\sigma$-conjugate squared norm by
+\[
+\|\Theta_1 y\|_\sigma^2 = (\sigma\Theta_1 y)^* G (\sigma\Theta_1 y).
+\]
+\end{definition}
+
+\begin{definition}[Index, covolume, and volume]\label{def:index}
+Let $y = (y_i)_{i \in S}$ be a finite family in $V$.
+\begin{enumerate}[label=(\alph*)]
+\item The family $y$ has \emph{index at most $\delta$} if there exists $e : \{\text{primes}\} \to [0,\infty)$ with $\sum_{\ell \in U} e(\ell)\log\ell \le \delta$ for every finite set $U$ of primes, such that for every $\iota = (\ell,\iota) \in \mathcal I$ there is a matrix $u \in M_S(\mathcal O_\iota)$ with $\|\iota(\det u)\| \ge \ell^{-e(\ell)}$ and $\sum_{k \in S} u_{ik} y_k$ integral at $\iota$ for every $i \in S$.
+\item The family $y$ has \emph{covolume at most $c$} if, for every $\sigma \in \mathrm{Aut}(\C)$,
+\[
+\bigl|\det\bigl((\sigma\Theta_1 y_i)^* G (\sigma\Theta_1 y_k)\bigr)_{i,k \in S}\bigr| \le e^c.
+\]
+\item Given a fixed Hermitian inner product on $V$, the \emph{volume} at $\xi \in T$ is $Z(\xi) = \det(\Theta_\xi^* \Theta_\xi)$.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[Index from colength and additivity]\label{lem:index-colength}\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Let $e : \{\text{primes}\} \to [0,\infty)$ satisfy $\sum_{\ell \in U} e(\ell)\log\ell \le \delta$ for every finite set $U$ of primes. If, for every $\iota \mid \ell$, all members of $y$ lie in an $\mathcal O_\iota$-submodule $M \subset V$ whose colength in the module of $\iota$-integral vectors divides $\ell^j$ for some integer $j \le e(\ell)$, then $y$ has index at most $\delta$.
+\item If $y$ has index at most $\delta$ and $y'$ has index at most $\delta'$, then the concatenated family $(y,y')$ has index at most $\delta + \delta'$. Consequently, if $t$ is a finite set, $(A_s)_{s \in t}$ are subsets of $V$ such that every finite family in $A_s$ has index at most $\delta$, and every member of $y$ lies in $\bigcup_{s \in t} A_s$, then $y$ has index at most $(\#t)\,\delta$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) For each $\iota \mid \ell$, Definition~\ref{def:colength} supplies $u \in M_S(\mathcal O_\iota)$ carrying $y$ into the $\iota$-integral vectors with $\det u \mid \ell^j$ in $\mathcal O_\iota$. Since $\|\iota(\ell^j)\| = \ell^{-j}$, divisibility in $\mathcal O_\iota$ gives $\|\iota(\det u)\| \ge \ell^{-j} \ge \ell^{-e(\ell)}$.
+
+(b) Given $u \in M_S(\mathcal O_\iota)$ carrying $y$ with loss $e(\ell)$ and $u' \in M_{S'}(\mathcal O_\iota)$ carrying $y'$ with loss $e'(\ell)$, the block-diagonal matrix $\mathrm{diag}(u,u')$ carries $(y,y')$ into the $\iota$-integral vectors and satisfies $\|\iota(\det \mathrm{diag}(u,u'))\| = \|\iota(\det u)\|\cdot\|\iota(\det u')\| \ge \ell^{-(e(\ell)+e'(\ell))}$. The second claim follows by induction on $\#t$, partitioning the index set of $y$ according to which $A_s$ contains each member.
+\end{proof}
+
+\begin{lemma}[Hadamard and Fischer bounds for covolume]\label{lem:hadamard}\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item If $z = (z_1,\dots,z_n)$ satisfies $\|\Theta_1 z_i\|_\sigma^2 \le e^h$ for all $1 \le i \le n$ and all $\sigma \in \mathrm{Aut}(\C)$, then $z$ has covolume at most $n h$.
+\item If $y$ has covolume at most $c$ and $z = (z_1,\dots,z_n)$ satisfies $\|\Theta_1 z_i\|_\sigma^2 \le e^h$ for all $1 \le i \le n$ and all $\sigma \in \mathrm{Aut}(\C)$, then $(y,z)$ has covolume at most $c + n h$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Because $G \in M_{\mathcal C}(\Q)$ is symmetric and positive definite, the matrix $M_\sigma(w) = \bigl((\sigma\Theta_1 w_i)^* G (\sigma\Theta_1 w_k)\bigr)$ is Hermitian positive semidefinite for every finite family $w$ and every $\sigma \in \mathrm{Aut}(\C)$. For part~(a), Hadamard's inequality for positive semidefinite Hermitian matrices gives $0 \le \det M_\sigma(z) \le \prod_{i=1}^n \|\Theta_1 z_i\|_\sigma^2 \le e^{n h}$. For part~(b), $M_\sigma(y,z)$ is a $2 \times 2$ block positive semidefinite Hermitian matrix with diagonal blocks $M_\sigma(y)$ and $M_\sigma(z)$; Fischer's inequality yields $0 \le \det M_\sigma(y,z) \le \det M_\sigma(y)\,\det M_\sigma(z) \le e^c \cdot e^{n h} = e^{c+nh}$.
+\end{proof}
+
+\begin{lemma}[Conjugate Gram determinant bound]\label{lem:conj-gram}
+For any finite family $y$ in $V$ and any $\xi \in T$, write $\Gram_\xi(y) = \det\bigl(\langle \Theta_\xi y_i, \Theta_\xi y_k\rangle\bigr)_{i,k}$. If $y$ has covolume at most $c$, then
+\[
+|\sigma(\Gram_1(y))| \le e^c
+\]
+for every field automorphism $\sigma \in \mathrm{Aut}(\C)$.
+\end{lemma}
+\begin{proof}
+Define $\sigma' \in \mathrm{Aut}(\C)$ by $\sigma'(z) = \overline{\sigma(\overline{z})}$. Since $G$ has rational entries, $\sigma$ fixes $G$, so for any $v,w \in V$,
+\[
+\sigma\langle \Theta_1 v, \Theta_1 w\rangle
+= \sigma\bigl(\mathrm{coord}(\Theta_1 v)^* G\,\mathrm{coord}(\Theta_1 w)\bigr)
+= (\sigma'\Theta_1 v)^* G (\sigma\Theta_1 w).
+\]
+Let $A$ and $B$ be the matrices with columns $\sigma'\Theta_1 y_i$ and $\sigma\Theta_1 y_i$, respectively. Then $\sigma(\Gram_1(y)) = \det(A^* G B)$. Factoring $G = R^* R$ with $R \in \mathrm{GL}_{\mathcal C}(\R)$ and applying the Cauchy--Schwarz inequality in the exterior power $\bigwedge^{\#S} \C^{\mathcal C}$ gives
+\begin{align*}
+|\det(A^* G B)|^2
+&= |\langle \textstyle\bigwedge (R A), \textstyle\bigwedge (R B)\rangle|^2 \\
+&\le \|\textstyle\bigwedge (R A)\|^2 \|\textstyle\bigwedge (R B)\|^2
+= \det(A^* G A)\,\det(B^* G B) \le e^c \cdot e^c = e^{2c}.
+\end{align*}
+Taking square roots yields $|\sigma(\Gram_1(y))| \le e^c$.
+\end{proof}
+
+\begin{lemma}[Volume factorization and $\ell$-adic integrality of Gram determinants]\label{lem:gram-val}\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item If $w = (w_1,\dots,w_d)$ is a $\C$-basis of $V$, then $\Gram_\xi(w) = Z(\xi)\det\bigl(\langle w_i, w_k\rangle\bigr)_{1 \le i,k \le d}$ for every $\xi \in T$.
+\item Let $\iota \mid \ell$, let $\xi \in T$ be allowed at $\ell$, and let $w = (w_i)_{i \in S}$ be a finite family in $V$. If $u, u' \in M_S(\C)$ satisfy $\sum_k u_{ik}\Theta_\xi w_k \in \mathcal L_{\xi,\iota}$ and $\sum_k u'_{ik}\Theta_\xi w_k \in \mathcal L_{\xi,\overline{\iota}}$ for all $i \in S$, then
+\[
+\|\overline{\iota}(\det u')\|\cdot\|\iota(\Gram_\xi(w))\|\cdot\|\iota(\det u)\| \le 1.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Expressing $w$ by its coordinate matrix $W$ in an orthonormal basis of $V$, the Gram matrix of $\Theta_\xi w$ is $W^* (\Theta_\xi^* \Theta_\xi) W$, whose determinant is $\det(\Theta_\xi^*\Theta_\xi)\det(W^* W) = Z(\xi)\det(\langle w_i, w_k\rangle)$.
+
+(b) Let $M$ be the Gram matrix with $(i,k)$-entry $\langle \Theta_\xi w_i, \Theta_\xi w_k\rangle$. By sesquilinearity, the $(r,s)$-entry of $\overline{u'} M u^T$ is
+\[
+\sum_{i,k} \overline{u'_{ri}} \langle \Theta_\xi w_i, \Theta_\xi w_k\rangle u_{sk}
+= \Bigl\langle \sum_i u'_{ri}\Theta_\xi w_i,\ \sum_k u_{sk}\Theta_\xi w_k \Bigr\rangle.
+\]
+Because the left argument lies in $\mathcal L_{\xi,\overline{\iota}}$, the right argument lies in $\mathcal L_{\xi,\iota}$, and $\xi$ is allowed at $\ell$, Definition~\ref{def:twisted} ensures that every entry of $\overline{u'} M u^T$ lies in $\mathcal O_\iota$. Hence $\det(\overline{u'} M u^T) = \overline{\det u'}\cdot \Gram_\xi(w)\cdot \det u \in \mathcal O_\iota$. Applying $\|\iota(\cdot)\|$ and using $\|\iota(\overline{\det u'})\| = \|\overline{\iota}(\det u')\|$ yields the desired inequality.
+\end{proof}
+
+\begin{lemma}[Height of the scaled Gram determinant]\label{lem:index-height}
+Let $y = (y_1,\dots,y_n)$ have index at most $\delta$ in $V$, let $z = (z_1,\dots,z_{n'})$ be a family in $V$, and for each $\iota \mid \ell$ let $\xi_\iota \in T$ be allowed at $\ell$. Suppose $\gamma : \mathcal I \to \C$ satisfies $\gamma(\iota)\Theta_{\xi_\iota} z_i \in \mathcal L_{\xi_\iota,\iota} \cap \mathcal L_{\xi_\iota,\overline{\iota}}$ for all $\iota \in \mathcal I$ and $1 \le i \le n'$. Then the family
+\[
+\iota \longmapsto |\gamma(\iota)|^{2 n'} \Gram_{\xi_\iota}(y,z)
+\]
+has height at most $2\delta$.
+\end{lemma}
+\begin{proof}
+Let $e : \{\text{primes}\} \to [0,\infty)$ witness that $y$ has index at most $\delta$ (Definition~\ref{def:index}(a)). Fix $\iota \mid \ell$ and write $\xi = \xi_\iota$, $\gamma = \gamma(\iota)$. Since $y$ has index at most $\delta$, there exist $u \in M_n(\mathcal O_\iota)$ and $u' \in M_n(\mathcal O_{\overline{\iota}})$ carrying $y$ into the $\iota$-integral and $\overline{\iota}$-integral vectors, respectively, with $\|\iota(\det u)\| \ge \ell^{-e(\ell)}$ and $\|\overline{\iota}(\det u')\| \ge \ell^{-e(\ell)}$.
+
+Form the block-diagonal matrices $v = \mathrm{diag}(u, \gamma I_{n'})$ and $v' = \mathrm{diag}(u', \gamma I_{n'})$. Since $\xi$ is allowed at $\ell$, $v$ carries $(\Theta_\xi y, \Theta_\xi z)$ into $\mathcal L_{\xi,\iota}$ and $v'$ carries $(\Theta_\xi y, \Theta_\xi z)$ into $\mathcal L_{\xi,\overline{\iota}}$, with $\det v = \gamma^{n'}\det u$ and $\det v' = \gamma^{n'}\det u'$. Applying Lemma~\ref{lem:gram-val}(b) gives
+\[
+\|\overline{\iota}(\gamma^{n'}\det u')\| \cdot \|\iota(\Gram_\xi(y,z))\| \cdot \|\iota(\gamma^{n'}\det u)\| \le 1.
+\]
+Using $\|\overline{\iota}(\gamma)\|\cdot\|\iota(\gamma)\| = \|\iota(\overline{\gamma}\gamma)\| = \|\iota(|\gamma|^2)\|$ and dividing by $\|\overline{\iota}(\det u')\|\cdot\|\iota(\det u)\| \ge \ell^{-2 e(\ell)}$, we obtain
+\[
+\bigl\|\iota\bigl(|\gamma|^{2n'}\Gram_\xi(y,z)\bigr)\bigr\| \le \ell^{2 e(\ell)} = e^{2 e(\ell)\log\ell}.
+\]
+Since $\sum_{\ell \in U} 2 e(\ell)\log\ell \le 2\delta$ for every finite set $U$ of primes, Lemma~\ref{lem:height-calculus}(a) with $H = 1$ and $\alpha = 0$ shows that the family has height at most $2\delta$.
+\end{proof}
+
+\begin{theorem}[A twist for each prime]\label{thm:cov-index}
+Let $(W_\xi,\Theta_\xi,\mathcal L_{\xi,\iota})$ be a twisted lattice on $(V,T)$ such that $\Theta_\xi$ is injective for every $\xi \in T$. Let $(y_1,\dots,y_n, z_1,\dots,z_{n'})$ be a $\C$-basis of $V$, and for each $\iota \mid \ell$ let $\xi_\iota \in T$ be allowed at $\ell$. Suppose that:
+\begin{enumerate}[label=(\roman*)]
+\item $y = (y_1,\dots,y_n)$ has covolume at most $c$ and index at most $\delta$;
+\item $\gamma : T \to \C^\times$ satisfies $\gamma(\xi)\Theta_\xi z_i \in \mathcal L_{\xi,\iota}$ for every $1 \le i \le n'$, every $\iota \mid \ell$, and every $\xi \in T$ allowed at $\ell$;
+\item $\|\Theta_1 z_i\|_\sigma^2 \le e^{b_{\mathrm{short}}}$ for all $1 \le i \le n'$ and all $\sigma \in \mathrm{Aut}(\C)$;
+\item the families $\iota \mapsto |\gamma(\xi_\iota)|^{-2}$ and $\iota \mapsto Z(1)/Z(\xi_\iota)$ have heights at most $b_{\mathrm{denom}}$ and $b_{\mathrm{vol}}$, respectively.
+\end{enumerate}
+Then
+\[
+0 \le c + 2\delta + n'(b_{\mathrm{short}} + b_{\mathrm{denom}}) + b_{\mathrm{vol}}.
+\]
+\end{theorem}
+\begin{proof}
+Write $w = (y_1,\dots,y_n,z_1,\dots,z_{n'})$ and $\Gram_\xi = \Gram_\xi(w)$. Since $\Theta_\xi$ is injective for every $\xi \in T$, we have $Z(\xi) = \det(\Theta_\xi^*\Theta_\xi) \neq 0$, and since $w$ is a basis of $V$, $\Gram_1 \neq 0$. By Lemma~\ref{lem:gram-val}(a), $\Gram_1 / \Gram_{\xi_\iota} = Z(1)/Z(\xi_\iota)$ for every $\iota \in \mathcal I$, so we have the pointwise identity
+\[
+\Gram_1 = \bigl(|\gamma(\xi_\iota)|^{2n'}\Gram_{\xi_\iota}\bigr)
+\cdot \bigl(|\gamma(\xi_\iota)|^{-2}\bigr)^{n'}
+\cdot \frac{Z(1)}{Z(\xi_\iota)}.
+\]
+By Lemma~\ref{lem:index-height}, the first factor has height at most $2\delta$. By hypothesis~(iv) and Lemma~\ref{lem:height-calculus}(c), the second factor has height at most $n' b_{\mathrm{denom}}$ and the third has height at most $b_{\mathrm{vol}}$. Multiplying the three factors via Lemma~\ref{lem:height-calculus}(c) shows that the constant family $\iota \mapsto \Gram_1$ has height at most $2\delta + n' b_{\mathrm{denom}} + b_{\mathrm{vol}}$.
+
+On the archimedean side, hypothesis~(i), hypothesis~(iii), and Lemma~\ref{lem:hadamard}(b) imply that $w = (y,z)$ has covolume at most $c + n' b_{\mathrm{short}}$. Hence Lemma~\ref{lem:conj-gram} gives $|\sigma(\Gram_1)| \le e^{c + n' b_{\mathrm{short}}}$ for every $\sigma \in \mathrm{Aut}(\C)$. Applying Proposition~\ref{prop:height-nonneg}(b) to the nonzero constant $\Gram_1$ yields
+\[
+-\bigl(2\delta + n' b_{\mathrm{denom}} + b_{\mathrm{vol}}\bigr) \le c + n' b_{\mathrm{short}},
+\]
+which rearranges immediately to $0 \le c + 2\delta + n'(b_{\mathrm{short}} + b_{\mathrm{denom}}) + b_{\mathrm{vol}}$.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:cov-index} is the arithmetic counterpart of Bost's slope inequality~\cite{Bost} and Bombieri--Vaaler's Siegel lemma~\cite{BV,Gaudron} in a twisted setting: the covolume $c$ measures archimedean volume, the index $\delta$ measures $\ell$-adic non-integrality, and the height $b_{\mathrm{vol}}$ of $Z(1)/Z(\xi_\iota)$ records the net volume gain from replacing the trivial twist by a well-chosen twist $\xi_\iota$ at each prime $\ell$.
+\end{remark}

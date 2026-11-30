@@ -1,0 +1,244 @@
+\section{A weighted prime sum and its Laplace transform}\label{sec:primesum}
+
+Throughout this section, let $d$ be an odd rational prime, let $\chi_K(n) = (n/d)$ denote the Legendre symbol modulo $d$, and let $q \ge 1$ be an integer. For each Dirichlet character $\psi$ modulo $q$, write $E_\psi(s) = (s-1)L(s,\psi)$ if $\psi$ is principal and $E_\psi(s) = L(s,\psi)$ otherwise, so that $E_\psi$ is an entire function of $s \in \C$~\cite[Ch.~10]{MV}.
+
+\begin{definition}[Weighted prime sum, logarithmic-derivative mean, and remainder]\label{def:remainder}
+Define the arithmetic weight $\lambda_q : \Z_{\ge 1} \to \R$ by
+\[
+\lambda_q(n) =
+\begin{cases}
+\Lambda(n)\bigl(1 - \chi_K(n)\bigr) & \text{if } n \equiv 1 \pmod{q}, \\
+0 & \text{otherwise},
+\end{cases}
+\]
+where $\Lambda$ is the von Mangoldt function. For each integer $r \ge 0$ and real $y > 0$, set
+\[
+S_{q,r}(y) = \frac{1}{y^r} \sum_{1 \le n \le y} \frac{\lambda_q(n)}{n}\, n^r.
+\]
+Let $\psi$ run over all Dirichlet characters modulo $q$, let $\psi\chi_K$ denote the Dirichlet character modulo $qd$ defined by $n \mapsto \psi(n)\chi_K(n)$, and put
+\[
+G_q(s) = \frac{1}{\varphi(q)}\Biggl(
+\sum_{\psi \bmod q} \Bigl(\frac{E'_{\psi\chi_K}}{E_{\psi\chi_K}}(s) - \frac{E'_\psi}{E_\psi}(s)\Bigr) - 1
+\Biggr),
+\qquad c_q = \re G_q(1).
+\]
+The \emph{prime remainder} at scale $x > 0$ is
+\[
+R_q(x) = S_{q,0}(x) - S_{q,1}(x) - \frac{\log x}{\varphi(q)} - c_q
+= \sum_{1 \le n \le x} \lambda_q(n)\Bigl(\frac{1}{n} - \frac{1}{x}\Bigr) - \frac{\log x}{\varphi(q)} - c_q.
+\]
+\end{definition}
+
+When $d \equiv 3 \pmod{4}$ and $(n,2d) = 1$, quadratic reciprocity gives $(n/d) = (-d/n)$, the quadratic character of $K = \Q(\sqrt{-d})$; hence $\lambda_q$ assigns weight $0$ to primes splitting in $K$, weight $2\log p$ to inert primes, and weight $\log d$ to $d$.
+
+\subsection{Elementary bounds and summation identities}
+
+\begin{lemma}[Pointwise and Mertens-type bounds for $\lambda_q$]\label{lem:lambda-bounds}
+For every integer $n \ge 1$ and every $N \in \Z_{\ge 0}$:
+\begin{enumerate}[label=(\alph*)]
+\item $0 \le 1 - \chi_K(n) \le 2$, hence $0 \le \lambda_q(n) \le 2\Lambda(n) \le 2\log n \le 2n$;
+\item $\sum_{1 \le n \le N} \Lambda(n)/n \le 2\log N$ (for $N \ge 1$);
+\item $|S_{q,r}(e^v)| \le 2 e^v$ for all $r \ge 0$ and $v \ge 0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Since $\chi_K(n) \in \{-1,0,1\}$, we have $1 - \chi_K(n) \in \{0,1,2\} \subset [0,2]$. Since $\Lambda(n) \ge 0$ and $\Lambda(n) \le \log n \le n$ for all $n \ge 1$, the chain of inequalities follows immediately.
+
+(b) For $N = 1$ both sides vanish. For $N \ge 2$ and every $1 \le n \le N$, we have $\lfloor N/n \rfloor \ge 1$ and hence $N/n < \lfloor N/n \rfloor + 1 \le 2\lfloor N/n \rfloor$. Multiplying by $\Lambda(n)/N \ge 0$ and summing over $1 \le n \le N$ gives
+\[
+\sum_{n=1}^N \frac{\Lambda(n)}{n}
+\le \frac{2}{N} \sum_{n=1}^N \Lambda(n)\Bigl\lfloor\frac{N}{n}\Bigr\rfloor
+= \frac{2}{N} \log(N!) \le 2\log N,
+\]
+using the identity $\sum_{n \le N} \Lambda(n)\lfloor N/n \rfloor = \log(N!)$ and $N! \le N^N$.
+
+(c) For each $1 \le n \le \lfloor e^v \rfloor$, part~(a) gives $0 \le \lambda_q(n)/n \le 2$ and $n^r \le e^{rv}$, so each of the at most $e^v$ summands in $S_{q,r}(e^v)$ is nonnegative and bounded by $2 e^{rv}/e^{rv} = 2$. Summing gives $0 \le S_{q,r}(e^v) \le 2 \lfloor e^v \rfloor \le 2 e^v$.
+\end{proof}
+
+\begin{lemma}[Positive-part representation of $R_q$]\label{lem:rem-sum}
+For every integer $A \ge 1$ and every real $z$ with $0 < z \le A$,
+\[
+R_q(z) = \frac{1}{A}\sum_{n=1}^A \lambda_q(n)\pos{\frac{A}{n} - \frac{A}{z}} - \frac{\log z}{\varphi(q)} - c_q.
+\]
+\end{lemma}
+\begin{proof}
+Since $A > 0$, we have $\pos{A/n - A/z}/A = \pos{1/n - 1/z}$ for every $n \ge 1$. For $1 \le n \le z$, $1/n - 1/z \ge 0$ so $\pos{1/n - 1/z} = 1/n - 1/z$; for $z < n \le A$, $1/n - 1/z < 0$ so $\pos{1/n - 1/z} = 0$. Since $\lfloor z \rfloor \le A$, the sum over $1 \le n \le A$ coincides with $\sum_{1 \le n \le z} \lambda_q(n)(1/n - 1/z) = S_{q,0}(z) - S_{q,1}(z)$.
+\end{proof}
+
+\subsection{Dirichlet series, analyticity, and Laplace transform}
+
+\begin{lemma}[Dirichlet series of $\lambda_q$]\label{lem:dirichlet-series}
+Let $d$ be an odd prime with $(d,q) = 1$. Then for every $s \in \C$ with $\re s > 1$,
+\[
+\sum_{n=1}^\infty \lambda_q(n) n^{-s} = \frac{s}{\varphi(q)(s-1)} + G_q(s).
+\]
+\end{lemma}
+\begin{proof}
+By orthogonality of Dirichlet characters modulo $q$, for every integer $n \ge 1$ with $(n,q) = 1$ we have $\mathbf 1_{n \equiv 1 \pmod{q}} = \varphi(q)^{-1}\sum_{\psi \bmod q}\psi(n)$, while for $(n,q) > 1$ both sides vanish. Since $|\lambda_q(n)| \le 2\Lambda(n)$, all series converge absolutely for $\re s > 1$, and we obtain
+\begin{align*}
+\sum_{n=1}^\infty \lambda_q(n) n^{-s}
+&= \frac{1}{\varphi(q)} \sum_{\psi \bmod q} \Biggl(
+  \sum_{n=1}^\infty \Lambda(n)\psi(n)n^{-s}
+  - \sum_{n=1}^\infty \Lambda(n)(\psi\chi_K)(n)n^{-s}
+\Biggr) \\
+&= \frac{1}{\varphi(q)} \sum_{\psi \bmod q} \Bigl(
+  -\frac{L'}{L}(s,\psi) + \frac{L'}{L}(s,\psi\chi_K)
+\Bigr).
+\end{align*}
+Since $d$ is an odd prime with $(d,q) = 1$, the Chinese remainder theorem provides an integer $u \equiv 1 \pmod{q}$ that is a quadratic nonresidue modulo $d$; then $(\psi\chi_K)(u) = \chi_K(u) = -1 \neq 1$, so $\psi\chi_K$ is never principal. Hence $L(s,\psi\chi_K) = E_{\psi\chi_K}(s)$ for every $\psi$. Similarly, $L(s,\psi) = E_\psi(s)$ for every nonprincipal $\psi \bmod q$, whereas for the principal character $\psi_0 \bmod q$, $E_{\psi_0}(s) = (s-1)L(s,\psi_0)$ implies
+\[
+-\frac{L'}{L}(s,\psi_0) = -\frac{E'_{\psi_0}}{E_{\psi_0}}(s) + \frac{1}{s-1}.
+\]
+Substituting these identities into the sum gives
+\[
+\sum_{n=1}^\infty \lambda_q(n) n^{-s}
+= G_q(s) + \frac{1}{\varphi(q)}\Bigl(1 + \frac{1}{s-1}\Bigr)
+= G_q(s) + \frac{s}{\varphi(q)(s-1)}.\qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Analyticity and reality of $G_q(1)$]\label{lem:G-real}
+Let $d$ be an odd prime with $(d,q) = 1$. Then $G_q(s)$ is analytic on the closed half-plane $\re s \ge 1$, and $G_q(1) \in \R$; in particular, $G_q(1) = c_q$. Moreover, for $q = 1$,
+\[
+c_1 = -1 - \gamma_{\mathrm{EM}} + \re\frac{L'}{L}(1,\chi_K),
+\]
+where $\gamma_{\mathrm{EM}}$ is the Euler--Mascheroni constant.
+\end{lemma}
+\begin{proof}
+By the Hadamard--de la Vall\'ee Poussin theorem~\cite[Thm.~6.20]{MV} and Dirichlet's theorem $L(1,\chi) \neq 0$, no $E_\psi(s)$ or $E_{\psi\chi_K}(s)$ vanishes on $\re s \ge 1$ (for the principal character $\psi_0 \bmod q$, $E_{\psi_0}(1) = \Res_{s=1}L(s,\psi_0) = \varphi(q)/q \neq 0$). Since each $E_\psi$ and $E_{\psi\chi_K}$ is entire, $G_q$ is analytic on $\re s \ge 1$.
+
+Complex conjugation permutes the Dirichlet characters modulo $q$ via $\psi \mapsto \overline{\psi}$ and fixes the real character $\chi_K$. Since $\overline{E_\psi(\overline{s})} = E_{\overline{\psi}}(s)$ and $\overline{E_{\psi\chi_K}(\overline{s})} = E_{\overline{\psi}\chi_K}(s)$, it follows that $\overline{G_q(\overline{s})} = G_q(s)$ for all $s$ where $G_q$ is defined. Evaluating at $s = 1$ yields $G_q(1) \in \R$, so $G_q(1) = c_q$. For $q = 1$, the single character $\psi_0$ modulo $1$ satisfies $E_{\psi_0}(s) = (s-1)\zeta(s)$, whose logarithmic derivative at $s = 1$ equals $\gamma_{\mathrm{EM}}$, yielding the explicit formula for $c_1$.
+\end{proof}
+
+\begin{lemma}[Laplace transform of the remainder]\label{lem:laplace}
+Let $d$ be an odd prime with $(d,q) = 1$. Then for every $s \in \C$ with $\re s > 2$,
+\[
+\int_0^\infty R_q(e^v)\,e^{(1-s)v}\,dv = \frac{G_q(s)/s - c_q}{s-1}.
+\]
+\end{lemma}
+\begin{proof}
+Substituting $x = e^v$ transforms the integral into $\int_1^\infty R_q(x) x^{-s}\,dx$. For each integer $n \ge 1$ and $\re s > 2$, direct integration yields
+\[
+\int_n^\infty \Bigl(\frac{1}{n} - \frac{1}{x}\Bigr) x^{-s}\,dx
+= \frac{1}{n}\cdot\frac{n^{1-s}}{s-1} - \frac{n^{-s}}{s}
+= \frac{n^{-s}}{s(s-1)}.
+\]
+Since $0 \le \lambda_q(n) \le 2\log n$ by Lemma~\ref{lem:lambda-bounds}(a) and $\re s > 2$, we have
+\[
+\sum_{n=1}^\infty \int_n^\infty \lambda_q(n)\Bigl(\frac{1}{n} - \frac{1}{x}\Bigr) x^{-\re s}\,dx
+= \frac{1}{\re s(\re s - 1)} \sum_{n=1}^\infty \lambda_q(n) n^{-\re s} < \infty.
+\]
+By Fubini's theorem and Lemma~\ref{lem:dirichlet-series},
+\[
+\int_1^\infty \Biggl(\sum_{1 \le n \le x} \lambda_q(n)\Bigl(\frac{1}{n} - \frac{1}{x}\Bigr)\Biggr) x^{-s}\,dx
+= \frac{1}{s(s-1)}\sum_{n=1}^\infty \lambda_q(n) n^{-s}
+= \frac{G_q(s)}{s(s-1)} + \frac{1}{\varphi(q)(s-1)^2}.
+\]
+Furthermore, integrating by parts gives $\int_1^\infty (\log x)x^{-s}\,dx = (s-1)^{-2}$ and $\int_1^\infty x^{-s}\,dx = (s-1)^{-1}$ for $\re s > 1$. Combining the three terms, the $\varphi(q)^{-1}(s-1)^{-2}$ contributions cancel identically, leaving
+\[
+\int_1^\infty R_q(x) x^{-s}\,dx = \frac{G_q(s)}{s(s-1)} - \frac{c_q}{s-1} = \frac{G_q(s)/s - c_q}{s-1}.\qedhere
+\]
+\end{proof}
+
+\subsection{Polarity, continuity, and prime number theorem decay}
+
+\begin{definition}[Polar function with prescribed residues]\label{def:polar}
+Let $E : \R \to \R$ be measurable and let $r : \C \to \C$. We say that $E$ is \emph{polar with residues $r$} if there exist a constant $C > 0$ and a meromorphic function $\Phi$ on $\C$ such that:
+\begin{enumerate}[label=(\alph*)]
+\item $|E(v)| \le C e^v$ for all $v \ge 0$;
+\item $\Phi(s) = \int_0^\infty E(v) e^{(1-s)v}\,dv$ for all $s \in \C$ with $\re s > 2$;
+\item for every $\rho \in \C$ with $\re \rho > 0$, $\lim_{z \to \rho,\, z \neq \rho} (z - \rho)\Phi(z) = r(\rho)$.
+\end{enumerate}
+\end{definition}
+
+Condition~(c) together with meromorphy implies that $\Phi$ has at most a simple pole at every $\rho$ with $\re \rho > 0$, and is analytic at $\rho$ whenever $r(\rho) = 0$.
+
+\begin{proposition}[Polarity of the weighted prime remainder]\label{prop:polar}
+Let $d \equiv 7 \pmod{8}$ be a prime with $(d,q) = 1$. Then the function $v \mapsto R_q(e^v)$ is polar with residues
+\[
+r(s) = \frac{\sum_{\psi \bmod q}\bigl(\ord_s E_\psi - \ord_s E_{\psi\chi_K}\bigr)}{\varphi(q)\,s(1-s)} \qquad (\re s > 0,\ s \neq 1),
+\qquad r(1) = 0.
+\]
+\end{proposition}
+\begin{proof}
+Since $d \equiv 7 \pmod{8}$, $d$ is an odd prime coprime to $q$.
+
+\emph{Growth.} For $v \ge 0$, let $x = e^v \ge 1$. By Lemma~\ref{lem:lambda-bounds}(a)--(b),
+\[
+0 \le \sum_{1 \le n \le x} \lambda_q(n)\Bigl(\frac{1}{n} - \frac{1}{x}\Bigr)
+\le 2\sum_{1 \le n \le \lfloor x \rfloor} \frac{\Lambda(n)}{n}
+\le 4\log x = 4v \le 4 e^v,
+\]
+and $0 \le v/\varphi(q) \le v \le e^v$. By the triangle inequality, $|R_q(e^v)| \le (|c_q| + 5)e^v$ for all $v \ge 0$, verifying Definition~\ref{def:polar}(a) with $C = |c_q| + 5$.
+
+\emph{Meromorphic continuation.} Set $\Phi(s) = (G_q(s)/s - c_q)/(s-1)$. Because each $E_\psi$ and $E_{\psi\chi_K}$ is entire and not identically zero, $G_q$ is meromorphic on $\C$, and hence so is $\Phi$. By Lemma~\ref{lem:laplace}, $\Phi(s) = \int_0^\infty R_q(e^v)e^{(1-s)v}\,dv$ for all $\re s > 2$, verifying Definition~\ref{def:polar}(b).
+
+\emph{Residues.} For any nonzero entire function $E$ and any $\rho \in \C$, $\lim_{z \to \rho}(z-\rho)(E'/E)(z) = \ord_\rho E$. Summing over $\psi \bmod q$ gives
+\[
+\lim_{z \to \rho,\, z \neq \rho} (z-\rho) G_q(z)
+= \frac{1}{\varphi(q)} \sum_{\psi \bmod q} \bigl(\ord_\rho E_{\psi\chi_K} - \ord_\rho E_\psi\bigr).
+\]
+If $\re\rho > 0$ and $\rho \neq 1$, then $z \mapsto 1/(z(z-1))$ is analytic at $\rho$ with value $-1/(\rho(1-\rho))$ and $z \mapsto c_q/(z-1)$ is analytic at $\rho$, so
+\[
+\lim_{z \to \rho,\, z \neq \rho} (z-\rho)\Phi(z)
+= \frac{-1}{\rho(1-\rho)}\cdot \frac{1}{\varphi(q)}\sum_{\psi \bmod q} \bigl(\ord_\rho E_{\psi\chi_K} - \ord_\rho E_\psi\bigr)
+= r(\rho).
+\]
+At $\rho = 1$, Lemma~\ref{lem:G-real} shows that $F(s) = G_q(s)/s - c_q$ is analytic at $s = 1$ with $F(1) = G_q(1) - c_q = 0$. Therefore $\Phi(s) = F(s)/(s-1)$ has a removable singularity at $s = 1$, whence $\lim_{z \to 1}(z-1)\Phi(z) = 0 = r(1)$.
+\end{proof}
+
+\begin{lemma}[Integral representation and Lipschitz regularity of $R_q$]\label{lem:slow}
+Define the counting error $\mathcal E_q(t) = \sum_{1 \le n \le t} \lambda_q(n) - t/\varphi(q)$ for $t \ge 0$. Then:
+\begin{enumerate}[label=(\alph*)]
+\item $|\mathcal E_q(t)| \le 13 t$ for all $t \ge 0$;
+\item $R_q(y) = \int_1^y \mathcal E_q(t)\,t^{-2}\,dt - c_q$ for all $y \ge 1$;
+\item $|R_q(z) - R_q(y)| \le 13(z-y)/y$ for all $1 \le y \le z$;
+\item $|R_q(e^v) - R_q(e^u)| \le 26(v-u)$ for all $0 \le u \le v \le u+1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) By Chebyshev's explicit bound $\psi(t) = \sum_{n \le t}\Lambda(n) \le (\log 4 + 4)t \le 6t$ for all $t \ge 0$~\cite[Thm.~2.4]{MV}, Lemma~\ref{lem:lambda-bounds}(a) gives $\sum_{n \le t}\lambda_q(n) \le 2\psi(t) \le 12t$. Since $0 \le t/\varphi(q) \le t$, we obtain $|\mathcal E_q(t)| \le 12t + t = 13t$.
+
+(b) For $y \ge 1$, Fubini's theorem (summation by parts) gives
+\[
+\int_1^y \Biggl(\sum_{1 \le n \le t} \lambda_q(n)\Biggr) \frac{dt}{t^2}
+= \sum_{1 \le n \le y} \lambda_q(n) \int_n^y \frac{dt}{t^2}
+= \sum_{1 \le n \le y} \lambda_q(n)\Bigl(\frac{1}{n} - \frac{1}{y}\Bigr)
+= S_{q,0}(y) - S_{q,1}(y),
+\]
+while $\int_1^y \varphi(q)^{-1} t^{-1}\,dt = \varphi(q)^{-1}\log y$. Subtracting the two and subtracting $c_q$ yields $R_q(y) = \int_1^y \mathcal E_q(t)t^{-2}\,dt - c_q$.
+
+(c) By (a) and (b), for $1 \le y \le z$,
+\[
+|R_q(z) - R_q(y)|
+= \Bigl|\int_y^z \mathcal E_q(t)\,t^{-2}\,dt\Bigr|
+\le \int_y^z \frac{13 t}{t^2}\,dt
+= \int_y^z \frac{13}{t}\,dt
+\le \frac{13(z-y)}{y}.
+\]
+
+(d) Applying (c) with $y = e^u \ge 1$ and $z = e^v$ gives $|R_q(e^v) - R_q(e^u)| \le 13(e^{v-u}-1)$. Since $0 \le v-u \le 1$ and $e^w - 1 \le 2w$ for all $w \in [0,1]$, the bound $26(v-u)$ follows.
+\end{proof}
+
+\begin{theorem}[Prime number theorem decay for $R_q$]\label{thm:pnt}
+Let $d$ be an odd prime with $(d,q) = 1$. Then for every integer $B \ge 0$,
+\[
+|R_q(y)| \le (\log y)^{-B}
+\]
+for all sufficiently large real $y$. In particular, $\lim_{y \to \infty} R_q(y) = 0$.
+\end{theorem}
+\begin{proof}
+By the classical de la Vall\'ee Poussin zero-free region~\cite[Cor.~11.19]{MV} applied to the finitely many Dirichlet characters $\psi \bmod q$ and $\psi\chi_K \bmod qd$, there exists a constant $c_0 = c_0(q,d) > 0$ such that none of the entire functions $E_\psi(s)$ or $E_{\psi\chi_K}(s)$ vanishes in the region $\re s \ge 1 - c_0/\log(|s|+3)$, and each logarithmic derivative satisfies $|(E'/E)(s)| \ll_{q,d} \log^2(|s|+3)$ there.
+
+By Perron's formula and the de la Vall\'ee Poussin zero-free region~\cite[Cor.~11.19]{MV} applied to $\psi \bmod q$ and $\psi\chi_K \bmod qd$, there exists $c_1 = c_1(q,d) > 0$ such that the counting error $\mathcal E_q(t)$ of Lemma~\ref{lem:slow} satisfies $\mathcal E_q(t) \ll_{q,d} t \exp(-c_1\sqrt{\log(t+2)})$ for all $t \ge 1$. In particular, $\int_1^\infty |\mathcal E_q(t)|t^{-2}\,dt < \infty$, so by Lemma~\ref{lem:slow}(b) the limit $L_\infty = \lim_{y\to\infty} R_q(y) = \int_1^\infty \mathcal E_q(t)t^{-2}\,dt - c_q$ exists as a finite real number and satisfies
+\[
+R_q(y) - L_\infty = -\int_y^\infty \frac{\mathcal E_q(t)}{t^2}\,dt \ll_{q,d} \exp\bigl(-\tfrac{1}{2} c_1\sqrt{\log(y+2)}\bigr)
+\]
+for all $y \ge 1$. Consequently, $v \mapsto R_q(e^v) - L_\infty$ is integrable on $[0,\infty)$, so its Laplace transform $\Psi(s) = \int_0^\infty (R_q(e^v) - L_\infty)e^{(1-s)v}\,dv$ is bounded as real $s \downarrow 1$. On the other hand, by Lemma~\ref{lem:laplace} and Lemma~\ref{lem:G-real}, for real $s > 2$ (and hence by analytic continuation for all real $s > 1$),
+\[
+\frac{F(s) - F(1)}{s - 1}
+= \int_0^\infty R_q(e^v)\,e^{(1-s)v}\,dv
+= \frac{L_\infty}{s - 1} + \Psi(s).
+\]
+Multiplying by $(s - 1)$ and letting $s \downarrow 1$ gives $L_\infty = \lim_{s \downarrow 1}(F(s) - F(1)) = 0$ (since $F(s) = G_q(s)/s$ is analytic at $s = 1$). Therefore $\lim_{y \to \infty} R_q(y) = 0$ and $R_q(y) = -\int_y^\infty \mathcal E_q(t)t^{-2}\,dt$, whence $|R_q(y)| \ll_{q,d} \exp(-\tfrac{1}{2} c_1\sqrt{\log(y+2)}) \le (\log y)^{-B}$ for every integer $B \ge 0$ and all sufficiently large $y$.
+\end{proof}

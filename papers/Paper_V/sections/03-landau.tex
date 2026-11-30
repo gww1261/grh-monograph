@@ -1,0 +1,179 @@
+\section{Landau's lemma and the one-sided zero-free criterion}\label{sec:landau}
+
+In this section we establish Landau's theorem on Laplace integrals of nonnegative functions~\cite{Landau}, deduce a pole-exclusion principle for polar functions satisfying a one-sided upper bound, recall the quadratic-twist zero-density proposition selecting a nonvanishing prime $d$, and prove the one-sided criterion for nonvanishing of Dirichlet $L$-functions.
+
+\begin{lemma}[Landau's singularity lemma]\label{lem:landau-classic}
+Let $V_0 \in \R$ and let $h : [V_0,\infty) \to [0,\infty)$ be measurable. Define the abscissa of convergence
+\[
+\sigma_c = \inf\Bigl\{\sigma \in \R : \int_{V_0}^\infty h(v)\,e^{(1-\sigma)v}\,dv < \infty\Bigr\},
+\]
+and suppose that $-\infty < \sigma_c < \infty$. Then the Laplace integral
+\[
+H(s) = \int_{V_0}^\infty h(v)\,e^{(1-s)v}\,dv
+\]
+defines an analytic function on the half-plane $\re s > \sigma_c$, and there exists no function analytic on an open disc centered at $\sigma_c$ that agrees with $H$ on the intersection of that disc with $\{\re s > \sigma_c\}$.
+\end{lemma}
+\begin{proof}
+For every $\sigma_0 > \sigma_c$, pick $\sigma_1 \in (\sigma_c, \sigma_0)$. On the half-plane $\re s \ge \sigma_0$, the integrand $h(v)e^{(1-s)v}$ and all its $s$-derivatives $h(v)(-v)^k e^{(1-s)v}$ are dominated by $C_k h(v)e^{(1-\sigma_1)v} \in L^1([V_0,\infty))$ (since $v^k e^{-(\sigma_0-\sigma_1)v}$ is bounded on $[V_0,\infty)$). By dominated convergence and Morera's theorem, $H$ is analytic on $\re s > \sigma_c$, with derivatives
+\[
+H^{(k)}(s) = \int_{V_0}^\infty h(v)\,(-v)^k e^{(1-s)v}\,dv \qquad (k \ge 0,\ \re s > \sigma_c).
+\]
+
+Suppose for contradiction that there exist $\delta > 0$ and an analytic function $g$ on the disc $|s - \sigma_c| < 3\delta$ agreeing with $H$ on $\{|s-\sigma_c| < 3\delta\} \cap \{\re s > \sigma_c\}$. Set $z = \sigma_c + \delta$ and $\sigma = \sigma_c - \delta/2$. Since $|z - \sigma_c| = \delta$, the disc $|s - z| < 2\delta$ lies inside $|s - \sigma_c| < 3\delta$, and $|\sigma - z| = \frac{3}{2}\delta < 2\delta$. Therefore the Taylor series of $g$ at $z$ converges absolutely at $\sigma$, and $g^{(k)}(z) = H^{(k)}(z)$ for all $k \ge 0$.
+
+Replacing $V_0$ by $V_1 = \max(V_0, 0)$ changes $H(s)$ by the entire function $\int_{V_0}^{V_1} h(v)e^{(1-s)v}\,dv$, so we may assume without loss of generality that $V_0 \ge 0$. Then $v \ge 0$ and $z - \sigma = \frac{3}{2}\delta > 0$, so every term in the Taylor expansion has a nonnegative integrand:
+\[
+g(\sigma)
+= \sum_{k=0}^\infty \frac{(\sigma - z)^k}{k!}\,H^{(k)}(z)
+= \sum_{k=0}^\infty \int_{V_0}^\infty h(v)\,\frac{\bigl((z-\sigma)v\bigr)^k}{k!}\,e^{(1-z)v}\,dv.
+\]
+By the monotone convergence theorem (Tonelli's theorem for nonnegative measurable functions), we may interchange the sum and integral to obtain
+\[
+\int_{V_0}^\infty h(v)\,e^{(1-\sigma)v}\,dv
+= \int_{V_0}^\infty h(v)\,e^{(z-\sigma)v} e^{(1-z)v}\,dv
+= g(\sigma) < \infty.
+\]
+This contradicts the definition of $\sigma_c$, since $\sigma = \sigma_c - \delta/2 < \sigma_c$.
+\end{proof}
+
+\begin{proposition}[Pole exclusion to the right of $\beta$]\label{prop:landau}
+Let $E : \R \to \R$ be polar with residues $r : \C \to \C$ (Definition~\ref{def:polar}), and let $\beta > 0$. Suppose that:
+\begin{enumerate}[label=(\roman*)]
+\item $E(v) \le e^{(\beta-1)v}$ for all sufficiently large $v \ge 0$;
+\item $\re r(x) \ge 0$ for all real $x > \beta$.
+\end{enumerate}
+Then $r(\rho) = 0$ for every $\rho \in \C$ with $\re\rho > \beta$.
+\end{proposition}
+\begin{proof}
+Choose $V_0 \ge 0$ such that $E(v) \le e^{(\beta-1)v}$ for all $v \ge V_0$, and define the nonnegative measurable function $h(v) = e^{(\beta-1)v} - E(v) \ge 0$ on $[V_0,\infty)$. Set $\sigma_0 = \max(2, \beta)$. By Definition~\ref{def:polar}(a), $|E(v)| \le C e^v$ for all $v \ge 0$, so
+\[
+0 \le h(v) \le e^{(\beta-1)v} + C e^v \le (C + 1)e^{(\sigma_0 - 1)v}
+\]
+for all $v \ge V_0$. Hence the abscissa of convergence $\sigma_c$ of $H(s) = \int_{V_0}^\infty h(v)e^{(1-s)v}\,dv$ satisfies $\sigma_c \le \sigma_0 < \infty$.
+
+For every $s \in \C$ with $\re s > \sigma_0$, both $\re s > \beta$ and $\re s > 2$ hold, so Definition~\ref{def:polar}(b) gives
+\[
+H(s) = \int_{V_0}^\infty e^{(\beta-s)v}\,dv - \int_{V_0}^\infty E(v)e^{(1-s)v}\,dv
+= \frac{e^{(\beta-s)V_0}}{s-\beta} - \Phi(s) + \int_0^{V_0} E(v)e^{(1-s)v}\,dv.
+\]
+Denote the right-hand side by $\widetilde H(s)$. Because $\Phi$ is meromorphic on $\C$ and $\int_0^{V_0} E(v)e^{(1-s)v}\,dv$ is entire, $\widetilde H$ is meromorphic on $\C$, and on the open half-plane $\re s > \beta$ its poles coincide with those of $\Phi$.
+
+We claim that $\sigma_c \le \beta$. Suppose for contradiction that $\sigma_c > \beta$. Since $\sigma_c \le \sigma_0$, $\sigma_c$ is finite; by the identity theorem, $H(s) = \widetilde H(s)$ on the connected half-plane $\re s > \sigma_c$. Because $\sigma_c > \beta > 0$, Definition~\ref{def:polar}(c) implies that $\Phi$ has at most a simple pole at $\sigma_c$ with residue $r(\sigma_c)$.
+\begin{itemize}
+\item If $r(\sigma_c) = 0$, then $\Phi$ is analytic at $\sigma_c$, and since $\sigma_c > \beta$, $\widetilde H$ is analytic on a disc centered at $\sigma_c$ and agrees with $H$ on $\{\re s > \sigma_c\}$ inside that disc, contradicting Lemma~\ref{lem:landau-classic}.
+\item If $r(\sigma_c) \neq 0$, observe that since $E$ is real-valued, $\Phi(\overline{s}) = \overline{\Phi(s)}$ for $\re s > 2$, and hence by analytic continuation on $\C$. Therefore $r(\sigma_c) = \lim_{x \downarrow \sigma_c}(x-\sigma_c)\Phi(x) \in \R$. By hypothesis~(ii), $r(\sigma_c) > 0$. Consequently, as real $x \downarrow \sigma_c$,
+\[
+\widetilde H(x) = -\frac{r(\sigma_c)}{x - \sigma_c} + O(1) \longrightarrow -\infty.
+\]
+Yet for all $x > \sigma_c$, $\widetilde H(x) = H(x) = \int_{V_0}^\infty h(v)e^{(1-x)v}\,dv \ge 0$, a contradiction.
+\end{itemize}
+Thus $\sigma_c \le \beta$. By Lemma~\ref{lem:landau-classic} (or because $H$ is entire if $\sigma_c = -\infty$), $H$ is analytic on $\re s > \beta$, and by analytic continuation $\widetilde H = H$ on $\re s > \beta$. Since $e^{(\beta-s)V_0}/(s-\beta)$ and $\int_0^{V_0} E(v)e^{(1-s)v}\,dv$ are analytic on $\re s > \beta$, it follows that $\Phi$ is analytic on $\re s > \beta$. Therefore $r(\rho) = \lim_{z \to \rho}(z-\rho)\Phi(z) = 0$ for every $\rho \in \C$ with $\re\rho > \beta$.
+\end{proof}
+
+\begin{proposition}[Existence of a quadratic twist free of zeros in a box]\label{prop:choice-d}
+Let $N \ge 1$ be an integer, let $\beta > \tfrac{1}{2}$ and $H \ge 0$, and let $a \in (\Z/N\Z)^\times$ be an invertible residue class all of whose integer representatives satisfy $a \equiv 7 \pmod{8}$. Then there exists a prime $d \equiv a \pmod{N}$ such that, for every Dirichlet character $\xi$ modulo $N$, the twisted $L$-function $L(s,\xi\chi_d)$ has no zero in the closed box $\{s \in \C : \re s \ge \beta,\ |\im s| \le H\}$, where $\chi_d(n) = (n/d)$.
+\end{proposition}
+\begin{proof}
+Replacing $\beta$ by $\min(\beta, \tfrac{3}{4})$ and $H$ by $\max(H, 1)$ only enlarges the box (and no $L(s,\xi\chi_d)$ vanishes on $\re s \ge 1$ by the Hadamard--de la Vall\'ee Poussin theorem), so we may assume $\tfrac{1}{2} < \beta \le \tfrac{3}{4}$ and $H \ge 1$, and write $\beta = \tfrac{1}{2} + 9\delta$ with $0 < \delta \le \tfrac{1}{36}$.
+
+For every prime $d \equiv a \pmod{N}$, we have $d \equiv 7 \pmod{8}$ and $\gcd(d,N) = 1$. Hence $-d \equiv 1 \pmod{8}$ is a fundamental discriminant, and by quadratic reciprocity $\chi_d(n) = (n/d) = (-d/n)$ is a primitive real Dirichlet character of conductor $d$. For each fixed character $\xi \bmod N$, let $\xi^*$ be the primitive character of conductor $N_1 \mid N$ inducing $\xi$. Because $\gcd(N_1, d) = 1$, the product $\xi^*\chi_d$ is a primitive Dirichlet character of conductor $N_1 d$, and $L(s,\xi\chi_d)$ differs from $L(s,\xi^*\chi_d)$ only by finitely many Euler factors at primes dividing $N$, none of which vanish for $\re s > 0$. Thus $L(s,\xi\chi_d)$ has a zero in $\{\re s \ge \beta,\ |\im s| \le H\}$ if and only if $L(s,\xi^*\chi_d)$ does.
+
+Call a prime $d \equiv a \pmod{N}$ \emph{bad} if some $L(s,\xi^*\chi_d)$ ($\xi \bmod N$) has a zero in $\{\re s \ge \beta,\ |\im s| \le H\}$. Fix a character $\xi \bmod N$, with inducing primitive character $\xi^*$ of conductor $N_1 \mid N$ (real or complex), and for large $X$ let $\mathcal{D}_\xi(X)$ denote the set of primes $d \in (X/2, X]$ with $d \equiv a \pmod{N}$ for which $L(s,\xi^*\chi_d)$ has a zero $\rho_d = \beta_d + i\gamma_d$ in $\{\re s \ge \beta,\ |\im s| \le H\}$ (summing over $O(\log X)$ dyadic intervals then bounds all bad primes $d \le X$). We bound $|\mathcal{D}_\xi(X)|$ directly via Mellin zero-detection and Heath-Brown's quadratic large sieve~\cite[Thm.~1]{HB}.
+
+Set $M = X^{1/2}$ and $Y = X^{\frac{2}{5-2\beta}}$ (so $X^{1/2} < Y \le X^{4/7}$ since $\tfrac{1}{2} < \beta \le \tfrac{3}{4}$), and define the mollifier $M(s,\xi^*\chi_d) = \sum_{m \le M} \mu(m)\xi^*(m)\chi_d(m)m^{-s}$. For each $d \in \mathcal{D}_\xi(X)$, Mellin inversion of $e^{-n/Y}$ gives
+\[
+\frac{1}{2\pi i}\int_{(2)} L(\rho_d + w,\xi^*\chi_d)\,M(\rho_d + w,\xi^*\chi_d)\,Y^w\Gamma(w)\,dw
+= e^{-1/Y} + \sum_{n > M} c_n \xi^*(n)\chi_d(n) n^{-\rho_d} e^{-n/Y},
+\]
+where $c_n = \sum_{m \mid n,\, m \le M} \mu(m)$ satisfies $|c_n| \le \tau(n) \ll_\eta n^\eta$, and $e^{-1/Y} = 1 + O(X^{-1/2}) \ge \tfrac{3}{4}$ for all sufficiently large $X$. Because $\xi^*\chi_d$ is non-principal (conductor $N_1 d \ge 7$) and $L(\rho_d,\xi^*\chi_d) = 0$, the integrand is holomorphic for $\re w \ge \tfrac{1}{2} - \beta_d$. Shifting the line of integration to $\re w = \tfrac{1}{2} - \beta_d \in (-\tfrac{1}{2}, \tfrac{1}{2}-\beta]$ and truncating the sum at $n \le Y X^\eta$ (with negligible tail $O_\eta(X^{-10})$) and the integral at $|\im w| \le \log^2 X$ (by the uniform bound $|\Gamma(\tfrac{1}{2}-\beta_d+iu)| \ll_\beta e^{-\frac{\pi}{2}|u|}$ for $\beta_d \in [\beta,1)$) yields, for all sufficiently large $X$ and a constant $C_0 = C_0(\beta) > 0$,
+\begin{multline*}
+\frac{1}{2} \le \Bigl|\sum_{M < n \le Y X^\eta} c_n \xi^*(n)\chi_d(n) n^{-\rho_d} e^{-n/Y}\Bigr| \\
++ C_0 Y^{\frac{1}{2}-\beta} \int_{|t| \le H + \log^2 X} \bigl|L(\tfrac{1}{2}+it,\xi^*\chi_d)\,M(\tfrac{1}{2}+it,\xi^*\chi_d)\bigr|\,dt.
+\end{multline*}
+Thus every $d \in \mathcal{D}_\xi(X)$ falls into at least one of two classes:
+\begin{itemize}
+\item \emph{Class~I:} for some dyadic scale $U \in [M, Y X^\eta]$, $\bigl|\sum_{U < n \le 2U} c_n \xi^*(n) e^{-n/Y} n^{-\rho_d} \chi_d(n)\bigr| \ge (C_1 \log X)^{-1}$. For any fixed $s = \sigma + it \in [\beta, 1] \times [-H, H]$, write each $n \in (U, 2U]$ uniquely as $n = 2^\epsilon r k^2$ with $\epsilon \in \{0,1\}$ and $r$ odd squarefree. Because every $d \in \mathcal{D}_\xi(X)$ is a prime in $(X/2, X]$ with $d \equiv 7 \pmod{8}$ and $U \le Y X^\eta \le X^{4/7 + \eta}$, every $k \le (2U)^{1/2} \le X^{2/7 + \eta/2} < X/2 < d$ satisfies $\gcd(k, d) = 1$ and $\chi_d(2) = (2/d) = 1$, so $\chi_d(2^\epsilon r k^2) = \chi_d(r)$ holds identically for every $d \in \mathcal{D}_\xi(X)$. Substituting this identity \emph{on the primes $d \in \mathcal{D}_\xi(X)$ first}, applying weighted Cauchy--Schwarz over $\epsilon \in \{0,1\}$ and $k \le (2U)^{1/2}$ with weights $k^{-1/2}$ (using $\sum_{k \le (2U)^{1/2}} k^{-1} \ll \log X$, and setting $b_r(\epsilon, k; s) = c_{2^\epsilon rk^2}\xi^*(2^\epsilon rk^2)e^{-2^\epsilon rk^2/Y}(2^\epsilon rk^2)^{-s}$), and only then enlarging the nonnegative outer sum from $d \in \mathcal{D}_\xi(X)$ to all odd squarefree $d \le X$ ($\sum^*$) yields
+\begin{multline*}
+\sum_{d \in \mathcal{D}_\xi(X)} \Bigl|\sum_{U < n \le 2U} c_n \xi^*(n) e^{-n/Y} n^{-s} \chi_d(n)\Bigr|^2 \\
+\ll (\log X) \sum_{\epsilon \in \{0,1\}} \sum_{k \le (2U)^{1/2}} k \sum_{d \le X}^* \Bigl|\sum_{\substack{r \text{ odd sqfree} \\ U < 2^\epsilon r k^2 \le 2U}} b_r(\epsilon, k; s) \chi_d(r)\Bigr|^2
+\ll_{\eta} X^{\eta/2} (X + U) U^{1 - 2\beta},
+\end{multline*}
+by Heath-Brown's quadratic large sieve~\cite[Thm.~1]{HB} applied with exponent $\eta/4$ to the odd squarefree $r$-sum (since $\sum_{k \le (2U)^{1/2}} k (X + U/k^2)(U/k^2) U^{-2\beta} \ll (X \log X + U) U^{1-2\beta}$). Since $1-\beta \ge \tfrac{1}{4}$ and $H \ge 1$, applying the one-dimensional Sobolev inequality first in $\sigma \in [\beta,1]$ to $|f_d(\sigma,t_0)|^2$ (with $2|f_d|\,|\partial_\sigma f_d| \le (\log X)|f_d|^2 + (\log X)^{-1}|\partial_\sigma f_d|^2$) and then in $t \in [-H,H]$ to $|f_d|^2$ and $|\partial_\sigma f_d|^2$ gives
+\begin{multline*}
+|f_d(\rho_d)|^2 \ll \iint_{[\beta,1]\times[-H,H]} \Bigl((\log X)^2|f_d|^2 + |\partial_\sigma f_d|^2 \\
++ |\partial_t f_d|^2 + (\log X)^{-2}|\partial_\sigma\partial_t f_d|^2\Bigr)\,d\sigma\,dt
+\end{multline*}
+for $f_d(s) = \sum_{U < n \le 2U} c_n \xi^*(n) e^{-n/Y} n^{-s} \chi_d(n)$. Since each partial derivative multiplies the $n$-th coefficient by $-\log n$ (or $-i\log n$) with $|\log n| \ll \log X$, every term has $\sum_{d \in \mathcal{D}_\xi(X)}$ bound $\ll_\eta (\log^2 X) X^{\eta/2}(X+U)U^{1-2\beta}$. Dividing by $(C_1\log X)^{-2}$ and summing over $O(\log X)$ dyadic $U \in [M, Y X^\eta]$ (noting $X^{\eta/2}(Y X^\eta)^{2-2\beta} \le X^{3\eta/2} Y^{2-2\beta}$) shows that the number $N_1$ of Class~I primes satisfies
+\[
+N_1 \ll_{N,H,\eta} X^{2\eta}\bigl(X M^{1-2\beta} + Y^{2-2\beta}\bigr).
+\]
+\item \emph{Class~II:} the critical-line integral term is at least $\tfrac{1}{4}$. Summing over the $N_2$ primes $d \in \mathcal{D}_2$ in Class~II and applying Cauchy--Schwarz in $(d,t)$ yields
+\begin{multline*}
+N_2 \ll_{\beta,H} Y^{\frac{1}{2}-\beta} \Bigl(\sum_{d \in \mathcal{D}_\xi(X)} \int_{|t|\le H+\log^2 X} |L(\tfrac{1}{2}+it,\xi^*\chi_d)|^2\,dt\Bigr)^{1/2} \\
+\times \Bigl(\sum_{d \in \mathcal{D}_\xi(X)} \int_{|t|\le H+\log^2 X} |M(\tfrac{1}{2}+it,\xi^*\chi_d)|^2\,dt\Bigr)^{1/2}.
+\end{multline*}
+Because $\mu(m)$ is supported on squarefree integers $m = 2^\epsilon r$ ($\epsilon \in \{0,1\}$, $r$ odd squarefree), on $d \in \mathcal{D}_\xi(X)$ we have $\chi_d(2) = 1$; splitting $\epsilon \in \{0,1\}$, enlarging $\sum_{d \in \mathcal{D}_\xi(X)}$ to $\sum_{d \le X}^*$, and applying Heath-Brown's quadratic large sieve~\cite[Thm.~1]{HB} with $M = X^{1/2} \le X$ gives $\sum_{d \in \mathcal{D}_\xi(X)} |M(\tfrac{1}{2}+it,\xi^*\chi_d)|^2 \ll_\eta X^{1+\eta}$ uniformly for $|t| \le H + \log^2 X$. Likewise, since $\chi_d(-1) = (-1/d) = -1$ for all $d \in \mathcal{D}_\xi(X)$, the parity $\mathfrak a \in \{0,1\}$ of the primitive character $\xi^*\chi_d$ (of conductor $N_1 d \le N X$) is independent of $d$. By the smooth approximate functional equation~\cite[Thm.~5.3]{IK} with even entire weight $G(u) = e^{u^2}$,
+\[
+L(\tfrac{1}{2}+it,\xi^*\chi_d)
+= \sum_{n \ge 1} \frac{\xi^*(n)\chi_d(n)}{n^{1/2+it}} V_t\!\Bigl(\frac{n}{\sqrt{N_1 d}}\Bigr)
++ \varepsilon(\xi^*\chi_d, t) \sum_{n \ge 1} \frac{\overline{\xi^*(n)}\chi_d(n)}{n^{1/2-it}} V_{-t}\!\Bigl(\frac{n}{\sqrt{N_1 d}}\Bigr),
+\]
+where $|\varepsilon(\xi^*\chi_d, t)| = 1$ and $V_{\pm t}(y) = \frac{1}{2\pi i}\int_{(c)} \widehat{V}_{\pm t}(u)\,y^{-u}\,du$ ($c > 0$) with
+\[
+\widehat{V}_{\pm t}(u) = \frac{\Gamma\bigl(\frac{1/2 \pm it + \mathfrak a + u}{2}\bigr)}{\Gamma\bigl(\frac{1/2 \pm it + \mathfrak a}{2}\bigr)}\,\pi^{-u/2}\,\frac{e^{u^2}}{u}.
+\]
+By Stirling's formula and the reverse triangle inequality $|t| - |\pm t + v| \le |v|$ (for $u = \sigma + iv$, $\sigma > 0$), one has
+\[
+|\widehat{V}_{\pm t}(\sigma + iv)|
+\ll_\sigma (1+|t|)^{\sigma/2}(1+|v|)^{\frac{1}{4}+\frac{\sigma}{2}}\,\frac{\exp\bigl(\sigma^2 - v^2 + \frac{\pi}{4}|v|\bigr)}{\sqrt{\sigma^2 + v^2}}
+\]
+uniformly in $t, v \in \R$. Shifting the contour to $\re u = A = \lceil 50/\eta \rceil + 2$ yields $|V_{\pm t}(y)| \ll_{H,\eta} ((\log X)/y)^A$ uniformly for $|t| \le H + \log^2 X$, so truncating both sums at $n \le (NX)^{1/2} X^{\eta/2}$ incurs a tail $O_{N,H,\eta}(X^{-10})$. On the remaining sums, substituting the Mellin integral along $\re u = \sigma_0 = (\log X)^{-1}$ separates the $d$-dependence completely: the factor $(N_1 d)^{u/2}$ pulls outside with modulus $|(N_1 d)^{u/2}| \le (NX)^{1/(2\log X)} = O_N(1)$, and the $L^1$ norm satisfies $\int_{-\infty}^\infty |\widehat{V}_{\pm t}(\sigma_0 + iv)|\,dv \ll_H \log\log X$ uniformly for $|t| \le H + \log^2 X$ (the $\log\log X$ arising from the simple pole at $u = 0$). Applying Cauchy--Schwarz in $v = \im u$ against $|\widehat{V}_{\pm t}(\sigma_0 + iv)|$, splitting $n = 2^\epsilon r k^2$ ($\epsilon \in \{0,1\}$, $r$ odd squarefree) and simplifying $\chi_d(2^\epsilon r k^2) = \chi_d(r)$ \emph{on the primes $d \in \mathcal{D}_\xi(X)$ first} (where $k \le (NX)^{1/4} X^{\eta/4} < X/2 < d$ gives $\gcd(k,d) = 1$ and $d \equiv 7 \pmod 8$ gives $(2/d) = 1$), then applying weighted Cauchy--Schwarz in $k$ (weight $k^{-1/2}$), enlarging the nonnegative outer sum over $d \in \mathcal{D}_\xi(X)$ to $\sum_{d \le X}^*$, and invoking Heath-Brown's Theorem~1 (absorbing $(\log\log X)^2 \log^2 X$ into $X^\eta$) yields $\sum_{d \in \mathcal{D}_\xi(X)} |L(\tfrac{1}{2}+it,\xi^*\chi_d)|^2 \ll_{N,H,\eta} X^{1+\eta}$ uniformly for $|t| \le H + \log^2 X$. Multiplying the two square roots gives
+\[
+N_2 \ll_{\beta,N,H,\eta} X^{1 + 2\eta}\, Y^{\frac{1}{2} - \beta}.
+\]
+\end{itemize}
+With $M = X^{1/2}$, $Y = X^{\frac{2}{5-2\beta}}$, and $\beta = \tfrac{1}{2} + 9\delta \in (\tfrac{1}{2}, \tfrac{3}{4}]$, the three exponents satisfy
+\[
+1 + \tfrac{1}{2}(1-2\beta) = 1 - 9\delta, \qquad
+\frac{4-4\beta}{5-2\beta} < \frac{6-4\beta}{5-2\beta} = 1 - \frac{2\beta-1}{5-2\beta} = 1 - \frac{18\delta}{4-18\delta} \le 1 - \frac{9}{2}\delta.
+\]
+Choosing $\eta = \tfrac{1}{2}\delta$ and summing over the finitely many $\varphi(N)$ characters $\xi \bmod N$ yields
+\[
+\#\{d \le X : d \text{ is bad}\} \ll_{N,H,\delta} X^{1 - 3\delta}
+\]
+as $X \to \infty$. On the other hand, by Dirichlet's prime number theorem in arithmetic progressions~\cite[Cor.~11.19]{MV}, the number of primes $d \le X$ with $d \equiv a \pmod{N}$ is asymptotic to $X / (\varphi(N)\log X)$. For sufficiently large $X$, we have $X^{1-3\delta} = o(X/(\varphi(N)\log X))$, so there exists a prime $d \equiv a \pmod{N}$ that is not bad.
+\end{proof}
+
+\begin{theorem}[One-sided zero-free criterion]\label{thm:criterion}
+Let $q_0 \ge 1$ be an integer divisible by $8$, let $d_0 \equiv 7 \pmod{8}$ be coprime to $q_0$, and let $\beta > \tfrac{1}{2}$. Suppose that for every prime $d \equiv d_0 \pmod{q_0}$, the associated remainder $R_{q_0}$ (Definition~\ref{def:remainder}) satisfies
+\[
+R_{q_0}(x) \le x^{\beta - 1}
+\]
+for all sufficiently large real $x$. Then $L(\rho,\psi) \neq 0$ for every Dirichlet character $\psi$ modulo $q_0$ and every $\rho \in \C \setminus \{1\}$ with $\re\rho > \beta$.
+\end{theorem}
+\begin{proof}
+Fix a Dirichlet character $\psi \bmod q_0$ and a complex number $\rho \neq 1$ with $\re\rho > \beta$. Since $8 \mid q_0$ and $d_0 \equiv 7 \pmod{8}$ is coprime to $q_0$, every representative of $d_0 \pmod{q_0}$ is congruent to $7 \pmod{8}$ and coprime to $q_0$. Applying Proposition~\ref{prop:choice-d} with $N = q_0$, $a = d_0 \bmod q_0$, and $H = |\im\rho|$, we obtain a prime $d \equiv d_0 \pmod{q_0}$ such that, for every character $\xi \bmod q_0$, the entire function $E_{\xi\chi_K} = L(\cdot,\xi\chi_K)$ does not vanish on $\{\re s \ge \beta,\ |\im s| \le |\im\rho|\}$.
+
+For this prime $d$, let $E(v) = R_{q_0}(e^v)$. By Proposition~\ref{prop:polar}, $E$ is polar with residues
+\[
+r(s) = \frac{\sum_{\xi \bmod q_0}\bigl(\ord_s E_\xi - \ord_s E_{\xi\chi_K}\bigr)}{\varphi(q_0)\,s(1-s)} \qquad (s \neq 1),
+\qquad r(1) = 0.
+\]
+For every real $x > \beta$, we have $|\im x| = 0 \le |\im\rho|$, so $\ord_x E_{\xi\chi_K} = 0$ for every $\xi \bmod q_0$. Set $n(s) = \sum_{\xi \bmod q_0} \ord_s E_\xi \ge 0$. Then:
+\begin{itemize}
+\item if $\beta < x < 1$, then $x(1-x) > 0$ and $r(x) = n(x)/(\varphi(q_0)x(1-x)) \ge 0$;
+\item if $x = 1$, then $r(1) = 0$;
+\item if $x > 1$, then $n(x) = 0$ since no $E_\xi$ vanishes for $\re s \ge 1$, so $r(x) = 0$.
+\end{itemize}
+Hence $\re r(x) = r(x) \ge 0$ for all real $x > \beta$. Moreover, by hypothesis, $E(v) = R_{q_0}(e^v) \le e^{(\beta-1)v}$ for all sufficiently large $v$. Applying Proposition~\ref{prop:landau} yields $r(\rho) = 0$.
+
+Since $\rho \neq 1$, $\re\rho > \beta > \tfrac{1}{2} > 0$, and $|\im\rho| \le |\im\rho|$, our choice of $d$ gives $\ord_\rho E_{\xi\chi_K} = 0$ for all $\xi \bmod q_0$. Therefore
+\[
+0 = r(\rho) = \frac{n(\rho)}{\varphi(q_0)\,\rho(1-\rho)},
+\]
+which forces $n(\rho) = 0$. Because every summand $\ord_\rho E_\xi$ is a nonnegative integer, we obtain $\ord_\rho E_\psi = 0$, i.e., $E_\psi(\rho) \neq 0$. Since $\rho \neq 1$, this implies $L(\rho,\psi) \neq 0$.
+\end{proof}
+
+\begin{remark}
+The criterion requires the one-sided bound $R_{q_0}(x) \le x^{\beta-1}$ for all primes $d$ in the residue class $d_0 \pmod{q_0}$, yet uses only a single prime $d$ tailored to the imaginary part $|\im\rho|$. Choosing $d$ so that the twisted $L$-functions $L(s,\xi\chi_d)$ have no zeros in the box removes all negative-sign contributions to the residues $r(s)$ on the real interval $(\beta,1)$ and at $s = \rho$.
+\end{remark}

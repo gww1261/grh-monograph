@@ -1,0 +1,220 @@
+\section{Local crystalline losses and Tate duality bounds}\label{sec:localloss}
+
+In this section we bridge the local $p$-adic Hodge cup-orthogonality bounds of Section~\ref{sec:lifting} and the global Ribet cocycle modules of Section~\ref{sec:ribet}. Throughout, fix an admissible datum $D$, a prime $\ell$, an isomorphism $\iota\colon \C \xrightarrow{\sim} \overline{\Q}_\ell$, and a coefficient ring $\mathcal{O}$ (the ring of integers of a finite Galois extension of $\Q_\ell$ inside $\overline{\Q}_\ell$). We normalize $\mathcal{O}$-module lengths by setting $\mathrm{len}_{\mathcal{O}}^{\mathrm{norm}}(M) = \mathrm{len}_{\mathcal{O}}(M)/\mathrm{len}_{\mathcal{O}}(\mathcal{O}/\ell\mathcal{O})$, so that $\mathcal{O}/\ell\mathcal{O}$ has normalized length $1$, and write $\delta_{\mathrm{dual}}^{\mathrm{norm}}(\mathcal{Q}, L) = \delta_{\mathrm{dual}}(\mathcal{Q}, L)/\mathrm{len}_{\mathcal{O}}(\mathcal{O}/\ell\mathcal{O})$ for the normalized dual defect.
+
+\subsection{Graph subrepresentations and the local Tate-duality bound}\label{loc:subsec-tate}
+
+Let $G$ be a group, $X$ a finite index set, $u_x\colon G \to \mathrm{GL}_n(\mathcal{O})$ ($x \in X$) a family of matrix representations, and $\rho\colon G \to \mathrm{GL}_d(\mathcal{O})$ a matrix representation. For $a \in \mathcal{O}$ (in practice $a = \ell^M$), the module of \emph{Ribet cocycles} $\mathcal{Z}_{\mathrm{Rib}}(u, \rho, a)$ consists of all $1$-cocycles $c\colon G \to (\mathcal{O}/a\mathcal{O})^d$ for $\rho$ that obey every $\mathcal{O}$-linear relation holding among the families $(u_x(g) - 1)_{x \in X}$: whenever $\theta\colon G \to \mathcal{O}$ has finite support and $\sum_{g \in G} \theta(g)(u_x(g) - 1) = 0$ for all $x \in X$, then $\sum_{g \in G} \theta(g) c(g) = 0$.
+
+\begin{lemma}[Artin--Rees graph subrepresentation]\label{loc:lem-graph}
+Let $\mathcal{O}$ be Noetherian, $X$ finite, $a \in \mathcal{O}$, and $c \in \mathcal{Z}_{\mathrm{Rib}}(u, \rho, a)$. Then there exist an integer $k \ge 1$ and a $G$-stable $\mathcal{O}$-submodule
+\[
+Y \;\subset\; \bigl(\mathrm{M}_n(\mathcal{O})^X\bigr) \times (\mathcal{O}/a\mathcal{O})^d
+\]
+such that the first projection $Y \to \mathrm{M}_n(\mathcal{O})^X$ is injective and, for every $g \in G$ and every $v \in \mathrm{M}_n(\mathcal{O})^X$, the pair $\bigl((u_x(g) - 1)_{x \in X} + a^k v,\; c(g)\bigr)$ belongs to $Y$.
+\end{lemma}
+
+\begin{proof}
+Let $M = \mathrm{M}_n(\mathcal{O})^X$ with the left multiplication action of $G$ via $(u_x)_{x \in X}$, and let $I \subset M$ be the $\mathcal{O}$-submodule spanned by the elements $\Delta(g) = (u_x(g) - 1)_{x \in X}$ for $g \in G$. Because $M$ is finitely generated over the Noetherian ring $\mathcal{O}$, the Artin--Rees lemma applied to the principal ideal $(a) \subset \mathcal{O}$ and the submodule $I \subset M$ supplies an integer $k \ge 1$ such that
+\begin{equation}\label{loc:eq-artin-rees}
+I \cap a^k M \;\subset\; a I.
+\end{equation}
+By the defining property of $\mathcal{Z}_{\mathrm{Rib}}(u, \rho, a)$, the assignment $\Delta(g) \mapsto c(g)$ extends to a well-defined $\mathcal{O}$-linear map $\phi_0\colon I \to (\mathcal{O}/a\mathcal{O})^d$. By \eqref{loc:eq-artin-rees}, $\phi_0$ vanishes on $I \cap a^k M \subset a I$ (since $(\mathcal{O}/a\mathcal{O})^d$ is killed by $a$). Hence $\phi_0$ extends uniquely to an $\mathcal{O}$-linear map $\phi\colon I + a^k M \to (\mathcal{O}/a\mathcal{O})^d$ vanishing identically on $a^k M$.
+
+We verify that $\phi$ is $G$-equivariant. For any $h \in G$, both $I$ and $a^k M$ are $G$-stable: indeed, $u_x(h)(u_x(g) - 1) = (u_x(hg) - 1) - (u_x(h) - 1) \in I$. On generators $\Delta(g)$ of $I$, the cocycle identity for $c$ gives
+\begin{align*}
+\phi\bigl(h \cdot \Delta(g)\bigr)
+&= \phi\bigl(\Delta(hg) - \Delta(h)\bigr)
+= c(hg) - c(h) \\
+&= \rho(h) c(g) = \rho(h)\,\phi(\Delta(g)).
+\end{align*}
+On $a^k M$, both $\phi(h \cdot a^k v)$ and $\rho(h)\phi(a^k v)$ are $0$. Therefore the graph
+\[
+Y \;=\; \bigl\{(w, \phi(w)) : w \in I + a^k M\bigr\} \;\subset\; M \times (\mathcal{O}/a\mathcal{O})^d
+\]
+is a $G$-stable $\mathcal{O}$-submodule whose first projection is injective (as $Y$ is the graph of a function) and which contains $(\Delta(g) + a^k v, c(g))$ for all $g \in G$ and $v \in M$.
+\end{proof}
+
+Now let $\Gamma$ be a group with an open embedding $\eta_0\colon \Gamma \hookrightarrow G_\ell = \mathrm{Gal}(\overline{\Q}_\ell/\Q_\ell)$, and let $\eta\colon \Gamma \to G$ be a group homomorphism. For a class $\mathcal{Q} = \mathcal{C}(F, K, U)$ of potentially crystalline $\Gamma$-lattices over $\mathcal{O}$ and a $\Gamma$-lattice $L = \mathcal{O}^d$, we say that a map $s\colon \Gamma \to (\mathcal{O}/\ell^m \mathcal{O})^d$ \emph{comes from $\mathcal{Q}$} if $s = t \circ a$ for some $Y \in \mathcal{Q}$, some crystalline cocycle $a \in Z_f(Y)$, and some $\Gamma$-equivariant $\mathcal{O}$-linear map $t\colon Y \to (\mathcal{O}/\ell^m \mathcal{O})^d$.
+
+\begin{proposition}[Local Tate-duality bound for Ribet cocycles]\label{loc:prop-tate-dual}
+Let $\eta_0\colon \Gamma \hookrightarrow G_\ell$ be an open embedding and $\eta\colon \Gamma \to G$ a homomorphism. Suppose that the $\Gamma$-lattices of all $u_x \circ \eta$ ($x \in X$) and of $L = \rho \circ \eta$ lie in $\mathcal{Q} = \mathcal{C}(F, K, U)$. Then for every $m \ge 1$:
+\begin{enumerate}
+\item[(a)] For every $c \in \mathcal{Z}_{\mathrm{Rib}}(u, \rho, \ell^m)$, the restriction $c \circ \eta$ comes from $\mathcal{Q}$.
+\item[(b)] Letting $\mathcal{R}_f(L)$ denote the module of all maps $G \to (\mathcal{O}/\ell^m \mathcal{O})^d$ whose restriction along $\eta$ obeys every $\mathcal{O}$-linear relation holding on $Z_f(L)$, we have
+\[
+\mathrm{len}_{\mathcal{O}}\!\left(\frac{\mathcal{Z}_{\mathrm{Rib}}(u, \rho, \ell^m)}{\mathcal{Z}_{\mathrm{Rib}}(u, \rho, \ell^m) \cap \mathcal{R}_f(L)}\right) \;\le\; \delta_{\mathrm{dual}}\bigl(\mathcal{Q},\, L^\vee(1)\bigr).
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Apply Lemma~\ref{loc:lem-graph} with $a = \ell^m$ to obtain $k \ge 1$ and the graph subrepresentation $Y \subset \mathrm{M}_n(\mathcal{O})^X \times (\mathcal{O}/\ell^m \mathcal{O})^d$. Because the first projection $Y \to \mathrm{M}_n(\mathcal{O})^X$ is injective, $Y$ is isomorphic as a $\Gamma$-lattice (via $\eta$) to a sublattice of $\mathrm{M}_n(\mathcal{O})^X$, which is a finite direct sum of copies of $u_x \circ \eta \in \mathcal{Q}$. Since $\mathcal{C}(F, K, U)$ is closed under finite direct sums and sublattices, $Y \in \mathcal{Q}$. Define $a\colon \Gamma \to Y$ by
+\[
+a(g) \;=\; \bigl((u_x(\eta(g)) - 1)_{x \in X} + \ell^{mk} \cdot 0,\; c(\eta(g))\bigr) \;=\; \bigl((u_x(\eta(g)) - 1)_{x \in X},\; c(\eta(g))\bigr).
+\]
+To verify that $a$ is a crystalline cocycle in $Z_f(Y)$, note that on the first factor $g \mapsto (u_x(\eta(g)) - 1)_{x \in X}$ is the coboundary of the constant identity tuple $\mathbf{1} = (1)_{x \in X} \in \mathrm{M}_n(\mathcal{O})^X$. Since $\ell^{mk} \mathbf{1} \in I + \ell^{mk} M$, the element $(\ell^{mk}\mathbf{1}, 0)$ lies in $Y$, and $\ell^{mk} a(g) = g(\ell^{mk}\mathbf{1}, 0) - (\ell^{mk}\mathbf{1}, 0)$ is a coboundary in $Y$ (hence in $B_{\max}\otimes Y$). Because $B_{\max}$ is $\Q_\ell$-linear, $a(g)$ itself is a coboundary in $B_{\max}\otimes Y$, so $a \in Z_f(Y)$. Letting $t\colon Y \to (\mathcal{O}/\ell^m \mathcal{O})^d$ be the second projection, we have $t(a(g)) = c(\eta(g))$, proving (a).
+
+(b) Let $N \subset \mathrm{Map}(\Gamma, L/\ell^m L)$ be the image of $\mathcal{Z}_{\mathrm{Rib}}(u, \rho, \ell^m)$ under restriction along $\eta$. By (a), every $s \in N$ is of the form $s = t \circ a$ for some $Y \in \mathcal{Q}$, $a \in Z_f(Y)$, and $\Gamma$-equivariant $t\colon Y \to L/\ell^m L$. Since $Y$ is free over $\mathcal{O}$, lift $t$ to an $\mathcal{O}$-linear map $q\colon Y \to L$ satisfying $g(q(y)) - q(g y) \in \ell^m L$ for all $g \in \Gamma, y \in Y$. Composing $q$ with the evaluation pairing $L \times L^\vee(1) \to \mathcal{O}(1)$ yields an $\mathcal{O}$-bilinear form $\psi\colon Y \otimes_{\mathcal{O}} L^\vee(1) \to \mathcal{O}(1)$ whose coboundary $g\psi - \psi$ is divisible by $\ell^m$ in the Tate dual lattice $\mathrm{Hom}_{\mathcal{O}}(Y \otimes_{\mathcal{O}} L^\vee(1), \mathcal{O}(1))$; because $B_{\max}$ is $\Q_\ell$-linear and $g\psi - \psi$ is a coboundary in $B_{\max}$, the quotient $(g\psi - \psi)/\ell^m$ is a crystalline cocycle. Thus $\psi$ defines a pairing modulo $\ell^m$ in the sense of Definition~\ref{liftp:def-side}(b), under which $s \cup z = a \cup z$ for every $z \in Z_f(L^\vee(1))$.
+
+In particular, every $s \in N$ cups to a coboundary with every $z \in Z_f^{\perp}(\mathcal{Q}, L^\vee(1))$. By local Tate duality modulo $\ell^m$ for the open subgroup $\Gamma \hookrightarrow G_\ell$ (cf.\ \cite{BK,Neukirch}), the orthogonal complement of $Z_f(L^\vee(1))$ in $H^1(\Gamma, L/\ell^m L)$ is precisely the image of $Z_f(L) \bmod \ell^m$, and the nondegenerate cup-product pairing identifies the quotient $N / (N \cap (Z_f(L) \bmod \ell^m))$ with a subquotient of the Pontryagin dual of $Z_f(L^\vee(1)) / Z_f^{\perp}(\mathcal{Q}, L^\vee(1))$. Since $Z_f(L) \bmod \ell^m \subset \mathcal{R}_f(L)|_\Gamma$, taking $\mathcal{O}$-lengths yields
+\[
+\mathrm{len}_{\mathcal{O}}\!\left(\frac{\mathcal{Z}_{\mathrm{Rib}}(u, \rho, \ell^m)}{\mathcal{Z}_{\mathrm{Rib}}(u, \rho, \ell^m) \cap \mathcal{R}_f(L)}\right) \;\le\; \mathrm{len}_{\mathcal{O}}\!\left(\frac{N}{N \cap (Z_f(L) \bmod \ell^m)}\right) \;\le\; \delta_{\mathrm{dual}}\bigl(\mathcal{Q}, L^\vee(1)\bigr),
+\]
+completing the proof.
+\end{proof}
+
+\subsection{Bloch--Kato rank and passage from cup exponents to defects}\label{loc:subsec-bk}
+
+\begin{lemma}[Rank of crystalline cocycles and cup-exponent defect bound]\label{loc:lem-bk-rank}
+Let $\eta_0\colon \Gamma \hookrightarrow G_\ell$ be an open embedding and $L$ a potentially crystalline $\Gamma$-lattice over $\mathcal{O}$.
+\begin{enumerate}
+\item[(a)] If $\eta_0(\Gamma)$ is the subgroup of $G_\ell$ fixing $e(E)$ for an embedding $e\colon E \hookrightarrow \overline{\Q}_\ell$, then
+\[
+\mathrm{rank}_{\mathcal{O}} Z_f(L) \;=\; \mathrm{rank}_{\mathcal{O}}(L) + \sum_{\sigma} \#\{\text{negative Hodge--Tate jumps of } L \text{ at } \sigma\},
+\]
+where $\sigma$ ranges over the $[G_\ell : \eta_0(\Gamma)]$ complex embeddings $\iota^{-1} \circ g^{-1} \circ e$ ($g \in G_\ell/\eta_0(\Gamma)$). In particular, $\mathrm{rank}_{\mathcal{O}} Z_f(L) \le 2 [G_\ell : \eta_0(\Gamma)]\,\mathrm{rank}_{\mathcal{O}}(L)$.
+\item[(b)] If $\ell^{k} Z_f(L) \subset Z_f^{\perp}(\mathcal{Q}, L)$ holds, then for every real number $y \ge 2 k\,\mathrm{rank}_{\mathcal{O}}(L)$,
+\[
+\delta_{\mathrm{dual}}^{\mathrm{norm}}(\mathcal{Q}, L) \;\le\; [G_\ell : \eta_0(\Gamma)] \cdot y.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Over $\Z_\ell$, the Bloch--Kato dimension formula \cite[Prop.~3.8]{BK} computes the $\Q_\ell$-dimension of the crystalline cohomology group $H^1_f(\Gamma, L \otimes_{\Z_\ell} \Q_\ell)$ as
+\[
+\dim_{\Q_\ell} H^1_f(\Gamma, L \otimes \Q_\ell) \;=\; \dim_{\Q_\ell} (L \otimes \Q_\ell)^\Gamma + \dim_{\Q_\ell} D_{\mathrm{dR}}(L \otimes \Q_\ell) / \mathrm{Fil}^0 D_{\mathrm{dR}}(L \otimes \Q_\ell).
+\]
+Adding the dimension of the space of coboundaries $\dim_{\Q_\ell}(L \otimes \Q_\ell) - \dim_{\Q_\ell}(L \otimes \Q_\ell)^\Gamma$ gives the $\Z_\ell$-rank of $Z_f(L)$:
+\[
+\mathrm{rank}_{\Z_\ell} Z_f(L) \;=\; \mathrm{rank}_{\Z_\ell}(L) + \dim_{\Q_\ell} \bigl(D_{\mathrm{dR}}(L \otimes \Q_\ell) / \mathrm{Fil}^0\bigr).
+\]
+By Hodge--Tate decomposition, $\dim_{\Q_\ell}(D_{\mathrm{dR}}(L\otimes\Q_\ell)/\mathrm{Fil}^0)$ equals the number of negative Hodge--Tate jumps of $L$ over all embeddings $\gamma\colon \mathcal{O} \hookrightarrow \C_\ell$ and all embeddings of the completion of $E$ at $e$. Double-counting over the $[\mathcal{O}:\Z_\ell]$ embeddings $\gamma$ (each having the same count by $\mathcal{O}$-linearity) and dividing by $[\mathcal{O}:\Z_\ell]$ gives the exact formula for $\mathrm{rank}_{\mathcal{O}} Z_f(L)$. Since each embedding $\sigma$ has at most $\mathrm{rank}_{\mathcal{O}}(L)$ negative jumps and $[G_\ell : \eta_0(\Gamma)] \ge 1$, we obtain $\mathrm{rank}_{\mathcal{O}} Z_f(L) \le (1 + [G_\ell : \eta_0(\Gamma)])\,\mathrm{rank}_{\mathcal{O}}(L) \le 2[G_\ell : \eta_0(\Gamma)]\,\mathrm{rank}_{\mathcal{O}}(L)$.
+
+(b) Since $\ell^k Z_f(L) \subset Z_f^{\perp}(\mathcal{Q}, L)$, the quotient $Z_f(L)/Z_f^{\perp}(\mathcal{Q}, L)$ is a quotient of $Z_f(L)/\ell^k Z_f(L) \cong (\mathcal{O}/\ell^k \mathcal{O})^{\mathrm{rank}_{\mathcal{O}} Z_f(L)}$. Taking normalized $\mathcal{O}$-lengths yields
+\[
+\delta_{\mathrm{dual}}^{\mathrm{norm}}(\mathcal{Q}, L) \;\le\; k\,\mathrm{rank}_{\mathcal{O}} Z_f(L) \;\le\; 2k\,[G_\ell : \eta_0(\Gamma)]\,\mathrm{rank}_{\mathcal{O}}(L) \;\le\; [G_\ell : \eta_0(\Gamma)]\cdot y,
+\]
+as claimed.
+\end{proof}
+
+\subsection{Crystalline size conditions and the uniform defect bound}\label{loc:subsec-sizes}
+
+For integers $h, b \ge 1$ and a prime $\ell$, recall from Theorem~\ref{thm:main-regular} the \emph{crystalline loss}
+\[
+\lambda_\ell(h, b) \;=\; v_\ell\!\left((2b)!\left(\prod_{b - 30 h^3 < n \le b + 30 h^3} n\right)^{h^3}\right)
+\]
+and the \emph{defect bound unit} $\delta_\ell = 10^6 \frac{m}{k}\bigl(b\,v_\ell(M) + \lambda_\ell(h_2, b)\bigr)$.
+
+\begin{lemma}[Arithmetic properties of the crystalline loss]\label{loc:lem-crys-loss}
+Let $h, b \ge 1$ and $\ell$ be a prime.
+\begin{enumerate}
+\item[(a)] $2b < \ell\bigl(\lambda_\ell(h, b) + 1\bigr)$.
+\item[(b)] If $\ell$ divides some positive integer $n \in (b - 30 h^3, b + 30 h^3]$, then $\lambda_\ell(h, b) \ge h^3$.
+\item[(c)] If $H \le 4b$ and $2\log(4b) < m$, then $\lfloor \log_\ell H\rfloor < m$.
+\item[(d)] If $\ell > G + \delta + n$ divides no integer in $(b - c, b + c]$ and $\delta + n < c$, then $\mathcal{N}_{\mathrm{gap}}(\ell, n, a)$ holds for $a = b + \delta$ and for $a = G + \delta$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By Legendre's formula, $v_\ell((2b)!) \ge \lfloor 2b/\ell \rfloor$, so $\lambda_\ell(h, b) + 1 \ge \lfloor 2b/\ell \rfloor + 1 > 2b/\ell$, giving $2b < \ell(\lambda_\ell(h, b) + 1)$.
+
+(b) If $\ell \mid n$ for $n \in (b - 30h^3, b + 30h^3]$, then $\ell^{h^3}$ divides $n^{h^3}$, which divides the product raised to $h^3$ inside the definition of $\lambda_\ell(h, b)$; hence $\lambda_\ell(h, b) \ge h^3$.
+
+(c) Since $\ell \ge 2$, $\log \ell \ge \log 2 > 1/2$, so $\lfloor \log_\ell H\rfloor \le (\log H)/(\log \ell) < 2\log(4b) < m$.
+
+(d) Let $y \neq 0$ satisfy $|y| \le n$ or $|y \pm a| \le n$. If $|y| \le n$ or $a = G + \delta$, then $0 < |y| \le G + \delta + n < \ell$, so $\ell \nmid y$. If $a = b + \delta$ and $|y \pm (b + \delta)| \le n$, then $| |y| - b | \le \delta + n < c$, so $|y| \in (b - c, b + c]$, whence $\ell \nmid |y|$ by hypothesis.
+\end{proof}
+
+We say that a tuple of positive integers $(Q, m, h, G, b, \delta, \eta, W)$ satisfies the \emph{crystalline size conditions} if
+\begin{align*}
+99\bigl(Q^2 + (W+1)Q + Q + W + m\bigr) &\;\le\; h, &
+99 h^3 &\;\le\; G, &
+99(G h^3 + G) &\;\le\; b, \\
+2\log(4b) &\;<\; m, &
+\delta &\;<\; \eta, &
+99\bigl((\eta + W)Q + \eta + h\bigr) &\;\le\; h^3.
+\end{align*}
+
+\begin{proposition}[Uniform crystalline defect bound]\label{loc:prop-uniform-crys}
+Let $\eta_0\colon \Gamma \hookrightarrow G_\ell$ be an open embedding and $L$ a crystalline $\Gamma$-lattice over $\mathcal{O}$ of rank $\rho = \mathrm{rank}_{\mathcal{O}}(L)$. Assume $(Q, m, h, G, b, \delta, \eta, W)$ satisfies the crystalline size conditions, and for each embedding $\gamma\colon \mathcal{O} \hookrightarrow \C_\ell$ we are given a thickness predicate $\mathrm{th}(\gamma)$, a sign $\varepsilon(\gamma) \in \{\pm 1\}$, and jump sets $U(\gamma), U'(\gamma)$ fitting the opposite windows $(\eta, -\varepsilon(\gamma), a(\gamma), W)$ and $(\eta, \varepsilon(\gamma), a(\gamma), W)$ where $a(\gamma) = b + \delta$ if $\mathrm{th}(\gamma)$ and $a(\gamma) = G + \delta$ otherwise. Assume:
+\begin{enumerate}
+\item[(i)] there exists a Kummer chart $k$ of degree $e f = [G_\ell : \eta_0(\Gamma)]$ with $e \le h$ whose letters read $\mathrm{th}$ and $\varepsilon$ (on thick embeddings, and on all embeddings if $\ell > Q$), such that either ($k$ is unramified and $\ell \ge 7$) or ($\ell \le Q$ and all letters share the same sign), and for $\ell \le Q$ no three thick letters occur with both consecutive gaps in $[1, \lfloor \log_\ell h^3\rfloor]$ along orbits of $z \mapsto z^\ell$;
+\item[(ii)] either $U'(\gamma) \subset [-\eta, 0]$ for all $\gamma$, or $L$ has at most $\mu$ jumps in $[-\eta, \eta]$ per embedding and all negative jumps in $U(\gamma), U'(\gamma)$ are $\le -h/2$.
+\end{enumerate}
+Set $\lambda = \lambda_\ell(h, b)$. Then
+\[
+\delta_{\mathrm{dual}}^{\mathrm{norm}}\bigl(\mathcal{C}(\top, \bot, U),\, L\bigr) \;\le\; 10^5 [G_\ell : \eta_0(\Gamma)] \Bigl(\rho \left\lfloor \frac{2\lambda}{Q}\right\rfloor m + \mu \lambda\Bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+We divide into three exhaustive regimes according to $\ell$ and $\lambda$.
+
+\emph{Regime 1: $\ell \le Q$.} Set $J = \lfloor \log_\ell h^3\rfloor$. Since $e \le h$ and $h^3 < \ell^{J+1}$ while $8e \le 8h < h^3$, we have $8e \le \ell^{J+1}$. By Theorem~\ref{liftp:thm-cup-bounds}(c) (sparse $b$-letters, with the thin far window absorbed into the low window of radius $G + \delta + W$) and Lemma~\ref{loc:lem-bk-rank}(b), the cup exponent is bounded by $10^3(\delta_0 + (J + 1) M_{\mathrm{cut}})$. Using the crystalline size conditions and Lemma~\ref{loc:lem-crys-loss}(a) ($2b < \ell(\lambda + 1) \le Q(\lambda + 1)$), the parameter $K = \lfloor 2\lambda/Q\rfloor m$ satisfies $2(b + \delta) < h^2 K$ and absorbs the different-bound and logarithmic terms, yielding normalized defect $\le 10^5 [G_\ell : \eta_0(\Gamma)]\,\rho \lfloor 2\lambda/Q\rfloor m$.
+
+\emph{Regime 2: $\ell > Q$ and $\lambda \ge h^3$.} Here $k$ is unramified and $\ell \ge 7$ by (i). Set $K = \lfloor 2\lambda/Q\rfloor m$. Because $\lambda \ge h^3$ and $99(G h^3 + G) \le b$ while $2b < \ell(\lambda + 1)$, the hypotheses $b + \delta < K \ell^2$, $2(G + \delta) < K \ell$, and $W + 4\eta \le K$ of Theorem~\ref{liftp:thm-cup-bounds}(b) (any pattern of $b$-letters) are satisfied. Together with Lemma~\ref{loc:lem-crys-loss}(c) ($\lfloor \log_\ell(2(b + M))\rfloor < m$) and Lemma~\ref{loc:lem-bk-rank}(b), this gives normalized defect $\le 10^5 [G_\ell : \eta_0(\Gamma)]\,\rho \lfloor 2\lambda/Q\rfloor m$.
+
+\emph{Regime 3: $\ell > Q$ and $\lambda < h^3$.} By Lemma~\ref{loc:lem-crys-loss}(b), $\ell$ divides no integer in $(b - 30 h^3, b + 30 h^3]$. Set $a = 2(\lambda + 1)$. By Lemma~\ref{loc:lem-crys-loss}(a), $2b < \ell(\lambda + 1)$, so $b + \delta + W + \eta \le (\ell - 3)a$ and $6(a + \eta + W) < G + \delta \le b + \delta$. By Lemma~\ref{loc:lem-crys-loss}(d), $\mathcal{N}_{\mathrm{gap}}(\ell, 6(a + \eta + W), a(\gamma))$ holds for both $a(\gamma) = b + \delta$ and $a(\gamma) = G + \delta$. Thus Theorem~\ref{liftp:thm-cup-bounds}(a) applies. If $U'(\gamma) \subset [-\eta, 0]$ for all $\gamma$, the defect is $0$. Otherwise, hypothesis (ii) guarantees that all negative jumps of $U, U'$ are $\le -h/2$ and $L$ has at most $\mu$ jumps in $[-\eta, \eta]$ per embedding. We split into two subcases:
+\begin{itemize}
+\item If $\lambda < h/4 - 1$, then $a = 2(\lambda + 1) < h/2$, so $U(\gamma)$ and $U'(\gamma)$ avoid $[-a, 0)$ for all $\gamma$, and Theorem~\ref{liftp:thm-cup-bounds}(a) yields $\delta_{\mathrm{dual}}^{\mathrm{norm}}(\mathcal{C}(\top, \bot, U), L) = 0$.
+\item If $h/4 - 1 \le \lambda < h^3$, then the crystalline size condition $99(Q^2 + (W + 1)Q) \le h$ gives $2\lambda/Q \ge (h/2 - 2)/Q \ge 1$ and $W + 1 \le h/(99Q) \le 4(\lambda + 1)/(99Q) \le \lfloor 2\lambda/Q \rfloor \le \lfloor 2\lambda/Q \rfloor m$, while $\lambda \ge 1$ gives $a + 1 = 2\lambda + 3 \le 5\lambda$. Since $k$ is unramified ($f = [G_\ell : \eta_0(\Gamma)]$), Theorem~\ref{liftp:thm-cup-bounds}(a) yields
+\[
+\delta_{\mathrm{dual}}^{\mathrm{norm}}\bigl(\mathcal{C}(\top, \bot, U),\, L\bigr) \;\le\; 11 f\bigl(\mu(a + 1) + \rho(W + 1)\bigr) \;\le\; 10^5 [G_\ell : \eta_0(\Gamma)] \Bigl(\rho \left\lfloor \frac{2\lambda}{Q}\right\rfloor m + \mu\lambda\Bigr),
+\]
+absorbing $11 f \rho(W + 1)$ into the first term and $11 f \mu(a + 1)$ into the second.
+\end{itemize}
+Combining the three regimes completes the proof.
+\end{proof}
+
+\subsection{Assembly of the total crystalline defect above \texorpdfstring{$\ell$}{l}}\label{loc:subsec-assembly}
+
+We now specialize to the summands of a lift of an admissible datum $D$ at each place $v \mid \ell$ of $E$. Recall that a lift of rank $r + t$ decomposes into $t + 1$ summands indexed by $c \in \{\mathrm{main}\} \cup \{0, 1, \dots, t - 1\}$: the main summand $L_{\mathrm{main}} = T$ (rank $r$, with main-summand Hodge--Tate weights $J(\sigma)$ satisfying $h_2/2 \le |u| \le 4m h_2$ or $|u \pm w_i(\sigma)| \le t$, at most $rm/k$ jumps with $|u| \le 2h_2^2$, and at most $r$ negative jumps at $\sigma$ and $\bar\sigma$ combined) and the $t$ rank-$1$ Tate-twist summands $L_e = \mathcal{O}(-e)$ ($0 \le e < t$, single jump $e$).
+
+\begin{theorem}[Total local crystalline defect above $\ell$]\label{loc:thm-total-defect}
+Let $D$ be an admissible datum, $\ell$ a prime, $\iota\colon \C \xrightarrow{\sim} \overline{\Q}_\ell$, and $\mathcal{O}$ a sufficiently large coefficient ring. Let $T$ be a main summand (rank $r_0 \in [1, r]$) and $L_e = \mathcal{O}(-e)$ ($0 \le e < t_0 \le t$) the Tate-twist summands of a lift in a lift setting.
+\begin{enumerate}
+\item[(a)] At each place $v \mid \ell$ of $E$, with decomposition group $\Gamma_v \hookrightarrow G_\ell$ and adapted local class $\mathcal{Q}_v = \mathcal{C}(F_v, K_v, U_v)$, the Tate dual $L_c^\vee(1)$ of each summand ($c \in \{\mathrm{main}\} \cup \{0, \dots, t_0 - 1\}$) satisfies
+\[
+\delta_{\mathrm{dual}}^{\mathrm{norm}}\bigl(\mathcal{Q}_v,\, L_c^\vee(1)\bigr) \;\le\; [G_\ell : \Gamma_v] \cdot \mathrm{rank}_{\mathcal{O}}(L_c) \cdot \frac{\delta_\ell}{x_c},
+\]
+where $x_{\mathrm{main}} = 1$, $x_e = t = 5r$, and $\delta_\ell = 10^6 \frac{m}{k}\bigl(b\,v_\ell(M) + \lambda_\ell(h_2, b)\bigr)$.
+\item[(b)] Summing over all places $v \mid \ell$ of $E$ and all $t_0 + 1$ summands, the total normalized crystalline colength of the Ribet cocycles modulo $\ell^\nu$ (uniformly in $\nu \ge 1$) is at most
+\[
+\sum_{c} \sum_{v \mid \ell} \delta_{\mathrm{dual}}^{\mathrm{norm}}\bigl(\mathcal{Q}_v,\, L_c^\vee(1)\bigr) \;\le\; 4 f r_0\,\delta_\ell \;=\; r_0\,\mathrm{ldb}_\ell \;\le\; r\,\mathrm{ldb}_\ell.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) We treat the two cases $\ell \mid M$ and $\ell \nmid M$ separately.
+
+\emph{Case 1: $\ell \in \{p_0, p_1\}$ ($\ell \mid M$).} Because $p_0, p_1 \equiv 1 \pmod{N_{\mathrm{cyc}}}$ in Paper~I~\cite{PaperI}, $E$ splits completely at $\ell$, so $\Gamma_v \twoheadrightarrow G_\ell$ is surjective (index $1$). At $v \mid M$, every representation in the lift setting has inertial eigenvalues given by at most $r + t$ roots of unity of orders dividing $\ell^a - 1$ ($1 \le a \le r$). Hence $K_v(s)$ is a tame type of parameters $(\ell, r, (r + t)r)$ (Definition~\ref{liftp:def-tametype}). Since $\ell = p_0$ or $p_1$ is huge compared to $b$, $h_2$, and $r$, the inequality $b + 6(4t + h_2^2 + 1) + r^2((r+t)r + 1)^2 + 2 < \ell$ holds by the scale ledger of Paper~I~\cite{PaperI}. Theorem~\ref{liftp:thm-cup-bounds}(d) and Lemma~\ref{loc:lem-bk-rank}(b) bound the normalized defect of $L_c^\vee(1)$ by
+\[
+2\,\mathrm{rank}_{\mathcal{O}}(L_c)\Bigl(3 r^2\bigl((r + t)r + 1\bigr)^2 + 150(h_2^2 + 4t + 2)\Bigr) \;\le\; \mathrm{rank}_{\mathcal{O}}(L_c)\cdot \frac{\delta_\ell}{x_c},
+\]
+because $v_\ell(M) = 1$, $x_c \le t = 5r$, and $b \gg r^6 h_2^2 t$ by Paper~I~\cite{PaperI}.
+
+\emph{Case 2: $\ell \nmid M$.} Here the local class is crystalline ($F_v = \top$, $K_v = \bot$). Set $Q = kt$, $h = h_2 = r^8$, $G = w_{\mathrm{off}}$, $W = 4t$, $\eta = h_2^2 + 1$, and $\delta = i\Delta + h_2 - 2t$ (for the lift step $i \le m$ of the main summand). By the scale ledger of Paper~I~\cite{PaperI}, $(Q, m, h, G, b, \delta, \eta, W)$ satisfies all crystalline size conditions: $Q^2 \ll h$, $h^3 \ll G$, $h^3 G \ll b$, $2\log(4b) < m$, $\delta < \eta$, and $Q\eta \ll h^3$. For $\mathcal{O}$ sufficiently large, there exists a Kummer chart $k$ of degree $e f = [G_\ell : \Gamma_v]$ with $e \le h_2$ whose letters read thickness ($\sigma \in \Phi_b$) and CM sign $\operatorname{sgn}_\Phi(\sigma)$; for $\ell \le Q$, the sparsity of $\Phi_b$ from Paper~I~\cite{PaperI} guarantees that no three $b$-places occur with both consecutive Frobenius gaps in $[1, \lfloor \log_\ell h_2^3\rfloor]$ (and if $\ell \mid N_{\mathrm{cyc}}$, all $b$-places share the same CM sign).
+
+For $c = e \in \{0, \dots, t_0 - 1\}$, the dual $L_e^\vee(1)$ has the single jump $-e - 1 \in [-h_2^2 - 1, 0] = [-\eta, 0]$, so Proposition~\ref{loc:prop-uniform-crys} applies with $\mu = 0$, $\rho = 1$, and $x_e = t$, giving
+\[
+\delta_{\mathrm{dual}}^{\mathrm{norm}}\bigl(\mathcal{Q}_v, L_e^\vee(1)\bigr)
+\;\le\; 10^5 [G_\ell : \Gamma_v]\left\lfloor \frac{2\lambda}{kt}\right\rfloor m
+\;\le\; [G_\ell : \Gamma_v]\cdot 1 \cdot \frac{\delta_\ell}{x_e}.
+\]
+For $c = \mathrm{main}$, the dual $L_{\mathrm{main}}^\vee(1)$ has jumps $-u - 1$ ($u \in J(\sigma)$), at most $r_0 m/k$ of which lie in $[-\eta, \eta]$ (since $|-u-1| \le h_2^2 + 1 \implies |u| \le 2 h_2^2$), and all negative jumps of $U, U'$ are $\le -h_2/2$ by the main-summand weight condition; thus Proposition~\ref{loc:prop-uniform-crys} applies with $\mu = \lfloor r_0 m/k\rfloor$, $\rho = r_0$, and $x_{\mathrm{main}} = 1$, giving
+\[
+\delta_{\mathrm{dual}}^{\mathrm{norm}}\bigl(\mathcal{Q}_v, L_{\mathrm{main}}^\vee(1)\bigr)
+\;\le\; 10^5 [G_\ell : \Gamma_v]\left(r_0 \left\lfloor \frac{2\lambda}{kt}\right\rfloor m + \left\lfloor \frac{r_0 m}{k}\right\rfloor \lambda\right)
+\;\le\; [G_\ell : \Gamma_v]\cdot r_0 \cdot \frac{\delta_\ell}{x_{\mathrm{main}}},
+\]
+since $10^5(2/t + 1) < 10^6$.
+
+(b) Summing (a) over all places $v \mid \ell$ of $E$ uses the fundamental identity $\sum_{v \mid \ell} [G_\ell : \Gamma_v] = [E : \Q] = 2f$ (since the Galois orbits of complex embeddings $\iota^{-1}\circ g^{-1}\circ e_v$ for distinct $v \mid \ell$ partition $\mathrm{Hom}(E, \C)$). Summing over $c \in \{\mathrm{main}\} \cup \{0, \dots, t_0 - 1\}$ gives
+\[
+\sum_{c} \frac{\mathrm{rank}_{\mathcal{O}}(L_c)}{x_c} \;=\; r_0 + \frac{t_0}{t} \;\le\; r_0 + 1 \;\le\; 2r_0 \;\le\; 2r,
+\]
+since $1 \le r_0 \le r$ and $t_0 \le t$. Multiplying by $2f\,\delta_\ell$ gives $4 f r_0\,\delta_\ell = r_0\,\mathrm{ldb}_\ell \le r\,\mathrm{ldb}_\ell$, completing the proof.
+\end{proof}

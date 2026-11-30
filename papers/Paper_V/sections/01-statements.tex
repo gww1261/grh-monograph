@@ -1,0 +1,54 @@
+\section{Main statements and the passage to the critical line}\label{sec:statements}
+
+In Part~II we combine Theorem~A (Paper~I~\cite{PaperI}), Theorem~B (Paper~III~\cite{PaperIII}), and Theorem~C (Part~I, Theorem~\ref{thm:C-standalone}) with weighted prime sums, Landau's lemma, and adelic height bounds to prove the Generalized Riemann Hypothesis for all Dirichlet $L$-functions and the Riemann Hypothesis for $\zeta(s)$.
+
+\begin{definition}[Statements of $\mathrm{RH}$, $\mathrm{GRH}_{>1/2}$, and $\mathrm{GRH}$]\label{def:rh-grh}
+We formulate the three standard assertions for the Riemann zeta function $\zeta(s)$ and Dirichlet $L$-functions $L(s,\chi)$:
+\begin{enumerate}[label=(\alph*)]
+\item $\mathrm{RH}$: every $s \in \C$ satisfying $\zeta(s) = 0$, $s \notin \{-2,-4,-6,\dots\}$, and $s \neq 1$ has $\re s = \tfrac{1}{2}$.
+\item $\mathrm{GRH}_{>1/2}$: for every modulus $N \ge 1$, every Dirichlet character $\chi$ modulo $N$, and every $s \in \C$ with $\re s > \tfrac{1}{2}$ such that either $\chi$ is nonprincipal or $s \neq 1$, we have $L(s,\chi) \neq 0$.
+\item $\mathrm{GRH}$: for every modulus $N \ge 1$, every Dirichlet character $\chi$ modulo $N$, and every zero $s \in \C$ of $L(s,\chi)$ in the critical strip $0 < \re s < 1$, we have $\re s = \tfrac{1}{2}$.
+\end{enumerate}
+\end{definition}
+
+In the remainder of this section we show that $\mathrm{GRH}_{>1/2}$ implies both $\mathrm{GRH}$ and $\mathrm{RH}$ via the functional equation of Dirichlet $L$-functions and the Riemann zeta function~\cite{Davenport,MV}.
+
+\begin{proposition}[Passage from $\mathrm{GRH}_{>1/2}$ to $\mathrm{GRH}$]\label{prop:zeros-on-line}
+The assertion $\mathrm{GRH}_{>1/2}$ implies $\mathrm{GRH}$.
+\end{proposition}
+\begin{proof}
+Let $N \ge 1$, let $\chi$ be a Dirichlet character modulo $N$, and let $s \in \C$ satisfy $L(s,\chi) = 0$ and $0 < \re s < 1$. Then $s \neq 1$ and $1 - s \neq 1$, and moreover $0 < \re(1-s) < 1$.
+
+Let $\chi^*$ be the primitive Dirichlet character of conductor $N^* \mid N$ inducing $\chi$. By the Euler product relation~\cite[Ch.~9]{Davenport},
+\[
+L(s,\chi) = L(s,\chi^*) \prod_{p \mid N} \bigl(1 - \chi^*(p) p^{-s}\bigr).
+\]
+For every prime $p \mid N$, since $|\chi^*(p)| \le 1$ and $\re s > 0$, we have $|\chi^*(p) p^{-s}| \le p^{-\re s} < 1$, so $1 - \chi^*(p) p^{-s} \neq 0$. Consequently $L(s,\chi) = 0$ forces $L(s,\chi^*) = 0$.
+
+Define $\mathfrak a \in \{0,1\}$ by $\chi^*(-1) = (-1)^{\mathfrak a}$, and consider the completed $L$-function
+\[
+\Lambda(s,\chi^*)
+= \Bigl(\frac{N^*}{\pi}\Bigr)^{(s+\mathfrak a)/2}
+\Gamma\!\Bigl(\frac{s+\mathfrak a}{2}\Bigr) L(s,\chi^*).
+\]
+By the classical functional equation~\cite[Ch.~9]{Davenport} (and Riemann's functional equation when $N^* = 1$), there is a root number $\epsilon(\chi^*) \in \C$ with $|\epsilon(\chi^*)| = 1$ such that
+\[
+\Lambda(s,\chi^*) = \epsilon(\chi^*) \Lambda(1-s,\overline{\chi^*})
+\]
+for all $s \in \C \setminus \{0,1\}$. Because $\re s > 0$ and $\mathfrak a \ge 0$, we have $\re\bigl((s+\mathfrak a)/2\bigr) > 0$, so $\Gamma\bigl((s+\mathfrak a)/2\bigr)$ is finite and nonzero. Thus $L(s,\chi^*) = 0$ implies $\Lambda(s,\chi^*) = 0$, and hence $\Lambda(1-s,\overline{\chi^*}) = 0$.
+
+Since $\re(1-s) > 0$ and $\mathfrak a \ge 0$, the factor $(N^*/\pi)^{(1-s+\mathfrak a)/2}\Gamma\bigl((1-s+\mathfrak a)/2\bigr)$ is also finite and nonzero. It follows that $L(1-s,\overline{\chi^*}) = 0$. Multiplying by the finite Euler factors $\prod_{p \mid N}(1 - \overline{\chi^*}(p)p^{-(1-s)})$ gives $L(1-s,\overline{\chi}) = 0$.
+
+Now apply $\mathrm{GRH}_{>1/2}$ to $(\chi,s)$ and to $(\overline{\chi},1-s)$. Since $s \neq 1$ and $1-s \neq 1$, we obtain both $\re s \le \tfrac{1}{2}$ and $\re(1-s) \le \tfrac{1}{2}$. Combining these two inequalities yields $\re s = \tfrac{1}{2}$.
+\end{proof}
+
+\begin{proposition}[Passage from $\mathrm{GRH}_{>1/2}$ to $\mathrm{RH}$]\label{prop:zeta-on-line}
+The assertion $\mathrm{GRH}_{>1/2}$ implies $\mathrm{RH}$.
+\end{proposition}
+\begin{proof}
+Let $s \in \C$ satisfy $\zeta(s) = 0$, $s \notin \{-2,-4,-6,\dots\}$, and $s \neq 1$. Since $\zeta(0) = -\tfrac{1}{2} \neq 0$, we also have $s \neq 0$. Let $\Gamma_{\R}(s) = \pi^{-s/2}\Gamma(s/2)$, whose poles are precisely the nonpositive even integers $\{0,-2,-4,\dots\}$ and which has no zeros in $\C$. Because $s$ is excluded from this set, $\Gamma_{\R}(s)$ is finite and nonzero, so the completed zeta function $\xi(s) = \Gamma_{\R}(s)\zeta(s)$ satisfies $\xi(s) = 0$.
+
+By Riemann's functional equation $\xi(s) = \xi(1-s)$~\cite[Ch.~10]{MV}, we obtain $\xi(1-s) = 0$. We claim that $\Gamma_{\R}(1-s)$ is finite and nonzero: indeed, $1-s \neq 0$ because $s \neq 1$; and if $1-s \in \{-2,-4,-6,\dots\}$, then $s \in \{3,5,7,\dots\}$, contradicting $\zeta(s) = 0$ since the Euler product converges absolutely and is nonzero for $\re s > 1$. Dividing $\xi(1-s) = 0$ by $\Gamma_{\R}(1-s) \neq 0$ yields $\zeta(1-s) = 0$.
+
+Finally, $\zeta(z) = L(z,\mathbf 1_1)$ is the Dirichlet $L$-function of the trivial character modulo $1$. Since $s \neq 1$ and $1 - s \neq 1$ (as $s \neq 0$), applying $\mathrm{GRH}_{>1/2}$ to $(\mathbf 1_1, s)$ and $(\mathbf 1_1, 1-s)$ gives $\re s \le \tfrac{1}{2}$ and $\re(1-s) \le \tfrac{1}{2}$, hence $\re s = \tfrac{1}{2}$.
+\end{proof}

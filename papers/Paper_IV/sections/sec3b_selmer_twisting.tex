@@ -1,0 +1,253 @@
+\subsection{Integral \texorpdfstring{$L$}{L}-value measures, avatars of tame characters, and \texorpdfstring{$L$}{L}-value Stickelberger systems}\label{selt:subsec-lvalues}
+
+We now connect the abstract Stickelberger systems of Subsection~\ref{selt:subsec-stickelberger} to the special values of Hecke $L$-functions of the admissible data $D$ from~\cite{PaperI}. Let $E$ be the CM field of $D$, with $f$ infinite places, chosen level primes $p_0, p_1$, level $N$, and product of local general linear group orders $n_{\mathrm{aut}}$ (the product of $|\mathrm{GL}_{rt}(\mathbb{F}_w)|$ over the chosen places $w$ dividing the factor $\pi_M$ of $p_0 p_1$). Let $\mathcal{S}_{\mathrm{ch}}$ be the set of chosen places, $\mathcal{S}_M$ the places above $p_0 p_1$, $\mathcal{S}_\ell$ the places above $\ell$, and $\mathcal{S}_{\mathrm{bad}}$ the places dividing $\ell p_0 p_1 N$. Fix an isomorphism $\iota_\ell \colon \C \xrightarrow{\sim} \bar{\Q}_\ell$.
+
+As in Definition~\ref{intro:def-regular}(b), a \emph{critical pair} $p = (\nu, z)$ for $D$ consists of an integer $1 \le z \le t$ and an algebraic Hecke character $\nu$ of $U(1)(\mathbb{A}_E)$ of weight $-c$ satisfying $z \le c_\tau \le 4b$ for each $\tau \in \Phi$, whose tame part is supported on $\mathcal{S}_{\mathrm{ch}}$; it is \emph{ramified} if the tame part of $\nu$ is nontrivial at every place of $\mathcal{S}_{\mathrm{ch}}$. Because $1 \le z \le t$, $z \le c_\tau \le 4b$ for each of the $f$ places $\tau \in \Phi$, the class group $\mathrm{Cl}_{U(1)}(J_M)$ has finite order $h_1$, and each residue group $\mathbb{F}_w^\times$ ($w \in \mathcal{S}_{\mathrm{ch}}$) is finite, the set of all critical pairs (and hence of all ramified critical pairs) of $D$ is finite. A \emph{tame character} $\vartheta$ of $D$ is a weight-$0$ character of $U(1)(\mathbb{A}_E)$ with finite modulus $Q_\vartheta$ disjoint from $\bar{Q}_\vartheta$ and prime to $p_0 p_1 N$ whose tame part is supported on $Q_\vartheta$; it is a \emph{twist} if its tame part is nontrivial at every place of $Q_\vartheta$. For a tame character $\vartheta$ and a sign $\delta \in \{\pm 1\}$, let
+\[
+\mathcal{R}_p(\vartheta, \delta) \;=\; \frac{\bigl|L^{\mathcal{S}_{\mathrm{ch}} \cup Q_\vartheta}\bigl(z,\, (\nu \vartheta^\delta)^{-1}\bigr)\bigr|}{\bigl|L^{\mathcal{S}_{\mathrm{ch}}}\bigl(z,\, \nu^{-1}\bigr)\bigr|},
+\]
+where the superscript indicates omission of the Euler factors at the listed places and their complex conjugates.
+
+\begin{definition}[Twist measure]\label{selt:def-twist-measure}
+Let $p = (\nu, z)$ be a critical pair, $K \subset \N$ a finite set of exponents, and $m \in \N$. A function $F$ on tame characters of $D$ with values in $\C$ is a \emph{twist measure} of type $(K, m)$ for $p$ if:
+\begin{enumerate}[label=(\roman*)]
+\item $F(1) \neq 0$;
+\item for every tame character $\vartheta$ of modulus $Q = Q_\vartheta$, there exist finitely many points $u_a \in U(1)(\mathbb{A}_E)$ and coefficients $\alpha_a \in \C$ integral at every prime not dividing $\operatorname{Nm}(Q)$ such that $F(\vartheta') = \sum_a \alpha_a \vartheta'(u_a)$ for every tame character $\vartheta'$ of modulus $Q$;
+\item whenever $\vartheta'$ has the same underlying automorphic character and tame part as $\vartheta$ with modulus $Q_{\vartheta'} = Q_\vartheta \cup \{v\}$ ($v \notin Q_\vartheta$),
+\[
+F(\vartheta') \;=\; F(\vartheta) \prod_{l \in K} \prod_{\varepsilon \in \{\pm 1\}} \Bigl(1 - \frac{\operatorname{BC}(\nu\vartheta)(\varpi_v)^\varepsilon}{q_v^l}\Bigr),
+\]
+where $\operatorname{BC}(\nu\vartheta)(\varpi_v)$ is the value of the base change of $\nu\vartheta$ to $E$ at a uniformizer $\varpi_v$ of $E_v$;
+\item for every twist $\vartheta$ of $D$, $F(\vartheta) = F(1)\,\operatorname{Nm}(Q_\vartheta)^m\,\mathcal{R}_p(\vartheta, 1)^{m+1}$.
+\end{enumerate}
+\end{definition}
+
+Integral measures interpolating twisted Hecke $L$-values on CM fields originate with Katz~\cite{Katz}; their construction via theta elements on definite unitary groups is due to Bertolini--Darmon~\cite{BD} and Chida--Hsieh~\cite{ChidaHsieh}, with the local Euler factor insertion reflecting the Satake--Tamagawa computation~\cite{Tamagawa}.
+
+\begin{theorem}[Existence of integral twist measures for $z \ge 2$ and $z = 1$]\label{selt:thm-twist-measure}
+Let $p = (\nu, z)$ be a ramified critical pair of $D$.
+\begin{enumerate}[label=(\alph*)]
+\item If $z \ge 2$, there exists an integral algebraic twist measure $F = \mathcal{A}_p$ of type $(\{z\}, 0)$ for $p$, given by a nonzero constant multiple of $L^{\mathcal{S}_{\mathrm{ch}} \cup Q_\vartheta}(z, (\nu\vartheta)^{-1})$ constructed directly as the squared Petersson norm of an integral rank-one theta lift from $U(1)$ to the definite unitary group $U(2z)$.
+\item If $z = 1$, there exists a twist measure $F$ of type $(\{0, 1\}, 1)$ for $p$, constructed as $F(\vartheta) = |n_{\mathrm{aut}}\, N_0\, \Lambda(\vartheta)|^2$ for a nonzero scaling constant $N_0 \in \C^\times$, where $\Lambda(\vartheta)$ is the determinant period of $\nu \vartheta \upsilon$ on the rank-two definite unitary group in weight $c - 1$ at the modulus $\mathfrak{m}(\vartheta, 2)$ supported on $\mathcal{S}_{\mathrm{ch}}$ (with exponent $2$) and $Q_\vartheta$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) For $z \ge 2$, fix a definite hermitian space $V$ of rank $2z$ over $E$ and consider the rank-one theta lift of the character $\nu\vartheta$ from $U(1)$ to $U(V)$ using a standard algebraic theta kernel $\Psi$ of weight $c$ (Paper~I~\cite[Section~7]{PaperI}) with local ramification matched at $\mathcal{S}_{\mathrm{ch}} \cup Q_\vartheta$. By the Rallis inner-product formula and the Siegel--Weil formula in the convergent range $z \ge 2$~\cite{Weil,Rallis,KR} (together with Katz--Shimura algebraicity and integrality of CM periods~\cite{Katz,ShimuraCM}), the squared Petersson norm $\mathcal{A}_p(\vartheta)$ of this normalized integral algebraic theta lift is an algebraic integral measure at every modulus, satisfies $\mathcal{A}_p(\vartheta) = A_0\, L^{\mathcal{S}_{\mathrm{ch}} \cup Q_\vartheta}(z, (\nu\vartheta)^{-1})$ for a nonzero constant $A_0 \in \C^\times$ independent of $\vartheta$ (coming from the fixed archimedean and unramified local zeta integrals), and is real and strictly positive for every twist $\vartheta$ (in particular $\mathcal{A}_p(1) > 0$). Taking the quotient cancels $A_0$ and shows that the complex ratio equals its own positive real modulus: $\mathcal{A}_p(\vartheta)/\mathcal{A}_p(1) = L^{\mathcal{S}_{\mathrm{ch}} \cup Q_\vartheta}(z, (\nu\vartheta)^{-1})/L^{\mathcal{S}_{\mathrm{ch}}}(z, \nu^{-1}) = \mathcal{R}_p(\vartheta, 1) \in \bar{\Q}^\times \cap \R_{>0}$. In particular, $\mathcal{R}_p(\vartheta, 1)$ is algebraic and $\iota_\ell(\mathcal{R}_p(\vartheta, 1)) = \iota_\ell(\mathcal{A}_p(\vartheta))/\iota_\ell(\mathcal{A}_p(1)) \in \bar{\Q}_\ell^\times$ is well-defined. It remains to verify~(iii). When $v \notin Q_\vartheta$ is added to form $Q_{\vartheta'} = Q_\vartheta \cup \{v\}$, neither $v$ nor $\bar{v}$ lies in $\mathcal{S}_{\mathrm{ch}} \cup Q_\vartheta$ (since $Q_{\vartheta'}$ is disjoint from $\bar{Q}_{\vartheta'}$ and prime to $p_0 p_1 N$), so $\operatorname{BC}(\nu\vartheta)$ is unramified at both $v$ and $\bar{v}$, and $\operatorname{BC}(\nu\vartheta)(\varpi_{\bar{v}}) = \operatorname{BC}(\nu\vartheta)(\varpi_v)^{-1}$. Removing the Euler factors at $v$ and $\bar{v}$ from the convergent Euler product (as $z \ge 2$) multiplies $L^{\mathcal{S}_{\mathrm{ch}} \cup Q_\vartheta}(z, (\nu\vartheta)^{-1})$ by $(1 - \operatorname{BC}(\nu\vartheta)(\varpi_v) q_v^{-z})(1 - \operatorname{BC}(\nu\vartheta)(\varpi_v)^{-1} q_v^{-z})$, establishing~(iii) for $K = \{z\}$.
+
+(b) Let $c'_\tau = c_\tau - 1 \ge 0$ ($\tau \in \Phi$), and let $\upsilon$ be the restriction to $U(1)(\mathbb{A}_E)$ of the fixed splitting Hecke character of $E$. Then $\nu\vartheta\upsilon$ has weight $-c'$ and tame part equal to the product of the tame parts of $\nu$ and $\vartheta$. By the regularized Siegel--Weil formula and the Rallis--doubling inner-product identity for the dual pair $(U(1), U(2))$ at $s = 1$~\cite{Weil,Rallis,KR} (identifying the squared modulus of the determinant period $\Lambda(\vartheta)$ of the rank-one theta lift on $U(2)$ with the central partial $L$-value $|L^{\mathcal{S}_{\mathrm{ch}} \cup Q_\vartheta}(1, (\nu\vartheta)^{-1})|^2$ up to the local volume factor $\prod_{w \in \mathcal{S}_{\mathrm{ch}} \cup Q_\vartheta} q_w$ and a fixed archimedean constant $C \in \R^\times$ independent of $\vartheta$), we have $\Lambda(\vartheta) \neq 0$ (since $L(1, (\nu\vartheta)^{-1}) \neq 0$ by the nonvanishing on $\re s = 1$) and
+\begin{equation}\label{selt:eq-period-lval}
+C\,|\Lambda(\vartheta)|^2 \;=\; \Bigl(\prod_{w \in \mathcal{S}_{\mathrm{ch}} \cup Q_\vartheta} q_w\Bigr) \bigl|L^{\mathcal{S}_{\mathrm{ch}} \cup Q_\vartheta}\bigl(1, (\nu\vartheta)^{-1}\bigr)\bigr|^2.
+\end{equation}
+To obtain integrality, observe that the kernel polynomial $\prod_{\tau \in \Phi} \det^{c'_\tau}$ on $\mathrm{GL}_2$ is homogeneous of degree $2 \sum_\tau c'_\tau$. By the CM theta-function integrality of~\cite[Section~7]{PaperI} (clearing the fixed archimedean CM period by a constant $N_0 \in \C^\times$), there exists $N_0 \in \C^\times$ scaling all kernel values at integral points into $\mathcal{O}_{\bar{\Q}}$ at every prime $l \nmid \operatorname{Nm}(Q_\vartheta)$. For a fixed modulus $Q = Q_\vartheta$, the period $\Lambda(\vartheta')$ for any $\vartheta'$ of modulus $Q$ expands as a finite class sum over $(x, y) \in \mathrm{Cl}(U_2) \times \mathrm{GL}_2(\mathcal{O}_E/\mathfrak{m}(Q, 2))$:
+\[
+n_{\mathrm{aut}}\, N_0\, \Lambda(\vartheta') \;=\; \sum_{(x,y)} \frac{n_{\mathrm{aut}}}{|\operatorname{Aut}(x)|}\, N_0\, \theta(g_{x,y})\, \vartheta'\bigl(\det(g_{x,y})\bigr),
+\]
+where $\theta$ is the untwisted determinant kernel at $\mathfrak{m}(Q, 2)$ and $g_{x,y} = x \tilde{y}$. For every prime $l \nmid \operatorname{Nm}(Q)$, Minkowski's bound gives $|\operatorname{Aut}(x)| \mid n_{\mathrm{aut}}$; moving $g_{x,y}$ by a rational point of $U_2(E)$ to an $l$-integral point leaves $\theta(g_{x,y})$ unchanged and shows that $N_0 \theta(g_{x,y})$ is $l$-integral. Hence $\vartheta' \mapsto n_{\mathrm{aut}} N_0 \Lambda(\vartheta')$ is an integral measure at every modulus, and therefore so is its squared norm $F(\vartheta') = |n_{\mathrm{aut}} N_0 \Lambda(\vartheta')|^2$ (since $\overline{\vartheta'(u)} = \vartheta'(u^{-1})$).
+
+Condition~(i) holds because $\Lambda(1) \neq 0$ and $n_{\mathrm{aut}} N_0 \neq 0$. For~(iii), inserting a new place $v \notin Q_\vartheta$ multiplies $\Lambda(\vartheta)$ by the rank-two $q$-Pochhammer factor $(1 - X)(1 - q_v X)$ where $X^{-1} = q_v \operatorname{BC}(\nu\vartheta\upsilon)(\varpi_v) / \upsilon(\varpi_v)^2 = q_v \operatorname{BC}(\nu\vartheta)(\varpi_v)$ (since $\upsilon$ is unitary with $\upsilon(\varpi_v)\upsilon(\varpi_{\bar v}) = 1$, so $\operatorname{BC}(\upsilon|_{U(1)})(\varpi_v) = \upsilon(\varpi_v)/\upsilon(\varpi_{\bar v}) = \upsilon(\varpi_v)^2$); taking squared absolute values gives
+\begin{align*}
+\bigl|(1 - X)(1 - q_v X)\bigr|^2
+&\;=\; \bigl(1 - \operatorname{BC}(\nu\vartheta)(\varpi_v)\bigr)\bigl(1 - \operatorname{BC}(\nu\vartheta)(\varpi_v)^{-1}\bigr) \\
+&\qquad \times \bigl(1 - \operatorname{BC}(\nu\vartheta)(\varpi_v) q_v^{-1}\bigr)\bigl(1 - \operatorname{BC}(\nu\vartheta)(\varpi_v)^{-1} q_v^{-1}\bigr),
+\end{align*}
+which is the Euler factor product for $K = \{0, 1\}$. Finally, dividing~\eqref{selt:eq-period-lval} at a twist $\vartheta$ by its value at $\vartheta = 1$ cancels the transcendental period constant $C$ and yields the exact algebraic identity $F(\vartheta) = F(1)\,\operatorname{Nm}(Q_\vartheta)\,\mathcal{R}_p(\vartheta, 1)^2$. Since $F(\vartheta)$ and $F(1)$ are nonzero algebraic numbers (as finite sums of algebraic integral coefficients times roots of unity), it follows that $\mathcal{R}_p(\vartheta, 1)^2 \in \bar{\Q}^\times \cap \R_{>0}$, hence $\mathcal{R}_p(\vartheta, 1) \in \bar{\Q}^\times \cap \R_{>0}$ is algebraic and $\iota_\ell(\mathcal{R}_p(\vartheta, 1)) \in \bar{\Q}_\ell^\times$ satisfies $|\iota_\ell(F(\vartheta))|_\ell = |\iota_\ell(F(1))|_\ell\,|\iota_\ell(\mathcal{R}_p(\vartheta, 1))|_\ell^2$ whenever $\ell \nmid \operatorname{Nm}(Q_\vartheta)$, proving~(iv) with $m = 1$.
+\end{proof}
+
+\begin{lemma}[Realization of anticyclotomic Galois characters as avatars]\label{selt:lem-tame-avatar}
+Let $I$ be a finite set of finite places of $E$ that is auxiliary for $\mathcal{S}_{\mathrm{bad}}$.
+\begin{enumerate}[label=(\alph*)]
+\item The norm $\operatorname{Nm}(I) = \prod_{w \in I} q_w$ is coprime to $\ell$ and to $p_0 p_1 N$.
+\item Let $\psi \colon G_E \to \bar{\Q}_\ell^\times$ arise from $U(1)$ of modulus $I$ trivial above $\ell$. Then there exists a tame character $\tau$ of $D$ with modulus $Q_\tau = I$ such that $\psi = \psi_\tau$, where $\psi_\tau$ is the $\ell$-adic avatar of $\tau^{-1}$, characterized by $\psi_\tau(\operatorname{Art}(x)) = \iota_\ell(\operatorname{BC}(\tau)(x)^{-1})$ for $x \in \mathbb{A}_{E,f}^\times$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Every $w \in I$ has prime norm $q_w$ and lies outside $\mathcal{S}_{\mathrm{bad}}$. If $q_w$ divided $\ell p_0 p_1 N$, then $w$ would lie over a prime dividing $\ell p_0 p_1 N$, contradicting $w \notin \mathcal{S}_{\mathrm{bad}}$. Thus $\gcd(q_w, \ell p_0 p_1 N) = 1$ for all $w \in I$.
+
+(b) By hypothesis there exists a homomorphism $\eta \colon \mathbb{A}_{E,f}^\times \to \bar{\Q}_\ell^\times$ trivial on $E^\times$ and on integral ideles outside $\mathcal{S}_\ell \cup \bar{\mathcal{S}}_\ell$ that are $\equiv 1 \pmod{\mathfrak{m}_w}$ for $w \in I$, such that $\psi(\operatorname{Art}(x)) = \eta(x/\bar{x})$ for all $x \in \mathbb{A}_{E,f}^\times$. Restricting $\eta$ to the finite part of $U(1)(\mathbb{A}_E)$ yields a homomorphism $\eta' \colon U(1)(\mathbb{A}_E) \to \bar{\Q}_\ell^\times$ trivial on $U(1)(E)$ and on integral norm-one ideles congruent to $1$ at $I$. Composing with $\iota_\ell^{-1}$ gives a weight-$0$ character $\mu$ of $U(1)(\mathbb{A}_E)$ of tame modulus $I$. By~(a), $\operatorname{Nm}(I)$ is coprime to $p_0 p_1 N$, so $\tau = \mu^{-1}$ is a tame character of $D$ of modulus $I$. For any $g \in G_E$, choose $x \in \mathbb{A}_{E,f}^\times$ with $\operatorname{Art}(x) = g$ in $G_E^{\mathrm{ab}}$; then
+\[
+\psi(g) \;=\; \eta(x/\bar{x}) \;=\; \iota_\ell\bigl(\mu(x/\bar{x})\bigr) \;=\; \iota_\ell\bigl(\operatorname{BC}(\tau)(x)^{-1}\bigr) \;=\; \psi_\tau(g). \qedhere
+\]
+\end{proof}
+
+We now pass from complex twist measures to $\ell$-adic Stickelberger systems. For a critical pair $p = (\nu, z)$ and a sign $\delta \in \{\pm 1\}$, let $\vartheta_{p,\delta} \colon G_E \to \bar{\Q}_\ell^\times$ be the $\ell$-adic avatar attached via $\iota_\ell$ to the algebraic Hecke character $\operatorname{BC}(\nu^{-\delta})$ of $E$.
+
+\begin{lemma}[Properties of the Stickelberger character $\vartheta_{p,\delta}$]\label{selt:lem-stick-char}
+Let $p = (\nu, z)$ be a ramified critical pair of $D$, $\delta \in \{\pm 1\}$, and $w \in \mathcal{S}_{\mathrm{ch}} \setminus \mathcal{S}_\ell$ with tame inertia generator $g_0$.
+\begin{enumerate}[label=(\alph*)]
+\item $\vartheta_{p,\delta}$ is continuous and unramified outside $\mathcal{S}_{\mathrm{bad}}$.
+\item $\vartheta_{p,\delta}(g_0) \neq 1$, $\vartheta_{p,\delta}(g_0)^{q_w - 1} = 1$, and $v(\vartheta_{p,\delta}(g_0) - 1) \le v(q_w - 1)$.
+\item Let $\tau$ be a tame character of $D$, $v \notin \mathcal{S}_{\mathrm{bad}}$ a place with $v, \bar{v} \notin Q_\tau$, and $\varphi \in G_E$ an arithmetic Frobenius at a place above $v$. Then
+\[
+\vartheta_{p,\delta}(\varphi)\,\psi_\tau(\varphi) \;=\; \iota_\ell\bigl(\operatorname{BC}(\nu \tau^\delta)(\varpi_v)\bigr)^\delta.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Continuity is standard for $\ell$-adic avatars of algebraic Hecke characters (Shimura~\cite{ShimuraCM}). If $v \notin \mathcal{S}_{\mathrm{bad}}$, then $v \nmid \ell$ and neither $v$ nor $\bar{v}$ lies in $\mathcal{S}_{\mathrm{ch}}$, so $\operatorname{BC}(\nu^{-\delta})$ is unramified at $v$. By local-global compatibility of the Artin map, $\vartheta_{p,\delta}$ kills the inertia group at $v$.
+
+(b) Let $x \in \mathcal{O}_{E_w}^\times$ be a local unit whose local Artin symbol is $g_0$ and whose residue $\bar{x} \in \mathbb{F}_w^\times$ generates $\mathbb{F}_w^\times$. Since $w \in \mathcal{S}_{\mathrm{ch}}$ (hence $\bar{w} \notin \mathcal{S}_{\mathrm{ch}}$) and $w \nmid \ell$, we have $\operatorname{BC}(\nu)(x) = \nu_{\mathrm{tame}, w}(\bar{x})$, and therefore $\vartheta_{p,\delta}(g_0) = \iota_\ell(\nu_{\mathrm{tame}, w}(\bar{x}))^{-\delta}$. Because $p$ is ramified at $w$ and $\bar{x}$ generates $\mathbb{F}_w^\times$ (of order $q_w - 1$), $\nu_{\mathrm{tame}, w}(\bar{x})$ is a nontrivial $(q_w - 1)$-th root of unity. Applying $\iota_\ell$ gives $\vartheta_{p,\delta}(g_0) \neq 1$ and $\vartheta_{p,\delta}(g_0)^{q_w - 1} = 1$. Since $X^{q_w - 1} - 1 = \prod_{\zeta^{q_w-1}=1} (X - \zeta)$ has derivative $q_w - 1$ at $X = 1$, every nontrivial $(q_w - 1)$-th root of unity $\zeta$ divides $q_w - 1$ via $\zeta - 1 \mid \prod_{\eta \neq 1}(1 - \eta) = q_w - 1$, yielding $v(\vartheta_{p,\delta}(g_0) - 1) \le v(q_w - 1)$.
+
+(c) Since $v \nmid \ell$ and both $\operatorname{BC}(\nu^{-\delta})$ and $\operatorname{BC}(\tau^{-1})$ are unramified at $v$, evaluating their avatars at the geometric Frobenius $\varphi^{-1}$ gives $\vartheta_{p,\delta}(\varphi^{-1}) = \iota_\ell(\operatorname{BC}(\nu^{-\delta})(\varpi_v))$ and $\psi_\tau(\varphi^{-1}) = \iota_\ell(\operatorname{BC}(\tau^{-1})(\varpi_v))$. Taking inverses and multiplying gives $\vartheta_{p,\delta}(\varphi)\psi_\tau(\varphi) = \iota_\ell(\operatorname{BC}(\nu^\delta \tau)(\varpi_v)) = \iota_\ell(\operatorname{BC}(\nu\tau^\delta)(\varpi_v))^\delta$.
+\end{proof}
+
+\begin{theorem}[Stickelberger systems for partial $L$-value ratios]\label{selt:thm-lval-system}
+Let $p = (\nu, z)$ be a ramified critical pair of $D$, $\delta \in \{\pm 1\}$, and $w \in \mathcal{S}_{\mathrm{ch}} \setminus \mathcal{S}_\ell$ with tame inertia generator $g_0$. There exists a Stickelberger system $Y = (\vartheta_{p,\delta}, \mathbf{e}, (\Theta_Q))$ for $(\mathcal{S}_{\mathrm{bad}}, g_0)$ such that:
+\begin{enumerate}[label=(\alph*)]
+\item $\beta_Y \le v(1(\Theta_\emptyset)) + 4 v(q_w - 1)$;
+\item for every twist $\xi$ of $D$ whose modulus $Q_\xi$ is auxiliary for $\mathcal{S}_{\mathrm{bad}}$ and whose avatar $\psi_\xi$ arises from $U(1)$ of modulus $Q_\xi$ trivial above $\ell$,
+\[
+\bigl|\psi_\xi(\Theta_{Q_\xi})\bigr|_\ell \;=\; \bigl|1(\Theta_\emptyset)\bigr|_\ell\, \bigl|\iota_\ell\bigl(\mathcal{R}_p(\xi, \delta)\bigr)\bigr|_\ell^{i(z)},
+\qquad
+i(z) = \begin{cases} 2 & \text{if } z = 1, \\ 1 & \text{if } z \ge 2; \end{cases}
+\]
+\item consequently, for every such $\xi$ and every $c \in [0, \infty]$, if $v(\psi_\xi(\Theta_{Q_\xi})) \le \beta_Y + c$, then
+\[
+v\bigl(\iota_\ell(\mathcal{R}_p(\xi, \delta))\bigr) \;\le\; 4 v(q_w - 1) + c.
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Let $K = \{0, 1\}$, $m = 1$ if $z = 1$, and $K = \{z\}$, $m = 0$ if $z \ge 2$, and let $F$ be the twist measure of type $(K, m)$ from Theorem~\ref{selt:thm-twist-measure}. For every finite set $I$ auxiliary for $\mathcal{S}_{\mathrm{bad}}$, Definition~\ref{selt:def-twist-measure}(ii) provides finitely many points $u_{I,a} \in U(1)(\mathbb{A}_E)$ and coefficients $\alpha_{I,a} \in \C$ integral away from $\operatorname{Nm}(I)$ such that $F(\tau') = \sum_a \alpha_{I,a} \tau'(u_{I,a})$ for all tame characters $\tau'$ of modulus $I$. By Lemma~\ref{selt:lem-tame-avatar}(a), $\ell \nmid \operatorname{Nm}(I)$, so $\iota_\ell(\alpha_{I,a}) \in \bar{\Z}_\ell$. Moreover, for each $u \in U(1)(\mathbb{A}_E)$, Hilbert's Theorem~90 at the finite places gives $y_u \in \mathbb{A}_{E,f}^\times$ whose norm-one quotient $y_u / \bar{y}_u$ agrees with the finite part of $u$, so every weight-$0$ tame character $\tau'$ satisfies $\tau'(u) = \operatorname{BC}(\tau')(y_u)$. Define
+\[
+\Theta_I \;=\; \sum_a \iota_\ell(\alpha_{I,a})\, \bigl[(y_{u_{I,a}} / \bar{y}_{u_{I,a}})^{-\delta}\bigr]_I \;\in\; \bar{\Z}_\ell[\mathrm{Cl}_I]
+\]
+when $I$ is auxiliary for $\mathcal{S}_{\mathrm{bad}}$, and $\Theta_I = 0$ otherwise. At $I = \emptyset$, $1(\Theta_\emptyset) = \sum_a \iota_\ell(\alpha_{\emptyset, a}) = \iota_\ell(F(1)) \neq 0$. For any auxiliary $I$ and any tame character $\tau$ whose tame part is trivial outside $I$ with $\psi_\tau$ arising from $U(1)$ of modulus $I$ trivial above $\ell$, Lemma~\ref{selt:lem-classgroup}(b) and Lemma~\ref{selt:lem-tame-avatar}(b) give
+\[
+\psi_\tau(\Theta_I) \;=\; \sum_a \iota_\ell(\alpha_{I,a})\, \iota_\ell\bigl(\operatorname{BC}(\tau)(y_{u_{I,a}}^{-\delta})^{-1}\bigr) \;=\; \iota_\ell\Bigl(\sum_a \alpha_{I,a}\, \tau^\delta(u_{I,a})\Bigr) \;=\; \iota_\ell\bigl(F(\tau^\delta_I)\bigr),
+\]
+where $\tau^\delta_I$ denotes $\tau^\delta$ viewed with modulus $I$.
+
+Take $\mathbf{e}$ to be a listing of $K$ (so $|\mathbf{e}| = |K| \le 2$). To verify the norm relation~\eqref{selt:eq-norm-rel}, let $v \notin Q$ with $Q \cup \{v\}$ auxiliary for $\mathcal{S}_{\mathrm{bad}}$ and let $\psi$ arise from $U(1)$ of modulus $Q$ trivial above $\ell$. By Lemma~\ref{selt:lem-tame-avatar}(b), $\psi = \psi_\tau$ for a tame character $\tau$ of modulus $Q$. Applying Definition~\ref{selt:def-twist-measure}(iii), Lemma~\ref{selt:lem-stick-char}(c), and the symmetry $\mathcal{E}_{\mathbf{e}}(a^\delta, q_v) = \mathcal{E}_{\mathbf{e}}(a, q_v)$ yields
+\[
+\psi_\tau(\Theta_{Q \cup \{v\}}) \;=\; \iota_\ell\bigl(F(\tau^\delta_{Q \cup \{v\}})\bigr) \;=\; \iota_\ell\bigl(F(\tau^\delta_Q)\bigr)\, \mathcal{E}_{\mathbf{e}}\bigl(\vartheta_{p,\delta}(\varphi_v)\psi_\tau(\varphi_v),\, q_v\bigr),
+\]
+completing the verification that $Y$ is a Stickelberger system.
+
+(a) Since $|\mathbf{e}| \le 2$, Lemma~\ref{selt:lem-stick-char}(b) gives $\beta_Y = v(1(\Theta_\emptyset)) + 2|\mathbf{e}|\,v(\vartheta_{p,\delta}(g_0) - 1) \le v(1(\Theta_\emptyset)) + 4 v(q_w - 1)$.
+
+(b) For a twist $\xi$ with auxiliary modulus $Q_\xi$, $\xi^\delta$ is also a twist of modulus $Q_\xi$, and $|\operatorname{Nm}(Q_\xi)|_\ell = 1$ by Lemma~\ref{selt:lem-tame-avatar}(a). Applying Definition~\ref{selt:def-twist-measure}(iv) to $\xi^\delta$ and taking $\ell$-adic norms via $\iota_\ell$ yields
+\[
+\bigl|\psi_\xi(\Theta_{Q_\xi})\bigr|_\ell \;=\; \bigl|\iota_\ell(F(\xi^\delta))\bigr|_\ell \;=\; \bigl|\iota_\ell(F(1))\bigr|_\ell\, \bigl|\iota_\ell(\mathcal{R}_p(\xi, \delta))\bigr|_\ell^{m+1},
+\]
+and $m + 1 = i(z)$.
+
+(c) Put $x = \psi_\xi(\Theta_{Q_\xi})$, $x_0 = 1(\Theta_\emptyset) \in \bar{\Z}_\ell \setminus \{0\}$, and $r_0 = \iota_\ell(\mathcal{R}_p(\xi, \delta)) \in \bar{\Q}_\ell^\times$. Recall that $v(y) = \max(0, v_\ell(y)) = \max(0, -\log_\ell |y|_\ell) \in [0, \infty]$ denotes the $\ell$-adic valuation \emph{truncated below at $0$}. By~(a) and the hypothesis, $v(x) \le v(x_0) + 4 v(q_w - 1) + c$. If $|r_0|_\ell \ge 1$, then the untruncated additive valuation satisfies $v_\ell(r_0) \le 0$, so the truncated valuation satisfies $v(r_0) = \max(0, v_\ell(r_0)) = 0 \le 4 v(q_w - 1) + c$ trivially (and correspondingly $|\iota_\ell(\mathcal{R}_p(\xi, \delta))^{-1}|_\ell = |r_0|_\ell^{-1} \le 1 \le \ell^{4 v(q_w - 1) + c}$). If instead $|r_0|_\ell \le 1$, then both $x_0$ and $r_0$ are $\ell$-adically integral ($v_\ell(x_0), v_\ell(r_0) \ge 0$), so taking truncated valuations in~(b) gives $v(x) = v(x_0) + i(z) v(r_0)$. Since $x_0 \neq 0$ implies $v(x_0) < \infty$ and $i(z) \in \{1, 2\}$ satisfies $i(z) \ge 1$, canceling $v(x_0)$ gives $v(r_0) \le i(z) v(r_0) \le 4 v(q_w - 1) + c$.
+\end{proof}
+
+\subsection{Main summands as Selmer data and the twisting theorem}\label{selt:subsec-twisting}
+
+We now show that every $\ell$-adic Galois representation $R \colon G_E \to \mathrm{GL}_n(\bar{\Q}_\ell)$ of main-summand type (attached to a row of admissible data $D$, as constructed in Section~2 via Labesse~\cite{Labesse} and Shin~\cite{Shin}) yields a Selmer datum over all sufficiently large coefficient rings $O \subset \bar{\Z}_\ell$, and then deduce the twisting theorem for families of main summands and partial $L$-value ratios.
+
+Recall that a representation $R \colon G_E \to \mathrm{GL}_n(\bar{\Q}_\ell)$ of main-summand type (with weight parameter $t \le t_D$, $1 \le n \le r_D$, and Hodge--Tate jump multisets $J_\sigma$ for $\sigma \colon E \hookrightarrow \C$) is continuous, unramified outside $\mathcal{S}_\ell \cup \mathcal{S}_M$, potentially crystalline at every $v \in \mathcal{S}_\ell$ with jumps $J_\sigma$ and $|J_\sigma^{<0}| + |J_{\bar{\sigma}}^{<0}| \le n$, and conjugate self-dual on traces:
+\begin{equation}\label{selt:eq-csd-trace}
+\operatorname{tr} R(g^c) \;=\; \chi_{\mathrm{cyc}}(g)^{-(t-1)} \operatorname{tr} R(g^{-1}) \qquad (g \in G_E),
+\end{equation}
+where $t - 1$ denotes $\max(t-1, 0)$ and $\chi_{\mathrm{cyc}}$ is the $\ell$-adic cyclotomic character. Furthermore, over all large coefficient rings $O$ (rings of integers of finite extensions of $\Q_\ell$ in $\bar{\Q}_\ell$), every $O$-lattice $u \colon G_E \to \mathrm{GL}_n(O)$ in $R$ spans $M_n(O)$ over $O$, contains a Galois element $g$ acting as a scalar $\alpha I_n$ with $\chi_{\mathrm{cyc}}(g) = p_l^n$ for some $l \in \{0, 1\}$, contains an inertial element $\gamma_*$ above $\mathcal{S}_M \setminus \mathcal{S}_\ell$ acting as a scalar $\zeta_* I_n$ with $|\zeta_*^2 - 1|_\ell = 1$, and satisfies the inertia-determinant bounds at all $v \in \mathcal{S}_M \setminus \mathcal{S}_\ell$ established in Section~2.
+
+\begin{proposition}[Main summands as Selmer data]\label{selt:prop-main-summand}
+Let $R \colon G_E \to \mathrm{GL}_n(\bar{\Q}_\ell)$ be a representation of main-summand type for $D$, and let $w \in \mathcal{S}_{\mathrm{ch}} \setminus \mathcal{S}_\ell$ with tame inertia generator $g_0$. Then over all sufficiently large coefficient rings $O \subset \bar{\Z}_\ell$, there exists a Selmer datum $T$ for $(\mathcal{S}_{\mathrm{bad}}, g_0)$ over $O$ of rank $n$ such that:
+\begin{enumerate}[label=(\alph*)]
+\item the representation $u \colon G_E \to \mathrm{GL}_n(O)$ of $T$ is an $O$-lattice in $R$, unramified outside $S = \mathcal{S}_\ell \cup \mathcal{S}_M$;
+\item the local conditions of $T$ above $\ell$ are the crystalline cocycle modules $Z_{\mathrm{crys}, v}(u)$ ($v \in \mathcal{S}_\ell$);
+\item its normalized error constant satisfies
+\[
+\operatorname{len}_O^{\mathrm{norm}}(\beta_T) \;\le\; (4f + 3)\, n\, v_\ell(n_{\mathrm{aut}}).
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Take $O$ large enough that $R$ admits an $O$-lattice $u \colon G_E \to \mathrm{GL}_n(O)$ whose image spans $M_n(O)$ over $O$ and which contains the scalar element $g$ with $u(g) = \alpha I_n$ and $\chi_{\mathrm{cyc}}(g) = p_l^n$. We verify each axiom and bound for $T$.
+
+\emph{Scalar action on conjugate inverses.} If $u(h) = y I_n$ ($y \in O$), then $y \in O^\times$ since $\det(u(h)) = y^n \in O^\times$ and $n \ge 1$. For every $x \in G_E$, applying~\eqref{selt:eq-csd-trace} to $x^c h^{-1}$ and to $x^c$ gives
+\begin{align*}
+\operatorname{tr}\bigl(u(x)\, u(h^{-c})\bigr)
+&= \chi_{\mathrm{cyc}}(x^c h^{-1})^{-(t-1)} \operatorname{tr}\bigl(u(h)\, u(x^{-c})\bigr) \\
+&= \chi_{\mathrm{cyc}}(h)^{t-1} y \cdot \chi_{\mathrm{cyc}}(x^c)^{-(t-1)} \operatorname{tr}\bigl(u(x^{-c})\bigr)
+\;=\; \operatorname{tr}\bigl(u(x)\, \chi_{\mathrm{cyc}}(h)^{t-1} y I_n\bigr).
+\end{align*}
+Since $\operatorname{span}_O(u(G_E)) = M_n(O)$ and the trace pairing on $M_n(O)$ is nondegenerate, it follows that $u(h^{-c}) = \chi_{\mathrm{cyc}}(h)^{t-1} y I_n$.
+
+\emph{Crystalline rank bound.} At each $v \in \mathcal{S}_\ell$, the local lattice $u|_{G_{E_v}}$ is potentially crystalline, so by the crystalline cocycle rank formula (Bloch--Kato~\cite{BK}), $\operatorname{rank}_O Z_{\mathrm{crys}, v}(u) = n + \sum_{\sigma \mid v} |J_\sigma^{<0}|$, where $\sigma$ runs over embeddings inducing $v$. Summing over $v \in \mathcal{S}_\ell$ counts each complex embedding $\sigma \colon E \hookrightarrow \C$ at most once. Using the involution $\sigma \mapsto \bar{\sigma}$ on the $2f$ complex embeddings of $E$,
+\[
+2 \sum_{\sigma} |J_\sigma^{<0}| \;=\; \sum_{\sigma} \bigl(|J_\sigma^{<0}| + |J_{\bar{\sigma}}^{<0}|\bigr) \;\le\; 2fn,
+\]
+and hence $\sum_{v \in \mathcal{S}_\ell} \operatorname{rank}_O Z_{\mathrm{crys}, v}(u) \le (|\mathcal{S}_\ell| + f) n$.
+
+\emph{Global congruence term.} Applying the conjugate-inverse scalar formula to $g$ gives $u(g^{-c}) = \chi_{\mathrm{cyc}}(g)^{t-1} \alpha I_n$. Put $\delta = \alpha - \chi_{\mathrm{cyc}}(g^c) \chi_{\mathrm{cyc}}(g)^{t-1} \alpha = (1 - p_l^{d})\alpha$, where $d = n(\max(t-1,0) + 1)$ satisfies $1 \le d \le r_D t_D$ (as $t_D \ge 1$ is odd). Any $G_E$-equivariant map $W \to W^{*c}$ on $W = (O/a)^n$ is annihilated by $\delta$ (comparing the action of $g$ on $W$ and $W^{*c}$), so the global congruence term of $u$ is at most $n\, v_O(\delta)$. Since $\alpha \in O^\times$, we have $\operatorname{len}_O^{\mathrm{norm}}(v_O(\delta)) = v(p_l^d - 1) \le v_\ell(n_{\mathrm{aut}})$ (as $p_l^d - 1$ divides $|\mathrm{GL}_{r_D t_D}(\mathbb{F}_{w'})|$ at any chosen place $w' \mid p_l$). Thus the normalized global term is at most $n\, v_\ell(n_{\mathrm{aut}})$.
+
+\emph{Local terms and first-prime terms.} For each $v \in \mathcal{S}_M \setminus \mathcal{S}_\ell$, the inertia hypothesis for $R$ provides an inertial element $\gamma_v$ and an integer $m_v$ prime to $v$ such that $R(s^{m_v}) = 1$ for all $s \in I_v$ and $v(\det(R(\gamma_v) - I_n)) \le n\, v_\ell(n_{\mathrm{aut}})$. For any nonzero $a \in O$, choosing $M$ with $a \mid \ell^M$ makes $m_v \ell^M$ a unit at $v$, so the excess length of local cocycles in $(O/a)^n$ at $v$ is bounded by $v_O(\det(u(\gamma_v) - I_n))$, whose normalized length equals $v(\det(R(\gamma_v) - I_n)) \le n\, v_\ell(n_{\mathrm{aut}})$. Since $|\mathcal{S}_M \setminus \mathcal{S}_\ell| \le 4f$, summing over $v \in \mathcal{S}_M \setminus \mathcal{S}_\ell$ gives at most $4f n\, v_\ell(n_{\mathrm{aut}})$. At the chosen place $w$ with tame generator $g_0$, the same inertia-determinant bound applies to both $g_0$ and $g_0^{-c}$, contributing at most $2n\, v_\ell(n_{\mathrm{aut}})$. Adding the global and local bounds gives $\operatorname{len}_O^{\mathrm{norm}}(\beta_T) \le (4f + 3) n\, v_\ell(n_{\mathrm{aut}})$.
+
+\emph{Scalar inertia element.} For the inertial element $\gamma_*$ above $\mathcal{S}_M \setminus \mathcal{S}_\ell$ with $R(\gamma_*) = \zeta_* I_n$, conjugating to the lattice $u$ shows $\zeta_* \in O$ (as a diagonal entry of $u(\gamma_*)$), $u(\gamma_*) = \zeta_* I_n$, and $\zeta_*^2 - 1 \in O^\times$. Since $\gamma_*$ lies in inertia at a place prime to $\ell$, $\chi_{\mathrm{cyc}}(\gamma_*) = 1$, so the conjugate-inverse scalar formula yields $u(\gamma_*^{-c}) = \zeta_* I_n$ as well. Together with the finiteness of the global and local terms, this equips $u$ with the structure of a Selmer datum $T$ satisfying (a)--(c).
+\end{proof}
+
+Before assembling the twisting theorem, we verify two compatibility lemmas relating the Selmer datum $T$ to the crystalline divisible Selmer group of a twisted representation $\psi R$.
+
+\begin{lemma}[Base change of crystalline relations and divisible Selmer length]\label{selt:lem-crys-compat}
+Let $T$ be a Selmer datum for $(\mathcal{S}_{\mathrm{bad}}, g_0)$ over a coefficient ring $O$ with lattice $u$ in $R$, ramification set $S = \mathcal{S}_\ell \cup \mathcal{S}_M$, crystalline local relations above $\ell$, and scalar inertial element $\gamma_*$ acting as $\zeta_* I_n$. Let $Q$ be auxiliary for $\mathcal{S}_{\mathrm{bad}}$ and let $\psi \colon G_E \to \bar{\Q}_\ell^\times$ arise from $U(1)$ of modulus $Q$ trivial above $\ell$.
+\begin{enumerate}[label=(\alph*)]
+\item $\psi(\gamma_*) = 1$.
+\item If $O \subseteq O'$ is an inclusion of coefficient rings and $\psi$ takes values in $O'$, then every crystalline linear relation for $u$ above $\ell$, mapped to $O'$, holds on all crystalline cocycles of $\psi \cdot u_{O'}$ above $\ell$.
+\item Consequently, if over all sufficiently large $O' \supseteq O$ the twisted Selmer group $\mathrm{Sel}_Q(T \otimes \psi)$ with coefficients in $\operatorname{Frac}(O')/O'$ has normalized length at most $b$, then over all sufficiently large $O'$ the twisted lattice $\psi \cdot u_{O'}$ in $\psi R$ has $\gamma_*$ acting as $\zeta_* I_n$ and crystalline divisible Selmer group (unramified outside $\mathcal{S}_\ell \cup \mathcal{S}_M \cup Q \cup \bar{Q}$ and vanishing at $\gamma_*$) of normalized length at most $b$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) By definition of $T$, $\gamma_*$ lies in an inertia group at some place $v \in S \subseteq \mathcal{S}_{\mathrm{bad}}$. Because $Q$ is auxiliary for $\mathcal{S}_{\mathrm{bad}}$, neither $v$ nor $\bar{v}$ lies in $Q$. Since $\psi$ arises from $U(1)$ of modulus $Q$, $\psi$ is unramified at $v$ and hence $\psi(\gamma_*) = 1$.
+
+(b) Let $v \in \mathcal{S}_\ell$, let $f$ be a linear relation vanishing on $Z_{\mathrm{crys}, v}(u)$, and let $z \in Z_{\mathrm{crys}, v}(\psi \cdot u_{O'})$. Since $O'$ is finite and torsion-free over the DVR $O$, $O'$ is a free $O$-module of finite rank, so an element of $(O')^n$ vanishes if and only if every $O$-linear functional $\lambda \colon O' \to O$ kills each of its coordinates. Because $\psi$ is trivial on the decomposition group $G_{E_v}$ above $\ell$, the componentwise map $\lambda \circ z$ is $G_{E_v}$-equivariant from $\psi \cdot u_{O'}$ to $u$ and hence lies in $Z_{\mathrm{crys}, v}(u)$. By $O$-linearity of $\lambda$, we have $\lambda(\sum_g f(g) z(g)) = \sum_g f(g)(\lambda \circ z)(g) = 0$ for every $\lambda$, whence $\sum_g f(g) z(g) = 0$.
+
+(c) For any large $O' \supseteq O$ containing the values of $\psi$, parts~(a) and~(b) show that $(\psi \cdot u_{O'})(\gamma_*) = \zeta_* I_n$ and that the crystalline relations of $\psi \cdot u_{O'}$ together with $z(\gamma_*) = 0$ contain the mapped class relations of $T$. Hence the crystalline divisible Selmer module of $\psi \cdot u_{O'}$ embeds into $\mathrm{Sel}_Q(T \otimes \psi)$ with coefficients in $\operatorname{Frac}(O')/O'$, and its normalized length is at most $b$.
+\end{proof}
+
+We can now state and prove the main twisting theorem for families of main summands and ramified critical pairs (cf.\ Mazur--Rubin~\cite{MR} and Hida~\cite{Hida} for related twisting and non-vanishing theorems).
+
+\begin{theorem}[Twisting theorem for main summands and partial $L$-values]\label{selt:thm-twisting-main}
+Let $D$ be admissible data as in~\cite{PaperI}, with CM field $E$ of $f$ infinite places, rank parameter $r_D$, lift-index bound $m_D \ge 1$, level primes $p_0, p_1$, level $N$, and automorphism order $n_{\mathrm{aut}}$. Fix a prime $\ell$, an isomorphism $\iota_\ell \colon \C \xrightarrow{\sim} \bar{\Q}_\ell$, and a finite family $(R_i)_{i \in I}$ of $\ell$-adic Galois representations of $G_E$ of main-summand type (each of rank $n_i \le r_D$). Set
+\[
+e'_\ell \;=\; (4f + 3)\, r_D\, v_\ell(n_{\mathrm{aut}}) + 2^{-\ell}.
+\]
+Then there exists a tame character $\tau$ of $D$ of modulus $Q$ such that for every integer $j$ with $1 \le j \le m_D$, the power $\xi = \tau^j$ is a twist of $D$ (ramified at every place of $Q$) with $\ell$-adic avatar $\psi = \psi_\xi = \psi_\tau^j$ satisfying:
+\begin{enumerate}[label=(\alph*)]
+\item $Q$ is auxiliary for $\mathcal{S}_{\mathrm{bad}}$, $\psi$ arises from $U(1)$ of modulus $Q$ trivial above $\ell$, and $\sum_{v \in Q} v(\psi(\gamma_v) - 1) \le e'_\ell$ for tame inertia generators $\gamma_v$ above $v \in Q$;
+\item for every $i \in I$, there exist an inertial element $\gamma_i$ away from $\ell$ and a scalar $\zeta_i \in \bar{\Z}_\ell$ with $\zeta_i - 1 \in \bar{\Z}_\ell^\times$ such that over all sufficiently large coefficient rings $O$, $\gamma_i$ acts as $\zeta_i I_{n_i}$ on a lattice in $\psi R_i$ whose crystalline divisible Selmer group (unramified outside $\mathcal{S}_\ell \cup \mathcal{S}_M \cup Q \cup \bar{Q}$ and vanishing at $\gamma_i$) has normalized length at most $e'_\ell$;
+\item for every ramified critical pair $p = (\nu, z)$ of $D$ and every sign $s \in \{\pm 1\}$,
+\[
+v\bigl(\iota_\ell(\mathcal{R}_p(\xi, s))\bigr) \;\le\; e'_\ell.
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Choose a chosen place $w_0 \in \mathcal{S}_{\mathrm{ch}} \setminus \mathcal{S}_\ell$ (which exists because $p_0$ and $p_1$ are distinct primes, so at least one of them is not $\ell$), and let $p_{i_0} = q_{w_0} \in \{p_0, p_1\}$ and $g_0$ be the tame inertia generator at $w_0$. Then $g_0$ lies in inertia above $\mathcal{S}_{\mathrm{bad}} \setminus \mathcal{S}_\ell$. Set
+\[
+c \;=\; (4f + 3)\, r_D\, v_\ell(n_{\mathrm{aut}}) \;\in\; \N, \qquad \varepsilon \;=\; 2^{-\ell} \;>\; 0,
+\]
+so that $e'_\ell = c + \varepsilon$.
+
+By Proposition~\ref{selt:prop-main-summand}, for each $i \in I$ and all sufficiently large coefficient rings $O$, $R_i$ admits a Selmer datum $T_i$ for $(\mathcal{S}_{\mathrm{bad}}, g_0)$ over $O$ with lattice in $R_i$, ramification set $\mathcal{S}_\ell \cup \mathcal{S}_M$, crystalline local relations above $\ell$, and $\operatorname{len}_O^{\mathrm{norm}}(\beta_{T_i}) \le (4f+3) n_i v_\ell(n_{\mathrm{aut}}) \le c$. Since $I$ is finite and there exist arbitrarily large unramified extensions of $\Q_\ell$ inside $\bar{\Q}_\ell$, we can pick a single coefficient ring $O$ carrying all $(T_i)_{i \in I}$ simultaneously whose residue field $\kappa_O$ satisfies
+\[
+|\kappa_O| \;>\; 2 r_D (c + 2)\, v_O(\ell) + 1 \;\ge\; 2 n_i\, v_O(\ell^{c+2}) + 1 \qquad (\forall i \in I).
+\]
+As $\operatorname{len}_O^{\mathrm{norm}}(\beta_{T_i}) + 1 \le c + 1 < c + 2$, the family $(T_i)_{i \in I}$ satisfies the torsion-level hypothesis at level $M = c + 2$.
+
+Next, for each ramified critical pair $p = (\nu, z)$ of $D$ and each sign $s \in \{\pm 1\}$ (a finite index set $\kappa$, since $1 \le z \le t$, $z \le c_\tau \le 4b$ for all $\tau \in \Phi$, and $\mathrm{Cl}_{U(1)}(J_M)$ and $\prod_{w \in \mathcal{S}_{\mathrm{ch}}}\mathbb{F}_w^\times$ are finite), Theorem~\ref{selt:thm-lval-system} provides a Stickelberger system $Y_{p,s}$ for $(\mathcal{S}_{\mathrm{bad}}, g_0)$ such that for every twist $\xi$ of auxiliary modulus $Q_\xi$ with $\psi_\xi$ arising from $U(1)$ of modulus $Q_\xi$ trivial above $\ell$,
+\begin{equation}\label{selt:eq-ratio-from-Y}
+v\bigl(\psi_\xi(\Theta_{Q_\xi}^{(p,s)})\bigr) \;\le\; \beta_{Y_{p,s}} + \varepsilon
+\;\Longrightarrow\;
+v\bigl(\iota_\ell(\mathcal{R}_p(\xi, s))\bigr) \;\le\; 4 v(q_{w_0} - 1) + \varepsilon.
+\end{equation}
+Apply the general twisting theorem (Theorem~\ref{seld:thm-general-twisting}, proved by combining Proposition~\ref{selt:prop-one-system}, Proposition~\ref{selt:prop-stickelberger-line}, and Theorem~\ref{selt:thm-roots-of-unity} with the Selmer descent of Subsection~\ref{seld:subsec-descent}) to the families $(T_i)_{i \in I}$ and $(Y_{p,s})_{(p,s) \in \kappa}$ at torsion level $M = c + 2$, power bound $m_D \ge 1$, and tolerance $\varepsilon = 2^{-\ell}$. This produces a finite set $Q$ auxiliary for $\mathcal{S}_{\mathrm{bad}}$ and a character $\psi_0 \colon G_E \to \bar{\Q}_\ell^\times$ such that for every $1 \le j \le m_D$, the power $\psi = \psi_0^j$:
+\begin{enumerate}[label=(\roman*)]
+\item arises from $U(1)$ of modulus $Q$ trivial above $\ell$, has $\ell$-power order, and is ramified at every place $v \in Q$;
+\item satisfies $\operatorname{len}_{O'}^{\mathrm{norm}}(\mathrm{Sel}_Q(T_i \otimes \psi)) \le \operatorname{len}_O^{\mathrm{norm}}(\beta_{T_i}) + \varepsilon \le c + \varepsilon = e'_\ell$ over all large $O' \supseteq O$ ($i \in I$);
+\item satisfies $v(\psi(\Theta_Q^{(p,s)})) \le \beta_{Y_{p,s}} + \varepsilon$ for all $(p, s) \in \kappa$;
+\item satisfies $\sum_{w \in Q \cup \bar{Q}} v(\psi(\gamma_w) - 1) \le \varepsilon \le e'_\ell$ for tame inertia generators $\gamma_w$ above $w \in Q \cup \bar{Q}$.
+\end{enumerate}
+
+Applying Lemma~\ref{selt:lem-tame-avatar}(b) to $\psi_0$ (the case $j = 1$) yields a tame character $\tau$ of $D$ of modulus $Q$ with $\psi_0 = \psi_\tau$. By density of the image of the Artin map in $G_E^{\mathrm{ab}}$ and continuity of the avatars, we have $\psi_{\tau^j} = \psi_\tau^j = \psi_0^j$ for every $j \ge 1$. Fix $1 \le j \le m_D$ and set $\xi = \tau^j$. For any $v \in Q$, property~(i) gives an inertial element $g$ above $v$ with $\psi_\xi(g) \neq 1$; since $g$ is the local Artin symbol of a unit $x \in \mathcal{O}_{E_v}^\times$ and $\bar{v} \notin Q$, triviality of the tame part of $\xi$ at $v$ would make $\operatorname{BC}(\xi)$ unramified at $v$ and force $\psi_\xi(g) = 1$, a contradiction. Thus $\xi = \tau^j$ is ramified at every $v \in Q$, so $\xi$ is a twist of $D$ of modulus $Q$.
+
+Finally, we check conclusions (a)--(c) for $\xi = \tau^j$:
+\begin{itemize}
+\item Conclusion~(a) follows immediately from~(i) and~(iv) by restricting the sum from $Q \cup \bar{Q}$ to $Q$.
+\item Conclusion~(b) follows from~(ii) and Lemma~\ref{selt:lem-crys-compat}(c) with $\gamma_i$ and $\zeta_i$ taken from $T_i$.
+\item For~(c), combining~(iii) with~\eqref{selt:eq-ratio-from-Y} gives $v(\iota_\ell(\mathcal{R}_p(\xi, s))) \le 4 v(p_{i_0} - 1) + \varepsilon$. Since $p_{i_0} - 1$ divides $n_{\mathrm{aut}}$ and $4 \le (4f + 3) r_D$ (as $f \ge 1$ and $r_D \ge 1$), we have $4 v(p_{i_0} - 1) \le 4 v_\ell(n_{\mathrm{aut}}) \le (4f + 3) r_D v_\ell(n_{\mathrm{aut}}) = c$, whence $v(\iota_\ell(\mathcal{R}_p(\xi, s))) \le c + \varepsilon = e'_\ell$. \qedhere
+\end{itemize}
+\end{proof}

@@ -1,0 +1,976 @@
+\section{The chain determinant inputs (D1)--(D3)}\label{sec:chaininputs}
+
+This section establishes the three structural inputs (D1)--(D3) required for the factorization of the chain determinant in Section~\ref{sec:chaindet}. Subsection~\ref{subsec:D2} proves the abstract triangle theorem~(D2), showing that in any triangular array of inner product spaces whose squares commute up to controlled scalars and obey an adjoint law, weighted chains are injective and their Gram forms factor into products of first-row Gram operators; it also computes the orders of block upper-triangular groups over finite commutative rings. Subsection~\ref{subsec:D1} establishes~(D1): for a descent pair $(W,V)$ with the sharp block datum modulo $\pi_M Q$, we construct the weight-valued theta kernel $\theta_W(g,h)$, prove that the normalized class-sum descent is the adjoint of the theta lift $\Theta_W$, establish Hecke-polynomial transfer and finite-group equivariance, compute the exact mass of the block datum, and deduce the injectivity and explicit Rallis inner product formula~\cite{Rallis,KR} for each single lift $\Theta_{j,\xi}$. Subsection~\ref{subsec:squarelaw} develops the finite square law over a commutative ring $R$ with a multiplicative character $\chi$, both in direct form and after matrix Fourier transform. Subsection~\ref{subsec:moduli} studies partial Hecke $L$-value ratios, the norm-power equivalence relation on functions of $m$-fold twists, and height bounds for small-ratio families. Subsection~\ref{subsec:D3} verifies~(D3): the spaces attached to intervals $[i+1,i+n]$ with theta lifts and transposed lifts satisfy all axioms of a triangle with square moduli given by the Hecke-value ratios $\mathrm{quot}_{i,k}(\vartheta)$. Finally, Subsection~\ref{subsec:exchange} records the exchange theorem (Theorem~\ref{thm:exchange}), whose complete proof is given in Section~\ref{sec:exchange}.
+
+Throughout this section we work over a CM field $E$ unramified at all finite places over its totally real subfield $E^+$, with ring of integers $\mathcal{O}_E$, adele ring $\mathbb{A}_E = \mathbb{A}_{E,\infty} \times \mathbb{A}_{E,f}$, infinite places $\Sigma_\infty(E)$, and global Weil data $(\upsilon, j, \delta_0)$ fixed as in~\cite{Weil,PaperI} and Section~\ref{sec:exchange}. All complex inner products $\langle \cdot, \cdot \rangle$ are conjugate-linear in the first variable and linear in the second.
+
+\subsection{(D2): Block triangular groups and Gram forms in triangles}\label{subsec:D2}
+
+We begin with an exact counting formula for block upper-triangular subgroups of general linear groups over arbitrary finite commutative rings, which will govern the level indices and weights in the triangle of theta lifts.
+
+\begin{definition}\label{def:parabolic-block}
+Let $N$ and $T$ be finite index sets and $j \in \N$. Write $B_j = N \sqcup T^{\sqcup j}$ for the disjoint union of $N$ and $j$ ordered copies of $T$ (with $B_0 = N$ and $B_{j+1} = B_j \sqcup T$). Define the block-numbering map $\nu_j : B_j \to \{0, 1, \dots, j\}$ by $\nu_j(x) = 0$ for $x \in N$ and $\nu_j(x) = \ell$ for $x$ in the $\ell$-th copy of $T$ ($1 \le \ell \le j$). For any commutative ring $R$, a matrix $M \in M_{B_j \times B_j}(R)$ is \emph{block upper triangular} with respect to $\nu_j$ if $M_{a,b} = 0$ whenever $\nu_j(a) > \nu_j(b)$. Let $P_j(R) \le GL_{B_j}(R)$ denote the subgroup of invertible block upper-triangular matrices with respect to $\nu_j$.
+\end{definition}
+
+\begin{lemma}\label{lem:block-tri-succ}
+Let $R$ be a commutative ring, $j \in \N$, and let $M = \begin{pmatrix} A & B \\ C & D \end{pmatrix} \in M_{B_{j+1} \times B_{j+1}}(R)$ be partitioned according to $B_{j+1} = B_j \sqcup T$. Then $M$ is block upper triangular with respect to $\nu_{j+1}$ if and only if $A$ is block upper triangular with respect to $\nu_j$ and $C = 0$.
+\end{lemma}
+\begin{proof}
+For $a, b \in B_j$ we have $\nu_{j+1}(a) = \nu_j(a)$ and $\nu_{j+1}(b) = \nu_j(b)$, while $\nu_{j+1}(t) = j + 1$ for every $t \in T$. Since $\nu_j(a) \le j < j + 1$, the condition $\nu_{j+1}(x) > \nu_{j+1}(y)$ holds if and only if either $x, y \in B_j$ with $\nu_j(x) > \nu_j(y)$, or $x \in T$ and $y \in B_j$. Indeed, when $y \in T$ we have $\nu_{j+1}(y) = j + 1 \ge \nu_{j+1}(x)$ for all $x \in B_{j+1}$, so no entry in the right blocks $B, D$ is constrained. The vanishing of $M_{x,y}$ for $x, y \in B_j$ with $\nu_j(x) > \nu_j(y)$ is precisely block upper triangularity of $A$ with respect to $\nu_j$, and the vanishing of $M_{x,y}$ for $x \in T$, $y \in B_j$ is precisely $C = 0$.
+\end{proof}
+
+\begin{proposition}\label{prop:parabolic-card}
+Let $N$ and $T$ be finite index sets and $j \in \N$.
+\begin{enumerate}[label=(\roman*)]
+\item For every finite commutative ring $R$,
+\[
+|P_{j+1}(R)| = |P_j(R)| \cdot |M_{B_j \times T}(R)| \cdot |GL_T(R)|.
+\]
+\item There exists an integer $k_j \in \N$, independent of the commutative ring $R$ (explicitly $k_j = j|N||T| + \frac{1}{2} j(j-1)|T|^2$), such that for every finite commutative ring $R$,
+\[
+|P_j(R)| = |GL_N(R)| \cdot |GL_T(R)|^j \cdot |R|^{k_j}.
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) Partition any $u \in P_{j+1}(R)$ according to $B_{j+1} = B_j \sqcup T$ as $u = \begin{pmatrix} A & B \\ C & D \end{pmatrix}$. By Lemma~\ref{lem:block-tri-succ}, $u$ is block upper triangular if and only if $A$ is block upper triangular with respect to $\nu_j$ and $C = 0$. For a block upper-triangular matrix $\begin{pmatrix} A & B \\ 0 & D \end{pmatrix}$, its determinant is $\det(A)\det(D)$, which is a unit in $R$ if and only if both $\det(A)$ and $\det(D)$ are units, i.e.\ $A \in GL_{B_j}(R)$ and $D \in GL_T(R)$ (with explicit inverse $\begin{pmatrix} A^{-1} & -A^{-1}BD^{-1} \\ 0 & D^{-1} \end{pmatrix}$). Therefore the map
+\[
+P_{j+1}(R) \longrightarrow P_j(R) \times M_{B_j \times T}(R) \times GL_T(R), \qquad
+\begin{pmatrix} A & B \\ 0 & D \end{pmatrix} \longmapsto (A, B, D),
+\]
+is a bijection. Taking cardinalities yields $|P_{j+1}(R)| = |P_j(R)| \cdot |M_{B_j \times T}(R)| \cdot |GL_T(R)|$.
+
+(ii) We proceed by induction on $j$. For $j = 0$, $\nu_0$ is identically $0$ on $B_0 = N$, so $\nu_0(a) > \nu_0(b)$ never occurs and $P_0(R) = GL_N(R)$. Thus the formula holds with $k_0 = 0$. Assuming the formula for $j$ with exponent $k_j$, we have $|M_{B_j \times T}(R)| = |R|^{|B_j|\cdot|T|}$ where $|B_j| = |N| + j|T|$. Substituting into~(i) gives
+\begin{align*}
+|P_{j+1}(R)|
+  &= \bigl(|GL_N(R)| \cdot |GL_T(R)|^j \cdot |R|^{k_j}\bigr) \cdot |R|^{|B_j|\cdot|T|} \cdot |GL_T(R)| \\
+  &= |GL_N(R)| \cdot |GL_T(R)|^{j+1} \cdot |R|^{k_j + |B_j|\cdot|T|}.
+\end{align*}
+Setting $k_{j+1} = k_j + (|N| + j|T|)|T|$ completes the induction and gives the closed form $k_j = \sum_{r=0}^{j-1}(|N| + r|T|)|T| = j|N||T| + \frac{1}{2}j(j-1)|T|^2$.
+\end{proof}
+
+We now formulate the abstract triangle framework. Let $I$ be a parameter set, $V$ a complex inner product space, and $\{F_{i,n}\}_{i,n \in \N}$ a family of complex inner product spaces. For each parameter $t \in I$ and $i, n \in \N$, suppose we are given:
+\begin{itemize}
+\item positive integer weights $w_{t,n} \in \N_{>0}$;
+\item $\C$-linear horizontal arrows $a_{t,i,n} : F_{i,n} \to F_{i,n+1}$ and downward arrows $d_{t,i,n} : F_{i,n+1} \to F_{i+1,n}$;
+\item $\C$-linear isometries $j_i : V \to F_{i,0}$ (independent of $t$).
+\end{itemize}
+For $t \in I$ and $i, n \in \N$, the \emph{weighted $n$-chain} of row $i$ is the composite linear map $X_{t,i,n} : F_{i,0} \to F_{i,n}$ defined recursively by
+\[
+X_{t,i,0} = \mathrm{id}_{F_{i,0}}, \qquad
+X_{t,i,n+1}(y) = w_{t,n}\,a_{t,i,n}\bigl(X_{t,i,n}(y)\bigr).
+\]
+When $t$ is clear from context, we abbreviate $w_n = w_{t,n}$, $a_{i,n} = a_{t,i,n}$, $d_{i,n} = d_{t,i,n}$, and $X_{i,n} = X_{t,i,n}$.
+
+\begin{definition}\label{def:triangle}
+Fix $m \in \N$. Let $\mathcal{M}$ be a binary relation between functions $c : I \to \C$ and $f : I \to \R$ (read ``$c$ has $\mathcal{M}$-modulus $f$''), and let $\{L_{r,k}\}_{r,k \in \N}$ be a family of functions $L_{r,k} : I \to \R$.
+\begin{enumerate}[label=(\alph*)]
+\item For $\beta : I \to \C$, the square at $(i,n)$ \emph{commutes with constant $\beta$} if for all $t \in I$ and $y \in F_{i,n+1}$,
+\[
+w_{t,n}\,a_{t,i+1,n}\bigl(d_{t,i,n}(y)\bigr)
+  = \frac{w_{t,n+2}}{\overline{\beta(t)}}\,d_{t,i,n+1}\bigl(a_{t,i,n+1}(y)\bigr),
+\]
+where by convention $w_{t,n+2}/\overline{\beta(t)} = 0$ if $\beta(t) = 0$.
+\item For $\kappa : I \to \C$, the square at $(i,n)$ obeys the \emph{adjoint law with constant $\kappa$} if for every $t \in I$ and $z \in F_{i,n+2}$ there exists $x \in F_{i,n+1}$ such that
+\begin{align*}
+\langle a_{t,i,n+1}(y), z \rangle &= \langle y, x \rangle
+  && \text{for all } y \in F_{i,n+1}, \\
+\langle d_{t,i,n}(x), y' \rangle &= \kappa(t)\,\langle d_{t,i,n+1}(z), a_{t,i+1,n}(y') \rangle
+  && \text{for all } y' \in F_{i+1,n}.
+\end{align*}
+\item The data $(F, w, a, d, j)$ form a \emph{triangle of size $m$} if:
+\begin{enumerate}[label=(\roman*)]
+\item for every $i, n \in \N$ with $i + n + 1 < m$, there exists $\beta : I \to \C$ such that the square at $(i,n)$ commutes with constant $\beta$;
+\item for every $i < m$, $t \in I$, $y \in V$, and $z \in F_{i,1}$, one has $\langle z, a_{t,i,0}(j_i y) \rangle = \langle d_{t,i,0}(z), j_{i+1} y \rangle$;
+\item for every $i < m$, $t \in I$, and $y \in V$, one has $d_{t,i,0}(a_{t,i,0}(j_i y)) \in j_{i+1}(V)$;
+\item for every $i < m$, $t \in I$, and $y \in V$, if $d_{t,i,0}(a_{t,i,0}(j_i y)) = 0$ then $y = 0$.
+\end{enumerate}
+\item The data \emph{have square moduli} $(\mathcal{M}, L)$ if:
+\begin{enumerate}[label=(\roman*)]
+\item $\mathcal{M}(1, 1)$ holds (where $1$ denotes the constant function $1$);
+\item $\mathcal{M}(c, f)$ and $\mathcal{M}(c', f')$ imply $\mathcal{M}(cc', ff')$;
+\item for every $i, n \in \N$ with $i + n + 1 < m$, there exists $\beta : I \to \C$ with $\mathcal{M}(\beta, L_{i+1, i+n+2})$ such that the square at $(i,n)$ commutes with constant $\beta$;
+\item for every $i, n \in \N$ with $i + n + 1 < m$, there exists $\kappa : I \to \C$ with $\mathcal{M}(\kappa, 1)$ such that the square at $(i,n)$ obeys the adjoint law with constant $\kappa$.
+\end{enumerate}
+\end{enumerate}
+\end{definition}
+
+For $i, n \in \N$ and $\beta, \kappa : I \to \C$, we say that \emph{chain commutation} holds at $(i,n)$ with constant $\beta$ if for all $t \in I$ and $y \in F_{i,0}$,
+\begin{equation}\label{eq:chain-comm}
+X_{t,i+1,n}\bigl(d_{t,i,0}(a_{t,i,0}(y))\bigr)
+  = \frac{w_{t,n+1}}{w_{t,1} w_{t,0}\,\overline{\beta(t)}}\,d_{t,i,n}\bigl(X_{t,i,n+1}(y)\bigr),
+\end{equation}
+and that \emph{chain adjointness} holds at $(i,n)$ with constant $\kappa$ if for all $t \in I$, $y \in V$, and $z \in F_{i,n+1}$,
+\begin{equation}\label{eq:chain-adj}
+\langle z, a_{t,i,n}(X_{t,i,n}(j_i y)) \rangle
+  = \kappa(t)\,\langle d_{t,i,n}(z), X_{t,i+1,n}(j_{i+1} y) \rangle.
+\end{equation}
+
+\begin{lemma}\label{lem:chain-laws}
+Assume $(F, w, a, d, j)$ is a triangle of size $m$ with positive weights $w_{t,n} > 0$.
+\begin{enumerate}[label=(\roman*)]
+\item If chain commutation~\eqref{eq:chain-comm} holds at $(i,n)$ with constant $\beta$ and the square at $(i,n)$ commutes with constant $\beta'$, then chain commutation holds at $(i, n+1)$ with constant $\beta\beta'$.
+\item If chain adjointness~\eqref{eq:chain-adj} holds at $(i,n)$ with constant $\kappa$ and the square at $(i,n)$ obeys the adjoint law with constant $\kappa'$, then chain adjointness holds at $(i, n+1)$ with constant $\kappa\kappa'$.
+\item For every $i, n \in \N$ with $i + n < m$, there exists $\beta : I \to \C$ such that~\eqref{eq:chain-comm} holds at $(i,n)$. If in addition the triangle has square moduli $(\mathcal{M}, L)$, then there exist $\beta, \kappa : I \to \C$ such that~\eqref{eq:chain-comm} holds for $\beta$, \eqref{eq:chain-adj} holds for $\kappa$, $\mathcal{M}(\beta, \prod_{k=i+2}^{i+1+n} L_{i+1,k})$, $\mathcal{M}(\kappa, 1)$, and $\mathcal{M}(\kappa\beta, \prod_{k=i+2}^{i+1+n} L_{i+1,k})$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Fix $t \in I$ and $y \in F_{i,0}$, and put $Y = X_{i,n+1}(y) \in F_{i,n+1}$ and $c = w_{n+1} / (w_1 w_0\,\overline{\beta(t)})$. Using the recursive definition of $X_{i+1,n+1}$, the hypothesis~\eqref{eq:chain-comm} at $(i,n)$, linearity of $a_{i+1,n}$, and the square commutation at $(i,n)$ with constant $\beta'$, we compute
+\begin{align*}
+X_{i+1,n+1}\bigl(d_{i,0}(a_{i,0}(y))\bigr)
+  &= w_n\,a_{i+1,n}\Bigl(X_{i+1,n}\bigl(d_{i,0}(a_{i,0}(y))\bigr)\Bigr) \\
+  &= c\,w_n\,a_{i+1,n}\bigl(d_{i,n}(Y)\bigr) \\
+  &= c\,\frac{w_{n+2}}{\overline{\beta'(t)}}\,d_{i,n+1}\bigl(a_{i,n+1}(Y)\bigr).
+\end{align*}
+Since $X_{i,n+2}(y) = w_{n+1}\,a_{i,n+1}(Y)$ and $c = w_{n+1} / (w_1 w_0\,\overline{\beta(t)})$, moving the scalar $w_{n+1}$ inside $d_{i,n+1}$ gives
+\[
+c\,\frac{w_{n+2}}{\overline{\beta'(t)}}\,d_{i,n+1}\bigl(a_{i,n+1}(Y)\bigr)
+  = \frac{w_{n+2}}{w_1 w_0\,\overline{\beta(t)\beta'(t)}}\,d_{i,n+1}\bigl(X_{i,n+2}(y)\bigr),
+\]
+which holds even if $\beta(t) = 0$ or $\beta'(t) = 0$ (both sides vanish by convention). Thus~\eqref{eq:chain-comm} holds at $(i, n+1)$ with constant $\beta\beta'$.
+
+(ii) Fix $t \in I$, $y \in V$, and $z \in F_{i,n+2}$, and write $X = X_{i,n}(j_i y)$ and $Y = X_{i+1,n}(j_{i+1} y)$. By the adjoint law at $(i,n)$ with constant $\kappa'$, there exists $x \in F_{i,n+1}$ such that $\langle a_{i,n+1}(v), z \rangle = \langle v, x \rangle$ for all $v \in F_{i,n+1}$ and $\langle d_{i,n}(x), v' \rangle = \kappa'(t)\,\langle d_{i,n+1}(z), a_{i+1,n}(v') \rangle$ for all $v' \in F_{i+1,n}$. Applying conjugate symmetry of the inner product, the choice of $x$, linearity in the second slot, the hypothesis~\eqref{eq:chain-adj} at $(i,n)$, and the second property of $x$, we obtain
+\begin{align*}
+\langle z, a_{i,n+1}(X_{i,n+1}(j_i y)) \rangle
+  &= \overline{\langle a_{i,n+1}(w_n\,a_{i,n}(X)), z \rangle}
+   = \overline{\langle w_n\,a_{i,n}(X), x \rangle} \\
+  &= \langle x, w_n\,a_{i,n}(X) \rangle
+   = w_n\,\langle x, a_{i,n}(X) \rangle \\
+  &= w_n\,\kappa(t)\,\langle d_{i,n}(x), Y \rangle \\
+  &= w_n\,\kappa(t)\kappa'(t)\,\langle d_{i,n+1}(z), a_{i+1,n}(Y) \rangle \\
+  &= (\kappa\kappa')(t)\,\langle d_{i,n+1}(z), w_n\,a_{i+1,n}(Y) \rangle \\
+  &= (\kappa\kappa')(t)\,\langle d_{i,n+1}(z), X_{i+1,n+1}(j_{i+1} y) \rangle.
+\end{align*}
+This establishes~\eqref{eq:chain-adj} at $(i, n+1)$ with constant $\kappa\kappa'$.
+
+(iii) We induct on $n$ with $i$ fixed and $i + n < m$. For $n = 0$, since $w_{t,0} > 0$ and $w_{t,1} > 0$, we have
+\[
+\frac{w_{t,1}}{w_{t,1} w_{t,0}\,\overline{1}}\,d_{t,i,0}\bigl(X_{t,i,1}(y)\bigr)
+  = \frac{1}{w_{t,0}}\,d_{t,i,0}\bigl(w_{t,0}\,a_{t,i,0}(y)\bigr)
+  = d_{t,i,0}(a_{t,i,0}(y))
+  = X_{t,i+1,0}\bigl(d_{t,i,0}(a_{t,i,0}(y))\bigr),
+\]
+so~\eqref{eq:chain-comm} holds at $(i,0)$ with $\beta = 1$; similarly, \eqref{eq:chain-adj} at $(i,0)$ with $\kappa = 1$ is precisely Definition~\ref{def:triangle}(c)(ii), and the empty product over $i+1 < k \le i+1$ is $1$, with $\mathcal{M}(1,1)$ by Definition~\ref{def:triangle}(d)(i). For the inductive step from $n$ to $n+1$ with $i + n + 1 < m$, the inductive hypothesis gives $\beta$ at $(i,n)$ and Definition~\ref{def:triangle}(c)(i) gives $\beta'$ for the square at $(i,n)$, so~(i) yields chain commutation at $(i, n+1)$ for $\beta\beta'$. Under square moduli, we choose $\beta'$ with $\mathcal{M}(\beta', L_{i+1,i+n+2})$ and $\kappa'$ with $\mathcal{M}(\kappa', 1)$; by Definition~\ref{def:triangle}(d)(ii), $\beta\beta'$ has $\mathcal{M}$-modulus $\bigl(\prod_{k=i+2}^{i+1+n} L_{i+1,k}\bigr) L_{i+1,i+n+2} = \prod_{k=i+2}^{i+2+n} L_{i+1,k}$, $\kappa\kappa'$ has $\mathcal{M}$-modulus $1 \cdot 1 = 1$, and their product $(\kappa\kappa')(\beta\beta')$ has $\mathcal{M}$-modulus $1 \cdot \prod_{k=i+2}^{i+2+n} L_{i+1,k}$.
+\end{proof}
+
+\begin{lemma}\label{lem:chain-step}
+Assume $(F, w, a, d, j)$ is a triangle of size $m$ with positive weights $w_{t,n} > 0$.
+\begin{enumerate}[label=(\roman*)]
+\item For every $i, n \in \N$ with $i + n \le m$, $t \in I$, and $y \in V$, if $X_{t,i,n}(j_i y) = 0$ then $y = 0$.
+\item Suppose $V \neq \{0\}$. If $i + n < m$ and chain commutation~\eqref{eq:chain-comm} holds at $(i,n)$ with constant $\beta$, then $\beta(t) \neq 0$ for all $t \in I$. Consequently, if $i + n + 1 < m$ and the square at $(i,n)$ commutes with constant $\beta'$, then $\beta'(t) \neq 0$ for all $t \in I$.
+\item Suppose $i + n < m$, chain commutation~\eqref{eq:chain-comm} holds at $(i,n)$ with constant $\beta$, and chain adjointness~\eqref{eq:chain-adj} holds at $(i,n)$ with constant $\kappa$. Fix $t \in I$ and $x, x', z \in V$ such that $j_{i+1} x' = d_{t,i,0}(a_{t,i,0}(j_i x))$. Then
+\[
+\langle X_{t,i,n+1}(j_i x), X_{t,i,n+1}(j_i z) \rangle
+  = \kappa(t)\beta(t)\,\frac{w_{t,0} w_{t,1} w_{t,n}}{w_{t,n+1}}\,
+    \langle X_{t,i+1,n}(j_{i+1} x'), X_{t,i+1,n}(j_{i+1} z) \rangle.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) We induct on $n$, quantifying over all $i \in \N$ with $i + n \le m$ and all $y \in V$. For $n = 0$, $X_{i,0}(j_i y) = j_i y = 0$ implies $y = 0$ because $j_i$ is an isometry. For the step $n \mapsto n+1$ with $i + n + 1 \le m$, we have $i + n < m$, so Lemma~\ref{lem:chain-laws}(iii) supplies $\beta$ satisfying~\eqref{eq:chain-comm} at $(i,n)$, and Definition~\ref{def:triangle}(c)(iii) gives $x \in V$ with $j_{i+1} x = d_{i,0}(a_{i,0}(j_i y))$. If $X_{i,n+1}(j_i y) = 0$, then~\eqref{eq:chain-comm} yields
+\[
+X_{i+1,n}(j_{i+1} x)
+  = X_{i+1,n}\bigl(d_{i,0}(a_{i,0}(j_i y))\bigr)
+  = \frac{w_{n+1}}{w_1 w_0\,\overline{\beta(t)}}\,d_{i,n}\bigl(X_{i,n+1}(j_i y)\bigr) = 0.
+\]
+Since $(i+1) + n \le m$, the induction hypothesis gives $x = 0$, hence $d_{i,0}(a_{i,0}(j_i y)) = j_{i+1}(0) = 0$, and therefore $y = 0$ by Definition~\ref{def:triangle}(c)(iv).
+
+(ii) Suppose toward a contradiction that $\beta(t) = 0$ for some $t \in I$. Pick $y \in V \setminus \{0\}$ and choose $x \in V$ with $j_{i+1} x = d_{i,0}(a_{i,0}(j_i y))$ by Definition~\ref{def:triangle}(c)(iii). By convention the scalar in~\eqref{eq:chain-comm} vanishes when $\beta(t) = 0$, so $X_{i+1,n}(j_{i+1} x) = 0$. Since $(i+1) + n \le m$, part~(i) implies $x = 0$, hence $d_{i,0}(a_{i,0}(j_i y)) = 0$, contradicting Definition~\ref{def:triangle}(c)(iv) because $y \neq 0$. For the second assertion, choose $\beta$ satisfying~\eqref{eq:chain-comm} at $(i,n)$ by Lemma~\ref{lem:chain-laws}(iii); then $\beta\beta'$ satisfies~\eqref{eq:chain-comm} at $(i, n+1)$ by Lemma~\ref{lem:chain-laws}(i). Since $i + (n+1) < m$, we have $\beta(t)\beta'(t) \neq 0$, whence $\beta'(t) \neq 0$.
+
+(iii) If $V = \{0\}$, then $z = 0$ and both sides are $0$. Assume $V \neq \{0\}$, so $\beta(t) \neq 0$ by~(ii). Put $X = X_{i,n+1}(j_i x)$, $X' = X_{i+1,n}(j_{i+1} x')$, and $Y = X_{i+1,n}(j_{i+1} z)$. From $j_{i+1} x' = d_{i,0}(a_{i,0}(j_i x))$ and~\eqref{eq:chain-comm},
+\[
+X' = \frac{w_{n+1}}{w_1 w_0\,\overline{\beta(t)}}\,d_{i,n}(X).
+\]
+Because the inner product is conjugate-linear in its first argument and the weights $w_k$ are real and positive,
+\[
+\langle X', Y \rangle
+  = \frac{w_{n+1}}{w_1 w_0\,\beta(t)}\,\langle d_{i,n}(X), Y \rangle,
+\]
+and therefore $\langle d_{i,n}(X), Y \rangle = \frac{w_0 w_1\,\beta(t)}{w_{n+1}}\,\langle X', Y \rangle$ since $w_0, w_1, w_{n+1}, \beta(t) \neq 0$. On the other hand, expanding $X_{i,n+1}(j_i z) = w_n\,a_{i,n}(X_{i,n}(j_i z))$ and applying~\eqref{eq:chain-adj} gives
+\begin{align*}
+\langle X, X_{i,n+1}(j_i z) \rangle
+  &= w_n\,\langle X, a_{i,n}(X_{i,n}(j_i z)) \rangle \\
+  &= w_n\,\kappa(t)\,\langle d_{i,n}(X), Y \rangle \\
+  &= \kappa(t)\beta(t)\,\frac{w_0 w_1 w_n}{w_{n+1}}\,\langle X', Y \rangle. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{theorem}[Abstract triangle theorem, (D2)]\label{thm:D2}
+Let $(F, w, a, d, j)$ be a triangle of size $m$ with positive weights $w_{t,n} > 0$ and square moduli $(\mathcal{M}, L)$. Let $U$ be a complex vector space, $s : U \to V$ a map, $S_{t,i} \in \operatorname{End}_\C(U)$ ($t \in I$, $i \in \N$), and $C_i : I \to \C$ functions with $\mathcal{M}(C_i, 1)$ for all $i \in \N$. Suppose that for all $i < m$, $t \in I$, $x \in V$, and $y \in U$,
+\begin{equation}\label{eq:D2-first}
+w_{t,0}\,\langle a_{t,i,0}(j_i x), a_{t,i,0}(j_i(s y)) \rangle
+  = C_i(t)\,\langle x, s(S_{t,i} y) \rangle.
+\end{equation}
+Then for every $i, n \in \N$ with $i + n = m$, there exists $\kappa : I \to \C$ with
+\[
+\mathcal{M}\biggl(\kappa, \prod_{r=i+1}^{m} \prod_{k=r+1}^{m} L_{r,k}\biggr)
+\]
+such that for all $t \in I$, $x \in V$, and $y \in U$,
+\[
+\langle X_{t,i,n}(j_i x), X_{t,i,n}(j_i(s y)) \rangle
+  = \kappa(t)\,\frac{w_{t,0} w_{t,1}^n}{w_{t,n}}\,
+    \langle x, s(S_{t,i} S_{t,i+1} \cdots S_{t,m-1} y) \rangle,
+\]
+where the empty operator product for $n = 0$ is $\mathrm{id}_U$.
+\end{theorem}
+\begin{proof}
+We induct on $n$, quantifying over $i \in \N$ with $i + n = m$. For $n = 0$, we have $i = m$, the double product is empty and equals $1$, and $X_{t,m,0} = \mathrm{id}_{F_{m,0}}$. Taking $\kappa = 1$, we have $\mathcal{M}(1,1)$ by Definition~\ref{def:triangle}(d)(i), and since $j_m$ is an isometry and $w_{t,0}/w_{t,0} = 1$,
+\[
+\langle X_{t,m,0}(j_m x), X_{t,m,0}(j_m(s y)) \rangle
+  = \langle j_m x, j_m(s y) \rangle
+  = \langle x, s y \rangle.
+\]
+
+For the inductive step $n \mapsto n+1$, let $i + n + 1 = m$, so $i < m$, $i + n < m$, and $(i+1) + n = m$. By the inductive hypothesis for $(i+1, n)$, there exists $\kappa_1 : I \to \C$ with $\mathcal{M}\bigl(\kappa_1, \prod_{r=i+2}^{m} \prod_{k=r+1}^{m} L_{r,k}\bigr)$ such that for all $t \in I$, $x' \in V$, and $y \in U$,
+\[
+\langle X_{t,i+1,n}(j_{i+1} x'), X_{t,i+1,n}(j_{i+1}(s y)) \rangle
+  = \kappa_1(t)\,\frac{w_{t,0} w_{t,1}^n}{w_{t,n}}\,\langle x', s(T_t y) \rangle,
+\]
+where $T_t = S_{t,i+1} \cdots S_{t,m-1}$. By Lemma~\ref{lem:chain-laws}(iii) at $(i,n)$ (using $i + 1 + n = m$), there exist $\beta, \kappa' : I \to \C$ satisfying~\eqref{eq:chain-comm} and~\eqref{eq:chain-adj} at $(i,n)$ with $\mathcal{M}\bigl(\beta, \prod_{k=i+2}^{m} L_{i+1,k}\bigr)$ and $\mathcal{M}(\kappa', 1)$. Set $\kappa = \kappa' \beta \kappa_1 C_i$. By multiplicativity of $\mathcal{M}$ (Definition~\ref{def:triangle}(d)(ii)), $\kappa$ has $\mathcal{M}$-modulus
+\[
+1 \cdot \biggl(\prod_{k=i+2}^{m} L_{i+1,k}\biggr) \cdot \biggl(\prod_{r=i+2}^{m} \prod_{k=r+1}^{m} L_{r,k}\biggr) \cdot 1
+  = \prod_{r=i+1}^{m} \prod_{k=r+1}^{m} L_{r,k}.
+\]
+
+Now fix $t \in I$, $x \in V$, and $y \in U$. By Definition~\ref{def:triangle}(c)(iii) there exists $x' \in V$ with $j_{i+1} x' = d_{t,i,0}(a_{t,i,0}(j_i x))$. Because $j_{i+1}$ is an isometry, Definition~\ref{def:triangle}(c)(ii) and~\eqref{eq:D2-first} give
+\begin{align*}
+w_{t,0}\,\langle x', s(T_t y) \rangle
+  &= w_{t,0}\,\langle j_{i+1} x', j_{i+1}(s(T_t y)) \rangle \\
+  &= w_{t,0}\,\langle d_{t,i,0}(a_{t,i,0}(j_i x)), j_{i+1}(s(T_t y)) \rangle \\
+  &= w_{t,0}\,\langle a_{t,i,0}(j_i x), a_{t,i,0}(j_i(s(T_t y))) \rangle \\
+  &= C_i(t)\,\langle x, s(S_{t,i} T_t y) \rangle.
+\end{align*}
+Applying Lemma~\ref{lem:chain-step}(iii) with $z = s y$ and then the inductive hypothesis yields
+\begin{align*}
+\langle X_{t,i,n+1}(j_i x), X_{t,i,n+1}(j_i(s y)) \rangle
+  &= \kappa'(t)\beta(t)\,\frac{w_{t,0} w_{t,1} w_{t,n}}{w_{t,n+1}} \cdot
+     \kappa_1(t)\,\frac{w_{t,0} w_{t,1}^n}{w_{t,n}}\,\langle x', s(T_t y) \rangle \\
+  &= \kappa'(t)\beta(t)\kappa_1(t)\,\frac{w_{t,0} w_{t,1}^{n+1}}{w_{t,n+1}}\,
+     \bigl(w_{t,0}\,\langle x', s(T_t y) \rangle\bigr) \\
+  &= \kappa(t)\,\frac{w_{t,0} w_{t,1}^{n+1}}{w_{t,n+1}}\,
+     \langle x, s(S_{t,i} T_t y) \rangle,
+\end{align*}
+where the factors $w_{t,n} > 0$ cancel. Since $S_{t,i} T_t = S_{t,i} S_{t,i+1} \cdots S_{t,m-1}$, the induction is complete.
+\end{proof}
+
+\subsection{(D1): Adjoint theta lifts, vector kernels, and Rallis' formula}\label{subsec:D1}
+
+We now establish~(D1) for a descent pair $O$ with Hermitian space $W$ (index set $r$, signs $s_W$) and definite standard Hermitian space $V = I_n$ (index set $n$, all signs $+1$, with $|r| < |n|$ and rank difference $t = |n| - |r|$), together with an injection $\iota : r \hookrightarrow n$, a finite family of chosen places $M$ and twist places $Q$ (disjoint from one another and from their complex conjugates), characters $\chi_W, \chi_V$ of $[U(1)]$, tame part $\psi = (\psi_w)$ supported on $M \cup Q$, weight parameters $(\kappa, e_{\det})$ with column-count index set $\Omega_n(\kappa)$ and positive-definite Weyl Gram matrix $G_{\mathrm{Weyl}} \in M_{\Omega_n(\kappa) \times \Omega_n(\kappa)}(\C)$ defining the Hermitian pairing $\langle \zeta, \eta \rangle_{\mathrm{Weyl}} = \zeta^* G_{\mathrm{Weyl}} \eta$, algebraic weight representation $\rho$ of $U(V)(E)$ on $\C^{\Omega_n(\kappa)}$, open compact level subgroup $K_V \subset K_0(n) \subset U(V)(\mathbb{A}_f)$ with finite-order character $c_V : K_V \to \C^\times$, and space $\mathcal{A}(V; K_V, c_V, \rho)$ of algebraic modular forms on $V$ (as in~\cite{Gross,PaperI}). For any vector $\xi \in \C^{\Omega_n(\kappa)}$, let $\varphi_\xi = v_{P_\xi} \otimes \Psi_{\mathrm{bl}} \otimes \mathrm{vac}$ denote the adelic Schwartz--Bruhat datum on $\operatorname{Hom}(W, V)$ given by the Fock polynomial $P_\xi$ at $\infty$, the block datum $\Psi_{\mathrm{bl}}$ at $M \cup Q$, and the vacuum elsewhere.
+
+\begin{definition}\label{def:vector-kernel}
+For $g \in U(W)(\mathbb{A}_E)$ and $h \in U(V)(\mathbb{A}_f)$, let $\Lambda_{g,h} : \C^{\Omega_n(\kappa)} \to \C$ be the linear functional
+\[
+\Lambda_{g,h}(\xi) = \overline{\theta_{W,V}^{\chi_W,\chi_V}(\varphi_{\bar\xi})(g, (1,h))}.
+\]
+The \emph{weight-valued theta kernel} $\theta_W(g,h) \in \C^{\Omega_n(\kappa)}$ is defined by
+\[
+\theta_W(g,h) = G_{\mathrm{Weyl}}^{-1}\,\bigl(\overline{\Lambda_{g,h}(e_\omega)}\bigr)_{\omega \in \Omega_n(\kappa)},
+\]
+where $\{e_\omega\}$ is the standard basis of $\C^{\Omega_n(\kappa)}$. For $\Xi \in \mathcal{A}(V; K_V, c_V, \rho)$, the \emph{normalized descent} $\theta \Xi : U(W)(\mathbb{A}_E) \to \C$ is the class sum
+\[
+(\theta \Xi)(g)
+  = \sum_{h \in U(V)(E) \backslash U(V)(\mathbb{A}_f) / K_V}
+    \frac{\Lambda_{g,h}(\Xi(h))}{|U(V)(E) \cap h K_V h^{-1}|}.
+\]
+\end{definition}
+
+\begin{lemma}[Properties of the weight-valued theta kernel]\label{lem:vector-kernel}
+Let $O$ be a descent pair as above.
+\begin{enumerate}[label=(\roman*)]
+\item For all $g \in U(W)(\mathbb{A}_E)$, $h \in U(V)(\mathbb{A}_f)$, and $\zeta, \xi \in \C^{\Omega_n(\kappa)}$,
+\[
+\langle \zeta, \theta_W(g,h) \rangle_{\mathrm{Weyl}} = \theta_{W,V}^{\chi_W,\chi_V}(\varphi_{\bar\zeta})(g, (1,h)),
+\qquad
+\langle \theta_W(g,h), \xi \rangle_{\mathrm{Weyl}} = \Lambda_{g,h}(\xi).
+\]
+\item For all $\gamma \in U(V)(E)$, $k \in K_V$, $g \in U(W)(\mathbb{A}_E)$, and $x \in U(V)(\mathbb{A}_f)$,
+\[
+\theta_W(g, \gamma x k) = c_V(k)\,\rho(\gamma)\,\theta_W(g, x).
+\]
+In particular, $\theta_W(g, \gamma x) = \rho(\gamma)\theta_W(g, x)$ and $\theta_W(g, x k) = c_V(k)\theta_W(g, x)$, so $h \mapsto \theta_W(g,h)$ defines an algebraic modular form $\theta_W(g, \cdot) \in \mathcal{A}(V; K_V, c_V, \rho)$.
+\item For every $\Xi \in \mathcal{A}(V; K_V, c_V, \rho)$ and $g \in U(W)(\mathbb{A}_E)$,
+\[
+(\theta \Xi)(g) = \langle \theta_W(g, \cdot), \Xi \rangle_V,
+\]
+where $\langle \cdot, \cdot \rangle_V$ is the class-sum inner product on $\mathcal{A}(V; K_V, c_V, \rho)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Since $G_{\mathrm{Weyl}}$ is positive definite, it is invertible. By definition of $\theta_W(g,h)$ and $\langle \cdot, \cdot \rangle_{\mathrm{Weyl}}$,
+\begin{align*}
+\langle \zeta, \theta_W(g,h) \rangle_{\mathrm{Weyl}}
+  &= \zeta^* G_{\mathrm{Weyl}} G_{\mathrm{Weyl}}^{-1} \bigl(\overline{\Lambda_{g,h}(e_\omega)}\bigr)
+   = \sum_{\omega \in \Omega_n(\kappa)} \overline{\zeta_\omega}\,\overline{\Lambda_{g,h}(e_\omega)} \\
+  &= \overline{\sum_{\omega \in \Omega_n(\kappa)} \zeta_\omega\,\Lambda_{g,h}(e_\omega)}
+   = \overline{\Lambda_{g,h}(\zeta)}
+   = \theta_{W,V}^{\chi_W,\chi_V}(\varphi_{\bar\zeta})(g, (1,h)),
+\end{align*}
+using $\C$-linearity of $\Lambda_{g,h}$ and $\overline{\overline{z}} = z$. Taking complex conjugates gives $\langle \theta_W(g,h), \xi \rangle_{\mathrm{Weyl}} = \overline{\langle \xi, \theta_W(g,h) \rangle_{\mathrm{Weyl}}} = \Lambda_{g,h}(\xi)$.
+
+(ii) Since $c_V(k)$ has finite order, $|c_V(k)|^2 = \overline{c_V(k)}c_V(k) = 1$, and $\rho(\gamma)$ is unitary for $\langle \cdot, \cdot \rangle_{\mathrm{Weyl}}$. Hence the operator $T = c_V(k)\rho(\gamma)$ is unitary and invertible with $T^{-1} = \overline{c_V(k)}\rho(\gamma^{-1})$. For any $\zeta \in \C^{\Omega_n(\kappa)}$, set $v = T^{-1}\zeta$ so that $\zeta = T v$. By the equivariance $\Lambda_{g,\gamma x k}(T v) = \Lambda_{g,x}(v)$ of the conjugate kernel (from the automorphy of $\theta_{W,V}$ under $U(V)(E)$ and the level transformation of $\varphi_{\bar\xi}$ under $K_V$), part~(i) yields
+\begin{align*}
+\langle \zeta, \theta_W(g, \gamma x k) \rangle_{\mathrm{Weyl}}
+  &= \overline{\langle \theta_W(g, \gamma x k), T v \rangle_{\mathrm{Weyl}}}
+   = \overline{\Lambda_{g, \gamma x k}(T v)}
+   = \overline{\Lambda_{g,x}(v)} \\
+  &= \langle v, \theta_W(g, x) \rangle_{\mathrm{Weyl}}
+   = \langle T v, T\theta_W(g, x) \rangle_{\mathrm{Weyl}}
+   = \langle \zeta, c_V(k)\rho(\gamma)\theta_W(g, x) \rangle_{\mathrm{Weyl}}.
+\end{align*}
+Non-degeneracy of $\langle \cdot, \cdot \rangle_{\mathrm{Weyl}}$ implies $\theta_W(g, \gamma x k) = c_V(k)\rho(\gamma)\theta_W(g, x)$. Setting $k = 1$ and $\gamma = 1$ separately gives the two special cases; since $K_V$ is open in $U(V)(\mathbb{A}_f)$, the right $K_V$-eigenproperty implies smoothness, so $\theta_W(g, \cdot) \in \mathcal{A}(V; K_V, c_V, \rho)$.
+
+(iii) By Definition~\ref{def:vector-kernel} and~(i),
+\[
+(\theta \Xi)(g)
+  = \sum_{h} \frac{\Lambda_{g,h}(\Xi(h))}{|U(V)(E) \cap h K_V h^{-1}|}
+  = \sum_{h} \frac{\langle \theta_W(g, h), \Xi(h) \rangle_{\mathrm{Weyl}}}{|U(V)(E) \cap h K_V h^{-1}|}
+  = \langle \theta_W(g, \cdot), \Xi \rangle_V. \qedhere
+\]
+\end{proof}
+
+Now let $l : \Sigma_\infty(E) \times r \to \Z$ be a discrete-series parameter on $W$ that fits the descent pair $O$ (so the Fock datum $\varphi_{\zeta_0}$ of the real highest-weight vector $\zeta_0 \in \C^{\Omega_n(\kappa)}$ defines an archimedean theta-lift arrow from $W$ of parameter $l$ to $V$ of parameter $\lambda_V$, and its transpose defines an arrow between the conjugate types). Define the \emph{theta lift}
+\[
+\Theta_W : \mathcal{A}(W; l) \longrightarrow \mathcal{A}(V; K_V, c_V, \rho)
+\]
+as the theta lift against $\varphi_{\zeta_0}$ converted to an algebraic modular form on $V$ via the canonical isomorphism from scalar forms of parameter $\lambda_V$ on $V$ to algebraic forms of weight $(\kappa, e_{\det})$. Note that $\Theta_W y$ lies in the $(K_V, c_V)$-eigenspace because $K_V$ acts on $\varphi_{\zeta_0}$ through $c_V$.
+
+Write $G_M = \prod_{w \in M} GL_r(k_w)$ for the finite group at the chosen places. For $s = (s_w)_{w \in M} \in G_M$, let $k'_s \in K_0(n)$ be a lift of the block-diagonal family $\operatorname{diag}(s_w, 1_t)$ (with $s_w$ placed on the $\iota(r)$-block) at $M$ and $1_n$ at $Q$, and define the finite-group action $\rho_{\mathrm{fin}}(s)$ on $\mathcal{A}(V; K_V, c_V, \rho)$ by
+\[
+\rho_{\mathrm{fin}}(s)\Xi = \Bigl(\prod_{w \in M} \psi_w(\det s_w)\Bigr)\,\bigl(R(k'_s)\Xi\bigr),
+\]
+where $R(k'_s)$ is right translation on algebraic forms.
+
+\begin{lemma}[Equivariance, adjointness, and integral representation of $\Theta_W$]\label{lem:theta-adjoint}
+Let $O$ be a descent pair and $l$ a parameter on $W$ fitting $O$.
+\begin{enumerate}[label=(\roman*)]
+\item Let $k \in K_0(r)$ have reduction $s \in G_M$ at the chosen places $M$, and let $k'_s \in K_0(n)$ lift $\operatorname{diag}(s_w, 1_t)$ as above. Then in the Weil representation $\omega$ of $U(W)(\mathbb{A}) \times U(V)(\mathbb{A})$,
+\[
+\omega((1, k), (1, k'_s))\,\varphi_\xi
+  = \Bigl(\prod_{w \in M} \psi_w(\det s_w)\Bigr)^{-1} \varphi_\xi
+  \qquad \text{for all } \xi \in \C^{\Omega_n(\kappa)}.
+\]
+Consequently, for all $y \in \mathcal{A}(W; l)$, $\Xi \in \mathcal{A}(V; K_V, c_V, \rho)$, and $g \in U(W)(\mathbb{A}_E)$,
+\[
+\Theta_W(R(k)y) = \rho_{\mathrm{fin}}(s)(\Theta_W y),
+\qquad
+(\theta \Xi)(g(1,k)) = \theta\bigl(\rho_{\mathrm{fin}}(s)\Xi\bigr)(g).
+\]
+\item For all $y \in \mathcal{A}(W; l)$ and $\Xi \in \mathcal{A}(V; K_V, c_V, \rho)$,
+\[
+\langle \Theta_W y, \Xi \rangle_V = \langle y, \theta \Xi \rangle_W,
+\]
+and $\theta \Xi$ is an automorphic form of parameter $l$ on $W$.
+\item For every $g \in U(W)(\mathbb{A}_E)$ and $h = (h_\infty, h_f) \in U(V)(\mathbb{A}_E)$, the scalar function on $U(V)(\mathbb{A}_E)$ attached to $\theta_W(g, \cdot)$ evaluates at $h$ to $\theta_{W,V}^{\chi_W,\chi_V}(\varphi_{\zeta_0})(g, h)$. Moreover, $g \mapsto y(g)\,\theta_W(g, \cdot)$ is Bochner integrable on $[U(W)]$ with values in $\mathcal{A}(V; K_V, c_V, \rho)$, and
+\[
+\Theta_W y = \int_{[U(W)]} y(g)\,\theta_W(g, \cdot)\,dg.
+\]
+\item Let $w$ be a split finite place of $E$ with $w, \bar w \notin M \cup Q$. If $y \in \mathcal{A}(W; l)$ is spherical at $w$ with Hecke polynomial $p(X)$, then $\Theta_W y$ is spherical at $w$ with Hecke polynomial
+\[
+\biggl(\prod_{i=0}^{t-1} (1 - q_w^i \alpha_w X)\biggr)\,p\bigl(q_w^t \alpha_w \beta_w^{-1} X\bigr),
+\]
+where $\alpha_w$ and $\beta_w$ are the Frobenius values at $w$ of $\chi_W$ and $\chi_V$, respectively.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) The finite adelic pair $((1,k), (1,k'_s))$ acts only on the finite component $\Psi_{\mathrm{bl}}$ of $\varphi_\xi$, scaling it by $c^{-1}$ where $c = \prod_{w \in M} \psi_w(\det s_w) \neq 0$ (since each $s_w \in GL_r(k_w)$ has $\det s_w \in k_w^\times$). By equivariance of the theta lift under $\omega$, $R(k'_s)(\Theta_W y) = c^{-1}\Theta_W(R(k)y)$, and multiplying by $c$ gives $\Theta_W(R(k)y) = c\,R(k'_s)(\Theta_W y) = \rho_{\mathrm{fin}}(s)(\Theta_W y)$. For $\theta \Xi$, note that $\bar c = c^{-1}$ because each $\psi_w$ is unitary; expressing $\theta \Xi$ as a constant multiple of the conjugate of the transposed lift of $\overline{\Xi}$ and using equivariance of the transposed theta kernel under $((1, k'_s), (1, k))$, the factor $c^{-1}$ from $\omega$ matches $\bar c$ from conjugating $\rho_{\mathrm{fin}}(s)\Xi = c\,R(k'_s)\Xi$, yielding $(\theta \Xi)(g(1,k)) = \theta(\rho_{\mathrm{fin}}(s)\Xi)(g)$.
+
+(ii) Let $x$ be the scalar automorphic form of parameter $\lambda_V$ on $V$ corresponding to $\Xi$, and let $c_0 = [K_0(n) : K_V]\,|\Omega_n(\kappa)|$. By the relation between the class-sum inner product on $\mathcal{A}(V; K_V, c_V, \rho)$ and the Petersson inner product on $V$ (see~\cite{Gross,PaperI}),
+\[
+\langle \Theta_W y, \Xi \rangle_V = c_0\,\langle \Theta_W^{\mathrm{sc}} y, x \rangle_{V,\mathrm{Pet}},
+\]
+where $\Theta_W^{\mathrm{sc}} y$ is the scalar theta lift of $y$ against $\varphi_{\zeta_0}$. Since $y \in \mathcal{A}(W; l)$ is rapidly decreasing on the finite-volume quotient $[U(W)]$, $x$ is bounded on the compact quotient $[U(V)]$, and the theta kernel has moderate (polynomial) growth in $g \in U(W)(\mathbb{A}_E)$ uniformly in $h \in [U(V)]$, Fubini's theorem on $[U(W)] \times [U(V)]$ applies and shows that the adjoint of the scalar lift $\Theta_W^{\mathrm{sc}}$ for the Petersson inner products is the complex conjugate of the transposed lift of $\bar x$ against $\varphi_{\zeta_0}$, which is a form $y^* \in \mathcal{A}(W; l)$. Since $c_0 y^* = \theta \Xi$, it follows that $\theta \Xi \in \mathcal{A}(W; l)$ and
+\[
+\langle \Theta_W y, \Xi \rangle_V = c_0\,\langle y, y^* \rangle_W = \langle y, c_0 y^* \rangle_W = \langle y, \theta \Xi \rangle_W.
+\]
+
+(iii) Write $h = (h_\infty, h_f)$. Because $\zeta_0$ is real ($\bar\zeta_0 = \zeta_0$), the archimedean Weil action satisfies $\omega(1, (h_\infty, 1))\varphi_{\zeta_0} = \varphi_{\overline{\rho_\infty^*(h_\infty)\zeta_0}}$, where $\rho_\infty^*$ is the dual archimedean weight representation (unitary for $\langle \cdot, \cdot \rangle_{\mathrm{Weyl}}$). Using Lemma~\ref{lem:vector-kernel}(i),
+\begin{align*}
+\langle \zeta_0, \rho_\infty^*(h_\infty^{-1})\theta_W(g, h_f) \rangle_{\mathrm{Weyl}}
+  &= \langle \rho_\infty^*(h_\infty)\zeta_0, \theta_W(g, h_f) \rangle_{\mathrm{Weyl}} \\
+  &= \theta_{W,V}^{\chi_W,\chi_V}\bigl(\varphi_{\overline{\rho_\infty^*(h_\infty)\zeta_0}}\bigr)(g, (1, h_f)) \\
+  &= \theta_{W,V}^{\chi_W,\chi_V}(\varphi_{\zeta_0})(g, (h_\infty, h_f)).
+\end{align*}
+For Bochner integrability, let $\{b_i\}$ be an orthonormal basis of the finite-dimensional space $\mathcal{A}(V; K_V, c_V, \rho)$. By Lemma~\ref{lem:vector-kernel}(iii), the $i$-th coordinate of $y(g)\theta_W(g, \cdot)$ is $\langle b_i, y(g)\theta_W(g,\cdot) \rangle_V = y(g)\overline{(\theta b_i)(g)}$. Since both $y$ and $\theta b_i$ are square-integrable automorphic forms on $[U(W)]$ by~(ii), their product is integrable on $[U(W)]$, and summing over the finite basis $\{b_i\}$ shows that $g \mapsto y(g)\theta_W(g,\cdot)$ is Bochner integrable. Finally, for every $h \in U(V)(\mathbb{A}_E)$, evaluating the scalar function attached to an algebraic form at $h$ is a continuous linear functional $\operatorname{ev}_h : \mathcal{A}(V; K_V, c_V, \rho) \to \C$, so it commutes with the Bochner integral:
+\[
+\operatorname{ev}_h\biggl(\int_{[U(W)]} y(g)\,\theta_W(g,\cdot)\,dg\biggr)
+  = \int_{[U(W)]} y(g)\,\theta_{W,V}^{\chi_W,\chi_V}(\varphi_{\zeta_0})(g, h)\,dg
+  = \operatorname{ev}_h(\Theta_W y).
+\]
+Since the passage from algebraic forms to scalar functions is injective, $\Theta_W y = \int_{[U(W)]} y(g)\theta_W(g,\cdot)\,dg$.
+
+(iv) Since $w, \bar w \notin M \cup Q$, both $\chi_W$ and $\chi_V$ are unramified at $w$, and the finite datum $\Psi_{\mathrm{bl}} \otimes \mathrm{vac}$ is the unramified vacuum vector at $w$. By the local Howe--Satake Hecke-polynomial transfer for unramified dual pairs of rank difference $t = |n| - |r|$~\cite{Rallis,KR}, the scalar lift $\Theta_W^{\mathrm{sc}} y$ is spherical at $w$ with Hecke polynomial $\bigl(\prod_{i=0}^{t-1}(1 - q_w^i \alpha_w X)\bigr)p(q_w^t \alpha_w \beta_w^{-1} X)$, and the isomorphism to algebraic forms preserves Hecke polynomials at $w$.
+\end{proof}
+
+Next we analyze the block datum $\Psi_{\mathrm{bl}}$ modulo $\mathfrak{m}_1 = \pi_M Q$, prove that it is sharp for the principal level $J_M = \{k \in K_0(r) : k \equiv 1 \pmod{\pi_M}\}$, and evaluate its mass.
+
+\begin{lemma}[Block datum norm, sharpness, and explicit mass]\label{lem:block-datum-mass}
+Let $O$ be a descent pair with rank $|r|$ on $W$, rank $|n| = |r| + t$ on $V$, embedding $\iota : r \hookrightarrow n$, chosen places $M$, twist places $Q$, and modulus $\mathfrak{m}_1 = \pi_M Q$ with residue ring $R_1 = \mathcal{O}_E / \mathfrak{m}_1$.
+\begin{enumerate}[label=(\roman*)]
+\item For any finite commutative ring $R$, the number of matrices $x \in M_{n \times r}(R)$ whose $r \times r$ submatrix $x_\iota$ on the rows $\iota(r)$ is invertible is
+\[
+|\{x \in M_{n \times r}(R) : x_\iota \in GL_r(R)\}| = |GL_r(R)| \cdot |R|^{t |r|}.
+\]
+\item The block datum $\Psi_{\mathrm{bl}}$ on $M_{n \times r}(R_1)$---which vanishes unless $x_w = \iota_w$ (the inclusion matrix of $\iota$) for all $w \in M$, and then equals $\prod_{w \in Q} \psi_w(\det (x_w)_\iota)$---satisfies
+\[
+\|\Psi_{\mathrm{bl}}\|_2^2
+  = \sum_{x \in M_{n \times r}(R_1)} |\Psi_{\mathrm{bl}}(x)|^2
+  = \biggl(\prod_{w \in Q} |GL_r(k_w)|\biggr) \cdot (\mathrm{Nm}\,Q)^{t |r|}.
+\]
+\item Assume $M \cup Q \neq \emptyset$ (or all signs of $W$ agree). Then $\Psi_{\mathrm{bl}} \otimes \mathrm{vac}$ is sharp for the level $J_M$ away from $(M \cup Q) \cup \overline{M \cup Q}$, with mass
+\[
+c_\Psi = \frac{\|\Psi_{\mathrm{bl}}\|_2^2}{|M_{n \times r}(R_1)| \cdot \prod_{w \in M} |GL_r(k_w)|}.
+\]
+\item Define the Gram factor $\delta(O) = [K_0(n) : K_V]\,\|\Psi_{\mathrm{bl}}\|_2^2 / \prod_{w \in M} |GL_r(k_w)|$, the twist factor
+\[
+c_Q = (\mathrm{Nm}\,Q)^{|r| t} \prod_{w \in Q} \prod_{i = t+1}^{t + |r|} \bigl(1 - q_w^{-i}\bigr),
+\]
+and the chosen-place factor
+\[
+c_M = \prod_{w \in M} \frac{\prod_{i = t+1}^{t + |r|} (1 - q_w^{-i})}{|GL_r(k_w)|}.
+\]
+Then $c_M \neq 0$, $[K_0(n) : K_V]\,c_\Psi = \delta(O) / |M_{n \times r}(R_1)|$, and
+\[
+\frac{\delta(O)}{|M_{n \times r}(R_1)|} = c_M \cdot c_Q.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Partitioning the rows of $x \in M_{n \times r}(R)$ into $\iota(r)$ and its complement $n \setminus \iota(r)$ (of size $|n| - |r| = t$) identifies $M_{n \times r}(R)$ with $M_{r \times r}(R) \times M_{(n \setminus \iota(r)) \times r}(R)$. The condition $x_\iota \in GL_r(R)$ restricts the first factor to $GL_r(R)$ and leaves the second factor unrestricted of cardinality $|R|^{t|r|}$.
+
+(ii) Since $\mathfrak{m}_1 = \pi_M Q$ is squarefree, the Chinese remainder theorem gives a bijection $M_{n \times r}(R_1) \xrightarrow{\sim} \prod_{w \in M \cup Q} M_{n \times r}(k_w)$. For a multiplicative character $\psi_w$ of $k_w^\times$ (extended by $0$ to $0$), $|\psi_w(\det X)|^2$ equals $1$ if $X \in GL_r(k_w)$ and $0$ otherwise. Hence $|\Psi_{\mathrm{bl}}(x)|^2$ factors as the product of the indicator of $x_w = \iota_w$ over $w \in M$ and the indicator of $(x_w)_\iota \in GL_r(k_w)$ over $w \in Q$. Summing over the product space gives $1$ at each $w \in M$ and, by~(i) applied to $R = k_w$ ($|k_w| = q_w$), $|GL_r(k_w)|\,q_w^{t|r|}$ at each $w \in Q$. Multiplying over $w \in Q$ gives $\bigl(\prod_{w \in Q} |GL_r(k_w)|\bigr)(\mathrm{Nm}\,Q)^{t|r|}$.
+
+(iii) The principal level of $\mathfrak{m}_1$ is contained in $J_M \le K_0(r)$; $\|\Psi_{\mathrm{bl}}\|_2^2 \neq 0$ by~(ii); and for $k \in J_M$ we have $k \equiv 1 \pmod{\pi_M}$, so $\omega((1,k), 1)\Psi_{\mathrm{bl}} = \Psi_{\mathrm{bl}}$ by Lemma~\ref{lem:theta-adjoint}(i). Moreover, if $\Psi_{\mathrm{bl}}(x) \neq 0$, then $(x_w)_\iota = 1_r$ for all $w \in M$ and $(x_w)_\iota \in GL_r(k_w)$ for all $w \in Q$. Lifting this family to an integral point $k \in K_0(r)$ yields $k \in J_M$ whose reduction modulo $\mathfrak{m}_1$ equals $\iota^T x = x_\iota$. Thus $\Psi_{\mathrm{bl}}$ satisfies the sharpness criterion for $J_M$ with index $[K_0(r) : J_M] = \prod_{w \in M} |GL_r(k_w)|$, giving the stated mass $c_\Psi$.
+
+(iv) Since $q_w > 1$ and $i \ge 1$, every factor $1 - q_w^{-i}$ is nonzero, and $|GL_r(k_w)| > 0$, so $c_M \neq 0$. The identity $[K_0(n) : K_V]\,c_\Psi = \delta(O)/|M_{n \times r}(R_1)|$ is immediate from the definitions. For the final identity, the local component of $K_V$ at $w \in M$ is the stabilizer $H_w \le GL_n(k_w)$ of the $r$ basis columns $\iota_w$, while at $w \in Q$ it is the parabolic subgroup $P_{\iota,w} \le GL_n(k_w)$ stabilizing the subspace spanned by $\iota_w$. Since $P_{\iota,w} / H_w \cong GL_r(k_w)$, we have $[GL_n(k_w) : P_{\iota,w}]\,|GL_r(k_w)| = [GL_n(k_w) : H_w]$ for each $w \in Q$. Therefore
+\[
+[K_0(n) : K_V] \prod_{w \in Q} |GL_r(k_w)|
+  = \prod_{w \in M \cup Q} [GL_n(k_w) : H_w].
+\]
+Now $[GL_n(k_w) : H_w]$ is the number of full-rank $n \times r$ matrices over $k_w$, namely
+\[
+\prod_{j=0}^{|r|-1} (q_w^{|n|} - q_w^j)
+  = q_w^{|n||r|} \prod_{i = t+1}^{t + |r|} \bigl(1 - q_w^{-i}\bigr).
+\]
+Meanwhile $|M_{n \times r}(R_1)| = \prod_{w \in M \cup Q} q_w^{|n||r|}$. Dividing $\delta(O)$ by $|M_{n \times r}(R_1)|$ cancels all powers $q_w^{|n||r|}$ and leaves
+\[
+\frac{\delta(O)}{|M_{n \times r}(R_1)|}
+  = \frac{\prod_{w \in M \cup Q} \prod_{i=t+1}^{t+|r|}(1 - q_w^{-i})}{\prod_{w \in M} |GL_r(k_w)|} \cdot (\mathrm{Nm}\,Q)^{t|r|}
+  = c_M \cdot c_Q. \qedhere
+\]
+\end{proof}
+
+We now specialize to the descent pairs $O_{j,\xi} = (W_j, V_j)$ ($1 \le j \le m$) attached to our global data $D$ and a tame character $\xi$ of $[U(1)]$ with ramified set $Q$ (disjoint from $M$ and its conjugate), where $W_j$ has rank $r = |r_0|$ and $V_j$ is definite of rank $r + t$ with $2r < r + t$ (since $r + 6 \le t$ in the admissible data of~\cite{PaperI}). Write $\mathcal{A}_{J_M}(W_j)$ for the space of automorphic forms on $W_j$ of parameter $\lambda^Y$ and level $J_M$, and $\Theta_{j,\xi} : \mathcal{A}_{J_M}(W_j) \to \mathcal{A}(V_j; K_{V_j}, c_{V_j}, \rho_j)$ for the restriction of $\Theta_{W_j}$ to $\mathcal{A}_{J_M}(W_j)$. Let $\Gamma_{\mathrm{loc}}(\xi)$ be the quotient of $U(W_j)(\mathbb{A}_f)$ by the subgroup of elements integral away from $(M \cup Q) \cup \overline{M \cup Q}$. For a coset $\gamma \in \Gamma_{\mathrm{loc}}(\xi)$ represented by an element supported away from $(M \cup Q) \cup \overline{M \cup Q}$, let
+\[
+\mathrm{mc}_{j,\xi}(\gamma) = \bigl(\chi_{V_j}(\det \gamma)\,\|\gamma\|_{\mathrm{fin}}^{r+t}\bigr)^{-1}
+\]
+be the unramified Weil vacuum matrix coefficient, and define the Rallis series
+\[
+(R_{j,\xi} y)(g) = \sum_{\gamma \in \Gamma_{\mathrm{loc}}(\xi)} \mathrm{mc}_{j,\xi}(\gamma)\,y(g(1,\gamma)).
+\]
+
+\begin{proposition}[Single-lift adjointness, injectivity, and Rallis formula, (D1)]\label{prop:D1}
+Fix $1 \le j \le m$.
+\begin{enumerate}[label=(\roman*)]
+\item For every tame character $\xi$, the operator $R_{j,\xi}$ preserves $\mathcal{A}_{J_M}(W_j)$ and defines a $\C$-linear endomorphism of $\mathcal{A}_{J_M}(W_j)$ such that for all $x, y \in \mathcal{A}_{J_M}(W_j)$, the series $\sum_{\gamma \in \Gamma_{\mathrm{loc}}(\xi)} \mathrm{mc}_{j,\xi}(\gamma)\,\langle x, R(\gamma)y \rangle_{W_j}$ converges unconditionally to $\langle x, R_{j,\xi} y \rangle_{W_j}$.
+\item For every tame character $\xi$, $\Theta_{j,\xi}$ is equivariant for the finite group $G_M = \prod_{w \in M} GL_r(k_w)$, its adjoint $\Theta_{j,\xi}^*$ satisfies $(\Theta_{j,\xi}^* \Xi)(g) = (\theta \Xi)(g) = \langle \theta_{W_j}(g,\cdot), \Xi \rangle_{V_j}$, and $\Theta_{j,\xi} y = \int_{[U(W_j)]} y(g)\theta_{W_j}(g,\cdot)\,dg$. In particular, $\theta \Xi = 0$ if and only if $\Xi$ is orthogonal to $\operatorname{im}(\Theta_{j,\xi})$.
+\item For every tame character $\xi$, the lift $\Theta_{j,\xi} : \mathcal{A}_{J_M}(W_j) \to \mathcal{A}(V_j; K_{V_j}, c_{V_j}, \rho_j)$ is injective.
+\item There exists a nonzero constant $A_j \in \C^\times$, independent of $\xi$, such that for every tame character $\xi$ and all $x, y \in \mathcal{A}_{J_M}(W_j)$,
+\[
+\langle \Theta_{j,\xi} x, \Theta_{j,\xi} y \rangle_{V_j}
+  = A_j c_Q \sum_{\gamma \in \Gamma_{\mathrm{loc}}(\xi)} \mathrm{mc}_{j,\xi}(\gamma)\,\langle x, R(\gamma)y \rangle_{W_j}
+  = A_j c_Q\,\langle x, R_{j,\xi} y \rangle_{W_j},
+\]
+and hence $\Theta_{j,\xi}^* \Theta_{j,\xi} = A_j c_Q\,R_{j,\xi}$ on $\mathcal{A}_{J_M}(W_j)$.
+\item For every tame character $\xi$, every split place $w$ with $w, \bar w \notin M \cup Q$, and every $y \in \mathcal{A}_{J_M}(W_j)$, if $y$ is a Hecke eigenform with eigenvalue system $p$, then $\Theta_{j,\xi} y$ has the transferred Hecke polynomial of Lemma~\ref{lem:theta-adjoint}(iv) at $w$. In particular, the Hecke polynomial operator $H_w(X) = \sum_{i} (-X)^i q_w^{i(i-1)/2} T_{w,i}$ evaluated at $X = (\alpha_w q_w^{t-1})^{-1}$ annihilates $\Theta_{j,\xi} y$ for every $y \in \mathcal{A}_{J_M}(W_j)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) Because $2r < r + t$, the Rallis series $R_{j,\xi} y$ converges absolutely and uniformly on $[U(W_j)]$ (in the convergent range of~\cite{Rallis,KR}). Since $\Psi_{\mathrm{bl}}$ is sharp for $J_M$ by Lemma~\ref{lem:block-datum-mass}(iii), $\chi_{V_j}$ is unramified away from $(M \cup Q) \cup \overline{M \cup Q}$, and $J_M$ contains the integral points away from $M \cup Q$, $R_{j,\xi} y$ lies in $\mathcal{A}_{J_M}(W_j)$. Integrating against $x$ term by term (justified by $L^2$-integrability of $x$ and uniform absolute convergence of $R_{j,\xi} y$) gives $\sum_\gamma \mathrm{mc}_{j,\xi}(\gamma)\langle x, R(\gamma)y \rangle_{W_j} = \langle x, R_{j,\xi} y \rangle_{W_j}$. Because each term is $\C$-linear in $y$ and inner products against all $x \in \mathcal{A}_{J_M}(W_j)$ determine a vector uniquely, $R_{j,\xi}$ is a $\C$-linear endomorphism of $\mathcal{A}_{J_M}(W_j)$.
+
+(ii) Equivariance under $G_M$ follows from Lemma~\ref{lem:theta-adjoint}(i) applied to a lift $k \in K_0(r)$ of $s \in G_M$. For any $\Xi \in \mathcal{A}(V_j; K_{V_j}, c_{V_j}, \rho_j)$, if $k \in J_M$ then its reduction at $M$ is $s = 1$, so Lemma~\ref{lem:theta-adjoint}(i) gives $(\theta \Xi)(g(1,k)) = (\theta \Xi)(g)$; combined with Lemma~\ref{lem:theta-adjoint}(ii), this shows $\theta \Xi \in \mathcal{A}_{J_M}(W_j)$. For every $y \in \mathcal{A}_{J_M}(W_j)$, Lemma~\ref{lem:theta-adjoint}(ii) gives
+\[
+\langle y, \Theta_{j,\xi}^* \Xi \rangle_{W_j}
+  = \langle \Theta_{j,\xi} y, \Xi \rangle_{V_j}
+  = \langle y, \theta \Xi \rangle_{W_j},
+\]
+so $\Theta_{j,\xi}^* \Xi = \theta \Xi$, and Lemma~\ref{lem:vector-kernel}(iii) yields $(\Theta_{j,\xi}^* \Xi)(g) = \langle \theta_{W_j}(g,\cdot), \Xi \rangle_{V_j}$. The integral formula for $\Theta_{j,\xi} y$ is Lemma~\ref{lem:theta-adjoint}(iii). Finally, $\theta \Xi = 0 \iff \Theta_{j,\xi}^* \Xi = 0 \iff \langle \Theta_{j,\xi} y, \Xi \rangle_{V_j} = 0$ for all $y \in \mathcal{A}_{J_M}(W_j)$.
+
+(iii) Since $2r < r + t$ and $\Psi_{\mathrm{bl}} \otimes \mathrm{vac}$ is sharp for $J_M$ (Lemma~\ref{lem:block-datum-mass}(iii)), Rallis' inner product formula for sharp data in the convergent range~\cite{Rallis,KR} applies to the scalar theta lift $L$ on $\mathcal{A}_{J_M}(W_j)$ and yields $L y = 0 \implies y = 0$. If $\Theta_{j,\xi} y = 0$, then passing to scalar functions gives $L y = 0$, whence $y = 0$.
+
+(iv) By Rallis' inner product formula~\cite{Rallis,KR} for the sharp datum $\Psi_{\mathrm{bl}} \otimes \mathrm{vac}$ of mass $c_\Psi$ (Lemma~\ref{lem:block-datum-mass}(iii)), there exists a nonzero constant $C_j \in \C^\times$ depending only on the archimedean data (hence independent of the weight-$0$ tame twist $\xi$) such that for all $x, y \in \mathcal{A}_{J_M}(W_j)$,
+\[
+\langle L x, L y \rangle_{V_j,\mathrm{Pet}}
+  = C_j\,c_\Psi \sum_{\gamma \in \Gamma_{\mathrm{loc}}(\xi)} \mathrm{mc}_{j,\xi}(\gamma)\,\langle x, R(\gamma)y \rangle_{W_j}.
+\]
+Passing to the class-sum inner product on $\mathcal{A}(V_j; K_{V_j}, c_{V_j}, \rho_j)$ multiplies by $[K_0(r+t) : K_{V_j}] \cdot |\Omega_{r+t}(\kappa_j)|$. Using Lemma~\ref{lem:block-datum-mass}(iv),
+\[
+[K_0(r+t) : K_{V_j}]\,c_\Psi
+  = \frac{\delta(O_{j,\xi})}{|M_{(r+t) \times r}(R_1)|}
+  = c_M \cdot c_Q,
+\]
+where $c_M \neq 0$ depends only on the chosen places $M$ and ranks $r, t$, hence is independent of $\xi$. Setting $A_j = C_j\,|\Omega_{r+t}(\kappa_j)|\,c_M \neq 0$ yields the desired series identity. Combining this with~(i) gives $\langle \Theta_{j,\xi} x, \Theta_{j,\xi} y \rangle_{V_j} = A_j c_Q \langle x, R_{j,\xi} y \rangle_{W_j}$ for all $x, y \in \mathcal{A}_{J_M}(W_j)$, which is equivalent to $\Theta_{j,\xi}^* \Theta_{j,\xi} = A_j c_Q\,R_{j,\xi}$.
+
+(v) The Hecke polynomial transfer for an eigenform $y$ is Lemma~\ref{lem:theta-adjoint}(iv). At $X = (\alpha_w q_w^{t-1})^{-1}$, the factor $1 - q_w^{t-1} \alpha_w X$ in $\prod_{i=0}^{t-1}(1 - q_w^i \alpha_w X)$ vanishes, so $H_w((\alpha_w q_w^{t-1})^{-1})(\Theta_{j,\xi} y) = 0$ for every Hecke eigenform $y \in \mathcal{A}_{J_M}(W_j)$. Since the joint Hecke eigenspaces span $\mathcal{A}_{J_M}(W_j)$, linearity implies $H_w((\alpha_w q_w^{t-1})^{-1})(\Theta_{j,\xi} y) = 0$ for all $y \in \mathcal{A}_{J_M}(W_j)$.
+\end{proof}
+
+\subsection{The finite square law and its Fourier transform}\label{subsec:squarelaw}
+
+We now develop the finite-ring linear algebra governing the commutation of theta lifts and transposed lifts around a square. Let $R$ be a finite commutative ring, $\chi : R \to \C$ a multiplicative character (extended by $0$ off $R^\times$), and $a, b, n, N, T$ finite index sets. For a bijection $\sigma : b \sqcup a \xrightarrow{\sim} n$ and $k \in GL_n(R)$, recall from Definition~\ref{def:ex-matched} that $y_k \in M_{n \times b}(R)$ denotes the $b$-columns of $k$ and $x_k \in M_{a \times n}(R)$ denotes the $a$-rows of $k^{-1}$ (ordered by $\sigma$), and that functions $\Phi : M_{a \times n}(R) \to \C$ and $\Psi : M_{n \times b}(R) \to \C$ are \emph{matched} for $(R, \sigma, \chi)$ if $\Phi$ is supported on $\{x_k : k \in GL_n(R)\}$, $\Psi$ is supported on $\{y_k : k \in GL_n(R)\}$, and $\Phi(x_k) = \chi(\det k)\Psi(y_k)$ for all $k \in GL_n(R)$. Write $\iota_{a, a \sqcup b} = \binom{1_a}{0} \in M_{(a \sqcup b) \times a}(R)$ for the inclusion matrix of $a$ into $a \sqcup b$.
+
+\begin{definition}\label{def:square-law}
+Let $R$ be a finite commutative ring, $\chi : R \to \C$ a multiplicative character, $\sigma : b \sqcup a \xrightarrow{\sim} n$ a bijection, and $c \in \C$.
+\begin{enumerate}[label=(\alph*)]
+\item Functions $L : M_{a \times n}(R) \to \C$ and $L' : M_{n \times b}(R) \to \C$ satisfy the \emph{square law} for $(\chi, \sigma, c)$ if:
+\begin{enumerate}[label=(\roman*)]
+\item $L(k x) = \chi(\det k)L(x)$ for all $k \in GL_a(R)$ and $x \in M_{a \times n}(R)$;
+\item $L'(y k) = \chi(\det k)L'(y)$ for all $k \in GL_b(R)$ and $y \in M_{n \times b}(R)$;
+\item $\sum_{y \in M_{n \times b}(R)} \Psi(y)L'(y) = c \sum_{x \in M_{a \times n}(R)} \Phi(x)L(x)$ for all pairs $(\Phi, \Psi)$ matched for $(R, \sigma, \chi)$.
+\end{enumerate}
+\item The \emph{point datum} $\delta_{\mathrm{pt}} : M_{(a \sqcup b) \times a}(R) \to \C$ is the indicator function of $\iota_{a, a \sqcup b} = \binom{1_a}{0}$.
+\item Given $p : M_{n \times a}(R) \to \C$, its \emph{successor datum} $\mathcal{N}_b(p) : M_{(n \sqcup b) \times (a \sqcup b)}(R) \to \C$ is defined on block matrices $y = \begin{pmatrix} \eta & s \\ C & D \end{pmatrix}$ (with $\eta \in M_{n \times a}(R)$, $s \in M_{n \times b}(R)$) by
+\[
+\mathcal{N}_b(p)\begin{pmatrix} \eta & s \\ C & D \end{pmatrix}
+  = \begin{cases}
+      p(-\eta) / |M_{n \times b}(R)| & \text{if } C = 0 \text{ and } D = 1_b, \\
+      0 & \text{otherwise}.
+    \end{cases}
+\]
+Clearly $\overline{\mathcal{N}_b(p)} = \mathcal{N}_b(\bar p)$ and, for any $F : M_{(n \sqcup b) \times (a \sqcup b)}(R) \to \C$,
+\[
+\sum_{x \in M_{(n \sqcup b) \times (a \sqcup b)}(R)} \mathcal{N}_b(p)(x)\,F(x)
+  = \frac{1}{|M_{n \times b}(R)|} \sum_{s \in M_{n \times b}(R)} \sum_{\eta \in M_{n \times a}(R)}
+    p(-\eta)\,F\begin{pmatrix} \eta & s \\ 0 & 1_b \end{pmatrix}.
+\]
+\end{enumerate}
+\end{definition}
+
+Write $\tau_{\mathrm{sw}} : a \sqcup (n \sqcup b) \xrightarrow{\sim} n \sqcup (a \sqcup b)$ for the canonical bijection swapping the first two summands.
+
+\begin{lemma}[Pointwise and datum square law]\label{lem:square-law}
+Let $R$ be a finite commutative ring and $\chi : R \to \C$ a multiplicative character.
+\begin{enumerate}[label=(\roman*)]
+\item If $f : M_{a \times a}(R) \to \C$ satisfies $f(g) = \chi(\det g)v$ for all $g \in GL_a(R)$ and some $v \in \C$, then $\sum_{u \in M_{a \times a}(R)} \chi^{-1}(\det u) f(u) = |GL_a(R)|\,v$.
+\item If $L : M_{a \times n}(R) \to \C$ and $L' : M_{n \times b}(R) \to \C$ satisfy the square law for $(\chi, \sigma, c)$, then for every $w \in M_{a \times b}(R)$,
+\[
+|GL_b(R)|\,L'\biggl(\binom{1_b}{-w}_\sigma\biggr)
+  = c\,|GL_a(R)|\,L\bigl((w, 1_a)_\sigma\bigr),
+\]
+where $\binom{1_b}{-w}_\sigma$ and $(w, 1_a)_\sigma$ denote the block matrices reindexed along $\sigma : b \sqcup a \xrightarrow{\sim} n$.
+\item If $L : M_{(n \sqcup b) \times (n \sqcup a \sqcup b)}(R) \to \C$ and $L' : M_{(n \sqcup a \sqcup b) \times a}(R) \to \C$ satisfy the square law for $(\chi, \tau_{\mathrm{sw}}, c)$, then for every $p : M_{n \times a}(R) \to \C$,
+\begin{multline*}
+|GL_a(R)| \sum_{y \in M_{n \times a}(R)} p(y)\,L'\biggl(\binom{y}{\iota_{a, a \sqcup b}}\biggr) \\
+  = c\,|GL_{n \sqcup b}(R)| \sum_{x \in M_{(n \sqcup b) \times (a \sqcup b)}(R)}
+    \mathcal{N}_b(p)(x)\,L\bigl((\iota_{n, n \sqcup b}, x)\bigr).
+\end{multline*}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) For $u \notin GL_a(R)$, $\det u \notin R^\times$, so $\chi^{-1}(\det u) = 0$. For $g \in GL_a(R)$, $\chi^{-1}(\det g)\chi(\det g) = 1$. Thus the sum reduces to $\sum_{g \in GL_a(R)} v = |GL_a(R)|\,v$.
+
+(ii) Apply the square law to the block-matched pair $(\Phi^{\mathrm{blk}}_\delta, \Psi^{\mathrm{blk}}_\delta)$ of Lemma~\ref{lem:ex-block-match} with $\delta$ the indicator function of $w \in M_{a \times b}(R)$. Partitioning $M_{n \times b}(R)$ as $M_{b \times b}(R) \times M_{a \times b}(R)$ and $M_{a \times n}(R)$ as $M_{a \times b}(R) \times M_{a \times a}(R)$ along $\sigma$ gives
+\begin{align*}
+\sum_{y_1 \in M_{b \times b}(R)} \chi^{-1}(\det y_1)
+  &\sum_{y_2 \in M_{a \times b}(R)} \delta(-y_2 y_1^{-1})\,L'\biggl(\binom{y_1}{y_2}_\sigma\biggr) \\
+  &= c \sum_{x_2 \in M_{a \times a}(R)} \chi^{-1}(\det x_2)
+     \sum_{x_1 \in M_{a \times b}(R)} \delta(x_2^{-1} x_1)\,L\bigl((x_1, x_2)_\sigma\bigr).
+\end{align*}
+For $g \in GL_b(R)$, the condition $-y_2 g^{-1} = w$ picks out $y_2 = -w g$, so the inner sum on the left equals $L'\bigl(\binom{1_b}{-w}_\sigma g\bigr) = \chi(\det g)L'\bigl(\binom{1_b}{-w}_\sigma\bigr)$ by right equivariance of $L'$. Similarly, for $g \in GL_a(R)$, $g^{-1} x_1 = w$ picks out $x_1 = g w$, so the inner sum on the right equals $L\bigl(g(w, 1_a)_\sigma\bigr) = \chi(\det g)L\bigl((w, 1_a)_\sigma\bigr)$ by left equivariance of $L$. Applying~(i) to both outer sums yields~(ii).
+
+(iii) For any $\eta \in M_{n \times a}(R)$ and $s \in M_{n \times b}(R)$, let $w = \binom{\eta}{0} \in M_{(n \sqcup b) \times a}(R)$ and let $u = \begin{pmatrix} 1_n & s \\ 0 & 1_b \end{pmatrix} \in GL_{n \sqcup b}(R)$, which has $\det u = 1$. Direct block inspection under $\tau_{\mathrm{sw}}$ shows that
+\[
+\binom{-\eta}{\iota_{a, a \sqcup b}} = \binom{1_a}{-w}_{\tau_{\mathrm{sw}}},
+\qquad
+\biggl(\iota_{n, n \sqcup b},\, \begin{pmatrix} \eta & s \\ 0 & 1_b \end{pmatrix}\biggr)
+  = u \cdot (w, 1_{n \sqcup b})_{\tau_{\mathrm{sw}}}.
+\]
+By left equivariance of $L$ (with $\chi(\det u) = \chi(1) = 1$) and part~(ii),
+\[
+|GL_a(R)|\,L'\biggl(\binom{-\eta}{\iota_{a, a \sqcup b}}\biggr)
+  = c\,|GL_{n \sqcup b}(R)|\,L\biggl(\iota_{n, n \sqcup b},\, \begin{pmatrix} \eta & s \\ 0 & 1_b \end{pmatrix}\biggr).
+\]
+Multiplying by $p(-\eta)/|M_{n \times b}(R)|$, summing over all $\eta \in M_{n \times a}(R)$ and $s \in M_{n \times b}(R)$ (noting that the left-hand side is independent of $s$ and $\eta \mapsto -\eta$ is a bijection on $M_{n \times a}(R)$), and using Definition~\ref{def:square-law}(c) gives~(iii).
+\end{proof}
+
+We also record the structural properties of matched functions and left-invertible blocks over a commutative ring $R$ that are needed in matching constructions.
+
+\begin{lemma}[Matching uniqueness, translation, and left-invertibility]\label{lem:matching-props}
+Let $R$ be a commutative ring, $\chi : R \to \C$ a multiplicative character, and $e : b \sqcup a \xrightarrow{\sim} n$ a bijection.
+\begin{enumerate}[label=(\roman*)]
+\item If $\gamma, \gamma' \in GL_n(R)$ satisfy $x_\gamma = x_{\gamma'}$, then there exists $h \in GL_b(R)$ such that $y_{\gamma'} = y_\gamma h$ and $\det \gamma' = (\det \gamma)(\det h)$.
+\item If $\Psi : M_{n \times b}(R) \to \C$ is supported on $\{y_\gamma : \gamma \in GL_n(R)\}$ and satisfies $\chi(\det h)\Psi(y h) = \Psi(y)$ for all $h \in GL_b(R)$, then there is a unique function $\Phi : M_{a \times n}(R) \to \C$ matched with $\Psi$ for $(R, e, \chi)$, given by $\Phi(x_\gamma) = \chi(\det \gamma)\Psi(y_\gamma)$ and $0$ off $\{x_\gamma\}$.
+\item If $(\Phi, \Psi)$ is matched for $(R, e, \chi)$, then for any $c \in \C$ and $g \in GL_n(R)$, the pair $(x \mapsto c\,\chi(\det g)\Phi(xg),\, y \mapsto c\,\Psi(g^{-1}y))$ is also matched for $(R, e, \chi)$.
+\item Let $k \in GL_n(R)$. If $y_k$ admits a left inverse $s \in M_{b \times n}(R)$ whose columns indexed by an injection $f : N \hookrightarrow n$ vanish, then the columns of $x_k$ indexed by $f$ admit a left inverse. In particular, for $e : b \sqcup a \xrightarrow{\sim} N \sqcup n'$, if the $N$-rows (respectively $n'$-rows) of $y_k$ have a left inverse, then the $n'$-columns (respectively $N$-columns) of $x_k$ have a left inverse.
+\item If $R$ satisfies the valuation-pair property (every pair $r, s \in R$ are multiples of $(1 - \varepsilon)r + \varepsilon s$ for some idempotent $\varepsilon \in R$), then any $y \in M_{(N \sqcup n') \times b}(R)$ whose $N$-rows or $n'$-rows have a left inverse is of the form $y = y_\gamma$ for some $\gamma \in GL_{N \sqcup n'}(R)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Let $z_\gamma \in M_{b \times n}(R)$ denote the $b$-rows of $\gamma^{-1}$, so that $\binom{z_\gamma}{x_\gamma}_e = \gamma^{-1}$, $z_\gamma y_\gamma = 1_b$, and $x_\gamma y_\gamma = 0$. Since $x_\gamma y_{\gamma'} = x_{\gamma'} y_{\gamma'} = 0$, the columns of $y_{\gamma'}$ lie in $\ker x_\gamma$, which is spanned by $y_\gamma$: explicitly, writing $\gamma \gamma^{-1} = 1_n$ in blocks gives $y_\gamma z_\gamma + w_\gamma x_\gamma = 1_n$ (where $w_\gamma$ are the $a$-columns of $\gamma$), so multiplying on the right by $y_{\gamma'}$ yields $y_\gamma (z_\gamma y_{\gamma'}) = y_{\gamma'}$. By symmetry, $y_{\gamma'} (z_{\gamma'} y_\gamma) = y_\gamma$. Setting $h = z_\gamma y_{\gamma'}$ and $h' = z_{\gamma'} y_\gamma$, we have $h h' = z_\gamma y_{\gamma'} z_{\gamma'} y_\gamma = z_\gamma y_\gamma = 1_b$ and similarly $h' h = 1_b$, so $h \in GL_b(R)$ and $y_{\gamma'} = y_\gamma h$. Finally,
+\[
+\det(\gamma^{-1}) \det(\gamma')
+  = \det\biggl(\binom{z_\gamma}{x_\gamma}_e \gamma'\biggr)
+  = \det\biggl(\binom{z_\gamma}{x_{\gamma'}}_e \gamma'\biggr)
+  = \det\begin{pmatrix} z_\gamma y_{\gamma'} & * \\ 0 & 1_a \end{pmatrix}
+  = \det h,
+\]
+whence $\det \gamma' = (\det \gamma)(\det h)$.
+
+(ii) Uniqueness is immediate because any matched $\Phi$ vanishes off $\{x_\gamma\}$ and takes the prescribed value $\chi(\det \gamma)\Psi(y_\gamma)$ at $x_\gamma$. For existence, if $x_\gamma = x_{\gamma'}$, then~(i) supplies $h \in GL_b(R)$ with $y_{\gamma'} = y_\gamma h$ and $\det \gamma' = (\det \gamma)(\det h)$, so
+\[
+\chi(\det \gamma)\Psi(y_\gamma)
+  = \chi(\det \gamma)\chi(\det h)\Psi(y_\gamma h)
+  = \chi(\det \gamma')\Psi(y_{\gamma'}).
+\]
+Thus $\Phi$ is well-defined and matched with $\Psi$.
+
+(iii) Since $x_\gamma g = x_{g^{-1}\gamma}$ and $g^{-1} y_\gamma = y_{g^{-1}\gamma}$, the support conditions are preserved under $\gamma \mapsto g\gamma$, and for every $\gamma \in GL_n(R)$,
+\begin{align*}
+c\,\chi(\det g)\Phi(x_\gamma g)
+  &= c\,\chi(\det g)\Phi(x_{g^{-1}\gamma})
+   = c\,\chi(\det g)\chi(\det(g^{-1}\gamma))\Psi(y_{g^{-1}\gamma}) \\
+  &= \chi(\det \gamma) \cdot c\,\Psi(g^{-1} y_\gamma).
+\end{align*}
+
+(iv) Form $P = \binom{s}{x_k}_e \in M_{n \times n}(R)$. Then $P k = \begin{pmatrix} s y_k & * \\ x_k y_k & 1_a \end{pmatrix} = \begin{pmatrix} 1_b & * \\ 0 & 1_a \end{pmatrix}$, so $(\det P)(\det k) = 1$ and $P$ is invertible. Reading the $(f(i), f(j))$-entry of $P^{-1} P = 1_n$ and using that the $f$-columns of $s$ vanish, only the $x_k$-rows contribute, so the submatrix of $P^{-1}$ on rows $f(N)$ and columns $e(a)$ is a left inverse to the $f$-columns of $x_k$. The second statement follows by extending a left inverse $L$ of the $N$-rows (respectively $n'$-rows) by $0$ on the complementary block to obtain $s = (L, 0)$ (respectively $s = (0, L)$).
+
+(v) Extending the given left inverse by $0$ on the complementary row block produces a left inverse of $y$, so $y$ is primitive over $R$; by the valuation-pair property, $y = y_\gamma$ for some $\gamma \in GL_{N \sqcup n'}(R)$.
+\end{proof}
+
+Now let $\psi : R \to \C^\times$ be a primitive additive character of the finite commutative ring $R$ (so $\sum_{s \in M_{n \times b}(R)} \psi(\operatorname{tr}(C s))$ equals $|M_{n \times b}(R)|$ if $C = 0$ and $0$ otherwise), and recall that a multiplicative character $\chi : R \to \C$ is \emph{primitive} if for every nonzero $a \in R$ there exists $c \in R$ with $\chi(1 + ca) \notin \{0, 1\}$. For any function $f : M_{m \times n}(R) \to \C$, its \emph{matrix Fourier transform} is $\widehat{f}_\psi : M_{n \times m}(R) \to \C$ defined by
+\[
+\widehat{f}_\psi(\rho) = \sum_{v \in M_{m \times n}(R)} f(v)\,\psi(\operatorname{tr}(\rho v)).
+\]
+
+\begin{proposition}[Fourier form of the square law]\label{prop:square-law-fourier}
+Let $R$ be a finite commutative ring with a primitive additive character $\psi$ and a primitive multiplicative character $\chi$.
+\begin{enumerate}[label=(\roman*)]
+\item For any $p : M_{n \times a}(R) \to \C$ and any block matrix $\begin{pmatrix} A & B \\ C & D \end{pmatrix} \in M_{(a \sqcup b) \times (n \sqcup b)}(R)$,
+\[
+\widehat{\mathcal{N}_b(p)}_\psi\begin{pmatrix} A & B \\ C & D \end{pmatrix}
+  = \begin{cases}
+      \widehat{p}_\psi(-A)\,\psi(\operatorname{tr} D) & \text{if } C = 0, \\
+      0 & \text{if } C \neq 0.
+    \end{cases}
+\]
+\item For finite index sets $N, M, T$, there exists $\gamma_1 \in \C$ with $|\gamma_1|^2 = |R|^{|T|(|T| + 2|N|)}$ such that for every $p : M_{M \times N}(R) \to \C$ and every $L : M_{(N \sqcup T) \times (N \sqcup M \sqcup T)}(R) \to \C$ satisfying $L(kx) = \chi(\det k)L(x)$ for all $k \in GL_{N \sqcup T}(R)$,
+\begin{multline*}
+\sum_{x \in M_{(N \sqcup T) \times (M \sqcup T)}(R)} \widehat{\overline{\mathcal{N}_T(p)}}_\psi(x)\,L\bigl((\iota_{N, N \sqcup T}, x)\bigr) \\
+  = \gamma_1 \sum_{x \in M_{(N \sqcup T) \times (M \sqcup T)}(R)} \mathcal{N}_T\bigl(\widehat{\bar p}_\psi\bigr)(x)\,L\bigl((\iota_{N, N \sqcup T}, x)\bigr).
+\end{multline*}
+\item For finite index sets $N, T$, there exists $\gamma \in \C$ with $|\gamma|^2\,|R|^{|T|(|T| + 2|N|)} = 1$ such that whenever $L : M_{(N \sqcup T) \times (N \sqcup (N \sqcup T) \sqcup T)}(R) \to \C$ and $L' : M_{(N \sqcup (N \sqcup T) \sqcup T) \times (N \sqcup T)}(R) \to \C$ satisfy the square law for $(\chi, \tau_{\mathrm{sw}}, c)$, and $p : M_{(N \sqcup T) \times N}(R) \to \C$ is any function,
+\begin{multline*}
+\sum_{y \in M_{N \times (N \sqcup T)}(R)} \widehat{\bar p}_\psi(y)\,L'\biggl(\binom{y}{\iota_{N \sqcup T, (N \sqcup T) \sqcup T}}\biggr) \\
+  = \gamma c \sum_{x \in M_{(N \sqcup T) \times ((N \sqcup T) \sqcup T)}(R)}
+    \widehat{\overline{\mathcal{N}_T(p)}}_\psi(x)\,L\bigl((\iota_{N, N \sqcup T}, x)\bigr).
+\end{multline*}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) For $v = \begin{pmatrix} \eta & s \\ 0 & 1_b \end{pmatrix}$, block multiplication gives $\operatorname{tr}\bigl(\begin{pmatrix} A & B \\ C & D \end{pmatrix} v\bigr) = \operatorname{tr}(A\eta) + \operatorname{tr}(Cs) + \operatorname{tr}(D)$. Using Definition~\ref{def:square-law}(c), the change of variable $\eta \mapsto -\eta$, and orthogonality of the primitive character $\psi$,
+\begin{align*}
+\widehat{\mathcal{N}_b(p)}_\psi\begin{pmatrix} A & B \\ C & D \end{pmatrix}
+  &= \frac{1}{|M_{n \times b}(R)|} \sum_{s \in M_{n \times b}(R)} \sum_{\eta \in M_{n \times a}(R)}
+     p(-\eta)\,\psi(\operatorname{tr}(A\eta))\,\psi(\operatorname{tr}(Cs))\,\psi(\operatorname{tr} D) \\
+  &= \widehat{p}_\psi(-A)\,\psi(\operatorname{tr} D) \cdot
+     \frac{1}{|M_{n \times b}(R)|} \sum_{s \in M_{n \times b}(R)} \psi(\operatorname{tr}(Cs)),
+\end{align*}
+which equals $\widehat{p}_\psi(-A)\psi(\operatorname{tr} D)$ if $C = 0$ and $0$ if $C \neq 0$.
+
+(ii) By the matrix Gauss-sum identity (Lemma~\ref{lem:ex-frame-gauss} of Section~\ref{sec:exchange}), since $\psi$ and $\chi$ are primitive, there exists $G \in \C$ with $|G|^2 = |R|^{|T|^2}$ such that for every $S : M_{T \times T}(R) \to \C$ satisfying $S(gd) = \chi(\det g)S(d)$ for all $g \in GL_T(R)$ and every $y \in M_{T \times T}(R)$, one has $\widehat{S}_\psi(y) = G\,\chi^{-1}(\det y)\,S(1_T)$. Put $\gamma_1 = G\,|M_{N \times T}(R)| = G\,|R|^{|N||T|}$, so
+\[
+|\gamma_1|^2 = |G|^2 \cdot |R|^{2|N||T|} = |R|^{|T|^2 + 2|N||T|} = |R|^{|T|(|T| + 2|N|)}.
+\]
+Write $q = \widehat{\bar p}_\psi$ and, for $\eta \in M_{N \times M}(R)$, $s \in M_{N \times T}(R)$, and $d \in M_{T \times T}(R)$, set
+\[
+K_{\eta,s}(d) = L\biggl(\iota_{N, N \sqcup T},\, \begin{pmatrix} \eta & s \\ 0 & d \end{pmatrix}\biggr).
+\]
+For any $g \in GL_T(R)$, left multiplication by $u = \operatorname{diag}(1_N, g) \in GL_{N \sqcup T}(R)$ (with $\det u = \det g$) fixes $\iota_{N, N \sqcup T}$ and sends $\begin{pmatrix} \eta & s \\ 0 & d \end{pmatrix}$ to $\begin{pmatrix} \eta & s \\ 0 & g d \end{pmatrix}$, so $K_{\eta,s}(gd) = \chi(\det g)K_{\eta,s}(d)$ by left equivariance of $L$. Evaluating $\widehat{K_{\eta,s}}_\psi(1_T)$ gives $\sum_{d \in M_{T \times T}(R)} K_{\eta,s}(d)\,\psi(\operatorname{tr} d) = G\,K_{\eta,s}(1_T)$. Expanding the left-hand side of~(ii) over block matrices $x = \begin{pmatrix} \eta & s \\ C & d \end{pmatrix}$ via $\overline{\mathcal{N}_T(p)} = \mathcal{N}_T(\bar p)$ and part~(i), we obtain
+\begin{align*}
+\sum_{x} \widehat{\overline{\mathcal{N}_T(p)}}_\psi(x)\,L\bigl((\iota_{N, N \sqcup T}, x)\bigr)
+  &= \sum_{s \in M_{N \times T}(R)} \sum_{\eta \in M_{N \times M}(R)} q(-\eta)
+     \sum_{d \in M_{T \times T}(R)} K_{\eta,s}(d)\,\psi(\operatorname{tr} d) \\
+  &= G \sum_{s, \eta} q(-\eta)\,K_{\eta,s}(1_T) \\
+  &= \gamma_1 \sum_{s, \eta} \frac{q(-\eta)}{|M_{N \times T}(R)|}\,K_{\eta,s}(1_T) \\
+  &= \gamma_1 \sum_{x} \mathcal{N}_T(q)(x)\,L\bigl((\iota_{N, N \sqcup T}, x)\bigr).
+\end{align*}
+
+(iii) Let $\gamma_1$ be the constant from~(ii) with $M = N \sqcup T$. Since $|\gamma_1|^2 = |R|^{|T|(|T| + 2|N|)} > 0$, we have $\gamma_1 \neq 0$, and $\gamma = \gamma_1^{-1}$ satisfies $|\gamma|^2\,|R|^{|T|(|T| + 2|N|)} = 1$. Apply Lemma~\ref{lem:square-law}(iii) with $a = N \sqcup T$, $b = T$, $n = N$, and weight $q = \widehat{\bar p}_\psi$: the two general linear groups $GL_{N \sqcup T}(R)$ and $GL_{N \sqcup T}(R)$ have the same nonzero order, which cancels from both sides to give
+\[
+\sum_{y} q(y)\,L'\biggl(\binom{y}{\iota_{N \sqcup T, (N \sqcup T) \sqcup T}}\biggr)
+  = c \sum_{x} \mathcal{N}_T(q)(x)\,L\bigl((\iota_{N, N \sqcup T}, x)\bigr).
+\]
+By~(ii), $\sum_x \mathcal{N}_T(q)(x)\,L((\iota, x)) = \gamma_1^{-1} \sum_x \widehat{\overline{\mathcal{N}_T(p)}}_\psi(x)\,L((\iota, x))$, which yields~(iii).
+\end{proof}
+
+\subsection{Moduli, Hecke \texorpdfstring{$L$}{L}-value ratios, and norm-power equivalence}\label{subsec:moduli}
+
+Let $D$ be our global admissible datum with chosen-place set $M$, block size $t$, and number of lifts $m$~\cite{PaperI}. Write $\varpi$ for a generator of the product of the chosen places $M$. For a tame character $\vartheta$ with ramified set $Q$ (disjoint from $M \cup \bar M$) and $e \in \N$, let $\mathfrak{m}_e(\vartheta) = \varpi^e Q$ denote the modulus with exponent $e$ at $M$ and $1$ at $Q$, and $\mathrm{Nm}\,Q = \prod_{w \in Q} q_w$. An \emph{$m$-fold twist} is a tame character $\vartheta$ whose tame part $\psi$ satisfies $\psi_w^n \neq 1$ for all $w \in Q$ and $1 \le n \le m$.
+
+\begin{definition}\label{def:lratio-normpower}\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item For an automorphic character $\nu$ of $[U(1)]$, an integer $s \in \N$, and a tame character $\vartheta$ of modulus $Q$, define the partial $L$-value ratio product
+\[
+\mathcal{R}(\nu, s; \vartheta)
+  = \prod_{z=1}^{s} \frac{|L^{MQ}(z, (\nu\vartheta)^{-1})|}{|L^M(z, \nu^{-1})|} \ge 0,
+\]
+where $L^M$ omits $M \cup \bar M$ and $L^{MQ}$ omits $(M \cup Q) \cup \overline{M \cup Q}$.
+\item A function $c$ from $m$-fold twists to $\C$ \emph{has absolute value $f$ up to a norm power} (written $c \sim_{\mathrm{Nm}} f$) for a real-valued function $f$ on $m$-fold twists if there exist $C \in \R$ and $k \in \Z$, independent of $\vartheta$, such that
+\[
+|c(\vartheta)|^2 = C\,(\mathrm{Nm}\,Q(\vartheta))^k\,f(\vartheta)^2
+\qquad \text{for every } m\text{-fold twist } \vartheta.
+\]
+\item A \emph{critical pair} $p = (\nu, z)$ consists of an integer $1 \le z \le t$ and a character $\nu$ of $[U(1)]$ of negative weight $-c$ ($z \le c \le 4b$) whose tame part is supported on $M$; $p$ is \emph{ramified} if its tame part is nontrivial at every $w \in M$. A function $F$ on $m$-fold twists is a \emph{ramified ratio} if there exist a ramified critical pair $p = (\nu, z)$ and $1 \le n \le m$ such that $F(\vartheta) = \mathcal{R}(\nu, z; \vartheta^n)$ for all $\vartheta$.
+\item Let $\chi_j = \chi_0 (\upsilon^{-\Delta} \chi_M)^j$ be the $j$-th untwisted lift character of $D$ (with gap $\Delta$). For $1 \le n \le m$, the \emph{quotient pair} $p_{\mathrm{quot}}(n)$ is the critical pair $\bigl((\upsilon^{-\Delta}\chi_M)^n,\, t\bigr)$, which satisfies $(\upsilon^{-\Delta}\chi_M)^n = \chi_{i+n}/\chi_i$ for all $i$. For $i, j \in \N$, define
+\[
+\mathrm{quot}_{i,j}(\vartheta) = \mathcal{R}\bigl(\chi_j / \chi_i,\, t;\, \vartheta^{\max(j-i,0)}\bigr).
+\]
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[Properties of moduli, $L$-value ratios, and norm-power equivalence]\label{lem:moduli-calculus}\leavevmode
+\begin{enumerate}[label=(\roman*)]
+\item For every $e \in \N$ and tame character $\vartheta$, $|\mathcal{O}_E / \mathfrak{m}_e(\vartheta)| = \bigl(\prod_{w \in M} q_w\bigr)^e\,\mathrm{Nm}\,Q(\vartheta)$.
+\item For any critical pair $p = (\nu, z)$ and tame character $\vartheta$, we have $L^M(s, \nu^{-1}) = L^M(s, \nu)$, $L^{MQ}(s, (\nu\vartheta)^{-1}) = L^{MQ}(s, \nu\vartheta)$, and
+\[
+\mathcal{R}(\nu, s; \vartheta) = \prod_{i=1}^{s} \biggl|\frac{L^{MQ}(i, \nu\vartheta)}{L^M(i, \nu)}\biggr|.
+\]
+Moreover, $\mathcal{R}(\nu, z; 1^n) = 1$ at the trivial twist $\vartheta = 1$, and for any $e \ge 1$ and $\epsilon \in \{\pm 1\}$,
+\[
+L_*\bigl(M \cup Q, (\nu\vartheta)^\epsilon, z\bigr)
+  = L_*(M, \nu, z) \cdot (\mathrm{Nm}\,Q)^{z^2} \cdot \mathcal{R}(\nu, z; \vartheta)^2.
+\]
+\item The relation $c \sim_{\mathrm{Nm}} f$ is unital ($1 \sim_{\mathrm{Nm}} 1$), holds for every constant ($a \sim_{\mathrm{Nm}} 1$), is closed under inversion for nonvanishing $c, f$ ($c \sim_{\mathrm{Nm}} f \implies c^{-1} \sim_{\mathrm{Nm}} f^{-1}$), and is multiplicative ($c \sim_{\mathrm{Nm}} f$ and $c' \sim_{\mathrm{Nm}} f' \implies cc' \sim_{\mathrm{Nm}} ff'$, and hence for finite products). If $|c(\vartheta)|^2 = C\,|\mathcal{O}_E/\mathfrak{m}_e(\vartheta)|^k$ for all $\vartheta$, then $c \sim_{\mathrm{Nm}} 1$. If $p = (\nu, z)$ is a critical pair, $e \ge 1$, $n \in \N$, and $|c(\vartheta)|^2 = C\,L_*(M \cup Q, (\nu\vartheta^n)^{-1}, z)$, then $c \sim_{\mathrm{Nm}} \mathcal{R}(\nu, z; \vartheta^n)$.
+\item If $c \sim_{\mathrm{Nm}} f$ with $f(\vartheta) \ge 0$ for all $\vartheta$, $f(1) = 1$, and $c(1) \neq 0$, then there exists $e \in \Z$ such that
+\[
+\biggl|\frac{c(\vartheta)}{c(1)}\biggr| = (\mathrm{Nm}\,Q(\vartheta))^{e/2}\,f(\vartheta)
+\qquad \text{for every } m\text{-fold twist } \vartheta.
+\]
+\item For every $1 \le n \le m$, $p_{\mathrm{quot}}(n)$ is a ramified critical pair; for $i < j \le m$, $\mathrm{quot}_{i,j}$ is a ramified ratio, satisfies $\mathrm{quot}_{i,j}(\vartheta) \ge 0$ and $\mathrm{quot}_{i,j}(1) = 1$, and $\mathrm{quot}_{i, i+n}(\vartheta) = \mathcal{R}((\upsilon^{-\Delta}\chi_M)^n, t; \vartheta^n)$.
+\item If $\nu$ is tame for the squarefree modulus $\mathfrak{m}_1(\vartheta) = \varpi Q$ with character $\chi$ of $\mathcal{O}_E/\mathfrak{m}_1(\vartheta)$, then $\chi$ is primitive. For any ramified critical pair $p = (\nu, z)$, twist $\xi$, and $e \ge 1$, both $\nu\xi$ and $(\nu\xi)^{-1}$ are tame for $\mathfrak{m}_e(\xi)$ (with opposite archimedean weights and inverse residue characters), and both satisfy the $L_*$-factorization of~(ii). In particular, for $1 \le n \le m$ and any $m$-fold twist $\vartheta$, $(\nu\vartheta^n)^{-1}$ is tame for $\mathfrak{m}_e(\vartheta)$.
+\item Let $(\theta_\iota)$ be a family of $m$-fold twists indexed by isomorphisms $\iota : \C \xrightarrow{\sim} \overline{\Q}_\ell$ with small ratios (so $\mathrm{Nm}\,Q(\theta_\iota)$ is coprime to $\ell$ and every inverse $L$-value ratio of a ramified critical pair at $\theta_\iota^{\pm n}$ has height $\le x_1$). If $\{F_a\}_{a \in S}$ is a finite family of ramified ratios and $e \in \Z$, then the family
+\[
+\iota \longmapsto \biggl((\mathrm{Nm}\,Q(\theta_\iota))^{e/2} \prod_{a \in S} F_a(\theta_\iota)\biggr)^{-1}
+\]
+has height at most $|S|\,t\,x_1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Since the places of $M$ and $Q$ are pairwise distinct, the Chinese remainder theorem gives $\mathcal{O}_E / \mathfrak{m}_e(\vartheta) \cong \prod_{w \in M} (\mathcal{O}_{E,w} / \varpi_w^e) \times \prod_{w \in Q} k_w$, whose cardinality is $\bigl(\prod_{w \in M} q_w\bigr)^e \prod_{w \in Q} q_w$.
+
+(ii) At every finite place $v$ outside $M \cup \bar M$ (respectively $(M \cup Q) \cup \overline{M \cup Q}$), the character $\nu$ (respectively $\nu\vartheta$) is unramified, and its base change to $\mathbb{A}_E^\times$ satisfies $\tilde\nu^{-1}(x) = \tilde\nu(\bar x)$, so the Euler factors at $v$ and $\bar v$ are swapped under inversion, leaving the partial $L$-function unchanged. The nonvanishing $L^M(z, \nu^{-1}) \neq 0$ for $1 \le z \le t$ gives $\mathcal{R}(\nu, z; 1^n) = 1$. By definition of $L_*$,
+\begin{align*}
+L_*(M \cup Q, (\nu\vartheta)^\epsilon, z)
+  &= \biggl(\prod_{w \in M} q_w \cdot \prod_{w \in Q} q_w\biggr)^{z^2}
+     \prod_{i=1}^{z} |L^{MQ}(i, (\nu\vartheta)^\epsilon)|^2 \\
+  &= \biggl(\prod_{w \in M} q_w\biggr)^{z^2} \prod_{i=1}^{z} |L^M(i, \nu)|^2
+     \cdot (\mathrm{Nm}\,Q)^{z^2}
+     \cdot \prod_{i=1}^{z} \frac{|L^{MQ}(i, (\nu\vartheta)^{-1})|^2}{|L^M(i, \nu^{-1})|^2} \\
+  &= L_*(M, \nu, z) \cdot (\mathrm{Nm}\,Q)^{z^2} \cdot \mathcal{R}(\nu, z; \vartheta)^2.
+\end{align*}
+
+(iii) Unitality ($C=1, k=0$), constants ($C=|a|^2, k=0$), inversion ($C^{-1}, -k$, with $C > 0$ since $c$ and $f$ are nonvanishing), and multiplicativity ($CC', k+k'$, since $\mathrm{Nm}\,Q > 0$) follow immediately from the defining identity $|c(\vartheta)|^2 = C(\mathrm{Nm}\,Q)^k f(\vartheta)^2$; finite products follow by induction. Substituting~(i) into $|c(\vartheta)|^2 = C|\mathcal{O}_E/\mathfrak{m}_e(\vartheta)|^k$ absorbs $\bigl(\prod_{w \in M} q_w\bigr)^{ek}$ into the constant, giving $c \sim_{\mathrm{Nm}} 1$. Substituting~(ii) into $|c(\vartheta)|^2 = C\,L_*(M \cup Q, (\nu\vartheta^n)^{-1}, z)$ gives $|c(\vartheta)|^2 = \bigl(C\,L_*(M, \nu, z)\bigr)(\mathrm{Nm}\,Q)^{z^2}\mathcal{R}(\nu, z; \vartheta^n)^2$, hence $c \sim_{\mathrm{Nm}} \mathcal{R}(\nu, z; \vartheta^n)$.
+
+(iv) Write $|c(\vartheta)|^2 = C(\mathrm{Nm}\,Q(\vartheta))^k f(\vartheta)^2$. Evaluating at $\vartheta = 1$ (where $\mathrm{Nm}\,Q(1) = 1$ and $f(1) = 1$) gives $C = |c(1)|^2 > 0$. Dividing both sides by $|c(1)|^2$ yields $|c(\vartheta)/c(1)|^2 = (\mathrm{Nm}\,Q(\vartheta))^k f(\vartheta)^2$. Since both $|c(\vartheta)/c(1)|$ and $(\mathrm{Nm}\,Q(\vartheta))^{k/2} f(\vartheta)$ are nonnegative, taking square roots yields the identity with $e = k$.
+
+(v) For $1 \le n \le m$, the pair $p_{\mathrm{quot}}(n) = ((\upsilon^{-\Delta}\chi_M)^n, t)$ has evaluation point $z = t \in [1, t]$ and constant negative weight $-n\Delta$ (so $c = n\Delta$ satisfies $t = 5r \le \Delta = 2r^8 \le n\Delta \le m\Delta \le 4b$) by the scale ledger of~\cite[Section~4]{PaperI}. Its tame part is $\chi_{M,\mathrm{loc}}^n$, where $\chi_{M,\mathrm{loc}}$ has exact order $q_2 = (q_0 d)^{s+6}$ at each chosen place; since $1 \le n \le m < 2^s = m^{22} < q_2$, $\chi_{M,\mathrm{loc}}^n$ is nontrivial precisely at the chosen places of $M$, so $p_{\mathrm{quot}}(n)$ is a ramified critical pair in the unified sense of Paper~IV~\cite[Definition~1.2(b)]{PaperIV}. For $i < j \le m$, setting $n = j - i \in \{1, \dots, m\}$ gives $\chi_j/\chi_i = (\upsilon^{-\Delta}\chi_M)^n$, so $\mathrm{quot}_{i,j}(\vartheta) = \mathcal{R}((\upsilon^{-\Delta}\chi_M)^n, t; \vartheta^n)$ is a ramified ratio, nonnegative, and equal to $1$ at $\vartheta = 1$ by~(ii).
+
+(vi) Let $a \in \mathcal{O}_E / \mathfrak{m}_1(\vartheta)$ be nonzero. By the Chinese remainder theorem for the squarefree modulus $\mathfrak{m}_1(\vartheta) = \varpi Q$, there exists $w \in M \cup Q$ such that the residue $a_w \in k_w$ is nonzero. Since $\nu$ is tame for $\mathfrak{m}_1(\vartheta)$, its local tame character $\psi_w$ is nontrivial on $k_w^\times$, so there exists $x \in k_w^\times$ with $\psi_w(x) \neq 1$. Choose $c \in \mathcal{O}_E / \mathfrak{m}_1(\vartheta)$ with $c_w = (x - 1)/a_w$ and $c_v = 0$ for all $v \in (M \cup Q) \setminus \{w\}$ (using the orthogonal idempotent at $w$). Then $(1 + ca)_w = x \in k_w^\times$ and $(1 + ca)_v = 1$ for $v \neq w$, so $\chi(1 + ca) = \psi_w(x) \notin \{0, 1\}$, proving primitivity of $\chi$. The tameness assertions for $\nu\xi$, $(\nu\xi)^{-1}$, and $(\nu\vartheta^n)^{-1}$ follow because the tame parts of $\nu$ (supported on $M$) and $\xi$ or $\vartheta^n$ (supported on $Q$, disjoint from $M$) multiply without cancellation.
+
+(vii) For each $a \in S$, write $F_a(\vartheta) = \mathcal{R}(\nu_a, z_a; \vartheta^{n_a})$ with $z_a \le t$ and $1 \le n_a \le m$. By the small-ratios hypothesis, each of the $z_a \le t$ inverse $L$-value ratios at $\theta_\iota^{n_a}$ has height at most $x_1$, so $F_a(\theta_\iota)^{-1}$ has height at most $z_a x_1 \le t x_1$. Multiplying over $a \in S$ gives height at most $|S|\,t\,x_1$. Since $\mathrm{Nm}\,Q(\theta_\iota)$ is a positive integer coprime to $\ell$, its rational power $(\mathrm{Nm}\,Q(\theta_\iota))^{-e/2}$ has $\ell$-adic norm $1$ under every $\iota \mid \ell$ and therefore does not increase the height.
+\end{proof}
+
+\subsection{(D3): The triangle of theta lifts}\label{subsec:D3}
+
+We now construct the triangle of Hermitian spaces and theta lifts and verify~(D3). Fix the boolean flag $z \in \{\mathrm{false}, \mathrm{true}\}$: $z = \mathrm{false}$ selects the twisted chain $Y_0, \dots, Y_m$ of block size $t$, while $z = \mathrm{true}$ selects the auxiliary untwisted chain of block size $t - 1$ starting from $Y_0$ plus a line (used in the auxiliary-form construction). At node $(i, n)$ of the triangle ($i, n \in \N$), let $H_{i,n}$ be the Hermitian space attached to the interval $[i+1, i+n]$ (carrying the base stem of index set $r_0$---or $r_0 \sqcup \{*\}$ when $z = \mathrm{true}$---negated $i$ times, together with $n$ positive blocks of size $t_z = t - \mathbf{1}_{z=\mathrm{true}}$). Denote by $F_{i,n}$ the space of automorphic forms on $H_{i,n}$ of the corresponding discrete-series parameter $\lambda_{i,n}$, and by $\pi_{i,n}$ the right-translation representation of $U(H_{i,n})(\mathbb{A}_f)$ on $F_{i,n}$.
+
+Passing from a Hermitian space $S$ to its negative $S^-$ identifies $U(S) \cong U(S^-)$ and induces a linear isometry $\mathrm{neg}_S : \mathcal{A}(S; l) \xrightarrow{\sim} \mathcal{A}(S^-; l)$ commuting with right translation by $U(S)(\mathbb{A}_f)$, because the automorphic quotient integral pulls back identically. Iterating $\mathrm{neg}$ $i$ times yields a linear isometry $\nu_i : F_{0,0} \xrightarrow{\sim} F_{i,0}$ commuting with right translation. Set $b_0 := b \in \Z_{\ge 1}$ (the scale parameter of the admissible data \cite{PaperI}). Let $J_{\mathrm{base}} \le K_0$ be the base level at $(0,0)$ ($J_M$ when $z = \mathrm{false}$, or the principal level of $\varpi^{b_0}$ when $z = \mathrm{true}$), let $V = F_{0,0}^{J_{\mathrm{base}}}$ be the subspace of base-level forms, and let $j_i : V \hookrightarrow F_{i,0}$ be the isometric embedding obtained by restricting $\nu_i$ to $V$. Let $\mathfrak{m}_z(\vartheta)$ be the triangle modulus ($\varpi Q$ when $z = \mathrm{false}$, or $\varpi^{b_0}$ when $z = \mathrm{true}$), with residue ring $R_{z,\vartheta} = \mathcal{O}_E / \mathfrak{m}_z(\vartheta)$, and let
+\[
+N_{z,n}(\vartheta) = |GL_{I_{z,n}}(R_{z,\vartheta})|
+\]
+be the order of the general linear group of the index set $I_{z,n}$ of column $n$ over $R_{z,\vartheta}$. Note that the principal level of $\mathfrak{m}_z(\vartheta)$ at $(0,0)$ is contained in $J_{\mathrm{base}}$, so every $j_i y$ ($y \in V$) is fixed by that principal level.
+
+For each $i, n$ with $i + n < m$, the horizontal arrow
+\[
+a_{\vartheta,i,n} : F_{i,n} \longrightarrow F_{i,n+1}
+\]
+is the theta lift adding the $(n+i+1)$-th block, formed with the joint harmonic polynomial at $\infty$, the point datum $\delta_{\mathrm{pt}}$ modulo $\mathfrak{m}_z(\vartheta)$, and the lift character $\alpha_{\vartheta,n+i}$ (twisted by $\vartheta^{n+i+1}$ when $z = \mathrm{false}$, and untwisted when $z = \mathrm{true}$). For the downward arrows, let $\alpha^{\mathrm{left}}_{\vartheta,i}(M) = \alpha_{\vartheta,i}(M)^{-1} \upsilon^{|M|}$ be the opposite character of the first lift of row $i$. By parameter correspondence, for every $i + n < m$ there exist archimedean edge polynomials $\Phi_{i,n}$ for the \emph{left pair} $(H_{i+1,n}, H_{i,n+1})$ and $\Phi'_{i,n}$ for the \emph{reversed pair} $(H_{i,n+1}, H_{i+1,n})$ with character $\alpha^{\mathrm{left}}_{\vartheta,i}$. For any finite datum $\Psi : M_{I_{z,n+1} \times I_{z,n}}(R_{z,\vartheta}) \to \C$ (respectively $\Psi' : M_{I_{z,n} \times I_{z,n+1}}(R_{z,\vartheta}) \to \C$), write
+\[
+D_{\vartheta,i,n}(\Phi_{i,n}, \Psi) : F_{i,n+1} \to F_{i+1,n},
+\qquad
+A_{\vartheta,i,n}(\Phi'_{i,n}, \Psi') : F_{i+1,n} \to F_{i,n+1}
+\]
+for the transposed lifts along the left pair and reversed pair, respectively. Both are linear in their finite datum and expand as sums over point-indicator data. For $\Psi : M_{I_{z,n+1} \times I_{z,n}}(R_{z,\vartheta}) \to \C$, write $\widehat{\Psi} = \widehat{\bar\Psi}_{\psi_0}$ for the matrix Fourier transform of $\bar\Psi$ with respect to the primitive additive character $\psi_0$ of $R_{z,\vartheta}$.
+
+\begin{lemma}[First lift of row $i$ and adjointness at $n = 0$]\label{lem:first-lift}
+Fix $z \in \{\mathrm{false}, \mathrm{true}\}$ and $i < m$, and write $a^{(1)}_{\vartheta,i} = a_{\vartheta,i,0} \circ \nu_i : F_{0,0} \to F_{i,1}$.
+\begin{enumerate}[label=(\roman*)]
+\item For every $u \in K_0(I_{z,0})$ there exist $g \in U(H_{i,1})(\mathbb{A}_f)$ and $c \in \C$ with $|c| = 1$ such that $\pi_{i,1}(g)(a_{\vartheta,i,0} f) = c\,a_{\vartheta,i,0}(\pi_{i,0}(u)f)$ for all $f \in F_{i,0}$.
+\item The finite datum $\delta_{\mathrm{pt}} \otimes \mathrm{vac}$ of $a_{\vartheta,i,0}$ is sharp for the principal level of $\mathfrak{m}_z(\vartheta)$ with mass $\bigl(|M_{I_{z,1} \times I_{z,0}}(R_{z,\vartheta})|\,N_{z,0}(\vartheta)\bigr)^{-1}$, and $2|I_{z,0}| < |I_{z,1}|$.
+\item There exists a constant $C_i \in \C$ (independent of $\vartheta$) such that for every $m$-fold twist $\vartheta$ and every $y \in V$:
+\begin{enumerate}[label=(\alph*)]
+\item if $v \in F_{0,0}$ satisfies $\langle v, x \rangle = \langle a^{(1)}_{\vartheta,i} y, a^{(1)}_{\vartheta,i} x \rangle$ for all $x \in F_{0,0}$, then $v \in V$ and ($v = 0 \implies y = 0$);
+\item for every $x \in F_{0,0}$, the Rallis coset series $\sum_{\gamma} C_i\,\mathrm{mc}(\gamma)\langle x, \pi_{0,0}(\gamma)y \rangle / |M_{I_{z,1} \times I_{z,0}}(R_{z,\vartheta})|$ converges unconditionally to $N_{z,0}(\vartheta)\,\langle a^{(1)}_{\vartheta,i} x, a^{(1)}_{\vartheta,i} y \rangle$.
+\end{enumerate}
+\item For every $m$-fold twist $\vartheta$, there exists a finite datum $\Psi_{0,i,\vartheta}$ modulo $\mathfrak{m}_z(\vartheta)$ such that
+\[
+\langle x, a_{\vartheta,i,0}(y) \rangle = \langle D_{\vartheta,i,0}(\Phi_{i,0}, \Psi_{0,i,\vartheta})(x), \mathrm{neg}(y) \rangle
+\qquad \text{for all } y \in F_{i,0},\; x \in F_{i,1}.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Lift $\operatorname{diag}(u \bmod \mathfrak{m}_z(\vartheta),\, 1_{t_z})$ to $g \in K_0(I_{z,1})$. Then $(u, g)$ fixes the inclusion matrix $\iota$ supporting $\delta_{\mathrm{pt}}$, hence scales the datum in the Weil representation by the unitary value $c$ of the pair character at $((1,u),(1,g))$, giving $\pi_{i,1}(g)(a_{\vartheta,i,0} f) = c\,a_{\vartheta,i,0}(\pi_{i,0}(u)f)$.
+
+(ii) On the support $\{\iota\}$ of $\delta_{\mathrm{pt}}$, $\iota^T \iota = 1$ and $\|\delta_{\mathrm{pt}}\|_2^2 = 1$; the character is unramified off $\mathfrak{m}_z(\vartheta)$, so the sharpness criterion holds with index $N_{z,0}(\vartheta)$ and the stated mass. Since $|I_{z,0}| = r + \mathbf{1}_{z=\mathrm{true}}$ and $|I_{z,1}| = |I_{z,0}| + t_z$ with $r + 6 \le t$, we have $2|I_{z,0}| < |I_{z,1}|$.
+
+(iii) For~(a), take $u \in J_{\mathrm{base}} \le K_0(I_{z,0})$ and let $g, c$ be given by~(i). Since $\pi_{0,0}(u)y = y$, $|c| = 1$, and $\nu_i$ commutes with $\pi$, for every $x \in F_{0,0}$ we have
+\begin{align*}
+\langle \pi_{0,0}(u)v, \pi_{0,0}(u)x \rangle
+  &= \langle v, x \rangle = \langle a^{(1)}_{\vartheta,i} y, a^{(1)}_{\vartheta,i} x \rangle
+   = \langle \pi_{i,1}(g)a^{(1)}_{\vartheta,i} y, \pi_{i,1}(g)a^{(1)}_{\vartheta,i} x \rangle \\
+  &= \langle c\,a^{(1)}_{\vartheta,i}(\pi_{0,0}(u)y), c\,a^{(1)}_{\vartheta,i}(\pi_{0,0}(u)x) \rangle \\
+  &= |c|^2\,\langle a^{(1)}_{\vartheta,i} y, a^{(1)}_{\vartheta,i}(\pi_{0,0}(u)x) \rangle
+   = \langle v, \pi_{0,0}(u)x \rangle.
+\end{align*}
+Since $\pi_{0,0}(u)$ is surjective, $\pi_{0,0}(u)v = v$ for all $u \in J_{\mathrm{base}}$, so $v \in V$. If $v = 0$, then $\|a^{(1)}_{\vartheta,i} y\|^2 = \langle 0, y \rangle = 0$, so $a^{(1)}_{\vartheta,i} y = 0$. By~(ii) and Rallis' inner product formula~\cite{Rallis,KR} applied to $a_{\vartheta,i,0}$ (since $\nu_i y$ is fixed by the principal level of $\mathfrak{m}_z(\vartheta)$), $a_{\vartheta,i,0}(\nu_i y) = 0$ implies $\nu_i y = 0$, hence $y = 0$. For~(b), Rallis' formula gives a constant $C_i$ (independent of $\vartheta$) such that $\sum_\gamma C_i\,\mathrm{mass}\cdot \mathrm{mc}(\gamma)\langle \nu_i x, \pi_{i,0}(\gamma)\nu_i y \rangle = \langle a^{(1)}_{\vartheta,i} x, a^{(1)}_{\vartheta,i} y \rangle$; multiplying by $N_{z,0}(\vartheta)$ cancels the factor $N_{z,0}(\vartheta)^{-1}$ in the mass and using $\nu_i \circ \pi_{0,0}(\gamma) = \pi_{i,0}(\gamma) \circ \nu_i$ (isometry) gives~(b).
+
+(iv) Conjugating the theta kernel of $a_{\vartheta,i,0}$ on $H_{i,0} \times H_{i,1}$ produces a scalar $c_0$ times the theta kernel on $H_{i,0}^- \times H_{i,1}$ with opposite character $\alpha^{\mathrm{left}}_{\vartheta,i}$, finite datum $\Psi_0(x) = \overline{\delta_{\mathrm{pt}}(\varepsilon^{-1} x)}$ (where $\varepsilon$ is the norm-$-1$ scalar modulo $\mathfrak{m}_z(\vartheta)$), and conjugated archimedean polynomial $\bar\Phi$. Trading $\bar\Phi$ for the edge polynomial $\Phi_{i,0}$ of the left pair multiplies the Petersson pairing by a scalar $\kappa_0$: writing $L$ for the lift of $\overline{\mathrm{neg}(y)}$ from $H_{i,0}^-$ with $(\Psi_0, \bar\Phi)$, we have $\overline{(a_{\vartheta,i,0} y)(g)} = c_0 L(g)$, so
+\[
+\langle x, a_{\vartheta,i,0} y \rangle
+  = \overline{c_0}\,\langle x, \bar L \rangle_{\mathrm{Pet}}
+  = \overline{c_0}\kappa_0\,\langle D_{\vartheta,i,0}(\Phi_{i,0}, \Psi_0)(x), \mathrm{neg}(y) \rangle
+  = \langle D_{\vartheta,i,0}(\Phi_{i,0}, c_0\overline{\kappa_0}\Psi_0)(x), \mathrm{neg}(y) \rangle.
+\]
+Setting $\Psi_{0,i,\vartheta} = c_0\overline{\kappa_0}\Psi_0$ proves~(iv).
+\end{proof}
+
+We next recall the one-square exchange law deduced in Section~\ref{sec:exchange} (Theorem~\ref{thm:ex-one-square}) from Theorem~\ref{thm:exchange}, and apply it to both the direct and reversed squares of our triangle.
+
+\begin{theorem}[Exchange for one square]\label{thm:one-square}
+Let $W = U_1 \oplus U_2$ and $A, A'$ be Hermitian spaces over $E$ with $\operatorname{rk} W = \operatorname{rk} A + \operatorname{rk} A'$, $\operatorname{rk} A = \operatorname{rk} A' + 2e$ ($e \in \N$), $q_-(W) = q_-(A) + q_-(A')$, and $2q_-(W) + 2 \le \operatorname{rk} W \le 2\mu_w + 2q_-(W)$ for all $w \in \Sigma_\infty(E)$. Given compatible edge families on the four sides of the square $(U_1, A, U_2, A')$ and characters whose product on each side is the rank twist of a modulus $\mathfrak{m} \neq (1)$ coprime to $\bar{\mathfrak{m}}$ and a character $\nu$ whose inverse $\nu^{-1}$ is tame of weight $\mu$ for $(\mathfrak{m}, \chi)$, there exist $C \in \R$ and $\kappa \in \C$ (independent of the tame twist) such that for every twist there is $c \in \C^\times$ with $|c|^2 = C\,L_*(e, \nu^{-1})$, and for every $y$ in the source form space and every linear functional $\ell$ on the target form space, the functions
+\begin{align*}
+\xi &\longmapsto \ell\bigl(\text{transposed lift then lift along } A \text{ at } \xi\bigr), \\
+\eta &\longmapsto \ell\bigl(\text{lift then transposed lift along } A' \text{ at } \eta\bigr)
+\end{align*}
+satisfy the square law (Definition~\ref{def:square-law}(a)) for $(\chi, \sigma, \kappa/c)$.
+\end{theorem}
+\begin{proof}
+This is Theorem~\ref{thm:ex-one-square} of Section~\ref{sec:exchange}: equivariance under $GL$ on the left and right follows from the transformation law of the two edge composites under the tame character $\chi$, and the matched-sum identity is the exchange theorem (Theorem~\ref{thm:exchange}) for $W = U_1 \oplus U_2$ applied to the factorized theta kernels on $U_1 \oplus U_2$.
+\end{proof}
+
+\begin{lemma}[Sign, rank, weight, and character checks for triangle squares]\label{lem:triangle-checks}
+Let $z \in \{\mathrm{false}, \mathrm{true}\}$ and $i, n \in \N$ with $i + n + 1 < m$.
+\begin{enumerate}[label=(\roman*)]
+\item $q_-(H_{i,n+1}) + q_-(H_{i+1,n+1}) = q_-(H_{i,n+2}) + q_-(H_{i+1,n}) < |I_{z,n+1}|$.
+\item $|I_{z,n}| + |I_{z,n+2}| = 2|I_{z,n+1}|$, and $|I_{z,n+2}| = |I_{z,n}| + 2 t_z$.
+\item For every $\tau \in \Sigma_\infty(E)$, $|I_{z,n+1}| \le (n+1)\Delta$.
+\item For any finite index sets $p, q, r'$ with $|p| + |q| = |r'|$ even, the product of the lift character $\alpha_{\vartheta,n+i+1}(p)$ and the left-pair character $\alpha^{\mathrm{left}}_{\vartheta,i}(q)$ equals the rank twist $\gamma_{r'}\bigl((\upsilon^{-\Delta}\chi_M)^{n+1} \vartheta_z^{n+1}\bigr)$, where $\vartheta_z = \vartheta$ if $z = \mathrm{false}$ and $\vartheta_z = 1$ if $z = \mathrm{true}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) The added blocks of $H_{i,k}$ all have sign $+1$, so only the base stem of size $r + \mathbf{1}_{z=\mathrm{true}}$ contributes negative signs. Since the stem of row $i+1$ is the negative of the stem of row $i$, the count of negative signs in row $i$ plus that in row $i+1$ is independent of the column index, yielding the equality. Moreover, each count is at most $r + \mathbf{1}_{z=\mathrm{true}}$, and since $r + 6 \le t$ we have $r + \mathbf{1}_{z=\mathrm{true}} < t_z$, whence
+\[
+q_-(H_{i,n+1}) + q_-(H_{i+1,n+1})
+  \le 2(r + \mathbf{1}_{z=\mathrm{true}})
+  < (r + \mathbf{1}_{z=\mathrm{true}}) + t_z
+  \le |I_{z,n+1}|.
+\]
+(ii) Since $|I_{z,k}| = (r + \mathbf{1}_{z=\mathrm{true}}) + k t_z$, the ranks form an arithmetic progression of step $t_z$.
+(iii) Since $|I_{z,n+1}| = (r + \mathbf{1}_{z=\mathrm{true}}) + (n+1)t_z$ and $r + t + 1 \le \Delta/2$ in the admissible data~\cite{PaperI}, we have $|I_{z,n+1}| \le (n+1)\Delta$.
+(iv) Comparing exponents of $\chi_0$, $\upsilon$, $\chi_M$, and $\vartheta_z$ directly in $\alpha_{\vartheta,n+i+1}(p)\,\alpha_{\vartheta,i}(q)^{-1}\upsilon^{|q|}$ cancels $\chi_0$, leaves $(\upsilon^{-\Delta}\chi_M)^{n+1}\vartheta_z^{n+1}$, and combines the splitting-character powers into $\upsilon^{(|p|+|q|)/2} = \upsilon^{|r'|/2}$.
+\end{proof}
+
+\begin{proposition}[First and reversed square commutations]\label{prop:two-commutations}
+Fix $z \in \{\mathrm{false}, \mathrm{true}\}$ and $i, n \in \N$ with $i + n + 1 < m$.
+\begin{enumerate}[label=(\roman*)]
+\item (\emph{Direct square commutation}.) There exists $\beta : \vartheta \mapsto \beta(\vartheta) \in \C$ such that for every $m$-fold twist $\vartheta$, every finite datum $\Psi$ at $(i,n)$, and all $y \in F_{i,n+1}$, $x \in F_{i+1,n+1}$,
+\begin{multline*}
+N_{z,n}(\vartheta)\,\bigl\langle x,\, a_{\vartheta,i+1,n}\bigl(D_{\vartheta,i,n}(\Phi_{i,n}, \Psi)y\bigr) \bigr\rangle \\
+  = \overline{\beta(\vartheta)}^{-1}\,N_{z,n+2}(\vartheta)\,
+    \bigl\langle x,\, D_{\vartheta,i,n+1}(\Phi_{i,n+1}, \mathcal{N}_{t_z}(\Psi))\bigl(a_{\vartheta,i,n+1} y\bigr) \bigr\rangle,
+\end{multline*}
+and when $z = \mathrm{false}$ we have $\beta \sim_{\mathrm{Nm}} \mathrm{quot}_{i+1, i+n+2}$.
+\item (\emph{Reversed square commutation for $z = \mathrm{false}$}.) When $z = \mathrm{false}$, there exists $\gamma : \vartheta \mapsto \gamma(\vartheta) \in \C$ with $\gamma \sim_{\mathrm{Nm}} 1$ such that for every $m$-fold twist $\vartheta$, every finite datum $\Psi$ at $(i,n)$, and all $y \in F_{i+1,n}$, $x \in F_{i,n+2}$,
+\begin{multline*}
+\bigl\langle x,\, a_{\vartheta,i,n+1}\bigl(A_{\vartheta,i,n}(\Phi'_{i,n}, \widehat{\Psi})y\bigr) \bigr\rangle \\
+  = \gamma(\vartheta)\,\bigl\langle x,\, A_{\vartheta,i,n+1}(\Phi'_{i,n+1}, \widehat{\mathcal{N}_t(\Psi)})\bigl(a_{\vartheta,i+1,n} y\bigr) \bigr\rangle.
+\end{multline*}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) Put $\nu = (\upsilon^{-\Delta}\chi_M)^{n+1}$, the character of $p_{\mathrm{quot}}(n+1)$. By Lemma~\ref{lem:moduli-calculus}(v)--(vi), $(\nu\vartheta_z^{n+1})^{-1}$ is tame for $\mathfrak{m}_z(\vartheta)$ with weight $(n+1)\Delta$. By Lemma~\ref{lem:triangle-checks}, the square with $W = H_{i,n+1} \oplus H_{i+1,n+1}$, $A = H_{i,n+2}$, $A' = H_{i+1,n}$, and $e = t_z$ satisfies all hypotheses of Theorem~\ref{thm:one-square}, yielding $C \in \R$, $\kappa \in \C$, and for each $\vartheta$ a nonzero $c(\vartheta)$ with $|c(\vartheta)|^2 = C\,L_*(\mathfrak{m}_z(\vartheta), (\nu\vartheta_z^{n+1})^{-1}, t_z)$ such that for every $y \in F_{i,n+1}$ and $\ell = \langle x, \cdot \rangle$, the point-datum composites satisfy the square law with constant $\kappa / c(\vartheta)$. Setting $\beta(\vartheta) = \overline{c(\vartheta)/\kappa}$ if $\kappa \neq 0$ and $\beta(\vartheta) = 0$ if $\kappa = 0$ (so $\overline{\beta(\vartheta)}^{-1} = \kappa/c(\vartheta)$ under the convention of Definition~\ref{def:triangle}(a)), expanding $D_{\vartheta,i,n}$ and $D_{\vartheta,i,n+1}$ into sums over point-indicator data, and applying Lemma~\ref{lem:square-law}(iii) yields the inner-product identity. When $z = \mathrm{false}$, $t_z = t$, and either $\kappa = 0$ (so $\beta \equiv 0 \sim_{\mathrm{Nm}} \mathrm{quot}_{i+1, i+n+2}$ with $C = 0$) or $|\beta(\vartheta)|^2 = (C/|\kappa|^2)\,L_*(\mathfrak{m}_1(\vartheta), (\nu\vartheta^{n+1})^{-1}, t)$, so Lemma~\ref{lem:moduli-calculus}(iii) and~(v) give $\beta \sim_{\mathrm{Nm}} \mathcal{R}(\nu, t; \vartheta^{n+1}) = \mathrm{quot}_{i+1, i+n+2}$.
+
+(ii) When $z = \mathrm{false}$, apply Theorem~\ref{thm:one-square} to the reversed square with $W = H_{i+1,n} \oplus H_{i,n+2}$, $A = H_{i,n+1}$, $A' = H_{i+1,n+1}$, and $e = 0$ (the two middle spaces have equal rank $|I_{\mathrm{false}, n+1}|$, verified by Lemma~\ref{lem:triangle-checks}). Since $L_*(0) = 1$, there exist $C \in \R$, $\kappa \in \C$, and $c(\vartheta) \neq 0$ with $|c(\vartheta)|^2 = C$ (independent of $\vartheta$) such that the point-datum composites of $a$ and $A$ satisfy the square law with constant $\kappa / c(\vartheta)$ for the character $\chi_\vartheta$ of $(\nu\vartheta^{n+1})^{-1}$ modulo the squarefree modulus $\mathfrak{m}_1(\vartheta) = \varpi Q$. By Lemma~\ref{lem:moduli-calculus}(vi), $\chi_\vartheta$ is primitive. Applying Proposition~\ref{prop:square-law-fourier}(iii) (with $N = I_{\mathrm{false},n}$ and $T = \{1, \dots, t\}$) yields $\gamma_0(\vartheta) \in \C$ with $|\gamma_0(\vartheta)|^2 |R_{\mathrm{false},\vartheta}|^{t(t + 2|I_{\mathrm{false},n}|)} = 1$ such that expanding $A_{\vartheta,i,n}$ and $A_{\vartheta,i,n+1}$ into point-indicator sums gives the stated identity with $\gamma(\vartheta) = \gamma_0(\vartheta)\,\kappa / c(\vartheta)$. By Lemma~\ref{lem:moduli-calculus}(iii), both $\gamma_0 \sim_{\mathrm{Nm}} 1$ (since $|\gamma_0(\vartheta)|^2 = |R_{\mathrm{false},\vartheta}|^{-t(t+2|I_{\mathrm{false},n}|)}$) and $\kappa/c \sim_{\mathrm{Nm}} 1$ (since $|\kappa/c(\vartheta)|^2 = |\kappa|^2/C$ is constant), whence $\gamma \sim_{\mathrm{Nm}} 1$.
+\end{proof}
+
+\begin{proposition}[Adjoint commutation for $z = \mathrm{false}$]\label{prop:adjoint-comm}
+Set $z = \mathrm{false}$ and let $i, n \in \N$ with $i + n + 1 < m$.
+\begin{enumerate}[label=(\roman*)]
+\item Let $u_{\vartheta,n} \in U(H_{i,n})(\mathbb{A}_f)$ be the central reversal scalar of $\mathfrak{m}_1(\vartheta)$. Then there exist $c_0, c_1 : \vartheta \mapsto \C$ with $c_0 \sim_{\mathrm{Nm}} 1$ and $c_1 \sim_{\mathrm{Nm}} 1$ such that for every $m$-fold twist $\vartheta$, every finite datum $\Psi$ at $(i,n)$, and all $x \in F_{i,n+1}$, $y \in F_{i+1,n}$,
+\begin{align*}
+\langle D_{\vartheta,i,n}(\Phi_{i,n}, \Psi)x,\, y \rangle
+  &= c_0(\vartheta)\,\bigl\langle x,\, A_{\vartheta,i,n}(\Phi'_{i,n}, \widehat{\Psi})\bigl(\pi_{i+1,n}(u_{\vartheta,n}^{-1})y\bigr) \bigr\rangle, \\
+\bigl\langle x,\, A_{\vartheta,i,n}(\Phi'_{i,n}, \widehat{\Psi})\bigl(\pi_{i+1,n}(u_{\vartheta,n}^{-1})y\bigr) \bigr\rangle
+  &= c_1(\vartheta)\,\langle D_{\vartheta,i,n}(\Phi_{i,n}, \Psi)x,\, y \rangle.
+\end{align*}
+\item For every $m$-fold twist $\vartheta$, there exists $\eta(\vartheta) \in \C$ with $|\eta(\vartheta)| = 1$ such that $a_{\vartheta,i+1,n}(\pi_{i+1,n}(u_{\vartheta,n}^{-1})y) = \eta(\vartheta)\,\pi_{i+1,n+1}(u_{\vartheta,n+1}^{-1})(a_{\vartheta,i+1,n} y)$ for all $y \in F_{i+1,n}$.
+\item Every $x \in F_{i,n+2}$ admits an adjoint vector $x' \in F_{i,n+1}$ satisfying $\langle a_{\vartheta,i,n+1} y, x \rangle = \langle y, x' \rangle$ for all $y \in F_{i,n+1}$.
+\item There exists $\kappa : \vartheta \mapsto \kappa(\vartheta) \in \C$ with $\kappa \sim_{\mathrm{Nm}} 1$ such that whenever $x \in F_{i,n+2}$ and $x' \in F_{i,n+1}$ satisfy $\langle a_{\vartheta,i,n+1} y, x \rangle = \langle y, x' \rangle$ for all $y \in F_{i,n+1}$, one has for every finite datum $\Psi$ at $(i,n)$ and every $y \in F_{i+1,n}$,
+\[
+\langle D_{\vartheta,i,n}(\Phi_{i,n}, \Psi)x',\, y \rangle
+  = \kappa(\vartheta)\,\bigl\langle D_{\vartheta,i,n+1}(\Phi_{i,n+1}, \mathcal{N}_t(\Psi))x,\, a_{\vartheta,i+1,n} y \bigr\rangle.
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) Reversing the theta kernel of the left pair $(H_{i+1,n}, H_{i,n+1})$ conjugates it to $\tau(\vartheta)$ times the theta kernel of the reversed pair with finite datum $\widehat{\Psi}$, signed-transposed conjugated polynomial $\widetilde{\Phi}_{i,n}$, and right translation by $u_{\vartheta,n}$, where $\tau(\vartheta) \neq 0$ and $|\tau(\vartheta)|^2\,|R_{\mathrm{false},\vartheta}|^{k_0} = 1$ for a fixed $k_0 \in \N$ (so $\tau \sim_{\mathrm{Nm}} 1$ by Lemma~\ref{lem:moduli-calculus}(iii)). Putting $y' = \pi_{i+1,n}(u_{\vartheta,n}^{-1})y$ and trading $\widetilde{\Phi}_{i,n}$ for $\Phi'_{i,n}$ (introducing a constant $\kappa_0$ independent of $\vartheta$), unitarity of $\pi_{i+1,n}(u_{\vartheta,n}^{-1})$ gives the first identity with $c_0(\vartheta) = \tau(\vartheta)\overline{\kappa_0} \sim_{\mathrm{Nm}} 1$. For the second identity, because the signed transpose composed with coefficient conjugation is an involution on archimedean polynomials, we may write $\Phi'_{i,n} = \widetilde{Q}$ for a polynomial $Q$; reversing the kernel in the opposite direction and trading $Q$ for $\Phi_{i,n}$ (with constant $\kappa_1$ independent of $\vartheta$) yields the second identity with $c_1(\vartheta) = \tau(\vartheta)^{-1}\kappa_1 \sim_{\mathrm{Nm}} 1$.
+
+(ii) The central pair $((1, u_{\vartheta,n}), (1, u_{\vartheta,n+1}))$ acts on the Weil datum of $a_{\vartheta,i+1,n}$ by a unitary value $\eta(\vartheta)$ ($|\eta(\vartheta)| = 1$) of the pair character, so $\pi_{i+1,n+1}(u_{\vartheta,n+1}) \circ a_{\vartheta,i+1,n} = \eta(\vartheta)\,a_{\vartheta,i+1,n} \circ \pi_{i+1,n}(u_{\vartheta,n})$; inverting both translations gives~(ii).
+
+(iii) Since $a_{\vartheta,i,n+1}$ is a theta lift along an edge family whose kernel has moderate (polynomial) growth on the finite-volume product quotient $[U(H_{i,n+1})] \times [U(H_{i,n+2})]$ while $x \in F_{i,n+2}$ and $y \in F_{i,n+1}$ are rapidly decreasing discrete-series forms, Fubini's theorem applies and yields the adjoint vector $x' \in F_{i,n+1}$.
+
+(iv) Combine~(i) at $(i,n)$ (with $c_0 \sim_{\mathrm{Nm}} 1$) and at $(i, n+1)$ (with $c_1 \sim_{\mathrm{Nm}} 1$), Proposition~\ref{prop:two-commutations}(ii) (with $\gamma \sim_{\mathrm{Nm}} 1$), and~(ii) (with $\eta \sim_{\mathrm{Nm}} 1$ since $|\eta(\vartheta)| = 1$). Putting $y' = \pi_{i+1,n}(u_{\vartheta,n}^{-1})y$, we compute
+\begin{align*}
+\langle D_{\vartheta,i,n}(\Phi_{i,n}, \Psi)x',\, y \rangle
+  &= c_0(\vartheta)\,\langle x',\, A_{\vartheta,i,n}(\Phi'_{i,n}, \widehat{\Psi})y' \rangle \\
+  &= c_0(\vartheta)\,\langle x,\, a_{\vartheta,i,n+1}(A_{\vartheta,i,n}(\Phi'_{i,n}, \widehat{\Psi})y') \rangle \\
+  &= c_0(\vartheta)\gamma(\vartheta)\,\langle x,\, A_{\vartheta,i,n+1}(\Phi'_{i,n+1}, \widehat{\mathcal{N}_t(\Psi)})(a_{\vartheta,i+1,n} y') \rangle \\
+  &= c_0(\vartheta)\gamma(\vartheta)\eta(\vartheta)\,\bigl\langle x,\, A_{\vartheta,i,n+1}(\Phi'_{i,n+1}, \widehat{\mathcal{N}_t(\Psi)})\bigl(\pi_{i+1,n+1}(u_{\vartheta,n+1}^{-1})(a_{\vartheta,i+1,n} y)\bigr) \bigr\rangle \\
+  &= c_0(\vartheta)\gamma(\vartheta)\eta(\vartheta)c_1(\vartheta)\,
+     \langle D_{\vartheta,i,n+1}(\Phi_{i,n+1}, \mathcal{N}_t(\Psi))x,\, a_{\vartheta,i+1,n} y \rangle.
+\end{align*}
+Setting $\kappa = c_0 \gamma \eta c_1$, Lemma~\ref{lem:moduli-calculus}(iii) gives $\kappa \sim_{\mathrm{Nm}} 1$.
+\end{proof}
+
+\begin{theorem}[The triangle of theta lifts, (D3)]\label{thm:D3}
+Fix $z \in \{\mathrm{false}, \mathrm{true}\}$. Define finite data $\Psi_{\vartheta,i,n}$ recursively by $\Psi_{\vartheta,i,0} = \Psi_{0,i,\vartheta}$ (from Lemma~\ref{lem:first-lift}(iv)) and $\Psi_{\vartheta,i,n+1} = \mathcal{N}_{t_z}(\Psi_{\vartheta,i,n})$, and set $d_{\vartheta,i,n} = D_{\vartheta,i,n}(\Phi_{i,n}, \Psi_{\vartheta,i,n}) : F_{i,n+1} \to F_{i+1,n}$. Then:
+\begin{enumerate}[label=(\roman*)]
+\item $(F, N_z, a, d, j)$ is a triangle of size $m$ (Definition~\ref{def:triangle}(c));
+\item when $z = \mathrm{false}$, the triangle has square moduli $(\sim_{\mathrm{Nm}}, \mathrm{quot})$ (Definition~\ref{def:triangle}(d)), where $L_{r,k}(\vartheta) = \mathrm{quot}_{r,k}(\vartheta)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) We verify the four axioms of Definition~\ref{def:triangle}(c):
+\begin{itemize}
+\item \emph{Commuting squares}: For $i + n + 1 < m$, Proposition~\ref{prop:two-commutations}(i) with $\Psi = \Psi_{\vartheta,i,n}$ (so $\mathcal{N}_{t_z}(\Psi) = \Psi_{\vartheta,i,n+1}$) gives $\beta$ such that for all $x \in F_{i+1,n+1}$ and $y \in F_{i,n+1}$,
+\[
+\bigl\langle x,\, N_{z,n}(\vartheta)\,a_{\vartheta,i+1,n}(d_{\vartheta,i,n} y) \bigr\rangle
+  = \bigl\langle x,\, \bigl(N_{z,n+2}(\vartheta)/\overline{\beta(\vartheta)}\bigr)\,d_{\vartheta,i,n+1}(a_{\vartheta,i,n+1} y) \bigr\rangle.
+\]
+Non-degeneracy of the inner product yields $N_{z,n}(\vartheta)\,a_{\vartheta,i+1,n}(d_{\vartheta,i,n} y) = \bigl(N_{z,n+2}(\vartheta)/\overline{\beta(\vartheta)}\bigr)\,d_{\vartheta,i,n+1}(a_{\vartheta,i,n+1} y)$.
+\item \emph{First adjointness}: For $i < m$, $y \in V$, and $z' \in F_{i,1}$, Lemma~\ref{lem:first-lift}(iv) with $j_i y = \nu_i y$ and $\mathrm{neg}(\nu_i y) = \nu_{i+1} y = j_{i+1} y$ gives $\langle z', a_{\vartheta,i,0}(j_i y) \rangle = \langle d_{\vartheta,i,0} z', j_{i+1} y \rangle$.
+\item \emph{Return to the base and injectivity}: For $i < m$ and $y \in V$, since $\nu_{i+1} : F_{0,0} \xrightarrow{\sim} F_{i+1,0}$ is a surjective isometry, there exists $v \in F_{0,0}$ with $\nu_{i+1} v = d_{\vartheta,i,0}(a_{\vartheta,i,0}(j_i y))$. For every $x \in F_{0,0}$,
+\[
+\langle v, x \rangle
+  = \langle \nu_{i+1} v, \nu_{i+1} x \rangle
+  = \langle d_{\vartheta,i,0}(a_{\vartheta,i,0}(j_i y)), \mathrm{neg}(\nu_i x) \rangle
+  = \langle a^{(1)}_{\vartheta,i} y, a^{(1)}_{\vartheta,i} x \rangle
+\]
+by Lemma~\ref{lem:first-lift}(iv). By Lemma~\ref{lem:first-lift}(iii)(a), $v \in V$ (so $d_{\vartheta,i,0}(a_{\vartheta,i,0}(j_i y)) = j_{i+1} v \in j_{i+1}(V)$), and if $d_{\vartheta,i,0}(a_{\vartheta,i,0}(j_i y)) = 0$ then $v = 0$, whence $y = 0$.
+\end{itemize}
+
+(ii) When $z = \mathrm{false}$, the relation $\sim_{\mathrm{Nm}}$ is unital and multiplicative by Lemma~\ref{lem:moduli-calculus}(iii). The square constant $\beta$ of~(i) satisfies $\beta \sim_{\mathrm{Nm}} \mathrm{quot}_{i+1, i+n+2}$ by Proposition~\ref{prop:two-commutations}(i), and the adjoint law at $(i,n)$ with a constant $\kappa \sim_{\mathrm{Nm}} 1$ is Proposition~\ref{prop:adjoint-comm}(iii)--(iv) applied to $\Psi = \Psi_{\vartheta,i,n}$.
+\end{proof}
+
+\subsection{The exchange theorem}\label{subsec:exchange}
+
+The one-square exchange law (Theorem~\ref{thm:one-square}) rests on the exchange theorem (Theorem~\ref{thm:exchange}) and its general-character corollary (Corollary~\ref{cor:ex-general-chars}), proved in full in Section~\ref{sec:exchange}.

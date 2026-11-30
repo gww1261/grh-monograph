@@ -1,0 +1,167 @@
+\section{Auxiliary forms}\label{sec:aux}
+
+In this section we combine inputs~(A1)--(A4) from Sections~\ref{sec:deeplevel-and-gaps} and~\ref{sec:auxinputs} to construct spanning families of auxiliary forms on $Y_0$ and on the target space $\mathcal{T}$ whose twisted lifts are integral away from $\mathrm{Nm}\,Q(\vartheta)$ and whose untwisted lifts have bounded conjugates. We first establish the duality-pairing and delta-form machinery on the definite space $Y_m$, then deduce Proposition~\ref{prop:short-lifts}, and finally prove Theorem~\ref{thm:aux}.
+
+\subsection{Duality pairings, delta forms, and short lifts}
+
+Let $(\kappa_Y, e_Y)$ be the algebraic weight of the forms on the standard definite space $Y_m$ (doubled parameter $\ell_Y$), and let $(\kappa_0, e_{0,0})$ be the dual weight of the conjugate forms at node $(0, 0, m)$ of the last path (doubled parameter $-\ell_Y$, as in Lemma~\ref{lem:last-path-prop}(a)). Let $V_Y$ and $V_Y^\vee$ denote the corresponding Weyl coordinate spaces (of common dimension $d_Y = \dim V_Y$), and let $D_Y$ be the integral duality pairing matrix between $V_Y^\vee$ and $V_Y$ normalized at the highest weight vector \cite{PaperI}, with hook number $H_Y \in \Z_{>0}$ (the squared norm of the highest-weight polynomial for the differentiation pairing).
+
+\begin{lemma}[Hook bound, integrality recovery, and norm recovery via duality]\label{lem:duality-recovery}\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item The hook number $H_Y$ satisfies
+\[
+  H_Y \cdot \exp(x^{99} b^2) \cdot \exp(x^{200} b^2) \le \exp(x^{201} b^2).
+\]
+\item Let $p$ be a prime and let $\zeta \in V_Y$. If for every integer vector $w \in \Z^{\dim V_Y^\vee}$ there exists a $p$-integral complex number $a$ such that $w \cdot D_Y \zeta = H_Y a$, then every coordinate of $\zeta$ is $p$-integral.
+\item Let $\sigma \in \operatorname{Aut}(\C)$, $\zeta \in V_Y$, and $K \ge 0$. If $|\sigma(v \cdot D_Y \zeta)| \le K\,\|\sigma(v)\|_{\mathrm{W}}$ for every $v \in V_Y^\vee$, then $\|\sigma(\zeta)\|_{\mathrm{W}}^2 \le K^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By Lemma~\ref{lem:last-path-prop}(a), $\operatorname{boxes}(\kappa_0) \le b_0 r^4$, so the hook-number bound of \cite{PaperI} gives $H_Y \le ((b_0 r^4)^{b_0 r^4})^3$. Comparing logarithms via the parameter inequalities of \cite{PaperI} yields $\log H_Y + x^{99} b^2 + x^{200} b^2 \le x^{201} b^2$, and exponentiating gives~(a).
+
+(b) By the duality-pairing theorem of \cite{PaperI}, there exists an integer matrix $C$ such that $C D_Y = H_Y I$. For each coordinate index $i$, taking $w$ to be the $i$-th row of $C$ gives $H_Y \zeta_i = (C D_Y \zeta)_i = w \cdot D_Y \zeta = H_Y a$ with $a$ $p$-integral. Cancelling $H_Y > 0$ shows $\zeta_i = a$ is $p$-integral.
+
+(c) By the Gram-form property of the duality pairing \cite{PaperI}, there exists $w \in V_Y^\vee$ with $\|w\|_{\mathrm{W}}^2 = \|\sigma(\zeta)\|_{\mathrm{W}}^2$ such that $u \cdot D_Y \sigma(\zeta) = \langle w, u \rangle_{\mathrm{W}}$ for all $u \in V_Y^\vee$. Taking $u = w$ and applying $\sigma$ to the integer matrix $D_Y$ gives
+\[
+  \|w\|_{\mathrm{W}}^2 = w \cdot D_Y \sigma(\zeta) = \sigma\bigl(\sigma^{-1}(w) \cdot D_Y \zeta\bigr).
+\]
+By hypothesis applied to $v = \sigma^{-1}(w)$, we obtain $\|w\|_{\mathrm{W}}^2 \le K\,\|w\|_{\mathrm{W}}$. Hence $\|w\|_{\mathrm{W}} \le K$, and squaring gives $\|\sigma(\zeta)\|_{\mathrm{W}}^2 = \|w\|_{\mathrm{W}}^2 \le K^2$.
+\end{proof}
+
+For an $m$-fold twist $\vartheta$, a finite point $x \in G_f(E, Y_m)$, and a dual vector $v \in V_Y^\vee$, let $\delta_x(v) \in \mathcal{F}_{0,0,m}$ denote the conjugate form on $Y_m$ corresponding to the algebraic delta form of weight $(\kappa_0, e_{0,0})$ and level $J(\mathfrak{m}_0(\vartheta))$ supported on the double coset of $x$ with value $v$ at $x$ \cite{Gross, PaperI}.
+
+\begin{lemma}[Properties of delta forms on $Y_m$]\label{lem:delta-forms}
+Fix an $m$-fold twist $\vartheta$, $x \in G_f(E, Y_m)$, and $v \in V_Y^\vee$.
+\begin{enumerate}[label=(\alph*)]
+\item For any $\varphi \in \mathcal{A}_{\mathfrak{b}}(\tilde{Y}_0^m)$, the pair $(\delta_x(v), \varphi)$ is fixed by the outer levels $K_{0,0}(\vartheta) = J(\mathfrak{m}(\vartheta))$ and $K_{1,0}(\vartheta) = J(\mathfrak{b})$.
+\item For every $y \in \mathcal{A}_{J_M}(Y_0)$,
+\[
+  [K_0 : J(\mathfrak{m}_0(\vartheta))] \cdot
+  \int_{[U(Y_m)]} \delta_x(v)(g)\,\Theta_\vartheta(y)(g)\,dg
+  = \frac{v \cdot D_Y \bigl(\Theta_\vartheta^{\mathrm{alg}}(y)(x)\bigr)}{d_Y},
+\]
+where $\Theta_\vartheta^{\mathrm{alg}}(y)$ is the algebraic modular form on $Y_m$ corresponding to $\Theta_\vartheta(y)$.
+\item If $p$ is a prime, $x$ is integral above $p$, and $v$ has integer coordinates, then the algebraic form of $\delta_x(v)$ has $p$-adic Weyl gauge at most $1$ at every point $g \in G_f(E, Y_m)$.
+\item For every $\sigma \in \operatorname{Aut}(\C)$ and every $g \in G_f(E, Y_m)$, the algebraic form of $\delta_x(v)$ satisfies $\|\sigma(\delta_x(v)(g))\|_{\mathrm{W}}^2 \le \|\sigma(v)\|_{\mathrm{W}}^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The level $K_{0,0}(\vartheta) = J(\mathfrak{m}(\vartheta))$ is contained in $J(\mathfrak{m}_0(\vartheta))$ (since reduction modulo every place of $\mathfrak{m}_0(\vartheta)$ factors through reduction modulo $\mathfrak{m}(\vartheta)$), so $K_{0,0}(\vartheta)$ fixes $\delta_x(v)$; similarly $K_{1,0}(\vartheta) \subseteq K(\varpi^{b_0})$ fixes $\varphi$.
+
+(b) Both $\delta_x(v)$ and $\Theta_\vartheta^{\mathrm{alg}}(y)$ are fixed by $J(\mathfrak{m}_0(\vartheta))$. By Schur's orthogonality relations on the compact group $U(Y_m)_\infty$ \cite{PaperI}, the adelic integral of $\delta_x(v)\,\Theta_\vartheta(y)$ equals $(d_Y [K_0 : J(\mathfrak{m}_0(\vartheta))])^{-1}$ times the class integral of $g \mapsto \delta_x(v)(g) \cdot D_Y \Theta_\vartheta^{\mathrm{alg}}(y)(g)$ over $\Gamma_{Y_m} \backslash G_f(E, Y_m) / J(\mathfrak{m}_0(\vartheta))$. Because the delta form $\delta_x(v)$ is supported on the double coset of $x$ and $D_Y$ is invariant under $\Gamma_{Y_m}$, the class sum collapses to the single term $v \cdot D_Y \Theta_\vartheta^{\mathrm{alg}}(y)(x)$. Multiplying by $[K_0 : J(\mathfrak{m}_0(\vartheta))]$ yields~(b).
+
+(c) Since $x$ is integral above $p$ and $v$ has integer coordinates, the $p$-adic Weyl gauge of $v$ at $x$ is at most $1$, and the delta-form gauge bound of \cite{PaperI} preserves gauge $\le 1$ at every $g$.
+
+(d) Because $J(\mathfrak{m}_0(\vartheta)) \subseteq J_M$ is neat for rank $|Y_m| \le 2n_m$ (all class-automorphism groups are trivial), every value of $\delta_x(v)$ is either $0$ or a single unitary translate of $v$, so $\|\sigma(\delta_x(v)(g))\|_{\mathrm{W}}^2 \le \|\sigma(v)\|_{\mathrm{W}}^2$.
+\end{proof}
+
+\begin{lemma}[Reading values via last-path periods and scaled lifts]\label{lem:scaled-lifts}\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Let $c(\vartheta)$, $\Psi_\vartheta$, $\beta$, and $r$ be as in Theorem~\ref{thm:A2}. Setting $\beta_1 = d_Y \beta / c(1)$, we have for every $m$-fold twist $\vartheta$, $\varphi \in \mathcal{A}_{\mathfrak{b}}(\tilde{Y}_0^m)$, $x \in G_f(E, Y_m)$, and $v \in V_Y^\vee$,
+\[
+  v \cdot D_Y \left(\frac{c(\vartheta)}{c(1)}\,\Theta_\vartheta^{\mathrm{alg}}(r\varphi)(x)\right)
+  = \beta_1\,\Xi_\vartheta\bigl(\Psi_\vartheta; \delta_x(v), \varphi\bigr).
+\]
+\item There exists a nonzero scalar $s \in \C^\times$ such that for every $\varphi \in \mathcal{A}_{\mathfrak{b}}(\tilde{Y}_0^m)$:
+\begin{itemize}
+\item if $p \nmid \mathrm{Nm}\,Q(\vartheta)$ and the algebraic form of $\varphi$ has $p$-adic Weyl gauge at most $1$ everywhere, then $\frac{c(\vartheta)}{c(1)}\,\Theta_\vartheta^{\mathrm{alg}}(s\,r\varphi)$ is $p$-integral everywhere;
+\item for any $\sigma \in \operatorname{Aut}(\C)$ and $B \ge 0$, if $\|\sigma(\varphi_{\mathrm{alg}}(g))\|_{\mathrm{W}}^2 \le B$ for all $g$, then
+\[
+  \bigl\|\sigma\bigl(\Theta_1^{\mathrm{alg}}(s\,r\varphi)(x)\bigr)\bigr\|_{\mathrm{W}}^2
+  \le \exp(2 x^{201} b^2)\,B
+  \qquad \text{for all } x \in G_f(E, Y_m).
+\]
+\end{itemize}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Apply Theorem~\ref{thm:A2} with $y' = \delta_x(v)$ and substitute Lemma~\ref{lem:delta-forms}(b) on the left-hand side:
+\[
+  \frac{v \cdot D_Y \bigl(\Theta_\vartheta^{\mathrm{alg}}(r\varphi)(x)\bigr)}{d_Y}
+  = \beta\,\frac{\Xi_\vartheta(\Psi_\vartheta; \delta_x(v), \varphi)}{c(\vartheta)}.
+\]
+Multiplying both sides by $d_Y c(\vartheta) / c(1)$ gives~(a).
+
+(b) Let $N_\Xi \le \exp(x^{99} b^2)$ be the positive integer of Proposition~\ref{prop:A3}(a). Choose $s \in \C^\times$ and $\varepsilon \in \{0,1\}$ so that $s\beta_1 = H_Y \varepsilon N_\Xi$: if $\beta_1 = 0$, take $s = 1, \varepsilon = 0$; if $\beta_1 \neq 0$, take $s = H_Y N_\Xi / \beta_1, \varepsilon = 1$. By part~(a) and linearity,
+\begin{equation}\label{eq:scaled-pairing}
+  v \cdot D_Y \left(\frac{c(\vartheta)}{c(1)}\,\Theta_\vartheta^{\mathrm{alg}}(s\,r\varphi)(x)\right)
+  = H_Y \cdot \varepsilon \cdot N_\Xi\,\Xi_\vartheta\bigl(\Psi_\vartheta; \delta_x(v), \varphi\bigr).
+\end{equation}
+For the integrality claim, let $p \nmid \mathrm{Nm}\,Q(\vartheta)$ and let $x \in G_f(E, Y_m)$ be integral above $p$. For any integer vector $w \in \Z^{\dim V_Y^\vee}$, Lemma~\ref{lem:delta-forms}(a) and~(c) show that $(\delta_x(w), \varphi)$ is fixed by the outer levels and has $p$-adic gauge at most $1$ everywhere. Proposition~\ref{prop:A3}(a) therefore shows that $N_\Xi\,\Xi_\vartheta(\Psi_\vartheta; \delta_x(w), \varphi)$ is $p$-integral, hence so is $\varepsilon N_\Xi\,\Xi_\vartheta(\Psi_\vartheta; \delta_x(w), \varphi)$. By~\eqref{eq:scaled-pairing} and Lemma~\ref{lem:duality-recovery}(b), every coordinate of $\frac{c(\vartheta)}{c(1)}\Theta_\vartheta^{\mathrm{alg}}(s\,r\varphi)(x)$ is $p$-integral. Since this holds at every point $x$ integral above $p$, the algebraic form has $p$-adic Weyl gauge at most $1$ everywhere.
+
+For the archimedean bound at $\vartheta = 1$, fix $\sigma \in \operatorname{Aut}(\C)$ and $x \in G_f(E, Y_m)$. For any $v \in V_Y^\vee$, Lemma~\ref{lem:delta-forms}(a) and~(d) show that $\delta_x(v)$ has $\sigma$-conjugate squared Weyl norms bounded by $\|\sigma(v)\|_{\mathrm{W}}^2$. By~\eqref{eq:scaled-pairing} at $\vartheta = 1$ (where $c(1)/c(1) = 1$), Proposition~\ref{prop:A3}(b), $|\sigma(\varepsilon)| \le 1$, $N_\Xi \le \exp(x^{99} b^2)$, and Lemma~\ref{lem:duality-recovery}(a), we obtain
+\begin{align*}
+  \bigl|\sigma\bigl(v \cdot D_Y \Theta_1^{\mathrm{alg}}(s\,r\varphi)(x)\bigr)\bigr|
+  &\le H_Y \cdot 1 \cdot \exp(x^{99} b^2) \cdot \exp(x^{200} b^2)\,\sqrt{B}\,\|\sigma(v)\|_{\mathrm{W}} \\
+  &\le \exp(x^{201} b^2)\,\sqrt{B}\,\|\sigma(v)\|_{\mathrm{W}}.
+\end{align*}
+Applying Lemma~\ref{lem:duality-recovery}(c) with $K = \exp(x^{201} b^2)\sqrt{B}$ gives $\|\sigma(\Theta_1^{\mathrm{alg}}(s\,r\varphi)(x))\|_{\mathrm{W}}^2 \le \exp(2x^{201} b^2)\,B$.
+\end{proof}
+
+\begin{proposition}[Spanning by forms with short integral lifts]\label{prop:short-lifts}
+There exist nonzero scalars $c(\vartheta) \in \C^\times$ satisfying
+\[
+  |c(\vartheta)|^2 = C\,(\mathrm{Nm}\,Q)^k \prod_{0 \le i,j < m} \mathrm{turn}_{i,j}(\vartheta)^2
+\]
+($C > 0$ and $k \in \Z$ independent of $\vartheta$) such that the space $\mathcal{A}_{J_M}(Y_0)$ of forms of principal level on $Y_0$ is spanned over $\C$ by forms $y$ satisfying:
+\begin{enumerate}[label=(\alph*)]
+\item for every $m$-fold twist $\vartheta$ and every prime $p \nmid \mathrm{Nm}\,Q(\vartheta)$, $\frac{c(\vartheta)}{c(1)}\,\Theta_\vartheta^{\mathrm{alg}}(y)$ is $p$-integral;
+\item for every $\sigma \in \operatorname{Aut}(\C)$ and every $g \in G_f(E, Y_m)$,
+\[
+  \bigl\|\sigma\bigl(\Theta_1^{\mathrm{alg}}(y)(g)\bigr)\bigr\|_{\mathrm{W}}^2
+  \le \exp(x^{202} b^2).
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $c(\vartheta)$, $r$, and $s \neq 0$ be as in Theorem~\ref{thm:A2} and Lemma~\ref{lem:scaled-lifts}(b). By Proposition~\ref{prop:A4}(b), $\mathcal{A}_{\mathfrak{b}}(\tilde{Y}_0^m)$ is spanned by forms $\varphi$ whose algebraic forms are $p$-integral at every prime $p$ and satisfy $\|\sigma(\varphi_{\mathrm{alg}}(g))\|_{\mathrm{W}}^2 \le \exp(x^{99} b^2)$ for all $\sigma$ and $g$. Since $r : \mathcal{A}_{\mathfrak{b}}(\tilde{Y}_0^m) \twoheadrightarrow \mathcal{A}_{J_M}(Y_0)$ is surjective and $s \neq 0$, the images $y = s\,r\varphi$ for such short forms $\varphi$ span $\mathcal{A}_{J_M}(Y_0)$. By Lemma~\ref{lem:scaled-lifts}(b), each $y = s\,r\varphi$ satisfies~(a), and for every $\sigma \in \operatorname{Aut}(\C)$ and $g \in G_f(E, Y_m)$,
+\[
+  \bigl\|\sigma\bigl(\Theta_1^{\mathrm{alg}}(y)(g)\bigr)\bigr\|_{\mathrm{W}}^2
+  \le \exp(2 x^{201} b^2) \cdot \exp(x^{99} b^2)
+  = \exp(2 x^{201} b^2 + x^{99} b^2)
+  \le \exp(x^{202} b^2),
+\]
+using the parameter inequality $2 x^{201} + x^{99} \le x^{202}$ of \cite{PaperI}.
+\end{proof}
+
+\subsection{Proof of the auxiliary-forms theorem}
+
+\begin{theorem}[Auxiliary forms]\label{thm:aux}
+There exist an integer $e \in \Z$ and a nonvanishing function $\gamma : \{\text{$m$-fold twists}\} \to \C^\times$ satisfying $\gamma(1) = 1$ and
+\[
+|\gamma(\vartheta)| = \mathrm{Nm}\,Q(\vartheta)^{e/2} \prod_{0 \le i,j < m} \mathrm{turn}_{i,j}(\vartheta)
+\]
+for every $m$-fold twist $\vartheta$, such that the target space $\mathcal T$ is spanned over $\C$ by forms $z \in \mathcal T$ satisfying both:
+\begin{enumerate}[label=(\roman*)]
+\item $\gamma(\vartheta)\Theta_\vartheta z$ is $\iota$-integral at every place $\iota \mid \ell$ with $\ell \nmid \mathrm{Nm}\,Q(\vartheta)$;
+\item $\|\Theta_1 z\|_\sigma^2 \le \exp(2 x_1^2 b^2)$ for every field automorphism $\sigma \in \mathrm{Aut}(\C)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Set $F(\vartheta) = \prod_{0 \le i,j < m} \mathrm{turn}_{i,j}(\vartheta)$. Because each factor $\mathrm{turn}_{i,j}$ is a ramified ratio of Hecke $L$-values (Lemma~\ref{lem:grid-square} and \cite{PaperIV}), we have $F(1) = 1$ and $F(\vartheta) \ge 0$ for every $m$-fold twist $\vartheta$. Let $c(\vartheta) \in \C^\times$ be the scalars of Proposition~\ref{prop:short-lifts}, and define
+\[
+  \gamma(\vartheta) = \frac{c(\vartheta)}{c(1)} \in \C^\times.
+\]
+Then $\gamma(\vartheta) \neq 0$ for all $\vartheta$ and $\gamma(1) = 1$. Dividing the modulus identity $|c(\vartheta)|^2 = C\,(\mathrm{Nm}\,Q)^k F(\vartheta)^2$ by its value $|c(1)|^2 = C$ at $\vartheta = 1$ (since $\mathrm{Nm}\,Q(1) = 1$ and $F(1) = 1$) and taking square roots yields
+\[
+  |\gamma(\vartheta)| = (\mathrm{Nm}\,Q)^{e/2} \prod_{0 \le i,j < m} \mathrm{turn}_{i,j}(\vartheta)
+\]
+with $e = k \in \Z$.
+
+Now let $P_1 = |\bar{G}|\,e_0 : \mathcal{A}_{J_M}(Y_0) \twoheadrightarrow \mathcal{T}$ be the scaled good projection onto the target space $\mathcal{T}$ (the good projection translate at $s = 1$ of \cite{PaperI}). Since $P_1$ is surjective and Proposition~\ref{prop:short-lifts} spans $\mathcal{A}_{J_M}(Y_0)$ by forms $y$ satisfying~(a) and~(b), the images $P_1(y)$ span $\mathcal{T}$. For each such $y$:
+\begin{itemize}
+\item For every $m$-fold twist $\vartheta$ and every prime $p \nmid \mathrm{Nm}\,Q(\vartheta)$, $\gamma(\vartheta)\,\Theta_\vartheta^{\mathrm{alg}}(y)$ is $p$-integral by Proposition~\ref{prop:short-lifts}(a), and the integrality-preservation theorem for $P_1$ in \cite{PaperI} implies that $\gamma(\vartheta)\,\Theta_\vartheta(P_1(y))$ is $p$-integral as well.
+\item For every $\sigma \in \operatorname{Aut}(\C)$, the archimedean norm bound for $P_1$ in \cite{PaperI} combined with Proposition~\ref{prop:short-lifts}(b) and the parameter inequality $x^{99} + x^{202} b^2 \le 2 x_1^2 b^2$ gives
+\[
+  \bigl\|\sigma\bigl(\Theta_1(P_1(y))\bigr)\bigr\|^2
+  \le \exp(x^{99} + x^{202} b^2)
+  \le \exp(2 x_1^2 b^2).
+\]
+\end{itemize}
+Thus every $P_1(y)$ is an auxiliary form for $\gamma$, and these forms span $\mathcal{T}$.
+\end{proof}

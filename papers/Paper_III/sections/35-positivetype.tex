@@ -1,0 +1,184 @@
+\section{Functions of positive type and singular minors}\label{sec:positivetype}
+
+In this section we develop the finite-group harmonic analysis of functions of positive type and establish the finite-group singular-minor criterion (Theorem~\ref{thm:singular-minor}), giving a character-theoretic upper bound on the mass carried by elements whose action produces a singular minor over a finite field.
+
+\subsection{The group algebra and functions of positive type}\label{subsec:pt-algebra}
+
+Let $G$ be a finite group. Its complex group algebra $\C[G]$ consists of formal sums $f = \sum_{s \in G} f(s)\,s$ ($f(s) \in \C$), with convolution $(f_1 * f_2)(s) = \sum_{t \in G} f_1(t)\,f_2(t^{-1}s)$, involution $f^*(s) = \overline{f(s^{-1})}$, and inner product $\langle f_1, f_2 \rangle_{\C[G]} = \sum_{s \in G} \overline{f_1(s)}\,f_2(s)$. Throughout this section, every complex inner product space $H$ has inner product $\langle \cdot, \cdot \rangle$ conjugate-linear in the first variable and linear in the second. For $S \subset G$ and $\Theta \colon G \to \C$, we abbreviate $\Theta(S) = \sum_{s \in S} \Theta(s)$.
+
+\begin{definition}[Functions of positive type]\label{def:positive-type}
+A function $\Theta \colon G \to \C$ is of \emph{positive type} (or \emph{positive definite}) if there exist a complex inner product space $H$ and a map $u \colon G \to H$ such that $\Theta(a^{-1}b) = \langle u(a), u(b) \rangle$ for all $a, b \in G$.
+\end{definition}
+
+Let $\widehat{G}$ denote the set of equivalence classes of irreducible unitary representations $(\rho, V_\rho)$ of $G$. For $\Theta \colon G \to \C$ and $(\rho, V_\rho) \in \widehat{G}$, define the Fourier coefficient $\widehat{\Theta}(\rho) = \sum_{s \in G} \Theta(s)\,\rho(s) \in \operatorname{End}(V_\rho)$.
+
+\begin{proposition}[Bochner--Fourier characterization on finite groups]\label{prop:pt-bochner}
+For $\Theta \colon G \to \C$, the following are equivalent:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $\Theta$ is of positive type in the sense of Definition~\ref{def:positive-type}.
+  \item The Gram matrix $\bigl(\Theta(a^{-1}b)\bigr)_{a,b \in G}$ is positive semidefinite: $\sum_{a,b \in G} \overline{c(a)}\,c(b)\,\Theta(a^{-1}b) \ge 0$ for all $c \colon G \to \C$.
+  \item $(g^* * \Theta * g)(1) \ge 0$ for all $g \in \C[G]$.
+  \item For every $(\rho, V_\rho) \in \widehat{G}$, the operator $\widehat{\Theta}(\rho) \in \operatorname{End}(V_\rho)$ is Hermitian and positive semidefinite.
+\end{enumerate}
+Moreover, any function $\Theta$ of positive type satisfies $\Theta(1) \in \R_{\ge 0}$, $\Theta(s^{-1}) = \overline{\Theta(s)}$, and $|\Theta(s)| \le \Theta(1)$ for all $s \in G$.
+\end{proposition}
+
+\begin{proof}
+\emph{(i) $\Rightarrow$ (ii).} If $\Theta(a^{-1}b) = \langle u(a), u(b)\rangle$, then $\sum_{a,b \in G} \overline{c(a)}\,c(b)\,\Theta(a^{-1}b) = \bigl\|\sum_{a \in G} c(a)\,u(a)\bigr\|^2 \ge 0$.
+
+\emph{(ii) $\Rightarrow$ (i).} Define a sesquilinear form $B(c_1, c_2) = \sum_{a,b \in G} \overline{c_1(a)}\,c_2(b)\,\Theta(a^{-1}b)$ on $\C[G]$. By~(ii) and polarization, $B$ is Hermitian and positive semidefinite, so its radical $N = \{c \in \C[G] : B(c,c) = 0\}$ is a subspace (by Cauchy--Schwarz for $B$). Thus $B$ induces a positive definite inner product on $H = \C[G]/N$, and setting $u(a) = \delta_a + N$ gives $\langle u(a), u(b)\rangle = B(\delta_a, \delta_b) = \Theta(a^{-1}b)$.
+
+\emph{(ii) $\Leftrightarrow$ (iii).} Expanding the convolution at $1 \in G$ gives $(g^* * \Theta * g)(1) = \sum_{a,b \in G} g^*(a)\,\Theta(a^{-1}b)\,g(b^{-1}) = \sum_{a,b \in G} \overline{g(a^{-1})}\,\Theta(a^{-1}b)\,g(b^{-1})$. Setting $c(a) = g(a^{-1})$ identifies~(iii) with~(ii).
+
+\emph{(iii) $\Leftrightarrow$ (iv).} By Wedderburn--Maschke and the Peter--Weyl theorem on the finite group $G$, the Fourier transform $f \mapsto (\widehat{f}(\rho))_{\rho \in \widehat{G}}$ is a $*$-algebra isomorphism $\C[G] \xrightarrow{\sim} \prod_{\rho \in \widehat{G}} \operatorname{End}(V_\rho)$ with inversion formula $f(1) = |G|^{-1} \sum_{\rho \in \widehat{G}} (\dim V_\rho)\,\operatorname{tr}(\widehat{f}(\rho))$. Applying this to $f = g^* * \Theta * g$ yields
+\[
+  (g^* * \Theta * g)(1)
+  = \frac{1}{|G|} \sum_{\rho \in \widehat{G}} (\dim V_\rho)\,
+    \operatorname{tr}\!\bigl(\widehat{g}(\rho)^*\,\widehat{\Theta}(\rho)\,\widehat{g}(\rho)\bigr).
+\]
+If every $\widehat{\Theta}(\rho)$ is positive semidefinite, each trace is non-negative, giving~(iii). Conversely, assuming~(iii), fix $\rho_0 \in \widehat{G}$, a vector $v \in V_{\rho_0}$, and a unit vector $e \in V_{\rho_0}$; by surjectivity of the Fourier transform, pick $g \in \C[G]$ with $\widehat{g}(\rho) = 0$ for $\rho \ne \rho_0$ and $\widehat{g}(\rho_0)(w) = \langle e, w \rangle v$. Then $0 \le (g^* * \Theta * g)(1) = |G|^{-1}(\dim V_{\rho_0})\,\langle v, \widehat{\Theta}(\rho_0) v \rangle$, so $\widehat{\Theta}(\rho_0)$ is positive semidefinite (hence Hermitian over $\C$).
+
+Finally, from~(i) we have $\Theta(1) = \|u(1)\|^2 \ge 0$, $\Theta(s^{-1}) = \langle u(s), u(1)\rangle = \overline{\langle u(1), u(s)\rangle} = \overline{\Theta(s)}$, and $|\Theta(s)| = |\langle u(1), u(s)\rangle| \le \|u(1)\|\,\|u(s)\| = \Theta(1)$ by Cauchy--Schwarz.
+\end{proof}
+
+\begin{lemma}\label{lem:pt-basic}
+Let $G$ be a finite group and $H$ a complex inner product space.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item If $u', v' \colon G \to H$ and $F \colon G \to \C$ satisfy $\langle u'(a), v'(b) \rangle = F(a^{-1}b)$ for all $a, b \in G$, then
+  $\bigl\langle \sum_{a \in G} u'(a), \sum_{b \in G} v'(b) \bigr\rangle = |G| \sum_{s \in G} F(s)$.
+  \item Let $\Theta \colon G \to \R$ be of positive type with $\Theta(a^{-1}b) = \langle u(a), u(b) \rangle$ for $u \colon G \to H$. Let $\mathbb{F}$ be a field, $\rho \colon G \to \mathrm{GL}_d(\mathbb{F})$ a representation, and $(c_y)_{y \in \mathbb{F}^d}$ an orthonormal family in a complex inner product space $E$. Then for every $x \in \mathbb{F}^d$, in $E \otimes_{\C} H$,
+  \[
+    \Bigl\| \sum_{a \in G} c_{\rho(a)x} \otimes u(a) \Bigr\|^2
+    = |G| \cdot \Theta\bigl(\{s \in G : \rho(s)x = x\}\bigr).
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) For each fixed $a \in G$, $b \mapsto a^{-1}b$ is a bijection of $G$, so $\langle u'(a), \sum_{b \in G} v'(b)\rangle = \sum_{b \in G} F(a^{-1}b) = \sum_{s \in G} F(s)$. Summing over $a \in G$ gives the identity.
+
+(ii) Define $F(s) = \mathbf{1}_{\rho(s)x = x}\,\Theta(s)$. Since $\rho$ is a homomorphism, $\rho(a)x = \rho(b)x \iff \rho(a^{-1}b)x = x$. By orthonormality of $(c_y)$ and the definition of the tensor-product inner product,
+\[
+  \langle c_{\rho(a)x} \otimes u(a), c_{\rho(b)x} \otimes u(b) \rangle
+  = \langle c_{\rho(a)x}, c_{\rho(b)x} \rangle_E\,\langle u(a), u(b) \rangle_H
+  = \mathbf{1}_{\rho(a^{-1}b)x = x}\,\Theta(a^{-1}b) = F(a^{-1}b).
+\]
+Applying part~(i) with $u'(a) = v'(a) = c_{\rho(a)x} \otimes u(a)$ gives $\bigl\|\sum_{a \in G} c_{\rho(a)x} \otimes u(a)\bigr\|^2 = |G|\sum_{s \in G} F(s) = |G|\,\Theta(\{s \in G : \rho(s)x = x\})$.
+\end{proof}
+
+\subsection{Additive character sums and the contragredient pairing}\label{subsec:pt-char}
+
+Let $\mathbb{F}_q$ be a finite field of order $q$, $\psi \colon (\mathbb{F}_q, +) \to \C^\times$ a non-trivial (primitive) additive character, and $y \cdot \zeta = \sum_{j=1}^d y_j \zeta_j$ the standard pairing on $\mathbb{F}_q^d$. Write $\mathbb{E}_{v \in \mathbb{F}_q^l}[\,\cdot\,] = q^{-l}\sum_{v \in \mathbb{F}_q^l} (\,\cdot\,)$. Given a representation $\pi \colon G \to \mathrm{GL}_d(\mathbb{F}_q)$, its \emph{contragredient} is the homomorphism $\pi'(s) = (\pi(s)^{\mathsf{T}})^{-1}$, and we write $\mathrm{Stab}_\pi(z) = \{s \in G : \pi(s)z = z\}$ and $\mathrm{Stab}_{\pi'}(x) = \{s \in G : \pi'(s)x = x\}$.
+
+On $L^2(\mathbb{F}_q^d) = \C^{\mathbb{F}_q^d}$ with $\langle \phi_1, \phi_2\rangle = \sum_{\zeta \in \mathbb{F}_q^d} \overline{\phi_1(\zeta)}\,\phi_2(\zeta)$, define for each $y \in \mathbb{F}_q^d$ the Fourier function $\phi_y(\zeta) = q^{-d/2}\psi(-y \cdot \zeta)$ and the point-mass indicator $e_y(\zeta) = \mathbf{1}_{\zeta = y}$.
+
+\begin{lemma}[Orthogonality and contragredient pairing]\label{lem:pt-fourier-helpers}
+Let $\mathbb{F}_q$ be a finite field of order $q$ and $\psi \colon \mathbb{F}_q \to \C^\times$ a non-trivial additive character.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item For every $z \in \mathbb{F}_q^l$, $\mathbb{E}_{v \in \mathbb{F}_q^l}[\psi(z \cdot v)] = \mathbf{1}_{z = 0}$.
+  \item Both $(\phi_y)_{y \in \mathbb{F}_q^d}$ and $(e_y)_{y \in \mathbb{F}_q^d}$ are orthonormal bases of $L^2(\mathbb{F}_q^d)$.
+  \item For all $g, g' \in \mathrm{GL}_d(\mathbb{F}_q)$ and $x, z \in \mathbb{F}_q^d$, $\bigl\langle \phi_{(g^{\mathsf{T}})^{-1} x},\; e_{g' z} \bigr\rangle = q^{-d/2}\,\psi(x \cdot g^{-1}g' z)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The map $v \mapsto \psi(z \cdot v)$ is a character of $(\mathbb{F}_q^l, +)$. If $z = 0$ it is identically $1$. If $z_j \ne 0$, pick $t \in \mathbb{F}_q$ with $\psi(t) \ne 1$ and $v_0 \in \mathbb{F}_q^l$ with $j$-th entry $z_j^{-1}t$ and other entries $0$; translating by $v_0$ multiplies $\sum_{v \in \mathbb{F}_q^l} \psi(z \cdot v)$ by $\psi(t) \ne 1$, so the sum vanishes.
+
+(ii) Orthonormality of $(e_y)$ is immediate. Using $\overline{\psi(\alpha)} = \psi(-\alpha)$, we have
+\[
+  \langle \phi_x, \phi_y \rangle
+  = q^{-d} \sum_{\zeta \in \mathbb{F}_q^d} \psi\bigl((x - y) \cdot \zeta\bigr)
+  = \mathbb{E}_{\zeta \in \mathbb{F}_q^d}\bigl[\psi((x - y) \cdot \zeta)\bigr] = \mathbf{1}_{x = y}
+\]
+by part~(i).
+
+(iii) Evaluating against the point mass $e_{g'z}$ and using $\overline{\psi(-\alpha)} = \psi(\alpha)$ gives
+\[
+  \bigl\langle \phi_{(g^{\mathsf{T}})^{-1} x},\; e_{g'z} \bigr\rangle
+  = \overline{\phi_{(g^{\mathsf{T}})^{-1} x}(g'z)}
+  = q^{-d/2}\,\psi\bigl(((g^{\mathsf{T}})^{-1}x) \cdot (g'z)\bigr).
+\]
+Since $(B^{\mathsf{T}} u) \cdot w = u \cdot (Bw)$ for $B = g^{-1}$, we have $((g^{\mathsf{T}})^{-1}x) \cdot (g'z) = x \cdot (g^{-1}g'z)$.
+\end{proof}
+
+\begin{lemma}\label{lem:pt-char}
+Let $\Theta \colon G \to \R$ be of positive type, $\pi \colon G \to \mathrm{GL}_d(\mathbb{F}_q)$ a representation with contragredient $\pi'$, and $x, z \in \mathbb{F}_q^d$. If $\Theta(\mathrm{Stab}_{\pi'}(x)) \le Y$ and $\Theta(\mathrm{Stab}_{\pi}(z)) \le Y$, then
+\[
+  \re \sum_{s \in G} \psi\bigl(x \cdot \pi(s)z\bigr)\,\Theta(s) \le q^{d/2}\,Y.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\Theta(a^{-1}b) = \langle u(a), u(b)\rangle$ for $u \colon G \to H$, and set
+\[
+  X_1 = \sum_{a \in G} \phi_{\pi'(a)x} \otimes u(a),
+  \qquad
+  X_0 = \sum_{b \in G} e_{\pi(b)z} \otimes u(b)
+  \qquad \text{in } L^2(\mathbb{F}_q^d) \otimes_{\C} H.
+\]
+By Lemma~\ref{lem:pt-fourier-helpers}(iii), for all $a, b \in G$,
+\[
+  \langle \phi_{\pi'(a)x} \otimes u(a), e_{\pi(b)z} \otimes u(b) \rangle
+  = q^{-d/2}\,\psi\bigl(x \cdot \pi(a^{-1}b)z\bigr)\,\Theta(a^{-1}b).
+\]
+Applying Lemma~\ref{lem:pt-basic}(i) with $F(s) = q^{-d/2}\psi(x \cdot \pi(s)z)\Theta(s)$ gives
+\begin{equation}\label{eq:pt-char-inner}
+  \langle X_1, X_0 \rangle = |G|\,q^{-d/2} \sum_{s \in G} \psi\bigl(x \cdot \pi(s)z\bigr)\,\Theta(s).
+\end{equation}
+By Lemma~\ref{lem:pt-fourier-helpers}(ii) and Lemma~\ref{lem:pt-basic}(ii), we have $\|X_1\|^2 = |G|\,\Theta(\mathrm{Stab}_{\pi'}(x)) \le |G|\,Y$ and $\|X_0\|^2 = |G|\,\Theta(\mathrm{Stab}_{\pi}(z)) \le |G|\,Y$. Hence Cauchy--Schwarz yields
+\[
+  2\,\re\langle X_1, X_0 \rangle \le 2\|X_1\|\,\|X_0\| \le \|X_1\|^2 + \|X_0\|^2 \le 2|G|\,Y.
+\]
+Taking real parts in~\eqref{eq:pt-char-inner} and multiplying by $q^{d/2}/|G| > 0$ gives the desired inequality.
+\end{proof}
+
+\subsection{The character-theoretic singular-minor criterion}\label{subsec:pt-singular}
+
+\begin{lemma}\label{lem:left-kernel-card}
+If $Z \in M_l(\mathbb{F}_q)$ satisfies $\det(Z) = 0$ over a finite field $\mathbb{F}_q$ of order $q$, then $|\{y \in \mathbb{F}_q^l : y^{\mathsf{T}} Z = 0\}| \ge q$.
+\end{lemma}
+
+\begin{proof}
+Since $\det(Z^{\mathsf{T}}) = \det(Z) = 0$, there exists $y_0 \in \mathbb{F}_q^l \setminus \{0\}$ with $y_0^{\mathsf{T}} Z = 0$. The $q$ scalar multiples $t y_0$ ($t \in \mathbb{F}_q$) are distinct and satisfy $(t y_0)^{\mathsf{T}} Z = 0$.
+\end{proof}
+
+\begin{theorem}\label{thm:singular-minor}
+Let $G$ be a finite group, $\mathbb{F}_q$ a finite field of order $q$, $\pi \colon G \to \mathrm{GL}_d(\mathbb{F}_q)$ a representation with contragredient $\pi'$, $A_0, A_1 \in M_{d \times l}(\mathbb{F}_q)$, and $\Theta \colon G \to \R_{\ge 0}$ of positive type. Suppose there exists $Y \ge 0$ such that for every $v \in \mathbb{F}_q^l \setminus \{0\}$,
+\[
+  \Theta\bigl(\mathrm{Stab}_{\pi}(A_0 v)\bigr) \le Y
+  \qquad \text{and} \qquad
+  \Theta\bigl(\mathrm{Stab}_{\pi'}(A_1 v)\bigr) \le Y.
+\]
+Then
+\begin{equation}\label{eq:singular-minor-bound}
+  q \cdot \Theta\bigl(\{s \in G : \det(A_1^{\mathsf{T}} \pi(s) A_0) = 0\}\bigr)
+  \le 2\,\Theta(G) + q^{\,l + d/2}\,Y.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix a non-trivial additive character $\psi \colon \mathbb{F}_q \to \C^\times$. For $s \in G$, put $Z_s = A_1^{\mathsf{T}} \pi(s) A_0 \in M_l(\mathbb{F}_q)$ and $N(s) = |\{y \in \mathbb{F}_q^l : y^{\mathsf{T}} Z_s = 0\}|$. For $y, v \in \mathbb{F}_q^l$ and $s \in G$, set $W(y, v; s) = \psi(y^{\mathsf{T}} Z_s v)\,\Theta(s)$.
+
+If $y \ne 0$ and $v \ne 0$, then $y^{\mathsf{T}} Z_s v = (A_1 y) \cdot (\pi(s) A_0 v)$, so Lemma~\ref{lem:pt-char} applied to $x = A_1 y$ and $z = A_0 v$ gives $\re \sum_{s \in G} W(y, v; s) \le q^{d/2}\,Y$. If $y = 0$ or $v = 0$, then $\psi(y^{\mathsf{T}} Z_s v) = 1$, so $\re \sum_{s \in G} W(y, v; s) = \Theta(G)$. Since $\Theta(G) \ge 0$ and $q^{d/2} Y \ge 0$, every pair $(y, v) \in \mathbb{F}_q^l \times \mathbb{F}_q^l$ satisfies
+\begin{equation}\label{eq:singular-minor-pointwise}
+  \re \sum_{s \in G} W(y, v; s)
+  \le \mathbf{1}_{y=0}\,\Theta(G) + \mathbf{1}_{v=0}\,\Theta(G) + q^{d/2}\,Y.
+\end{equation}
+
+For each $y \in \mathbb{F}_q^l$, Lemma~\ref{lem:pt-fourier-helpers}(i) applied to $z = Z_s^{\mathsf{T}} y$ yields
+\[
+  \mathbb{E}_{v \in \mathbb{F}_q^l}\!\left[\re \sum_{s \in G} W(y, v; s)\right]
+  = \re \sum_{s \in G} \Theta(s)\,\mathbb{E}_{v \in \mathbb{F}_q^l}\bigl[\psi(y^{\mathsf{T}} Z_s v)\bigr]
+  = \sum_{\substack{s \in G \\ y^{\mathsf{T}} Z_s = 0}} \Theta(s).
+\]
+Summing over $y \in \mathbb{F}_q^l$, using Lemma~\ref{lem:left-kernel-card} and $\Theta \ge 0$ on the left and~\eqref{eq:singular-minor-pointwise} on the right, we obtain
+\begin{align*}
+  q \cdot \Theta\bigl(\{s \in G : \det(Z_s) = 0\}\bigr)
+  &\le \sum_{s \in G} N(s)\,\Theta(s)
+   = \sum_{y \in \mathbb{F}_q^l} \mathbb{E}_{v \in \mathbb{F}_q^l}\!\left[\re \sum_{s \in G} W(y, v; s)\right] \\
+  &\le \sum_{y \in \mathbb{F}_q^l} \mathbb{E}_{v \in \mathbb{F}_q^l}\!\left[
+       \mathbf{1}_{y=0}\,\Theta(G) + \mathbf{1}_{v=0}\,\Theta(G) + q^{d/2}\,Y\right] \\
+  &= \Theta(G) + q^l \cdot q^{-l}\,\Theta(G) + q^l \cdot q^{d/2}\,Y
+   = 2\,\Theta(G) + q^{\,l + d/2}\,Y. \qedhere
+\end{align*}
+\end{proof}

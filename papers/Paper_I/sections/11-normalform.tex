@@ -1,0 +1,120 @@
+\section{The normal form at a non-split prime}\label{sec:normalform}
+
+Let $d\equiv7\pmod 8$ be prime, $K=\Q(\sqrt{-d})$, and $C\subset\C$ a lattice stable under $\mathcal
+O_K$ with a chosen point $t$ of order two, scaled so that $\wp''(t)=2$. Put
+$x(z)=\wp(z+t)-\wp(t)$, $y(z)=(\wp'(z+t)-a_1x(z))/2$ with $a_1^2=12\wp(t)$, and let $\theta$ be the
+translate of the sigma function of $C$ by $t$, normalised by $\theta(0)=1$; $g=-\log\theta$. Let $p$ be
+non-split, $\pi_p=p$ (inert) or $\sqrt{-d}$ ($p=d$), $q_p=p^2$ or $p$, and $i_0=p+1$ or $2$ the least
+positive degree $\equiv p+1\pmod{q_p-1}$. Series are read in $\C_p$ by a
+fixed embedding, and $\mathcal O[[y]]$ denotes power series in (the Taylor series of) $y$ with
+coefficients in $\mathcal O$. The \emph{formal parameter} $T$ is the part of $y$ in degrees
+$\equiv1\pmod{q_p-1}$; $\mathcal O[[y]]=\mathcal O[[T]]$.
+
+\begin{lemma}[Frobenius congruence]\label{lem:frob}
+$\theta(\pi_pz)/\theta(z)^{q_p}\equiv1\pmod{\pi_p}$ in $\mathcal O[[y]]$. Consequently
+$q_p\,g(z)-g(\pi_pz)\in\pi_p\,\mathcal O[[y]]$.
+\end{lemma}
+\begin{proof}
+Let $\pi=\pi_p$, $q=q_p$. (i) $\theta(\pi z)/\theta(z)^q$ is an even elliptic function whose only poles are at $-t+C$, of order $<q$; hence $\theta(\pi z)=\theta(z)^qR(x(z))$ with $R$ a polynomial of degree $<q/2$, since $x$ has a double
+pole there. (ii) Since $(\log\sigma)''=-\wp$, $g''=x+g''(0)$; comparing
+coefficients, $n(n-1)g_n=x_{n-2}$ for $n\ge3$. Since $y'(0)=\frac12\wp''(t)=1$, the formal parameter $T$ satisfies $T(z)\equiv z\pmod{z^q}$, so every series in $\mathcal O[[y]]=\mathcal O[[T]]$ (in particular $x$) has integral $z$-coefficients in all degrees $<q$; hence $x_{n-2}\in\mathcal O$ for $n<q$. For $3\le n<q$ one of $n,n-1$ is prime to $p$, so
+$v(n(n-1))\le v(\pi)$ and $v(\pi g_n)\ge0$; for $n=2$, $v(\sqrt{-d}\,g_2)\ge0$ and $v(\pi)\ge v(\sqrt{-d})$ give $v(\pi g_2)\ge0$; $g_0=0$, and $g_1=0$ by evenness. (iii) Hence for
+$n<q$, $v((q-\pi^n)g_n)\ge2v(\pi)-v(\pi)=v(\pi)$, because $v(q)=2v(\pi)$ and $v(\pi^n)\ge2v(\pi)$ for $n\ge2$. (iv) $R(x(z))=\exp(qg(z)-g(\pi z))$, and the exponent is $\equiv0\pmod\pi$ in
+degrees $<q$; as $v(\pi)\ge\frac12\ge\frac1{p-1}$ ($p\ge3$, since $2$ splits), the exponential series is integral and $\equiv1\pmod\pi$ in
+these degrees. Since $x=z^2+\cdots$ is integral and $\deg R<q/2$, the coefficients of $R$ are obtained triangularly from the
+coefficients of $R(x(z))$ of degree $<q$, so $R\in1+\pi\mathcal O[X]$ and $\theta(\pi z)=\theta(z)^q(1+\pi H)$ with $H\in\mathcal O[[y]]$. (v)
+Taking logarithms, $qg(z)-g(\pi z)=-\log(1+\pi H)$ and $v(\pi^k/k)\ge v(\pi)$ for $k\ge1$ (as $v(k)\le\lfloor\log_pk\rfloor\le(k-1)/2$ for $p\ge3$).
+\end{proof}
+
+\begin{lemma}\label{lem:flat-integral}
+Let $g^\flat$ be the part of $g$ in the degrees $\equiv p+1\pmod{q_p-1}$. Then $\theta\exp(g^\flat)=\exp(g^\flat-g)\in\mathcal O[[y]]$.
+\end{lemma}
+\begin{proof}
+We use the following input from the theory of complex multiplication:
+\emph{for every $(q_p-1)$-th root of unity $\zeta\in\C_p$, $y(\zeta z)\in\mathcal O[[y]]$ and
+$\exp\bigl(\zeta^{-(p+1)}g(\zeta z)-g(z)\bigr)\in\mathcal O[[y]]$.} (For $\alpha\in\mathcal O_K$ prime to $p$, $\theta(\alpha z)/\theta(z)^{N\alpha}=\exp(N\alpha\,g(z)-g(\alpha z))$ is a
+polynomial in $x$ with integral coefficients and constant term $1$, hence a unit in $\mathcal O[[y]]$; raising it to the power $-(N\alpha)^{-1}\in\Z_p^\times$ gives
+$\exp\bigl((N\alpha)^{-1}g(\alpha z)-g(z)\bigr)\in\mathcal O[[y]]$, i.e.\ the statement for the pair $(\alpha,(N\alpha)^{-1})$. The set of pairs $(\alpha,c)\in\mathcal O_{K,p}^\times\times\Z_p^\times$
+with $y(\alpha z)\in\mathcal O[[y]]$ and $\exp(c\,g(\alpha z)-g(z))\in\mathcal O[[y]]$ is closed under $p$-adic limits, and letting $\alpha\to\zeta$ yields $(\zeta,N(\zeta)^{-1})=(\zeta,\zeta^{-(p+1)})$,
+since the norm from the unramified quadratic extension is $\zeta\mapsto\zeta^{1+p}$ while for $p=d$, $\zeta\in\Z_p^\times$ has $\zeta^{p-1}=1$ and $N(\zeta)=\zeta^2=\zeta^{p+1}$.) Now let $\zeta$ be a primitive $(q_p-1)$-th root of unity.
+Averaging, $g^\flat=\frac1{q_p-1}\sum_{i<q_p-1}\zeta^{-i(p+1)}g(\zeta^iz)$, so
+$\exp(g^\flat-g)^{q_p-1}=\prod_i\exp\bigl(\zeta^{-i(p+1)}g(\zeta^iz)-g(z)\bigr)\in\mathcal O[[y]]$. Since $q_p-1$ is prime to $p$ and the constant
+term is $1$, the $(q_p-1)$-th root (binomial series with exponent in $\Z_p$) stays in $\mathcal O[[y]]$.
+\end{proof}
+
+\begin{lemma}\label{lem:unit}
+For every non-split prime $p$ (both inert $p$ and $p=d$) the coefficient of $z^{p-1}$ in $x$ is a unit, and for any $\varpi\in\C_p^\times$ the coefficient of $z^{p+1}$ in $\Xi_1=-g^\flat(\varpi z)/c_\varpi$ has norm one ($c_\varpi=\varpi^{p+1}/p$).
+\end{lemma}
+\begin{proof}
+From $x'^2=4x^3+a_1^2x^2+4x$ one gets $(x^nx')'=(4n+6)x^{n+2}+(n+1)a_1^2x^{n+1}+(4n+2)x^n$, with $x^nx'\in\mathcal O[[y]]=\mathcal O[[T]]$. Let $h_n=[z^{p-1}]x^n$. For any $f\in\mathcal O[[T]]$, $[z^p]f\in\mathcal O$ when $p$ is inert (since $p<q_p=p^2$ and $T(z)\equiv z\pmod{z^{q_p}}$), while for $p=d$ the Lubin--Tate relation $T(\pi_d z)=\pi_d T+b_1T^d+\cdots$ ($b_1\in\mathcal O^\times$) gives $v([z^d]T)=-v(\pi_d)=-\frac12$ and hence $v([z^d]f)\ge -\frac12$; in either case $[z^{p-1}]f'=p[z^p]f\in\pi_p\mathcal O\subset\mathfrak m$. Thus $(4n+6)h_{n+2}+(n+1)a_1^2h_{n+1}+(4n+2)h_n\in\mathfrak m$. Write $p=2m+1$ ($p\ge 3$ as $2$ splits). If
+$h_1\in\mathfrak m$, then since $h_0=0$ and $4n+6=2(2n+3)$ is a unit for $2n+3<p$, induction gives $h_n\in\mathfrak m$ for all $n\le m$; but
+$h_m=[z^{2m}]x^m=1$. For the second claim: $g^\flat$ contains the degree $p+1$ (for both inert $p$ and $p=d$), so $[z^{p+1}]\Xi_1=-\frac p{\varpi^{p+1}}\varpi^{p+1}g_{p+1}=-pg_{p+1}$; and
+$g''=x+g''(0)$ gives $(p+1)p\,g_{p+1}=[z^{p-1}]x$. As $p+1$ is a unit, $|[z^{p+1}]\Xi_1|=|[z^{p-1}]x|=1$.
+\end{proof}
+
+\begin{lemma}[Scaled formal parameter]\label{lem:scaledT}
+For every prime $p$ (including split primes, where $\pi_p=p$ is a uniformizer of $K_{\mathfrak p}=\Q_p$, $q_p=p$, and $\rho_p=1/(p-1)$), there is $\varpi$ with $v(\varpi)=\rho_p$ such that $Y=T(\varpi z)/\varpi\in\mathcal O[[z]]$ and $Y\equiv\sum_{j\ge0}z^{q_p^j}\pmod{\pi_p}$.
+\end{lemma}
+\begin{proof}
+Multiplication by $\pi_p$ on the formal group of the curve is a Lubin--Tate endomorphism (\cite[\S1, Lemma~1]{LT}): in the parameter $T$, $T(\pi_pz)=\pi_pT+b_1T^{q_p}+\cdots$ with $b_1$ a unit. Take
+$\varpi^{q_p-1}=-\pi_p/b_1$. Then $Y(\pi_pz)/\pi_p=Y-Y^{q_p}+\pi_pE(Y)$ with $E$ integral, and since $Y=z+\cdots$,
+$Y(\pi_pz)/\pi_p\equiv z\pmod{\pi_p}$. So $Y\equiv z+Y^{q_p}\pmod{\pi_p}$; iterating in characteristic $p$, where $q_p$-th powers are additive,
+$Y\equiv\sum_jz^{q_p^j}$.
+\end{proof}
+
+\begin{theorem}[The exponent on one curve]\label{thm:one-curve}
+There is $\varpi$ with $v(\varpi)=\rho_p$ such that $\theta(\varpi z)=W\exp(c_\varpi\Xi_1)$ with $W\in\mathcal O[[z]]$ and
+$\Xi_1\in\mathcal O[[z]]$ with $\Xi_1(0)=0$, and modulo $\pi_p$, $\Xi_1$ has only terms $(z^{p^e}z)^{p^j}$ with $e\in I_p^\circ$, with unit coefficients at $z^{p^e}z$ for all $e\in I_p$.
+\end{theorem}
+\begin{proof}
+\emph{Step 1.} By definition $c_\varpi\Xi_1=-g^\flat(\varpi z)$, so $\theta(\varpi z)=\exp(g^\flat-g)(\varpi z)\cdot\exp(c_\varpi\Xi_1)$, and
+$W=\exp(g^\flat-g)(\varpi z)$ is integral by Lemma~\ref{lem:flat-integral} since $y(\varpi z)$ is integral for $v(\varpi)\ge\rho_p$.
+
+\emph{Step 2 (functional equation).} Taking the parts in degrees $\equiv p+1$ of Lemma~\ref{lem:frob} gives
+$q_pg^\flat(z)-g^\flat(\pi_pz)=\pi_p\bigl(lT^{i_0}+T^{i_0+q_p-1}H\bigr)$ with $l\in\mathcal O$, $H\in\mathcal O[[T]]$. Choose $\varpi$ with $\varpi^{q_p-1}=\pi_p$ up to a unit, so that
+$v(\varpi)=\rho_p$, and write $T(\varpi z)=\varpi Y$ with $Y\in\mathcal O[[z]]$. Substituting $\varpi z$ and dividing by
+$q_pc_\varpi$, whose quotient $\pi_p\varpi^{i_0}/(q_pc_\varpi)$ has norm one,
+gives for some $\lambda\in\mathcal O$ 
+\[
+\Bigl(1-\frac{\pi_p^n}{q_p}\Bigr)[z^n]\Xi_1\equiv\lambda\,[z^n]Y^{i_0}\pmod{\pi_p}\qquad\text{for all }n.
+\]
+\emph{Step 3 (solving).} $\Xi_1$ has no terms below degree $i_0$, and for $n>2$,
+$v(\pi_p^n/q_p)\ge v(\pi_p)$, so $[z^n]\Xi_1\equiv\lambda[z^n]Y^{i_0}$; in particular $\Xi_1$ is
+integral. Take $\varpi$ as in Lemma~\ref{lem:scaledT}, so $Y\equiv\sum_jz^{q_p^j}\pmod{\pi_p}$. Hence: for inert $p$,
+$\Xi_1\equiv\lambda Y^{p+1}\equiv\lambda\bigl(\sum_{i\ \rm odd}z^{p^i}\bigr)\bigl(\sum_{i\ \rm even}z^{p^i}\bigr)$, a combination of
+$z^{p^{i}}z^{p^{i'}}=(z^{p^{e}}z)^{p^{j}}$ with $e=|i-i'|$ odd; for $p=d$, $\Xi_1\equiv\lambda(Y^2-z^2/2)$ and
+$Y^2\equiv(\sum_iz^{p^i})^2$.
+
+\emph{Step 4.} By Lemma~\ref{lem:unit}, $[z^{p+1}]\Xi_1$ is a unit for every non-split $p$. Since $[z^{p+1}]\Xi_1\equiv\lambda\pmod{\pi_p}$ for inert $p$ and $[z^{d+1}]\Xi_1\equiv 2\lambda\pmod{\pi_d}$ for $p=d$ (with $2\in\mathcal O^\times$), $\lambda$ is a unit in both cases, and the coefficient of $z^{p^e}z$ in $\Xi_1$ is congruent modulo $\pi_p$ to $\lambda$ (inert $p$, $e\in I_p$ odd) or $2\lambda$ ($p=d$, $e\in I_d=\Z_{\ge 1}$), hence a unit for all $e\in I_p$.
+\end{proof}
+
+\begin{theorem}[Normal form of theta products]\label{thm:nf-products}
+Let $u_j\in E^n$ be vectors integral above $p$ with multiplicities $m_j$ forming a resolution of the
+identity, $z=\sum_jm_j(u_j^\dagger z)u_j$. Then $\prod_j\theta(u_j^\dagger z)^{m_j}$ times
+any integral series in the $y(u_j^\dagger z)$ has the normal form of Definition~\ref{def:normalform} (with $l_{e,0}\in\mathcal O^\times$ for all $e\in I_p$).
+\end{theorem}
+\begin{lemma}\label{lem:frob-places}
+Let $p$ be inert, $e$ odd, and $\alpha\in E$ integral above $p$. For every infinite place $\tau$, with embedding $\Phi_\tau$ of the CM type,
+$\Phi_\tau(\alpha)^{p^e}\equiv\overline{\Phi_{-p^e\tau}(\alpha)}\pmod{\pi_p}$ in $\mathcal O$. (For $p=d$ the same holds for all $e$.)
+\end{lemma}
+\begin{proof}
+$p\nmid q_1$ (the primes dividing $q_1$ split in $K$), so $p$ is unramified in $E$ and the Frobenius $\mathrm{Fr}_p$ at a prime above $p$ satisfies
+$\Phi_\tau(\alpha)^{p}\equiv\Phi_\tau(\mathrm{Fr}_p\alpha)$. On $\zeta$, $\mathrm{Fr}_p^e$ is $\zeta\mapsto\zeta^{p^e}$; on $K$ it is complex conjugation as $p$ is inert and $e$
+odd. The embeddings of the CM type all restrict to one embedding of $K$, and $\Phi_\sigma(\zeta)=\zeta_\C^{\sigma}$ for a fixed
+primitive root $\zeta_\C$. Hence $\Phi_\tau\circ\mathrm{Fr}_p^e$ and $\overline{\Phi_{-p^e\tau}}$ agree on $K$ (both give the conjugate embedding) and on
+$\zeta$ (both give $\zeta_\C^{p^e\tau}$), so they are equal. For $p=d$, $\sqrt{-d}\equiv-\sqrt{-d}\pmod{\pi_d}$, so conjugation on $K$ is trivial modulo $\pi_d$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:nf-products}]
+Let $w_j=u_j^\dagger z=\sum_{\tau,c}\overline{\Phi_\tau(u_{j,c})}z_{\tau,c}$, integral linear forms. By Theorem~\ref{thm:one-curve} applied to $w_j$,
+$\prod_j\theta(\varpi w_j)^{m_j}=\prod_jW(w_j)^{m_j}\cdot\exp\bigl(c_\varpi\sum_jm_j\Xi_1(w_j)\bigr)$, and the integral series in the $y(u_j^\dagger\varpi z)$ are
+integral. Modulo $\pi_p$, $\sum_jm_j\Xi_1(w_j)\equiv\sum_{e,i}\lambda_{e,i}\sum_jm_j(w_j^{p^e}w_j)^{p^i}\equiv\sum_{e,i}\lambda_{e,i}\bigl(\sum_jm_jw_j^{p^e}w_j\bigr)^{p^i}$ (Fermat:
+$m_j^{p^i}\equiv m_j$). Since $E$ is a CM field, $\overline{\Phi_\tau(u)}=\Phi_\tau(\bar u)$; Lemma~\ref{lem:frob-places} applied to $\bar u$ gives
+$\overline{\Phi_\tau(u)}^{\,p^e}\equiv\overline{\Phi_{\tau'}(\bar u)}=\Phi_{\tau'}(u)$ with $\tau'=-p^e\tau$, so
+\[
+\sum_jm_jw_j^{p^e}w_j\equiv\sum_{\tau,c}z_{\tau,c}^{p^e}\Bigl(\sum_jm_j\,w_j\,\Phi_{\tau'}(u_{j,c})\Bigr)=\sum_{\tau,c}z_{\tau,c}^{p^e}z_{\tau',c}=\Gamma_e\pmod{\pi_p}
+\]
+by the resolution identity $z=\sum_jm_jw_ju_j$. Finally, if the exponent is changed
+by $\pi_pY$ with $Y$ integral, $\exp(c_\varpi\pi_pY)$ is integral since $v(c_\varpi\pi_p)=\frac1{p-1}$ (proof of Lemma~\ref{lem:nf-integral}), and can be
+absorbed into $W$.
+\end{proof}

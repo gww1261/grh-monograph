@@ -1,0 +1,310 @@
+\section{The analytic inputs of Theorem~B}\label{sec:spanning}
+
+In this section we combine the unfolding theorem and bad-type rarity of Part~I with the second-moment bounds of Section~\ref{sec:secondmoment} to establish the analytic inputs of Theorem~B: the target dimension bound, the smallness of the bad-type projection, the near-isometry theorem for $e_0 P$, and Proposition~\ref{prop:spanning-inputs}.
+
+\subsection{Set-up and summary of inputs (B1)--(B4)}
+
+Let $D$ be admissible data over a CM field $E$ with Weil data, and let $S$ be the associated admissible filling of shape $(\varrho, k)$ (Paper~I~\cite{PaperI}). The finite group
+\[
+\bar{G} = \bar{G}_0 \times \bar{G}_1, \qquad
+\bar{G}_i = \prod_{w \in \mathcal{W}_i} \mathrm{GL}_r(\mathbb{F}_w),
+\]
+acts unitarily by $\rho$ on the space $\mathcal{M}(Y_0)$ of algebraic modular forms of principal level $J$ on $Y_0$. The space $\mathcal{S}_{\mathrm{all}}$ of all source forms is identified via its orthonormal basis of pairs $(c, i) \in \mathcal{C} \times \mathcal{I}$ with $\C^{\mathcal{C} \times \mathcal{I}}$ of dimension $D_X = (\#\mathcal{C})(\#\mathcal{I})$. Let $\mathrm{vol}(J) > 0$ be the measure of the principal level $J$ and $\nu > 0$ the unipotent covolume. Define the positive scale factor and the scaled Poincar\'e map
+\[
+c_{\mathrm{sc}} = \bigl(\mathrm{vol}(J)\, \nu\bigr)^{-1/2} > 0, \qquad
+P = c_{\mathrm{sc}}\, \mathcal{P} : \C^{\mathcal{C} \times \mathcal{I}} \longrightarrow \mathcal{M}(Y_0),
+\]
+and set $P_s = P^* \rho(s) P$ for $s \in \bar{G}$. We recall the four inputs already proved in Part~I and Section~\ref{sec:secondmoment}:
+\begin{itemize}
+\item[(B1)] (\emph{Unfolding}; Theorem~\ref{thm:petersson-poincare} and Theorem~\ref{thm:series-period} of Section~\ref{sec:unfolding}.) For every $s \in \bar{G}$ and all basis vectors $e_{(c,i)}, e_{(c',j)}$,
+\[
+\bigl\langle \rho(s) \mathcal{P} e_{(c',j)},\, \mathcal{P} e_{(c,i)} \bigr\rangle
+= \mathrm{vol}(J)\, A(c, s, c')_{i,j}.
+\]
+By Lemma~\ref{lem:blocks-basic}(i), the scaled Poincar\'e map $P = c_{\mathrm{sc}}\, \mathcal{P}$ has amplitude blocks in the sense of Definition~\ref{def:amplitude-blocks}.
+\item[(B2)] (\emph{Moment bounds}; Proposition~\ref{prop:b2ab} and Theorem~\ref{thm:second-moment} of Section~\ref{sec:secondmoment}.) For $(P, \rho)$ having amplitude blocks with $\rho$ unitary:
+\begin{enumerate}[label=(\alph*)]
+\item $\sum_{s \in \Omega_i} \|P_s - r_\psi(s)\|^2 \le b^{-12}\, \mathcal{D}_{\mathrm{id}}$ for $i \in \{0,1\}$, where $\Omega_i = \bar{R}_0 \bar{G}_i$;
+\item $\|P^* P - 1\|^2 \le b^{-12}\, D_X$;
+\item $\sum_{s \in \bar{G}} \|P_s\|^2 \le (1 + 9b^{-4})\, \mathcal{D}_{\mathrm{main}}$.
+\end{enumerate}
+\item[(B3)] (\emph{Bad types are rare}; Proposition~\ref{prop:B3} and Theorem~\ref{thm:bad-share} of Section~\ref{sec:badtypes}.) For each $i \in \{0,1\}$, let $g_i \in \C[\bar{G}_i]$ be the sum of the central idempotents attached to good tuples of allowed polynomials of degree $r$ at $\mathcal{W}_i$ containing a primitive member. Then $g_i$ is a central idempotent of $\C[\bar{G}_i]$, the tensor product $g_0 \otimes g_1 \in \C[\bar{G}]$ acts through $\rho$ as the good-type projector $e_0$, and
+\[
+\re\bigl((1 - g_i)(1)\bigr) \le \frac{1}{2}\, b^{-8}.
+\]
+\item[(B4)] (\emph{Equal multiplicities and mass formula}; Proposition~\ref{prop:equal-mult} of Section~\ref{sec:unfolding-inputs}.) The dimension $d_T = \dim_{\C}\mathcal{T}$ of the good forms on $Y_0$ equals the dimension of the good forms of principal level on the definite space $W_m$. At a free level of index $m_0$ in the maximal level, the algebraic modular forms of weight $\lambda$ have dimension $m_0\, \mathrm{mass}_r\, \dim \lambda$ (Gross~\cite{Gross}).
+\end{itemize}
+
+\subsection{Dimension of the target space}
+
+\begin{lemma}[Dimension of principal-level forms on $W_m$ and target dimension bound]\label{lem:dT-mass}
+The space $\mathcal{M}(W_m)$ of principal-level algebraic modular forms on the definite space $W_m$ has dimension
+\[
+\dim_{\C} \mathcal{M}(W_m) = (\#\bar{G})\, \mathrm{mass}_r \prod_{v \in \Phi} \mathrm{deg}_v(2\varsigma_v)
+= (\#\bar{G})\, \mathrm{deg}\, \mathrm{mass}_r,
+\]
+and consequently
+\[
+d_T \le (\#\bar{G})\, \mathrm{deg}\, \mathrm{mass}_r.
+\]
+\end{lemma}
+
+\begin{proof}
+At every infinite place $v \in \Phi$, the entries of the target parameter $2\varsigma_v$ decrease strictly along the numbering of the basis of $Y_0$, so the Harish-Chandra parameter $(1, 2\varsigma_v)$ has a positive gap and corresponds to an irreducible algebraic representation $\lambda = \bigotimes_{v \in \Phi} \lambda_v$ of the compact unitary group, whose dimension $\dim \lambda_v$ equals the compact formal degree $\mathrm{deg}_v(2\varsigma_v)$ by Weyl's dimension formula. On the other hand, by Paper~II~\cite{PaperII}, the local discrete-series Bessel degree at $v$ is given by the same Harish-Chandra--Weyl formula for $2\varsigma_v$, so
+\[
+\dim \lambda = \prod_{v \in \Phi} \mathrm{deg}_v(2\varsigma_v) = \mathrm{deg}.
+\]
+The principal level $J$ on $W_m$ is free (the stabilizer of every class is trivial) and has index $\#\bar{G}$ in the maximal compact level whose class sum equals $\mathrm{mass}_r$. Therefore the class number at level $J$ is $(\#\bar{G})\, \mathrm{mass}_r$, and by~(B4),
+\[
+\dim_{\C}\mathcal{M}(W_m) = (\#\bar{G})\, \mathrm{mass}_r\, \dim \lambda = (\#\bar{G})\, \mathrm{deg}\, \mathrm{mass}_r.
+\]
+Finally, by Proposition~\ref{prop:equal-mult}, $d_T$ equals the dimension of the subspace of good forms inside $\mathcal{M}(W_m)$, whence $d_T \le \dim_{\C}\mathcal{M}(W_m) = (\#\bar{G})\, \mathrm{deg}\, \mathrm{mass}_r$.
+\end{proof}
+
+\subsection{Central idempotents, the induced unipotent character, and bad types}
+
+In this subsection we bound $\|(1 - e_0) P\|^2$ for any $(P, \rho)$ having amplitude blocks with $\rho$ unitary. Throughout, a \emph{central projection} (or central idempotent) $x = \sum_{s \in H} x(s)\, s \in \C[H]$ of a finite group $H$ satisfies $x^2 = x$ and $x(g s g^{-1}) = x(s)$ for all $g, s \in H$. In any unitary representation $\rho$ of $H$, $\rho(x)$ is an orthogonal (self-adjoint idempotent) projection. Moreover, $(\#H)\, x$ is a character of $H$, so $x(s^{-1}) = \overline{x(s)}$, and comparing the coefficient of $1$ in $x^2 = x$ gives the basic $L^2$-identity
+\begin{equation}\label{eq:central-proj-l2}
+\sum_{s \in H} |x(s)|^2 = \sum_{s \in H} x(s)\, x(s^{-1}) = x(1) = \re\bigl(x(1)\bigr).
+\end{equation}
+We embed $\bar{G}_i$ into $\bar{G} = \bar{G}_0 \times \bar{G}_1$ via $\iota_i : \bar{G}_i \hookrightarrow \bar{G}$, setting the $(1-i)$-component to $1$.
+
+\begin{lemma}[Convolution contraction for the remainder]\label{lem:rem-conv}
+Assume $(P, \rho)$ has amplitude blocks and $\rho$ is unitary. Fix $i \in \{0,1\}$ and let $x \in \C[\bar{G}_i]$ be a central idempotent. Set
+\[
+P'_x = \sum_{t \in \bar{G}_i} x(t)\, \bigl(P_{\iota_i(t)} - r_\psi(\iota_i(t))\bigr)
+\in \mathrm{End}_{\C}\bigl(\C^{\mathcal{C} \times \mathcal{I}}\bigr).
+\]
+Then $\|P'_x\|^2 \le D_X / b^{12}$.
+\end{lemma}
+
+\begin{proof}
+For $s \in \bar{G}$, put $P'(s) = P_s - r_\psi(s)$, and define the Hilbert-space-valued function $f : \bar{G} \to \mathrm{End}_{\C}(\C^{\mathcal{C} \times \mathcal{I}})$ (equipped with the Hilbert--Schmidt norm) by $f(s) = P'(s)$ if $s \in \Omega_i = \bar{R}_0 \iota_i(\bar{G}_i)$ and $f(s) = 0$ otherwise. By Lemma~\ref{lem:rpsi}(ii) and~(iv), for every $s \in \bar{R}_0$ and $u \in \bar{G}$ we have $P'(su) = r_\psi(s) P'(u)$. Moreover, for $s \in \bar{R}_0$ and $t \in \bar{G}_i$, the product $s\, \iota_i(t)$ lies in $\Omega_i$, so
+\[
+\sum_{t \in \bar{G}_i} x(t)\, f\bigl(s\, \iota_i(t)\bigr)
+= \sum_{t \in \bar{G}_i} x(t)\, r_\psi(s) P'(\iota_i(t))
+= r_\psi(s)\, P'_x.
+\]
+Since $r_\psi(s)$ is unitary (Lemma~\ref{lem:rpsi}(ii)), this vector has norm $\|r_\psi(s) P'_x\| = \|P'_x\|$.
+
+On the other hand, because $x$ is a central idempotent of $\C[\bar{G}_i]$, right convolution by $x$ along $\iota_i(\bar{G}_i)$ is an orthogonal projection on $\ell^2(\bar{G}; \mathrm{End}_{\C}(\C^{\mathcal{C} \times \mathcal{I}}))$, hence a contraction: changing variables $s \mapsto s^{-1}$ and applying the convolution contraction inequality gives
+\[
+\sum_{s \in \bar{G}} \left\|\sum_{t \in \bar{G}_i} x(t)\, f\bigl(s\, \iota_i(t)\bigr)\right\|^2
+\le \sum_{s \in \bar{G}} \|f(s)\|^2
+= \sum_{s \in \Omega_i} \|P_s - r_\psi(s)\|^2.
+\]
+Restricting the left-hand sum to $s \in \bar{R}_0$ and applying Proposition~\ref{prop:b2ab}(a) yields
+\[
+(\#\bar{R}_0)\, \|P'_x\|^2
+= \sum_{s \in \bar{R}_0} \left\|\sum_{t \in \bar{G}_i} x(t)\, f\bigl(s\, \iota_i(t)\bigr)\right\|^2
+\le b^{-12}\, \mathcal{D}_{\mathrm{id}}
+= (\#\bar{R}_0)\, \frac{D_X}{b^{12}}.
+\]
+Dividing by $\#\bar{R}_0 \ge 1$ gives $\|P'_x\|^2 \le D_X / b^{12}$.
+\end{proof}
+
+Next we analyze the trace of $r_\psi(\iota_i(s))$ via the induced unipotent character. Let $\psi_U : \bar{G} \to \C$ be the additive unipotent character on the reduction of the integral unipotent group $U(\widehat{\mathcal{O}}_E) = K \cap U(\mathbb{A}_{E,f})$, extended by $0$ off this image: if $s \in \bar{G}$ is the reduction of an integral unipotent element $k \in K \cap U(\mathbb{A}_{E,f})$, then $\psi_U(s) = \psi_f(-\sigma_{\mathrm{sr}}(k)/(M\varpi))$ (where $\sigma_{\mathrm{sr}}(k)$ is the sum of the simple-root entries and $\varpi$ generates the different), and $\psi_U(s) = 0$ otherwise. Let
+\[
+\psi_U^\natural(s) = \frac{1}{\#\bar{G}} \sum_{g \in \bar{G}} \psi_U(g s g^{-1})
+\]
+be its average over conjugates in $\bar{G}$. Clearly $\psi_U^\natural$ is a class function on $\bar{G}$.
+
+\begin{lemma}[Trace of $r_\psi$ and $L^2$-bound for $\psi_U^\natural$]\label{lem:char-mean}
+Assume $E$ carries Weil data and $S$ is admissible.
+\begin{enumerate}[label=(\roman*)]
+\item If $s \in \bar{G}$ has $s_j = 1$ for some $j \in \{0,1\}$, then
+\[
+\mathrm{tr}\bigl(r_\psi(s)\bigr) = D_X\, \psi_U(s).
+\]
+\item $\sum_{s \in \bar{G}} |\psi_U^\natural(s)|^2 \le 2$.
+\item If $x \in \C[\bar{G}_i]$ is a central idempotent with $\re(x(1)) \le \frac{1}{2} b^{-8}$, then
+\[
+\re \sum_{s \in \bar{G}_i} x(s)\, \mathrm{tr}\bigl(r_\psi(\iota_i(s))\bigr) \le b^{-4}\, D_X.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) By Lemma~\ref{lem:rpsi}(iii), $\mathrm{tr}(r_\psi(s)) = \nu^{-1} \sum_{c \in \mathcal{C}} \sum_{i \in \mathcal{I}} A_{R_0}(c, s^{-1}, c)_{i,i}$. First suppose $s$ is the reduction of an integral unipotent element $k \in K \cap U(\mathbb{A}_{E,f})$. By the left-equivariance of $A_{R_0}$ under integral unipotent elements, $A_{R_0}(c, s^{-1}, c) = \psi_U(s)\, A_{R_0}(c, 1, c)$ for every $c \in \mathcal{C}$, and $A_{R_0}(c, 1, c) = \nu I_{\mathcal{I}}$. Hence
+\[
+\mathrm{tr}\bigl(r_\psi(s)\bigr)
+= \frac{1}{\nu} \sum_{c \in \mathcal{C}} \sum_{i \in \mathcal{I}} \psi_U(s)\, \nu
+= (\#\mathcal{C})(\#\mathcal{I})\, \psi_U(s) = D_X\, \psi_U(s).
+\]
+Now suppose $s$ is not the reduction of any integral unipotent element. We claim that $R_0 \cap \mathcal{T}(c, s^{-1}, c) = \emptyset$ for every $c \in \mathcal{C}$. Suppose for contradiction that $\gamma \in R_0 \cap \mathcal{T}(c, s^{-1}, c)$, so $k = h_c^{-1} \gamma h_c \in K$ reduces to $s^{-1}$ (hence $k_j = 1$ above $p_j$). Write $\gamma = u \delta$ with $u \in U(E)$ and $\delta \in U(X_0)(E)$; then $k = u' y$ with $u' \in U(\mathbb{A}_{E,f})$ and $y = h_c^{-1} \delta h_c \in U(X_0)(\mathbb{A}_{E,f})$. Since $k$ is integral, its $U(X_0)$-component $y$ is integral, and each entry of $y$ coincides with an entry of $k$ or of $1$, so $y$ reduces to $1$ at every $w \in \mathcal{W}_j$. By freeness of the level at $p_j$, $\delta = 1$, whence $y = 1$ and $k \in K \cap U(\mathbb{A}_{E,f})$. Then $k^{-1} \in K \cap U(\mathbb{A}_{E,f})$ has reduction $s$, a contradiction. Thus all sums vanish and $\mathrm{tr}(r_\psi(s)) = 0 = D_X\, \psi_U(s)$.
+
+(ii) Let $T = \bigcup_{i \in \{0,1\}} \bigcup_{w \in \mathcal{W}_i} \{w, \bar{w}\}$ be the conjugation-stable set of chosen places and their conjugates. Since $M = p_0 p_1$ is supported precisely on $T$, the inverse finite idele $M^{-1}$ is integral off $T$. By Paper~II~\cite{PaperII}, the product of completions at $T$ carries a large filling datum $F$ of modulus $M$ with $3\varrho + 6$ hyperbolic pairs and $k - (6\varrho + 13)$ orthonormal vectors, group measure $\mu$, maximal integral subgroup $K_T$, and principal congruence subgroup $K_T(M)$. Let $\chi_M$ be the extended Bessel character on $G_T$, equal to $\psi_f(-\sigma_{\mathrm{sr}}(u)/(M\varpi))$ on $u K_T(M)$ for $u \in U_T$ and $0$ off $U_T K_T(M)$.
+
+For every $l \in K$, we have $\chi_M(l_T) = \psi_U(\mathrm{red}(l))$: indeed, if $\mathrm{red}(l) = \mathrm{red}(k)$ for an integral unipotent $k$, then $k_T^{-1} l_T \in K_T(M)$ and $\chi_M(l_T) = \psi_U(\mathrm{red}(k))$; conversely, if $\chi_M(l_T) \neq 0$, then $l_T \in u K_T(M)$ for some $u \in K_T \cap U_T$, which lifts to an integral unipotent $k \in K \cap U(\mathbb{A}_{E,f})$ with $k_T = u$ and $\mathrm{red}(k) = \mathrm{red}(l)$.
+
+Since reduction $K \to \bar{G}$ is surjective, choose a section $\sigma : \bar{G} \to K$ with $\mathrm{red}(\sigma(s)) = s$. Set $a(z) = \int_{K_T} \chi_M(y z y^{-1})\, d\mu(y)$ for $z \in G_T$. For any $l \in K$, left-invariance of $\mu$ on $K_T$ gives $\int_{K_T} \chi_M(\sigma(g)_T y l_T y^{-1} \sigma(g)_T^{-1})\, d\mu(y) = a(l_T)$ for each $g \in \bar{G}$. Summing over $g \in \bar{G}$ and lifting $y \in K_T$ to an element $k_y \in K$, the integrand becomes
+\[
+\sum_{g \in \bar{G}} \psi_U\bigl(g\, \mathrm{red}(k_y)\, \mathrm{red}(l)\, \mathrm{red}(k_y)^{-1} g^{-1}\bigr)
+= (\#\bar{G})\, \psi_U^\natural(\mathrm{red}(l)),
+\]
+independent of $y$. Integrating over $K_T$ and dividing by $\#\bar{G}$ yields
+\[
+a(l_T) = \mu(K_T)\, \psi_U^\natural\bigl(\mathrm{red}(l)\bigr).
+\]
+Now consider the cosets $C_s = \sigma(s)_T K_T(M)$ ($s \in \bar{G}$). Because $K_T$ normalizes $K_T(M)$ and $\chi_M$ is right $K_T(M)$-invariant, $a(z)$ is constant on each $C_s$ with value $a(\sigma(s)_T) = \mu(K_T)\, \psi_U^\natural(s)$. Moreover, the cosets $C_s$ are pairwise disjoint since the reductions $\mathrm{red}(\sigma(s)) = s$ are distinct. Therefore, applying the mass-integral estimate of Paper~II~\cite{PaperII} (valid since $k \ge n + 2 \cdot 10^9 n^4$) and the lower bound $2^{-n} \le \mu(K_T)$, we obtain
+\begin{align*}
+\mu(K_T(M))\, \mu(K_T)^2 \sum_{s \in \bar{G}} |\psi_U^\natural(s)|^2
+&= \sum_{s \in \bar{G}} \int_{C_s} |a(z)|^2\, d\mu(z)
+\le \int_{G_T} |a(z)|^2\, d\mu(z) \\
+&\le \mu(K_T)\, \mu(K_T(M))\, \bigl(\mu(K_T) + 2^{-n}\bigr) \\
+&\le 2\, \mu(K_T)^2\, \mu(K_T(M)).
+\end{align*}
+Canceling the positive factor $\mu(K_T)^2 \mu(K_T(M))$ gives $\sum_{s \in \bar{G}} |\psi_U^\natural(s)|^2 \le 2$.
+
+(iii) For $s \in \bar{G}_i$, the element $\iota_i(s)$ has $(1-i)$-component equal to $1$, so part~(i) gives $\mathrm{tr}(r_\psi(\iota_i(s))) = D_X\, \psi_U(\iota_i(s))$. Because $x$ is a class function on $\bar{G}_i$, for every $g = (g_0, g_1) \in \bar{G}$ we have $g \iota_i(s) g^{-1} = \iota_i(g_i s g_i^{-1})$, so changing variables $s \mapsto g_i^{-1} s g_i$ yields
+\[
+\sum_{s \in \bar{G}_i} x(s)\, \psi_U\bigl(g \iota_i(s) g^{-1}\bigr)
+= \sum_{s \in \bar{G}_i} x(s)\, \psi_U(\iota_i(s)).
+\]
+Averaging over $g \in \bar{G}$ replaces $\psi_U$ by $\psi_U^\natural$:
+\[
+\sum_{s \in \bar{G}_i} x(s)\, \psi_U(\iota_i(s))
+= \sum_{s \in \bar{G}_i} x(s)\, \psi_U^\natural(\iota_i(s)).
+\]
+By Cauchy--Schwarz, \eqref{eq:central-proj-l2}, the hypothesis $\re(x(1)) \le \frac{1}{2} b^{-8}$, and part~(ii) (as $\iota_i$ is injective),
+\begin{align*}
+\left|\sum_{s \in \bar{G}_i} x(s)\, \psi_U^\natural(\iota_i(s))\right|^2
+&\le \left(\sum_{s \in \bar{G}_i} |x(s)|^2\right)
+\left(\sum_{s \in \bar{G}_i} |\psi_U^\natural(\iota_i(s))|^2\right) \\
+&\le \frac{1}{2}\, b^{-8} \cdot 2 = b^{-8}.
+\end{align*}
+Taking square roots and multiplying by $D_X$ gives
+\[
+\re \sum_{s \in \bar{G}_i} x(s)\, \mathrm{tr}\bigl(r_\psi(\iota_i(s))\bigr)
+\le D_X \left|\sum_{s \in \bar{G}_i} x(s)\, \psi_U^\natural(\iota_i(s))\right|
+\le b^{-4}\, D_X. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Norm of the bad-type part]\label{lem:bad-part}
+Assume $E$ carries Weil data, $(P, \rho)$ has amplitude blocks, and $\rho$ is unitary.
+\begin{enumerate}[label=(\roman*)]
+\item Let $i \in \{0,1\}$ and let $x \in \C[\bar{G}_i]$ be a central idempotent with $\re(x(1)) \le \frac{1}{2} b^{-8}$. Writing $e = \rho(\iota_i(x))$, we have
+\[
+\|e P\|^2 \le 2 b^{-4}\, D_X.
+\]
+\item Let $g_0 \in \C[\bar{G}_0]$ and $g_1 \in \C[\bar{G}_1]$ be central idempotents with $\re((1 - g_i)(1)) \le \frac{1}{2} b^{-8}$ for $i \in \{0,1\}$, and let $e_0 = \rho(g_0 \otimes g_1)$. Then
+\[
+\|(1 - e_0) P\|^2 \le 4 b^{-4}\, D_X.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Since $x$ is a central idempotent and $\rho$ is unitary, $e = \rho(\iota_i(x))$ is an orthogonal projection ($e^* = e = e^2$), so $(eP)^*(eP) = P^* e P$. Expanding $e = \sum_{t \in \bar{G}_i} x(t)\, \rho(\iota_i(t))$ and setting $P'_x = \sum_{t \in \bar{G}_i} x(t) (P_{\iota_i(t)} - r_\psi(\iota_i(t)))$, we obtain
+\begin{align*}
+\|e P\|^2
+&= \mathrm{tr}(P^* e P)
+= \re \sum_{t \in \bar{G}_i} x(t)\, \mathrm{tr}\bigl(P_{\iota_i(t)}\bigr) \\
+&= \re \sum_{t \in \bar{G}_i} x(t)\, \mathrm{tr}\bigl(r_\psi(\iota_i(t))\bigr) + \re\,\mathrm{tr}(P'_x).
+\end{align*}
+The first term is at most $b^{-4} D_X$ by Lemma~\ref{lem:char-mean}(iii). For the second term, writing $\mathrm{tr}(P'_x) = \langle I, P'_x\rangle_{\mathrm{HS}}$ where $\|I\|^2 = D_X$, Cauchy--Schwarz and Lemma~\ref{lem:rem-conv} give
+\[
+\bigl(\re\,\mathrm{tr}(P'_x)\bigr)^2
+\le \|I\|^2\, \|P'_x\|^2
+\le D_X \cdot \frac{D_X}{b^{12}}
+\le \frac{D_X^2}{b^8}
+= \bigl(b^{-4} D_X\bigr)^2,
+\]
+since $b \ge 1000$. Thus $\re\,\mathrm{tr}(P'_x) \le b^{-4} D_X$, and adding the two bounds yields $\|e P\|^2 \le 2 b^{-4} D_X$.
+
+(ii) Write $e^{(0)} = \rho(\iota_0(g_0))$ and $e^{(1)} = \rho(\iota_1(g_1))$, so $e_0 = e^{(0)} e^{(1)}$ and $e^{(0)}$ is an orthogonal projection. For every vector $y \in V$, splitting $(1 - e^{(0)} e^{(1)}) y$ orthogonally via $e^{(0)}$ and $1 - e^{(0)}$ uses $e^{(0)}(1 - e^{(0)} e^{(1)}) = e^{(0)}(1 - e^{(1)})$ and $(1 - e^{(0)})(1 - e^{(0)} e^{(1)}) = 1 - e^{(0)}$ to give
+\[
+\|(1 - e^{(0)} e^{(1)}) y\|^2
+= \|e^{(0)}(1 - e^{(1)}) y\|^2 + \|(1 - e^{(0)}) y\|^2
+\le \|(1 - e^{(1)}) y\|^2 + \|(1 - e^{(0)}) y\|^2.
+\]
+Summing this over $y = P e_{(c,j)}$ for all basis vectors of $\C^{\mathcal{C} \times \mathcal{I}}$ yields
+\[
+\|(1 - e_0) P\|^2 \le \|(1 - e^{(0)}) P\|^2 + \|(1 - e^{(1)}) P\|^2.
+\]
+Since each $1 - g_i$ is a central idempotent of $\C[\bar{G}_i]$ with $\re((1 - g_i)(1)) \le \frac{1}{2} b^{-8}$, part~(i) bounds each summand by $2 b^{-4} D_X$, giving $\|(1 - e_0) P\|^2 \le 4 b^{-4} D_X$.
+\end{proof}
+
+\subsection{Near isometry of \texorpdfstring{$e_0 P$}{e0 P} and the analytic inputs}
+
+\begin{definition}[Near isometry]\label{def:near-isometry}
+Let $S$ and $T$ be finite-dimensional complex Hilbert spaces. A linear map $A : S \to T$ is a \emph{near isometry with error $\varepsilon \in \R$} if
+\[
+\|A\, \mathrm{pr}_U\|^2 \ge \dim_{\C} U - \varepsilon\, \dim_{\C} S
+\qquad\text{for every subspace } U \subset S,
+\]
+where $\mathrm{pr}_U \in \mathrm{End}_{\C}(S)$ denotes the orthogonal projection onto $U$.
+\end{definition}
+
+\begin{theorem}[Near isometry of $e_0 P$]\label{thm:near-isometry}
+Assume $E$ carries Weil data, $(P, \rho)$ has amplitude blocks, and $\rho$ is unitary. Let $g_0 \in \C[\bar{G}_0]$ and $g_1 \in \C[\bar{G}_1]$ be central idempotents with $\re((1 - g_i)(1)) \le \frac{1}{2} b^{-8}$ for $i \in \{0,1\}$, and set $e_0 = \rho(g_0 \otimes g_1)$. Then $e_0 P$ is a near isometry with error $5 b^{-4}$: for every subspace $U \subset \C^{\mathcal{C} \times \mathcal{I}}$,
+\[
+\|e_0 P\, \mathrm{pr}_U\|^2 \ge \dim_{\C} U - 5 b^{-4}\, D_X.
+\]
+In particular, this holds for the scaled Poincar\'e map $P = c_{\mathrm{sc}}\, \mathcal{P}$ and the good-type projector $e_0$.
+\end{theorem}
+
+\begin{proof}
+Let $U \subset \C^{\mathcal{C} \times \mathcal{I}}$ be any subspace and write $p = \mathrm{pr}_U$, so $p^* = p = p^2$ and $\|p\|^2 = \mathrm{tr}(p) = \dim_{\C} U \le D_X$. First,
+\begin{align*}
+\|P p\|^2 - \dim_{\C} U
+&= \mathrm{tr}(p P^* P p) - \mathrm{tr}(p)
+= \mathrm{tr}\bigl(p (P^* P - I)\bigr) \\
+&= \re\,\langle p,\, P^* P - I\rangle_{\mathrm{HS}}.
+\end{align*}
+By Cauchy--Schwarz and Proposition~\ref{prop:b2ab}(b),
+\[
+\bigl|\re\,\langle p,\, P^* P - I\rangle_{\mathrm{HS}}\bigr|^2
+\le \|p\|^2\, \|P^* P - I\|^2
+\le D_X \cdot \frac{D_X}{b^{12}}
+\le \frac{D_X^2}{b^8}
+= (b^{-4} D_X)^2,
+\]
+whence $\|P p\|^2 \ge \dim_{\C} U - b^{-4} D_X$.
+
+Second, because $g_0 \otimes g_1$ is a central idempotent of $\C[\bar{G}]$ and $\rho$ is unitary, $e_0$ is an orthogonal projection. Hence for every vector $y$, $\|y\|^2 = \|e_0 y\|^2 + \|(1 - e_0) y\|^2$, and summing over an orthonormal basis of $\C^{\mathcal{C} \times \mathcal{I}}$ gives
+\[
+\|P p\|^2 = \|e_0 P p\|^2 + \|(1 - e_0) P p\|^2.
+\]
+Since $\|p v\| \le \|v\|$ for all $v$, taking adjoints gives $\|(1 - e_0) P p\| = \|p ((1 - e_0) P)^*\| \le \|((1 - e_0) P)^*\| = \|(1 - e_0) P\|$. Applying Lemma~\ref{lem:bad-part}(ii), we obtain
+\[
+\|e_0 P p\|^2
+= \|P p\|^2 - \|(1 - e_0) P p\|^2
+\ge (\dim_{\C} U - b^{-4} D_X) - 4 b^{-4} D_X
+= \dim_{\C} U - 5 b^{-4} D_X.
+\]
+Finally, by~(B1) and~(B3), the scaled Poincar\'e map $P = c_{\mathrm{sc}}\, \mathcal{P}$ has amplitude blocks and the good-type projector $e_0 = \rho(g_0 \otimes g_1)$ satisfies the central-idempotent hypotheses, so the conclusion applies to $e_0 P$.
+\end{proof}
+
+We now assemble the analytic inputs needed for the final proof of Theorem~B in Section~\ref{sec:thmB}.
+
+\begin{proposition}[The analytic inputs]\label{prop:spanning-inputs}
+For the scaled Poincar\'e map $P = c_{\mathrm{sc}}\, \mathcal{P} : \mathcal{S}_{\mathrm{all}} \to \mathcal{M}(Y_0)$, the unitary representation $\rho$ of $\bar{G}$ on $\mathcal{M}(Y_0)$, the central orthogonal projection $e_0$ onto the target space $\mathcal{T} = e_0 \mathcal{M}(Y_0)$ of dimension $d_T = \dim_{\C}\mathcal{T}$, and $\varepsilon = (8b^2)^{-1}$:
+\begin{enumerate}[label=(\arabic*)]
+\item $d_T \ge 1$;
+\item $e_0 P$ is a near isometry with error $\varepsilon$; and
+\item $\displaystyle d_T \cdot \frac{1}{\#\bar{G}} \sum_{s \in \bar{G}} \|P^* \rho(s) P\|^2 \le (1 + \varepsilon)\, (\dim_{\C}\mathcal{S}_{\mathrm{all}})^2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Set $\varepsilon = (8b^2)^{-1}$. Since $b \ge 1000$, we have $5 b^{-4} \le \varepsilon$ and $9 b^{-4} \le \varepsilon$ (as $8 \cdot 9 = 72 \le 10^6 \le b^2$).
+
+First, by Theorem~\ref{thm:near-isometry}, $e_0 P$ is a near isometry with error $5 b^{-4}$, hence also with the larger error $\varepsilon$, proving~(2).
+
+Second, applying the near-isometry bound with $U = \C^{\mathcal{C} \times \mathcal{I}}$ gives
+\[
+\|e_0 P\|^2 \ge (1 - 5 b^{-4})\, D_X > 0,
+\]
+since $5 b^{-4} < 1$ and $D_X = \dim_{\C}\mathcal{S}_{\mathrm{all}} \ge 1$. Thus $e_0 P \neq 0$, so the range $\mathcal{T} = e_0 \mathcal{M}(Y_0)$ has dimension $d_T \ge 1$, proving~(1).
+
+Third, combining Lemma~\ref{lem:dT-mass} and Theorem~\ref{thm:second-moment} (applied via~(B1)), the factor $\mathrm{deg} \cdot \mathrm{mass}_r > 0$ cancels the denominator of $\mathcal{D}_{\mathrm{main}} = D_X^2 / (\mathrm{deg} \cdot \mathrm{mass}_r)$, yielding
+\begin{align*}
+d_T \sum_{s \in \bar{G}} \|P^* \rho(s) P\|^2
+&\le \bigl((\#\bar{G})\, \mathrm{deg}\, \mathrm{mass}_r\bigr) \cdot (1 + 9b^{-4})\, \frac{D_X^2}{\mathrm{deg} \cdot \mathrm{mass}_r} \\
+&= (\#\bar{G})\, (1 + 9b^{-4})\, D_X^2
+\le (\#\bar{G})\, (1 + \varepsilon)\, (\dim_{\C}\mathcal{S}_{\mathrm{all}})^2.
+\end{align*}
+Dividing by $\#\bar{G}$ establishes~(3).
+\end{proof}

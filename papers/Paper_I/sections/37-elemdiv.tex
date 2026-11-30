@@ -1,0 +1,1126 @@
+\section{The theorem on elementary divisors}\label{sec:elemdiv}
+
+We begin by recording the local prime-sum gains, losses, and exceptional primes used throughout the divisibility sections, and then prove the elementary divisor theorem in strict bottom-up order: we first establish the depth bound (ED-D), the defect count (ED-Cnt), the averaging map (ED-Av), and the edge conditions (ED-C), then deduce the abstract elementary-divisor theorem for Frobenius-twisted Hecke operators, and finally identify the scaled Hecke operator $Y_{\mathfrak l}=p^{A_{\mathfrak l}}T_{\mathfrak l,\mathfrak r}$ (for an exceptional prime $p<x_1$, $\mathfrak r=\lceil\log_p m\rceil$, a prime $\mathfrak l$ of $E$ above $p$ induced by an $a$-place, and $A_{\mathfrak l}=a\cdot\#\{\tau\in\Phi_a:\tau\text{ induces }\mathfrak l\}$) with such an operator.
+
+\subsection{Local prime sums and the gain}
+For a prime $p$, a real $y$ and a place $\sigma$ put 
+\begin{align*}
+s_p(y,\sigma)&=v(\pi_p)\sum_{e\in I_p}\pos{\frac y{p^e}-\kappa(-p^e\sigma)},\qquad F(p)=\sum_\sigma s_p(\kappa(\sigma),\sigma),\\
+\mathrm{gain}_p&=m\Bigl(\sum_{\tau\in\Phi_a}s_p(a,\tau)+k\,F(p)\Bigr),
+\end{align*}
+where $I_p$ is the set of odd $e\ge1$ ($p$ inert), all $e\ge1$ ($p=d$), or empty ($p$ split).
+
+\begin{lemma}\label{lem:sfin-sp}
+For every $y\le a$ and every place $\sigma$, $s_{\rm fin}(y,\sigma)=2\sum_p\log p\cdot s_p(y,\sigma)$. Hence
+$2\sum_p\mathrm{gain}_p\log p=m\bigl(\sum_{\tau\in\Phi_a}s_{\rm fin}(a,\tau)+k\sum_\sigma s_{\rm fin}(\kappa(\sigma),\sigma)\bigr)$.
+Moreover $\mathrm{gain}_p=0$ if $p$ splits in $K$ or $p\ge x_1$.
+\end{lemma}
+\begin{proof}
+$\Lambda_K(p^e)=\log p\,(1-\chi_K(p)^e)$ equals $2\log p$ for $p$ inert and $e$ odd, $0$ for $p$ inert and $e$ even or $p$ split,
+and $\log d=2\log d\cdot\frac12$ for $p=d$; and $v(\pi_p)=1$ or $\frac12$ accordingly. Group the sum defining $s_{\rm fin}$ by primes.
+If $p\ge x_1$, then $y/p^e-\kappa\le a/x_1-a/x_1\le 0$ for $y\le a$, since $\kappa\ge a/x_1$.
+\end{proof}
+
+\noindent Thus $\sum_p\mathrm{gain}_p\log p$ is exactly half the total prime sum that enters $\main-m\,\rem$, and the
+divisibility asked of the chain at $p$ is the $p$-part of the prime sums.
+
+\begin{definition}\label{def:loss}
+For non-split $p<x_1$: $\mathrm{loss}_p=f\,L^2\,\frac ap$, multiplied by $m$ if $p\equiv\pm1\pmod m$;
+${\mathcal{L}_{\mathrm{all}}}_p=2\,\mathrm{loss}_p$; ${\mathcal{L}_{\mathrm{all}}}_N=2mfb$; otherwise $0$. A pair $(\tau,e)$ is a \emph{collision} if
+$e\in I_p$ and both $\tau$ and $-p^e\tau$ are $a$-places. A prime $p$ is \emph{exceptional} if it is inert, $p\not\equiv\pm1\pmod m$, and the
+order $o_0$ of the class of $-p$ in $(\Z/q_0)^\times$ is odd and $\le\lceil\log_pm\rceil$; then $-p^{o_0}\tau$ is an $a$-place for every $a$-place $\tau$.
+\end{definition}
+
+\subsection{Colengths over a valuation domain}\label{subsec:ed-colength}
+Throughout, $\mathcal O$ is a valuation domain with maximal ideal $\mathfrak m$ and residue field $\kappa$. We use the notion of
+standard finitely generated module theory. We write $\mathrm{Cl}(M,M')\mid z$ (read ``$M'$ has colength dividing $z$ in $M$'') if for every finite family $\Phi_1,\dots,\Phi_n\in M$ there exists an $n\times n$ matrix $m$ over $\mathcal O$ with $\det m\mid z$ such that $\sum_{j=1}^n m_{ij}\Phi_j\in M'$ for all $i$. Neither an inclusion $M'\subseteq M$ nor finite generation is required.
+
+\begin{lemma}\label{lem:cl-basic}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item If $M\subseteq M'$ then $\mathrm{Cl}(M,M')\mid z$ for every $z$.
+\item If $\mathrm{Cl}(M,M')\mid z$ and $\mathrm{Cl}(M',M'')\mid a$, then $\mathrm{Cl}(M,M'')\mid za$.
+\item Let $f:V\to U$ be linear and $\mathrm{Cl}(M,M')\mid z$ in $V$. If $M_1\subseteq f(M)+M_1'$ and $f(M')\subseteq M_1'$, then
+$\mathrm{Cl}(M_1,M_1')\mid z$ in $U$.
+\item Let $A$ be a square matrix over $\mathcal O$ indexed by a finite set $\iota$, and let $L\supseteq A\mathcal O^\iota$. Then
+$\mathrm{Cl}(\mathcal O^\iota,L)\mid\det A$. In particular $\mathrm{Cl}(\mathcal O^\iota,a\mathcal O^\iota)\mid a^{\#\iota}$.
+\item For a submodule $N\subseteq V$, a finite set $s\subset V$ and $z\in\mathcal O$, $\mathrm{Cl}(N+\mathrm{span}\,s,\ N+zV)\mid z^{\#s}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Take the identity matrix. (b) Carry a family $\Phi$ into $M'$ by $m$, then $m\Phi$ into $M''$ by $m'$; then $m'm$ carries $\Phi$
+into $M''$, and $\det(m'm)\mid za$.
+
+(c) Write each member of a family in $M_1$ as $\Phi_j=f(x_j)+y_j$ with $x_j\in M$ and $y_j\in M_1'$. Carry $(x_j)$ into $M'$ by $m$.
+Then $\sum_jm_{ij}\Phi_j=f(\sum_jm_{ij}x_j)+\sum_jm_{ij}y_j$ lies in $f(M')+M_1'\subseteq M_1'$.
+
+(d) Write $A=g\,\mathrm{diag}(d)\,g'$ with $g,g'$ invertible (Smith form over a valuation domain). Let $\Phi_1,\dots,\Phi_n$ be given,
+and replace them by $g^{-1}\Phi_j$. Treat the coordinates $j\in\iota$ one after the other. Among the current vectors choose one whose
+$j$-th coordinate has least valuation. Unimodular row operations make the $j$-th coordinates of all the others zero, since in a
+valuation ring the element of least valuation divides the others. Then multiply the chosen vector by $d_j$. This multiplies the
+determinant by $d_j$. Every later row operation or scaling keeps the property that $d_j$ divides the $j$-th coordinate of every
+vector. After all coordinates are treated, every vector lies in $\mathrm{diag}(d)\mathcal O^\iota$. The accumulated matrix has
+determinant dividing $\prod_jd_j$, which is a unit times $\det A$. Applying $g$ gives vectors in
+$g\,\mathrm{diag}(d)\mathcal O^\iota=A\mathcal O^\iota\subseteq L$. For the special case take $A=a\cdot1$.
+
+(e) Let $c:\mathcal O^s\to V$ send a vector to the corresponding linear combination of $s$. By (d),
+$\mathrm{Cl}(\mathcal O^s,z\mathcal O^s)\mid z^{\#s}$. Apply (c) to $c$ with $M_1=N+\mathrm{span}\,s\subseteq c(\mathcal O^s)+N$,
+$M_1'=N+zV$ and $c(z\mathcal O^s)\subseteq zV$.
+\end{proof}
+
+\begin{definition}
+Let $p\in\mathcal O$, $M\subseteq V$, $j_0\in\N$, $y\in\mathrm{End}(V)$ and $c\in\R$. Then $y$ is \emph{onto on $M$ modulo $p^{j_0}$ up to
+colength $c$} if $yM\subseteq M$ and $\mathrm{Cl}(M,\ yM+p^{j_0}M)\mid p^l$ for some natural number $l\le c$.
+\end{definition}
+
+\begin{lemma}\label{lem:onto-prod}
+If $y_1,\dots,y_t$ are onto on $M$ modulo $p^{j_0}$ up to colengths $c_1,\dots,c_t$, then so is $y_1\cdots y_t$, up to colength
+$c_1+\dots+c_t$.
+\end{lemma}
+\begin{proof}
+By induction it suffices to treat $t=2$, with $y=y_1$ and $z=y_2$. Clearly $yzM\subseteq M$. Let $\mathrm{Cl}(M,yM+p^{j_0}M)\mid p^a$ and
+$\mathrm{Cl}(M,zM+p^{j_0}M)\mid p^b$ with $a\le c_1$ and $b\le c_2$. Apply Lemma~\ref{lem:cl-basic}(c) to the second bound along $f=y$, with
+$M_1=yM+p^{j_0}M$ and $M_1'=yzM+p^{j_0}M$. The hypotheses hold because
+$y(zM+p^{j_0}M)\subseteq yzM+p^{j_0}yM\subseteq M_1'$. This gives $\mathrm{Cl}(yM+p^{j_0}M,\ yzM+p^{j_0}M)\mid p^b$. By (b),
+$\mathrm{Cl}(M,yzM+p^{j_0}M)\mid p^{a+b}$.
+\end{proof}
+
+\begin{lemma}\label{lem:smith-summand}
+Let $Q$ be a $K\times E$ matrix with a left inverse $R$ ($RQ=1$), and let $B$ be any $K\times E$ matrix. Then there are an invertible
+$U\in GL_K(\mathcal O)$ and scalars $t_j$ ($j\in K$) such that
+\[ \mathrm{im}\,Q+\mathrm{im}\,B=\mathrm{im}\,Q+\mathrm{span}\{t_jU_{\cdot j}\}, \]
+and $RU_{\cdot j}=0$ whenever $t_j\ne0$.
+\end{lemma}
+\begin{proof}
+The matrix $B-QRB$ is the component of $B$ in $\ker R$, and $(B-QRB)R$ has the same image. Take a Smith form
+$(B-QRB)R=U\,\mathrm{diag}(t)\,V$. Since $R(B-QRB)=0$, we get $RU\,\mathrm{diag}(t)=0$, which is the second claim. Next,
+$B=Q(RB)+U\mathrm{diag}(t)(VQ)$, so $\mathrm{im}\,B\subseteq\mathrm{im}\,Q+\mathrm{span}\{t_jU_{\cdot j}\}$. Conversely,
+$t_jU_{\cdot j}=U\mathrm{diag}(t)e_j=B\eta-Q(RB)\eta$ with $\eta=RV^{-1}e_j$.
+\end{proof}
+
+\begin{lemma}\label{lem:dual-rows}
+Let $X,I$ be finite and $S\subseteq\kappa^I$ a subspace.
+(a) Let the columns $j\in s$ of a matrix $Q$ indexed by $X\times I$ have dual rows in a matrix $R$, that is $(RQ)_{ij}=\delta_{ij}$
+for $j\in s$. If every block $i\mapsto\bar Q_{(x,i),j}$ ($x\in X$, $j\in s$) lies in $S$, then $\#s\le\#X\dim S$.
+(b) Let $RQ=1$ with $Q$ of size $(X\times I)\times E$. Let $U$ be invertible, and let $J$ be a set of indices with $RU_{\cdot j}=0$ for
+$j\in J$. If the columns of $Q$ and the columns $U_{\cdot j}$, $j\in J$, have all their blocks in $S$ modulo $\mathfrak m$, then
+$\#E+\#J\le\#X\dim S$.
+\end{lemma}
+\begin{proof}
+(a) Reduced modulo $\mathfrak m$, the columns $j\in s$ are linearly independent, because of the dual rows. They lie in $S^X$, which has
+dimension $\#X\dim S$.
+(b) The rows of $R$ together with those of $U^{-1}-U^{-1}QR$ are dual to the columns of $(Q\mid U_{\cdot J})$. Indeed, the product is
+block triangular with blocks $1$, $RU$, $0$ and $1-U^{-1}QRU$, and $RU_{\cdot j}=0$ for $j\in J$. Now apply (a).
+\end{proof}
+
+\begin{lemma}[Nakayama]\label{lem:nakayama-ed}
+Let $w\in\mathfrak m$, let $aw\mid u$, and let $G\subseteq\mathcal O^E$ be an $\mathcal O$-submodule with $E$ finite. If $a\mathcal O^E\subseteq G+u\mathcal O^E$,
+then $a\mathcal O^E\subseteq G$.
+\end{lemma}
+\begin{proof}
+Since $aw\mid u$ and $w\in\mathfrak m$, we have $u\mathcal O^E\subseteq\mathfrak m\cdot a\mathcal O^E$, and hence $a\mathcal O^E\subseteq G+\mathfrak m\cdot a\mathcal O^E$. Because $G$ is an $\mathcal O$-submodule of $\mathcal O^E$, the quotient $M=(a\mathcal O^E+G)/G$ is a finitely generated $\mathcal O$-module satisfying $M=\mathfrak m M$. Since $\mathcal O$ is a local ring with maximal ideal $\mathfrak m$, Nakayama's lemma yields $M=0$, i.e.\ $a\mathcal O^E\subseteq G$.
+\end{proof}
+
+\begin{proposition}[Few further generators]\label{prop:few-gens}
+Let $X,I,E$ be finite, $C\subseteq\mathcal O^I$ a submodule and $S\subseteq\kappa^I$ a subspace. Let $Q,B$ be $(X\times I)\times E$ matrices
+and $R,A$ be $E\times(X\times I)$ matrices with $RQ=1$. Let $w\in\mathfrak m$ and $aw\mid u$. Assume:
+\begin{enumerate}[label=(\roman*)]
+\item $AB\equiv a\cdot1\pmod u$ entrywise;
+\item every vector in $\mathrm{im}\,Q$ and in $\mathrm{im}\,B$ has all its blocks $\varphi(x,\cdot)$ in $C$;
+\item if $uh\in C$ then $\bar h\in S$.
+\end{enumerate}
+Then there is a finite set $s\subset\mathcal O^E$ with $\#E+\#s\le\#X\dim S$ and $a\mathcal O^E\subseteq\mathrm{im}(AQ)+\mathrm{span}\,s$.
+\end{proposition}
+\begin{proof}
+Apply Lemma~\ref{lem:smith-summand} to $Q,R$ and $B$, giving $U$ and $t$. Let $J=\{j:t_j\ne0,\ t_j\mid u\}$. In a valuation ring
+$u\mid t_j$ for $j\notin J$. Put $s=\{AU_{\cdot j}:j\in J\}$.
+
+\emph{Count.} For $j\in J$ write $u=t_jv$. Then $uU_{\cdot j}=v\,t_jU_{\cdot j}$ lies in $\mathrm{im}\,Q+\mathrm{im}\,B$, so by (ii) all its blocks
+lie in $C$. By (iii) the blocks of $U_{\cdot j}$ lie in $S$ modulo $\mathfrak m$. The same holds for the columns of $Q$, since $uQ_{\cdot j}\in\mathrm{im}\,Q$.
+Since $RU_{\cdot j}=0$ for $j\in J$, Lemma~\ref{lem:dual-rows}(b) gives $\#E+\#s\le\#E+\#J\le\#X\dim S$.
+
+\emph{Span.} Let $G=\mathrm{im}(AQ)+\mathrm{span}\,s$. Then $A(\mathrm{im}\,Q+\mathrm{im}\,B)\subseteq G+u\mathcal O^E$: the image of
+$t_jU_{\cdot j}$ is a multiple of an element of $s$ if $j\in J$, and lies in $u\mathcal O^E$ otherwise. By (i),
+$a\eta=AB\eta-u\,Z\eta$ for some matrix $Z$. Hence $a\mathcal O^E\subseteq G+u\mathcal O^E$, and Lemma~\ref{lem:nakayama-ed} gives
+$a\mathcal O^E\subseteq G$.
+\end{proof}
+
+\begin{lemma}[Colengths add along a product]\label{lem:cl-chain}
+Let $d',A,d$ be square matrices indexed by $E$. If $a\mathcal O^E\subseteq\mathrm{im}\,A+\mathrm{span}\,s$, then for every $z$
+\[ \mathrm{Cl}\bigl(\mathcal O^E,\ \mathrm{im}(d'Ad)+z\mathcal O^E\bigr)\ \big|\ \det d'\cdot a^{\#E}\cdot\det d\cdot z^{\#s}. \]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:cl-basic}(d) and (a), $\mathrm{Cl}(\mathcal O^E,\mathrm{im}A+\mathrm{span}\,s)\mid a^{\#E}$. Mapping (d) for $d$ along
+$A$ gives $\mathrm{Cl}(\mathrm{im}A+\mathrm{span}\,s,\ \mathrm{im}(Ad)+\mathrm{span}\,s)\mid\det d$. Lemma~\ref{lem:cl-basic}(e) gives
+$\mathrm{Cl}(\mathrm{im}(Ad)+\mathrm{span}\,s,\ \mathrm{im}(Ad)+z\mathcal O^E)\mid z^{\#s}$. Chain these by (b). Finally, map this bound along $d'$ by (c) and chain with (d) for $d'$, multiplying by $\det d'$.
+\end{proof}
+
+\subsection{Frobenius cycles, forms and edges}\label{subsec:ed-setup}
+\begin{definition}\label{def:frob-cycle}
+Let $W$ be a local ring with finite residue field and $R$ a commutative ring. A \emph{Frobenius cycle} with $N$ letters consists of:
+\begin{itemize}
+\item a prime $p$ and an exponent $e\ge1$ with $P=p^e\ge5$, such that the residue field of $W$ has $q=P^N$ elements;
+\item ring maps $\iota_s:W\to R$ for $s\in\Z/N$, the \emph{letters}, each marked even or odd, with parities alternating
+($s+1$ is even iff $s$ is odd), so that $N=2\ell$ is even;
+\item the congruence $\iota_{s+1}(x)\equiv\iota_s(x)^P\pmod{pR}$ for all $x\in W$;
+\item an element $w\in R$ with $w^2=p$.
+\end{itemize}
+Put $c_0=k^2\log_pq=k^2eN$ and $c=5Nc_0$.
+\end{definition}
+
+Fix the rank $k$ and the degree $n$. The variables are $x_{b,s}$ with $b\in\{0,\dots,k-1\}$ and $s\in\Z/N$. An \emph{exponent}
+$\beta\in\mathcal E=\mathcal E_{N,k,n}$ is a family $(\beta_s)_s$ of exponent vectors of degree $n$ in $k$ variables. A \emph{form} is a
+coefficient vector $F\in R^{\mathcal E}$, standing for $\sum_\beta F_\beta x^\beta$. For $g\in GL_k(W)$ the \emph{letter matrix}
+$g_s$ is $\iota_s(g)$ if $s$ is even and $\iota_s(g^{-\mathsf T})$ if $s$ is odd. The group acts on forms by
+$x_{b,s}\mapsto\sum_{b'}(g_s)_{b'b}x_{b',s}$, and $\rho(g)$ is the matrix of this action on coefficient vectors. Then
+$\rho$ is a homomorphism and $\rho(g)=\bigotimes_s\mathrm{Sym}^n(g_s)$.
+
+Fix $0<r\le k/2$. A variable $(b,s)$ is \emph{deep} if $s$ is even and $b\ge r$, or $s$ is odd and $b<r$. The
+\emph{depth} of $\beta$ is its total degree in the deep variables. Let
+$\Delta=\mathrm{diag}(w^{\mathrm{depth}\,\beta})$ and $\Pi=\Delta^2=\mathrm{diag}(p^{\mathrm{depth}\,\beta})$. Let $\mathcal P_r\subseteq GL_k(W)$ be the parahoric subgroup of matrices whose upper right $r\times(k-r)$ block lies in
+the maximal ideal, let $\mathcal L_r\subseteq GL_k(W)$ be the Levi subgroup of block diagonal matrices with blocks $r$ and $k-r$, and let $\mathcal C_r=GL_k(W)/\mathcal P_r$; its size is the index $[GL_k(W):\mathcal P_r]$.
+
+\begin{remark}[Meaning]
+An edge is a pair of lattices $L'\subseteq L$ with $pL\subseteq L'$ and $\dim L/L'=r$. In a basis of $L'$ adapted to the edge, the
+\emph{halfway lattice} of forms integral for $L'+wL$, normalized by $w^{-nN/2}$, has the basis $w^{-\mathrm{depth}\,\beta}z^\beta$. Coefficients
+in this basis are the \emph{normalized coefficients}, and $\Delta$ passes from ordinary to normalized coefficients. The stabilizer
+$\mathcal P_r$ preserves the halfway lattice: for $u\in\mathcal P_r$ there is an integral
+matrix $A$ with $\Delta\rho(u)=A\Delta$.
+\end{remark}
+
+\begin{proof}[Proof of the last assertion]
+First, $\iota_s$ maps the maximal ideal of $W$ into $pR$. Going once around the cycle,
+$\iota_s(y)\equiv\iota_s(y)^q\pmod p$. So $p\mid\iota_s(y)\,\iota_s(1-y^{q-1})$, and for $y$ in the maximal ideal the second factor is a unit.
+Since $\rho(u)=\bigotimes_s\mathrm{Sym}^n(u_s)$ and $\Delta=\bigotimes_s\mathrm{Sym}^n(\mathrm{diag}(w^{\text{deep}}))$, it suffices to show that
+$D_su_sD_s^{-1}$ is integral, where $D_s=\mathrm{diag}(w^{[\text{$(b,s)$ deep}]})$. For even $s$ the deep indices are $b\ge r$, and
+$(D_su_sD_s^{-1})_{bb'}=w^{[b\ge r]-[b'\ge r]}(u_s)_{bb'}$. The only negative exponent occurs for $b<r\le b'$, which is the upper right block,
+where $(u_s)_{bb'}\in pR=w^2R$. For odd $s$, $u_s=\iota_s(u^{-\mathsf T})$. Here $u^{-1}\in\mathcal P_r$, so $u^{-\mathsf T}$ has its lower left block in the
+maximal ideal, and the deep indices are $b<r$; the negative exponent now occurs for $b\ge r>b'$, which is again a block in $pR$.
+\end{proof}
+
+\begin{definition}
+Let $R=\mathcal O$. The module $\mathcal M_r\subseteq\mathcal O^{\mathcal E}$ of forms \emph{in the halfway lattices of all edges from the origin}
+consists of the $v$ for which there are $m\in\N$ and $h\in\mathcal O^{\mathcal E}$ with $w^mv=\Delta h$ and $w^m\mid(\Delta\rho(g)h)_\beta$ for all
+$g\in GL_k(W)$ and all $\beta$.
+\end{definition}
+Every $\Delta h$ with $h$ integral lies in $\mathcal M_r$ (take $m=0$).
+
+\begin{definition}
+Weights $b,b'\in\mathcal O^{\mathcal E}$ form an \emph{edge pairing} if $b_\beta\,\rho(g^{\mathsf T})_{\beta\alpha}=b_\alpha\,\rho(g)_{\alpha\beta}$ for all
+$g,\alpha,\beta$, and $b_\beta b'_\beta=p^{Nc_0}$ for all $\beta$. We write $\langle h,h'\rangle=\sum_\beta h'_\beta b_\beta h_\beta$.
+\end{definition}
+
+\begin{lemma}\label{lem:edge-pairing}
+Let $\mathcal O$ be a valuation domain of characteristic $0$ in which $p$ is not a unit, and let $n<q$. Then an edge pairing exists.
+\end{lemma}
+\begin{proof}
+For an exponent vector $\gamma$ of degree $n$ in $k$ variables let $\mu(\gamma)=n!/\gamma!$. Write $\mathrm{Sym}^n(A)_{\alpha\gamma}$ for the
+coefficient of $x^\alpha$ in $\prod_j(\sum_iA_{ij}x_i)^{\gamma_j}$. Expanding
+$(x\cdot Ay)^n=(y\cdot A^{\mathsf T}x)^n$ in two ways gives
+\begin{equation}\label{eq:sym-adj}\mu(\gamma)\,\mathrm{Sym}^n(A)_{\alpha\gamma}=\mu(\alpha)\,\mathrm{Sym}^n(A^{\mathsf T})_{\gamma\alpha}.\end{equation}
+By Legendre's formula, $v_p(\mu(\gamma))=\sum_{j\ge1}(\lfloor n/p^j\rfloor-\sum_i\lfloor\gamma_i/p^j\rfloor)$. Each term is less than $k$,
+and only $j\le\log_pq$ contribute, as $n<q$. Hence $v_p(\mu(\gamma))\le k\log_pq$. The maximal ideal of $\mathcal O$ meets $\Z$ in
+$p\Z$, so integers prime to $p$ are units of $\mathcal O$. Thus $b_0(\gamma)=p^{k\log_pq}/\mu(\gamma)\in\mathcal O$. By
+\eqref{eq:sym-adj}, $b_0(\gamma)\mathrm{Sym}^n(A^{\mathsf T})_{\gamma\alpha}=b_0(\alpha)\mathrm{Sym}^n(A)_{\alpha\gamma}$.
+
+Let $u=p^{(k-1)k\log_pq}$ and put
+\[ b_\beta=\prod_su\,b_0(\beta_s),\qquad b'_\beta=\prod_s\mu(\beta_s). \]
+For both parities, $(g^{\mathsf T})_s=(g_s)^{\mathsf T}$, and $\rho(g)=\bigotimes_s\mathrm{Sym}^n(g_s)$. So the adjointness holds factor by factor.
+Moreover $u\,b_0(\gamma)\mu(\gamma)=p^{(k-1)k\log_pq+k\log_pq}=p^{c_0}$, so $b_\beta b'_\beta=p^{Nc_0}$.
+\end{proof}
+
+\paragraph{Functions on edges.} Let $X$ (the origins) and $E$ (the edges) be finite sets. An edge $e$ has an origin $\mathrm{src}(e)\in X$
+and a basis change $g_e\in GL_k(W)$. We say that \emph{every edge from every origin occurs} if every pair in $X\times\mathcal C_r$ is of the form
+$(\mathrm{src}(e),g_e^{-1}\mathcal P_r)$. The \emph{restriction to edges} is the matrix
+$\mathrm{Res}:\mathcal O^{X\times\mathcal E}\to\mathcal O^{E\times\mathcal E}$ given by
+\[ (\mathrm{Res}\,\varphi)(e)=\Delta\rho(g_e)\,\varphi(\mathrm{src}\,e). \]
+The \emph{origin functions} are the $\psi$ with $w^m\psi\in\mathrm{im}\,\mathrm{Res}$ for some $m$.
+
+\begin{lemma}\label{lem:origin-values}
+Let every edge from every origin occur.
+(a) If $z$ divides all coefficients of $\mathrm{Res}\,\varphi$, then $z$ divides all coefficients of $\Delta\rho(\gamma)\varphi(y)$ for every $y\in X$
+and every $\gamma\in GL_k(W)$.
+(b) Every value $\psi(e)$ of an origin function lies in $\mathcal M_r$.
+\end{lemma}
+\begin{proof}
+(a) Choose $e$ with $\mathrm{src}(e)=y$ and $g_e^{-1}\mathcal P_r=\gamma^{-1}\mathcal P_r$. Then $\gamma=ug_e$ with $u\in\mathcal P_r$, and
+$\Delta\rho(\gamma)\varphi(y)=\Delta\rho(u)\rho(g_e)\varphi(y)=A\Delta\rho(g_e)\varphi(y)=A\,(\mathrm{Res}\,\varphi)(e)$ with $A$ integral, by the
+Remark.
+
+(b) Let $w^m\psi=\mathrm{Res}\,\varphi$. Then $w^m\psi(e)=\Delta h$ with $h=\rho(g_e)\varphi(\mathrm{src}\,e)$. For every $\gamma$ we have
+$\Delta\rho(\gamma)h=\Delta\rho(\gamma g_e)\varphi(\mathrm{src}\,e)$, and by (a) with $z=w^m$ its coefficients are divisible by $w^m$.
+\end{proof}
+
+\begin{definition}
+Over a field $K$ of characteristic $p$, with a Frobenius cycle into $K$, the space $\mathrm{Deep}_\delta\subseteq K^{\mathcal E}$ consists of the
+forms $F$ all of whose translates $\rho(g)F$, $g\in GL_k(W)$, have zero coefficient at every $\beta$ of depth $<\delta$.
+\end{definition}
+
+\begin{proposition}\label{prop:origin-factor}
+Let every edge from every origin occur, and let all depths be at most $x$. Then there are matrices $Q$ (size $(E\times\mathcal E)\times(X\times\mathcal E)$),
+$R$ and $d$ with the following properties: $RQ=1$; $\mathrm{im}\,Q$ consists of origin functions; $Qd=\mathrm{Res}$; and
+\[ \det d\ \Big|\ w^{\,l},\qquad l=\#X\sum_{\delta=1}^{x}\dim_\kappa\mathrm{Deep}_\delta, \]
+where $\mathrm{Deep}_\delta$ is formed for the reduction of the cycle modulo $\mathfrak m$.
+\end{proposition}
+\begin{proof}
+Since $e\mapsto\mathrm{src}(e)$ is onto, $\mathrm{Res}$ has at least as many rows as columns, and there is an injection
+$X\times\mathcal E\hookrightarrow E\times\mathcal E$. By the Smith form there are $P$ invertible, $Q$ with
+a left inverse $R$, and scalars $t_i$ such that $\mathrm{Res}\,P^{-1}=Q\,\mathrm{diag}(t)$.
+
+\emph{Step 1.} Column $i$ of $\mathrm{Res}\,P^{-1}$ is $t_iQ_{\cdot i}$. So by Lemma~\ref{lem:origin-values}(a), $t_i$ divides
+$w^{\mathrm{depth}\,\beta}(\rho(\gamma)P^{-1}_{(y,\cdot),i})_\beta$ for all $y,\gamma,\beta$.
+
+\emph{Step 2.} Take $\gamma=1$. Then $t_i\mid w^x P^{-1}_{(y,\beta),i}$ for all $(y,\beta)$. The entries of a column of an invertible
+matrix generate the unit ideal, so $t_i\mid w^x$.
+
+\emph{Step 3.} Put $d=\mathrm{diag}(t)P$; then $Qd=\mathrm{Res}$. If $w^x=t_it_i'$, then
+$w^xQ\varphi=Q\mathrm{diag}(t)\mathrm{diag}(t')\varphi=\mathrm{Res}\,P^{-1}\mathrm{diag}(t')\varphi$. So $Q\varphi$ is an origin function.
+
+\emph{Step 4.} Let $j_i$ be the least $\delta$ with $t_i\mid w^\delta$; then $j_i\le x$ and $j_i=\#\{\delta<x:t_i\nmid w^\delta\}$. Hence
+$\det d\sim\prod_it_i$ divides $w^{\sum_\delta\#\{i:t_i\nmid w^\delta\}}$.
+
+\emph{Step 5.} Let $t_i\nmid w^\delta$. If some coefficient of $\rho(\gamma)P^{-1}_{(y,\cdot),i}$ at a $\beta$ of depth $\le\delta$ were a unit,
+then Step 1 would give $t_i\mid w^{\mathrm{depth}\,\beta}\mid w^\delta$, a contradiction. So for every $y$, the block $P^{-1}_{(y,\cdot),i}$ reduces
+into $\mathrm{Deep}_{\delta+1}$: reduction modulo $\mathfrak m$ commutes with $\rho$, for the reduced cycle. The
+columns of $P^{-1}$ have dual rows in $P$, so Lemma~\ref{lem:dual-rows}(a) gives
+$\#\{i:t_i\nmid w^\delta\}\le\#X\dim\mathrm{Deep}_{\delta+1}$. Sum over $\delta<x$.
+\end{proof}
+
+\subsection{Size conditions and edge conditions}\label{subsec:ed-inputs}
+\begin{definition}
+The \emph{size conditions} for $(k,n,r,\theta)$ are: $0<r$, $2r\le k$, $0<\theta\le1$, $n^4\le q$, and
+\[(Nk\log q/\theta)^5P^{3r}\le n.\]
+The \emph{divisor constant} is $c_{\rm div}=Nn\bigl(P^{-2r}+r^2/(kP)\bigr)$.
+\end{definition}
+
+The size conditions imply the following inequalities by elementary calculus. First, $k\ge2$, $\log q\ge27$, $(Nk)^5\le n$ and $n<q$. Second, $c_0P^{2r}\le n$, hence
+\begin{equation}\label{eq:Nc0-cdiv} Nc_0\le c_{\rm div},\end{equation}
+since $c_{\rm div}\ge Nn/P^{2r}$. Third, $8Nk\,c^*P^{2r}\le\theta n$ for $c^*=3kc$. Finally,
+$Nc_0\ge2$. The second and third follow from $c_0\le\frac32k^2\log q$, since $\log p\ge\log2\ge2/3$.
+
+\begin{definition}
+Let $b,b'$ be an edge pairing. \emph{Edge conditions of precision $c$ and proportion $\theta$} are a submodule $C\subseteq\mathcal O^{\mathcal E}$, a
+subspace $S\subseteq\kappa^{\mathcal E}$ and a matrix $\mathrm{Av}$ such that:
+\begin{enumerate}[label=(C\arabic*)]
+\item $\mathcal M_r\subseteq C$ and $w^c\mathcal O^{\mathcal E}\subseteq C$;
+\item $\mathrm{Av}\,h\in C$ for all $h$;
+\item $\langle\mathrm{Av}\,h,h'\rangle\equiv p^{Nc_0}\langle h,h'\rangle\pmod{w^c}$ for all $h$ and all $h'\in\mathcal M_r$;
+\item if $w^{c-1}h\in C$ then $\bar h\in S$;
+\item $[GL_k(W):\mathcal P_r]\cdot\dim S\le(1+\theta)\,\#\mathcal E$.
+\end{enumerate}
+\end{definition}
+
+\subsection{Proof of (ED-D): few forms have only deep translates}\label{subsec:ed-depth}
+\medskip\noindent\textbf{Input (ED-D).} \emph{Few deep forms} (\emph{Proved in \S\ref{subsec:ed-depth}.)}
+Let $K$ have characteristic $p$, $0<2r\le k$, and consider a Frobenius cycle into $K$. Then for every $M$,
+\[ \textstyle\sum_{\delta=1}^M\dim\mathrm{Deep}_\delta\le c_{\rm div}\cdot\#\mathcal E. \]
+\medskip
+
+This subsection proves (ED-D) via a weighted Combinatorial Nullstellensatz with multiplicity.
+
+\begin{lemma}[Combinatorial Nullstellensatz with multiplicity]\label{lem:cn-mult}
+Let $L$ be a field and $\iota$ a finite set of variables. Give the variable $u$ a weight $\kappa_u\in\Z_{\ge1}$, and give a monomial $X^\alpha$ the
+\emph{cost} $\sum_u\alpha_u/\kappa_u$. Let $(z_t)_{t\in S}$ be distinct points of $L^\iota$ with $\prod_u\kappa_u\le\#S$. Suppose that for every $u$ there is
+a polynomial $g_u$, all of whose monomials cost less than $1$, with $g_u(z_t)=z_{t,u}^{\kappa_u}$ for all $t$. If $f\ne0$ vanishes to order $d$ at every
+$z_t$, then $f$ has a monomial of cost at least $d$.
+\end{lemma}
+\begin{proof}
+Put $\psi_u=X_u^{\kappa_u}-g_u$; it vanishes at every $z_t$. Let $\Gamma=\{\gamma:|\gamma|<d\}$, and let $\mathcal J:L[X]\to L^{S\times\Gamma}$ send $p$ to its
+Taylor coefficients of order $<d$ at the points.
+\begin{itemize}
+\item $\mathcal J$ is onto. This is the Chinese remainder theorem for the pairwise comaximal ideals $\mathfrak m_{z_t}^d$.
+\item $\ker\mathcal J\supseteq\bigcap_t\mathfrak m_{z_t}^d$.
+\item $b_{\alpha,\gamma}=X^\alpha\psi^\gamma$ vanishes to order $|\gamma|$ at every point. So $b_{\alpha,\gamma}\in\ker\mathcal J$ if $|\gamma|\ge d$.
+\end{itemize}
+\emph{Division}. Let $N$ be a subspace containing all $b_{\alpha,\gamma}$ with $\alpha<\kappa$ (componentwise) and
+$|\gamma|+\mathrm{cost}(\alpha)\le\rho$. Then it contains all $b_{\alpha,\gamma}$ with $|\gamma|+\mathrm{cost}(\alpha)\le\rho$. We argue by induction on
+$\mathrm{cost}(\alpha)$, which lies in $\frac1{\mathrm{lcm}\,\kappa}\Z_{\ge0}$. If $\alpha_u\ge\kappa_u$, write $\alpha=\beta+\kappa_ue_u$. Then
+\[ b_{\alpha,\gamma}=b_{\beta,\gamma+e_u}+X^\beta g_u\psi^\gamma. \]
+The first term has the same value of $|\gamma|+\mathrm{cost}$ and $\mathrm{cost}(\beta)=\mathrm{cost}(\alpha)-1$. The second is a combination of
+$b_{\beta+\delta,\gamma}$ with $\mathrm{cost}(\beta+\delta)<\mathrm{cost}(\alpha)$.
+
+\emph{Independence.} Taking $N=\mathrm{span}\{b_{\alpha,\gamma}:\alpha<\kappa,|\gamma|<d\}+\ker\mathcal J$ and $\rho$ large shows that the vectors
+$\mathcal J(b_{\alpha,\gamma})$, $\alpha<\kappa$, $|\gamma|<d$, span the image $L^{S\times\Gamma}$. Their number is
+$\prod\kappa_u\cdot\#\Gamma\le\#S\#\Gamma$. Hence they are linearly independent.
+
+\emph{Conclusion.} If every monomial of $f$ costs less than $d$, division with $\rho<d$ and $N=\mathrm{span}\{b_{\alpha,\gamma}:\alpha<\kappa,|\gamma|<d\}$ puts
+$f$ in $N$. Since $\mathcal J f=0$, independence forces all coefficients to vanish, so $f=0$.
+\end{proof}
+
+Now let $K$ be a field of characteristic $p$ with a Frobenius cycle into $K$, and write $k=2r+m$. Since $pK=0$, the congruences become identities
+$\iota_{s+j}(y)=\iota_s(y)^{P^j}$. Each $\iota_s$ kills the maximal ideal of $W$ (Remark in \S\ref{subsec:ed-setup}), so it factors injectively
+through the residue field $\Bbbk$ of $W$.
+
+\paragraph{Positions and points.} A \emph{position} is $t=(a,l)\in[0,r)\times[0,m]$. It names the entry in row $a$ and column $c(t)$, where
+$c(t)=a+r$ if $l=0$ and $c(t)=k-l\ge2r$ otherwise. All positions lie in the upper right block, and there are
+$r(m+1)$ of them. For $y\in\Bbbk^{\rm positions}$ let $A_y$ be the matrix with lifts of $y_t$ at the positions and $0$ elsewhere. Since $A_y^2=0$,
+$(1+A_y)^{-1}=1-A_y$.
+
+Let $L$ be the fraction field of $K[x_{b,s}]$. Specialize each shallow variable to itself, viewed in $L$, and keep the deep variables; this map is injective. For a deep variable $v=(b,s)$, the translate by $(1+A_y)^{-1}$ of $X_v$ becomes $X_v-z_v(y)$, where $z_v(y)\in L$ is defined as follows.
+\begin{itemize}
+\item For even $s$ and $b=c(t)$: $z_v(y)=\sum_t\iota_s(y_t)\,x_{a(t),s}$.
+\item For odd $s$ and $b=a(t)$: $z_v(y)=-\sum_t\iota_s(y_t)\,x_{c(t),s}$.
+\end{itemize}
+These are linear forms in the shallow variables, with coefficients $\iota_s(y_t)$. Indeed, for even $s$ the
+substitution adds to the deep $x_{b,s}$ ($b\ge r$) the shallow $x_{a,s}$ ($a<r$) times $\iota_s(A)_{ab}$. For odd $s$ the letter matrix is $1-\iota_s(A)^{\mathsf T}$,
+which adds to the deep $x_{a,s}$ ($a<r$) the shallow $x_{c,s}$ ($c\ge r$). For shallow $v$ put $z_v=0$.
+
+\begin{lemma}\label{lem:deep-vanish}
+If $F\in\mathrm{Deep}_\tau$, then its specialization $f\in L[\text{deep variables}]$ vanishes to order $\tau$ at every point $z(y)$.
+\end{lemma}
+\begin{proof}
+Write $F$ as the translate by $g^{-1}$ of $G=\rho(g)F$, with $g=1+A_y$. Every monomial of $G$ has degree at least $\tau$ in the deep variables. After
+specialization each deep variable becomes $X_v-z_v(y)$, which lies in the maximal ideal of $z(y)$. Shallow variables become constants.
+\end{proof}
+
+\begin{lemma}\label{lem:low-powers}
+Put $\kappa_v=P^{2r}$ if $v=(b,s)$ is deep with $b\ge2r$; $\kappa_v=P$ if $v$ is deep with $b<2r$; and $\kappa_v=1$ if $v$ is shallow.
+\begin{enumerate}[label=(\alph*)]
+\item For every letter $i$, each $\iota_i(y_t)$ is an $L$-linear combination, independent of $y$, of the values $z_v(y)^{P^j}$ with $v=(b,i-j)$ and
+$P^j<\kappa_v$.
+\item For every $v$ there is a polynomial $g_v$ whose monomials cost less than $1$ and with $g_v(z(y))=z_v(y)^{\kappa_v}$ for all $y$.
+\item The map $y\mapsto z(y)$ is injective.
+\item $\prod_v\kappa_v=q^{r(m+1)}$, the number of $y$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In characteristic $p$, $z_v(y)^{P^j}$ is the linear form with coefficients $\iota_{s+j}(y_t)$ and the shallow variables raised to the power $P^j$. So (a)
+says that the vectors $\bigl(x(\text{coefficient of }\iota_{s+j}(y_t)\text{ in }z_v)^{P^j}\bigr)_t$ span $L^{\rm positions}$. We show that they contain the
+unit vectors.
+
+\emph{Positions with $l\ne0$}, column $c=k-l\ge2r$. Among the letters $i-j$, $0\le j<2r$, exactly $r$ are even: for each $b<r$, one of
+$j=2b,2b+1$. For such an even $s=i-j$, the variable $(c,s)$ is deep with $c\ge2r$, so $\kappa=P^{2r}>P^j$.
+Its vector is $(x_{a',s}^{P^j})_{a'<r}$ on the positions $(a',l)$ and $0$ elsewhere. In this $r\times r$ matrix, column $a'<r$ uses variables $x_{a',s}$ distinct from all other columns, and the exponents $P^j$ across rows are distinct powers of $P\ge 5$, so base-$P$ uniqueness ensures all $r!$ permutation monomials in the determinant are distinct. Hence the determinant is nonzero. So these vectors span the
+positions with this $l$.
+
+\emph{Positions with $l=0$}, column $a+r$.
+\begin{itemize}
+\item If $i$ is even, the variable $(a+r,i)$ is deep with $a+r<2r$, so $\kappa=P>P^0$. Its vector is supported at the single position $(a,0)$, with
+value $x_{a,i}\ne0$.
+\item If $i$ is odd, the variable $(a,i)$ is deep, so $\kappa=P$. Its vector is $(-x_{c(t),i})$ on the positions $t$ of row $a$. Subtracting the unit
+vectors at the positions $(a,l)$, $l\ne0$, leaves a nonzero multiple of the unit vector at $(a,0)$.
+\end{itemize}
+
+(b) The power $z_v^{\kappa_v}$, with $\kappa_v=P^{J}$, is a linear form in the $\iota_{s+J}(y_t)$. By (a), these are linear combinations of
+$z_{v'}^{P^{j'}}$ with $P^{j'}<\kappa_{v'}$, which are monomials of cost $P^{j'}/\kappa_{v'}<1$.
+
+(c) By (a), $z(y)$ determines all $\iota_i(y_t)$, hence the residues $y_t$.
+
+(d) In an even letter the deep variables are $r\le b<2r$ (weight $P$, $r$ of them) and $b\ge2r$ (weight $P^{2r}$, $m$ of them). In an odd letter they
+are the $r$ variables $b<r$ (weight $P$). The product is $P^{\frac N2(r+2rm)+\frac N2r}=P^{Nr(m+1)}=q^{r(m+1)}$.
+\end{proof}
+
+\begin{theorem}\label{thm:deep-weight}
+Let $2r\le k$ and let $0\ne F\in\mathrm{Deep}_\tau$. Then $F_\beta\ne0$ for some $\beta$ with
+\[ \mathrm{wt}(\beta)=\sum_{(b,s)\ \mathrm{deep}}\beta_{s,b}\cdot\begin{cases}P^{-2r}&b\ge2r,\\P^{-1}&b<2r\end{cases}\ \ \ge\ \tau. \]
+\end{theorem}
+\begin{proof}
+The specialization $f$ is nonzero, as the specialization map is injective. Apply Lemma~\ref{lem:cn-mult} with $S$ the set of $y$ and the points
+$z(y)$. They are distinct by Lemma~\ref{lem:low-powers}(c), and there are enough by (d). The polynomials $g_v$ come from (b), and $f$ vanishes to
+order $\tau$ by Lemma~\ref{lem:deep-vanish}. This gives a monomial $X^\alpha$ of $f$ of cost $\ge\tau$. Every monomial of $f$ is the deep part of a monomial
+$x^\beta$ of $F$ with $F_\beta\ne0$, and the cost of the deep part of $\beta$ is $\mathrm{wt}(\beta)$.
+\end{proof}
+
+\begin{proof}[Proof of (ED-D)]
+Let $B_\delta=\{\beta:\mathrm{wt}(\beta)\ge\delta\}$. By Theorem~\ref{thm:deep-weight}, no nonzero vector of $\mathrm{Deep}_\delta$ vanishes on $B_\delta$. So
+$\dim\mathrm{Deep}_\delta\le\#B_\delta$. Hence
+\[ \textstyle\sum_{\delta=1}^M\dim\mathrm{Deep}_\delta\le\sum_\beta\#\{\delta\ge1:\delta\le\mathrm{wt}(\beta)\}\le\sum_\beta\mathrm{wt}(\beta). \]
+Swapping two indices $b$ permutes the exponents. So for each variable $x$, $\sum_\beta\beta_x=\#\mathcal E\cdot n/k$, and
+$\sum_\beta\mathrm{wt}(\beta)=\#\mathcal E\,\frac nk\sum_xc_x$, where $c_x$ is the weight of the variable $x$ in $\mathrm{wt}$. Each index $b$ is deep in $N/2$
+letters. At most $k$ indices have $b\ge2r$, and the $2r$ indices $b<2r$ have weight $1/P$ where deep. So
+\[ \textstyle\sum_xc_x\le k\frac N2P^{-2r}+2r\frac N2P^{-1}\le N\bigl(kP^{-2r}+r^2/P\bigr), \]
+using $r\le r^2$. Multiplying by $\#\mathcal E\,n/k$ gives $c_{\rm div}\#\mathcal E$.
+\end{proof}
+
+\begin{corollary}\label{cor:origin-basis}
+Assume $0<2r\le k$, and that $p$ is not a unit of $\mathcal O$. Let every edge from every origin occur, and put $D=\lfloor c_{\rm div}\#\mathcal E\rfloor$.
+Then the matrices of Proposition~\ref{prop:origin-factor} can be chosen with $\det d\mid w^{\#X\cdot D}$.
+\end{corollary}
+\begin{proof}
+All depths are at most $M=Nn$. By Proposition~\ref{prop:origin-factor}, $\det d\mid w^{\#X\cdot s}$ where $s=\sum_{\delta=1}^M\dim\mathrm{Deep}_\delta\in\N$ is the per-origin depth-dimension sum over the residue field $\kappa$ of $\mathcal O$ (which has characteristic $p$, because $p\in\mathfrak m$). Applying (ED-D) over $\kappa$ gives $s\le c_{\rm div}\#\mathcal E$; since $s$ is an integer, this implies $s\le\lfloor c_{\rm div}\#\mathcal E\rfloor=D$. Multiplying by $\#X$ yields $\#X\cdot s\le\#X\cdot D$, hence $\det d\mid w^{\#X\cdot D}$.
+\end{proof}
+
+\subsection{Gauss filtrations, Stepanov's count and the root lemma}\label{subsec:ed-root}
+This subsection proves the root lemma and establishes (C1) and (C4) of the edge conditions.
+
+Let $R$ be a commutative ring with a Frobenius cycle $W\to R$, and $w^2=p$.
+\begin{itemize}
+\item For $t\in\R$ let $F(t)=\{x:w^{\max(\lceil t\rceil,0)}\mid x\}$. Then $F(s)F(t)\subseteq F(s+t)$, and $F$ is decreasing.
+\item For real weights $c$ of the variables, the \emph{Gauss filtration} $G_c(t)$ consists of the polynomials whose coefficient at
+$x^\alpha$ lies in $F(t-c\cdot\alpha)$, where $c\cdot\alpha=\sum_zc_z\alpha_z$. Saying that $f\in G_c(t)$ means: every term has $w$-adic order plus weight at
+least $t$.
+\item The same definition applies with additional variables, such as a variable $\mathsf t$, and with any weights.
+\end{itemize}
+
+\begin{lemma}[Substitution respects weights]\label{lem:gauss-subst}
+Let $G$ be a multiplicative decreasing filtration of an $R$-algebra $A$ with $F(t)\to G(t)$, and let $f\in G_c(t)$. Let $\chi,\psi$ be substitutions with
+$\chi(X_z)\in G(c_z)$ and $\psi(X_z)-\chi(X_z)\in G(c_z+\frac1{20})$. Then $\psi f\in G(t)$ and $\psi f-\chi f\in G(t+\frac1{20})$.
+\end{lemma}
+\begin{proof}
+For one term $ax^\alpha$ with $a\in F(t-c\cdot\alpha)$, expand
+$\prod_z\psi(X_z)^{\alpha_z}=\prod_z(\chi(X_z)+\delta_z)^{\alpha_z}$ with $\delta_z=\psi(X_z)-\chi(X_z)$. Every product lies in $G(c\cdot\alpha)$, and every
+product containing some $\delta_z$ lies in $G(c\cdot\alpha+\frac1{20})$.
+\end{proof}
+
+\begin{lemma}[Stepanov's count; cf.\ {\cite[pp.~234--241]{Bombieri}}]\label{lem:stepanov}
+Let $W$ be local with $q$ residue classes, $\iota:W\to R$ a ring map and $0\ne\Phi\in R[\mathsf t]$. If $(\mathsf t-\iota(x))^E\mid\Phi$ for every $x\in W$, then
+$Eq\le\deg\Phi$.
+\end{lemma}
+\begin{proof}
+Choose lifts $a_x$ of the $q$ residue classes. Their differences are units of $W$, so the $\iota(a_x)-\iota(a_y)$ are units of $R$. Hence the polynomials
+$(\mathsf t-\iota(a_x))^E$ are pairwise coprime. They all divide $\Phi$, so their product does. That product is monic of degree $Eq$, and a nonzero
+polynomial is not divisible by a monic polynomial of larger degree.
+\end{proof}
+
+\paragraph{Roots and defect.} Fix indices $a\ne a'$ and a letter $i$. In the letter $s$ let $Y_s=(a',s)$ and $X_s=(a,s)$ if $s$ is even, and the reverse if
+$s$ is odd. Let $P_s=P^{(s-i)\bmod N}$; thus $P_i=1$, and $5P_s\le q$. The \emph{defect} of an exponent $\alpha$ at the letter $i$ along
+$(a,a')$ is
+\[ \mathrm{def}_i(\alpha)=\frac{\nu(\alpha)-\nu'(\alpha)/q}{q-1},\qquad \nu(\alpha)=q\,\alpha(Y_i)+\sum_{s\ne i}P_s\,\alpha(Y_s),\quad
+\nu'(\alpha)=\sum_sqP_s\,\alpha(X_s). \] Equivalently,
+$\mathrm{def}_i(\alpha)=\alpha(Y_i)+\sum_sP_s\bigl(\alpha(Y_s)-\alpha(X_s)\bigr)/(q-1)$. Let $\mathrm{SL}_2^{(a,a')}(W)\subseteq GL_k(W)$ be $SL_2(W)$ placed in the rows and
+columns $a,a'$.
+
+\begin{theorem}[The root lemma]\label{thm:root-lemma}
+Let the weights $c$ rise from $X_s$ to $Y_s$ by an amount in $[\frac12,1]$ for every $s$. Suppose that every translate of $f$ by
+$\mathrm{SL}_2^{(a,a')}(W)$ lies in $G_c(l+c\cdot\alpha)$, and that $w^{l+1}\nmid f_\alpha$. Then $\mathrm{def}_i(\alpha)\le0$.
+\end{theorem}
+\begin{proof}
+Let $\rho=(c(Y_i)-c(X_i))/q$. Then $\frac1{2q}\le\rho\le\frac1q$, so $P_s\rho\le\frac15$, and $qP_s\rho\ge\frac52$ for $s\ne i$. Let $\varepsilon_s=-1$ if $s$
+has the parity of $i$ and $+1$ otherwise. Define the substitution $\sigma$ into $R[\mathsf t][x]$ by
+\[ Y_i\mapsto X_i,\qquad X_s\mapsto\mathsf t^{qP_s}X_s-[s\ne i]\,\varepsilon_s\mathsf t^{P_s}Y_s,\qquad Y_s\mapsto Y_s-\varepsilon_sX_s\ (s\ne i), \]
+fixing all other variables. Let $\sigma_0$ be its \emph{main part}: $Y_i\mapsto X_i$, $X_s\mapsto\mathsf t^{qP_s}X_s$, other variables fixed. Put $p=\sigma(f)$.
+The \emph{merged coefficient} $\Phi_0(\mathsf t)\in R[\mathsf t]$ is the coefficient in $p$ of the monomial obtained from $x^\alpha$ by
+writing $X_i$ for $Y_i$. Let $\Phi$ be its image in $(R/w^{l+1})[\mathsf t]$.
+
+\emph{Merging.} Suppose $p$ lies in level $b$ of a filtration in which $w$ weighs $1$, $\mathsf t$ weighs some $\lambda$, the variables have weights
+$c'$, and $c'(X_i)=c'(Y_i)$. Then the coefficient of $\mathsf t^j$ in $\Phi_0$ is divisible by $w^{l+1}$ as soon as
+$b-(j\lambda+c'\cdot\alpha)>l$.
+
+\emph{Expansion at infinity}. Weigh $\mathsf t$ by $-\rho$, $X_s$ by $c(X_s)+qP_s\rho$, and every
+other variable $z$ by $c(z)$. Then $\sigma_0$ maps each variable to its own level: for example, $\sigma_0(Y_i)=X_i$ has weight $c(X_i)+q\rho=c(Y_i)$. The
+cross terms gain at least $\frac1{20}$:
+\begin{itemize}
+\item $\varepsilon_sX_s$ in place of $Y_s$ weighs $c(X_s)+qP_s\rho\ge c(Y_s)-1+\frac52$;
+\item $\mathsf t^{P_s}Y_s$ in place of $X_s$ weighs $c(Y_s)-P_s\rho\ge c(X_s)+\frac12-\frac15$.
+\end{itemize}
+By Lemma~\ref{lem:gauss-subst} (with $t=1$ in $\mathrm{SL}_2$), $p$ has level $l+c\cdot\alpha$ and $p-\sigma_0(f)$ has level $l+c\cdot\alpha+\frac1{20}$. In this filtration
+$X_i$ and $Y_i$ both weigh $c(Y_i)$, and $t^jx^\alpha$ weighs $c\cdot\alpha+\rho(\nu'(\alpha)-j)$. By merging:
+\begin{itemize}
+\item $\deg\Phi\le\nu'(\alpha)$;
+\item the coefficient of $\mathsf t^{\nu'(\alpha)}$ in $\Phi_0$ is congruent modulo $w^{l+1}$ to the same coefficient for $\sigma_0(f)$.
+\end{itemize}
+That coefficient is $f_\alpha$. Indeed, $\sigma_0(x^\beta)=\mathsf t^{\nu'(\beta)}x^{\beta'}$, where $\beta'$ merges $Y_i$ into
+$X_i$. If $\beta'=\alpha'$ and $\nu'(\beta)=\nu'(\alpha)$, then $\beta(X_i)=\alpha(X_i)$, since $X_i$ has pole order $q$ and the other entries agree; so $\beta=\alpha$.
+Hence $\Phi\ne0$, because $w^{l+1}\nmid f_\alpha$.
+
+\emph{Expansion at the finite points}. Let $x\in W$ and let $\gamma_x\in\mathrm{SL}_2^{(a,a')}(W)$ be the matrix
+$\bigl(\begin{smallmatrix}0&1\\-1&\pm x\end{smallmatrix}\bigr)$. Up to signs, it sends $X_s\mapsto Y_s$ and
+$Y_s\mapsto X_s+\varepsilon_s\iota_s(x)Y_s$. Apply $\sigma$ to $\gamma_x$ applied to a variable, and then substitute $\mathsf t\mapsto\mathsf t+\iota_i(x)$. For instance, for $s\ne i$ with
+$d=(s-i)\bmod N$, $\gamma_xY_s$ becomes
+\[ \bigl((\mathsf t+\iota_ix)^{P^{N+d}}-\iota_sx\bigr)X_s-\varepsilon_s\bigl((\mathsf t+\iota_ix)^{P^d}-\iota_sx\bigr)Y_s=\sigma(X_s)+e_{N+d}X_s-\varepsilon_se_dY_s. \]
+Here $e_n=(\mathsf t+\iota_ix)^{P^n}-\mathsf t^{P^n}-\iota_{i+n}(x)$. This is divisible by $p$, since $p\mid\binom{P^n}j$ for $0<j<P^n$ and
+$\iota_{i+n}(x)\equiv\iota_i(x)^{P^n}\pmod p$. So, up to signs, the variable $z$ goes to $\sigma(\bar z)$ plus such errors, where $\bar z$ exchanges $X_s$ and $Y_s$.
+
+Now weigh $\mathsf t$ by $+\rho$ and $z$ by $c(z)-\zeta(z)\rho$, where $\zeta=q$ at $Y_i$, $\zeta=P_s$ at $Y_s$ ($s\ne i$), and $\zeta=0$ otherwise. Then
+$\sigma(\bar z)$ has level $c(z)$. For example, $\sigma(\bar Y_i)=\mathsf t^qX_i$ weighs $q\rho+c(X_i)=c(Y_i)$, and
+$\sigma(\bar X_s)=Y_s-\varepsilon_sX_s$ weighs at least $\min(c(Y_s)-P_s\rho,c(X_s))=c(X_s)$. The errors carry $w^2$, and $2+\mathrm{weight}\ge c(z)+\frac1{20}$. The translate $\gamma_x^{-1}f$ lies in $G_c(l+c\cdot\alpha)$ by hypothesis, and $f=\gamma_x(\gamma_x^{-1}f)$. So
+Lemma~\ref{lem:gauss-subst} puts the shifted $p$ in level $l+c\cdot\alpha$. In this filtration $X_i$ and $Y_i$ both weigh $c(X_i)$, and
+$\mathsf t^jx^\alpha$ weighs $c\cdot\alpha+\rho(j-\nu(\alpha))$. By merging, $\mathsf t^{\nu(\alpha)}$ divides $\Phi(\mathsf t+\iota_i(x))$.
+
+\emph{Conclusion.} The ring map $W\to R/w^{l+1}$ induced by $\iota_i$ and Lemma~\ref{lem:stepanov} give $\nu(\alpha)q\le\deg\Phi\le\nu'(\alpha)$. Hence
+$\mathrm{def}_i(\alpha)=(\nu-\nu'/q)/(q-1)\le0$.
+\end{proof}
+
+\begin{corollary}\label{cor:defect-third}
+Let the weights $\mathrm{dp}$ rise by exactly $1$ from $X_s$ to $Y_s$ in every letter. If every $\mathrm{SL}_2^{(a,a')}(W)$-translate of $f$ lies in
+$G_{\mathrm{dp}}(v_0)$, then so does every translate of $f$ for the weights $\omega=\mathrm{dp}-\frac13\mathrm{def}_i$. That is, each term of $f$ has order at least
+$v_0-\mathrm{dp}\cdot\alpha+\frac13\mathrm{def}_i(\alpha)$.
+\end{corollary}
+\begin{proof}
+The defect weights rise from $X_s$ to $Y_s$ by $2P_s/(q-1)\le\frac12$ for $s\ne i$, and by $(q+1)/(q-1)\le\frac32$ at $s=i$. So $\omega$ rises by an amount in
+$[\frac12,1]$. Suppose the claim fails. Among the pairs $(\alpha,l)$ such that some translate $g_0f$ has $w^{l+1}\nmid(g_0f)_\alpha$ and $l+\omega\cdot\alpha<v_0$,
+choose one with $l+\omega\cdot\alpha$ least. This set is finite: degrees are bounded, and $l<v_0-\omega\cdot\alpha$. Minimality says that all translates of
+$g_0f$ lie in $G_\omega(l+\omega\cdot\alpha)$. Theorem~\ref{thm:root-lemma} applied to $g_0f$ gives $\mathrm{def}_i(\alpha)\le0$. Hence
+$l+\mathrm{dp}\cdot\alpha\le l+\omega\cdot\alpha<v_0$, which contradicts $g_0f\in G_{\mathrm{dp}}(v_0)$.
+\end{proof}
+
+\begin{proposition}[(C1)]\label{prop:C1}
+Let $\mathcal O$ be a domain of characteristic $0$, and let $0\le a<r<k$ (so $a$ lies in the first block $[0,r)$ and $r$ lies in the second block $[r,k)$). Let $v\in\mathcal M_r$, let $g$ be block diagonal for the blocks
+$r,k-r$, and let $\mathrm{def}_i(\beta)\ge3j$ along $(a,r)$. Then $w^j\mid(\rho(g)v)_\beta$. In particular, $\mathcal M_r$ is contained in the defect conditions
+$C=\{h:\ (\rho(g)h)_\beta\in w^c\mathcal O$ for all block diagonal $g$ and all $\beta$ with $\max_i\mathrm{def}_i(\beta)>3c^*\}$, with $c^*=3kc$.
+\end{proposition}
+\begin{proof}
+Write $w^mv=\Delta h$ with $w^m\mid w^{\mathrm{depth}\,\delta}(\rho(\gamma)h)_\delta$ for all $\gamma,\delta$. Block diagonal $g$ preserve depth, so $\Delta$ commutes with
+$\rho(g)$ and $w^m(\rho(g)v)_\beta=w^{\mathrm{depth}\,\beta}(\rho(g)h)_\beta$. The depth weight rises by $1$ from $X_s$ to $Y_s$ along $(a,r)$. For even $s$,
+$Y_s=(r,s)$ is deep and $X_s=(a,s)$ is not; for odd $s$ the reverse holds. Every translate of $\rho(g)h$ lies in $G_{\rm depth}(m)$. By
+Corollary~\ref{cor:defect-third}, $w^{m+j}\mid w^{\mathrm{depth}\,\beta}(\rho(g)h)_\beta$; cancel $w^m$. For the last claim take $j=c\le3c^*/3$.
+\end{proof}
+
+\begin{lemma}[(C4)]\label{lem:C4}
+Let $\mathcal O$ be a valuation domain of characteristic $0$ in which $p$ is not a unit, let $c\ge1$, and let $S$ be the defect conditions over $\kappa$ with the ideal $0$. If $w^{c-1}h\in C$, then $\bar h\in S$.
+\end{lemma}
+\begin{proof}
+$w^c\mid w^{c-1}(\rho(g)h)_\beta$ gives $w\mid(\rho(g)h)_\beta$, since $\mathcal O$ is a domain. Reduction modulo $\mathfrak m$ commutes with $\rho$, for the reduced
+cycle.
+\end{proof}
+
+\subsection{Proof of (ED-Cnt): forms of bounded defect}\label{subsec:ed-count}
+\medskip\noindent\textbf{Input (ED-Cnt).} \emph{Few forms have bounded defect}. Let $K$ be a field of characteristic $p$ with a Frobenius cycle into $K$, set $a=r-1$ (so $0\le a<k-1$ and $r=a+1<k$), and take defects $\mathrm{def}_i$ along the root $(a,r)$. Let
+$t\in\N$ with $t\ge2(k+1)$, $0<\theta\le1$, $n>0$ and $8Nk\,t\,P^{2r}\le\theta n$. Let $S\subseteq K^{\mathcal E}$ consist of the $F$ such that $(\rho(g)F)_\beta=0$ for all
+$g\in\mathcal L_r$ and all $\beta$ with $\max_i\mathrm{def}_i(\beta)>3t$. Then
+\[ [GL_k(W):\mathcal P_r]\cdot\dim S\le(1+\theta)\,\#\mathcal E. \]
+
+Let $K$ be a field of
+characteristic $p$ with a Frobenius cycle into $K$. Then $w=0$ in $K$, each $\iota_s$ kills the maximal ideal of $W$, and $\iota_s(y)^q=\iota_s(y)$. Write $a'=r=a+1$,
+$t\ge2(k+1)$, and let $\mathcal L=\mathcal L_{a'}=\mathcal L_r$ and $S$ be as in (ED-Cnt). For real vectors $\beta$ on $[0,k)\times\Z/N$, the defect $\mathrm{def}^{(b,b')}_i$ along
+any root is the linear form of \S\ref{subsec:ed-root}. The \emph{defect cone} $\mathrm{Cone}_h$ is the set of $\beta$ with
+$\mathrm{def}^{(a,a+1)}_i\le h$ and $\mathrm{def}^{(b,b+1)}_i\le0$ for all $b\ne a$ and all $i$. The \emph{slab} $\mathrm{Slab}_D$ is the set of
+$\beta\ge0$ with $\sum_b\beta(b,s)\in[D_s-1,D_s]$ for all $s$.
+
+\paragraph{Heights and flags.} Give $x_{b,s}$ the \emph{height} $b$ if $s$ is even and $-b$ if $s$ is odd. Let $\mathrm{Iw}^-\subseteq GL_k(W)$ be the matrices that
+are lower triangular modulo the maximal ideal, and let $\mathcal R$ be a set of representatives of the right cosets of $\mathcal L\cap\mathrm{Iw}^-$ in $\mathcal L$.
+
+\begin{lemma}\label{lem:iw-height}
+Let $y\in\mathrm{Iw}^-$, and let every term of $f$ have height at least that of $x^\alpha$. Then $(yf)_\alpha=u\,f_\alpha$, where $u$ is a product of diagonal entries
+of the letter matrices of $y$, hence a unit.
+\end{lemma}
+\begin{proof}
+For even $s$, $y_s=\iota_s(y)$ is lower triangular. For odd $s$, $y_s=\iota_s(y^{-\mathsf T})$ is upper triangular. Either way the substitution sends
+$x_{b,s}$ to a diagonal entry times $x_{b,s}$ plus variables of larger height. So $y\,x^\beta$ is a unit times $x^\beta$ plus monomials of larger height. Only
+$\beta=\alpha$ contributes to the coefficient of $x^\alpha$.
+\end{proof}
+
+\begin{lemma}[A least term]\label{lem:least-term}
+Let $f\ne0$. For some $x\in\mathcal R$, the translate $xf$ has a term $x^\alpha$ with $\mathrm{def}^{(b,b+1)}_i(\alpha)\le0$ for all $i$ and all $b\ne a$.
+\end{lemma}
+\begin{proof}
+Choose a term $x^\alpha$ of least height among the terms of all translates $gf$, $g\in\mathcal L$, and write $g=yx$ with $y\in\mathcal L\cap\mathrm{Iw}^-$ and
+$x\in\mathcal R$. Every term of $xf$ has height at least that of $\alpha$. By Lemma~\ref{lem:iw-height}, $(xf)_\alpha\ne0$. So $x^\alpha$ is a term of least height
+among the terms of all translates of $xf$.
+
+Fix $b\ne a$; then $\mathrm{SL}_2^{(b,b+1)}(W)\subseteq\mathcal L$. Along $(b,b+1)$ the height rises by exactly $1$ from $X_s$ to $Y_s$. Since $w=0$ in $K$,
+$F(t)=K$ for $t\le0$ and $F(t)=0$ for $t>0$, so membership in $G_{\rm height}(\mathrm{height}\cdot\alpha)$ says that all terms have height at least that of
+$\alpha$. Theorem~\ref{thm:root-lemma} with $l=0$ applies, because $w\nmid(xf)_\alpha\ne0$. It gives $\mathrm{def}^{(b,b+1)}_i(\alpha)\le0$.
+\end{proof}
+
+\paragraph{Packing}. Let $m=q^j$. For a class $u\in[0,m)^{[0,k)\times\Z/N}$, let $\gamma_u$ be $u$ with
+$m(k-\lfloor\sum_bu(b,s)/m\rfloor)$ added at $(a,s)$ in each letter. Then $\gamma_u\equiv u\pmod m$, and its degree in each letter lies in $[mk,mk+m]$. For a family
+$F=(F_u)_u$ of forms in $S$, put
+\[ \mathrm{Pack}(F)=\sum_uF_u(x^m)\,x^{\gamma_u}. \]
+Distinct pairs $(u,\beta)$ give distinct exponents $m\beta+\gamma_u$. Hence $\mathrm{Pack}$ is injective on $S^{m^{kN}}$. Since $\iota_s(y)^m=\iota_s(y)$, translation
+commutes with $x\mapsto x^m$. So $g\,\mathrm{Pack}(F)=\sum_u(gF_u)(x^m)\cdot g(x^{\gamma_u})$.
+
+\begin{lemma}\label{lem:pack-exps}
+Let $g\in\mathcal L$, and let $\alpha$ be an exponent of $g\,\mathrm{Pack}(F)$. Then:
+\begin{enumerate}[label=(\alph*)]
+\item the degree of $\alpha$ in each letter lies in $[m(n+k),m(n+k+1)]$;
+\item $\mathrm{def}^{(a,a')}_i(\alpha)\le m(3t+2(k+1))\le4mt$ for all $i$;
+\item if moreover $\mathrm{def}^{(b,b+1)}_i(\alpha)\le0$ for all $b\ne a$, then $\alpha/m\in\mathrm{Cone}_{4t}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+$\alpha=m\delta+\varepsilon$, where $\delta$ is an exponent of $gF_u$ and $\varepsilon$ one of $g(x^{\gamma_u})$; translation keeps the degree in each letter. This gives (a). Since $F_u\in S$, $\mathrm{def}(\delta)\le3t$. The defect weights are bounded by
+$1+\sum_sP_s/(q-1)\le2$, so $\mathrm{def}(\varepsilon)\le2m(k+1)$. This gives (b), and (c) follows by linearity.
+\end{proof}
+
+\begin{lemma}\label{lem:sigma}
+There is an integral $\sigma\ge0$ in $\mathrm{Cone}_{-1}$ of degree at most $P^{2a'}-1$ in each letter.
+\end{lemma}
+\begin{proof}
+First a formula. For the \emph{step map} $\nu\mapsto\beta$ with $\beta(b,s)=\pm(P\nu(b,s+1)-\nu(b,s))$, sign $+$ at even $s$,
+\begin{equation}\label{eq:defect-step}\mathrm{def}^{(b,b')}_i(\beta)=\beta(Y_i)-\bigl(\nu(b,i)-\nu(b',i)\bigr).\end{equation}
+To see this, put $\delta(s)=\nu(b,s)-\nu(b',s)$. For both parities, $\beta(Y_s)-\beta(X_s)=\delta(s)-P\delta(s+1)$. Since $PP_s=P_{s+1}$ except
+$PP_{i-1}=q=qP_i$, the sum $\sum_sP_s(\delta(s)-P\delta(s+1))$ telescopes to $-(q-1)\delta(i)$.
+
+Let $\mu(b)=P^{2(a-b)}$ for $b\le a$ and $0$ otherwise, and let $\nu=\mu$ at even letters and $\nu=P\mu$ at odd letters. Then the step $\sigma$ of $\nu$ is
+$(P^2-1)\mu$ at even letters and $0$ at odd ones, so $\sigma\ge0$ is integral of degree $P^{2a'}-1$. By \eqref{eq:defect-step}, along $(b,b+1)$:
+\begin{itemize}
+\item at even $i$ the defect is $P^2\mu(b+1)-\mu(b)$, which is $0$ for $b\ne a$ and $-1$ for $b=a$;
+\item at odd $i$ it is $-P(\mu(b)-\mu(b+1))\le0$, and it equals $-P\le-1$ at $b=a$.
+\end{itemize}
+\end{proof}
+
+\begin{proposition}\label{prop:dim-volume}
+Let $D_s=n+k+1+4t\deg_s\sigma$, so that $1\le D_s\le n+4tP^{2a'}$. Then
+\[ \dim S\le[\mathcal L:\mathcal L\cap\mathrm{Iw}^-]\cdot\mathrm{vol}(\mathrm{Cone}_0\cap\mathrm{Slab}_D). \]
+\end{proposition}
+\begin{proof}
+Let $\Lambda=(m^{-1}\Z)^{kN}\cap\mathrm{Cone}_0\cap\mathrm{Slab}_D$. Consider the linear map
+\[ \Phi:S^{m^{kN}}\to K^{\mathcal R\times\Lambda},\qquad F\mapsto\bigl((x\,\mathrm{Pack}(F))_{m(y-4t\sigma)}\bigr)_{x,y}, \]
+where an exponent with a negative entry gives the coefficient $0$. We claim $\Phi$ is injective. Suppose $\Phi F=0$ but $\mathrm{Pack}(F)\ne0$. Lemma~\ref{lem:least-term}
+gives $x\in\mathcal R$ and an exponent $\alpha$ of $x\,\mathrm{Pack}(F)$ with defect $\le0$ along the simple roots other than $(a,a')$. By
+Lemma~\ref{lem:pack-exps}, $\alpha/m\in\mathrm{Cone}_{4t}$ with degrees in $[n+k,n+k+1]$. By Lemma~\ref{lem:sigma}, $y=\alpha/m+4t\sigma$ lies in
+$\mathrm{Cone}_0\cap\mathrm{Slab}_D$, and $y\in m^{-1}\Z^{kN}$ since $4t\sigma$ is integral. So the nonzero
+coefficient at $\alpha=m(y-4t\sigma)$ is an entry of $\Phi F$, a contradiction. Hence $m^{kN}\dim S\le\#\mathcal R\cdot\#\Lambda$.
+
+The set $\mathrm{Cone}_0\cap\mathrm{Slab}_D$ is convex and bounded. So $\#\Lambda/m^{kN}$ tends to its volume as $m=q^j\to\infty$. Finally,
+$D_s\le n+k+1+4t(P^{2a'}-1)\le n+4tP^{2a'}$, because $k+1\le4t$.
+\end{proof}
+
+\begin{lemma}[Flags]\label{lem:flags}
+$[GL_k(W):\mathcal P_{a'}]\cdot[\mathcal L:\mathcal L\cap\mathrm{Iw}^-]\le\prod_{l<k}\frac{q^{l+1}-1}{q-1}$.
+\end{lemma}
+\begin{proof}
+We have $\mathrm{Iw}^-\subseteq\mathcal P_{a'}$, and $\mathcal L/(\mathcal L\cap\mathrm{Iw}^-)\to\mathcal P_{a'}/\mathrm{Iw}^-$ is injective. So the left side is at most
+$[GL_k(W):\mathrm{Iw}^-]$. Reduction $GL_k(W)\to GL_k(\Bbbk)$ is onto, as $W$ is local, and $\mathrm{Iw}^-$ is the preimage of the lower triangular group. So
+$[GL_k(W):\mathrm{Iw}^-]$ is the number of full flags in $\Bbbk^k$, namely $\prod_{l<k}(q^{l+1}-1)/(q-1)$.
+\end{proof}
+
+\begin{proposition}[The volume of the Pieri cone]\label{prop:pieri-volume}
+For every $D$,
+\[ \mathrm{vol}(\mathrm{Cone}_0\cap\mathrm{Slab}_D)\cdot\prod_{l<k}\frac{q^{l+1}-1}{q-1}=\mathrm{vol}(\mathrm{Slab}_D). \]
+\end{proposition}
+\begin{proof}
+For families $\sigma=(\sigma_j)$ of permutations of $[0,k)$, one for each letter, let $\mathrm{St}_\sigma(\nu)(b,j)=\pm(P\nu(b,j+1)-\nu(\sigma_jb,j))$, with sign $+$
+at even $j$. Put $\bar\sigma=\sigma_0\cdots\sigma_{N-1}$.
+
+\emph{Step 1: the cone in $\nu$-coordinates}. By \eqref{eq:defect-step}, $\mathrm{St}_1(\nu)\in\mathrm{Cone}_0$ iff, for all $b$ and $j$,
+$P\nu(b+1,j+1)\le\nu(b,j)$ at even $j$ and $\nu(b+1,j)\le P\nu(b,j+1)$ at odd $j$. These are Pieri's interlacing inequalities (cf.\ \cite[App.~A, \S A.1]{FH}); call this set $\mathrm{Pi}$.
+
+\emph{Step 2: determinants}. Up to signs, $\mathrm{St}_\sigma$ is the block-cyclic map $\nu\mapsto(P\nu_{j+1}-\sigma_j\nu_j)_j$. Conjugating
+block $j$ by $\sigma_0\cdots\sigma_{j-1}$ moves all the twist to the last block. Using $\det(1-AB)=\det(1-BA)$, one gets
+$|\det\mathrm{St}_\sigma|=C\,|\det(1-\bar\sigma/q)|$, where $\bar\sigma$ acts by permuting coordinates and $C$ does not depend on $\sigma$. In particular it is
+nonzero for $P>1$.
+
+\emph{Step 3: a pointwise identity}.
+Fix $\nu$ with distinct entries in each block, and let $\nu'$ be $\nu$ with each block sorted decreasingly. Then
+\[ \sum_{\sigma:\ \mathrm{St}_\sigma(\nu)>0}\mathrm{sign}(\bar\sigma)=[\nu'\in\mathrm{Pi}\text{ and }\mathrm{St}_1(\nu')>0]. \]
+Indeed, the left side factors as $\prod_j\det M_j$, where $M_j(b,b')=[\pm(P\nu(b,j+1)-\nu(b',j))>0]$; the sorting signs cancel around the cycle. For decreasing
+$x,y\in\R^k$, the matrix $([y_c<x_b])_{b,c}$ has determinant $1$ if $x_0>y_0\ge x_1>y_1\ge\cdots$ and $0$ otherwise. By induction on $k$: if $y_0<x_b$ for some $b\ge1$, rows $0$ and $b$ are all ones and interlacing fails; otherwise column $0$ vanishes below the top,
+and expanding along it reduces to $[y_0<x_0]$ times the case of the tails. For even $j$, take $x=P\nu'(\cdot,j+1)$ and $y=\nu'(\cdot,j)$; interlacing says exactly that the steps at $j$ are positive and Pieri's
+inequality at $j$ holds. For odd $j$ the roles of $x$ and $y$ are exchanged.
+
+\emph{Step 4: integration}. Integrate the identity of
+Step 3 over the $\nu$ with $\mathrm{St}_1(\nu)\in\mathrm{Slab}_D$; degrees do not depend on $\sigma$, and the walls are null.
+\begin{itemize}
+\item The right side integrates to $k!^N\,\mathrm{vol}(\mathrm{Cone}_0\cap\mathrm{Slab}_D)/|\det\mathrm{St}_1|$: one sorting copy for each family of permutations, and the change
+of variables $\mathrm{St}_1$.
+\item The left side integrates to $\sum_\sigma\mathrm{sign}(\bar\sigma)\,\mathrm{vol}(\mathrm{Slab}_D)/|\det\mathrm{St}_\sigma|$.
+\end{itemize}
+Since $\bar\sigma$ runs over each permutation $k!^{N-1}$ times, Step 2 gives
+\[ \mathrm{vol}(\mathrm{Cone}_0\cap\mathrm{Slab}_D)=G_k(q)\,\mathrm{vol}(\mathrm{Slab}_D),\qquad
+G_k(q)=\frac{|\det(1-1/q)|}{k!}\sum_\tau\frac{\mathrm{sign}\,\tau}{|\det(1-\tau/q)|}, \]
+which depends only on $k$ and $q$.
+
+\emph{Step 5: one letter}. Apply Steps 1--4 to the cycle with one even letter and $q$ in place of $P$, so
+that the number $q$ is unchanged. Then $\mathrm{St}_1$ is multiplication by $q-1$, and the cone is $\{q\beta(b+1)\le\beta(b)\}$. In the coordinates
+$d_b=\beta(b)-q\beta(b+1)\ge0$ the map is unitriangular, and $\sum_b\beta(b)=\sum_cd_c\,(q^{c+1}-1)/(q-1)$. So within the simplex
+$\{\beta\ge0,\sum\beta\le1\}$ the cone has volume $\frac1{k!}\prod_c\frac{q-1}{q^{c+1}-1}$. Hence $G_k(q)=\prod_{l<k}(q-1)/(q^{l+1}-1)$.
+\end{proof}
+
+\begin{proof}[Proof of (ED-Cnt)]
+Let $E=4tP^{2a'}$, so that $D_s\le n+E\le e^{E/n}n$, and $2NkE\le\theta n$ by hypothesis. By Proposition~\ref{prop:dim-volume}, Lemma~\ref{lem:flags} and
+Proposition~\ref{prop:pieri-volume},
+\[ [GL_k(W):\mathcal P_{a'}]\dim S\le\mathrm{vol}(\mathrm{Slab}_D)\le\prod_s\frac{D_s^{k-1}}{(k-1)!}\le e^{N(k-1)E/n}\Bigl(\frac{n^{k-1}}{(k-1)!}\Bigr)^N. \]
+The middle inequality holds because the set of $\beta\ge0$ in $\R^k$ with $\sum\beta\in[D-1,D]$ has volume $(D^k-(D-1)^k)/k!\le D^{k-1}/(k-1)!$. With
+$x=N(k-1)E/n\le\theta/2\le\frac12$ we have $e^x\le1+2x\le1+\theta$. Finally $n^{k-1}/(k-1)!\le\binom{n+k-1}{k-1}$, the number of monomials of degree $n$ in $k$ variables. The $N$-th power of this number is $\#\mathcal E$.
+\end{proof}
+
+\subsection{Proof of (ED-Av): the averaging map}\label{subsec:ed-av}
+\medskip\noindent\textbf{Input (ED-Av).} \emph{The averaging map}.
+Let $\mathcal O$ be a valuation domain of characteristic $0$ in which $p$ is not a unit, set $a=r-1$ (with defects $\mathrm{def}_i$ along $(a,r)$), let $N=2\ell$ and $Nk(\ell+2)n+n+k<P^\ell$, and let $b,b'$ be an edge pairing. For every
+$c$ there is a matrix $\mathrm{Av}$ with the following two properties.
+\begin{enumerate}[label=(\roman*)]
+\item For all $h$, all $g\in\mathcal L_r$ and all $\beta$ with $\mathrm{def}_i(\beta)>3c^*$ for some $i$, $w^c\mid(\rho(g)\mathrm{Av}\,h)_\beta$.
+\item $\langle\mathrm{Av}\,h,h'\rangle\equiv p^{Nc_0}\langle h,h'\rangle\pmod{w^c}$ for all $h$ and all $h'\in\mathcal M_r$.
+\end{enumerate}
+\emph{Construction, for orientation.} Substitute generic $k\times k$ matrices in $h$, one copy for each letter. The copy $s-d$ acts on the letter $s$ through its
+entrywise $P^d$-th power, or through the cofactor matrix of that power if $s$ is odd. Then apply in every copy an $\mathcal L_r(W)$-invariant linear form on
+polynomials in the matrix entries. This form vanishes on monomials of large row weight and agrees with $p^{c_0}$ times evaluation at $1$ on the relevant
+polynomials. Its construction comes from the trace on tensor powers in the Schur algebra.
+
+Throughout, $\mathcal O$ is a valuation domain of characteristic $0$ in which $p$ is not a unit. Polynomials in the entries $X_{bc}$ of a
+generic $k\times k$ matrix are called \emph{matrix polynomials}. For $a\in GL_k(W)$ and a ring map $\iota:W\to\mathcal O$, the substitution
+$\mathrm{conj}_a:X\mapsto\iota(a^{-1})X\iota(a)$ acts on them. For the weights $\rho=e_{a'}-e_a$, the \emph{row weight} of a
+monomial $\alpha=\prod X_{bc}^{\alpha_{bc}}$ is $\sum\alpha_{bc}\rho_b$ and the \emph{column weight} is $\sum\alpha_{bc}\rho_c$.
+
+\subsubsection{Invariant averages}
+\begin{definition}
+Let $\mathcal L$ be a Levi subgroup, $t\in\Z$, $c_1\in\mathcal O$ and $D\in\N$. An \emph{average} is an $\mathcal O$-linear form $I$ on matrix polynomials such that:
+\begin{enumerate}[label=(Av\arabic*)]
+\item $I\circ\mathrm{conj}_a=I$ for all $a\in\mathcal L$;
+\item $I(\alpha)=0$ for every \emph{bad} monomial, that is, one of row weight $>t$;
+\item for every ideal $J$ and every $\psi$ of degree $\le D$: if, for all $a\in\mathcal L$, the bad coefficients of $\mathrm{conj}_a\psi$ lie in $J$, then
+$I(\psi)\equiv c_1\psi(1)\pmod J$.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}\label{lem:torus-kill}
+A form satisfying (Av1) vanishes on every monomial whose row and column weights differ.
+\end{lemma}
+\begin{proof}
+$1+p$ is a unit of $W$, since $p\notin\mathfrak m_W$ would make $p$ a unit of $\mathcal O$. The element $a=\mathrm{diag}((1+p)^{\rho_b})$ lies in $\mathcal L$. Now
+$\mathrm{conj}_a$ multiplies $\alpha$ by $\iota(1+p)^{e}$, where $e$ is the column weight minus the row weight. Since $(1+p)^m\ne1$ in characteristic $0$ for
+$m>0$, $\iota(1+p)$ is not a root of unity. So $I(\alpha)=\iota(1+p)^eI(\alpha)$ forces $I(\alpha)=0$ when $e\ne0$.
+\end{proof}
+
+\paragraph{Schur algebra.} Let $D<p^f$. As in Lemma~\ref{lem:edge-pairing}, the weights $\eta(\alpha)=p^{k^2f}/\mu(\alpha)$ lie in $\mathcal O$; here $\mu(\alpha)$ is the
+multinomial coefficient of $\alpha$, of degree $d\le D$ in the $k^2$ entries. These weights make the substitutions by a matrix and by its transpose adjoint. Let $U=(\mathcal O^k)^{\otimes d}$, with basis tensors $e_j$ indexed by $j:[0,d)\to[0,k)$. For a matrix polynomial $\psi$, let
+$\psi^\sharp_d\in\mathrm{End}(U)$ have entry $\eta(\alpha)\,\mathrm{coeff}_\alpha(\psi)$ at $(i,j)$, where $\alpha=\prod_lX_{j_l,i_l}$, if $i_l$ and $j_l$ are in
+the same block for every $l$; otherwise the entry is $0$. Let $U_+\subseteq U$ be the submodule generated, under the Schur algebra of $\mathcal L$, by the $e_j$ of weight
+$\sum_l\rho_{j_l}>t$. It is free.
+
+\begin{lemma}\label{lem:schur}
+Let $\Bbbk$ have at least $D+k$ elements.
+\begin{enumerate}[label=(\alph*)]
+\item $\sum_{d\le D}\mathrm{tr}_U\psi^\sharp_d=p^{k^2f}\psi(1)$ for $\psi$ of degree $\le D$.
+\item $(\mathrm{conj}_a\psi)^\sharp_d=\iota(a)^{\otimes d}\,\psi^\sharp_d\,\iota(a)^{-\otimes d}$ for $a\in\mathcal L$.
+\item The operators $\iota(a)^{\otimes d}$, $a\in\mathcal L$, span the Schur algebra; so $U_+$ is spanned by the $\iota(a)^{\otimes d}e_j$ with $e_j$ of weight $>t$, and
+the Schur algebra keeps $U_+$.
+\item For a bad monomial $\alpha$, $\alpha^\sharp$ has image in $U_+$.
+\item If the bad coefficients of all $\mathrm{conj}_a\psi$ lie in $J$, then $\psi^\sharp U_+\subseteq JU_+$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The trace of $\alpha^\sharp_d$ is $\eta(\alpha)$ times the number of $i$ with $\prod_lX_{i_l,i_l}=\alpha$. That number is $\mu(\alpha)$ if $\alpha$ is diagonal of degree $d$,
+and $0$ otherwise. So the trace is $p^{k^2f}\alpha(1)$.
+
+(b) This follows from the adjointness of the weights $\eta$.
+
+(c) \emph{Zariski density.} Let $V\subseteq\mathcal O^{\mathrm{Mon}_d}$ contain the vectors $(\iota(a^\gamma))_\gamma$ for all $a$ in the block shape with unit determinant;
+we show $V$ is everything. Pull $V$ back to a $W$-module $V'$. By Nakayama it suffices that every linear map $l:W^{\mathrm{Mon}_d}/V'\to\Bbbk$ vanishes. Such an $l$ is
+a form $F$ of degree $d$ over $\Bbbk$. Then $F\cdot\overline{\det}$ vanishes at every point of $\Bbbk^{\rm entries}$. If $k=1$ then $F$ is homogeneous in one variable and $F(1)=0$ forces $F=0$; if $k\ge2$, each variable appears in $\overline{\det}$ with degree at most $1$, so $F\cdot\overline{\det}$ has degree at most $d+1<d+k\le\#\Bbbk$ in each variable, hence is zero. As
+$\overline{\det}\ne0$, $F=0$. The matrix of the Schur algebra attached to the vector of values at $a$ is $\iota(a)^{\otimes d}$.
+
+(d) Only the columns $e_j$ with $\alpha=\prod_lX_{j_l,i_l}$ are nonzero, and they have weight equal to the row weight of $\alpha$, which is $>t$. Moreover $\alpha^\sharp$ lies in the
+Schur algebra, which keeps $U_+$ by (c).
+
+(e) By (b), $\psi^\sharp\iota(a)^{\otimes d}e_j=\iota(a)^{\otimes d}(\mathrm{conj}_a\psi)^\sharp e_j$. For $e_j$ of weight $>t$, only bad monomials of $\mathrm{conj}_a\psi$ contribute to
+$(\mathrm{conj}_a\psi)^\sharp e_j$. Their coefficients lie in $J$, and their images lie in $U_+$ by (d). Conclude with (c).
+\end{proof}
+
+\begin{theorem}[Averages exist]\label{thm:average-exists}
+Let $D<p^f$ and $\#\Bbbk\ge D+k$. For every Levi subgroup, every $\rho$ and every $t$, there is an average with $c_1=p^{k^2f}$.
+\end{theorem}
+\begin{proof}
+Put $I(\psi)=\sum_{d\le D}\bigl(\mathrm{tr}_U\psi^\sharp_d-\mathrm{tr}_{U_+}\psi^\sharp_d\bigr)$.
+\begin{itemize}
+\item (Av1): both traces are invariant by Lemma~\ref{lem:schur}(b),(c).
+\item (Av2): if $\alpha$ is bad, $\alpha^\sharp$ maps $U$ into the free submodule $U_+$. With $\iota:U_+\hookrightarrow U$, $\mathrm{tr}_U(\iota\alpha^\sharp)=\mathrm{tr}_{U_+}(\alpha^\sharp\iota)$.
+\item (Av3): by Lemma~\ref{lem:schur}(e), $\psi^\sharp$ maps the free module $U_+$ into $JU_+$, so $\mathrm{tr}_{U_+}\psi^\sharp\in J$. By (a),
+$I(\psi)\equiv p^{k^2f}\psi(1)$.
+\end{itemize}
+\end{proof}
+
+\subsubsection{The substitution by Frobenius powers of generic matrices}
+Fix $\ell$ with $N=2\ell$. Take a generic matrix $X_j$ for each $j\in\Z/N$, called the \emph{copy} $j$. Let $\mathrm{cof}_s(M)=M$ for even $s$ and $\mathrm{adj}(M)^{\mathsf T}$ for odd
+$s$. For factors $\psi_s(d)$, the \emph{substitution operator} is
+\begin{align*}
+\mathcal S(\psi)&=\bigotimes_s\mathrm{Sym}^n(\Sigma_s),\\
+\text{row $b$ of }\Sigma_s&=\text{row $b$ of }\mathrm{cof}_s\bigl(\psi_s(m_b-1)\cdots\psi_s(0)\bigr),\qquad m_b=\ell+[(b,s)\text{ deep}].
+\end{align*}
+The \emph{generic factors} are $\psi_s(d)=X_{s-d}^{\circ P^d}$, the entrywise $P^d$-th power of the copy $s-d$. For $h\in GL_k(W)$, the \emph{framed
+factors} $\psi^h_s(d)=\iota_s(h)\bigl(\iota_{s-d}(h)^{-1}X_{s-d}\iota_{s-d}(h)\bigr)^{\circ P^d}\iota_s(h)^{-1}$ are congruent to $\psi_s(d)$ modulo $p$, because $\iota_{s-d}^{P^d}\equiv\iota_s$.
+
+\begin{lemma}\label{lem:subst-basic}
+(a) If all factors are $1$, then $\mathcal S=1$. (b) If $h\in\mathcal L_r$ and each factor is conjugated by $\iota_s(h)$, then $\mathcal S$ is conjugated by $\rho(h)$.
+(c) Every monomial in an entry of $\mathcal S$ with generic factors has degree at most $Nnk(\ell+2)P^\ell$ in each copy.
+\end{lemma}
+\begin{proof}
+(a) is clear. (b) For block diagonal $h$, the letter matrix of $h^{-1}$ mixes only rows of the same depth, so the row selection by depth commutes with the
+conjugation. The cofactor matrix commutes with conjugation. (c) Each product has at
+most $\ell+1$ factors of degree $P^d\le P^\ell$; an adjugate multiplies the degree by at most $k$; there are $n$ rows in each of $N$ letters.
+\end{proof}
+
+\begin{proposition}[Weight and defect]\label{prop:weight-defect}
+Let $a'=a+1<k$ (so $k\ge2$), $Nnk(\ell+2)\le P^\ell$ and $h\in GL_k(W)$. Give the entry $(b,c)$ of the copy $j$ the weight
+\[ \mathrm{ew}_i(j,b,c)=\frac{\rho_b}{P^\ell}\ (j=i),\qquad \frac{P^{(j-i)\bmod N}}{q}\cdot\frac{\rho_b-\rho_c}{P^\ell}\ (j\ne i), \]
+and give a monomial $\nu$ in all copies the sum $\mathrm{cw}_i(\nu)$ of these weights. If the coefficient of $\nu$ in the entry $(\beta,\gamma)$ of $\mathcal S(\psi^h)$ is not divisible
+by $w^c$, then $|\mathrm{cw}_i(\nu)-\mathrm{def}_{i+\ell}(\beta)|\le c^*=3kc$, the defect being along $(a,a')$.
+\end{proposition}
+\begin{proof}
+Fix $\varepsilon\in\{\pm\frac12\}$ and use the Gauss filtration of matrix polynomials over the $w$-adic filtration with weights $\varepsilon\,\mathrm{ew}_i$. Put
+$\mathrm{wt}_{\mathrm{sc}}(b,m)=\rho_bP^m/(qP^\ell)$ and $u=1/(2P^\ell)$, and define the potentials $\alpha_s(d)(b)=\varepsilon\,\mathrm{wt}_{\mathrm{sc}}(b,d+(s-d-i)\bmod N)$. They sum to $0$ over $b$ and
+satisfy $|\alpha_s(0)|\le u$.
+
+\emph{Factors.} The entry $(b,c)$ of $\psi^h_s(d)$ has level at least $\alpha_s(d+1)(b)-\alpha_s(d)(c)-u$.
+\begin{itemize}
+\item Up to an error divisible by $p=w^2$ in degree $P^d$, the entry is $X_{s-d,bc}^{P^d}$. Its weight $P^d\varepsilon\,\mathrm{ew}_i$ has size at most $1$, and the error
+has level $\ge2-1$.
+\item For $j=s-d\ne i$, $P^d\mathrm{ew}_i(j,b,c)=\mathrm{wt}_{\mathrm{sc}}(b,d+(s-d-i))-\mathrm{wt}_{\mathrm{sc}}(c,d+(s-d-i))$ exactly. For $j=i$ the two sides differ by at most $1/P^\ell$.
+\end{itemize}
+
+\emph{Products.} The potentials telescope along the product of at most $\ell+1$ factors: row $b$ has level $\alpha_s(m_b)(b)-(\ell+2)u$. The transposed adjugate of a matrix whose row $b$ has level $x_b-v$, with $\sum x_b=0$, has row $b$ of level $-x_b-kv$. Symmetric powers and Kronecker products add levels. So row $\beta$ of $\mathcal S(\psi^h)$ has level
+\[ \textstyle\sum_{(b,s)}\beta_s(b)\,x(b,s)-Nnk(\ell+2)u,\qquad x(b,s)=\pm\alpha_s(m_b)(b), \]
+with sign $+$ for even $s$. By the definition of the defect weights, $x(b,s)=\varepsilon(1-\frac1q)\,{w_{\mathrm{def}}}_{i+\ell}(b,s)$. Since $Nnk(\ell+2)u\le\frac12$, the entries of row $\beta$ have level $\varepsilon E-\frac12$, where
+$E=(1-\frac1q)\mathrm{def}_{i+\ell}(\beta)$.
+
+\emph{Both signs.} If $w^c\nmid\mathrm{coeff}_\nu$, then $\lceil\varepsilon(E-\mathrm{cw}_i(\nu))-\frac12\rceil<c$ for $\varepsilon=\pm\frac12$. Hence
+$|E-\mathrm{cw}_i(\nu)|\le2c+1$. Also $|\mathrm{def}-E|\le1$, since the defect is at most $q$ when $2n\le q$. Finally
+$2c+2\le3kc$.
+\end{proof}
+
+\subsubsection{The averaging map}
+Let $I_j$ be averages for $\mathcal L_r$ through $\iota_j$, with $\rho=e_r-e_a$, $t=2c^*P^\ell$, $c_1=p^{c_0}$ and $D=Nnk(\ell+2)P^\ell$. For $J\subseteq\Z/N$, the matrix
+$\mathrm{Av}_J$ applies to the entries of $\mathcal S(\psi)$, with generic factors, the form $I_j$ in the copy $j$ for $j\in J$ and $p^{c_0}\mathrm{ev}_1$ in the
+other copies. By Lemma~\ref{lem:subst-basic}(a), $\mathrm{Av}_\emptyset=p^{Nc_0}\cdot1$. Put $\mathrm{Av}=\mathrm{Av}_{\Z/N}$.
+
+For a fixed copy $j$ and a frame $g$, let $G^{g}(h)_\beta$ be the matrix polynomial in the copy $j$ obtained from $(\mathcal S(\psi^g)\rho(g)h)_\beta$ by applying
+the forms of all other copies.
+
+\begin{lemma}\label{lem:contract}
+Let all forms be invariant under $\mathcal L_r$ and $g\in\mathcal L_r$.
+\begin{enumerate}[label=(\alph*)]
+\item $(\rho(g)\,\mathrm{Av}_J\,h)_\beta$ is the form of the copy $j$ applied to $G^g(h)_\beta$.
+\item $G^1(h)_\beta(\iota_j(g)^{-1}X\iota_j(g))$ is the $\beta$-entry of $\rho(g^{-1})$ applied to $G^g(h)$.
+\item If $w^c\nmid\mathrm{coeff}_\alpha(G^g(h)_\beta)$, then $|\mathrm{rw}(\alpha)/P^\ell-\mathrm{def}_{j+\ell}(\beta)|\le c^*$, where $\mathrm{rw}$ is the row weight. Hence
+$\mathrm{def}_{j+\ell}(\beta)>3c^*$ makes $\alpha$ bad, and a bad $\alpha$ forces $\mathrm{def}_{j+\ell}(\beta)>c^*$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a), (b): invariance lets the conjugation by $g$ pass from the forms to the generic matrices. Then Lemma~\ref{lem:subst-basic}(b) turns it into conjugation by $\rho(g)$.
+
+(c) Some monomial $\nu$ in all copies has part $\alpha$ in the copy $j$, a coefficient not divisible by $w^c$, and parts in the other copies not killed by their forms. By Lemma~\ref{lem:torus-kill} those parts have equal row and column weights, so they contribute $0$ to $\mathrm{cw}_j(\nu)$.
+Thus $\mathrm{cw}_j(\nu)=\mathrm{rw}(\alpha)/P^\ell$, and Proposition~\ref{prop:weight-defect} applies with $i=j$.
+\end{proof}
+
+\begin{proof}[Proof of (ED-Av)]
+From $Nk(\ell+2)n+n+k<P^\ell$ we get $Nnk(\ell+2)\le P^\ell$ and $D+k<P^{2\ell}=q$. So Theorem~\ref{thm:average-exists} with $p^f=q$ (so $k^2f=c_0$) gives the averages
+$I_j$.
+
+(i). Let $g\in\mathcal L_r$ and $\mathrm{def}_i(\beta)>3c^*$, and take $j=i-\ell$. By
+Lemma~\ref{lem:contract}(a), $(\rho(g)\mathrm{Av}\,h)_\beta=I_j(G^g(h)_\beta)$. By (c), every monomial of $G^g(h)_\beta$ whose coefficient is not divisible by $w^c$ is bad, and $I_j$
+kills bad monomials. So $w^c\mid(\rho(g)\mathrm{Av}\,h)_\beta$.
+
+(ii). Let $h'\in\mathcal M_r$ and $j\notin J$. Then
+$\langle\mathrm{Av}_{J\cup\{j\}}h,h'\rangle-\langle\mathrm{Av}_Jh,h'\rangle=(I_j-p^{c_0}\mathrm{ev}_1)(\psi)$, with $\psi=\sum_\beta h'_\beta b_\beta\,G^1(h)_\beta$ formed with the forms of
+$J$. Its degree is at most $D$ by Lemma~\ref{lem:subst-basic}(c). By Lemma~\ref{lem:contract}(b), the coefficient of $\alpha$ in $\mathrm{conj}_a\psi$ is
+\[ \textstyle\sum_\gamma\mathrm{coeff}_\alpha\bigl(G^a(h)_\gamma\bigr)\cdot\langle\rho(a^{-1})e_\gamma,h'\rangle. \]
+If $\alpha$ is bad and $w^c\nmid\mathrm{coeff}_\alpha(G^a(h)_\gamma)$, then $\mathrm{def}(\gamma)>c^*\ge3c$ by Lemma~\ref{lem:contract}(c). In that case
+$\langle\rho(a^{-1})e_\gamma,h'\rangle=b_\gamma(\rho(a^{-\mathsf T})h')_\gamma$ is divisible by $w^c$, by Proposition~\ref{prop:C1}.
+So the bad coefficients of every conjugate lie in $(w^c)$, and (Av3) gives $I_j(\psi)\equiv p^{c_0}\psi(1)$.
+
+Summing these differences along a chain $\emptyset\subset\cdots\subset\Z/N$ and using $\mathrm{Av}_\emptyset=p^{Nc_0}$ gives
+$\langle\mathrm{Av}\,h,h'\rangle\equiv p^{Nc_0}\langle h,h'\rangle\pmod{w^c}$.
+\end{proof}
+\subsection{The edge conditions}\label{subsec:ed-C}
+Here $0\le a<k-1$, $r=a+1<k$, defects are taken along the root $(a,r)$, and the Levi subgroup $\mathcal L_r\subseteq GL_k(W)$ consists of the block
+diagonal matrices with blocks $r$ and $k-r$.
+
+\medskip\noindent\textbf{Input (ED-C).} \emph{Edge conditions exist.}
+Let $\mathcal O$ be a valuation domain of characteristic $0$ in which $p$ is not a unit. Let the size conditions hold, and let $b,b'$
+be an edge pairing. Then edge conditions of precision $c=5Nc_0$ and proportion $\theta$ exist (taken as \emph{defect conditions} $C$ and $S$).
+\medskip
+
+\begin{proof}[Proof of (ED-C) from (ED-Av) and (ED-Cnt)]
+Let $c=5Nc_0$, $c^*=3kc$, and $a=r-1$. Let $C$ be the defect conditions over $\mathcal O$ with the ideal $(w^c)$ and threshold $3c^*$, and $S$ those over $\kappa$
+with the ideal $0$ and the same threshold.
+\begin{itemize}
+\item (C1): $\mathcal M_r\subseteq C$ is Proposition~\ref{prop:C1}, and $w^c\mathcal O^{\mathcal E}\subseteq C$ is clear.
+\item (C2), (C3): take $\mathrm{Av}$ from (ED-Av). Its hypothesis $Nk(\ell+2)n+n+k<P^\ell$ follows from the size conditions.
+\item (C4): Lemma~\ref{lem:C4}.
+\item (C5): apply (ED-Cnt) over $\kappa$, which has characteristic $p$, with $t=c^*\ge3k\ge2(k+1)$. The hypothesis $8Nkc^*P^{2r}\le\theta n$ holds by the third inequality following the size conditions in \S\ref{subsec:ed-inputs}.
+\end{itemize}
+\end{proof}
+
+\subsection{The abstract theorem}\label{subsec:ed-abstract}
+Let $H$ be a finite set (indexing a basis of a free $\mathcal O$-module of coefficients) and $\mathrm{Ed}$ a finite set of edges. Vectors in
+$\mathcal O^{(H\times\mathrm{Ed})\times\mathcal E}$ are functions on $H\times\mathrm{Ed}$ with values in forms. For $u:\mathrm{Ed}\to GL_H(\mathcal O)$, let
+\emph{edgewise}$(u,B)$ act on such a function by $u(e)$ on the factor $\mathcal O^H$ and by $B$ on the factor of forms, edge by edge. For a matrix
+$Q'$ with rows indexed by $(H\times\mathrm{Ed})\times\mathcal E$ and left inverse $R'$, define 
+\[ \mathrm{Add}=Q'^{\mathsf T}\,\mathrm{edgewise}(u,\mathrm{diag}\,b),\qquad \mathrm{Inv}=\mathrm{edgewise}(u^{-1},\mathrm{Av}\,\mathrm{diag}\,b')\,R'^{\mathsf T}. \]
+Thus $\mathrm{Add}$ pairs a function on edges with the columns of $Q'$, by $u(e)$ on $\mathcal O^H$ and by $\langle\cdot,\cdot\rangle$ on forms.
+
+\begin{lemma}[Near inverse]\label{lem:near-inverse}
+Let $b,b'$ be an edge pairing, let $R'Q'=1$, and let all values of the columns of $Q'$ lie in $\mathcal M_r$. If $\mathrm{Av}$ satisfies (C3), then
+$\mathrm{Add}\cdot\mathrm{Inv}\equiv p^{2Nc_0}\cdot1\pmod{w^c}$ entrywise.
+\end{lemma}
+\begin{proof}
+The factors $u(e)$ and $u(e)^{-1}$ cancel. Hence
+\[ (\mathrm{Add}\cdot\mathrm{Inv})_{ij}=\sum_{x\in H\times\mathrm{Ed}}\bigl\langle\mathrm{Av}(b'R'_{j}(x)),\,Q'_{i}(x)\bigr\rangle, \]
+where $R'_j(x)$ and $Q'_i(x)$ are the parts at $x$ of row $j$ of $R'$ and of column $i$ of $Q'$. With $\mathrm{Av}=1$ the sum is
+$\sum_{x,\beta}Q'_{(x,\beta),i}b_\beta b'_\beta R'_{j,(x,\beta)}=p^{Nc_0}(R'Q')_{ji}=p^{Nc_0}\delta_{ij}$. By (C3) each term with $\mathrm{Av}$ is
+congruent to $p^{Nc_0}$ times the term with $1$, since $Q'_i(x)\in\mathcal M_r$.
+\end{proof}
+
+\begin{proposition}\label{prop:pairing-gens}
+Assume $k\ge2$, that $p$ is not a unit, and that $(C,S,\mathrm{Av})$ are edge conditions of precision $c=5Nc_0$. Let $V$ be a finite set, and let
+$Q,Q'$ be matrices of size $((H\times\mathrm{Ed})\times\mathcal E)\times(V\times\mathcal E)$ with left inverses $R,R'$, whose columns have all their
+values in $\mathcal M_r$. Let $\#(H\times\mathrm{Ed})=\#V\cdot[GL_k(W):\mathcal P_r]$. Then
+\[ p^{2Nc_0}\,\mathcal O^{V\times\mathcal E}\subseteq\mathrm{im}(\mathrm{Add}\cdot Q)+\mathrm{span}\,s\qquad\text{with}\quad\#s\le\theta\,\#V\,\#\mathcal E, \]
+where $\mathrm{Add}$ is formed with $Q'$.
+\end{proposition}
+\begin{proof}
+Apply Proposition~\ref{prop:few-gens} with $X=H\times\mathrm{Ed}$, $I=\mathcal E$, $E=V\times\mathcal E$, $A=\mathrm{Add}$, $B=\mathrm{Inv}$,
+$a=p^{2Nc_0}$, $u=w^{c-1}$. We check the hypotheses.
+\begin{itemize}
+\item Divisibility: $aw=w^{4Nc_0+1}$ divides $w^{5Nc_0-1}=u$, since $Nc_0\ge2$.
+\item (i): Lemma~\ref{lem:near-inverse}.
+\item (ii): the values of $Q$ lie in $\mathcal M_r\subseteq C$ by (C1). The values of $\mathrm{Inv}$ lie in $C$ by (C2), since $C$ is a submodule
+and $u(e)^{-1}$ only mixes the $H$-components.
+\item (iii): (C4).
+\end{itemize}
+So $\#(V\times\mathcal E)+\#s\le\#(H\times\mathrm{Ed})\dim S=\#V\,[GL_k(W):\mathcal P_r]\dim S\le\#V(1+\theta)\#\mathcal E$ by (C5). Hence
+$\#s\le\theta\#V\#\mathcal E$.
+\end{proof}
+
+\begin{proposition}\label{prop:pairing-colength}
+Assume (ED-D) and (ED-C), that $\mathcal O$ has characteristic $0$, that $p$ is not a unit, and that the size conditions hold. Let $b,b'$ be an edge
+pairing. For $e\in H\times\mathrm{Ed}$ let $(\mathrm{src}\,e,g_e)$ and $(\mathrm{src}'e,g'_e)$ be origins in $V$ with basis changes, such that on both
+sides every pair in $V\times\mathcal C_r$ occurs, and $\#(H\times\mathrm{Ed})=\#V\,[GL_k(W):\mathcal P_r]$. Let $\mathrm{Res},\mathrm{Res}'$ be the two
+restrictions, and let $\mathrm{Add}$ be formed with $Q'=\mathrm{Res}'$. Then for every $m$,
+\[ \mathrm{Cl}\bigl(\mathcal O^{V\times\mathcal E},\ \mathrm{im}(\mathrm{Add}\cdot\mathrm{Res})+p^m\mathcal O^{V\times\mathcal E}\bigr)\mid p^l
+\quad\text{with}\quad l\le(3c_{\rm div}+\theta m)\,\#V\,\#\mathcal E. \]
+\end{proposition}
+\begin{proof}
+Take $(C,S,\mathrm{Av})$ from (ED-C), and take $(Q,R,d)$ and $(Q',R',d')$ from Corollary~\ref{cor:origin-basis} for the two sides, with
+$\det d,\det d'\mid w^{\#VD}$. Then $\det d'\det d\mid p^{\#VD}$. The columns of $Q,Q'$ are origin functions, so their values lie in $\mathcal M_r$ by
+Lemma~\ref{lem:origin-values}(b).
+
+Since $\mathrm{Add}$ is linear in $Q'$ and $Q'd'=\mathrm{Res}'$, we have
+$\mathrm{Add}_{\mathrm{Res}'}\cdot\mathrm{Res}=d'^{\mathsf T}(\mathrm{Add}_{Q'}\cdot Q)d$. Proposition~\ref{prop:pairing-gens} gives $s$ with
+$p^{2Nc_0}\mathcal O\subseteq\mathrm{im}(\mathrm{Add}_{Q'}Q)+\mathrm{span}\,s$ and $\#s\le\theta\#V\#\mathcal E$. Lemma~\ref{lem:cl-chain} with
+$z=p^m$ bounds the colength by
+\[ p^{\#VD}\cdot p^{2Nc_0\#V\#\mathcal E}\cdot p^{m\#s}. \]
+By \eqref{eq:Nc0-cdiv}, $2Nc_0\le2c_{\rm div}$, and $D\le c_{\rm div}\#\mathcal E$. So the exponent is at most
+$(c_{\rm div}+2c_{\rm div}+\theta m)\#V\#\mathcal E$.
+\end{proof}
+
+\begin{definition}
+\emph{Edge coordinates} on a finite set $X$, with coefficient index set $H$, consist of the following data, for edges $(x,\mathfrak b)\in X\times\mathcal C_r$:
+\begin{itemize}
+\item an origin $o(x,\mathfrak b)\in X$;
+\item an origin basis change $g(x,\mathfrak b)\in GL_k(W)$;
+\item a terminus basis change $\beta(\mathfrak b)\in GL_k(W)$ with $\beta(\mathfrak b)^{-1}\mathcal P_r=\mathfrak b$;
+\item a transition $u(x,\mathfrak b)\in GL_H(\mathcal O)$.
+\end{itemize}
+An edge must be determined by its origin and the coset of $g(x,\mathfrak b)^{\mathsf T}$; that is, the map
+$(x,\mathfrak b)\mapsto(o(x,\mathfrak b),(g(x,\mathfrak b)^{\mathsf T})^{-1}\mathcal P_r)$ is injective.
+
+Let $J:I\cong\mathcal E\times H$. The \emph{edge Hecke operator} on $F:X\to\mathcal O^I$ is
+\[ (\mathbf AF)(x)=\sum_{\mathfrak b\in\mathcal C_r}\Bigl(\bigl(\rho(g(x,\mathfrak b))\,\Pi\,\rho(\beta(\mathfrak b))\bigr)^{\mathsf T}\otimes u(x,\mathfrak b)\Bigr)F(o(x,\mathfrak b)). \]
+\end{definition}
+Since $X\times\mathcal C_r$ is finite, the injectivity condition makes the map onto.
+
+\begin{theorem}[Elementary divisors]\label{thm:ed-abstract}
+Assume (ED-D) and (ED-C). Let $\mathcal O$ be a valuation domain of characteristic $0$ and $T$ a Frobenius cycle $W\to\mathcal O$ whose prime $p$ is
+not a unit of $\mathcal O$. Let the size conditions hold for $(k,n,r,\theta)$. Let $\mathbf A$ be the edge Hecke operator of edge coordinates on $X$,
+let $f:(\mathcal O^I)^X\to M$ be linear, and let $Y\in\mathrm{End}(M)$ satisfy $Y\circ f=f\circ\mathbf A$. Then $Y$ is onto on $L=\mathrm{im}\,f$
+modulo $p^m$ up to colength $(3c_{\rm div}+\theta m)\,\#X\,\#I$.
+\end{theorem}
+\begin{proof}
+Clearly $YL=f(\mathbf A(\cdot))\subseteq L$. Take an edge pairing $b,b'$ by Lemma~\ref{lem:edge-pairing} ($n<q$). Put $V=H\times X$ and
+$\mathrm{Ed}=X\times\mathcal C_r$, and index $H\times\mathrm{Ed}$ by triples $(h,x,\mathfrak b)$.
+\begin{itemize}
+\item On the \emph{origin side}, $\mathrm{src}(h,x,\mathfrak b)=(h,o(x,\mathfrak b))$ and $g_{(h,x,\mathfrak b)}=g(x,\mathfrak b)^{\mathsf T}$.
+\item On the \emph{dual side}, $\mathrm{src}'(h,x,\mathfrak b)=(h,x)$ and $g'=\beta(\mathfrak b)$.
+\end{itemize}
+Every pair occurs on both sides: on the origin side by the surjectivity just noted, on the dual side because $\beta(\mathfrak b)^{-1}\mathcal P_r=\mathfrak b$.
+Moreover $\#(H\times\mathrm{Ed})=\#V\#\mathcal C_r$.
+
+\emph{The factorization}. Let $\mathrm{reg}:\mathcal O^{V\times\mathcal E}\to(\mathcal O^I)^X$
+regroup coordinates via $J$; it is a bijection. We claim that
+\begin{equation}\label{eq:regroup}\mathbf A\bigl(\mathrm{reg}(bF)\bigr)=\mathrm{reg}\bigl(\mathrm{Add}_{\mathrm{Res}'}\cdot\mathrm{Res}\,F\bigr),\end{equation}
+where $(bF)(v,\beta)=b_\beta F(v,\beta)$ and $\mathrm{Add}$ uses the transitions $u$. At $x$, both sides are sums over the edges $(x,\mathfrak b)$. Term by
+term they agree by the identity
+\[ (\Delta\rho(\gamma))^{\mathsf T}\,\mathrm{diag}(b)\,\Delta\rho(g^{\mathsf T})=\bigl(\rho(g)\Pi\rho(\gamma)\bigr)^{\mathsf T}\mathrm{diag}(b). \]
+To prove it, note that $\Delta$ and $\mathrm{diag}(b)$ are diagonal and $\Delta^2=\Pi$, so the left side is $\rho(\gamma)^{\mathsf T}\Pi\,\mathrm{diag}(b)\,\rho(g^{\mathsf T})$.
+Adjointness gives $\mathrm{diag}(b)\rho(g^{\mathsf T})=\rho(g)^{\mathsf T}\mathrm{diag}(b)$.
+
+\emph{Transport.} Proposition~\ref{prop:pairing-colength} gives $\mathrm{Cl}(\mathcal O^{V\times\mathcal E},\mathrm{im}(\mathrm{Add}\,\mathrm{Res})+p^m\mathcal O)\mid p^l$
+with $l\le(3c_{\rm div}+\theta m)\#V\#\mathcal E=(3c_{\rm div}+\theta m)\#X\#I$. Apply Lemma~\ref{lem:cl-basic}(c) along $\pi=f\circ\mathrm{reg}$, which is
+onto $L$. The image of $\mathrm{Add}\,\mathrm{Res}\,F$ is $f(\mathrm{reg}(\mathrm{Add}\,\mathrm{Res}F))=f(\mathbf A\,\mathrm{reg}(bF))=Y(f(\mathrm{reg}(bF)))\in YL$ by
+\eqref{eq:regroup}, and $\pi(p^m\mathcal O)=p^mL$. Hence $\mathrm{Cl}(L,YL+p^mL)\mid p^l$.
+\end{proof}
+
+\subsection{The scaled Hecke operator is an edge Hecke operator}\label{subsec:ed-hecke}
+Let $p<x_1$ be an exceptional prime (Definition~\ref{def:loss}), $\mathfrak r=\lceil\log_pm\rceil$, and $\Lambda$ a \emph{marked} set of primes of $E$ above $p$ (meaning $\Lambda\cap\bar\Lambda=\emptyset$ and each $\mathfrak l\in\Lambda$ is induced by an $a$-place under $\iota_p$, with $A_{\mathfrak l}=a\cdot\#\{\tau\in\Phi_a:\mathfrak l(\tau)=\mathfrak l\}$ and $Y_{\mathfrak l}=p^{A_{\mathfrak l}}T_{\mathfrak l,\mathfrak r}$). Fix $\mathfrak l\in\Lambda$,
+$W=\mathcal O_{\mathfrak l}=(\mathcal O_E)_{\mathfrak l}$, and let $\mathcal O$ be the ring of complex numbers integral under $\iota_p$. It is a valuation domain of
+characteristic $0$ in which $p$ is not a unit. Write $\mathcal S_{\rm all}$ for the full space of source forms on $U(X_0)$ (so $\dim_{\C}\mathcal S_{\rm all}=D_X$ in the notation of Section~\ref{subsec:colengthN}).
+
+\begin{lemma}[The Frobenius cycle]\label{lem:mark-cycle}
+Let $o_0$ be the (odd) order of the class of $-p$ in $(\Z/q_0)^\times$, and let $No_0$ be the order of the place named by $-p$. Then the
+$a$-places that induce $\mathfrak l$ or $\bar{\mathfrak l}$ form one orbit $t:\Z/N\to\Phi_a$, injective, with $t(i+1)=(-p^{o_0})\cdot t(i)$. The maps
+\[ \iota_i=\Phi_{t(i)}\ \text{ if $t(i)$ induces $\mathfrak l$},\qquad \iota_i=\Phi_{t(i)}\circ\mathrm{conj}\ \text{ otherwise},\]
+restricted to $\mathcal O_{\mathfrak l}$, form a Frobenius cycle for $p$ with $P=p^{o_0}$. A letter is even iff $t(i)$ induces $\mathfrak l$, so the parities
+alternate.
+\end{lemma}
+\begin{proof}
+The places of $E$ form the group $(\Z/q_1)^\times$, and an $a$-place is one of class $1$ modulo $q_0$. Since $p$ is inert in $K$, the places inducing
+$\mathfrak l(\tau)$ or its conjugate are exactly the $(-p)^i\tau$. Such a place is an $a$-place iff $o_0\mid i$,
+by the definition of $o_0$. So the orbit of $\tau$ under $-p^{o_0}=(-p)^{o_0}$ ($o_0$ odd) is the required set, and $t(i)=(-p^{o_0})^i\tau$ is injective on
+$\Z/N$. Multiplication by $-p^{o_0}$ exchanges the places inducing $\mathfrak l$ and $\bar{\mathfrak l}$, as $o_0$ is odd; so the parities alternate.
+
+For the congruence, compare the two maps on $\mathcal O_E$; this extends to $(\mathcal O_E)_{\mathfrak l}$ because denominators outside $\mathfrak l$ map to units of $\mathcal O$. Reduce modulo $p$. By the Frobenius action on CM places \cite[Ch.~II]{ShimuraCM}, the automorphism $\sigma$ named by
+$-p^{o_0}$ satisfies $\sigma(x)\equiv\overline x^{\,p^{o_0}}$ modulo the primes above $p$. Exactly one of $t(i),t(i+1)$ induces $\mathfrak l$, so exactly
+one of the two embeddings is conjugated, and this gives $\iota_{i+1}\equiv\iota_i^{p^{o_0}}\pmod p$. The residue
+field of $\mathcal O_{\mathfrak l}$ has $p^{o_0N}$ elements, the order of the place named by $-p$. We have
+$P=p^{o_0}\ge p\ge13$. Take $w=\sqrt p\in\mathbb C$, which lies in $\mathcal O$ since $|\iota_p(\sqrt p)|<1$.
+\end{proof}
+
+\begin{lemma}\label{lem:mark-sizes}
+Let $\theta=1/(m^2f)$, $k$ the rank and $n=a$. The size conditions hold for $(k,a,\mathfrak r,\theta)$, and $3c_{\rm div}\le12A_{\mathfrak l}/(mp)$.
+\end{lemma}
+\begin{proof}
+Since $o_0\le\mathfrak r$, $N\le f$ and $m\le o_0N$, the size relations of the data (Definition~\ref{def:data}) give:
+\begin{itemize}
+\item $2\mathfrak r\le k$;
+\item $a^4\le e^{5L}\le e^m\le3^m\le p^{o_0N}=q$, with $L=\log b$ as in Section~\ref{subsec:scale-ledger};
+\item $\log q\le o_0N\log x_1$ and $P^{3\mathfrak r}\le x_1^{3o_0\mathfrak r}\le\sqrt b$, so that
+$(Nk\log q\cdot m^2f)^5P^{3\mathfrak r}\le(Nk\,o_0N\log x_1\,m^2f)^5\sqrt b\le a$.
+\end{itemize}
+For the constant: $mp\le p^{\mathfrak r}p^{\mathfrak r}\le P^{2\mathfrak r}$ and $\mathfrak r^2m\le k$. So each term of $P^{-2\mathfrak r}+\mathfrak r^2/(kP)$ is at
+most $1/(mp)$, and $3c_{\rm div}\le3\cdot2\ell a\cdot2/(mp)=12a\ell/(mp)$ with $N=2\ell$. Finally $A_{\mathfrak l}=a\ell$, since exactly the $\ell$ even letters
+induce $\mathfrak l$.
+\end{proof}
+
+\begin{proposition}\label{prop:hecke-edges}
+In the situation of Lemma~\ref{lem:mark-cycle}, $Y_{\mathfrak l}$ preserves the integral source forms $M$, and for every $j_0$ it is onto on $M$ modulo
+$p^{j_0}$ up to colength $(12A_{\mathfrak l}/(mp)+j_0/(m^2f))\dim\mathcal S_{\rm all}$.
+\end{proposition}
+\begin{proof}
+We exhibit edge coordinates and a map $f$ with $Y_{\mathfrak l}\circ f=f\circ\mathbf A$ and $\mathrm{im}\,f=M$. Then Theorem~\ref{thm:ed-abstract} and
+Lemma~\ref{lem:mark-sizes} give the claim. Here $\#X\#I=\dim_{\mathbb C}\mathcal S_{\rm all}$, as $X$ is the set of classes and $I$ indexes a basis of the weight space.
+
+\emph{Edges}. Let $X$ be the set of classes (double cosets of the rational points and the level), with
+representatives $\mathrm{rep}(x)$ integral above $p$ and equal to $1$ at $\mathfrak l$ (achieved by right-multiplying by $\mathrm{rep}(x)_{\mathfrak l}^{-1}\in K_{0,\mathfrak l}$). Let $d=\mathrm{diag}(p,\dots,p,1,\dots,1)$ with $\mathfrak r$ entries $p$. The double coset of
+$T_{\mathfrak l,\mathfrak r}$ is the disjoint union of the cosets $\beta d$ for $\beta\mathcal P_{\mathfrak r}\in\mathcal C_{\mathfrak r}$. So
+$T_{\mathfrak l,\mathfrak r}\varphi(\mathrm{rep}\,x)$ is a sum over edges $(x,\mathfrak b)$. For each edge write the representative moved at $\mathfrak l$ to $\beta d$ as
+\[ \mathrm{rep}(x)\cdot(\beta d)_{\mathfrak l}=\gamma_{(x,\mathfrak b)}\,\mathrm{rep}(o(x,\mathfrak b))\,\kappa \]
+with $\gamma$ rational, $o\in X$ and $\kappa$ in the level. The \emph{rational part} $\gamma$ satisfies
+$\gamma^{-1}=g\,d^{-1}\,\beta^{-1}$ for some $g=g(x,\mathfrak b)\in GL_k(\mathcal O_{\mathfrak l})$, where $\beta$ is a chosen representative of the coset $\mathfrak b$; put $\beta(\mathfrak b)=\beta^{-1}$.
+Then $T_{\mathfrak l,\mathfrak r}\varphi(\mathrm{rep}\,x)=\sum_{\mathfrak b}\gamma_{(x,\mathfrak b)}\cdot\varphi(\mathrm{rep}\,o(x,\mathfrak b))$. An edge is
+determined by $o$ and the coset of $g^{\mathsf T}$, because the rational points act freely on the cosets of the level.
+
+\emph{The letters.} Let $\gamma$ be unitary with $\gamma^{-1}=g d^{-1}\beta'$, where $\beta'=\beta(\mathfrak b)$. Apply $\Phi_{t(s)}\circ\mathrm{conj}$, transpose, and
+multiply by $p$ if $s$ is even. We claim the result is $g_s\,\mathrm{diag}(p^{\text{deep}})\,\beta'_s$.
+\begin{itemize}
+\item For even $s$: $\bar\gamma^{\mathsf T}=\gamma^{-1}$ (unitarity), so the result is $p\,\Phi(g)\Phi(d)^{-1}\Phi(\beta')$, and $p\,d^{-1}=\mathrm{diag}(p^{[b\ge\mathfrak r]})$.
+\item For odd $s$: $\gamma=\beta'^{-1}dg^{-1}$, so the transpose of $\Phi(\bar\gamma)$ is $\Phi(\bar g^{-\mathsf T})\,d\,\Phi(\bar\beta'^{-\mathsf T})$, and $d=\mathrm{diag}(p^{[b<\mathfrak r]})$.
+\end{itemize}
+Taking $a$-th symmetric powers and the tensor product over $s$ gives $\rho(g)\Pi\rho(\beta')$.
+
+\emph{The weight space}. At an $a$-place the weight has one row of length $a$, so its
+Schur module is $\mathrm{Sym}^a$ \cite[Lecture~6, \S6.1]{FH}. A basis index of the weight space therefore splits as $J:I\cong\mathcal E\times H$: monomials at the places $t(s)$, and
+an index $H$ for the places outside the orbit. For scalars $c_s$,
+\[ (\textstyle\prod_sc_s)^a\,\mathrm{schur}(z)=\mathrm{schur}_H(z)\otimes\bigl(\bigotimes_s\mathrm{Sym}^a(c_sz_{t(s)}^{\mathsf T})\bigr)^{\mathsf T}. \]
+With $c_s=p$ for even $s$ and $1$ for odd $s$, we get $\prod c_s^a=p^{a\ell}=p^{A_{\mathfrak l}}$. So $p^{A_{\mathfrak l}}$ times the action of
+$\gamma_{(x,\mathfrak b)}$ is $u(x,\mathfrak b)\otimes(\rho(g)\Pi\rho(\beta'))^{\mathsf T}$, where $u=\mathrm{schur}_H(\gamma)$.
+
+The matrix $u$ is invertible over $\mathcal O$. At places $\tau$ outside the orbit, $\mathfrak l(\tau)\ne\mathfrak l,\bar{\mathfrak l}$, and
+$\gamma$ is integral at the conjugates of these primes, since it differs from $\mathrm{rep}(x)\beta d\,\mathrm{rep}(o)^{-1}$
+only at $\mathfrak l$.
+
+\emph{The module}. Evaluation at the representatives identifies source forms with families $(F(x))_{x\in X}$ in the weight
+space. Since the representatives are integral above $p$, the integral source forms correspond exactly to the families of integral vectors. Let $f$ be the
+inverse of this identification. Then $f$ is onto $M$, and the computation above gives $Y_{\mathfrak l}\circ f=f\circ\mathbf A$.
+\end{proof}
+
+\begin{theorem}[Elementary divisors]\label{thm:elem-div}
+Let $p<x_1$ be an exceptional prime, $\Lambda$ a full mark (one prime from each conjugate pair of primes of $E$ above $p$ induced by the $a$-places), and $Y=\prod_{\mathfrak l\in\Lambda}Y_{\mathfrak l}$. Then $Y^m$ preserves the integral source forms $M$, and $Y^mM+p^{j_p}M$ has index dividing $p^c$ in $M$ for some $c\le\mathrm{loss}_p\dim\mathcal S_{\rm all}$, where $j_p=\lceil2mfa/p\rceil$.
+\end{theorem}
+\begin{proof}
+Let $Y=\prod_{\mathfrak l\in\Lambda}Y_{\mathfrak l}$, so that $Y^m$ is a product of $m\#\Lambda$ factors $Y_{\mathfrak l}$. By
+Proposition~\ref{prop:hecke-edges} with $j_0=j_p$ and by Lemma~\ref{lem:onto-prod}, $Y^m$ is onto on $M$ modulo $p^{j_p}$ up to colength
+\[ m\sum_{\mathfrak l\in\Lambda}\Bigl(\frac{12A_{\mathfrak l}}{mp}+\frac{j_p}{m^2f}\Bigr)\dim\mathcal S_{\rm all}. \]
+Bound the bracket as follows.
+\begin{itemize}
+\item $\sum_{\mathfrak l\in\Lambda}A_{\mathfrak l}\le af$, since each $a$-place induces one prime.
+\item $\#\Lambda\le f$.
+\item $j_p\le2mfa/p+1$.
+\end{itemize}
+So the expression is at most
+\[ m\Bigl(\frac{12af}{mp}+\frac f{m^2f}\Bigl(\frac{2mfa}p+1\Bigr)\Bigr)=\frac{14fa+p/m}{p}. \]
+Since $p<x_1$, the size relations give $14fa+p/m\le fL^2a$. Hence the colength is at most $fL^2a/p\cdot\dim\mathcal S_{\rm all}\le\mathrm{loss}_p\dim\mathcal S_{\rm all}$.
+\end{proof}
+

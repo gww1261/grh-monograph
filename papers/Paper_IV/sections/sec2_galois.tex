@@ -1,0 +1,442 @@
+\section{Galois representations attached to lifts and main summands}\label{sec:galois}
+
+Throughout this section we fix a rational prime $\ell$ and a field isomorphism $\iota : \C \xrightarrow{\sim} \bar\Q_\ell$. We work over the admissible data constructed in~\cite{PaperI}: a CM field $E$ embedded in $\bar\Q$ (factoring through a cyclotomic field containing a primitive $5040$-th root of unity) with $f$ infinite places, CM type $\Phi$, complex conjugation $c \in \operatorname{Gal}(\bar\Q/\Q)$, two distinct level primes $p_0, p_1$ with $M = p_0 p_1$, auxiliary level $N$, target rank $r = 3^{e_r}$ (odd), lift count $m \ge 10^4$, $k = r + 1 - m$, rank difference $t = 5r$ (odd), half-gap $h = h_2$, gap $\Delta = 2h$, lift weights $w_{j,v}$ ($1 \le j \le m$, $v \in \Phi$), target parameters $\lambda_{v,q}$ ($0 \le q < r$), local character $\chi_M$ of order $q_2$ at the chosen places dividing $M$ (where $q_0^{s_0} \mid q_2$ with $18480 \mid q_0$ and $2^{s_0} = m^{22}$), and the finite-group order $n_{\mathrm{Aut}} = \prod_{w \text{ chosen}} |\mathrm{GL}_{rt}(k_w)|$. We write $G_E = \operatorname{Gal}(\bar\Q/E)$, $g^c = cgc$ for $g \in G_E$, and $\bar v$ (resp.\ $\bar A$) for the complex conjugate of a finite place $v$ of $E$ (resp.\ a place $A$ of $\bar\Q$). The goal of this section is to establish the Galois-theoretic package needed for twisting and Ribet's method: $\ell$-adic avatars, conjugate self-duality of attached representations, inertial spectra and main-summand criteria, base levels cut out by label idempotents, and the existence of main summands for every Hecke eigensystem on the definite space $W_m$.
+
+\subsection{Bad places, \texorpdfstring{$\ell$}{l}-adic avatars, and conjugate self-dual hypotheses}\label{gal:subsec-hypotheses}
+
+Let $\Sigma_\ell$ denote the set of finite places of $E$ dividing $\ell$, let $\Sigma_M = \{v : p_0 \mid v \text{ or } p_1 \mid v\}$ be the places above $M$, and let $\Sigma_{\mathrm{bad}}(\ell) = \{v : v \mid \ell M N\}$ be the finite set of bad places. Clearly $\Sigma_\ell \cup \Sigma_M \subseteq \Sigma_{\mathrm{bad}}(\ell)$, every chosen place lies in $\Sigma_M$, and $\Sigma_M$ is stable under $v \mapsto \bar v$. Write $\chi_{\mathrm{cyc}} : G_E \to \Z_\ell^\times \subset \bar\Q_\ell^\times$ for the $\ell$-adic cyclotomic character and $\chi_{\mathrm{cyc}}^{-1}$ for its inverse; at a geometric Frobenius $\operatorname{Frob}_w$ for $w \nmid \ell$ with residue cardinality $q_w = |k_w|$, one has $\chi_{\mathrm{cyc}}^{-1}(\operatorname{Frob}_w) = q_w$. We normalize the $\ell$-adic valuation $v_\ell : \bar\Q_\ell \to \Q \cup \{\infty\}$ by $v_\ell(\ell) = 1$, with corresponding absolute value $|x|_\ell = \ell^{-v_\ell(x)}$.
+
+\begin{lemma}\label{gal:lem-roots-dist}
+Let $N \ge 1$ be an integer and let $x, y \in \bar\Q_\ell$ satisfy $x^N = 1$, $y^N = 1$, and $x \neq y$. Then $|N|_\ell \le |x - y|_\ell$.
+\end{lemma}
+\begin{proof}
+Since $y$ is a root of unity, $|y|_\ell = 1$, and setting $\zeta = x y^{-1}$ gives $\zeta^N = 1$, $\zeta \neq 1$, and $|x - y|_\ell = |\zeta - 1|_\ell$. Factoring the polynomial $(X^N - 1)/(X - 1) = \sum_{j=0}^{N-1} X^j$ over $\bar\Q_\ell$ and evaluating at $X = 1$ yields
+\[
+N = \prod_{\substack{\xi^N = 1 \\ \xi \neq 1}} (1 - \xi).
+\]
+Every root of unity $\xi$ is integral in $\bar\Q_\ell$, so $|1 - \xi|_\ell \le 1$ for each factor in the product. Since $\zeta$ appears among the factors, taking $\ell$-adic absolute values gives $|N|_\ell \le |1 - \zeta|_\ell = |x - y|_\ell$.
+\end{proof}
+
+\begin{definition}\label{gal:def-avatars}
+Let $a$ be an automorphic character of $U(1)$ over $E$ of weight $e : \Phi \to \Z$ and tame part $\psi = (\psi_w)_w$, and let $\upsilon$ be the fixed splitting character of~\cite{PaperI}.
+\begin{enumerate}[label=(\alph*)]
+\item For integers $k', j \in \Z$, let $\theta = \theta(a, k', j)$ be the algebraic Hecke character of $E$ given by $y \mapsto a(y/\bar y)\upsilon(y)^{-k'}|y|^{j - k'/2}$, and let $\theta^{(\ell)} : G_E \to \bar\Q_\ell^\times$ denote its $\ell$-adic avatar via $\iota$. For a tame character $\vartheta$ of $U(1)$ with modulus $Q(\vartheta)$, we write $\vartheta^{-\mathrm{av}} = \theta(\vartheta^{-1}, 0, 0)^{(\ell)}$.
+\item Let $\mathcal{O} = (W, V)$ be a descent pair over $E$ of ranks $r_0 < n_0$, with rank difference $t_0 = n_0 - r_0$, chosen places $(w_i)_{i \in I_{\mathrm{ch}}}$, twist places $(w'_j)_{j \in I_{\mathrm{tw}}}$, total place set $\mathcal{P}(\mathcal{O})$, space character $\chi_W$, and unitary character $\mu_{\mathcal{O}}$ of weight $\kappa_{\mathcal{O}}$ and tame part $\psi_{\mathcal{O}}$. The \emph{normalizing avatar} of $\mathcal{O}$ is $\nu_{\mathcal{O}} = \theta(\chi_W^{-1}, -r_0, 0)^{(\ell)} : G_E \to \bar\Q_\ell^\times$. For a representation $R : G_E \to \mathrm{GL}_{n_0}(\bar\Q_\ell)$, its \emph{normalized representation} is $R^{\mathrm{norm}} = \nu_{\mathcal{O}} \otimes R$.
+\item At each chosen place $w_i$ of $\mathcal{O}$, fix a faithful multiplicative character $T_{w_i} : \bar k_{w_i}^\times \hookrightarrow \C^\times$, which identifies characters of $k_{w_i}^\times$ with units of $k_{w_i}^\times$ by sending $\chi$ to the unique $u(\chi) \in k_{w_i}^\times$ with $\chi(g_0) = T_{w_i}(u(\chi))$ on a chosen generator $g_0$ of $k_{w_i}^\times$ (equivalently, $\chi$ is the restriction of $T_{w_i}$ composed with $x \mapsto x^{a}$). Given a tuple of polynomials $c = (c_i)$ with $c_i \in k_{w_i}[X]$, the \emph{scaled type polynomial} $c_i^{\mathrm{sc}} \in k_{w_i}[X]$ is obtained by multiplying the roots of $c_i$ by $u(\psi_{\mathcal{O}, w_i}^{-1})$.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}\label{gal:prop-avatar-props}
+In the setting of Definition~\ref{gal:def-avatars}, let $\mu = \theta(a, k', j)^{(\ell)}$.
+\begin{enumerate}[label=(\alph*)]
+\item For every $g \in G_E$, one has $\mu(g^c)\mu(g) = \chi_{\mathrm{cyc}}(g)^{2j - k'}$.
+\item Let $w$ be a split finite place of $E$ with $\psi_{\bar w} = 1$, and let $A$ be a place of $\bar\Q$ over $w$. If $s \in I_A$ has tame exponent $y$ at $A$ over $w$, then the polynomial $X - \iota(T_w^y(u(\psi_w)))$ annihilates $\mu(s)$ (both literally away from $\ell$, and on the associated Weil--Deligne representation above $\ell$).
+\item Let $w \nmid \ell$ be a finite place of $E$ at which the tame parts of both $\chi_W$ and $\upsilon$ are unramified at $w$ and $\bar w$ (in particular, this holds for every finite place $w \nmid \ell$ because the space character $\chi_W$ and splitting character $\upsilon$ of~\cite{PaperI} are unramified at all finite places). Let $A \mid w$, and suppose $s \in G_E$ satisfies that $s^{-1}$ fixes $A$ and induces the $q_w^d$-th power Frobenius on the residue field ($d \ge 0$). Then $\nu_{\mathcal{O}}(s) = \iota(\alpha_W(w)^{-1})^d$, where $\alpha_W(w) = \chi_W(\varpi_w/\bar\varpi_w)\upsilon(\varpi_w)^{-r_0} q_w^{r_0/2}$ is the Frobenius value of $\chi_W$ in rank $r_0$ at a uniformizer $\varpi_w$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Let $w$ be a finite place of $E$ with $w \nmid \ell$ and $\psi_w = \psi_{\bar w} = 1$, and let $g = \operatorname{Frob}_w$ be a geometric Frobenius at $w$. Then $g^c$ is a geometric Frobenius at $\bar w$, and local--global compatibility for algebraic Hecke characters gives $\mu(g) = \iota(\theta(\varpi_w))$ and $\mu(g^c) = \iota(\theta(\varpi_{\bar w}))$. Since $a(x/\bar x)$ and $\upsilon(x)$ satisfy $a(\varpi_{\bar w}/\bar\varpi_{\bar w}) = a(\varpi_w/\bar\varpi_w)^{-1}$ and $\upsilon(\varpi_{\bar w})\upsilon(\varpi_w) = 1$, we compute
+\[
+\theta(\varpi_{\bar w})\theta(\varpi_w)
+  = \bigl(\sqrt{q_w}^{\,k' - 2j}\bigr)^2
+  = q_w^{k' - 2j}.
+\]
+Because $\chi_{\mathrm{cyc}}(g) = q_w^{-1}$, applying $\iota$ yields $\mu(g^c)\mu(g) = \chi_{\mathrm{cyc}}(g)^{2j - k'}$. By the Chebotarev density theorem, the set of such Frobenius elements is dense in $G_E$, and both sides are continuous functions on $G_E$; hence the identity holds for all $g \in G_E$.
+
+(b) By local class field theory and compatibility of $\ell$-adic avatars with the local Artin map, the inertial element $s \in I_A$ corresponds to a local unit $x \in \mathcal{O}_{E_w}^\times$ such that $X - \iota(\theta_w(x))$ kills $\mu(s)$. Because $w$ is split, $\psi_{\bar w} = 1$, and $\upsilon$ is unramified at $w$, we have $\theta_w(x) = \psi_w(\bar x)$, where $\bar x \in k_w^\times$ is the residue of $x$. By the definition of the tame exponent $y$ and the unit $u(\psi_w)$, one has $\psi_w(\bar x) = T_w^y(u(\psi_w))$, giving the claim.
+
+(c) Since both $\chi_W$ and $\upsilon$ are unramified at $w$ and $\bar w$ by hypothesis, the algebraic Hecke character $\theta_0 = \theta(\chi_W^{-1}, -r_0, 0)$ is unramified at $w$, and its value at a uniformizer $\varpi_w$ is $\chi_W(\varpi_w/\bar\varpi_w)^{-1}\upsilon(\varpi_w)^{r_0} q_w^{-r_0/2} = \alpha_W(w)^{-1}$. Since $s^{-1}$ induces the $d$-th power of Frobenius at $A$, local class field theory identifies $s$ with the Artin image of an element $z \in E_w^\times$ of valuation $d$. Because $w \nmid \ell$ and $\theta_0$ is unramified at $w$, we obtain $\nu_{\mathcal{O}}(s) = \iota(\theta_0(z)) = \iota(\theta_0(\varpi_w))^d = \iota(\alpha_W(w)^{-1})^d$.
+\end{proof}
+
+We now record the structural hypotheses on $\ell$-adic Galois representations that govern Selmer bounds and patching. Coefficient rings $\mathcal{O}_L$ range over rings of integers of finite Galois extensions $L/\Q_\ell$ inside $\bar\Q_\ell$, ordered by inclusion; length over $\mathcal{O}_L$ is normalized by $\operatorname{len}_{\mathrm{norm}}(\mathcal{O}_L/\ell\mathcal{O}_L) = 1$.
+
+\begin{definition}\label{gal:def-csd-main}
+Let $R : G_E \to \mathrm{GL}_{n_0}(\bar\Q_\ell)$ be a representation, $k_0 \in \N$, $J : \operatorname{Hom}(E, \C) \to \mathrm{Multiset}(\Z)$ a collection of Hodge--Tate jumps, and $S$ a set of finite places of $E$.
+\begin{enumerate}[label=(\alph*)]
+\item $R$ is \emph{conjugate self-dual of twist $1 - k_0$} if $R$ is continuous, the trace pairing $(X, Y) \mapsto \operatorname{tr}(XY)$ on $\operatorname{span}_{\bar\Q_\ell}(R(G_E)) \subseteq M_{n_0}(\bar\Q_\ell)$ is non-degenerate, and for all $g \in G_E$,
+\[
+\operatorname{tr} R(g^c) = \chi_{\mathrm{cyc}}^{-1}(g)^{k_0 - 1} \operatorname{tr} R(g^{-1})
+\]
+(where $k_0 - 1$ denotes truncated subtraction, reading $k_0 = 0$ as $k_0 = 1$).
+\item $R$ is \emph{conjugate self-dual of level $S$ and jumps $J$} if $R$ is conjugate self-dual of twist $1 - k_0$ and for every finite place $v \notin S \setminus (\Sigma_\ell \cup \Sigma_M)$ and every $A \mid v$: $R$ is of finite type at $A$ (locally constant on inertia near $1$ if $v \nmid \ell$, and potentially crystalline if $v \mid \ell$), has Hodge--Tate jumps $J$ at $A$ (via $\iota$), and is unramified (resp.\ crystalline above $\ell$) whenever $v \notin \Sigma_M$.
+\item A collection of jumps $J$ satisfies the \emph{main-summand weight conditions} in rank $r_0$ and string length $t_0$ if $1 \le r_0 \le r$, $t_0 \le t$, and there exists $j \in \{1, \dots, m\}$ such that: (i) for every $\sigma : E \hookrightarrow \C$ over $v$ and every $u \in J(\sigma)$, either $\Delta/4 \le |u| \le 2m\Delta$ or $|\varepsilon_\sigma u + w_{j,v}| \le t$ (where $\varepsilon_\sigma = 1$ if $\sigma \in \Phi$ and $-1$ otherwise); (ii) at most $r_0 m / k$ elements of $J(\sigma)$ satisfy $|u| \le 2 h^2$; and (iii) the total number of negative elements in $J(\sigma) \sqcup J(\bar\sigma)$ is at most $r_0$.
+\item $R$ is \emph{main-summand-like} of string length $t_0$ and jumps $J$ if $R$ is conjugate self-dual of twist $1 - t_0$, empty level $\emptyset$, and jumps $J$ satisfying the main-summand weight conditions in rank $n_0$ and string length $t_0$, and in addition:
+\begin{enumerate}[label=(\roman*)]
+\item for every $v \in \Sigma_M \setminus \Sigma_\ell$ and $A \mid v$, there exist $\gamma \in I_A$ (the fixed tame generator if $v$ is chosen) and $N_0 \in \N$ prime to $v$ such that $R(s^{N_0}) = 1$ for all $s \in I_A$ and both $v_\ell(\det(R(\gamma) - 1))$ and $v_\ell(\det(R((\gamma^c)^{-1}) - 1))$ are at most $n_0 v_\ell(n_{\mathrm{Aut}})$;
+\item for all sufficiently large coefficient rings $\mathcal{O}_L$ and every $G_E$-stable lattice $u : G_E \to M_{n_0}(\mathcal{O}_L)$ in $R$, $\operatorname{span}_{\mathcal{O}_L}(u(G_E)) = M_{n_0}(\mathcal{O}_L)$ and there exist $g \in G_E$, $i \in \{0, 1\}$, and $\alpha \in \mathcal{O}_L$ with $\chi_{\mathrm{cyc}}(g) = p_i^{n_0}$ and $u(g) = \alpha I_{n_0}$;
+\item there exist $\gamma \in I_A$ for some $A \mid v \in \Sigma_M \setminus \Sigma_\ell$ and $y \in \bar\Q_\ell$ such that $R(\gamma) = y I_{n_0}$ and $|y^{\ell^a j'} - 1|_\ell = 1$ for all $a \ge 0$ and $1 \le j' \le 4n_0 + 2$.
+\end{enumerate}
+\item[(e)] A triple $(\mathcal{O}, c, \vartheta)$ consisting of a descent pair $\mathcal{O} = (W, V)$ of ranks $r_0 < n_0$, labels $c = (c_i)$ at the chosen places of $\mathcal{O}$, and a twist $\vartheta$ is a \emph{lift setting} if the places of $\mathcal{O}$ are the level places of $\vartheta$, $\psi_{\mathcal{O}} = \chi_M^j \psi_\vartheta$ for some $1 \le j \le m$, both $r_0$ and $t_0 = n_0 - r_0$ are odd with $r_0 \le r$ and $t_0 \le t$, each $c_i$ is a label of degree $r_0$ (monic, squarefree, $c_i(0) \neq 0$), $c_i^{\mathrm{sc}}(1) \neq 0$ for all $i$, and over each $p_l$ ($l \in \{0,1\}$) there is a chosen place $w_i$ where either $r_0 = r$ and $c_i$ is primitive (irreducible of degree $r$ with a root of order $q_{w_i}^r - 1$), or $r_0 = 1$ and $c_i(X) = X - 1$.
+\item[(f)] $R$ is a \emph{representation of type} $(\mathcal{O}, k_0, J, c, S)$ if $R$ is conjugate self-dual of twist $1 - k_0$, level $S$, and jumps $J$, and for every chosen index $i$, $A \mid w_i$, and $s \in I_A$ of tame exponent $y$ at level $r_0!$, the polynomial $\prod_{\xi}(X - \iota(T_{w_i}^y(\xi)))$ over the roots $\xi \in \bar k_{w_i}$ of $c_i$ annihilates $s$ on $R$ at $A$.
+\item[(g)] Given an eigensystem $z : \Sigma_E \times \N \to \C$, a representation $R : G_E \to \mathrm{GL}_{r_0}(\bar\Q_\ell)$ is a \emph{main summand} for $(\mathcal{O}, z)$ if $R$ is main-summand-like of string length $t_0$ (for some jumps) and for every tame twist $\vartheta$, every descent pair $\mathcal{V}$ with $\mu_{\mathcal{V}} = \mu_{\mathcal{O}}\vartheta$, every eigenform $y$ for $\mathcal{V}$ lifting $z$ with Hecke polynomials $H$, and every $S$ attached to $H$, the normalized representation $S^{\mathrm{norm}}$ satisfies the \emph{lift trace identity}
+\[
+\operatorname{tr} S^{\mathrm{norm}}(g)
+  = \vartheta^{-\mathrm{av}}(g)\operatorname{tr} R(g)
+    + \sum_{e=0}^{t_0 - 1} \chi_{\mathrm{cyc}}^{-1}(g)^e
+  \qquad (g \in G_E).
+\]
+\item[(h)] The \emph{twist error} is $e'_\ell = (4f + 3)r v_\ell(n_{\mathrm{Aut}}) + 2^{-\ell}$. For a matrix lattice $\rho : G_E \to M_{n_0}(\mathcal{O}_L)$, finite place set $Q$, and $\gamma \in G_E$, let $\mathrm{Sel}_{\ell^M}(\rho, Q, \gamma)$ (resp.\ $\mathrm{Sel}_{\mathrm{div}}(\rho, Q, \gamma)$) be the $\mathcal{O}_L$-module of continuous $1$-cocycles valued in $(\mathcal{O}_L/\ell^M\mathcal{O}_L)^{n_0}$ (resp.\ $(L/\mathcal{O}_L)^{n_0}$) unramified off $\Sigma_\ell \cup \Sigma_M \cup Q \cup \bar Q$, satisfying the crystalline local conditions above $\ell$, and vanishing at $\gamma$.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}\label{gal:prop-lattice-selmer-proj}
+\leavevmode\begin{enumerate}[label=(\alph*)]
+\item For any matrix lattice $\rho$ over $\mathcal{O}_L$, finite set $Q$, $M \ge 1$, and $\gamma \in G_E$, one has $\operatorname{len}_{\mathcal{O}_L}\mathrm{Sel}_{\ell^M}(\rho, Q, \gamma) \le \operatorname{len}_{\mathcal{O}_L}\mathrm{Sel}_{\mathrm{div}}(\rho, Q, \gamma)$.
+\item If $R : G_E \to \mathrm{GL}_{n_0}(\bar\Q_\ell)$ is main-summand-like, then for all sufficiently large coefficient rings $\mathcal{O}_L$: (i) every $G_E$-stable lattice $u$ in $R$ is residually absolutely irreducible (for every ring homomorphism $\mathcal{O}_L \to \kappa$ into a field, the only $u(G_E)$-stable subspaces of $\kappa^{n_0}$ are $0$ and $\kappa^{n_0}$); and (ii) the stable lattice is unique up to homothety: if $Q^{-1} R Q$ and $Q'^{-1} R Q'$ take values in $M_{n_0}(\mathcal{O}_L)$, then $Q' = \alpha Q k$ for some $\alpha \in \bar\Q_\ell^\times$ and $k \in \mathrm{GL}_{n_0}(\mathcal{O}_L)$.
+\item If $(\mathcal{O}, c, \vartheta)$ is a lift setting of ranks $r_0 < n_0$, then $n_0 \le 2(k + m(t + 1))$. Moreover, for any tuple of labels $c$, the type projection $e_c$ on the space of forms of $\mathcal{O}$ is a self-adjoint idempotent fixing its range, and its range is invariant under the Hecke polynomial operator at every split place $w \notin \mathcal{P}(\mathcal{O}) \cup \overline{\mathcal{P}(\mathcal{O})}$; infinitely many such split places exist.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Requiring a cocycle to vanish at $\gamma$ is equivalent to adding the relation $z(\gamma) = 0$ to the defining crystalline local relations. Under the canonical embedding $\mathcal{O}_L/\ell^M\mathcal{O}_L \hookrightarrow L/\mathcal{O}_L$, $\mathrm{Sel}_{\ell^M}(\rho, Q, \gamma)$ embeds into the $\ell^M$-torsion of $\mathrm{Sel}_{\mathrm{div}}(\rho, Q, \gamma)$, whence its length is bounded by that of $\mathrm{Sel}_{\mathrm{div}}(\rho, Q, \gamma)$.
+
+(b) Choose $\mathcal{O}_L$ large enough that every $G_E$-stable lattice $u$ in $R$ satisfies $\operatorname{span}_{\mathcal{O}_L}(u(G_E)) = M_{n_0}(\mathcal{O}_L)$. For (i), given $\mathcal{O}_L \to \kappa$, the images of $u(G_E)$ span $M_{n_0}(\kappa)$, whose only invariant subspaces in $\kappa^{n_0}$ are $0$ and $\kappa^{n_0}$. For (ii), put $u = Q^{-1} R Q$, $u' = Q'^{-1} R Q'$, and $P = Q^{-1} Q' \in \mathrm{GL}_{n_0}(\bar\Q_\ell)$. Then $P^{-1} u(g) P = u'(g) \in M_{n_0}(\mathcal{O}_L)$ for all $g \in G_E$. Since $u(G_E)$ spans $M_{n_0}(\mathcal{O}_L)$, conjugation by $P$ maps $M_{n_0}(\mathcal{O}_L)$ into $M_{n_0}(\mathcal{O}_L)$ (and symmetrically by $P^{-1}$), so $P$ normalizes the maximal order $M_{n_0}(\mathcal{O}_L)$. By the Skolem--Noether theorem over the discrete valuation ring $\mathcal{O}_L$, $P = \alpha k$ with $\alpha \in \bar\Q_\ell^\times$ and $k \in \mathrm{GL}_{n_0}(\mathcal{O}_L)$, so $Q' = Q P = \alpha Q k$.
+
+(c) Since $r_0 \le r$ and $t_0 \le t = 5r$, we have $n_0 = r_0 + t_0 \le r + t \le 2t \le 2m t \le 2(k + m(t + 1))$ because $m \ge 10^4$. The group-algebra element defining $e_c$ is a central self-adjoint idempotent in $\C[\prod_i \mathrm{GL}_{r_0}(k_{w_i})]$~\cite{Green}, so $e_c$ is a self-adjoint idempotent fixing its range. At a split place $w \notin \mathcal{P}(\mathcal{O}) \cup \overline{\mathcal{P}(\mathcal{O})}$, each local lift of $\operatorname{diag}(g, 1)$ used in $e_c$ is supported at $\mathcal{P}(\mathcal{O})$ and therefore trivial at $w$ and $\bar w$, hence commutes with all right translations supported at $w$. Thus the Hecke polynomial operator at $w$ commutes with $e_c$ and preserves $\operatorname{im}(e_c)$. Finally, infinitely many places of $E$ have prime norm (hence are split), while $\mathcal{P}(\mathcal{O}) \cup \overline{\mathcal{P}(\mathcal{O})}$ is finite.
+\end{proof}
+
+\subsection{Lift settings, conjugate self-duality, and representations of a type}\label{gal:subsec-attached}
+
+We next verify that the descent pairs and main pairs of~\cite{PaperI} form lift settings, establish elementary $\ell$-adic bounds at $p_0, p_1$, and prove conjugate self-duality and type compatibility for attached Galois representations.
+
+\begin{proposition}\label{gal:prop-lift-settings}
+\leavevmode\begin{enumerate}[label=(\alph*)]
+\item Let $1 \le j \le m$, let $\vartheta$ be a twist, and let $c$ be a good tuple family of labels of degree $r$ at the chosen places (each $c_w$ is a label of degree $r$ vanishing at no $q_2$-th root of unity in $k_w^\times$, and over each $p_l$ some $c_w$ is primitive). Then the $j$-th descent pair $\mathcal{O}_j(\vartheta)$ together with $c$ is a lift setting for $\vartheta$.
+\item Let $p = (\nu, z)$ be a main pair for $j$ ($m < z \le r$, $1 \le j \le m$, tame part $\chi_M^j$, and weight $-c_p$ with $w_j + r - t \le c_p \le w_j$), and let $\vartheta$ be a twist. Then the rank-one descent pair $\mathcal{O}_p(\vartheta)$ for the theta lift of $\nu\vartheta$ from $U(1)$ to $U(2z)$, equipped with the constant label $c_i(X) = X - 1$ at every chosen place, is a lift setting for $\vartheta$. Moreover, the trivial lift (the normalized theta lift of the constant function $1$) lies in $\operatorname{im}(e_{X-1})$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) By construction~\cite{PaperI}, $\mathcal{O}_j(\vartheta)$ has the level places of $\vartheta$, tame part $\chi_M^j \psi_\vartheta$, and odd ranks $r_0 = r$ and $t_0 = t$. Each $c_w$ is a label of degree $r$, and over each $p_l$ there is a primitive $c_w$. For any chosen place $w$, $\psi_{\vartheta,w} = 1$, so $\psi_{\mathcal{O}_j(\vartheta), w} = \chi_{M,w}^j$ has order dividing $q_2$. Hence the unit $u_w \in k_w^\times$ naming $\psi_{\mathcal{O}_j(\vartheta), w}$ satisfies $u_w^{q_2} = 1$. Since $c_w(u_w) \neq 0$, we have $c_w^{\mathrm{sc}}(1) = c_w(u_w \cdot 1) u_w^{-\deg c_w} \neq 0$ (as scaling roots by $u_w^{-1}$ maps $1$ to a root iff $u_w$ is a root of $c_w$).
+
+(b) For $\mathcal{O}_p(\vartheta)$, the ranks are $r_0 = 1$ and $t_0 = 2z - 1$, both odd with $1 \le r$ and $2z - 1 < 2r \le 5r = t$. The tame part is $\chi_M^j \psi_\vartheta$, the polynomial $X - 1$ is monic, squarefree, and nonzero at $0$, and at each chosen place $w$, $\nu$ is ramified so $u(\psi_{\mathcal{O}_p(\vartheta), w}^{-1}) \neq 1$, whence $(X - 1)^{\mathrm{sc}}(1) = 1 - u(\psi_{\mathcal{O}_p(\vartheta), w}^{-1}) \neq 0$. Finally, on $\mathrm{GL}_1(k_w) = k_w^\times$ the label $X - 1$ corresponds to the trivial character, so the idempotent $e_{X-1}$ is the group average over $\prod_i k_{w_i}^\times$, which fixes the trivial lift because the chosen $\mathrm{GL}_1$-action on the trivial lift is trivial.
+\end{proof}
+
+\begin{lemma}\label{gal:lem-crude-bounds}
+\leavevmode\begin{enumerate}[label=(\alph*)]
+\item For each $i \in \{0, 1\}$ and every integer $1 \le d \le r t$, we have $p_i^d - 1 \mid n_{\mathrm{Aut}}$ and hence $v_\ell(p_i^d - 1) \le v_\ell(n_{\mathrm{Aut}})$.
+\item Every finite subset $T \subseteq \Sigma_M$ satisfies $|T| \le 4f$. Moreover, there exist $i \in \{0, 1\}$ and a chosen place $w \in \Sigma_M \setminus \Sigma_\ell$ with $q_w = p_i$.
+\item If $u : G_E \to M_{n_0}(\mathcal{O}_L)$ is a lattice in $R : G_E \to \mathrm{GL}_{n_0}(\bar\Q_\ell)$ (meaning $Q^{-1} R(g) Q = u(g)$ for some $Q \in \mathrm{GL}_{n_0}(\bar\Q_\ell)$), then conjugation by $Q$ defines an injective $\mathcal{O}_L$-algebra homomorphism $F : M_{n_0}(\mathcal{O}_L) \to M_{n_0}(\bar\Q_\ell)$ preserving traces and determinants with $F(u(g)) = R(g)$ for all $g \in G_E$. Consequently, $\operatorname{tr} u(g) = \operatorname{tr} R(g)$, $R(g) = 1 \implies u(g) = 1$, and continuity of $R$ implies continuity of $u$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Choose a chosen place $w$ above $p_i$. By~\cite{PaperI}, $q_w = p_i$, so $|\mathrm{GL}_d(k_w)| = \prod_{a=0}^{d-1}(p_i^d - p_i^a)$ is divisible by $p_i^d - 1$ (the $a = 0$ factor). Since $d \le rt$, $|\mathrm{GL}_d(k_w)|$ divides $|\mathrm{GL}_{rt}(k_w)|$, which divides $n_{\mathrm{Aut}}$. Taking $\ell$-adic valuations gives $v_\ell(p_i^d - 1) \le v_\ell(n_{\mathrm{Aut}})$.
+
+(b) Each place in $\Sigma_M$ is either chosen or the complex conjugate of a chosen place, and there are $f$ chosen places above each of $p_0, p_1$, giving $|\Sigma_M| \le 2 \cdot 2f = 4f$. Since $p_0 \neq p_1$, at least one $p_i$ differs from $\ell$. Any chosen place $w \mid p_i$ cannot divide $\ell$ (else $k_w$ would have two distinct characteristics) and satisfies $q_w = p_i$.
+
+(c) Define $F(A) = Q A Q^{-1}$ (viewing $M_{n_0}(\mathcal{O}_L) \subseteq M_{n_0}(\bar\Q_\ell)$). Then $F$ is an injective $\mathcal{O}_L$-algebra map preserving trace and determinant with $F(u(g)) = R(g)$, which immediately gives $\operatorname{tr} u(g) = \operatorname{tr} R(g)$ and $R(g) = 1 \implies u(g) = 1$. Since $M_{n_0}(\mathcal{O}_L) \hookrightarrow M_{n_0}(\bar\Q_\ell)$ is a topological embedding and $g \mapsto Q^{-1} R(g) Q$ is continuous when $R$ is, $u$ is continuous.
+\end{proof}
+
+\begin{theorem}\label{gal:thm-csd-attached}
+Let $f \neq 0$ be an eigenform on a definite unitary group of rank $n_0$ over $E$ with Hecke polynomials $(Q_w)_w$, and let $R : G_E \to \mathrm{GL}_{n_0}(\bar\Q_\ell)$ be an $\ell$-adic Galois representation attached to $(Q_w)_w$~\cite{Labesse, Shin}. Then $R$ is conjugate self-dual of twist $1 - n_0$:
+\[
+\operatorname{tr} R(g^c) = \chi_{\mathrm{cyc}}^{-1}(g)^{n_0 - 1} \operatorname{tr} R(g^{-1})
+\qquad \text{for all } g \in G_E.
+\]
+\end{theorem}
+\begin{proof}
+Continuity and non-degeneracy of the trace form are part of the attachment data. If $n_0 = 0$ both traces vanish, so write $n_0 = k_0 + 1$ with $k_0 \ge 0$. At any split place $w$ where $f$ is spherical with Hecke polynomials $Q_w$ and $Q_{\bar w}$ (with eigenvalues $s_j$ at $w$ and $u_j$ at $\bar w$), duality of split Hecke operators~\cite{PaperI} asserts that for $i + j = k_0 + 1$,
+\[
+\sigma(\varpi_w I_{n_0})\, T_{\bar w, i} f = T_{w, j} f.
+\]
+For $(i, j) = (0, k_0 + 1)$, since $T_{\bar w, 0} f = f$, the scalar matrix $\varpi_w I_{n_0}$ acts on $f$ by $s_{k_0 + 1}$. Taking $(i, j) = (1, k_0)$ then yields $u_1 s_{k_0 + 1} f = s_{k_0} f$, and since $f \neq 0$ we obtain $u_1 s_{k_0 + 1} = s_{k_0}$. Expanding the Hecke polynomials $Q_w(X) = \sum_{j=0}^{k_0+1} (-1)^j q_w^{\binom{j}{2}} s_j X^{k_0 + 1 - j}$ gives
+\begin{align*}
+[X^0] Q_w &= (-1)^{k_0+1} q_w^{k_0 + \binom{k_0}{2}} s_{k_0+1}, &
+[X^1] Q_w &= (-1)^{k_0} q_w^{\binom{k_0}{2}} s_{k_0}, &
+[X^{k_0}] Q_{\bar w} &= -u_1,
+\end{align*}
+and therefore $([X^0] Q_w)([X^{k_0}] Q_{\bar w}) = q_w^{k_0} ([X^1] Q_w)$.
+
+Now the homeomorphism $g \mapsto g^c$ carries geometric Frobenius elements at $w$ to geometric Frobenius elements at $\bar w$, so $R \circ c$ is attached to the system $w \mapsto Q_{\bar w}$. For almost all Frobenius elements $\operatorname{Frob}_w$ with $w \nmid \ell$, we have $\chi_{\mathrm{cyc}}^{-1}(\operatorname{Frob}_w) = q_w$ and the coefficient identity above holds after applying $\iota$. Passing to the limit along Frobenius elements tending to an arbitrary $g \in G_E$, the coefficients of $\iota(Q_w)$ and $\iota(Q_{\bar w})$ converge to those of the characteristic polynomials $P_g(X) = \det(X - R(g))$ and $P_{g^c}(X) = \det(X - R(g^c))$, yielding
+\[
+([X^0] P_g)([X^{k_0}] P_{g^c})
+  = \chi_{\mathrm{cyc}}^{-1}(g)^{k_0} ([X^1] P_g).
+\]
+Using the reciprocal characteristic polynomial identity
+\[P_g(X) = (-1)^{k_0+1}\det(R(g))\, X^{k_0+1} P_{g^{-1}}(X^{-1}),\]
+we read off
+\begin{align*}
+[X^0] P_g &= (-1)^{k_0+1}\det R(g), &
+[X^{k_0}] P_{g^c} &= -\operatorname{tr} R(g^c),
+\end{align*}
+and $[X^1] P_g = (-1)^{k_0+1}\det(R(g))(-\operatorname{tr} R(g^{-1}))$. Substituting these into the limit identity and canceling $(-1)^{k_0+1}\det R(g) \neq 0$ gives $\operatorname{tr} R(g^c) = \chi_{\mathrm{cyc}}^{-1}(g)^{k_0} \operatorname{tr} R(g^{-1})$.
+\end{proof}
+
+\begin{proposition}\label{gal:prop-conj-place}
+Let $R : G_E \to \mathrm{GL}_{n_0}(\bar\Q_\ell)$ be conjugate self-dual of twist $1 - k_0$, and let $A$ be a place of $\bar\Q$ such that $R$ is of finite type at $\bar A$. Then:
+\begin{enumerate}[label=(\alph*)]
+\item $R$ is of finite type at $A$;
+\item for any algebraic weight $\kappa$ of $E$, if $R$ has Hodge--Tate jumps $J(\kappa, k_0)$ at $\bar A$, then $R$ has jumps $J(\kappa, k_0)$ at $A$;
+\item for every $s \in I_{\bar A}$ and every $Q \in \bar\Q_\ell[X]$ that kills $s$ on $R$ at $\bar A$, $Q$ kills $(s^{-1})^c$ on $R$ at $A$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Set $h = \max(k_0 - 1, 0)$ (matching the truncated subtraction $k_0 - 1$ in Definition~\ref{gal:def-csd-main}(a)), $R^\vee(g) = R(g^{-1})^\top$, and $r'(g) = \chi_{\mathrm{cyc}}(g)^{-h} R^\vee(g)$. Transposition maps the $\bar\Q_\ell$-span of $R^\vee(G_E)$ onto that of $R(G_E)$ and satisfies $\operatorname{tr}(X^\top R(g^{-1})) = \operatorname{tr}(X R^\vee(g))$, so both $R^\vee$ and $r'$ have non-degenerate trace forms. Likewise $R \circ c$ has non-degenerate trace form. Since
+\[
+\operatorname{tr} r'(g)
+  = \chi_{\mathrm{cyc}}^{-1}(g)^{k_0 - 1}\operatorname{tr} R(g^{-1})
+  = \operatorname{tr} R(g^c)
+\qquad (g \in G_E),
+\]
+semisimple representations with equal traces are conjugate, so there exists $P \in \mathrm{GL}_{n_0}(\bar\Q_\ell)$ with $r'(g) P = P R(g^c)$ for all $g \in G_E$. Because conjugation by $c$ interchanges the decomposition and inertia groups of $A$ and $\bar A$, all three local properties at $A$ for $R$ reduce to the corresponding properties at $\bar A$ for $r'$.
+
+Away from $\ell$, $\chi_{\mathrm{cyc}}$ is trivial on $I_{\bar A}$, so $r'(s^{-1}) = R(s)^\top$ for $s \in I_{\bar A}$. Thus $r'$ is locally trivial on $I_{\bar A}$ because $R$ is, and taking transposes shows that $Q(R(s)) = 0$ implies $Q(r'(s^{-1})) = 0$. Above $\ell$, the standard dot product pairs $r'|_{D_{\bar A}}$ and $R|_{D_{\bar A}}$ into $\chi_{\mathrm{cyc}}^{-h}$. By Fontaine's compatibility of potentially crystalline representations and Hodge--Tate weights with duals~\cite{Fontaine}, $r'|_{D_{\bar A}}$ is potentially crystalline, its Weil--Deligne representation kills $s^{-1}$ under $Q$ whenever $R|_{D_{\bar A}}$ kills $s$ under $Q$, and its Hodge--Tate jump multiplicity at $u \in \Z$ equals that of $R|_{D_{\bar A}}$ at $h - u$. For any complex embedding $\sigma : E \hookrightarrow \C$, composing with complex conjugation replaces each jump $u$ of $J(\kappa, k_0)(\sigma)$ by $h - u$, matching the dualized jumps and completing (a)--(c).
+\end{proof}
+
+\begin{theorem}\label{gal:thm-rep-of-type}
+Let $(\mathcal{O}, d, \vartheta)$ be a lift setting of ranks $r_0 < n_0$.
+\begin{enumerate}[label=(\alph*)]
+\item Let $R : G_E \to \mathrm{GL}_{m_0}(\bar\Q_\ell)$ be a representation of type $(\mathcal{O}, k_0, J, c, S)$, and let $a$ be a character of $U(1)$ of weight $e$ whose tame part $\psi$ satisfies $\psi_v = 1$ for every non-chosen place $v$. Assume $k_0 \ge 1$, let $k', j \in \Z$ and $b_0 \ge 1$ satisfy $(b_0 - 1) + (2j - k') = k_0 - 1$, and put $\theta = \theta(a, k', j)$. Then $\theta^{(\ell)} \otimes R$ is a representation of type $(\mathcal{O}, b_0, J', c', S)$, where $J'(\sigma) = \{u - \operatorname{inf}_\sigma(\theta) : u \in J(\sigma)\}$ and $c'_i$ is $c_i$ with its roots scaled by $u(\psi_{w_i})$.
+\item Let $f \neq 0$ be an eigenform of weight $\kappa$ on the definite unitary group of rank $m_0 \ge 1$ with Hecke polynomials $H$ and attached representation $R : G_E \to \mathrm{GL}_{m_0}(\bar\Q_\ell)$. Assume $f$ is spherical at every place $v \notin (S \setminus (\Sigma_\ell \cup \Sigma_M)) \cup \mathcal{P}_{\mathrm{ch}}(\mathcal{O}) \cup \overline{\mathcal{P}_{\mathrm{ch}}(\mathcal{O})}$, and that at each chosen place $w_i$, $f$ has product label $c_i$ of degree $r_0$ completed by trivial characters on blocks whose sizes sum to $m_0 - r_0$. Then $R$ is a representation of type $(\mathcal{O}, m_0, J(\kappa, m_0), (c_i(X - 1)^{m_0 - r_0})_i, S)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Put $\mu = \theta^{(\ell)}$. Continuity and trace-form non-degeneracy pass immediately to $\mu \otimes R$. By Proposition~\ref{gal:prop-avatar-props}(a) and the identity $2j - k' = (k_0 - 1) - (b_0 - 1)$,
+\[
+\operatorname{tr}(\mu(g^c) R(g^c))
+  = \chi_{\mathrm{cyc}}(g)^{2j - k'} \mu(g)^{-1}
+    \chi_{\mathrm{cyc}}^{-1}(g)^{k_0 - 1} \operatorname{tr} R(g^{-1})
+  = \chi_{\mathrm{cyc}}^{-1}(g)^{b_0 - 1} \operatorname{tr}(\mu(g^{-1}) R(g^{-1})),
+\]
+establishing conjugate self-duality of twist $1 - b_0$. At every place $v \notin S \setminus (\Sigma_\ell \cup \Sigma_M)$ and $A \mid v$, $\mu$ is of finite type with single jump $-\operatorname{inf}_\sigma(\theta)$, and when $v \notin \Sigma_M$ neither $v$ nor $\bar v$ is chosen so $\theta$ is unramified at $v$; hence finite type, shifted jumps $J'$, and good reduction off $\Sigma_M$ transfer to $\mu \otimes R$. Finally, at a chosen place $w_i$, $\bar w_i$ is not chosen so $\psi_{\bar w_i} = 1$. For $s \in I_A$ of tame exponent $y$, writing $\varphi = \iota \circ T_{w_i}^y$ and $u_i = u(\psi_{w_i})$, Proposition~\ref{gal:prop-avatar-props}(b) shows that $X - \varphi(u_i)$ kills $\mu(s)$, while $\prod_{\xi}(X - \varphi(\xi))$ kills $s$ on $R$. Since $(X - \varphi(\xi)) \mid (\varphi(u_i) X - \varphi(u_i \xi))$ factor by factor, the polynomial $\prod_{\xi}(X - \varphi(u_i \xi))$ attached to the scaled polynomial $c'_i$ kills $s$ on $\mu \otimes R$.
+
+(b) By Theorem~\ref{gal:thm-csd-attached}, $R$ is conjugate self-dual of twist $1 - m_0$. For any $v \notin S \setminus (\Sigma_\ell \cup \Sigma_M)$ and $A \mid v$, there are three cases: (1) if $v = w_i$ is a chosen place of $\mathcal{O}$, then local--global compatibility for product labels~\cite{Labesse, Shin, Green} gives finite type, jumps $J(\kappa, m_0)$, and the required annihilation of inertia at $A$ by the polynomial attached to $c_i \prod_l (X - u(1))^{t_l} = c_i (X - 1)^{m_0 - r_0}$ (and $v \in \Sigma_M$, so the good-reduction clause is vacuous); (2) if $\bar v = w_i$ is chosen, then $v \in \Sigma_M$ and Proposition~\ref{gal:prop-conj-place} transfers finite type and jumps $J(\kappa, m_0)$ from $\bar A$ to $A$; (3) otherwise $f$ is spherical at $v$, and unramified/crystalline local--global compatibility~\cite{Labesse, Shin} gives good reduction (hence finite type) and jumps $J(\kappa, m_0)$ at $A$.
+\end{proof}
+
+\subsection{Inertial spectra, main-summand criteria, and quadratic relations}\label{gal:subsec-inertia}
+
+\begin{lemma}\label{gal:lem-norm-diff-val-det}
+\leavevmode\begin{enumerate}[label=(\alph*)]
+\item Let $x \in \bar\Q_\ell$ be a root of unity and $a, b \in \N$. If $(x^a)^{\ell^u} \neq (x^b)^{\ell^u}$ for every $u \ge 0$, then $|x^a - x^b|_\ell = 1$.
+\item Let $i \in \{0, 1\}$, and let $Z \in M_{r_0}(\bar\Q_\ell)$ be annihilated by $\prod_{y \in \mu}(X - y)$ where every $y \in \mu$ satisfies $y \neq 1$ and $y^{p_i^d - 1} = 1$ for some $1 \le d \le r$. Then $v_\ell(\det(Z - I_{r_0})) \le r_0 v_\ell(n_{\mathrm{Aut}})$.
+\item For all integers $1 \le j \le m$, $1 \le t' \le 4r + 2$, and $b \ge 0$, one has $q_2 \nmid j \ell^b t'$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Factor the multiplicative order of $x$ as $\ell^u k_1$ with $\ell \nmid k_1$. Then $(x^a)^{\ell^u}$ and $(x^b)^{\ell^u}$ are distinct $k_1$-th roots of unity, so Lemma~\ref{gal:lem-roots-dist} gives $1 = |k_1|_\ell \le |(x^a)^{\ell^u} - (x^b)^{\ell^u}|_\ell$. Because $x^a - x^b$ divides $(x^a)^{\ell^u} - (x^b)^{\ell^u}$ in the ring of integers of $\bar\Q_\ell$, we obtain $1 \le |x^a - x^b|_\ell \le 1$.
+
+(b) Every eigenvalue $\lambda$ of $Z$ belongs to $\mu$, so $\lambda \neq 1$ and $\lambda^{p_i^d - 1} = 1$ for some $1 \le d \le r \le rt$. By Lemma~\ref{gal:lem-roots-dist} and Lemma~\ref{gal:lem-crude-bounds}(a), $v_\ell(\lambda - 1) \le v_\ell(p_i^d - 1) \le v_\ell(n_{\mathrm{Aut}})$. Since $\det(Z - I_{r_0}) = \prod_\lambda (\lambda - 1)$ has $r_0$ factors, summing valuations gives $v_\ell(\det(Z - I_{r_0})) \le r_0 v_\ell(n_{\mathrm{Aut}})$.
+
+(c) Choose a prime $p \in \{2, 5\} \setminus \{\ell\}$. Since $18480 \mid q_0$, we have $p \mid q_0$, hence $p^{s_0} \mid q_0^{s_0} \mid q_2$. On the other hand, by the parameter inequalities of~\cite{PaperI}, $0 < j t' \le m(4r + 2) < 2^{s_0} \le p^{s_0}$. If $q_2 \mid j \ell^b t'$, then $p^{s_0} \mid \ell^b (j t')$, and since $\gcd(p, \ell) = 1$, $p^{s_0} \mid j t'$, contradicting $0 < j t' < p^{s_0}$.
+\end{proof}
+
+\begin{proposition}\label{gal:prop-inertia-spectrum}
+Let $(\mathcal{O}, c, \vartheta)$ be a lift setting of ranks $r_0 < n_0$, let $l \in \{0, 1\}$, $v \mid p_l$, $A \mid v$, and $t_1 \ge 0$.
+\begin{enumerate}[label=(\alph*)]
+\item There exists $\gamma \in I_A$ (equal to the fixed tame generator when $v$ is chosen) such that every $s \in I_A$ admits a multiset $\mu$ of $r_0 + t_1$ roots of unity in $\bar\Q_\ell$, each of order dividing $p_l^{r_0!} - 1$ and some $p_l^d - 1$ ($1 \le d \le r$), with $1 \notin \mu$ when $t_1 = 0$ and $s = \gamma$, such that in every rank-$m_0$ representation $R$ of type $(\mathcal{O}, k_0, J, (c_i^{\mathrm{sc}}(X - 1)^{t_1})_i, S)$, the polynomial $\prod_{y \in \mu}(X - y)$ kills $s$ at $A$ and $(s^{-1})^c$ at $\bar A$.
+\item Consequently, if $R : G_E \to \mathrm{GL}_{r_0}(\bar\Q_\ell)$ is of type $(\mathcal{O}, k_0, J, c^{\mathrm{sc}}, \emptyset)$ and $v \in \Sigma_M \setminus \Sigma_\ell$, then with $N_0 = p_l^{r_0!} - 1$ (a unit at $A$) one has $R(s^{N_0}) = 1$ for all $s \in I_A$, and
+\[
+\max\bigl(v_\ell(\det(R(\gamma) - I_{r_0})),\,
+  v_\ell(\det(R((\gamma^c)^{-1}) - I_{r_0}))\bigr)
+  \le r_0 v_\ell(n_{\mathrm{Aut}}).
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) If $v$ is not chosen, then $\bar v$ is chosen; passing from $(v, A, s)$ to $(\bar v, \bar A, (s^{-1})^c)$ interchanges the two annihilation conditions, so we may assume $v = w_i$ is chosen, with $q_v = p_l$. Take $\gamma$ to be the fixed tame generator at $A$. Given $s \in I_A$, let $a \ge 0$ be its tame exponent at level $r_0!$ (chosen coprime to $p_l^{r_0!} - 1$ when $s = \gamma$). Let $\mu$ be the image under $\iota \circ T_{w_i}^a$ of the multiset of $r_0 + t_1$ roots of $c_i^{\mathrm{sc}}(X)(X - 1)^{t_1}$ in $\bar k_{w_i}$. Each root of $c_i^{\mathrm{sc}}$ generates an extension of $k_{w_i}$ of degree $d \le r_0 \le r$, so its order divides $p_l^d - 1 \mid p_l^{r_0!} - 1$, and the root $1$ has order $1$. The type hypothesis directly gives annihilation of $s$ at $A$, and Proposition~\ref{gal:prop-conj-place}(c) transfers it to $(s^{-1})^c$ at $\bar A$. When $t_1 = 0$ and $s = \gamma$, if $\iota(T_{w_i}^a(\xi)) = 1$ then $\xi^a = 1$ by injectivity of $\iota$ and $T_{w_i}$; since $\gcd(a, p_l^{r_0!} - 1) = 1$ and $\xi^{p_l^{r_0!} - 1} = 1$, this forces $\xi = 1$, contradicting $c_i^{\mathrm{sc}}(1) \neq 0$.
+
+(b) Because $v \mid p_l$, $p_l$ vanishes in $k_v$, so $N_0 \equiv -1 \pmod{v}$ is a unit at $A$. For every $s \in I_A$, the roots in $\mu$ from (a) (with $t_1 = 0$) all satisfy $y^{N_0} = 1$, and since $R$ has finite type at $A$ (hence $R(s)$ is semisimple), $R(s)^{N_0} = 1$. For $s = \gamma$, we have $1 \notin \mu$ and both $R(\gamma)$ and $R((\gamma^c)^{-1})$ are killed by $\prod_{y \in \mu}(X - y)$ (as $v, \bar v \nmid \ell$); applying Lemma~\ref{gal:lem-norm-diff-val-det}(b) yields the determinant bounds.
+\end{proof}
+
+\begin{lemma}\label{gal:lem-common-root-power}
+Let $(\mathcal{O}, c, \vartheta)$ be a lift setting with $\psi_{\mathcal{O}} = \chi_M^j \psi_\vartheta$ ($1 \le j \le m$), and let $w = w_i$ be a chosen place over $p_l$ ($q = q_w = p_l$) where either $r_0 = r$ and $c_i$ is primitive, or $r_0 = 1$ and $c_i(X) = X - 1$.
+\begin{enumerate}[label=(\alph*)]
+\item There exist $e \ge 1$ and $y \in \bar k_w^\times$ such that every root $\xi \in \bar k_w$ of $c_i^{\mathrm{sc}}$ satisfies $\xi^e = y$, $\xi^{q^{r_0}} = \xi$, and for every $u \ge 0$ the elements $(\xi^{q^a})^{\ell^u}$ ($0 \le a < r_0$) are pairwise distinct; moreover, $y^x = 1$ implies $q_2 \mid j x$ for every $x \in \N$.
+\item Let $R : G_E \to \mathrm{GL}_{r_0}(\bar\Q_\ell)$ be of finite type at a place $A \mid w$ with $w \nmid \ell$, trivial on $N_0$-th powers of $I_A$ ($N_0$ a unit at $A$), and suppose $s \in I_A$ satisfies $R(s^{q^{r_0}}) = R(s)$ and has a root-of-unity eigenvalue $\zeta \in \bar\Q_\ell$ with $|\zeta^{q^a} - \zeta^{q^b}|_\ell = 1$ for all $0 \le a < b < r_0$. Then for all sufficiently large coefficient rings $\mathcal{O}_L$ and every lattice $u$ in $R$ over $\mathcal{O}_L$, $\operatorname{span}_{\mathcal{O}_L}(u(G_E)) = M_{r_0}(\mathcal{O}_L)$, and for a Frobenius $\varphi$ at $A$, $u(\varphi^{r_0})$ is a scalar matrix with $\chi_{\mathrm{cyc}}(\varphi^{r_0}) = p_l^{r_0}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) In the primitive case ($r_0 = r = 3^{e_r}$), by~\cite{PaperI} we have $q_2^2 \mid q - 1$ and $3 \mid 18480 \mid q_0 \mid q_2$, so $9 \mid q - 1$. Let $u_0 = u(\psi_{\mathcal{O}, w}^{-1}) = u(\chi_{M, w}^{-j}) \in k_w^\times$, so $\operatorname{ord}(u_0) \mid q_2$. For every prime $p \mid q_2$, we have $v_p(\operatorname{ord}(u_0)) \le v_p(q_2) < 2 v_p(q_2) \le v_p(q - 1) \le v_p(q^r - 1)$, so scaling a root $\eta$ of order $q^r - 1$ by $u_0$ preserves $v_p(\operatorname{ord}(u_0\eta)) = v_p(q^r - 1)$ for every prime $p$ and hence $\operatorname{ord}(u_0\eta) = q^r - 1$; thus $c_i^{\mathrm{sc}}$ remains primitive of degree $r$. Thus $c_i^{\mathrm{sc}}$ is irreducible of degree $r$ with a root $\eta$ of order $q^r - 1$, and the product $y = \prod_\xi \xi$ of its roots is a primitive $(q - 1)$-th root of unity equal to $\xi^e$ for $e = (q^r - 1)/(q - 1)$. Clearly $\xi^{q^r} = \xi$, and $y^x = 1$ forces $q_2 \mid q_2^2 \mid q - 1 \mid x \mid jx$. We now show that for every prime $\ell$ and every $u \ge 0$, the Frobenius conjugates $(\xi^{q^a})^{\ell^u}$ ($0 \le a < r$) are pairwise distinct. Since $r = 3^{e_r} \ge 3$, every proper divisor $d \mid r$ divides $r/3$, so it suffices to prove $\operatorname{ord}(\eta^{\ell^u}) \nmid q^{r/3} - 1$. Factor $q^r - 1 = (q^{r/3} - 1) C$ where $C = q^{2r/3} + q^{r/3} + 1$. Because $9 \mid q - 1$, we have $q^{r/3} \equiv 1 \pmod 9$, whence $C \equiv 3 \pmod 9$, $v_3(C) = 1$, and $\gcd(C, q^{r/3} - 1) = \gcd(3, q^{r/3} - 1) = 3$. If $\ell \neq 3$, then raising $\eta$ to $\ell^u$ preserves $v_3(\operatorname{ord}(\eta)) = v_3(q^r - 1) = v_3(q^{r/3} - 1) + 1 > v_3(q^{r/3} - 1)$, so $\operatorname{ord}(\eta^{\ell^u}) \nmid q^{r/3} - 1$. If $\ell = 3$, set $C' = C/3$: then $C' > 1$ (since $q \ge 10$), $\gcd(C', 3) = 1$, and $\gcd(C', q^{r/3} - 1) = 1$. Since $C' \mid q^r - 1 = \operatorname{ord}(\eta)$ and $3 \nmid C'$, we have $C' \mid \operatorname{ord}(\eta^{3^u})$ for all $u \ge 0$, which forces $\operatorname{ord}(\eta^{3^u}) \nmid q^{r/3} - 1$. In both cases $(\xi^{q^a})^{\ell^u}$ ($0 \le a < r$) are pairwise distinct. In the rank-one case ($r_0 = 1$, $c_i = X - 1$), $c_i^{\mathrm{sc}}(X) = X - y$ with $y = u(\chi_{M,w}^{-j}) \in k_w^\times$, so $e = 1$, $y^q = y$, the distinctness condition is vacuous, and $y^x = 1$ means $\chi_{M,w}^{jx} = 1$, hence $q_2 = \operatorname{ord}(\chi_{M,w}) \mid jx$.
+
+(b) Let $\varphi \in D_A$ be an arithmetic Frobenius at $A$ (so $\chi_{\mathrm{cyc}}(\varphi) = q = p_l$). Since $R|_{I_A}$ factors through the tame quotient of order dividing $N_0$, we have $R(\varphi s \varphi^{-1}) = R(s)^q$. Take $\mathcal{O}_L$ large enough to contain $\zeta$. For any lattice $u$ in $R$ over $\mathcal{O}_L$, $u(s)$ is killed by $X^{q^{r_0}} - X$ and its eigenvalues $\zeta^{q^a}$ ($0 \le a < r_0$) are pairwise distinct modulo the maximal ideal $\mathfrak{m}_L$. Hence the eigenspace projectors of $u(s)$ lie in $\mathcal{O}_L[u(s)] \subseteq \operatorname{span}_{\mathcal{O}_L}(u(G_E))$, and conjugation by $u(\varphi)$ cyclically permutes the $r_0$ rank-one eigenspaces. Consequently, the products $u(\varphi)^a P_b$ (where $P_b$ are the projectors) form an $\mathcal{O}_L$-basis of $M_{r_0}(\mathcal{O}_L)$ inside $\operatorname{span}_{\mathcal{O}_L}(u(G_E))$. Moreover, $u(\varphi^{r_0})$ commutes with each $P_b$ and with $u(\varphi)$, so it acts by the same scalar on every eigenspace, hence is a scalar matrix, while $\chi_{\mathrm{cyc}}(\varphi^{r_0}) = p_l^{r_0}$.
+\end{proof}
+
+\begin{theorem}\label{gal:thm-main-summand-like}
+Let $(\mathcal{O}, c, \vartheta)$ be a lift setting of ranks $r_0 < n_0$, and let $R : G_E \to \mathrm{GL}_{r_0}(\bar\Q_\ell)$ be a representation of type $(\mathcal{O}, t_0, J, c^{\mathrm{sc}}, \emptyset)$ whose jumps $J$ satisfy the main-summand weight conditions in rank $r_0$ and string length $t_0$. Then $R$ is main-summand-like of string length $t_0$ and jumps $J$.
+\end{theorem}
+\begin{proof}
+Condition~(i) of Definition~\ref{gal:def-csd-main}(d) is Proposition~\ref{gal:prop-inertia-spectrum}(b). For conditions~(ii) and~(iii), pick $l \in \{0, 1\}$ with $p_l \neq \ell$, and by the lift-setting axiom pick a chosen place $w = w_i \mid p_l$ where either $r_0 = r$ and $c_i$ is primitive or $r_0 = 1$ and $c_i = X - 1$. Then $w \in \Sigma_M \setminus \Sigma_\ell$. Choose $A \mid w$ and an element $s \in I_A$ of tame exponent $1$ at level $r_0!$, and set $\tau = \iota \circ T_w : \bar k_w^\times \hookrightarrow \bar\Q_\ell^\times$. Because $R$ has finite type at $A$ and is labelled by $c_i^{\mathrm{sc}}$, every polynomial vanishing on $\{\tau(\eta) : c_i^{\mathrm{sc}}(\eta) = 0\}$ kills $R(s)$, and $R(s)$ has an eigenvalue $\tau(\xi)$ for some root $\xi$ of $c_i^{\mathrm{sc}}$ (a root of unity).
+
+Let $e, y$ be as in Lemma~\ref{gal:lem-common-root-power}(a). Since $\eta^{q^{r_0}} = \eta$ for all roots $\eta$ of $c_i^{\mathrm{sc}}$, $X^{q^{r_0}} - X$ kills $R(s)$, so $R(s^{q^{r_0}}) = R(s)$. By Lemma~\ref{gal:lem-norm-diff-val-det}(a) and the distinctness of $(\xi^{q^a})^{\ell^u}$, we have $|\tau(\xi)^{q^a} - \tau(\xi)^{q^b}|_\ell = 1$ for $0 \le a < b < r_0$. Applying Lemma~\ref{gal:lem-common-root-power}(b) (with $N_0 = p_l^{r_0!} - 1$ from Proposition~\ref{gal:prop-inertia-spectrum}(b)) establishes condition~(ii). Finally, because $\eta^e = y$ for every root $\eta$ of $c_i^{\mathrm{sc}}$, the polynomial $X^e - \tau(y)$ kills $R(s)$, so $R(s^e) = \tau(y) I_{r_0}$ with $s^e \in I_A$. For any $a \ge 0$ and $1 \le t' \le 4r_0 + 2 \le 4r + 2$, if $y^{\ell^{a+u} t'} = 1$ for some $u \ge 0$, then Lemma~\ref{gal:lem-common-root-power}(a) gives $q_2 \mid j \ell^{a+u} t'$, contradicting Lemma~\ref{gal:lem-norm-diff-val-det}(c). Hence Lemma~\ref{gal:lem-norm-diff-val-det}(a) applied to $\tau(\xi)$ gives $|\tau(y)^{\ell^a t'} - 1|_\ell = |\tau(\xi)^{e \ell^a t'} - 1|_\ell = 1$, proving condition~(iii).
+\end{proof}
+
+\begin{proposition}\label{gal:prop-quadratic-inertia}
+Let $(\mathcal{O}, c, \vartheta)$ be a lift setting of ranks $r_0 < n_0$, and assume $Q(\vartheta)$ is auxiliary for $\Sigma_{\mathrm{bad}}(\ell)$ (its places have prime norm, neither they nor their conjugates lie in $\Sigma_{\mathrm{bad}}(\ell)$, and $Q(\vartheta) \cap \overline{Q(\vartheta)} = \emptyset$). Let $f \neq 0$ be an eigenform on the definite unitary group of rank $n_0$ of weight $(k_{\mathcal{O}}, \det_{\mathcal{O}})$ with Hecke polynomials $H$ and attached representation $R : G_E \to \mathrm{GL}_{n_0}(\bar\Q_\ell)$. Assume that at every twist place $w \in Q(\vartheta)$, $f$ has the twist parahoric type of $\mathcal{O}$ (integral matrices at $w$ whose reduction preserves the complement of the $r_0$-block act on $f$ via $\psi_{\mathcal{O}, w}^{-1} \circ \det_{\text{block } r_0}$). Then $R$ is of finite type above $Q(\vartheta) \cup \overline{Q(\vartheta)}$, and its normalized representation $R^{\mathrm{norm}}$ satisfies
+\[
+\bigl(R^{\mathrm{norm}}(g) - \vartheta^{-\mathrm{av}}(g) I_{n_0}\bigr)
+\bigl(R^{\mathrm{norm}}(g) - I_{n_0}\bigr) = 0
+\]
+for every $g$ in an inertia group above $Q(\vartheta) \cup \overline{Q(\vartheta)}$.
+\end{proposition}
+\begin{proof}
+Since $Q(\vartheta)$ is auxiliary, no place $w \in Q(\vartheta) \cup \overline{Q(\vartheta)}$ divides $\ell$. We first show that $R$ is of finite type at every $A \mid w \in Q(\vartheta) \cup \overline{Q(\vartheta)}$ and that $(X - \vartheta^{-\mathrm{av}}(s))(X - 1)$ kills $R(s)$ for all $s \in I_A$. If $w \in \overline{Q(\vartheta)}$, then $\bar w \in Q(\vartheta)$; by Proposition~\ref{gal:prop-avatar-props}(a) (with $k' = j = 0$), $\vartheta^{-\mathrm{av}}((s^{-1})^c) = \vartheta^{-\mathrm{av}}(s)$, so Theorem~\ref{gal:thm-csd-attached} and Proposition~\ref{gal:prop-conj-place} reduce the claim at $A \mid w$ to $\bar A \mid \bar w$.
+
+Assume therefore that $w \in Q(\vartheta)$. Then $w$ is split and not chosen, so $\chi_{M, w} = 1$ and $\psi_{\mathcal{O}, w} = \psi_{\vartheta, w} \neq 1$. The twist parahoric type of $f$ at $w$ is induced from the empty $0$-th block (with label $1$, whose idempotent acts as the identity on $f \neq 0$) and two further blocks carrying the distinct characters $1$ and $\psi_{\vartheta, w}^{-1}$, so $f$ has product label $1$ completed by $(1, \psi_{\vartheta, w}^{-1})$. Local--global compatibility~\cite{Labesse, Shin, Green} implies that $R$ has finite type at $A$ and that for $s \in I_A$ of tame exponent $a$, $R(s)$ is killed by a product of powers of $X - 1$ and $X - \iota(T_w^a(u(\psi_{\vartheta, w}^{-1})))$. By Proposition~\ref{gal:prop-avatar-props}(b), the second root equals $\vartheta^{-\mathrm{av}}(s)$, and since $R(s)$ is semisimple (finite type at $w \nmid \ell$), the squarefree polynomial $(X - \vartheta^{-\mathrm{av}}(s))(X - 1)$ annihilates $R(s)$. Finally, by Proposition~\ref{gal:prop-avatar-props}(c) with $d = 0$, the normalizing avatar $\nu_{\mathcal{O}}$ is trivial on $I_A$ for $w \nmid \ell$, so $R^{\mathrm{norm}}(s) = R(s)$ and the quadratic relation holds for $R^{\mathrm{norm}}$.
+\end{proof}
+
+\subsection{Base levels from label idempotents and normalized Hodge--Tate jumps}\label{gal:subsec-baselevel}
+
+We now pass from label idempotents on forms of a descent pair $\mathcal{O}$ to patching base levels and compute the Hodge--Tate jumps of normalized representations.
+
+\begin{proposition}\label{gal:prop-parahoric-and-integrality}
+Let $(\mathcal{O}, c, \vartheta)$ be a lift setting of ranks $r_0 < n_0$.
+\begin{enumerate}[label=(\alph*)]
+\item Let $\pi$ be a representation of $G(\mathbb{A}_f)$ on the space of algebraic forms of weight $(k_{\mathcal{O}}, \det_{\mathcal{O}})$ that agrees with right translation on elements supported at $\mathcal{P}(\mathcal{O})$, and let $u$ be a form of the level and character of $\mathcal{O}$ under $\pi$. If the idempotent $e_c$ for the chosen $\prod_i \mathrm{GL}_{r_0}(k_{w_i})$-action does not kill $u$, then at each chosen place $w_i$, $u$ has product label $c_i^{\mathrm{sc}}$ on the $r_0$-block and trivial character on the complementary $t_0$-block. Moreover, at every twist place $w \in Q(\vartheta)$, $u$ has the twist parahoric type of $\mathcal{O}$.
+\item If $y$ is an $\ell$-integral form of $\mathcal{O}$ (meaning $\iota$ sends its values at $\ell$-integral adelic points to $\mathcal{O}_{\bar\Q_\ell}$), then $n_{\mathrm{Aut}} \cdot e_c(y)$ is $\ell$-integral.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) At a chosen place $w_i$, an integral matrix $k \in \mathrm{GL}_{n_0}(\mathcal{O}_{E_{w_i}})$ whose reduction is block upper triangular preserving the $r_0$-block with diagonal block $g \in \mathrm{GL}_{r_0}(k_{w_i})$ embeds at $w_i$ into the maximal compact subgroup with trivial reduction at all other places of $\mathcal{O}$. By definition of the chosen $\mathrm{GL}_{r_0}$-action on forms of $\mathcal{O}$, right translation by $k$ acts on $u$ as $\psi_{\mathcal{O}, w_i}^{-1}(\det g)$ times the action of $g$ at $w_i$, giving the parahoric type with one complementary block carrying the trivial character. Because $e_c u \neq 0$, the local idempotent at $w_i$ cannot kill $u$, and $1$ is not a root of $c_i^{\mathrm{sc}}$ by the lift-setting hypothesis; hence $u$ has the stated product label at $w_i$. Similarly, at a twist place $w \in Q(\vartheta)$, an integral matrix whose reduction preserves the complementary $t_0$-block lies in the descent residue level at $w$ and acts on $u$ by the level character, namely $\psi_{\mathcal{O}, w}^{-1}$ applied to the determinant of the $r_0$-block, which is precisely the twist parahoric type.
+
+(b) By definition of $e_c$,
+\[
+e_c(y) = \sum_{g \in G_{\mathrm{ch}}} \alpha_c(g)
+  \Bigl(\prod_i \psi_{\mathcal{O}, w_i}(\det g_i)\Bigr)\,
+  \widetilde{g} \cdot y,
+\]
+where $G_{\mathrm{ch}} = \prod_i \mathrm{GL}_{r_0}(k_{w_i})$, $\alpha_c(g)$ are the coefficients of the central idempotent of $c$, and $\widetilde{g}$ is the chosen lift of $\operatorname{diag}(g, 1)$ supported at $\mathcal{P}(\mathcal{O})$. Since $r_0 \le r \le rt$, $|G_{\mathrm{ch}}|$ divides $n_{\mathrm{Aut}}$; write $n_{\mathrm{Aut}} = t_1 |G_{\mathrm{ch}}|$ with $t_1 \in \N$. The scaled coefficients $|G_{\mathrm{ch}}|\alpha_c(g)$ are character values of $G_{\mathrm{ch}}$ (hence algebraic integers)~\cite{Green}, the products $\prod_i \psi_{\mathcal{O}, w_i}(\det g_i)$ are roots of unity, and $\widetilde{g}$ lies in the standard maximal compact subgroup (hence preserves $\ell$-integral points). Multiplying by $n_{\mathrm{Aut}} = t_1 |G_{\mathrm{ch}}|$ therefore yields an $\mathcal{O}_{\bar\Q_\ell}$-linear combination of values of $y$ at $\ell$-integral points, which is $\ell$-integral.
+\end{proof}
+
+\begin{proposition}\label{gal:prop-normalised-jumps}
+Let $\mathcal{O} = (W, V)$ be a descent pair of ranks $r_0 < n_0$ with $n_0$ even and $t_0 = n_0 - r_0$, let $l = 2\lambda$ be the doubled Harish-Chandra parameter on $W$ fitting $\mathcal{O}$~\cite{PaperI}, and let $\kappa_{\mathcal{O}}$ be the weight of $\mu_{\mathcal{O}}$. For every complex embedding $\sigma : E \hookrightarrow \C$ over $v \in \Phi$, the normalized Hodge--Tate jumps $J_{\mathcal{O}}^{\mathrm{norm}}(\sigma)$ (the jumps of $(k_{\mathcal{O}}, \det_{\mathcal{O}})$ shifted by $-\operatorname{inf}_\sigma(\theta(\chi_W^{-1}, -r_0, 0))$) are given by
+\[
+J_{\mathcal{O}}^{\mathrm{norm}}(\sigma)
+  = \{0, 1, \dots, t_0 - 1\} \;\sqcup\;
+    \Bigl\{\frac{t_0 - 1 - \varepsilon_\sigma(l_{v,c} - 2\kappa_{\mathcal{O}, v})}{2}
+      : c \in \{1, \dots, r_0\}\Bigr\},
+\]
+where the division by $2$ is exact.
+\end{proposition}
+\begin{proof}
+Let $r_-$ be the number of minus signs in the signature of $W$. The infinity type of $\theta(\chi_W^{-1}, -r_0, 0)$ at $\sigma$ is $r_0 - r_-$ when $\sigma \in \Phi$ and $r_-$ otherwise. If $a_p$ ($0 \le p < n_0$) denotes the $p$-th entry of twice the Harish-Chandra parameter of $(k_{\mathcal{O}}, \det_{\mathcal{O}})$ at $v$, then subtracting this infinity type from the jumps of $(k_{\mathcal{O}}, \det_{\mathcal{O}})$ yields the $n_0$ distinct integers
+\[
+\frac{t_0 - 1 - \varepsilon_\sigma (a_p - 2 r_- + r_0)}{2}
+\qquad (0 \le p < n_0).
+\]
+Put $s_p = a_p - 2 r_- + r_0$. Because $l$ fits $\mathcal{O}$ and $n_0$ is even, the block rule for Harish-Chandra parameters~\cite{PaperI} asserts that as $p$ runs over $\{0, \dots, n_0 - 1\}$, $s_p$ runs over the union of the shifted entries $\{l_{v,c} - 2\kappa_{\mathcal{O}, v} : c \in \{1, \dots, r_0\}\}$ and the doubled block $\{t_0 - 1 - 2b : 0 \le b < t_0\}$. For $s_p = t_0 - 1 - 2b$, we get $(t_0 - 1 - \varepsilon_\sigma(t_0 - 1 - 2b))/2$, which equals $b$ when $\varepsilon_\sigma = 1$ and $t_0 - 1 - b$ when $\varepsilon_\sigma = -1$, sweeping out $\{0, 1, \dots, t_0 - 1\}$ in either case. Since both multisets have cardinality $n_0$ and the left-hand side has no repetitions, they are equal.
+\end{proof}
+
+\begin{theorem}\label{gal:thm-exists-baselevel}
+Let $(\mathcal{O}, c, \vartheta)$ be a lift setting of ranks $r_0 < n_0$ with $Q(\vartheta)$ auxiliary for $\Sigma_{\mathrm{bad}}(\ell)$. Then there exists a base level datum $\mathcal{B}$ of weight $(k_{\mathcal{O}}, \det_{\mathcal{O}})$ and automorphism bound $n_{\mathrm{Aut}}$ such that:
+\begin{enumerate}[label=(\alph*)]
+\item $\operatorname{im}(e_c)$ is contained in the space $\mathcal{B}(\emptyset)$ of forms of $\mathcal{B}$ with no extra level;
+\item for every $\ell$-integral form $y$ of $\mathcal{O}$, $n_{\mathrm{Aut}} \cdot e_c(y)$ is $\ell$-integral;
+\item for every finite family $U$ of places outside $\Sigma_{\mathrm{bad}}(\ell)$ and every eigensystem $x$ of $\mathcal{B}$ at level $U$ with attached representation $R_x$, the normalized representation $R = R_x^{\mathrm{norm}}$ is of type $(\mathcal{O}, t_0, J_{\mathcal{O}}^{\mathrm{norm}}, (c_i^{\mathrm{sc}}(X - 1)^{t_0})_i, Q(\vartheta) \cup \overline{Q(\vartheta)} \cup U \cup \bar U)$, and satisfies
+\[
+\bigl(R(g) - \vartheta^{-\mathrm{av}}(g) I_{n_0}\bigr)\bigl(R(g) - I_{n_0}\bigr) = 0
+\]
+for every $g$ in an inertia group above $Q(\vartheta) \cup \overline{Q(\vartheta)}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Let $F$ be the space of algebraic forms of weight $(k_{\mathcal{O}}, \det_{\mathcal{O}})$ on the definite space of rank $n_0$, and let $\pi$ act on $F$ by right translation via the component projection onto $\mathcal{P}(\mathcal{O}) \cup \overline{\mathcal{P}(\mathcal{O})}$. Let $V_0 \subseteq F$ be the subspace of forms of the level and character of $\mathcal{O}$ under $\pi$, and let $Y = \{u \in V_0 : e_c u = u\}$. Any endomorphism $T$ of $F$ commuting with $\pi$ on the standard maximal compact subgroup preserves $V_0$ and commutes with the $\prod_i \mathrm{GL}_{r_0}(k_{w_i})$-action, hence preserves $Y$. By Proposition~\ref{gal:prop-lattice-selmer-proj}(c), $n_0 \le 2(k + m(t+1))$, so the class-group automorphism orders at this rank divide $n_{\mathrm{Aut}}$, defining a valid base level $\mathcal{B}$ with place set $\mathcal{P}(\mathcal{O})$ and form space $Y$.
+
+For (a), any $y \in \operatorname{im}(e_c)$ is fixed by $e_c$ (Proposition~\ref{gal:prop-lattice-selmer-proj}(c)), belongs to $V_0$ (as taking components at $\mathcal{P}(\mathcal{O})$ preserves reductions at $\mathcal{P}(\mathcal{O})$), and is fixed by the maximal compact subgroup off $\mathcal{P}(\mathcal{O}) \cup \overline{\mathcal{P}(\mathcal{O})}$, hence lies in $\mathcal{B}(\emptyset)$. Clause~(b) is Proposition~\ref{gal:prop-parahoric-and-integrality}(b).
+
+For (c), an eigensystem $x$ of $\mathcal{B}$ at level $U$ is realized by a nonzero eigenform $u \in Y$ that is spherical at every place $v$ with $v, \bar v \notin U \cup \mathcal{P}(\mathcal{O})$. Since $e_c u = u \neq 0$, Proposition~\ref{gal:prop-parahoric-and-integrality}(a) gives $u$ the product label $c_i^{\mathrm{sc}}$ (completed by $1$) at each chosen place $w_i$ and the twist parahoric type at each $w \in Q(\vartheta)$. Because $Q(\vartheta)$ and $U$ are disjoint from $\Sigma_{\mathrm{bad}}(\ell) \supseteq \Sigma_\ell \cup \Sigma_M$, any place $v$ outside $((Q(\vartheta) \cup \overline{Q(\vartheta)} \cup U \cup \bar U) \setminus (\Sigma_\ell \cup \Sigma_M)) \cup \mathcal{P}_{\mathrm{ch}}(\mathcal{O}) \cup \overline{\mathcal{P}_{\mathrm{ch}}(\mathcal{O})}$ satisfies $v, \bar v \notin U \cup \mathcal{P}(\mathcal{O})$, so $u$ is spherical at $v$. Applying Theorem~\ref{gal:thm-rep-of-type}(b) to $R_x$ and then Theorem~\ref{gal:thm-rep-of-type}(a) to the twist by $\nu_{\mathcal{O}}$ (whose tame part is trivial, so the labels are unscaled, and whose rank shift $(t_0 - 1) + (0 - (-r_0)) = n_0 - 1$ holds) shows that $R = R_x^{\mathrm{norm}}$ is of the asserted type. Finally, Proposition~\ref{gal:prop-quadratic-inertia} gives the quadratic relation on inertia above $Q(\vartheta) \cup \overline{Q(\vartheta)}$.
+\end{proof}
+
+\subsection{Main-summand weights and existence of main summands for eigensystems}\label{gal:subsec-mainsummands}
+
+We conclude by verifying the numerical weight conditions for descent pairs and main pairs, deriving the Frobenius trace identity for theta lifts, and proving the existence of main summands for all good Hecke eigensystems on $W_m$.
+
+\begin{proposition}\label{gal:prop-weights-verify}
+\leavevmode\begin{enumerate}[label=(\alph*)]
+\item For every $1 \le j \le m$, define at each $\sigma : E \hookrightarrow \C$ over $v \in \Phi$ the multiset $J_j(\sigma)$ of $r$ integers
+\[
+u_q(\sigma) = \lfloor t/2 \rfloor - \varepsilon_\sigma(\lambda_{v,q} + w_{j,v})
+\qquad (0 \le q < r).
+\]
+Then $J_j$ satisfies the main-summand weight conditions in rank $r$ and string length $t$:
+\begin{enumerate}[label=(\roman*)]
+\item for $q + 1 < k$, $|\varepsilon_\sigma u_q(\sigma) + w_{j,v}| \le t$;
+\item for $k \le q + 1 \le r$, $\Delta/4 \le |u_q(\sigma)| \le 2m\Delta$;
+\item for any $B \in \N$ with $2m\Delta \le B$ and $B + t < w_{j,v}$ (in particular $B = 2h^2$), exactly $m$ elements of $J_j(\sigma)$ have $|u| \le B$, and $m \le rm/k$;
+\item the multiset $J_j(\sigma) \sqcup J_j(\bar\sigma)$ contains at most $r$ negative integers.
+\end{enumerate}
+\item[(b)] For any main pair $p = (\nu, z)$ for $j$ ($m < z \le r$, $1 \le j \le m$, weight $-c_p$ with $w_j + r - t \le c_p \le w_j$), the singleton jumps $J_p(\sigma) = \{z - 1 - \varepsilon_\sigma c_{p,v}\}$ satisfy the main-summand weight conditions in rank $1$ and string length $2z - 1$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) For (i), when $q + 1 < k$, the definition of the target parameter in~\cite{PaperI} gives $|\lambda_{v,q}| \le k/2 \le t/2$, and $\varepsilon_\sigma u_q(\sigma) + w_{j,v} = \varepsilon_\sigma \lfloor t/2 \rfloor - \lambda_{v,q}$, whose absolute value is at most $t/2 + k/2 \le t$. For (ii), when $k \le q + 1 \le r$, set $i = q + 2 - k \in \{1, \dots, m\}$. By the parameter formulas of~\cite{PaperI}, $\lambda_{v,q} + w_{j,v} = (j - i + 1/2)\Delta$, which lies in absolute value between $\Delta/2$ and $m\Delta$. Since $k + t + 1 \le h = \Delta/2$, we have $\lfloor t/2 \rfloor \le \Delta/4$, so the triangle inequality gives $\Delta/4 \le |u_q(\sigma)| \le m\Delta + \Delta/4 \le 2m\Delta$.
+
+For (iii), if $q + 1 < k$ then (i) and $B + t < w_{j,v}$ imply $|u_q(\sigma)| \ge w_{j,v} - t > B$; if $k \le q + 1 \le r$ then (ii) gives $|u_q(\sigma)| \le 2m\Delta \le B$. Thus $|u_q(\sigma)| \le B$ holds if and only if $k \le q + 1 \le r$, and there are $r + 1 - k = m$ such indices $q$. For $B = 2h^2$, the inequalities $2m\Delta \le 2h^2$ and $2h^2 + t < w_{j,v}$ hold by~\cite{PaperI}, and $m \le rm/k$ since $k \le r$. For (iv), $\varepsilon_{\bar\sigma} = -\varepsilon_\sigma$, so $u_q(\sigma) + u_q(\bar\sigma) = 2\lfloor t/2 \rfloor \ge 0$ for each $q$; hence at most one of $u_q(\sigma), u_q(\bar\sigma)$ can be negative, giving at most $r$ negative jumps in total.
+
+(b) We have $1 \le r$ and $2z - 1 \le 2r - 1 \le 5r = t$. Writing $u(\sigma) = z - 1 - \varepsilon_\sigma c_{p,v}$, we compute $\varepsilon_\sigma u(\sigma) + w_{j,v} = \varepsilon_\sigma(z - 1) + (w_{j,v} - c_{p,v})$. Since $0 \le w_{j,v} - c_{p,v} \le t - r$ and $0 \le z - 1 < r$, we obtain $|\varepsilon_\sigma u(\sigma) + w_{j,v}| \le (r - 1) + (t - r) < t$. Because $2h^2 + t < w_{j,v}$~\cite{PaperI}, this forces $|u(\sigma)| > 2h^2$, so there are $0 \le m/k$ small jumps. Finally, $u(\sigma) + u(\bar\sigma) = 2(z - 1) \ge 0$, so at most $1$ of them is negative.
+\end{proof}
+
+\begin{lemma}\label{gal:lem-hecke-trace-frob}
+Let $(\mathcal{O}, c, 1)$ be a lift setting of ranks $0 < r_0 < n_0$ with $t_0 = n_0 - r_0$ and $r_0 - t_0 = 2a$ ($a \in \Z$). Let $\vartheta$ be a tame character, let $\mathcal{V}$ be a descent pair of ranks $(r_0, n_0)$ with $\mu_{\mathcal{V}} = \mu_{\mathcal{O}} \vartheta$, and let $y \neq 0$ be an eigenform for $\mathcal{V}$ with Hecke polynomials $H$ lifting an eigensystem $b : \Sigma_E \times \N \to \C$.
+\begin{enumerate}[label=(\alph*)]
+\item At every split place $w \notin \mathcal{P}(\mathcal{V}) \cup \overline{\mathcal{P}(\mathcal{V})}$ where $y$ has Hecke polynomial $H_w$,
+\[
+-[X^{n_0 - 1}] H_w
+  = \frac{q_w^{t_0} \alpha_W(w)}{\alpha_V(w)}\, b(w, 1)
+    + \Bigl(\sum_{e=0}^{t_0 - 1} q_w^e\Bigr)\alpha_W(w),
+\]
+where $\alpha_W(w)$ and $\alpha_V(w)$ are the Frobenius values of $\chi_W$ (rank $r_0$) and $\chi_V$ (rank $n_0$) at $w$.
+\item Setting $\theta = \theta(\mu_{\mathcal{O}}^{-1}, 0, a)$, for almost all Frobenius elements $\operatorname{Frob}_w$ (with $w \nmid \ell$ and $w, \bar w \notin \mathcal{P}(\mathcal{V})$),
+\[
+-\nu_{\mathcal{V}}(\operatorname{Frob}_w)\,\iota([X^{n_0 - 1}] H_w)
+  = \vartheta^{-\mathrm{av}}(\operatorname{Frob}_w)\,
+    \theta^{(\ell)}(\operatorname{Frob}_w)\,\iota(b(w, 1))
+    + \sum_{e=0}^{t_0 - 1} \chi_{\mathrm{cyc}}^{-1}(\operatorname{Frob}_w)^e.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Write $H_w(X) = \sum_{j=0}^{n_0} (-1)^j q_w^{\binom{j}{2}} s_j X^{n_0 - j}$, so $-[X^{n_0 - 1}] H_w = s_1$ and $s_0 = 1$ (as $H_w$ is monic of degree $n_0$). By the unramified theta-lift Hecke polynomial identity~\cite{Weil, Rallis, KR, PaperI}, for all $X \in \C$,
+\[
+\sum_{j=0}^{n_0} (-X)^j q_w^{\binom{j}{2}} s_j
+  = \prod_{e=0}^{t_0 - 1} (1 - q_w^e \alpha_W(w) X)
+    \sum_{j=0}^{r_0} \Bigl(-\frac{q_w^{t_0}\alpha_W(w)}{\alpha_V(w)} X\Bigr)^j
+      q_w^{\binom{j}{2}} b(w, j).
+\]
+Evaluating at $X = 0$ gives $b(w, 0) = s_0 = 1$. Differentiating with respect to $X$ at $X = 0$ and negating yields $s_1 = (q_w^{t_0}\alpha_W(w)/\alpha_V(w)) b(w, 1) + (\sum_{e=0}^{t_0 - 1} q_w^e) \alpha_W(w) b(w, 0)$, proving (a).
+
+(b) Because $r_0$ and $t_0$ are odd, $n_0 = r_0 + t_0$ is even, so the space character of $V$ satisfies $\chi_V = \mu_{\mathcal{V}} = \mu_{\mathcal{O}}\vartheta$~\cite{PaperI}. Using $r_0 - t_0 = 2a$ and $\alpha_V(w) = \mu_{\mathcal{V}}(\varpi_w/\bar\varpi_w) q_w^{n_0/2}$, we find
+\[
+\frac{q_w^{t_0}}{\alpha_V(w)}
+  = \vartheta(\varpi_w/\bar\varpi_w)^{-1}\,
+    \bigl(\mu_{\mathcal{O}}(\varpi_w/\bar\varpi_w)^{-1} q_w^{-a}\bigr)
+  = \theta(\vartheta^{-1}, 0, 0)(\varpi_w)\cdot \theta(\varpi_w).
+\]
+Multiplying (a) by $\alpha_W(w)^{-1} \neq 0$, applying $\iota$, and invoking Proposition~\ref{gal:prop-avatar-props}(c) (with $d = 1$) together with $\chi_{\mathrm{cyc}}^{-1}(\operatorname{Frob}_w) = q_w$ yields (b).
+\end{proof}
+
+\begin{theorem}\label{gal:thm-mainsummand-from-type}
+Let $(\mathcal{O}, c, 1)$ be a lift setting of ranks $r_0 < n_0$ with $t_0 = n_0 - r_0$, let $b : \Sigma_E \times \N \to \C$, and let $R : G_E \to \mathrm{GL}_{r_0}(\bar\Q_\ell)$ be a representation of type $(\mathcal{O}, r_0, J, c, \emptyset)$ such that:
+\begin{enumerate}[label=(\roman*)]
+\item for every $g \in G_E$, $\iota(b(w, 1)) \to \operatorname{tr} R(g)$ along Frobenius elements $\operatorname{Frob}_w$ tending to $g$;
+\item the shifted jumps $J'(\sigma) = \{u - ((r_0 - t_0)/2 - \varepsilon_\sigma \kappa_{\mathcal{O}, v}) : u \in J(\sigma)\}$ satisfy the main-summand weight conditions in rank $r_0$ and string length $t_0$.
+\end{enumerate}
+Then $T = \theta(\mu_{\mathcal{O}}^{-1}, 0, (r_0 - t_0)/2)^{(\ell)} \otimes R$ is a main summand for $(\mathcal{O}, b)$.
+\end{theorem}
+\begin{proof}
+Since $r_0$ and $t_0$ are odd, $r_0 - t_0 = 2a$ for some $a \in \Z$, and $(t_0 - 1) + (2a - 0) = r_0 - 1$. Put $\theta = \theta(\mu_{\mathcal{O}}^{-1}, 0, a)$. Because the tame part of $\mu_{\mathcal{O}}$ is $\chi_M^j$, it is trivial off the chosen places; thus Theorem~\ref{gal:thm-rep-of-type}(a) implies that $T = \theta^{(\ell)} \otimes R$ is of type $(\mathcal{O}, t_0, J', c^{\mathrm{sc}}, \emptyset)$, where the infinity type of $\theta$ at $\sigma$ is $a - \varepsilon_\sigma \kappa_{\mathcal{O}, v}$. By Theorem~\ref{gal:thm-main-summand-like}, $T$ is main-summand-like of string length $t_0$ and jumps $J'$.
+
+Now let $\vartheta$ be a tame character, $\mathcal{V}$ a descent pair with $\mu_{\mathcal{V}} = \mu_{\mathcal{O}}\vartheta$, $y$ an eigenform for $\mathcal{V}$ lifting $b$ with Hecke polynomials $H$, and $S$ attached to $H$. Fix $g \in G_E$. Along Frobenius elements $\operatorname{Frob}_w$ tending to $g$, continuity of the avatars and $\chi_{\mathrm{cyc}}^{-1}$, attachment of $S$ to $H$, and hypothesis~(i) give
+\begin{align*}
+-\nu_{\mathcal{V}}(\operatorname{Frob}_w)\,\iota([X^{n_0 - 1}] H_w)
+  &\longrightarrow -\nu_{\mathcal{V}}(g)\,([X^{n_0 - 1}]\det(X - S(g)))
+   = \operatorname{tr} S^{\mathrm{norm}}(g), \\
+\vartheta^{-\mathrm{av}}(\operatorname{Frob}_w)\,\theta^{(\ell)}(\operatorname{Frob}_w)\,\iota(b(w, 1))
+  &\longrightarrow \vartheta^{-\mathrm{av}}(g)\operatorname{tr} T(g), \\
+\sum_{e=0}^{t_0 - 1} \chi_{\mathrm{cyc}}^{-1}(\operatorname{Frob}_w)^e
+  &\longrightarrow \sum_{e=0}^{t_0 - 1} \chi_{\mathrm{cyc}}^{-1}(g)^e.
+\end{align*}
+Comparing limits via Lemma~\ref{gal:lem-hecke-trace-frob}(b) gives the lift trace identity for $S^{\mathrm{norm}}$, so $T$ is a main summand for $(\mathcal{O}, b)$.
+\end{proof}
+
+\begin{theorem}\label{gal:thm-mainsummand-descent}
+Let $p : \Sigma_E \times \N \to \C$ be a Hecke eigensystem occurring in a nonzero good form on the definite space $W_m$, and let $1 \le j \le m$. Then there exists an $r$-dimensional $\ell$-adic Galois representation $T : G_E \to \mathrm{GL}_r(\bar\Q_\ell)$ that is a main summand for the $j$-th descent pair $\mathcal{O}_j(1)$ of the trivial twist and the eigensystem $p$.
+\end{theorem}
+\begin{proof}
+Let $z \neq 0$ be a good form on $W_m$ with Hecke eigensystem $p$. Since the good-forms idempotent $e_0$ fixes $z$ and decomposes as $e_0 = \sum_c e_c$ over good tuple families $c$ of labels of degree $r$, there exists a good tuple family $c$ with $z_c := e_c z \neq 0$. Because $e_c$ acts at the chosen places above $M$ and commutes with all spherical Hecke operators at split places off the level, $z_c$ is again a nonzero good eigenform on $W_m$ with the same Hecke eigensystem $p$. By Proposition~\ref{gal:prop-lift-settings}(a), $(\mathcal{O}_j(1), c, 1)$ is a lift setting.
+
+Choose an algebraic weight $(d, \kappa)$ whose doubled Harish-Chandra parameter equals $2\lambda$ (the target parameter on $W_m$~\cite{PaperI}), and let $L$ be the $G(\mathbb{A}_f)$-equivariant injection taking forms on $W_m$ to algebraic modular forms of weight $(d, \kappa)$~\cite{Gross}. Then $Lz_c \neq 0$ has principal level at the chosen places, is spherical at every place outside the chosen places and their conjugates, and is an eigenform for the Hecke polynomials $H_w(X) = \sum_{i=0}^r (-1)^i q_w^{\binom{i}{2}} p(w, i) X^{r-i}$ because $L$ commutes with split Hecke operators. Let $R : G_E \to \mathrm{GL}_r(\bar\Q_\ell)$ be the $\ell$-adic Galois representation attached to $Lz_c$~\cite{Labesse, Shin}.
+
+At each chosen place $w_i$, $\mathrm{GL}_r(\mathcal{O}_{E_{w_i}})$ acts on $Lz_c$ through the principal-level action of $\mathrm{GL}_r(k_{w_i})$ on $z_c$, giving a one-block parahoric type with no complementary blocks. Since $e_c z_c = z_c \neq 0$ and $L$ is injective, $Lz_c$ lies in the $c$-isotypic component and thus has product label $c_i$ at every $w_i$. By Theorem~\ref{gal:thm-rep-of-type}(b) (with $m_0 = r_0 = r$ and $S = \emptyset$), $R$ is of type $(\mathcal{O}_j(1), r, J((d,\kappa), r), c, \emptyset)$. For every $g \in G_E$, attachment of $R$ to $H$ gives $\iota(p(w, 1)) = -\iota([X^{r-1}] H_w) \to -([X^{r-1}]\det(X - R(g))) = \operatorname{tr} R(g)$ along Frobenius elements tending to $g$. Finally, a direct computation from the Harish-Chandra parameter relation $2\lambda_{v,q} = 2\bigl(\kappa_v + \sum_{h=q+1}^{r-1} d_{v,h}\bigr) + r - 1 - 2q$ and $\kappa_{\mathcal{O}_j(1), v} = -w_{j,v}$ shows that the shifted jumps $u - ((r - t)/2 + \varepsilon_\sigma w_{j,v})$ ($u \in J((d,\kappa), r)(\sigma)$) coincide with the multiset $J_j(\sigma) = \{\lfloor t/2 \rfloor - \varepsilon_\sigma(\lambda_{v,q} + w_{j,v}) : 0 \le q < r\}$. By Proposition~\ref{gal:prop-weights-verify}(a), these satisfy the main-summand weight conditions, so Theorem~\ref{gal:thm-mainsummand-from-type} produces the desired main summand $T$.
+\end{proof}
+
+\begin{remark}\label{gal:rem-main-pair}
+For any main pair $p = (\nu, z)$ for $j$, the trivial one-dimensional representation $R = \mathbf{1}$ is of type $(\mathcal{O}_p(1), 1, \{0\}, (X - 1)_i, \emptyset)$ with trivial eigensystem $b(w, 1) = 1$, and subtracting $(1 - (2z - 1))/2 + \varepsilon_\sigma c_{p,v}$ from the jump $0$ gives the singleton jump $J_p(\sigma)$ of Proposition~\ref{gal:prop-weights-verify}(b). Combining Proposition~\ref{gal:prop-lift-settings}(b), Proposition~\ref{gal:prop-weights-verify}(b), and Theorem~\ref{gal:thm-mainsummand-from-type} therefore yields a rank-one main summand for every main pair.
+\end{remark}

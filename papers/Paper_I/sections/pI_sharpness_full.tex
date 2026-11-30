@@ -1,0 +1,118 @@
+\section{Sharpness of jet valuations}\label{sec:pI-sharpness-full}
+
+Throughout this section, fix admissible data $D$ for parameters $P$ with CM field $E=K(\zeta_{q_1})$, $K=\Q(\sqrt{-d})$ ($d\equiv 7\pmod 8$ prime), infinite places $\Phi$, prime $p$, and a $p$-adic embedding $\iota_p:\C\hookrightarrow\C_p$ with valuation $v(x)=-\log_p|x|_p$ (so $|x|_p=p^{-v(x)}$). Write $S_p=S_{\mathrm{loc}}(p)=\sum_{\tau\in\Phi}v(\pi_p)\sum_{e\in I_p}(\kappa(\tau)/p^e-\kappa(-p^e\tau))_+$ for the predicted valuation bound at $p$, where $\kappa:\Phi\to\N$ is the weight function, $I_p$ is the set of odd positive integers when $p$ is inert in $K$, all positive integers when $p=d$, and empty when $p$ splits in $K$, and $v(\pi_p)=1/2$ if $p=d$ and $1$ otherwise.
+
+\subsection{One CM curve and Katz's divisibility limit}\label{subsec:sharp-onecurve}
+
+Let $C$ be a CM lattice over $\mathcal O_K$ with formal parameter $y=y_{\mathrm{tr}}$ (built from $\wp$ and $\wp'$ at $z+t$) and integral series ring $\mathcal O_{\C_p}[\![y]\!]=\mathcal{O}_{\mathrm{ser}}$. Viewing each formal power series $g\in\mathcal O_{\C_p}[\![y]\!]$ as a power series in the complex coordinate $z$ via composition $z\mapsto g(y(z))$, define $M_{\mathrm{der}}(n)=\sup_{g\in\mathcal O_{\C_p}[\![y]\!]}|n!\,[z^n]g(y(z))|_p=\sup_{g\in\mathcal O_{\C_p}[\![y]\!]}\bigl|\frac{d^n}{dz^n}\big|_{z=0}g(y(z))\bigr|_p$ (attained by some $g\in\mathcal O_{\C_p}[\![y]\!]$).
+
+\begin{proposition}[Katz divisibility limit]\label{prop:sharp-onecurve}
+Let $q=q_p$ be the norm of a prime of $K$ above $p$, $\rho_p=v(\pi_p)/(q-1)$, and $\gamma_p=\frac{1}{p-1}-\rho_p$ (with $\gamma_p=0$ when $p$ splits in $K$).
+\begin{enumerate}[label=(\alph*)]
+\item $M_{\mathrm{der}}(0)=1$, and $M_{\mathrm{der}}$ is submultiplicative: $M_{\mathrm{der}}(n+m)\le M_{\mathrm{der}}(n)\,M_{\mathrm{der}}(m)$, i.e., the least valuation $-\log_pM_{\mathrm{der}}(n)$ is superadditive in $n$.
+\item If $n+1=q^a$ is a power of $q$, then the coefficient of $z^{n+1}$ in $\widehat{T}$ (the part of $y$ in degrees $\equiv 1\pmod{q-1}$) has $p$-adic valuation $-n\rho_p$, so $M_{\mathrm{der}}(n+1)\ge p^{n\rho_p-v((n+1)!)}$.
+\item For every $n\in\N$, there exists $f\in\mathcal O_{\C_p}[\![y]\!]$ such that $v\bigl(n!\,[z^n]f(y(z))\bigr)\le\gamma_p n$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) At $n=0$, $g=1$ gives $|g(0)|_p=1$. For general $n$, the supremum is attained by some power $y^j$ ($j\le n$). Since $y(z_0+z_1)\in\mathcal O_{\C_p}[\![y(z_0),y(z_1)]\!]$, comparing the $z_0^mz_1^n$-coefficient of $y(z_0+z_1)^j$ gives $|(m+n)![z^{m+n}]y^j|_p\le\max_{a,b}|m![z^m]y^a|_p|n![z^n]y^b|_p\le M_{\mathrm{der}}(m)M_{\mathrm{der}}(n)$, yielding $M_{\mathrm{der}}(m+n)\le M_{\mathrm{der}}(m)M_{\mathrm{der}}(n)$.
+
+(b) Choose $\varpi$ with $v(\varpi)=\rho_p$ as in Lemma~\ref{lem:scaledT} (which holds for every prime $p$, including split $p$), so $Y(z)=\widehat{T}(\varpi z)/\varpi\in\mathcal O_{\C_p}[\![z]\!]$ satisfies $[z^{q^a}]Y\equiv 1\pmod{\pi_p}$, hence $|[z^{q^a}]Y|_p=1$. Comparing $z^{n+1}$-coefficients in $\widehat{T}(\varpi z)=\varpi Y(z)$ gives $v([z^{n+1}]\widehat{T})=-n\rho_p$; multiplying by $(n+1)!$ yields $M_{\mathrm{der}}(n+1)\ge p^{n\rho_p-v((n+1)!)}$.
+
+(c) Let $b=p^{-\gamma_p}\le 1$. For $m+1=q^a$, Legendre's bound $v((m+1)!)\le m/(p-1)$ and (b) give $M_{\mathrm{der}}(q^a)\ge b^m\ge b^{q^a}$. For any $n\ge 1$ and large $a$, write $q^a=kn+r$ ($0\le r<n$); by (a) and $M_{\mathrm{der}}(r)\le 1$, $b^{kn+r}\le M_{\mathrm{der}}(q^a)\le M_{\mathrm{der}}(n)^k$. Taking $k$-th roots and letting $a\to\infty$ yields $M_{\mathrm{der}}(n)\ge b^n$, attained by some $f\in\mathcal O_{\C_p}[\![y]\!]$.
+\end{proof}
+
+\subsection{Least valuations and the six-copy unit trick}\label{subsec:sharp-leastval}
+
+For linear forms $\mu_j(z)$ and multiplicities $m_j$, let $\Theta(z)=\prod_j\theta(\mu_j z)^{m_j}=\Theta_{\mathrm{prod}}(\mu,m)$ and $R_\mu=\mathcal{R}_{\mathrm{ser}}(\mu)$. Write $\mathrm{val}_n(\nu)\le r$ if there exist $H_0,\dots,H_{n-1}\in R_\mu$ such that the product $\prod_{c<n}(H_c\Theta)(z_c)$ (evaluated at $n$ copies $z_c$ of the variables) has a monomial coefficient of total multi-degree $\nu$ with $p$-adic valuation $\le r$.
+
+\begin{lemma}[Six-copy unit trick and basic bounds]\label{lem:sharp-sixcopy}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item For every prime $p$, there exist six $p$-adic integers $\delta_0=1,\delta_1,\dots,\delta_5\in\Z_p$ with $\sum_{c=0}^5\delta_c^2=0$ in $\Z_p$. Consequently, $\prod_{c=0}^5\Theta(\delta_c z)$ lies in $R_\mu$ and is a unit of $R_\mu$ with constant term $1$.
+\item If one linear form $\mu_j$ has unit coefficients in $\mathcal O_{\C_p}$, then $\mathrm{val}_6(\nu)\le\gamma_p|\nu|-v(\nu!)$ for every multi-degree $\nu$.
+\item If every coordinate $z_\tau$ (up to a unit $s\in\mathcal O_{\C_p}^\times$) is an $\mathcal O_{\C_p}$-linear combination of the forms $\mu_j(z)$, then $\mathrm{val}_6(\nu)\le 0$ for every multi-degree $\nu$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Every element of $\Z_p$ is a sum of four squares in $\Z_p$ (by density of $\N$ in $\Z_p$ and Lagrange's four-square theorem); taking $a_1^2+\dots+a_4^2=-1$ and setting $(\delta_0,\dots,\delta_5)=(1,a_1,a_2,a_3,a_4,0)$ gives $\sum_{c=0}^5\delta_c^2=0$. For each $M\ge 1$, choose nonzero integers $d_0,\dots,d_5\in\Z\setminus\{0\}$ with $d_c\equiv\delta_c\pmod{p^M}$, so $S_M:=\sum_{c=0}^5 d_c^2\equiv 0\pmod{p^M}$ and $S_M>0$. By (T3) (Section~\ref{sec:vacuum}) applied to $\delta=d_c$, each quotient $\theta(d_c w)/\theta(w)^{d_c^2}$ lies in $\mathcal O_{\C_p}[\![y(w)]\!]$ with constant term $1$, whence $\prod_{c=0}^5\theta(d_c w)/\theta(w)^{S_M}\in\mathcal O_{\C_p}[\![y(w)]\!]$. Since $\theta(w)\in 1+w^2\C_p[\![w]\!]$ and $v_p(S_M)\to\infty$ as $M\to\infty$, we have $\theta(w)^{S_M}\to 1$ and $\prod_{c=0}^5\theta(d_c w)\to u(w):=\prod_{c=0}^5\theta(\delta_c w)$ coefficientwise in $\C_p[\![w]\!]$. Because $y(w)=w+O(w^2)\in\mathcal O_{\C_p}[\![w]\!]$ has $y'(0)=1$, the subring $\mathcal O_{\C_p}[\![y(w)]\!]\subset\C_p[\![w]\!]$ is closed under coefficientwise convergence, giving $u(w)\in\mathcal O_{\C_p}[\![y(w)]\!]$. Hence $\prod_{c=0}^5\Theta(\delta_c z)=\prod_j u(\mu_j z)^{m_j}\in R_\mu$ with constant term $1$, and is therefore a unit in $R_\mu$.
+
+(b) Let $U=\prod_{c=0}^5\Theta(\delta_c z)\in R_\mu^\times$ from (a). Take $H_0=U^{-1}F(\mu_j z)\in R_\mu$ (where $F\in\mathcal O_{\C_p}[\![y]\!]$ is the series of Proposition~\ref{prop:sharp-onecurve}(c) attaining $v(F^{(|\nu|)}(0))\le\gamma_p|\nu|$) and $H_1=\dots=H_5=1$. Substituting $z_c=\delta_c z$ gives $\prod_{c=0}^5(H_c\Theta)(\delta_c z)=F(\mu_j z)$, whose $z^\nu$-coefficient equals $(\text{unit})\cdot\binom{|\nu|}{\nu}\mathrm{coeff}_{|\nu|}(F)=(\text{unit})\cdot F^{(|\nu|)}(0)/\nu!$, of valuation $\le\gamma_p|\nu|-v(\nu!)$. Passing to the rescaled $6$-copy product proves $\mathrm{val}_6(\nu)\le\gamma_p|\nu|-v(\nu!)$.
+
+(c) Similarly take $H_0=U^{-1}\prod_\tau\bigl(\sum_j a_{\tau j}y(\mu_j z)\bigr)^{\nu_\tau}\in R_\mu$ and $H_1=\dots=H_5=1$. Since $y(w)=w+O(w^2)$, we have $\sum_j a_{\tau j}y(\mu_j z)=s z_\tau+O(z^2)$. Under $z_c=\delta_c z$, $\prod_{c=0}^5(H_c\Theta)(\delta_c z)=\prod_\tau(s z_\tau+O(z^2))^{\nu_\tau}=s^{|\nu|}z^\nu+O(|z|^{|\nu|+1})$, whose $z^\nu$-coefficient is the unit $s^{|\nu|}$ of valuation $0$, giving $\mathrm{val}_6(\nu)\le 0$.
+\end{proof}
+
+\subsection{Coupling families at inert primes}\label{subsec:sharp-couplings}
+
+Let $p>2$ be non-split in $K$ and write $\mathrm{pr}(e,\tau)=-p^e\tau$. A \emph{coupling family} consists of a subset $\Phi_0\subseteq\Phi$ and exponents $e:\Phi_0\to I_p$ such that for each $\tau\in\Phi_0$, the coupling $z_\tau^{p^{e(\tau)}}z_{\tau^+}$ ($\tau^+=\mathrm{pr}(e(\tau),\tau)$) has strictly the smallest exponent $e(\tau)$ among all $e'\in I_p$ and $\tau_1\in\Phi_0$ with $\mathrm{pr}(e',\tau_1)=\tau^+$ (in particular $\tau\mapsto\tau^+$ is injective on $\Phi_0$). Given counts $j:\Phi_0\to\N$, define the two multi-degrees
+\[
+\nu'(\tau)=\begin{cases}p^{e(\tau)}j(\tau) & \tau\in\Phi_0,\\ 0 & \tau\notin\Phi_0,\end{cases}
+\qquad
+\nu''(\sigma)=\sum_{\tau\in\Phi_0,\ \tau^+=\sigma}j(\tau).
+\]
+
+\begin{proposition}[Six-copy coupling bound]\label{prop:sharp-couplings}
+Let $p>2$ be non-split in $K$, let $\mu$ be integral, and suppose $\Theta(\varpi z)=W(z)\exp(c_\varpi\Xi(z))$ where $W\in\mathcal O_{\C_p}[\![z]\!]^\times$, $v(c_\varpi)<0$, $\Xi=\sum_{a\in I_p^\circ,\,b\ge 0}l_{a,b}\Gamma_a^{p^b}$ (with $I_p^\circ=I_p$ for inert $p$ and $I_p^\circ=I_p\cup\{0\}$ for $p=d$), $\Gamma_a=\sum_\tau z_\tau^{p^a}z_{-p^a\tau}$, $l_{a,0}\in\mathcal O_{\C_p}^\times$ for all $a\in I_p$, and $v(\varpi)=\rho_p$. Suppose $(\Phi_0,e)$ is a coupling family such that either (i) $e\equiv 1$ and $p$ is inert (so $I_p^\circ=I_p$), or (ii) $\Phi_0\cap\Phi_0^+=\emptyset$ and every coupling $(\sigma,a)$ in $\Xi$ supported on $\Phi_0\cup\Phi_0^+$ other than $\{(\tau,e(\tau)):\tau\in\Phi_0\}$ satisfies $a\ge 1$ and has degree strictly greater than $\max_{\tau\in\Phi_0}(p^{e(\tau)}+1)$. Then for any counts $j:\Phi_0\to\N$,
+\[
+\mathrm{val}_6(\nu'+\nu'')\;\le\;-\rho_p(|\nu'|+|\nu''|)+v(c_\varpi)\sum_{\tau\in\Phi_0}j(\tau)-v\Bigl(\prod_{\tau\in\Phi_0}j(\tau)!\Bigr).
+\]
+In particular, when $c_\varpi=\varpi^{p+1}/p$ (so $v(c_\varpi)=\frac{1}{p-1}-v(\pi_p)$), both $\mathrm{val}_6(\nu'+\nu'')\le-v(\pi_p)\sum_{\tau\in\Phi_0}j(\tau)$ and $v(\nu'!\,\nu''!)+\mathrm{val}_6(\nu'+\nu'')\le\gamma_p(|\nu'|+|\nu''|)-v(\pi_p)\sum_{\tau\in\Phi_0}j(\tau)$ hold.
+\end{proposition}
+\begin{proof}
+We first prove the single-copy bound $\mathrm{val}_1(\nu'+\nu'')\le -\rho_p(|\nu'|+|\nu''|)+v(c_\varpi)\sum_{\tau\in\Phi_0}j(\tau)-v(\prod_{\tau\in\Phi_0}j(\tau)!)$ whenever $(\Phi_0,e)$ satisfies either: (A) $\Phi_0\cap\Phi_0^+=\emptyset$ and every coupling $(\sigma,a)$ in $\Xi$ supported on $\Phi_0\cup\Phi_0^+$ with $\sigma\in\Phi_0$ other than $(\sigma,e(\sigma))$ has $a>e(\sigma)$ (which holds in case~(ii), and also when $e\equiv 1$ and $\Phi_0\cap\Phi_0^+=\emptyset$); or (B) $e\equiv 1$ and $-p\tau=\tau$ for all $\tau\in\Phi_0$.
+
+Set $H_0=1$ and $z_\sigma=0$ for $\sigma\notin\Phi_0\cup\Phi_0^+$, and expand $\Theta(\varpi z)=W(z)\sum_{k\ge 0}\frac{c_\varpi^k}{k!}\Xi(z)^k$. Let $J=\sum_{\tau\in\Phi_0}j(\tau)$ and $m_\tau=l_{e(\tau),0}\,z_\tau^{p^{e(\tau)}}z_{\tau^+}$. Any monomial contribution to $z^{\nu'+\nu''}$ from $W(z)\cdot\frac{c_\varpi^k}{k!}\Xi(z)^k$ selects a monomial of $W(z)$, $n_\tau$ copies of each $m_\tau$ ($\tau\in\Phi_0$), and $n_r$ copies of other monomials $M_r$ of $\Xi(z)$ (each arising either from a non-$m_\tau$ coupling $z_\sigma^{p^a}z_{-p^a\sigma}$ supported on $\Phi_0\cup\Phi_0^+$, or from $\Gamma_a^{p^b}$ with $b\ge 1$), with $k=\sum_\tau n_\tau+\sum_r n_r$ and denominator dividing $\prod_\tau n_\tau!\prod_r n_r!$.
+\begin{itemize}
+\item Under~(A), $\Phi_0$ and $\Phi_0^+$ are disjoint and $\tau\mapsto\tau^+$ is injective on $\Phi_0$. Define the combined unit weight $w(M)=\sum_{\tau\in\Phi_0}(\deg_{z_\tau}(M)/p^{e(\tau)}+\deg_{z_{\tau^+}}(M))$, so $w(z^{\nu'+\nu''})=2J$ and $w(m_\tau)=2$. Any non-$m_\tau$ coupling $z_\sigma^{p^a}z_{-p^a\sigma}$ on $\Phi_0\cup\Phi_0^+$ has either $\sigma=\tau\in\Phi_0$ with $p^a\ge p\cdot p^{e(\tau)}$ or $\sigma=\tau^+\in\Phi_0^+$ with $p^a\ge p$, so $w(M_r)\ge p$; any monomial $M_r$ from $\Gamma_a^{p^b}$ ($b\ge 1$) is a product of $p^b\ge p$ couplings on $\Phi_0\cup\Phi_0^+$, each of weight $\ge 2$, so $w(M_r)\ge 2p>p$. Hence $2\sum_\tau n_\tau+p\sum_r n_r\le 2J$, giving $k=\sum_\tau n_\tau+\sum_r n_r\le J-(\frac{p}{2}-1)\sum_r n_r\le J$ (since $p\ge 3$), with equality $k=J$ if and only if $\sum_r n_r=0$, $n_\tau=j(\tau)$ for all $\tau\in\Phi_0$, and $W(z)$ contributes $W(0)\in\mathcal O_{\C_p}^\times$. For the factorial bound, assign each $M_r$ containing a non-$m_\tau$ coupling to a $\tau\in\Phi_0$ where it consumes $\ge p$ units of $z_\tau$ (count $s_\tau$) or $z_{\tau^+}$ (count $t_\tau$), and assign each pure-$m$-product monomial from $\Gamma_a^{p^b}$ ($b\ge 1$) to one $\tau$ in its support (count $u_\tau$, consuming $\ge 1$ unit of both $z_\tau$ and $z_{\tau^+}$). Comparing $z_\tau$- and $z_{\tau^+}$-exponents gives $n_\tau+u_\tau+p s_\tau\le j(\tau)$ and $n_\tau+u_\tau+p t_\tau\le j(\tau)$, whence $n_\tau+\sum_{r\to\tau}n_r=n_\tau+u_\tau+s_\tau+t_\tau\le(n_\tau+u_\tau)+\frac{2}{p}(j(\tau)-n_\tau-u_\tau)\le j(\tau)$ and $v(\prod_\tau n_\tau!\prod_r n_r!)\le\sum_\tau v((n_\tau+\sum_{r\to\tau}n_r)!)\le\sum_\tau v(j(\tau)!)$.
+\item Under~(B), every $\tau\in\Phi_0$ satisfies $-p\tau=\tau$, so $m_\tau=l_{1,0}\,z_\tau^{p+1}$ and the target $z_\tau$-exponent is $(p+1)j(\tau)$. Any non-$m_\tau$ coupling $z_\tau^{p^a}z_{-p^a\tau}$ on $\Phi_0$ has $a\ge 2$ (odd or, when $p=d$, even), hence $z_\tau$-exponent $p^a\ge p^2>p+1$ and total degree $p^a+1>p+1$; any monomial from $\Gamma_a^{p^b}$ ($b\ge 1$) is a product of $p^b\ge p$ couplings on $\Phi_0$, so it has total degree $\ge p(p+1)>p+1$ and contributes at least $p+1$ to the $z_\tau$-exponent of some $\tau\in\Phi_0$ in its support. Total degree counting gives $(p+1)\sum_\tau n_\tau+\sum_r\deg(M_r)\,n_r\le(p+1)J$, whence $k\le J$ (strict if $\sum_r n_r>0$), and assigning each $M_r$ to such a $\tau$ yields $(p+1)(n_\tau+\sum_{r\to\tau}n_r)\le(p+1)j(\tau)$, hence $v(\prod n!)\le\sum_\tau v(j(\tau)!)$.
+\end{itemize}
+In both~(A) and~(B), since $v(c_\varpi)<0$, every term with $k<J$ has valuation at least $v(c_\varpi)k-v(\prod j(\tau)!)>v(c_\varpi)J-v(\prod j(\tau)!)$, so the unique $k=J$ term $W(0)\prod_{\tau\in\Phi_0}(c_\varpi m_\tau)^{j(\tau)}/j(\tau)!$ has strictly minimal valuation $v(c_\varpi)J-v(\prod_{\tau\in\Phi_0}j(\tau)!)$. Unscaling $z\mapsto\varpi^{-1}z$ multiplies the coefficient of degree $|\nu'|+|\nu''|$ by $\varpi^{-(|\nu'|+|\nu''|)}$, giving the single-copy bound.
+
+Now in case~(ii), (A) applies directly, so $\mathrm{val}_6(\nu'+\nu'')\le\mathrm{val}_1(\nu'+\nu'')$ (taking $z_1=\dots=z_5=0$, $H_0=\dots=H_5=1$) gives the displayed bound. In case~(i) ($e\equiv 1$), decompose the bijection $\tau\mapsto -p\tau$ on $\Phi$ into disjoint cycles and partition $\Phi_0=\Phi^{(0)}\sqcup\Phi^{(1)}\sqcup\Phi^{(2)}\sqcup\Phi^{(3)}$, where $\Phi^{(0)}=\{\tau\in\Phi_0:-p\tau=\tau\}$ and $\Phi^{(1)},\Phi^{(2)},\Phi^{(3)}$ are the intersections of $\Phi_0$ with the three color classes of a proper $3$-coloring of all cycles of length $\ge 2$. Then $\Phi^{(0)}$ satisfies~(B) and each $\Phi^{(r)}$ ($r=1,2,3$) satisfies~(A). Setting $H_0=\dots=H_5=1$ and $z_4=z_5=0$, the product of the four single-copy realizations on $z_0,z_1,z_2,z_3$ produces a monomial coefficient of total multi-degree $\sum_{r=0}^3(\nu'_r+\nu''_r)=\nu'+\nu''$ whose valuation is the sum of the four bounds, yielding the displayed inequality for $\mathrm{val}_6(\nu'+\nu'')$.
+
+The final two inequalities follow from $|\nu'|+|\nu''|=\sum_{\tau\in\Phi_0}(p^{e(\tau)}+1)j(\tau)\ge(p+1)J$, the identity $v((p^{e(\tau)}j(\tau))!)-v(j(\tau)!)=\frac{p^{e(\tau)}-1}{p-1}j(\tau)$, and Legendre's bound $v(\nu''!)\le|\nu''|/(p-1)$.
+\end{proof}
+
+\subsection{Near pairs, error absorption, and the twelve-copy bound}\label{subsec:sharp-nearpairs-cases}
+
+Call $(\tau,e)$ a \emph{near pair} if $e\in I_p$, $2e<l_0(s)$ ($l_0$ the least power of $3$ above $27s$), and both $\tau,-p^e\tau\in\Phi_b$.
+
+\begin{lemma}[Near-pair disjointness and error absorption]\label{lem:sharp-nearpairs}
+Let $p\le k$ be a prime that does not split in $K$.
+\begin{enumerate}[label=(\alph*)]
+\item By sparseness of $\Phi_b$ along powers of $p$ (Lemma~\ref{lem:sparse}), no three places $\sigma,\sigma',\sigma''\in\Phi_b$ satisfy $\sigma'/\sigma\equiv\pm p^i$ and $\sigma''/\sigma\equiv\pm p^j$ ($0<i<j<l_0$). Consequently: (i) each $\tau$ has at most one near-pair exponent $e$; (ii) each end $-p^e\tau$ has at most one start $\tau$; and (iii) no end $-p^e\tau$ is the start of another near pair. In particular, the set $\Phi_0$ of all near-pair starts forms a coupling family.
+\item Let $R_\tau=\sum_{e\in I_p}\mu_{\mathrm{part}}(p,\tau,e)$, where $\mu_{\mathrm{part}}(p,\tau,e)=\min(\kappa(\tau)/p^e,\kappa(-p^e\tau))$. Then
+\[
+\gamma_p|\kappa|-S_p\;=\;v(\pi_p)\sum_{\tau\in\Phi}R_\tau.
+\]
+\item For $n\ge l_0/2$, $\sum_{e\ge n}\mu_{\mathrm{part}}(p,\tau,e)\le\sum_{i=0}^\infty b/(p^n 2^i)=2b/p^n\le 2b/(kp)$. Every non-near pair with $e<l_0/2$ has $\mu_{\mathrm{part}}(p,\tau,e)\le a/x_1$. Hence for any $c\ge 0$, if a near pair at $\tau$ occurs only at $e_0$ with $\kappa(\tau)/p^{e_0}\le c+1$, then $R_\tau\le c+1+l_0 a/x_1+2b/(kp)$.
+\item Let $n^\sharp=\lceil 6b/k\rceil$, $l^-=(l-n^\sharp)_+$, and $B_\tau=\prod_{i=1}^{n^\sharp}(l^-_\tau+i)$. Then $v(l_\tau!)\le v(l^-_\tau!)+v(B_\tau)$, and the three errors at one place ($3(\log b+2)+x^{42}+1\le a/x_1$, $l_0 a/x_1$, and $2b/(kp)$) add up to at most $3b/(kp)\le n^\sharp/p-1\le v(B_\tau)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) If $(\tau,e)$ and $(\tau,e')$ ($e<e'$) were both near pairs, then $\tau,-p^e\tau,-p^{e'}\tau\in\Phi_b$ have ratios $-p^e,-p^{e'}$ with $0<e<e'<l_0/2<l_0$, contradicting sparseness; likewise if $-p^e\tau=-p^{e'}\tau'$ ($e<e'$) then $\tau',+p^{e'-e}\tau'=\tau,-p^{e'}\tau'\in\Phi_b$ have ratios $\pm p^{e'-e},\pm p^{e'}$, and if $-p^e\tau=\tau'$ with $-p^{e'}\tau'\in\Phi_b$ then $\tau,-p^e\tau,+p^{e+e'}\tau\in\Phi_b$ have ratios $-p^e,+p^{e+e'}$ with $e+e'<l_0$.
+(b) Expand $(u-v)_+=u-\min(u,v)$ for $u=\kappa(\tau)/p^e$ and $v=\kappa(-p^e\tau)$ and sum over $e\in I_p$ (where $v(\pi_p)\sum_{e\in I_p}p^{-e}=\gamma_p$).
+(c) Since $\kappa(\tau)\le b$ and $p\ge 2$, $\kappa(\tau)/p^{n+i}\le b/(p^n 2^i)$; summing the geometric series gives $2b/p^n$, and $p^{l_0/2}\ge kp$ by Proposition~\ref{prop:scale-ledger}. If $(\tau,e)$ is not a near pair ($e<l_0/2$), one of $\tau,-p^e\tau$ lies outside $\Phi_b$, so its weight is $a/x_1$.
+(d) $l_\tau!$ divides $(l^-_\tau+n^\sharp)!=l^-_\tau!\,B_\tau$, and $B_\tau$ is a product of $n^\sharp$ consecutive integers, hence divisible by $p^{\lfloor n^\sharp/p\rfloor}\ge p^{n^\sharp/p-1}$. Comparing $3b/(kp)\le n^\sharp/p-1$ holds by Proposition~\ref{prop:scale-ledger}.
+\end{proof}
+
+\begin{theorem}[Twelve-copy valuation bound and attainment on indicator data]\label{thm:sharp-twelve-attained}
+Let $l$ be a multi-degree with $\kappa(\tau)\le l_\tau\le\kappa(\tau)+x^{42}$ for all $\tau\in\Phi$.
+\begin{enumerate}[label=(\alph*)]
+\item For every prime $p$ and $p$-adic embedding $\iota_p$, if $w$ is a tight frame of length $M$ with multiplicities $c$ containing the roots-of-unity tight frame $\{\zeta^j:0\le j<q_1\}$ of Proposition~\ref{prop:short-frames} (or more generally such that some linear form of $w_{i_0}$ has $p$-adic unit coefficients at all $\tau\in\Phi$ and, whenever $p>k$, every coordinate $z_\tau$ is an $\mathcal O_{\C_p}$-linear combination of the linear forms $w_j^\dagger z$ up to a unit in $\mathcal O_{\C_p}^\times$), then
+\[
+v(l!)+\mathrm{val}_{12}(l)\;\le\;S_p+2\sum_{\tau\in\Phi}v(B_\tau).
+\]
+\item There exists a nonzero scalar $t\in\C^\times$ with $|\sigma(t)|\le\exp(fmb/k)$ for all $\sigma\in\mathrm{Aut}(\C)$ such that, for every prime $p$ and $p$-adic embedding $\iota_p$, there is an indicator datum modulo $\pi_M$ on the $12$-dimensional definite space and a multi-index $\gamma$ of total degree $l_\tau$ at each $\tau\in\Phi$ whose $\gamma$-th Taylor coefficient at scale $\pi_M\lambda_{\mathrm{jet}}$, multiplied by $\lambda_{\mathrm{vac}}^{12}t^{-1}\prod_\tau l_\tau!$, has $p$-adic norm at least $p^{-S_p}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Combine two six-copy blocks ($6+6=12$) by splitting $l=\nu_1+\nu_2$:
+\begin{itemize}
+\item \emph{Case 1 ($p$ splits in $K$):} $\gamma_p=0$ and $S_p=0$. Taking $\nu_1=l$, $\nu_2=0$ and applying Lemma~\ref{lem:sharp-sixcopy}(b) gives $v(l!)+\mathrm{val}_{12}(l)\le 0\le S_p+2\sum_\tau v(B_\tau)$.
+\item \emph{Case 2 ($p>k$ inert in $K$):} take $\Phi_0=\Phi$, $e\equiv 1$, and $j_\tau=\min(\lfloor l_\tau^-/p\rfloor, l_{-p\tau})$ where $l_\tau^-=(l_\tau-n^\sharp)_+$ and $n^\sharp=\lceil 6b/k\rceil$ (note $\nu_1(\tau)=pj_\tau+j_{-p^{-1}\tau}\le l_\tau$ since $b/p<b/k<n^\sharp$ when $l_\tau\ge n^\sharp$, while $j_\tau=0$ and $j_{-p^{-1}\tau}\le l_\tau$ when $l_\tau<n^\sharp$). Since $\tau\mapsto -p\tau$ is bijective, Proposition~\ref{prop:sharp-couplings}(i) gives $\mathrm{val}_6(\nu_1)\le-\sum_\tau j_\tau$ on the first $6$ copies ($\nu_1=\nu'+\nu''$), while Lemma~\ref{lem:sharp-sixcopy}(c) gives $\mathrm{val}_6(\nu_2)\le 0$ on the remaining $6$ copies ($\nu_2=l-\nu_1$) (when $w$ contains $\{\zeta^j:0\le j<q_1\}$, $p>k>q_1$ implies $p\nmid q_1$, so Proposition~\ref{prop:short-frames} gives each $z_\tau$ up to a unit as a $\Z_p[\zeta_{q_1}]$-linear combination of the forms of $w$). Unconditionally, $l_\tau!\mid l_\tau^-!\,B_\tau$ implies $v(l_\tau!)\le v(l_\tau^-!)+v(B_\tau)$ and $\lfloor l_\tau/p\rfloor-\lfloor l_\tau^-/p\rfloor\le v(B_\tau)$. If $k<p\le 3b/k$, then $\frac{x^{42}}{p}+\frac{2b}{kp}\le\frac{3b}{kp}\le\frac{n^\sharp}{p}-1\le v(B_\tau)$: when $j_\tau=\lfloor l_\tau^-/p\rfloor$, $v(l_\tau!)-j_\tau\le v(B_\tau)+\sum_{e\ge 2}\lfloor l_\tau^-/p^e\rfloor\le v(B_\tau)+\frac{2b}{kp}\le 2v(B_\tau)$; when $j_\tau=l_{-p\tau}$, $v(l_\tau!)-j_\tau=(\lfloor l_\tau/p\rfloor-l_{-p\tau})+\sum_{e\ge 2}\lfloor l_\tau/p^e\rfloor\le(\kappa(\tau)/p-\kappa(-p\tau))_++\frac{x^{42}}{p}+\frac{2b}{kp}\le(\kappa(\tau)/p-\kappa(-p\tau))_++v(B_\tau)$. If $p>3b/k$, then $p^2>9b^2/k^2>2b\ge l_\tau$ (so $v(l_\tau!)=\lfloor l_\tau/p\rfloor$) and $l_\tau/p<\frac23 k<a/x_1\le l_{-p\tau}$ (so $j_\tau=\lfloor l_\tau^-/p\rfloor$), whence $v(l_\tau!)-j_\tau=\lfloor l_\tau/p\rfloor-\lfloor l_\tau^-/p\rfloor\le v(B_\tau)\le 2v(B_\tau)$. Summing over $\tau\in\Phi$ gives $v(l!)+\mathrm{val}_{12}(l)\le S_p+2\sum_\tau v(B_\tau)$.
+\item \emph{Case 3 ($p\le k$ non-split in $K$, hence $p\ge 3$):} for any non-split $p\le k$, Lemma~\ref{lem:sharp-nearpairs}(a) shows that the near-pair starts $\Phi_0$ form a coupling family with $\Phi_0\cap\Phi_0^+=\emptyset$ (and every non-near coupling $(\sigma,e)$ on $\Phi_b$ with $e\ge 1$ has $2e\ge l_0 > 2\max e(\tau)$, while for $p=d$ the $a=0$ coupling $\Gamma_0$ has no term supported on $\Phi_0\cup\Phi_0^+\subset\Phi_b$ because $\sigma\in\Phi_b\implies\sigma\equiv -1\pmod{q_0}\implies -\sigma\equiv 1\not\equiv -1\pmod{q_0}\implies -\sigma\notin\Phi_b$); setting $j_\tau=\lfloor l_\tau/p^{e(\tau)}\rfloor$ and splitting $l=(\nu'+\nu'')+\nu_2$ applies Proposition~\ref{prop:sharp-couplings}(ii) (using Theorem~\ref{thm:nf-products} for $l_{a,0}\in\mathcal O_{\C_p}^\times$ for all $a\in I_p$) to the first $6$ copies and Lemma~\ref{lem:sharp-sixcopy}(b) to the remaining $6$ copies. By Kummer's theorem, $v(l!)-v(\nu'!\,\nu''!)-v(\nu_2!)=\sum_\tau v\bigl(\binom{l_\tau}{(\nu'+\nu'')_\tau}\bigr)\le\sum_\tau(\log b+2)$. By Lemma~\ref{lem:sharp-nearpairs}(b)--(d), this carry term and all remaining errors are absorbed by $\sum_\tau v(B_\tau)\le 2\sum_\tau v(B_\tau)$.
+\end{itemize}
+
+(b) Choose a nonzero value $c_0$ of the integral vacuum on the $12$-dimensional definite space and set $t=M^{12f}c_0\prod_{\tau\in\Phi}B_\tau^2\in\C^\times$, whose conjugates satisfy $|\sigma(t)|\le\exp(fmb/k)$ by the scale inequalities of Proposition~\ref{prop:scale-ledger}. For any prime $p$, the $12$-copy product $\prod_{c<12}(H_c\Theta)(z_c)$ realizing $\mathrm{val}_{12}(l)$ in~(a) expands by Fourier inversion as a $p$-integral combination of indicator data modulo $\pi_M$ (scaled by $M^{-12f}\lambda_{\mathrm{vac}}^{12}/c_0$). Dividing by $t$ absorbs the denominator $M^{12f}c_0$ and cancels $2\sum_\tau v(B_\tau)$, leaving an indicator datum and a multi-index $\gamma$ of degree $l$ with $p$-adic norm at least $p^{-S_p}$.
+\end{proof}

@@ -1,0 +1,63 @@
+\section{Standard data and the divisibility of their jets}\label{sec:standard}
+
+Let $V$ be a standard hermitian space over $E$ (all signs $+1$, identity adelic point) of rank $n$. The Weil representation of $U(V)$ is realised on Schwartz functions
+$\mathcal S(V)$; a vector $f$ gives the theta function $\theta_f$, an entire function on $\C^{\Phi\times n}$. Recall from Section~\ref{sec:vacuum} the \emph{integral vacuum} $\theta^\circ=\lambda_{\mathrm{vac}}^n\theta^{\mathrm{vac}}$ and \emph{standard data of level $\delta$ at $p$} (the $\iota_p$-integral combinations of translates of $\theta^\circ$ by finite adelic points $x$ with $\delta x$ integral above $p$). The \emph{jet series} of $f$ at scale $c$ is the Taylor series at $0$ of
+$z\mapsto\theta_f(c\cdot\lambda_{\mathrm{jet}}\cdot z)$, where $\lambda_{\mathrm{jet}}=\Omega_{\mathrm{per}}\cdot\sqrt{2\pi/\sqrt d}/\Omega_0$ and $\Omega_0\mathcal O_K$ is the
+lattice of the CM curve.
+
+\begin{proposition}[Theta functions of standard data]\label{prop:vacuum-product}
+(a) The powers $y_k=\zeta^k$, $k<q_1$, form a tight frame of $E$ over $K$: $\sum_k(y_k^\dagger z)y_k=q_1z$.
+(b) For standard data $f$ of level $\delta\ne0$, the Taylor series of $z\mapsto\theta_f\bigl(\bar\delta(\sqrt{2\pi/\sqrt d}/\Omega_0)z\bigr)$ is a power ($\delta\bar\delta$) of a product $\prod_j\theta(\mu_jz)^{m_j}$ along linear forms $\mu_j=u_j^\dagger$ forming a resolution of the identity with $\alpha^{-1}u_j$ integral above $p$ (so $\Omega_{\mathrm{per}}\mu_j$ is $p$-integral, and $u_j$ itself is integral above $p$ when $p\nmid q_1$), times an integral series in the $y(\mu_jz)$; rescaling by $d\,\Omega_{\mathrm{per}}$ gives the jet series at scale $\bar\delta\,d$ along the forms $d\,(\Omega_{\mathrm{per}}\mu_j)$.
+(c) Standard data of level $\delta$ are stable under the Heisenberg operators of finite points that $\delta$ makes
+integral above $p$, and under the Weil operators of finite points integral above $p$.
+(d) If the $\mu_j$ are $d$ times integral linear forms, the jets at $0$ (along $p$-integral polynomials) of a product of the
+$\theta(\mu_jz)$ times an integral series in the $y(\mu_jz)$ are integral.
+\end{proposition}
+\begin{proof}
+(a) is Lemma~\ref{lem:frame-zeta}; (c) is Proposition~\ref{prop:std-stable}; (d) is Proposition~\ref{prop:jet-ring}. For (b): $\lambda_{\mathrm{jet}}=\Omega_{\mathrm{per}}\cdot\alpha_{\mathrm{ar}}/\Omega_0$, so the jet series at
+scale $\bar\delta d$ is the series of Theorem~\ref{thm:std-product} with $z$ replaced by $d\cdot\Omega_{\mathrm{per}}\cdot z$. The forms become $\mu_j=d\,\nu_j$ with
+$\nu_j=\Omega_{\mathrm{per}}\cdot u_j^\dagger$, whose coefficients $\Omega_{\mathrm{per}}\cdot\overline{\tau(u_j)}$ are $\iota_p$-integral since $u_j\in\mathfrak a_0$ up to $p$-units
+(from $\|\iota_p\,\Omega_{\mathrm{per}}\|=\|\iota_p\alpha_\tau\|^{-1}$). The products and the series in $y$ are carried along.
+\end{proof}
+
+\begin{theorem}[Integrality at all primes]\label{thm:std-int}
+Let $f$ be standard data of level $\delta\ne0$ at $p$ and $Q$ homogeneous of degree $l$ with $p$-integral coefficients.
+Then $v\bigl(\mathrm{jet}(Q,\text{jet series of $f$ at scale }c)\bigr)\ge l\cdot v\bigl(c/(\bar\delta d)\bigr)$.
+\end{theorem}
+\begin{proof}
+At scale $\bar\delta d$ the jets along $p$-integral $Q$ are integral by Proposition~\ref{prop:vacuum-product}(b),(d). Rescaling $z$ by $c/(\bar\delta d)$ multiplies a jet of degree $l$ by $(c/(\bar\delta d))^l$.
+\end{proof}
+
+\begin{theorem}[Normal form of standard data]\label{thm:std-nf}
+Let $p$ be non-split, $f$ standard data of level one and $c$ $p$-integral. Then the jet series $F$ of $f$ at scale $c$ has
+the normal form of Definition~\ref{def:normalform}.
+\end{theorem}
+\begin{proof}
+By Proposition~\ref{prop:vacuum-product}(b) with $\delta=1$, the Taylor series at scale $\sqrt{2\pi/\sqrt d}/\Omega_0$ is a product of $\theta$ along a resolution of the identity by vectors integral above $p$ (as $p\nmid q_1$), times an integral series in the $y(\mu_jz)$, which has the normal form by Theorem~\ref{thm:nf-products}. Since $|\Omega_{\mathrm{per}}|_p=1$ for $p\nmid q_1$, rescaling by the $p$-integral factor $c\,\Omega_{\mathrm{per}}$ preserves the normal form and yields $F$.
+\end{proof}
+
+\begin{theorem}[Divisibility at non-split primes]\label{thm:std-div}
+Let $f$ be standard data of level one on $\mathrm{Hom}(V_n,V_{n'})$ (the space of $n'\times n$ matrices), $c$ $p$-integral, $p$ non-split,
+and $F$ the jet series of $f$ at scale $c$, with variable $(\tau,b,a)$ the entry $(b,a)$ of $z_\tau$. For every diagram $\kappa$,
+filling $i'$ and integral $y$,
+\[
+v\bigl(\mathrm{jet}(P_y,F)\bigr)\ \ge\ \mathrm{pd}(\kappa)-f_0N^3\bigl(1+\log_p\max(B,1)\bigr),
+\]
+with $f_0=\#\Phi$, $N=\#n'$, $B$ the number of boxes in columns of height $<N$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:std-nf} and Theorem~\ref{thm:count}.
+\end{proof}
+
+\begin{corollary}[Schur entries]\label{cor:schur}
+The same bound (with marked places and charges as in Theorem~\ref{thm:count}) holds for the jets of $F$ along the entries of
+the Schur matrix of shape $\kappa$ (the matrix of the map of Weyl modules induced by $z$, in bases of standard fillings),
+provided $\#n<\#n'$ and $\kappa$ has no column of height strictly between $\#n$ and $\#n'$.
+\end{corollary}
+\begin{proof}
+Fix a semistandard filling $i'$ of $\kappa$ with entries in $n'$; since every column of height $h<N$ satisfies $h\le\#n$, the Weyl module $W_\kappa(\mathcal O^n)$ has an explicit $\mathcal O$-basis indexed by the semistandard fillings $i\in\mathrm{SSYT}(\kappa,n)$. For any integral $y=(y_\tau)_{\tau\in\Phi}$, let $i_0$ be the canonical semistandard filling assigning $\{0,1,\dots,h-1\}$ to each column of height $h$. By Cauchy--Binet and the straightening law over $\Z$ (standard monomial theory for bitableaux),
+\[
+P_y(z)=\sum_{i\in\mathrm{SSYT}(\kappa,n)} c_i(y)\,P_{i',i}(z),
+\]
+where $P_{i',i}(z)$ is the $(i',i)$-entry of the Schur matrix in the semistandard basis and $c_i(y)=\Pi_{\mathrm{min}}(i,y)$ is the standard bitableau $(i\mid i_0)(y)$. By the Standard Basis Theorem, the polynomials $\{c_i(y)\}_{i\in\mathrm{SSYT}(\kappa,n)}$ remain linearly independent over the residue field $\overline{\mathbb{F}_p}$ of $\mathcal O$. Let $i^*\in\mathrm{SSYT}(\kappa,n)$ maximize $\|\mathrm{jet}(P_{i',i},F)\|$ (if all vanish there is nothing to prove). Dividing $\mathrm{jet}(P_y,F)=\sum_i c_i(y)\,\mathrm{jet}(P_{i',i},F)$ by $\mathrm{jet}(P_{i',i^*},F)$ gives $\sum_i c_i(y)\alpha_i$ with $\alpha_i\in\mathcal O$ and $\overline{\alpha_{i^*}}\ne 0$. Since $\overline{\mathbb{F}_p}$ is infinite and the $\overline{c_i(y)}$ are linearly independent over $\overline{\mathbb{F}_p}$, there exists an integral $y$ for which $\sum_i\overline{c_i(y)}\,\overline{\alpha_i}\ne 0$, whence $\|\mathrm{jet}(P_{i',i},F)\|\le\|\mathrm{jet}(P_{i',i^*},F)\|=\|\mathrm{jet}(P_y,F)\|$ for every $i$. Applying Theorem~\ref{thm:std-div} (or its charged version) completes the proof.
+\end{proof}

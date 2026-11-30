@@ -1,0 +1,130 @@
+\section{Exceptional primes: Hecke operators through the chain}\label{sec:exceptional}
+
+Let $p<x_1$ be exceptional (Definition~\ref{def:loss}) and $\mathfrak r=\lceil\log_pm\rceil$. Fix $\iota_p$; every infinite place $\tau$ of $E$ then induces a prime
+$\mathfrak l(\tau)$ of $E$ above $p$. Since $p$ is inert in $K$, $E/K$ is unramified at $p$, and $p\not\equiv\pm1\pmod m$ forces the order of $-p$ in $\mathrm{Gal}(E/K)\cong(\Z/q_1)^\times$ to be divisible by the even integer $m$, no prime above $p$ is self-conjugate; thus the primes above $p$ come in distinct conjugate pairs.
+
+\begin{definition}
+A set $\Lambda$ of primes above $p$ is \emph{marked} if $\Lambda\cap\bar\Lambda=\emptyset$ and each $\mathfrak l\in\Lambda$ is induced by an $a$-place; it is a \emph{full mark} if it
+meets $\{\mathfrak l(\tau),\overline{\mathfrak l(\tau)}\}$ for every $a$-place $\tau$. For $\mathfrak l\in\Lambda$ (split over the maximal totally real subfield, of norm $q=z^2$) let $T_{\mathfrak l,i}$ be
+the Hecke operator of $\mathrm{diag}(\varpi1_i,1)$ on forms spherical at $\mathfrak l$, and $Y_{\mathfrak l}=p^{A_{\mathfrak l}}T_{\mathfrak l,\mathfrak r}$ with $A_{\mathfrak l}=a\cdot\#\{\tau\in\Phi_a:\mathfrak l(\tau)=\mathfrak l\}$.
+\end{definition}
+
+\begin{lemma}
+A full mark exists.
+\end{lemma}
+\begin{proof}
+For each conjugate pair $\{\mathfrak l,\bar{\mathfrak l}\}$ of primes above $p$ of which at least one member is induced by an $a$-place, put one such member into $\Lambda$.
+Then $\Lambda$ contains one member of each such pair, so it is disjoint from $\bar\Lambda$, each member is induced by an $a$-place, and $\Lambda$ meets the pair of every
+$a$-place.
+\end{proof}
+
+\subsection{Hecke transfer}
+Let $\Lambda$ be marked, $\mathfrak l\in\Lambda$ and $\mathfrak r=\lceil\log_pm\rceil$. Since $p$ is unramified in $E$, $p$ is a uniformiser at $\mathfrak l$; and $\mathfrak l\ne\bar{\mathfrak l}$, so the unitary
+groups are $GL$ at $\mathfrak l$. Let $T_i$ be the Hecke operator of $K\,\mathrm{diag}(p1_i,1)K$ at $\mathfrak l$ on forms spherical at $\mathfrak l$, $q=\mathrm{Nm}\,\mathfrak l$, and
+$T(U)=\sum_i(-U)^iq^{\binom i2}T_i$ the Hecke polynomial.
+
+\begin{lemma}\label{lem:marked-basic}
+(i) $q=z^2$ with $z=p^h$, $2h\le f$. (ii) If $p$ is prime to the level of $\vartheta$, then $\mathfrak l$ contains none of $\mathrm{Nm}\,Q(\vartheta)$, $\pi_M$, $\bar\pi_M$, $N$; the translated data
+of a weak chain datum are the vacuum at $\mathfrak l$ and $\bar{\mathfrak l}$, the lift characters are unramified there, and the data are fixed by the maximal compact subgroup at $\mathfrak l$.
+\end{lemma}
+\begin{proof}
+(i) The residue degree of $\mathfrak l$ over $p$ is the order of the class of $-p$ (as $p$ is inert in $K$), which is even because $m$, a power of $2$, divides it, and at most $f$. (ii) $\mathfrak l\mid p$ and $p$ is prime to $\mathrm{Nm}\,Q(\vartheta)\cdot MN$. Admissible translations for a weak chain datum are integral at places prime to
+$M\,\mathrm{Nm}\,Q(\vartheta)\,N$. At $\mathfrak l$ the datum is the vacuum, on which the maximal compact group acts by a character of the determinant, unramified, hence trivial.
+\end{proof}
+
+\begin{itemize}
+\item[(H1)] (Unramified theta--Hecke relation; \cite[\S I]{Rallis}, \cite[\S3]{HKS1996}, verified for our unitary normalisation in Theorem~\ref{thm:pI-nonsplit-full}(b)): Let $\Theta$ be the $e$-th theta lift
+with datum $\Phi_{\mathrm{tr}}(x,e)$, $x$ in the support of a weak chain datum. There is a polynomial $R$ with $R(0)=1$ and $\iota_p$-integral coefficients, independent of $x$,
+such that $\Theta$ maps forms spherical at $\mathfrak l$ to such forms and $T(U)\,\Theta\varphi=R(U)\,\Theta\bigl(T(z^{t+1}U)\varphi\bigr)$. (Integrality uses that the base change of the lift
+character takes a unit value at a uniformiser of $\mathfrak l$, because the lift weights have the same sum over the places inducing $\mathfrak l$ and over those inducing $\bar{\mathfrak l}$.)
+\item[(H2)] (Local Hecke invariance on spherical data; \cite[\S I]{Rallis}, \cite[\S3]{HKS1996}, verified in Theorem~\ref{thm:pI-nonsplit-full}(b)): For a datum $\psi$ fixed by the maximal compact group at $\mathfrak l$ of the target,
+$T_i\circ\Theta_\psi=\Theta_{T_i\psi}$, where $T_i\psi=\sum_u\omega(1,u)\psi$ over the cosets $u$ of the double coset of index $i$; and $T_i$ on data commutes with $\omega(a,b)$ for
+$b$ in the standard level.
+\end{itemize}
+
+\begin{proposition}[Hecke operators pass through one lift]\label{prop:hecke-transfer}
+In the situation of (H1), for $i\le n_e$, $z^{(t+1)i}q^{\binom i2}\,\Theta\circ T_i=\sum_{i'\le i}c_{ii'}\,T_{i'}\circ\Theta$ with $\iota_p$-integral $c_{ii'}$ independent of $x$. For $i\le\mathfrak r$ the
+same holds for $p^{f\mathfrak rt}\,\Theta\circ T_i$.
+\end{proposition}
+\begin{proof}
+Expand (H1) in powers of $U$ and multiply by the power series $R(U)^{-1}$, which is integral since $R(0)=1$:
+$\sum_iU^i(-z^{t+1})^iq^{\binom i2}\Theta T_i\varphi=R(U)^{-1}\sum_{i'}U^{i'}(-1)^{i'}q^{\binom{i'}2}T_{i'}\Theta\varphi$. The coefficient of $U^i$ gives the first claim with
+$c_{ii'}=(-1)^{i+i'}q^{\binom{i'}2}b_{i-i'}$, $b_k$ the coefficients of $R^{-1}$. For the second, $z^{(t+1)i}q^{\binom i2}=p^{hi(t+i)}$, and $hi(t+i)\le\frac f2\mathfrak r(t+\mathfrak r)\le f\mathfrak rt$ for
+$i\le\mathfrak r\le t$; multiply by the missing integral power of $p$.
+\end{proof}
+
+\begin{corollary}\label{cor:hecke-chain}
+Let $C_e$ be the chain of the first $e$ lifts with data $\Phi_{\mathrm{tr}}(x,\cdot)$ and $\nu_p=\mathfrak rf(n_m+\mathfrak r)$. For $j<m$ there are $\iota_p$-integral
+$c_i$, independent of $x$, with $\sum_{i\le\mathfrak r}c_i\,T_i\circ C_{j+1}=p^{\nu_p}\,C_{j+1}\circ T_{\mathfrak r}$ on forms spherical at $\mathfrak l$.
+\end{corollary}
+\begin{proof}
+By induction on $e$, $p^{ef\mathfrak rt}C_eT_{\mathfrak r}=\sum_{i\le\mathfrak r}c^{(e)}_iT_iC_e$: apply the next lift $\Theta$, multiply by $p^{f\mathfrak rt}$ and move each $T_i$ ($i\le\mathfrak r$) through $\Theta$ by
+Proposition~\ref{prop:hecke-transfer}. Since $mt\le n_m$, $(j+1)f\mathfrak rt\le\nu_p$; multiply by $p^{\nu_p-(j+1)f\mathfrak rt}$.
+\end{proof}
+
+\subsection{One lift at a neighbour}
+For sets $J_{\mathfrak l}$ of indices of $X_{j+1}$ ($\mathfrak l\in\Lambda$) let $d_J$ be the element of $U(X_{j+1})(\mathbb A_f)$ that is $\mathrm{diag}(p\text{ on }J_{\mathfrak l},1)$ at $\mathfrak l$, its inverse conjugate at
+$\bar{\mathfrak l}$, and $1$ elsewhere. Let $S$ be the set of places inducing a prime of $\Lambda$ and $\bar S$ those inducing the conjugate of one. For a box with index $b$ in a
+column of height $h$ at $\tau$, let $\mathrm{ne}(\tau,b)=1$ if $\tau\in S$ and $b\in J_{\mathfrak l(\tau)}$, $-1$ if $\tau\in\bar S$ and $b\in J_{\overline{\mathfrak l(\tau)}}$, and $0$ otherwise; and
+the charge $\mathrm{ch}(\tau,h,b)=1$ if $\tau\in S$, $h=1$, $b$ unmarked, or $\tau\in\bar S$ and $b$ marked; else $0$.
+
+\begin{lemma}\label{lem:neighbor-count}
+(i) Every exempt pair of Theorem~\ref{thm:count} (with marked places $S$) carries a positive charge. (ii) If $\#J_{\mathfrak l}\le r$, then for every filling $T$,
+$\sum_{\text{boxes}}(\mathrm{ne}+\mathrm{ch})\le\sum_{\mathfrak l\in\Lambda}A_{\mathfrak l}+r\sum_{\tau\in S}{c_{\mathrm{low}}}_j(\tau)$. (iii) $\sum_\tau\bigl(\sum_b\mathrm{ne}(\tau,b)\bigr)\,\mathrm{last}_{j+1}(\tau)=0$.
+\end{lemma}
+\begin{proof}
+(i) For a partner $\tau'=-p^e\tau$, $\tau'$ induces the conjugate of the prime induced by $\tau$ (complex conjugation exchanges them and the Frobenius power fixes them), with the same marked
+indices. An unmarked index is charged in a height-one column at the place inducing a prime of $\Lambda$; a marked one is charged at the place inducing its conjugate.
+(ii) At $\tau\in\bar S$ the exponent $-1$ and the charge $1$ cancel on marked indices. At $\tau\in S$ a box costs $1$ if its index is marked, or if it lies in a height-one column; a column
+contains at most $r$ marked indices (its entries are distinct), each height-one column costs exactly $1$, and columns of height $<n_{j+1}$ other than one cost $\le r$. The height-one columns at $\tau\in S$ number $a$ if $\tau\in\Phi_a$, and $\sum_{\tau\in S\cap\Phi_a}a=\sum_{\mathfrak l\in\Lambda}A_{\mathfrak l}$.
+(iii) The last entry is $\lfloor n_j/2\rfloor-\kappa_{j+1}(\tau)$, and the lift weights take the same values, with multiplicity, on the places inducing $\mathfrak l$ and on those inducing $\bar{\mathfrak l}$; the terms of $\mathfrak l$ and $\bar{\mathfrak l}$ cancel.
+\end{proof}
+
+\begin{lemma}[One lift at a neighbour]\label{lem:neighbor-lift}
+Let $\varphi$ be standard data of level one for the $j$-th lift, and let $g\in U(X_{j+1})(\mathbb A_f)$ be trivial outside $\Lambda\cup\bar\Lambda$, with component at each $\mathfrak l\in\Lambda$ in the double coset of $\mathrm{diag}(p1_i,1)$, $i\le\mathfrak r$. Then
+$\omega(1,g)\varphi$ raises gauges by at most $p^{\sum_{\mathfrak l\in\Lambda}A_{\mathfrak l}+{\mathcal{L}_{\mathrm{lift}}}_\Lambda(j)}$, where ${\mathcal{L}_{\mathrm{lift}}}_\Lambda(j)=\mathfrak r\sum_{\tau\in S}{c_{\mathrm{low}}}_j(\tau)-\mathrm{db}(p,j,S)$.
+\end{lemma}
+\begin{proof}
+By the elementary divisor theorem at each $\mathfrak l$, $g=u\,d_J\,v$ with $u,v$ integral above $p$ and $\#J_{\mathfrak l}=i\le\mathfrak r$. Read at $\tau$ through
+$\iota_p\circ\Phi_\tau$ (which sees the component at the conjugate of the prime induced by $\tau$), $d_J$ is diagonal with entries $p^{-\mathrm{ne}(\tau,b)}$.
+Apply Proposition~\ref{prop:raises-entries}. The weight $\mathrm{dw}$ has norm $p^{\sum\mathrm{ne}\cdot\mathrm{last}+\sum_{\text{boxes}}\mathrm{ne}}=p^{\sum_{\text{boxes}}\mathrm{ne}}$ by Lemma~\ref{lem:neighbor-count}(iii).
+By the charged form of Corollary~\ref{cor:schur} with marked places $S$, admissible by Lemma~\ref{lem:neighbor-count}(i), each Schur jet entry has norm
+$\le p^{\sum_{\text{boxes}}\mathrm{ch}-\mathrm{db}(p,j,S)}$. The product is at most $p^{\sum(\mathrm{ne}+\mathrm{ch})-\mathrm{db}(p,j,S)}$, and Lemma~\ref{lem:neighbor-count}(ii) with $r=\mathfrak r$ bounds it.
+\end{proof}
+
+\subsection{Moving the Hecke operators into the data}
+\begin{theorem}\label{thm:hecke-into-data}
+Let $p$ be prime to the level of $\vartheta$, $\Psi$ a weak chain datum for $\vartheta$, and $L\subseteq\Lambda$. For each $j$ there is a linear map $t_L$ on the data of the $j$-th lift such that, for every $x$ in the support of $\Psi$ and $\psi'=t_L(\Phi_{\mathrm{tr}}(x,j))$:
+(a) $t_L$ commutes at the datum with $\omega(a,b)$ for $b$ in the standard level; (b) $\Theta_{\psi'}(C_jy)=C_{j+1}\bigl(\prod_{\mathfrak l\in L}Y_{\mathfrak l}\,y\bigr)$ for source forms $y$; (c) if $j<m$ and $g\in U(X_{j+1})(\mathbb A_f)$ is
+trivial outside $\Lambda\cup\bar\Lambda$, trivial at $L$, and in the double coset of some $\mathrm{diag}(p1_i,1)$, $i\le\mathfrak r$, at the primes of $\Lambda\setminus L$, then $\omega(1,g)\psi'$ raises gauges by at most $p^\beta$,
+$\beta=\sum_{\mathfrak l\in L}(\nu_p-A_{\mathfrak l})+\sum_{\mathfrak l\in\Lambda}A_{\mathfrak l}+{\mathcal{L}_{\mathrm{lift}}}_\Lambda(j)$.
+\end{theorem}
+\begin{proof}
+Induction on $L$. For $L=\emptyset$ take $t=\mathrm{id}$; (c) is Lemma~\ref{lem:neighbor-lift}. For $L\cup\{\mathfrak l\}$ put $t_{L\cup\{\mathfrak l\}}=p^{A_{\mathfrak l}-\nu_p}\sum_{i\le\mathfrak r}c_iT_i\circ t_L$ with the $c_i$ of
+Corollary~\ref{cor:hecke-chain}. (a) holds by (H2). (b): $C_{j+1}(Y_{\mathfrak l}Y_Ly)=p^{A_{\mathfrak l}}C_{j+1}T_{\mathfrak r}(Y_Ly)=p^{A_{\mathfrak l}-\nu_p}\sum c_iT_iC_{j+1}(Y_Ly)$, and by induction and (H2)
+$T_iC_{j+1}(Y_Ly)=T_i\Theta_{t_L\psi}(C_jy)=\Theta_{T_it_L\psi}(C_jy)$. (c): $T_i(t_L\psi)$ is a sum of $\omega(1,u)t_L\psi$ over $u$ in the double coset of index $i$ at $\mathfrak l$; for each, $gu$
+satisfies the hypothesis of (c) for $L$, so $\omega(1,gu)t_L\psi$ raises by $p^{\beta_L}$; a sum of such data raises by the same bound. The scalar
+$p^{A_{\mathfrak l}-\nu_p}c_i$ has norm $\le p^{\nu_p-A_{\mathfrak l}}$.
+\end{proof}
+
+\begin{theorem}[Valuation on the image of the scaled Hecke operators]\label{thm:exc-val}
+Let $p$ be prime to the level of $\vartheta$, $\Psi$ a weak chain datum for $\vartheta$, and $Y=\prod_{\mathfrak l\in\Lambda}Y_{\mathfrak l}$. For an integral source form $v$, the restricted chain of $Y^mv$ has gauge at most $p^{\sum_{j<m}(\#\Lambda\,\nu_p+{\mathcal{L}_{\mathrm{lift}}}_\Lambda(j))}$. If $\Lambda$ is a full mark,
+this is $\le p^{2\,\mathrm{loss}_p-\mathrm{gain}_p}$, i.e.\ $B(Y^mv)$ has valuation $\ge\mathrm{gain}_p-2\,\mathrm{loss}_p$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:hecke-into-data}(b) with $L=\Lambda$ at every $j$, $C_m(Y^mv)=\Theta_{\psi'_{m-1}}\circ\dots\circ\Theta_{\psi'_0}(v)$, and by (a) the new data are again jointly invariant, so the chain bound
+ applies; by (c) with $g=1$ each lift raises by $p^{\#\Lambda\nu_p+{\mathcal{L}_{\mathrm{lift}}}_\Lambda(j)}$. Coefficients of $\Psi$ are integral, and restriction to $Y_m$ does not increase gauges.
+
+For a full mark, fix $j<m$. No collision avoids $S$: if $\tau\in\Phi_a\setminus S$, then $\overline{\mathfrak l(\tau)}\in\Lambda$, and $-p^e\tau$ induces $\overline{\mathfrak l(\tau)}$, so lies in $S$. As $p\ne d$, $v(\pi_p)=1$, and Lemma~\ref{lem:only-collisions} gives
+$\mathrm{db}(p,j,S)\ge\frac{\mathrm{gain}_p}m+\#(\Phi_a\cap S)\frac a{x_1}-\frac{fL^2a}{mp}$. The low columns at places inducing a marked prime satisfy
+\[
+\#\Lambda\,\nu_p+\mathfrak r\sum_{\tau\in S}{c_{\mathrm{low}}}_j(\tau)\le\frac{\mathrm{loss}_p}m+\#(\Phi_a\cap S)\frac a{x_1},
+\]
+because any $\sigma\in S$ is not a $b$-place, so its weight is $a/x_1$ and ${c_{\mathrm{low}}}_j(\sigma)\le a/x_1+x^{60}$ by $(*)$ of Section~\ref{sec:nonexc}. We split by $p$ versus $m$:
+if $p\le m$, then $\mathfrak r=\lceil\log_p m\rceil\le\log_2(2m)$ and $\mathfrak r\,{c_{\mathrm{low}}}_j(\sigma)\le\frac{a}{pm}+[\sigma\in\Phi_a]\frac{a}{x_1}$ since $a/(pm)\ge a/m^2\gg \mathfrak r(a/x_1+x^{60})$ by Definition~\ref{def:data};
+if $p>m$, then $\mathfrak r=1$, so the odd order $o_0(p)\le\mathfrak r$ equals $1$, forcing the $(-p)$-orbit of the $a$-place inducing $\mathfrak l(\sigma)$ to consist entirely of $a$-places, hence $\sigma\in\Phi_a$ and $\mathfrak r\,{c_{\mathrm{low}}}_j(\sigma)\le \frac{a}{x_1}+x^{60}\le \frac{a}{pm}+\frac{a}{x_1}$ since $p<x_1$ makes $a/(pm)>x^{60}$.
+Summing over $\sigma\in S$ and using $\#\Lambda\le f$ and $\nu_p=f\mathfrak r(n_m+\mathfrak r)$, the excess beyond $\#(\Phi_a\cap S)\frac{a}{x_1}$ is at most
+$f^2\mathfrak r(n_m+\mathfrak r)+\#S\cdot\frac{a}{pm}\le\frac{faL^2}{pm}\le\frac{\mathrm{loss}_p}{m}$
+(since $\#S\le 2f$ and $p<x_1$ makes $f^2\mathfrak r(n_m+\mathfrak r)pm\ll faL^2$ by Definition~\ref{def:data}). Since $fL^2a/(mp)\le\mathrm{loss}_p/m$,
+$\#\Lambda\nu_p+{\mathcal{L}_{\mathrm{lift}}}_\Lambda(j)\le(2\,\mathrm{loss}_p-\mathrm{gain}_p)/m$; sum over $j<m$.
+\end{proof}

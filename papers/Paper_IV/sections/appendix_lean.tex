@@ -1,0 +1,65 @@
+\section{Correspondence with the Lean~4 Formalization and License Notice}\label{app:lean-correspondence}
+
+\noindent\textbf{Provenance, toolchain, and Apache License~2.0 notice.}
+This paper is a human-readable mathematical exposition of the arithmetic-congruences component of the Alp\"oge--Claude proof of the Generalized Riemann Hypothesis and the Riemann Hypothesis~\cite{Alpoge}, corresponding to the Lean~4 formalization \texttt{grh-lean} by L.~Sernau et al.\ (Anthropic) and Claude~\cite{GRHLean}. The formalization snapshot referenced across this five-paper monograph series is pinned to:
+\begin{itemize}
+\item \emph{Repository \& commit:} \url{https://github.com/lsernau/grh-lean}, commit \texttt{72fead10};
+\item \emph{Toolchain:} Lean~\texttt{v4.35.0}, Mathlib commit \texttt{56a00585};
+\item \emph{License \& copyright:} Apache License, Version~2.0 (Copyright~2026 Anthropic, PBC). The full text of the Apache License~2.0 is distributed with the \texttt{grh-lean} repository and is available at \url{https://www.apache.org/licenses/LICENSE-2.0}.
+\end{itemize}
+
+\medskip
+\noindent The table below maps Sections~\ref{sec:intro}--\ref{sec:regular} of Paper~IV to the corresponding module directories and key verified declarations under \lean{New/Congruences/} and \lean{New/Determinant/Twist/} in \texttt{grh-lean}~\cite{GRHLean}.
+
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.46\textwidth}@{}}
+\toprule
+\textbf{Paper~IV Section} & \textbf{Main Results} & \textbf{Lean~4 Modules ({\footnotesize\lean{New/...}}) \& Key Declarations} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Paper~IV Section} & \textbf{Main Results} & \textbf{Lean~4 Modules ({\footnotesize\lean{New/...}}) \& Key Declarations} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{\small\emph{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+
+\textbf{\S\ref{sec:intro}.\ Introduction \& Main Theorem} \newline ({\footnotesize\lean{sec1\_intro.tex}}) &
+Def.~\ref{intro:def-regular}, Thm.~\ref{thm:main-regular} &
+{\footnotesize\lean{New/\allowbreak{}Determinant/\allowbreak{}Twist/\allowbreak{}FitTwists.\allowbreak{}lean}}: {\footnotesize\lean{CriticalPair.\allowbreak{}IsRamified}}, {\footnotesize\lean{CriticalPair.\allowbreak{}IsMainPair}}, {\footnotesize\lean{ClearsProjection}}, {\footnotesize\lean{HasDenominatorsLe}}, {\footnotesize\lean{IsDenominatorBound}}, {\footnotesize\lean{IsNegligible}}, {\footnotesize\lean{HasSmallRatios}}, {\footnotesize\lean{IsRegularFamily}}; \newline
+{\footnotesize\lean{New/\allowbreak{}Congruences/\allowbreak{}FitTwistsExist.\allowbreak{}lean}}: {\footnotesize\lean{exists\_isRegularFamily}}. \\
+\midrule
+
+\textbf{\S\ref{sec:galois}.\ Attached Galois Representations \& Main Summands} \newline ({\footnotesize\lean{sec2\_galois.tex}}) &
+Props.~\ref{gal:prop-lattice-selmer-proj}, \ref{gal:prop-lift-settings}; Thms.~\ref{gal:thm-csd-attached}, \ref{gal:thm-rep-of-type}, \ref{gal:thm-main-summand-like}, \ref{gal:thm-exists-baselevel}; Prop.~\ref{gal:prop-weights-verify}; Thms.~\ref{gal:thm-mainsummand-from-type}, \ref{gal:thm-mainsummand-descent} &
+{\footnotesize\lean{New/\allowbreak{}Congruences/\allowbreak{}GaloisRepresentations/}}: bad places and $\ell$-adic avatars, lift settings, conjugate self-dual representations attached to definite unitary eigenforms, inertial spectra, base levels from label idempotents, normalized Hodge--Tate jump verification, and existence of main summands for descent pairs. \\
+\midrule
+
+\textbf{\S\ref{sec:twisting}.\ Tied Selmer Descent, Stickelberger Systems \& Twisting Theorem} \newline ({\footnotesize\lean{sec3a\_selmer\_descent.tex}}, {\footnotesize\lean{sec3b\_selmer\_twisting.tex}}) &
+Prop.~\ref{seld:prop-gw-count}, Thm.~\ref{seld:thm-mirror}, Thm.~\ref{seld:thm-descent}, Thm.~\ref{selt:thm-roots-of-unity}, Prop.~\ref{selt:prop-one-system}, Prop.~\ref{seld:prop-untied}, Thm.~\ref{seld:thm-twist-polys}, Thm.~\ref{seld:thm-general-twisting}; Thm.~\ref{selt:thm-twist-measure}, Thm.~\ref{selt:thm-lval-system}, Prop.~\ref{selt:prop-main-summand}, Thm.~\ref{selt:thm-twisting-main} &
+{\footnotesize\lean{New/\allowbreak{}Congruences/\allowbreak{}Selmer/}} (including {\footnotesize\lean{New/\allowbreak{}Congruences/\allowbreak{}Selmer/\allowbreak{}TwistingTheorem.\allowbreak{}lean}}: {\footnotesize\lean{Selmer.\allowbreak{}exists\_mFoldTwist\_hasDivisibleSelmerLengthLe}}): Greenberg--Wiles descent, mirror reciprocity, universal linear system and sharp maximal minors, degree-free root counting, Stickelberger lines, and integral $L$-value twist measures; background {\footnotesize\lean{Lib/\allowbreak{}GaloisRep/\allowbreak{}Main/\allowbreak{}SelmerModules.\allowbreak{}lean}} ({\footnotesize\lean{New.\allowbreak{}Selmer.\allowbreak{}shaOdd}}). \\
+\midrule
+
+\textbf{\S\ref{sec:lifting}.\ $p$-adic Hodge Lifting, Tame Charts \& Cup Orthogonality} \newline ({\footnotesize\lean{sec5a\_lifting\_charts.tex}}, {\footnotesize\lean{sec5b\_lifting\_cup.tex}}) &
+Thms.~\ref{liftc:thm-depth-lemma}, \ref{liftc:thm-one-step-gain}; Lem.~\ref{liftp:lem-pairing}, Prop.~\ref{liftp:prop-walk}; Thms.~\ref{liftc:thm-long-gap}, \ref{liftc:thm-sparse-and-any-pattern}, \ref{liftc:thm-few-low-jumps}, \ref{liftc:thm-tame-cokernel}, \ref{liftc:thm-exists-tame-chart}, \ref{liftp:thm-cup-bounds} &
+{\footnotesize\lean{New/\allowbreak{}Congruences/\allowbreak{}Lifting/}}: exponent lattices, depth-step operators, Hodge-basis expansions, $E$-adic long-gap Taylor lifts, cut-window schemes, few-low-jumps submodule bounds, tame Kummer charts, pairing sides, Frobenius walk, and cup-product orthogonality bounds. \\
+\midrule
+
+\textbf{\S\ref{sec:localloss}.\ Local Crystalline Losses \& Tate Duality} \newline ({\footnotesize\lean{sec6\_localloss.tex}}) &
+Lem.~\ref{loc:lem-graph}, Prop.~\ref{loc:prop-tate-dual}, Lems.~\ref{loc:lem-bk-rank}, \ref{loc:lem-crys-loss}, Prop.~\ref{loc:prop-uniform-crys}, Thm.~\ref{loc:thm-total-defect} &
+{\footnotesize\lean{New/\allowbreak{}Congruences/\allowbreak{}LocalLoss/}}: Artin--Rees graph subrepresentation, local Tate-duality defect bound, Bloch--Kato cocycle rank, crystalline size conditions, and total local crystalline defect $r\,\mathrm{ldb}_\ell = 4fr\,\delta_\ell$. \\
+\midrule
+
+\textbf{\S\ref{sec:ribet}.\ First-Order Deformations \& Ribet's Method} \newline ({\footnotesize\lean{sec4a\_ribet\_traces.tex}}, {\footnotesize\lean{sec4b\_ribet\_denom.tex}}) &
+Thms.~\ref{ribd:exists-prime-triangle}, \ref{ribd:tate-triangle-cost}, \ref{ribd:ribet-element-tied}, \ref{ribd:fitting-triangle}, \ref{ribt:deformed-norm}, \ref{ribt:top-coeff-clear}, \ref{ribt:ribet-dvr}, \ref{ribt:ribet-columns}; Thms.~\ref{ribd:denom-bound-op}, \ref{ribd:denom-le-clearing} &
+{\footnotesize\lean{New/\allowbreak{}Congruences/\allowbreak{}FirstOrder/}} (including {\footnotesize\lean{TraceRelations.\allowbreak{}lean}}: {\footnotesize\lean{Selmer.\allowbreak{}oddClassBound}}, {\footnotesize\lean{Selmer.\allowbreak{}denominatorError}}; {\footnotesize\lean{DenominatorBound.\allowbreak{}lean}}: {\footnotesize\lean{Selmer.\allowbreak{}denominatorLe\_clearingBound}}): Amitsur's block identity, tied trace relations, Kummer maps, triangle primes, Fitting-ideal bounds, and clearing operators; background {\footnotesize\lean{Lib/\allowbreak{}Cyclotomic/\allowbreak{}OddSha.\allowbreak{}lean}} ({\footnotesize\lean{New.\allowbreak{}exists\_length\_shaOdd\_le}}). \\
+\midrule
+
+\textbf{\S\ref{sec:regular}.\ Prime-Sum Bounds \& Proof of Main Theorem} \newline ({\footnotesize\lean{sec7\_regular.tex}}) &
+Lems.~\ref{reg:lem-elem-sums}, \ref{reg:lem-sum-ldb}; Prop.~\ref{reg:prop-negligible}; Lems.~\ref{reg:lem-budget}, \ref{reg:lem-mainpair-summand}, \ref{reg:lem-span-generators}; Prop.~\ref{reg:prop-one-prime}; Proof of Thm.~\ref{thm:main-regular} &
+{\footnotesize\lean{New/\allowbreak{}Congruences/\allowbreak{}FitTwistsExist.\allowbreak{}lean}}: weighted prime-sum budget verification, twist-independent lift generators, one-prime twist construction, and top-level assembly {\footnotesize\lean{exists\_isRegularFamily}}. \\
+
+\end{longtable}

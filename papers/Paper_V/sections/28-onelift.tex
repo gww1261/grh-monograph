@@ -1,0 +1,104 @@
+\section{The cost of one lift}\label{sec:onelift}
+
+In this section we prove Theorem~\ref{thm:onelift}, bounding the adelic height of the Gram-determinant ratio $Z_j(1)/Z_j(\xi_\iota)$ for a single theta lift along a regular family $(\xi_\iota)$ of $m$-fold twists~\cite{PaperI,PaperIV,Bost,BV}.
+
+Fix $1 \le j \le m$. For each twist $\vartheta$, let $u_\vartheta = \Theta_{j,\vartheta}$ be the $j$-th single theta lift from the space of good forms on $W_j$ (of dimension $d = d_T$) to the space $\mathcal{A}(O_{j,\vartheta})$ of algebraic modular forms on $V_j$, and write $\widetilde{Z}_j(\vartheta) = \det(u_\vartheta^* u_\vartheta)$ (so that for an $m$-fold twist $\xi$, the chain-factorization determinant of Sections~\ref{sec:chaindet} and~\ref{sec:thmC} is $Z_j(\xi) = \widetilde{Z}_j(\xi^j)$). Since $u_\vartheta$ is injective, $\dim(\operatorname{im} u_\vartheta) = d_T$. Let $\mathrm{pr}_\vartheta : \mathcal{A}(O_{j,\vartheta}) \to \operatorname{im} u_\vartheta$ denote the orthogonal projection onto its range. For any linear operator $U \in \operatorname{End}(\mathcal{A}(O_{j,\vartheta}))$, its \emph{compression} to the space of lifts is the endomorphism
+\[
+\mathrm{pr}\,U = \mathrm{pr}_\vartheta \circ (U|_{\operatorname{im} u_\vartheta}) \in \operatorname{End}(\operatorname{im} u_\vartheta).
+\]
+Recall that $\rho_\vartheta = \Gamma_j(\vartheta)/\Gamma_j(1)$, $\mathrm{budget} = f a L^3 / (m k)$ with $L = \log b$, and $U_\vartheta = n_{\mathrm{Aut}} h_k^2\,\operatorname{glue}_\vartheta \operatorname{glue}_\vartheta^*$ is the comparison operator of Theorem~\ref{thm:O1}.
+
+We first record three elementary auxiliary facts used in the eigenvalue bounds below.
+
+\begin{lemma}[Determinant eigenvalue bound and maximal $\ell$-adic scaling]\label{lem:eigen-and-scaling}\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Let $W$ be a finite-dimensional complex vector space, $T \in \operatorname{End}_\C(W)$, $f : \C \to K$ a ring homomorphism into a normed field $K$, and $B \ge 0$. If $|f(\alpha)|_K \le B$ for every eigenvalue $\alpha \in \C$ of $T$, then $|f(\det T)|_K \le B^{\dim_\C W}$.
+\item For any descent pair $O$, any nonzero form $\varphi \in \mathcal{A}(O)$, any $c \in \C$, and any $\sigma \in \operatorname{Aut}(\C)$, one has $\|c\varphi\|_\sigma^2 = |\sigma(c)|^2 \|\varphi\|_\sigma^2$ and $\|\varphi\|_\sigma^2 > 0$.
+\item For any descent pair $O$, any nonzero form $\varphi \in \mathcal{A}(O)$, any prime $\ell$, and any embedding $\iota_\ell : \C \hookrightarrow \C_\ell$, there exists $c \in \C^\times$ such that $c\varphi$ is integral at $\iota_\ell$ and, for every $\alpha \in \C$, $\alpha(c\varphi)$ is integral at $\iota_\ell$ only if $|\iota_\ell(\alpha)| \le 1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since $\C$ is algebraically closed, $\det T = \prod_{i=1}^{\dim W} \alpha_i$ where $\alpha_i$ are the roots of the characteristic polynomial of $T$ counted with multiplicity. Each root is an eigenvalue of $T$, so $|f(\det T)|_K = \prod_{i=1}^{\dim W} |f(\alpha_i)|_K \le B^{\dim W}$.
+
+(b) The scaling identity follows immediately from $\|(\sigma\circ (c\varphi))(g)\|_{\mathrm{Gram}}^2 = |\sigma(c)|^2 \|(\sigma\circ\varphi)(g)\|_{\mathrm{Gram}}^2$. If $\varphi \neq 0$, then $\varphi(c^{\mathrm{out}}) \neq 0$ for some double coset $c$; since the Gram matrix is positive definite, $\|\sigma\circ\varphi(c^{\mathrm{out}})\|_{\mathrm{Gram}}^2 > 0$, whence $\|\varphi\|_\sigma^2 > 0$.
+
+(c) Choose double-coset representatives $\{s_q\}$ of $U(I_n)(E)\backslash G_{f,n}/K_O$ that are integral above $\ell$. Since $\varphi \neq 0$, the finite set of pairs $(q, i)$ (coset and Weyl index) contains one maximizing $|\iota_\ell(\varphi(s_q)_i)| > 0$; let $(q_0, i_0)$ be a maximizer and put $c = \varphi(s_{q_0})_{i_0}^{-1} \neq 0$. For any $g = \gamma s_q k$ ($\gamma \in U(I_n)(E)$, $k \in K_O$), equivariance of $c\varphi$ and invariance of the $\ell$-adic Weyl gauge under $\gamma$ and $k$ show that the gauge of $(c\varphi)(g)$ at $g$ equals the gauge of $(c\varphi)(s_q)$ at $s_q$, which is $\max_i |\iota_\ell((c\varphi)(s_q)_i)| \le 1$ because $s_q$ is integral above $\ell$. Conversely, if $\alpha(c\varphi)$ is integral at $\iota_\ell$, evaluating its gauge at $s_{q_0}$ in coordinate $i_0$ gives $|\iota_\ell(\alpha)| = |\iota_\ell(\alpha\cdot 1)| \le 1$.
+\end{proof}
+
+\begin{lemma}[Compression determinant identity]\label{lem:compression}
+There exists $C \in \C^\times$ (independent of $\vartheta$) such that for every twist $\vartheta$,
+\[
+\widetilde{Z}_j(\vartheta)\,\det(\mathrm{pr}\,U_\vartheta) = C\,\rho_\vartheta^{\,d_T}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $e : \mathcal{G}_j \xrightarrow{\sim} \operatorname{im} u_\vartheta$ be the isomorphism induced by the injective linear map $u_\vartheta$ on the $d_T$-dimensional space $\mathcal{G}_j$ of good forms on $W_j$. Because $u_\vartheta^*$ annihilates $(\operatorname{im} u_\vartheta)^\perp$, for all $y', y \in \mathcal{G}_j$ we have
+\[
+\langle y', u_\vartheta^* u_\vartheta (e^{-1} (\mathrm{pr}\,U_\vartheta) e)\,y \rangle = \langle u_\vartheta y', \mathrm{pr}_\vartheta U_\vartheta u_\vartheta y \rangle = \langle u_\vartheta y', U_\vartheta u_\vartheta y \rangle = \langle y', u_\vartheta^* U_\vartheta u_\vartheta y \rangle,
+\]
+so $u_\vartheta^* U_\vartheta u_\vartheta = (u_\vartheta^* u_\vartheta)\circ (e^{-1}(\mathrm{pr}\,U_\vartheta)e)$. By Theorem~\ref{thm:O1}(b), $u_\vartheta^* U_\vartheta u_\vartheta = \rho_\vartheta U^\circ$, where $U^\circ \in \operatorname{End}(\mathcal{G}_j)$ is positive definite (hence $\det U^\circ > 0$) and independent of $\vartheta$. Taking determinants and noting that $\widetilde{Z}_j(\vartheta) = \det(u_\vartheta^* u_\vartheta)$ and $\det(e^{-1}(\mathrm{pr}\,U_\vartheta)e) = \det(\mathrm{pr}\,U_\vartheta)$ gives
+\[
+\widetilde{Z}_j(\vartheta)\,\det(\mathrm{pr}\,U_\vartheta) = \det(\rho_\vartheta U^\circ) = (\det U^\circ)\,\rho_\vartheta^{\,d_T}.
+\]
+Setting $C = \det U^\circ \neq 0$ completes the proof.
+\end{proof}
+
+\begin{lemma}[Local and archimedean bounds on $\det(\mathrm{pr}\,U_\vartheta)$]\label{lem:compression-bounds}\leavevmode
+\begin{enumerate}[label=(\roman*)]
+\item Let $\ell \nmid \operatorname{Nm}(Q(\vartheta))$ be a prime and $\iota : \C \xrightarrow{\sim} \overline{\Q}_\ell$. Suppose there exists an operator $\Lambda \in \operatorname{End}(\operatorname{im} u_\vartheta)$ with $|\iota(\det\Lambda)| \ge e^{-d_T r \beta}$ such that $\Lambda\,\mathrm{pr}_\vartheta y$ is integral at $\iota$ for every form $y \in \mathcal{A}(O_{j,\vartheta})$ that is integral at $\iota$ and orthogonal to all false lifts. Then
+\[
+\bigl|\iota\bigl(\det(\mathrm{pr}\,U_\vartheta)\bigr)\bigr| \le e^{d_T r \beta}.
+\]
+\item For every $\sigma \in \operatorname{Aut}(\C)$,
+\[
+\bigl|\sigma\bigl(\det(\mathrm{pr}\,U_1)\bigr)\bigr| \le \exp(3 d_T f m b L^2).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Consider the endomorphism $\Lambda \circ (\mathrm{pr}\,U_\vartheta) \in \operatorname{End}(\operatorname{im} u_\vartheta)$, and let $\alpha \in \C$ be any eigenvalue with nonzero eigenvector $z \in \operatorname{im} u_\vartheta$. By Lemma~\ref{lem:eigen-and-scaling}(c) applied to the embedding $\iota_\ell : \C \xrightarrow{\iota} \overline{\Q}_\ell \hookrightarrow \C_\ell$, choose $c \in \C^\times$ so that $cz$ is integral at $\iota_\ell$ and $\mu(cz)$ is integral at $\iota_\ell$ only if $|\iota_\ell(\mu)| \le 1$. By Theorem~\ref{thm:O1}(c)--(d), $U_\vartheta(cz)$ is integral at $\iota_\ell$ and orthogonal to all false lifts. By the hypothesis on $\Lambda$, the form
+\[
+\Lambda\,\mathrm{pr}_\vartheta\bigl(U_\vartheta(cz)\bigr) = c\,\Lambda(\mathrm{pr}\,U_\vartheta)z = \alpha\,(cz)
+\]
+is integral at $\iota_\ell$. By the maximality of $c$, we obtain $|\iota(\alpha)| = |\iota_\ell(\alpha)| \le 1$. Applying Lemma~\ref{lem:eigen-and-scaling}(a) to $\Lambda\circ(\mathrm{pr}\,U_\vartheta)$ on the $d_T$-dimensional space $\operatorname{im} u_\vartheta$ gives $|\iota(\det\Lambda)|\,|\iota(\det(\mathrm{pr}\,U_\vartheta))| = |\iota(\det(\Lambda\circ\mathrm{pr}\,U_\vartheta))| \le 1$. Dividing by $|\iota(\det\Lambda)| \ge e^{-d_T r \beta}$ yields $|\iota(\det(\mathrm{pr}\,U_\vartheta))| \le e^{d_T r \beta}$.
+
+(ii) Let $\alpha \in \C$ be an eigenvalue of $\mathrm{pr}\,U_1$ with nonzero eigenvector $z \in \operatorname{im} u_1$. Choose a split place $w$ off the level of $O_{j,1}$. Since $\operatorname{im} u_1 \subseteq \operatorname{im}(e_0) \cap \ker H_w(X_*)$ and $U_1 z$ is orthogonal to all false lifts by Theorem~\ref{thm:O1}(c), Proposition~\ref{prop:tested-projection}(d) gives
+\[
+|\sigma(\alpha)|^2 \|z\|_\sigma^2 = \|\alpha z\|_\sigma^2 = \|\mathrm{pr}_1(U_1 z)\|_\sigma^2 \le \|U_1 z\|_\sigma^2 \le \exp(3 f m b L^2)^2 \|z\|_\sigma^2,
+\]
+where the last inequality is Theorem~\ref{thm:O1}(e) and the first equality is Lemma~\ref{lem:eigen-and-scaling}(b). Since $\|z\|_\sigma^2 > 0$ by Lemma~\ref{lem:eigen-and-scaling}(b), we get $|\sigma(\alpha)| \le \exp(3 f m b L^2)$. Applying Lemma~\ref{lem:eigen-and-scaling}(a) on $\operatorname{im} u_1$ (of dimension $d_T$) gives $|\sigma(\det(\mathrm{pr}\,U_1))| \le \exp(3 d_T f m b L^2)$.
+\end{proof}
+
+\begin{theorem}[Height of the single-lift determinant ratio]\label{thm:onelift}
+Let $(\xi_\iota)_{\iota \in \mathcal I}$ be a regular family of $m$-fold twists and let $1 \le j \le m$. Then the family $\iota \mapsto Z_j(1)/Z_j(\xi_\iota)$ has height at most
+\[
+d_T \Bigl(\frac{f a L^4}{m} - k h_{\mathrm{dir}}\Bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $(\xi_\iota)$ be a regular family of $m$-fold twists, and for each $\iota = (\ell, \iota_\ell)$ write $\vartheta_\iota = \xi_\iota^j$ and $\Delta(\vartheta) = \det(\mathrm{pr}\,U_\vartheta)$. By Lemma~\ref{lem:compression} applied at $\vartheta_\iota$ and at $\vartheta = 1$ (where $\rho_1 = 1$), we have $\widetilde{Z}_j(\vartheta_\iota)\Delta(\vartheta_\iota) = C\rho_{\vartheta_\iota}^{d_T}$ and $\widetilde{Z}_j(1)\Delta(1) = C$. Since $C \neq 0$ and $\rho_\vartheta \neq 0$ (Theorem~\ref{thm:O1}(a)), we have $\Delta(\vartheta) \neq 0$ for all $\vartheta$, and dividing the two identities yields
+\[
+\frac{Z_j(1)}{Z_j(\xi_\iota)} = \frac{\widetilde{Z}_j(1)}{\widetilde{Z}_j(\vartheta_\iota)} = \frac{\Delta(\vartheta_\iota)}{\Delta(1)}\,\rho_{\vartheta_\iota}^{-d_T}.
+\]
+Because $(\xi_\iota)$ is a regular family~\cite{PaperIV}, there exist real numbers $\beta_\ell \ge 0$ with $\sum_{\ell \in T} \beta_\ell \le \mathrm{budget}$ for every finite set $T$ of primes such that at each $\iota = (\ell, \iota_\ell)$ we have $\ell \nmid \operatorname{Nm}(Q(\vartheta_\iota))$ and the projection-clearing hypothesis of Lemma~\ref{lem:compression-bounds}(i) holds with $\beta = \beta_\ell$. Taking $\Delta(1) \neq 0$ as the height multiplier for the family $\iota \mapsto \Delta(\vartheta_\iota)/\Delta(1)$:
+\begin{itemize}
+\item by Lemma~\ref{lem:compression-bounds}(ii), $|\sigma(\Delta(1))| \le \exp(3 d_T f m b L^2)$ for every $\sigma \in \operatorname{Aut}(\C)$;
+\item by Lemma~\ref{lem:compression-bounds}(i), $|\iota_\ell(\Delta(1)\cdot(\Delta(\vartheta_\iota)/\Delta(1)))| = |\iota_\ell(\Delta(\vartheta_\iota))| \le \exp(d_T r \beta_\ell)$ for every $\iota$; and
+\item $\sum_{\ell \in T} d_T r \beta_\ell \le d_T r\,\mathrm{budget}$ for every finite set $T$ of primes.
+\end{itemize}
+Hence the family $\iota \mapsto \Delta(\vartheta_\iota)/\Delta(1)$ has height at most $d_T(3 f m b L^2 + r\,\mathrm{budget})$.
+
+By Theorem~\ref{thm:O2} and the height calculus of Section~\ref{sec:heights}, the family $\iota \mapsto \rho_{\vartheta_\iota}^{-d_T}$ has height at most $d_T\bigl(10 m x_1 + k(6\,\mathrm{budget} - h_{\mathrm{dir}})\bigr)$. Adding the two height bounds yields a height bound of
+\[
+d_T\Bigl(3 f m b L^2 + r\,\mathrm{budget} + 10 m x_1 + k(6\,\mathrm{budget} - h_{\mathrm{dir}})\Bigr).
+\]
+By the parameter scale inequalities of Paper~I~\cite{PaperI}, $r = k + m - 1 \le 2k$, $k\,\mathrm{budget} = f a L^3 / m$ dominates both $3 f m b L^2$ and $10 m x_1$ (so $3 f m b L^2 + 10 m x_1 \le k\,\mathrm{budget}$), and $L = \log b > 9$. Consequently,
+\[
+3 f m b L^2 + r\,\mathrm{budget} + 10 m x_1 + 6 k\,\mathrm{budget} \le 9 k\,\mathrm{budget} \le k L\,\mathrm{budget} = \frac{f a L^4}{m}.
+\]
+Therefore the family $\iota \mapsto Z_j(1)/Z_j(\xi_\iota) = \widetilde{Z}_j(1)/\widetilde{Z}_j(\xi_\iota^j)$ has height at most $d_T(f a L^4 / m - k h_{\mathrm{dir}})$, completing the proof of Theorem~\ref{thm:onelift}.
+\end{proof}

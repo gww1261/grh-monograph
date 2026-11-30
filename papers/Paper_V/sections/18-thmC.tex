@@ -1,0 +1,131 @@
+\section{Theorem~C: integral forms are long}\label{sec:thmC}
+
+We now assemble the four main pillars of Part~I---the auxiliary forms of Section~\ref{sec:aux}, the regular family of twists established in Paper~IV~\cite{PaperIV}, the chain determinant factorization of Section~\ref{sec:chaindet}, and the single-lift determinant height bound of Section~\ref{sec:onelift}---to establish Theorem~C in full.
+
+Throughout this section, fix admissible data $D$ for parameters $P=(q_0,d)$ as defined in Paper~I~\cite{PaperI}, with target space $\mathcal T$ of complex dimension $d_T = \dim_{\C}\mathcal T$, scale parameters $a,b,f,k,m,r,t,x_1$, $L = \log b$, and main amount $\main = m k h_{\mathrm{dir}}$. For an $m$-fold twist $\vartheta$, let $Q(\vartheta)$ denote its modulus of ramification and $\mathrm{Nm}\,Q(\vartheta) \in \Z_{\ge 1}$ the product of the norms of its ramified finite places, with $\mathrm{Nm}\,Q(1) = 1$. The quantities $\mathrm{turn}_{i,j}(\vartheta)$ ($0 \le i,j < m$) and $\mathrm{quot}_{i,j}(\vartheta)$ ($1 \le i < j \le m$) are the products over $1 \le z \le t$ of ratios of partial Hecke $L$-values at $z$ of fixed unitary characters twisted by powers of $\vartheta$, introduced in Sections~\ref{sec:chaininputs} and~\ref{sec:auxinputs}. For each $1 \le j \le m$, $Z_j(\vartheta)$ denotes the Gram determinant $\det(\Theta_{\vartheta,j}^*\Theta_{\vartheta,j})$ of the $j$-th single theta lift at the twist $\vartheta^j$ restricted to the good forms, and $Z(\vartheta) = \det(\Theta_\vartheta^*\Theta_\vartheta)$ denotes the Gram determinant of the composite lower chain $\Theta_\vartheta$ on $\mathcal T$.
+
+\subsection{Regular families and ramified critical pairs}
+
+We record the precise properties of the critical pairs and twist families used in the assembly.
+
+\begin{definition}[Ramified and main critical pairs]\label{def:ramified-main-pair}
+As in Paper~IV~\cite[Definition~1.2(b)]{PaperIV}, a \emph{critical pair} $p = (\nu, z)$ for the data $D$ consists of an integer $1 \le z \le t$ and an algebraic Hecke character $\nu$ of $U(1)(\mathbb{A}_E)$ of weight $-c$ with $z \le c_\tau \le 4b$ for every $\tau \in \Phi$ and tame part $\tau_p$ supported on the chosen places of $D$.
+\begin{enumerate}[label=(\roman*)]
+\item The pair $p$ is \emph{ramified} if, for every finite place $w$ of $E$, the local tame character $\tau_{p,w}$ is nontrivial if and only if $w$ is a chosen place of $D$.
+\item For $1 \le j \le m$, the pair $p$ is a \emph{main pair for $j$} if its theta-lift rank equals $2z$ (with $z \ge 10$), $m < z \le r$, its tame part agrees with the $j$-th power of the fixed local character $\chi_M$ at the chosen places, and its weight $-c$ satisfies $w_j(\tau) + r - t \le c_\tau \le w_j(\tau)$ for every $\tau \in \Phi$.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[Main pairs are ramified]\label{lem:main-pair-ramified}
+Every main pair $p$ for an index $1 \le j \le m$ is ramified.
+\end{lemma}
+\begin{proof}
+At each chosen place $w$, the local character $\chi_{M,w}$ has exact order $q_2 = (q_0 d)^{s+6}$ (Paper~I~\cite[Section~2]{PaperI}; Paper~IV~\cite[Section~2]{PaperIV}). Since $1 \le j \le m < 2^s = m^{22} < q_2$, we have $\chi_{M,w}^j \neq 1$ at every chosen place $w$, while $\tau_{p,w} = 1$ at all non-chosen places. Hence $\tau_{p,w} \neq 1$ if and only if $w$ is a chosen place.
+\end{proof}
+
+\begin{definition}[Small-ratio and regular families of $m$-fold twists]\label{def:regular-family}
+Let $\mathcal I$ be the set of pairs $\iota = (\ell,\iota)$ consisting of a rational prime $\ell$ and a field isomorphism $\iota : \C \xrightarrow{\sim} \overline{\Q}_\ell$. A family $\xi = (\xi_\iota)_{\iota \in \mathcal I}$ of $m$-fold twists has \emph{small ratios} if:
+\begin{enumerate}[label=(\roman*)]
+\item for every $\iota = (\ell,\iota) \in \mathcal I$, the norm $\mathrm{Nm}\,Q(\xi_\iota)$ is coprime to $\ell$;
+\item for every $1 \le j \le m$, every ramified critical pair $p$, and every sign $s \in \{+1,-1\}$, the family $\iota \mapsto \mathrm{ratio}_p(\xi_\iota^j, s)^{-1}$ has height at most $x_1$ in the sense of Definition~\ref{def:height}.
+\end{enumerate}
+The family $\xi$ is \emph{regular} if it has small ratios and, for every $1 \le j \le m$, there exists a nonnegative function $\gamma_j : \{\text{primes}\} \to \R_{\ge 0}$ with $\sum_{\ell \in T} \gamma_j(\ell) \le B_{\mathrm{den}}$ for every finite set $T$ of primes (where $B_{\mathrm{den}}$ is the denominator budget of Paper~IV~\cite{PaperIV}) such that, for every $\iota = (\ell,\iota) \in \mathcal I$, both projection-clearing and main-pair inner-product denominator bounds (the latter for a first test form integral at all places above $\ell$ and a second $\iota$-integral test form orthogonal to false lifts, as in Paper~IV~\cite[Definition~1.2(d)]{PaperIV}) hold for $\xi_\iota^j$ with parameter $\beta = \gamma_j(\ell)$.
+\end{definition}
+
+\subsection{The four input theorems}
+
+The proof of Theorem~C combines three internal theorems already established above—Theorem~\ref{thm:chaindet} (Factorization of the chain determinant, Section~\ref{sec:chaindet}), Theorem~\ref{thm:aux} (Auxiliary forms, Section~\ref{sec:aux}), and Theorem~\ref{thm:onelift} (Height of the single-lift determinant ratio, Section~\ref{sec:onelift})—with the following external input from Paper~IV~\cite{PaperIV}:
+
+\begin{theorem}[Existence of a regular family of twists]\label{thm:regular}
+For admissible data $D$, there exists a regular family $(\xi_\iota)_{\iota \in \mathcal I}$ of $m$-fold twists in the sense of Definition~\ref{def:regular-family}.
+\end{theorem}
+\noindent Proved in Paper~IV~\cite{PaperIV} via Galois representations, Ribet's method, Taylor--Wiles primes, and crystalline comparison bounds.
+
+\subsection{Height bounds and proof of Theorem~C}
+
+\begin{lemma}[Height of the turn-ratio denominator]\label{lem:turn-denom-height}
+Let $(\xi_\iota)_{\iota \in \mathcal I}$ be a family of $m$-fold twists with small ratios, and let $e \in \Z$. Then the family
+\[
+\iota \longmapsto \Biggl(\mathrm{Nm}\,Q(\xi_\iota)^{e/2} \prod_{0 \le i,j < m} \mathrm{turn}_{i,j}(\xi_\iota)\Biggr)^{-1}
+\]
+has height at most $m^2 t x_1$. In particular, its squared modulus family $\iota \mapsto |\gamma(\xi_\iota)|^{-2}$ (for $\gamma$ as in Theorem~\ref{thm:aux}) has height at most $2 m^2 t x_1 \le b$.
+\end{lemma}
+\begin{proof}
+For each $\iota = (\ell,\iota) \in \mathcal I$, the integer $\mathrm{Nm}\,Q(\xi_\iota)$ is coprime to $\ell$ by Definition~\ref{def:regular-family}(i). Since $\mathrm{Nm}\,Q(\xi_\iota)^{-e/2}$ has square $\mathrm{Nm}\,Q(\xi_\iota)^{-e} \in \Q^\times$ which is an $\ell$-adic unit, we have $\|\iota(\mathrm{Nm}\,Q(\xi_\iota)^{-e/2})\| = 1$. By Lemma~\ref{lem:height-calculus}(b), multiplying a family by a factor of $\ell$-adic norm $1$ at every $\iota$ does not increase its height.
+
+Each factor $\mathrm{turn}_{i,j}(\xi_\iota)$ ($0 \le i,j < m$) is a product of at most $t$ ratios of Hecke $L$-values at ramified critical pairs evaluated at powers $\xi_\iota^{\pm r}$ with $1 \le r \le m$. By Definition~\ref{def:regular-family}(ii), each inverse ratio has height at most $x_1$. Since there are $m^2$ index pairs $(i,j)$, Lemma~\ref{lem:height-calculus}(c) implies that the product of all $\mathrm{turn}_{i,j}(\xi_\iota)^{-1}$ has height at most $m^2 t x_1$. Squaring this family doubles the height bound to $2 m^2 t x_1$ by Lemma~\ref{lem:height-calculus}(c). Finally, for admissible data $D$, the scale hierarchy of Paper~I~\cite{PaperI} ensures $2 m^2 t x_1 \le b$, completing the proof.
+\end{proof}
+
+\begin{lemma}[Completion cost of auxiliary forms]\label{lem:completion-cost}
+Let $n, n' \in \Z_{\ge 0}$ satisfy $d_T = n + n'$ and $n \ge (1 - 4/b^2) d_T$. Then
+\[
+n' \bigl(2 x_1^2 b^2 + b\bigr) \le d_T b.
+\]
+\end{lemma}
+\begin{proof}
+Since $n' = d_T - n \le (4/b^2) d_T$, multiplying by $2 x_1^2 b^2 + b > 0$ yields
+\[
+n' \bigl(2 x_1^2 b^2 + b\bigr)
+\le \frac{4}{b^2} d_T \bigl(2 x_1^2 b^2 + b\bigr)
+= d_T \Bigl(8 x_1^2 + \frac{4}{b}\Bigr).
+\]
+For admissible data $D$ (Paper~I~\cite{PaperI}), the scale parameters satisfy $8 x_1^2 + 4/b \le b$ (indeed $\log\log b \ge 10^{12} C_P$ while $x_1$ is polynomially smaller than $b^{1/4}$). Hence $n'(2 x_1^2 b^2 + b) \le d_T b$.
+\end{proof}
+
+\begin{lemma}[Height of the chain determinant ratio]\label{lem:Zratio}
+Let $(\xi_\iota)_{\iota \in \mathcal I}$ be a regular family of $m$-fold twists. Then the family $\iota \mapsto Z(1)/Z(\xi_\iota)$ has height at most $d_T (b + f a L^4 - \main)$.
+\end{lemma}
+\begin{proof}
+Taking reciprocals in Theorem~\ref{thm:chaindet} (where $Z(\xi_\iota) > 0$ and $Z_j(\xi_\iota) > 0$), we obtain for every $\iota \in \mathcal I$:
+\[
+\frac{Z(1)}{Z(\xi_\iota)}
+= \Biggl(\mathrm{Nm}\,Q(\xi_\iota)^{-e/2} \prod_{1 \le i < j \le m} \mathrm{quot}_{i,j}(\xi_\iota)^{-1}\Biggr)^{d_T}
+\prod_{j=1}^m \frac{Z_j(1)}{Z_j(\xi_\iota)}.
+\]
+By Theorem~\ref{thm:onelift} and Lemma~\ref{lem:height-calculus}(c), the product $\prod_{j=1}^m Z_j(1)/Z_j(\xi_\iota)$ has height at most
+\[
+\sum_{j=1}^m d_T \Bigl(\frac{f a L^4}{m} - k h_{\mathrm{dir}}\Bigr)
+= d_T \bigl(f a L^4 - m k h_{\mathrm{dir}}\bigr)
+= d_T \bigl(f a L^4 - \main\bigr).
+\]
+For the prefactor, $\mathrm{Nm}\,Q(\xi_\iota)$ is coprime to $\ell$ for $\iota \mid \ell$, so $\|\iota(\mathrm{Nm}\,Q(\xi_\iota)^{-e/2})\| = 1$ contributes $0$ to the height. There are $\binom{m}{2} < m^2$ pairs $1 \le i < j \le m$, and each $\mathrm{quot}_{i,j}(\xi_\iota)^{-1}$ is a product of at most $t$ inverse ratios of Hecke $L$-values at ramified critical pairs, each of height at most $x_1$ by Definition~\ref{def:regular-family}(ii). By Lemma~\ref{lem:height-calculus}(c), the inner product has height at most $m^2 t x_1 \le b$, and raising to the $d_T$-th power gives height at most $d_T b$. Multiplying the two factors via Lemma~\ref{lem:height-calculus}(c) yields the total height bound $d_T(b + f a L^4 - \main)$.
+\end{proof}
+
+We now state and prove Theorem~C in full standalone form.
+
+\begin{theorem}[Theorem~C: Integral forms are long]\label{thm:C-standalone}
+Let $D$ be admissible data for parameters $P$, with target space $\mathcal T$ of dimension $d_T = \dim_{\C}\mathcal T$ and target twisted lattice structure (Definition~\ref{def:twisted}). Let $y_1,\dots,y_n \in \mathcal T$ be linearly independent over $\C$ with
+\[
+n \ge \Bigl(1 - \frac{4}{b^2}\Bigr) d_T,
+\]
+and suppose that the family $(y_1,\dots,y_n)$ has index at most $\delta$ and covolume at most $c$ in the target lattice (Definition~\ref{def:index}). Then
+\[
+d_T \bigl(\main - 3 f a L^4\bigr) \le c + 2\delta.
+\]
+\end{theorem}
+\begin{proof}
+Let $y_1,\dots,y_n \in \mathcal T$ satisfy the hypotheses, and set $n' = d_T - n \ge 0$. By Theorem~\ref{thm:aux}, there exist $e \in \Z$ and $\gamma : \{\text{$m$-fold twists}\} \to \C^\times$ with $\gamma(1)=1$ and $|\gamma(\vartheta)| = \mathrm{Nm}\,Q(\vartheta)^{e/2}\prod_{0 \le i,j < m}\mathrm{turn}_{i,j}(\vartheta)$ such that the auxiliary forms span $\mathcal T$. By standard linear algebra (extending a linearly independent subset from a spanning set), we may choose auxiliary forms $z_1,\dots,z_{n'} \in \mathcal T$ such that $(y_1,\dots,y_n,z_1,\dots,z_{n'})$ is a $\C$-basis of $\mathcal T$.
+
+By Theorem~\ref{thm:regular}, choose a regular family $(\xi_\iota)_{\iota \in \mathcal I}$ of $m$-fold twists. For every $\iota \mid \ell$, $\mathrm{Nm}\,Q(\xi_\iota)$ is coprime to $\ell$, so $\xi_\iota$ is allowed at $\ell$ in the target twisted lattice, and by Theorem~\ref{thm:aux}(i) each $\gamma(\xi_\iota)\Theta_{\xi_\iota} z_i$ is integral at $\iota$ and $\bar\iota$. Moreover, every $\Theta_\vartheta$ is injective because $Z(\vartheta) = \det(\Theta_\vartheta^*\Theta_\vartheta) > 0$ by Theorem~\ref{thm:chaindet}.
+
+We verify the four hypotheses of Theorem~\ref{thm:cov-index} (the twisted-lattice comparison theorem of Section~\ref{sec:heights}) with:
+\begin{itemize}
+\item $c$ and $\delta$ as given for $y$;
+\item $b_{\mathrm{short}} = 2 x_1^2 b^2$, since $\|\Theta_1 z_i\|_\sigma^2 \le \exp(2 x_1^2 b^2)$ for all $1 \le i \le n'$ and all $\sigma \in \mathrm{Aut}(\C)$ by Theorem~\ref{thm:aux}(ii);
+\item $b_{\mathrm{denom}} = b$, since $\iota \mapsto |\gamma(\xi_\iota)|^{-2}$ has height at most $2 m^2 t x_1 \le b$ by Lemma~\ref{lem:turn-denom-height};
+\item $b_{\mathrm{vol}} = d_T (b + f a L^4 - \main)$, since $\iota \mapsto Z(1)/Z(\xi_\iota)$ has height at most $b_{\mathrm{vol}}$ by Lemma~\ref{lem:Zratio}.
+\end{itemize}
+Applying Theorem~\ref{thm:cov-index} yields
+\[
+0 \le c + 2\delta + n'\bigl(2 x_1^2 b^2 + b\bigr) + d_T \bigl(b + f a L^4 - \main\bigr).
+\]
+By Lemma~\ref{lem:completion-cost}, $n'(2 x_1^2 b^2 + b) \le d_T b$. Substituting this bound gives
+\[
+0 \le c + 2\delta + 2 d_T b + d_T f a L^4 - d_T \main.
+\]
+Finally, for admissible data $D$, the scale relations of Paper~I~\cite{PaperI} give $b \le f a L^4$, whence $2 d_T b + d_T f a L^4 \le 3 d_T f a L^4$. Rearranging yields
+\[
+d_T \bigl(\main - 3 f a L^4\bigr) \le c + 2\delta,
+\]
+completing the proof of Theorem~C.
+\end{proof}

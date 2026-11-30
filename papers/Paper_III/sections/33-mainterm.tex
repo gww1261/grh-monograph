@@ -1,0 +1,166 @@
+\section{The main term}\label{sec:mainterm}
+
+This section establishes the main-term link bound over open elements of a fixer subgroup (Theorem~\ref{thm:link-bound}), combining the big-cell membership criterion with the analytic inputs~(E2)--(E4) of Section~\ref{sec:mainterm-inputs}. Throughout, we keep the notation and standing admissibility hypotheses of Sections~\ref{sec:unfolding-inputs}--\ref{sec:mainterm-inputs} and Papers~I--II~\cite{PaperI,PaperII}. In particular, $E$ is a CM field of degree $2f$ with $f$ infinite places (each equipped with a chosen complex embedding $\Phi_v \colon E \hookrightarrow \C$) and containing a primitive $5040$-th root of unity; $V$ is the Hermitian space over $E$ of dimension $r = k + 2\varrho + 1$ with ambient Hermitian form $h$ of signature $(k+\varrho, \varrho+1)$ spanned by $\varrho$ hyperbolic planes $(e_a, e_a^*)_{0 \le a < \varrho}$ together with $X_0 \oplus E z$, where $n = \varrho + 1$, $\varrho \ge 10^5$, $k = \dim X_0 \ge 512\,000\,n^9$, $h(z,z) = -N$, and $N \le b^{60n}$; $b \ge 1000$ is the size parameter; and $M = p_0 p_1$ is the product of the two level primes with $b^{10} \le p_i \le b^{11}$ and $M \le b^{23}$. We write $\mathcal{W}_i$ ($i \in \{0,1\}$) for the $f$ chosen finite places of $E$ above $p_i$, $\bar{G} = \prod_{i=0}^{1}\prod_{w \in \mathcal{W}_i} \mathrm{GL}_r(k_w)$ for the finite residue group, $\mathsf{U}$ for the Bessel unipotent subgroup, $H_\varrho$ for the floor group fixing the $\varrho$ hyperbolic pairs $(e_a, e_a^*)_{0 \le a < \varrho}$, $\mathcal{C}$ for the finite set of classes of the definite unitary group $U(X_0)$, $d_{\mathrm{Bes}}$ for the number of Bessel coordinates, $D_X = |\mathcal{C}| \cdot d_{\mathrm{Bes}}$ for the source dimension, $\nu > 0$ for the unipotent covolume, and $\mathcal{D}_{\mathrm{main}} = D_X^2 / (\deg_B \cdot \mathrm{mass})$ for the main second moment, where $\deg_B = \prod_{v \mid \infty} \deg_v$ is the total Bessel degree and $\mathrm{mass}$ is the mass of the genus of the standard Hermitian lattice of rank $r$.
+
+\subsection{Open elements and the big cell}\label{subsec:open-bigcell}
+
+Let $f_0,\dots,f_\varrho$ be the frame of $V$, namely $f_a = e_a$ for $0 \le a < \varrho$ and $f_\varrho = z$. For any rational element $\gamma \in G(E)$ we form the $n \times n$ matrix of frame products
+\[
+  F(\gamma) \;=\; \bigl(h(f_a, \gamma f_b)\bigr)_{0 \le a, b \le \varrho} \in M_{n \times n}(E).
+\]
+For $0 \le l \le n$, denote by $\Delta_l(\gamma) = \det\bigl(F(\gamma)_{a,b}\bigr)_{0 \le a,b < l}$ the $l$-th leading principal minor of $F(\gamma)$, with $\Delta_0(\gamma) = 1$, $\Delta' = \Delta_\varrho(\gamma)$, and $\Delta = \Delta_n(\gamma) = \det F(\gamma)$. The \emph{discriminant} of $\gamma$ is
+\[
+  \mathsf{g}(\gamma) \;=\; \Delta \bar{\Delta} - N^2 \Delta' \bar{\Delta}' \in E,
+\]
+which is totally non-negative at every infinite place of $E$. Similarly, for any commutative ring $R$ with a Hermitian lattice form $h_R$ obtained by base change from the standard integral lattice $L$ and any matrix $X \in M_{r \times r}(R)$, we write $F_R(X) \in M_{n \times n}(R)$ for the corresponding matrix of frame products of $X$, and $\Delta_l(F_R(X))$ for its $l$-th leading principal minor.
+
+Recall that for classes $c, c' \in \mathcal{C}$ with adelic representatives $h_c, h_{c'}$ and for $s \in \bar{G}$, a rational element $\gamma \in G(E)$ lies in the set $\mathcal{S}(c, s, c')$ of terms over $(c, s, c')$ if $h_c^{-1}\gamma h_{c'}$ lies in the integral stabilizer $K \subset G(\mathbb{A}_f)$ of $L$ and has reduction $s$ modulo $M$. An element $s \in \bar{G}$ is \emph{open} if there exists a place $w \in \mathcal{W}_0$ above $p_0$ such that every proper leading principal minor $\Delta_l(F_{k_w}(s_{0,w}))$ ($0 \le l < n$) is non-zero in the residue field $k_w$.
+
+\begin{lemma}[Functoriality of leading minors]\label{lem:minor-map}
+Let $\varphi \colon R \to R'$ be a homomorphism of commutative rings, let $X \in M_{r \times r}(R)$, and let $0 \le l \le n$. Then
+\[
+  \Delta_l\bigl(F_{R'}(\varphi(X))\bigr) \;=\; \varphi\bigl(\Delta_l(F_R(X))\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+By definition, $F_R(X)$ is the $n \times n$ submatrix of $J_R X$ indexed by the frame vectors, where $J_R$ is the Gram matrix of the ambient Hermitian lattice form over $R$. Since base change sends $J_R$ to $J_{R'} = \varphi(J_R)$ and entrywise application of $\varphi$ commutes with matrix multiplication, taking submatrices, and determinants, we obtain
+\[
+  \Delta_l\bigl(F_{R'}(\varphi(X))\bigr)
+  \;=\; \det\bigl(\varphi(J_R X)_{a,b}\bigr)_{0 \le a,b < l}
+  \;=\; \varphi\bigl(\det(J_R X)_{0 \le a,b < l}\bigr)
+  \;=\; \varphi\bigl(\Delta_l(F_R(X))\bigr). \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Integrality of leading minors and big-cell membership]\label{lem:open-bigcell}
+Let $c, c' \in \mathcal{C}$, $s \in \bar{G}$, and $\gamma \in \mathcal{S}(c, s, c')$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item For every $0 \le l \le n$, the leading principal minor $\Delta_l(\gamma)$ is integral: there exists $\tilde{\Delta}_l \in \widehat{\mathcal{O}}_E$ whose image in $\mathbb{A}_f$ equals $\Delta_l(\gamma)$ and whose reduction modulo every chosen place $w \in \mathcal{W}_i$ ($i \in \{0,1\}$) satisfies
+  \[
+    \operatorname{red}_w(\tilde{\Delta}_l) \;=\; \Delta_l\bigl(F_{k_w}(s_{i,w})\bigr).
+  \]
+  \item If $s$ is open, then $\Delta_l(\gamma) \neq 0$ for all $0 \le l < n$; in particular, $\gamma$ lies in the big Bruhat cell of $G(E)$ with respect to the Bessel unipotent subgroup $\mathsf{U}(E)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since $\gamma \in \mathcal{S}(c, s, c')$, there exists $k \in K$ with reduction $s$ such that $k = h_c^{-1}\gamma h_{c'}$ in $G(\mathbb{A}_f)$. Because $k$ stabilizes the integral lattice, its matrix entries lie in $\widehat{\mathcal{O}}_E$; let $X \in M_{r \times r}(\widehat{\mathcal{O}}_E)$ be the underlying integral matrix of $k$, and set $\tilde{\Delta}_l = \Delta_l(F_{\widehat{\mathcal{O}}_E}(X)) \in \widehat{\mathcal{O}}_E$. Under the inclusion $\iota \colon \widehat{\mathcal{O}}_E \hookrightarrow \mathbb{A}_f$, the class representatives $h_c, h_{c'}$ fix the frame vectors pointwise (acting only on $X_0$) and act as isometries of the ambient Hermitian form, so $F_{\mathbb{A}_f}(\iota(X)) = F(\gamma)$ in $M_{n \times n}(\mathbb{A}_f)$. Applying Lemma~\ref{lem:minor-map} to $\iota$ gives $\iota(\tilde{\Delta}_l) = \Delta_l(F(\gamma))$ in $\mathbb{A}_f$. Likewise, by definition of the reduction map, $s_{i,w} = \operatorname{red}_w(X)$ in $\mathrm{GL}_r(k_w)$, so Lemma~\ref{lem:minor-map} applied to $\operatorname{red}_w \colon \widehat{\mathcal{O}}_E \to k_w$ yields $\operatorname{red}_w(\tilde{\Delta}_l) = \Delta_l(F_{k_w}(s_{i,w}))$.
+
+(b) Suppose $s$ is open, and choose $w \in \mathcal{W}_0$ such that $\Delta_l(F_{k_w}(s_{0,w})) \neq 0$ for all $0 \le l < n$. If $\Delta_l(\gamma) = 0$ for some $0 \le l < n$, then $\iota(\tilde{\Delta}_l) = 0$, hence $\tilde{\Delta}_l = 0$ in $\widehat{\mathcal{O}}_E$ by injectivity of $\iota$, and therefore $\Delta_l(F_{k_w}(s_{0,w})) = \operatorname{red}_w(0) = 0$, contradicting openness of $s$. Thus all proper leading minors of $F(\gamma)$ are non-zero, so $\gamma$ admits a big-cell Bruhat factorization.
+\end{proof}
+
+We recall the structure of big-cell elements and their links from Section~\ref{sec:mainterm-inputs} and the unfolding analysis. Let $X = \operatorname{span}_E(e_0,\dots,e_{\varrho-1})$ be the isotropic span of the first $\varrho$ frame vectors. The \emph{link} $\Lambda(\gamma) \subset (X^\perp/X) \oplus (X^\perp/X)$ of $\gamma \in G(E)$ is the $E$-subspace of pairs of classes $([v], [\gamma^{-1}v])$ as $v$ ranges over vectors orthogonal to both $X$ and $\gamma X$. Every element $\gamma$ in the big cell decomposes uniquely as
+\[
+  \gamma \;=\; u\,w_p\,\tau\,u'^{-1},
+\]
+where $u, u' \in \mathsf{U}(E)$ are rational unipotent elements, $\tau \in H_\varrho(E)$ belongs to the floor group fixing the $\varrho$ hyperbolic planes $\operatorname{span}(e_a, e_a^*)$ ($0 \le a < \varrho$), and $w_p$ is the Weyl element associated to a tuple $p = (p_0,\dots,p_{\varrho-1}) \in (E^\times)^\varrho$ acting by $e_a \mapsto p_a e_a^*$ and $e_a^* \mapsto \bar{p}_a^{-1} e_a$. Writing $t = h(z, \tau z)$ for the last diagonal entry of $F(\tau)$ and $d = \prod_{a=0}^{\varrho-1} p_a$, the matrix $F(w_p \tau)$ is diagonal with entries $p_0,\dots,p_{\varrho-1}, t$; since left and right multiplication by $\mathsf{U}(E)$ preserves both $\mathsf{g}$ and $\Lambda$, we have
+\begin{equation}\label{eq:bigcell-disc-link}
+  \mathsf{g}(u\,w_p\,\tau\,u'^{-1}) \;=\; d\bar{d}\,(t\bar{t} - N^2),
+  \qquad
+  \Lambda(u\,w_p\,\tau\,u'^{-1}) \;=\; \Lambda(w_1 \tau).
+\end{equation}
+Moreover, $\Lambda(w_p \tau)$ is the graph of the middle block of $\tau$ on $X^\perp/X$, so $\Lambda(w_p \tau) = \Lambda(w_q \tau')$ if and only if $\tau = \tau'$. In particular, for any block $(c, s, c')$ all of whose terms lie in the big cell and any link $\Lambda$ whose cut amplitude sum $\mathcal{A}^\flat(\Gamma_\Lambda, c, s, c') = \mathcal{S}_{\mathrm{cut}}(\Lambda; c, s, c')$ over $\Gamma_\Lambda = \{\gamma \in G(E) : \mathsf{g}(\gamma) \neq 0,\ \Lambda(\gamma) = \Lambda\}$ is non-zero, Proposition~\ref{prop:class-sum-coset-decomp} yields a unique $\tau \in H_\varrho(E)$ with $\Lambda = \Lambda(w_1 \tau)$, $t = h(z, \tau z) \in \mathcal{T}$ (the finite entry set of Definition~\ref{def:filling-level-objects}(iii)) satisfying $|\Phi_v(t)|^2 > N^2$ at every infinite place $v$, and a lift $k \in K$ of $s$ such that $L_{c,c'}(\tau) = h_c^{-1}\tau h_{c'}$ is integral outside any finite conjugation-stable set $T$ of finite places at which all entries of $\mathcal{T}$ are units, and
+\begin{equation}\label{eq:class-sum-coset}
+  \mathcal{A}^\flat(\Gamma_\Lambda, c, s, c')
+  \;=\; \sum_{p \in \mathcal{T}^\varrho}
+  \mathcal{A}_{\mathrm{cut}}\bigl(c, s, c'; w_{(p;t)}\tau\bigr),
+\end{equation}
+where $\mathcal{A}_{\mathrm{cut}}(c, s, c'; \gamma)$ denotes the double-coset sum of cut amplitudes over all rational $u, u' \in \mathsf{U}(E)$ with $u \gamma u'^{-1} \in \mathcal{S}(c, s, c')$ (Proposition~\ref{prop:class-sum-coset-decomp}).
+
+\subsection{The link bound}\label{subsec:link-bound}
+
+For a subset $\Omega \subset \bar{G}$ and a set $S_0 \subset G(E)$ of terms, the \emph{link second moment} is
+\[
+  \mathcal{L}(S_0, \Omega)
+  \;=\; \sum_{c, c' \in \mathcal{C}}\ \sum_{s \in \Omega}\ \sum_{\Lambda}
+  \bigl\|\mathcal{A}^\flat(S_0 \cap \Gamma_\Lambda, c, s, c')\bigr\|^2,
+\]
+where $\Lambda$ ranges over all $E$-subspaces of $(X^\perp/X) \oplus (X^\perp/X)$ and the norm is the Hilbert--Schmidt norm on $\C^{d_{\mathrm{Bes}} \times d_{\mathrm{Bes}}}$. We now assemble the main-term bound for $\mathcal{L}(\{\gamma : \mathsf{g}(\gamma) \neq 0\}, \Omega)$ when $\Omega$ consists of the open elements in a fixer subgroup $\Gamma_{A,d}$ ($A \subset \mathcal{W}_0$), combining Siegel's step (Proposition~\ref{prop:e2-siegel}(c)), the finite-place sieve system (Proposition~\ref{prop:exists-filling-data} and Theorem~\ref{thm:finite-sieve-system}), and the global sieve and constant comparison (Theorem~\ref{thm:e3-e4}).
+
+\begin{proposition}[Finite-family energy estimate over a fixer]\label{prop:finite-energy}
+Let $A \subset \mathcal{W}_0$ and let $d = (d_w)_{w \in \mathcal{W}_0}$ be a choice of frame vectors (each $d_w$ a non-zero vector in the span of the frame modulo $w$ or $\bar{w}$, as in Theorem~\ref{thm:finite-sieve-system}, with fixer subgroup $\Gamma_{A,d}$). Let $T$ be a conjugation-stable finite set of finite places of $E$ off which $M^{-1}$, $N^{-1}$, and the lattice basis (with its inverse) are integral, and let $T_0 \subset E^\times$ be a finite set of $T$-units ($x, x^{-1} \in \mathcal{O}_{E,T}$ for all $x \in T_0$). Let $\{(c_i, c'_i, \tau_i, n_i, t_i)\}_{i \in \mathcal{I}}$ be a finite family such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item the quadruples $(c_i, c'_i, s_i, \tau_i)$ are pairwise distinct, where $s_i = \operatorname{red}(n_i)$;
+  \item $\tau_i \in H_\varrho(E)$, $t_i = h(z, \tau_i z) \in T_0$, and $|\Phi_v(t_i)|^2 > N^2$ for every infinite place $v$;
+  \item $n_i \in K$ satisfies $s_i \in \Gamma_{A,d}$, and $L_{c_i, c'_i}(\tau_i) = h_{c_i}^{-1}\tau_i h_{c'_i}$ is integral off $T$.
+\end{enumerate}
+Then
+\[
+  \sum_{i \in \mathcal{I}}
+  \biggl\|\sum_{p \in T_0^\varrho}
+    \mathcal{A}_{\mathrm{cut}}\bigl(c_i, s_i, c'_i; w_{(p; t_i)}\tau_i\bigr)
+  \biggr\|^2
+  \;\le\; (1 + b^{-4})\,b^{-6k|A|}\,\mathcal{D}_{\mathrm{main}}\,\nu^2.
+\]
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:exists-filling-data}, there exists a filling datum $(P, F)$ at $T$. Applying Theorem~\ref{thm:finite-sieve-system} to $(P, F)$ and the fixer subgroup $\Gamma_{A,d}$ produces an intermediate subgroup $K_T(M_T) \le Z \le K_T$ such that:
+\begin{enumerate}[label=(\alph*)]
+  \item for every $n \in K$ with $\operatorname{red}(n) \in \Gamma_{A,d}$, one has $\pi_T(n) \in Z$;
+  \item the normalized kernels $J_{T,j}$ given by $\mathcal{F}_j(\cdot,\cdot; W_Z, 1)/\mu_Z$ for $j \le \varrho$ and by $\mathcal{L}_T(Z; \cdot,\cdot)/\mu_Z$ for $j > \varrho$ form a sieve system of length $\varrho$ over $E_T$ with entry map $u_1$, inverse map $w \mapsto \mathrm{rat}_T(M^{-1}) w^{-1}$, character $\psi_T$, mass bound $m_T = (1 + b^{-6})\,b^{-6k|A|}$, head weights $W_{\mathrm{fin}, n^6}$, and decay $\beta_T$.
+\end{enumerate}
+By~(a), every $n_i$ satisfies $\pi_T(n_i) \in Z$. Applying Siegel's step (Proposition~\ref{prop:e2-siegel}(c)) to the family $\{(c_i, c'_i, s_i, \tau_i)\}_{i \in \mathcal{I}}$ therefore yields
+\[
+  r_0^2 \sum_{i \in \mathcal{I}}
+  \biggl\|\sum_{p \in T_0^\varrho}
+    \mathcal{A}_{\mathrm{cut}}\bigl(c_i, s_i, c'_i; w_{(p; t_i)}\tau_i\bigr)
+  \biggr\|^2
+  \;\le\; (1 + b^{-6})\,\widetilde{C}_{\mathrm{Sieg}}\,\Sigma_{\mathrm{top}},
+\]
+where $r_0 > 0$ is the normalizing constant~\eqref{eq:mt-normalizing-const} and
+\[
+  \Sigma_{\mathrm{top}}
+  \;=\; \re \sum_{t' \in \{t_i : i \in \mathcal{I}\}} \sum_{p, q \in T_0^\varrho}
+  \biggl(\prod_{v \mid \infty} B_v\bigl(n; x_v(p; t'), x_v(q; t')\bigr)\biggr)
+  J_{T,n}\bigl(y_T(p; t'), y_T(q; t')\bigr).
+\]
+Since $U = \{t_i : i \in \mathcal{I}\} \subseteq T_0$, applying the global sieve (Theorem~\ref{thm:e3-e4}(a)) to $J_T$ bounds $\Sigma_{\mathrm{top}}$ by
+\[
+  \Sigma_{\mathrm{top}}
+  \;\le\; \biggl(\prod_{i=0}^{\varrho} c_{\mathrm{Pois}, i}\biggr)
+  \Biggl(\biggl(\prod_{v \mid \infty}\frac{1 + b^{-10}}{\deg_v}\biggr)
+         \frac{1 + b^{-6}}{b^{6k|A|}}
+         + b^{2403 n^9 f} C_{\mathrm{dec}}\Biggr).
+\]
+Because $(1 + b^{-6})\,\widetilde{C}_{\mathrm{Sieg}} \ge 0$ and $|A| \le |\mathcal{W}_0| = f$, multiplying this inequality by $(1 + b^{-6})\,\widetilde{C}_{\mathrm{Sieg}}$ and invoking the constant comparison (Theorem~\ref{thm:e3-e4}(b)) with $s = |A|$ gives
+\[
+  r_0^2 \sum_{i \in \mathcal{I}}
+  \biggl\|\sum_{p \in T_0^\varrho}
+    \mathcal{A}_{\mathrm{cut}}\bigl(c_i, s_i, c'_i; w_{(p; t_i)}\tau_i\bigr)
+  \biggr\|^2
+  \;\le\; r_0^2\,(1 + b^{-4})\,b^{-6k|A|}\,\mathcal{D}_{\mathrm{main}}\,\nu^2.
+\]
+Dividing both sides by $r_0^2 > 0$ completes the proof.
+\end{proof}
+
+\begin{theorem}[The link bound over open elements]\label{thm:link-bound}
+For every subset $A \subset \mathcal{W}_0$ and every choice $d = (d_w)_{w \in \mathcal{W}_0}$ of frame vectors (each $d_w$ a non-zero vector in the span of the frame modulo $w$ or $\bar{w}$), the link second moment over the open elements of $\Gamma_{A,d}$ satisfies
+\[
+  \mathcal{L}\bigl(\{\gamma \in G(E) : \mathsf{g}(\gamma) \neq 0\},\,
+    \{s \in \Gamma_{A,d} : s \text{ is open}\}\bigr)
+  \;\le\; (1 + b^{-4})\,b^{-6k|A|}\,\mathcal{D}_{\mathrm{main}}\,\nu^2.
+\]
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:entry-set-places}, choose a finite conjugation-stable set $T$ of finite places of $E$ outside which every element of the finite entry set $\mathcal{T}$ is a unit and $M^{-1}$, $N^{-1}$, and the lattice basis and its inverse are integral. Since the link second moment is a sum of non-negative terms indexed by quadruples $j = (c_j, c'_j, s_j, \Lambda_j)$ with $s_j \in \Gamma_{A,d}$ open, it suffices to prove the stated upper bound for any finite set $\mathcal{J}$ of quadruples $j$ whose class sum $\mathcal{A}^\flat(\Gamma_{\Lambda_j}, c_j, s_j, c'_j)$ is non-zero.
+
+For each $j \in \mathcal{J}$, Lemma~\ref{lem:open-bigcell}(b) ensures that every term $\gamma \in \mathcal{S}(c_j, s_j, c'_j)$ has non-zero proper leading minors $\Delta_l(\gamma)$ ($0 \le l < n$). Since $\mathcal{A}^\flat(\Gamma_{\Lambda_j}, c_j, s_j, c'_j) \neq 0$, the big-cell decomposition~\eqref{eq:class-sum-coset} (Proposition~\ref{prop:class-sum-coset-decomp}) produces $t_j \in \mathcal{T}$, $\tau_j \in H_\varrho(E)$, and $n_j \in K$ such that $\operatorname{red}(n_j) = s_j$, $h(z, \tau_j z) = t_j$, $|\Phi_v(t_j)|^2 > N^2$ for all infinite places $v$, $\Lambda_j = \Lambda(w_1 \tau_j)$, $L_{c_j, c'_j}(\tau_j) = h_{c_j}^{-1}\tau_j h_{c'_j}$ is integral off $T$, and
+\[
+  \mathcal{A}^\flat(\Gamma_{\Lambda_j}, c_j, s_j, c'_j)
+  \;=\; \sum_{p \in \mathcal{T}^\varrho}
+  \mathcal{A}_{\mathrm{cut}}\bigl(c_j, s_j, c'_j; w_{(p; t_j)}\tau_j\bigr).
+\]
+We claim that the map $j \mapsto (c_j, c'_j, \operatorname{red}(n_j), \tau_j)$ is injective on $\mathcal{J}$. Indeed, if two indices $i, j \in \mathcal{J}$ have the same image, then $c_i = c_j$, $c'_i = c'_j$, $s_i = \operatorname{red}(n_i) = \operatorname{red}(n_j) = s_j$, and $\tau_i = \tau_j$, which forces $\Lambda_i = \Lambda(w_1 \tau_i) = \Lambda(w_1 \tau_j) = \Lambda_j$, hence $i = j$. Applying Proposition~\ref{prop:finite-energy} to the finite family $\{(c_j, c'_j, \tau_j, n_j, t_j)\}_{j \in \mathcal{J}}$ with $T_0 = \mathcal{T}$ yields
+\[
+  \sum_{j \in \mathcal{J}} \bigl\|\mathcal{A}^\flat(\Gamma_{\Lambda_j}, c_j, s_j, c'_j)\bigr\|^2
+  \;\le\; (1 + b^{-4})\,b^{-6k|A|}\,\mathcal{D}_{\mathrm{main}}\,\nu^2.
+\]
+Taking the supremum over all finite sets $\mathcal{J}$ of non-zero blocks establishes the theorem.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:link-bound} will be combined with the remaining-term bounds of Section~\ref{sec:remaining-terms} in Section~\ref{sec:secondmoment} to deduce the second-moment estimates~(M1), (M2), and~(M4).
+\end{remark}

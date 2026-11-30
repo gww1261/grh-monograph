@@ -1,0 +1,77 @@
+\section{Master log-scale inequality ledger and supporting lemmas}\label{sec:scale-ledger-I}
+
+\subsection{The explicit log-scale hierarchy}\label{subsec:scale-ledger}
+
+Fix parameters $P=(q_0,d)$ with $18480\mid q_0$, $d>64$ prime, and $C_P\ge\max\bigl(64,q_0,2d+6,|\gamma-\re(L'/L(1,\chi_K))|+6,\sum_{\Phi_{q_0}(w)=0}|\log|\Phi'_{q_0}(w)||\bigr)$. For admissible data $D$ with scales $x,x_1,b$ ($L=\log b$) and $a=xb$, the logarithmic bounds below govern all comparisons in Papers~I--V.
+
+\begin{proposition}[Master scale inequalities]\label{prop:scale-ledger}
+Every admissible datum $D$ satisfies the four base logarithmic inequalities
+\[
+10^{12}C_P\le\log\log b,\qquad 100\log\log b\le\log x,\qquad 10^6\log x\le\log x_1,\qquad 10^6\log x_1\le\log b,
+\]
+together with $\log\log x_1\le\frac16\log\log b$. From these five inequalities follow directly:
+\begin{enumerate}[label=(\alph*)]
+\item (\emph{Scales}) $x^{10^6}\le x_1$, $x_1^{10^6}\le b$, $(\log x_1)^6\le\log b$, and $(\log b)^{100}\le x$.
+\item (\emph{Chain length and ranks}) $m\ge 10\,000$, $m^2\in[x,4x]$, $k\in[e^{-2}x^5,e^3 x^5]$, $100m\le k$, $r+1=k+m\le 2k$, and $t=5r$ is odd with $k+t+1\le\Delta/2=r^8$.
+\item (\emph{Field degree, moduli, and levels}) $f\in[m^{22},q_1]$ with $q_1\le x^{12}$, $q_2\le x^{33q_0 d}$, $x_1^{3l_0(s)^2}\le\sqrt b$, $m^{594}\le 2^{l_0(s)}$, $a/x_1\in[x^{999},b/x^{999}]$, $p_i\in(b^2,N)$, $M=p_0 p_1\in[b^{20},b^{22}]$, $x^{-13}\le\Omega\le 1$, $\log(M/\Omega)\in[20L,23L]$, and $|\log(M\,\mathrm{rd}_E/(2\pi))|\le 23L$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Exponentiating $10^6\log x\le\log x_1$, $10^6\log x_1\le\log b$, $6\log\log x_1\le\log\log b$, and $100\log\log b\le\log x$ gives (a) immediately. For (b), $m\in[\sqrt x,2\sqrt x]$ by Lemma~\ref{lem:ranks}, $k=r+1-m$ satisfies $r=k+m-1\le 2k$ since $100m\le k$, and $t=5r$ is odd because $r$ is a power of $3$. For (c), $f=T(s)\varphi(q_0)$ with $2^s=m^{22}$ gives $f\in[m^{22},q_1]$; $l_0(s)\le 81s$ and $s+6\le 33\log x$ (from $s\le 32\log x$) give $x_1^{3l_0(s)^2}\le\sqrt b$ and $q_2=(q_0 d)^{s+6}\le x^{33q_0 d}$; $a=xb$ with $x^{10^6}\le x_1\le b^{10^{-6}}$ gives $a/x_1\in[x^{999},b/x^{999}]$; $p_0,p_1\in[b^{10},b^{11}]$ (Lemma~\ref{lem:pairnorm}) gives $M\in[b^{20},b^{22}]$.
+
+For the two-sided bound on $\Omega=e^{\gamma-\re(L'/L(1,\chi_K))}\cdot 2\pi/\mathrm{rd}_E$: the root discriminant of the cyclotomic-CM field $E=K(\zeta_{q_1})$ satisfies $x^{10}\le\mathrm{rd}_E\le q_1 d\le x^{12}$ (as $\mathrm{rd}_{\Q(\zeta_{q_1})}\ge q_1/\prod_{p\mid q_1}p^{1/(p-1)}$ and $q_1\ge m^{22}\ge x^{11}$). Since $|\gamma-\re(L'/L(1,\chi_K))|+6\le C_P\le\log x$ and $1\le 2\pi\le e^6$, we obtain both
+\[
+\Omega\;\le\;e^{\log x-6}\cdot e^6\cdot x^{-10}\;=\;x^{-9}\;\le\;1
+\qquad\text{and}\qquad
+\Omega\;\ge\;e^{-(\log x-6)}\cdot 1\cdot x^{-12}\;=\;e^6 x^{-13}\;\ge\;x^{-13}.
+\]
+Combining $x^{-13}\le\Omega\le 1$ with $b^{20}\le M\le b^{22}$ and $x^{13}\le b$ yields $b^{20}\le M/\Omega\le b^{22}x^{13}\le b^{23}$, i.e.\ $20L\le\log(M/\Omega)\le 23L$. Likewise $1\le b^{20}\cdot x^{10}/(2\pi)\le M\,\mathrm{rd}_E/(2\pi)\le b^{22}x^{12}\le b^{23}$, giving $|\log(M\,\mathrm{rd}_E/(2\pi))|\le 23L$. Every scale comparison in this monograph reduces to linear combinations of $\log\log b$, $\log x$, $\log x_1$, and $\log b$ using (a)--(c).
+\end{proof}
+
+\subsection{Short coprime tight frames (Lemma~\ref{lem:frame-coprime}(ii))}\label{subsec:short-frames}
+
+Let $E=K(\zeta)$ ($\zeta$ of order $q_1$), let $\beta=(1+\sqrt{-d})/2\in\mathcal O_K$, and let $P'(\zeta)=\Phi'_{q_1}(\zeta)$ be the relative different generator. Define the finite idele $\alpha\in\hat E^\times$ by $\alpha_w=P'(\zeta)^{-1}$ at every finite place $w$ dividing $\beta$ and $\alpha_w=1$ elsewhere, and let $\Omega_{\mathrm{per}}\in\C^\times$ be a period scaling constant satisfying $|\iota_p(\Omega_{\mathrm{per}})|=|\iota_p(\alpha_\tau)|^{-1}$ for every prime $p$ and every $\iota_p:\C\to\C_p$ (where $\alpha_\tau$ is the local component at the place induced by $\iota_p\circ\overline\tau$, namely $|\iota_p(\Omega_{\mathrm{per}})|=1$ when $\beta$ is a unit at that place and $|\iota_p(\Omega_{\mathrm{per}})|=|\iota_p(\overline{\tau(P'(\zeta))})|$ when $\beta$ lies in the prime ideal).
+
+\begin{proposition}[Short coprime tight frames]\label{prop:short-frames}
+In the lattice $\mathfrak a_0=E\cap\alpha\hat O_E$ ($E=K(\zeta)$, $\zeta$ of order $q_1$), there exists a multiplicity-$1$ tight frame ($\sum_y (y^\dagger z)y=h z$) of length $1\le h\le b$ coprime to $q_1$ such that, for every prime $p$ and $p$-adic place $\iota_p:\C\to\C_p$, either $1=\zeta^0$ or a member of this frame has unit linear form ($|\iota_p(\Omega_{\mathrm{per}}\overline{\tau(y)})|=1$ for all $\tau\in\Phi$). Combining it with the tight frame of powers of $\zeta$ (length $q_1$) yields tight frames of every length $m\ge q_1 h+R(q_1+h)$ with all multiplicities $\ge R$, in particular of length $M=p_0 p_1$ with all multiplicities $\ge 6fb$ and containing a vector with unit linear form at every $\iota_p$.
+\end{proposition}
+\begin{proof}
+Let $\beta=(1+\sqrt{-d})/2\in\mathcal O_K$ (so $\beta\bar\beta=(d+1)/4$, which is divisible by every prime $p\mid q_1$ since $q_0\mid 2(d+1)$, $d\equiv 7\pmod 8$, and every prime factor of $q_1=q_0T(s)$ divides $q_0$), and let $j=\lceil\log_2 q_1\rceil\ge 1$. Write $\Phi_{q_1}(X)/(X-\zeta)=\sum_{i=0}^{\varphi(q_1)-1} b_i X^i\in\mathcal O_E[X]$ for the monic cyclotomic quotient and $P'(\zeta)=\Phi'_{q_1}(\zeta)$ for the relative different generator, and set
+\[
+e_i\;=\;\frac{\bar\beta^j\,b_i}{P'(\zeta)}\;\in\;E \qquad (0\le i<\varphi(q_1)).
+\]
+We verify the four properties explicitly:
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Membership in $\mathfrak a_0$:} At any finite place $w$ of $E$ dividing $\beta$, $\alpha_w=P'(\zeta)^{-1}$ clears the denominator since $P'(\zeta)e_i=\bar\beta^j b_i\in\mathcal O_E$. At any finite place $w\nmid\beta$, $\beta$ is a $w$-unit, and every prime power $p^k\mid q_1$ satisfies $2^k\le p^k\le q_1\le 2^j$ (hence $k\le j$) and $p\mid(d+1)/4$, whence $P'(\zeta)\mid q_1\mid ((d+1)/4)^j=\beta^j\bar\beta^j$ in $\mathcal O_E$; therefore $\beta^j e_i\in\mathcal O_E$, so $e_i$ is $w$-integral. Thus $e_i\in\mathfrak a_0$.
+\item \emph{Cross-term identity:} By Euler's formula, $\{b_i/P'(\zeta)\}$ is the trace-dual basis of $\{\zeta^k\}$ for $E/K$, so the square matrices $A=(\tau(b_i/P'(\zeta)))_{i,\tau}$ and $B=(\tau(\zeta^k))_{\tau,k}$ satisfy $AB=I$, hence $BA=I$. Multiplying by $\bar\beta^j$ and using $\overline{\tau(\zeta^{-i})}=\tau(\zeta^i)$ and $\sigma|_K=\mathrm{id}_K$ gives
+\[
+\sum_{i=0}^{\varphi(q_1)-1}\sigma(e_i)\,\overline{\tau(\zeta^{-i})}\;=\;\bar\beta^j\,\delta_{\sigma\tau},
+\qquad
+\sum_{i=0}^{\varphi(q_1)-1}\sigma(\zeta^{-i})\,\overline{\tau(e_i)}\;=\;\beta^j\,\delta_{\sigma\tau}
+\qquad(\sigma,\tau\in\Phi).
+\]
+\item \emph{Tight frame construction, length, and unit linear form:} For each $i<\varphi(q_1)$, the $\mathrm{Gal}(E/K)\times\langle\zeta\rangle$-orbit $\{\zeta^k\rho(e_i):0\le k<q_1,\ \rho\in\mathrm{Gal}(E/K)\}$ is a tight frame in $\mathfrak a_0$ of length $q_1\nu_i$, where $\nu_i=\sum_{\tau\in\Phi}|\tau(e_i)|^2=\mathrm{Tr}_{E/K}(e_i\bar e_i)\in\N$. Indeed, since $\beta+\bar\beta=1$, no finite place $w$ of $E$ divides both $\beta$ and $\bar\beta$; for any $y\in\mathfrak a_0=E\cap\alpha\hat{\mathcal O}_E$, at every finite place $w$ at most one of $y,\bar y$ has a denominator, and that denominator divides the relative different $\mathfrak D_{E/K}=(P'(\zeta))$ (as $\alpha_w=P'(\zeta)^{-1}$ for $w\mid\beta$ and $\alpha_w=1$ otherwise, while complex conjugation preserves $\mathfrak D_{E/K}$). Hence $e_i\bar e_i\in\mathfrak D_{E/K}^{-1}$, so $\nu_i=\mathrm{Tr}_{E/K}(e_i\bar e_i)\in\mathcal O_K\cap\R_{\ge 0}=\N$. Taking the disjoint union of $\{\zeta^{-k}:0\le k<q_1\}$ (length $q_1$) with all $\varphi(q_1)$ orbits gives a multiplicity-$1$ tight frame of length $q_1(1+\sum_i\nu_i)$. Replacing each of the $\varphi(q_1)$ disjoint pairs $(\zeta^{-i},e_i)$ ($0\le i<\varphi(q_1)$) by the single sum $\zeta^{-i}+e_i$ adds the cross-term operator $u\otimes v^*+v\otimes u^*$ for each pair, which sums to $(\beta^j+\bar\beta^j)\,\mathrm{id}$ by~(2). This yields a multiplicity-$1$ tight frame in $\mathfrak a_0$ of integer length
+\[
+h\;=\;q_1\Bigl(1+\sum_{i=0}^{\varphi(q_1)-1}\nu_i\Bigr)+t,\qquad t\;=\;\beta^j+\bar\beta^j\in\Z,
+\]
+with $h\ge 0$ (as a diagonal entry of a positive-semidefinite Gram operator). Because $q_1>1$, the orbit element $\zeta e_{\varphi(q_1)-1}=\zeta\bar\beta^j/P'(\zeta)$ (using $b_{\varphi(q_1)-1}=1$ by monicity) is unpaired and remains in the frame. For any prime $p$ and $\iota_p:\C\to\C_p$, define the conjugated $p$-adic embedding $\varphi_\tau(y)=\iota_p(\overline{\tau(y)})$ for each $\tau\in\Phi$. Because $\tau|_K=\mathrm{id}_K$, complex conjugation swaps $\beta$ and $\bar\beta$: $\varphi_\tau(\beta)=\iota_p(\overline{\tau(\beta)})=\iota_p(\bar\beta)$ and $\varphi_\tau(\bar\beta)=\iota_p(\overline{\tau(\bar\beta)})=\iota_p(\beta)$. We split into two cases according to $|\varphi_\tau(\beta)|=|\iota_p(\bar\beta)|$ (independent of $\tau$): if $|\iota_p(\bar\beta)|\ge 1$, then $|\varphi_\tau(\beta)|\ge 1$, so $\beta$ does not lie in the prime ideal of $\varphi_\tau$, whence $|\iota_p(\Omega_{\mathrm{per}})|=1$ and $y=1=\zeta^0$ satisfies $|\iota_p(\Omega_{\mathrm{per}}\overline{\tau(y)})|=1$ for all $\tau\in\Phi$; if $|\iota_p(\bar\beta)|<1$, then $|\varphi_\tau(\beta)|<1$, so $\beta$ lies in the prime ideal of $\varphi_\tau$, and since $\beta+\bar\beta=1$ we have $|\varphi_\tau(\bar\beta)|=|\iota_p(\beta)|=1$ (i.e.\ $\bar\beta$ is a unit at the prime ideal of $\varphi_\tau$). In this case $|\iota_p(\Omega_{\mathrm{per}})|=|\varphi_\tau(P'(\zeta))|$, and $y=\zeta e_{\varphi(q_1)-1}=\zeta\bar\beta^j/P'(\zeta)$ satisfies $|\iota_p(\Omega_{\mathrm{per}}\overline{\tau(y)})|=|\varphi_\tau(P'(\zeta))|\cdot|\varphi_\tau(\zeta)|\,|\varphi_\tau(\bar\beta)|^j/|\varphi_\tau(P'(\zeta))|=1$ for all $\tau\in\Phi$.
+\item \emph{Coprimality $\gcd(h,q_1)=1$ and bound $1\le h\le b$:} Since $h\equiv t\pmod{q_1}$, it suffices to show $\gcd(t,q_1)=1$ (which also forces $h\ge 1$ as $q_1>1$). Let $p\mid q_1$ be prime and $\mathfrak p\subset\mathcal O_K$ a maximal ideal above $p$. Because $p\mid(d+1)/4=\beta(1-\beta)\in\mathfrak p$, in $\mathcal O_K/\mathfrak p$ one of $\beta,1-\beta$ is $0$ and the other is $1$; since $j\ge 1$, $t=\beta^j+(1-\beta)^j\equiv 1\pmod{\mathfrak p}$, so $p\nmid t$.
+
+To bound $h$, note that because every prime factor of $T(s)=3^{\lfloor\log_3 s\rfloor+5}2^s$ divides $q_0$, the cyclotomic polynomial satisfies the exact expansion identity $\Phi_{q_1}(X)=\Phi_{q_0}(X^{T(s)})$. Every nonzero coefficient $c_k$ of $\Phi_{q_1}(X)$ is therefore a coefficient of $\Phi_{q_0}(X)$, whose $\varphi(q_0)$ roots all lie on the unit circle, whence $|c_k|\le\binom{\varphi(q_0)}{k'}\le 2^{\varphi(q_0)}\le 2^{q_0}$. Writing $b_i=\sum_{k=i+1}^{\varphi(q_1)}\zeta^{k-(i+1)}c_k$ gives
+\[
+|\tau(b_i)|\;\le\;\varphi(q_1)\,2^{q_0}\;\le\;q_1\,2^{q_0}\qquad(\forall\tau\in\Phi,\ 0\le i<\varphi(q_1)).
+\]
+Differentiating $\Phi_{q_1}(X)=\Phi_{q_0}(X^{T(s)})$ at $\zeta$ also gives $|\tau(P'(\zeta))|=T(s)\,|\Phi'_{q_0}(\tau(\zeta^{T(s)}))|\ge T(s)\,e^{-C_P}\ge x^{11}e^{-C_P}\ge 1$ (since $T(s)\ge 2^s=m^{22}\ge x^{11}$ and $C_P\le 10^{-12}\log\log b\le 10^{-14}\log x$). With $|\beta|=\sqrt{(d+1)/4}\le d$, it follows that $|\tau(e_i)|\le d^j q_1 2^{q_0}$ for all $\tau,i$, and hence $\nu_i\le f(d^j q_1 2^{q_0})^2$, giving
+\[
+h\;\le\;q_1\Bigl(1+q_1 f\bigl(d^j q_1 2^{q_0}\bigr)^2\Bigr)+2d^j\;=\;q_1+q_1^4 f\,4^{q_0}d^{2j}+2d^j.
+\]
+From $q_1=q_0\cdot 3^{\lfloor\log_3 s\rfloor+5}2^s\le 2^{q_0}\cdot 4^{s+5}\cdot 2^s=2^{q_0+3s+10}$ we have $j=\lceil\log_2 q_1\rceil\le q_0+3s+10$. Since $q_0,d\le C_P\le 10^{-14}\log x$, $s\le 32\log x$, $10^6\log x\le\log x_1$, and $(\log x_1)^6\le\log b$ (Proposition~\ref{prop:scale-ledger}(a)), we obtain
+\[
+j d\;\le\;(q_0+3s+10)d\;\le\;97(\log x)\cdot 10^{-14}\log x\;\le\;10^{-24}(\log x_1)^2\;\le\;\frac{\log b}{100},
+\]
+so $d^j\le e^{jd}\le b^{1/100}$. Combining this with $q_1,f\le x^{12}\le b^{12\cdot 10^{-12}}$ and $4^{q_0}\le e^{2C_P}\le b^{10^{-12}}$ yields $h\le b$.
+\end{enumerate}
+By the Frobenius coin theorem for the coprime integers $q_1,h$, every integer $m\ge q_1 h+R(q_1+h)$ is a nonnegative integer combination of $q_1$ and $h$ with both coefficients $\ge R$; taking the corresponding multiplicity union of the two tight frames gives a tight frame of length $m$. For $R=\lceil 6fb\rceil$, we have $q_1 h+R(q_1+h)\le x^{12}b+(6x^{12}b+1)(x^{12}+b)\le b^{20}\le M=p_0 p_1$.
+\end{proof}
+
+\noindent\emph{Remark.} The quantitative Behrend parameter check for sparse places is already proved inline as Lemma~\ref{lem:sparse} (Section~\ref{sec:existence}). The remaining supporting inputs to Part~II---level-$N$ valuation and colength (F4)--(F8), and non-split Hecke transfer (H1)--(H2)---are proved in full detail in Section~\ref{sec:p1-sharpness-objects-div}.

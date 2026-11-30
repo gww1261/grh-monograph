@@ -1,0 +1,46 @@
+\section{The objects: algebraic forms, theta kernels, gauges}\label{sec:objects}
+
+\subsection{Definite spaces and algebraic forms}
+For a finite index set $n$, $I_n$ is the standard definite hermitian space $E^n$; $U(I_n)$ its unitary group, $G_f=U(I_n)(\mathbb A_f)$ the finite adelic points, $\Gamma=U(I_n)(\Q)$ the rational points. For a weight $(\kappa,e)$ (a diagram $\kappa$ and exponents $e$ at the infinite places) let $\rho_{\kappa,e}$ be the
+algebraic representation of $\prod_\tau GL_n$ on the Weyl module with basis indexed by semistandard fillings. An
+\emph{algebraic form} of weight $(\kappa,e)$ and level $K\subset G_f$ is a function $\phi:G_f\to\rho_{\kappa,e}$ with $\phi(\gamma gk)=\rho(\gamma)\phi(g)$ for $\gamma\in\Gamma$,
+$k\in K$ (Gross \cite[\S4]{Gross}). The set $\Gamma\backslash G_f/K$ is finite, so such forms are determined by finitely many values.
+
+The \emph{gauge} of a vector $\xi\in\rho_{\kappa,e}$ at $g\in G_f$ for a prime $p$ is $\mathrm{gauge}_g(\xi)=\max_i\|\iota_p(g^{-1}\cdot\xi)_i\|$, where $g^{-1}$ acts through the $p$-adic components $z\mapsto\iota_p(\Phi_\tau(\bar z))$; a form has gauge $\le c$ at $p$ if $\mathrm{gauge}_g(\phi(g))\le c$ for all $g$. It is \emph{integral} if its gauge is $\le1$, and
+has \emph{valuation $\ge v$} if its gauge is $\le p^{-v}$. Gauges are invariant under $\gamma\in\Gamma$ acting on point and vector, and under right multiplication by
+points integral above $p$.
+
+\subsection{Theta kernels and lifts}
+For $\#n<\#n'$ and a weight $(\kappa,e)$ with no column of height strictly between $\#n$ and $\#n'$, the space $\mathrm{Hom}(I_n,I_{n'})$ of $n'\times n$
+matrices is a hermitian space of signature $(+)$ and carries the Weil representation $\omega$ of $U(I_n)\times U(I_{n'})$ on Schwartz functions of its finite adelic
+points. A finite datum $\Psi$ gives the \emph{jet matrix}
+\[
+J(\Psi)_{i',i}={\mathcal{J}_{\mathrm{Sch}}}_\kappa\bigl(\text{jet series of }\Psi\text{ at scale }c\bigr)_{i',i}\qquad(i'\in\mathrm{SST}(n',\kappa),\ i\in\mathrm{SST}(n,\kappa)),
+\]
+the jets of the theta function of $\Psi$ along the entries of the Schur matrix of $\kappa$ (Section~\ref{sec:standard}). The \emph{algebraic theta lift} with datum $\Psi$ is
+\[
+(\Theta_\Psi\phi)(h)=\sum_{g\in\Gamma\backslash G_f/K}\frac1{\#(\Gamma\cap gKg^{-1})}\,\chi(g,h)\,J\bigl(\omega(g,h)\Psi\bigr)\,\phi(g)
+\]
+with a character $\chi$ of the pair.
+
+\begin{itemize}
+\item[(F1)] (\emph{Analytic--algebraic compatibility}; \cite[\S\S1--2]{Weil}, \cite[Ch.~I]{Kudla1996}, \cite{Rallis}.) The analytic theta lift $\int_{[U(I_n)]}\theta(\omega(g,h)\varphi)y(g)\,dg$ with the joint harmonic at the real places is a constant multiple of $\Theta_\Psi$; so $\Theta_\Psi$ realizes the theta correspondence of algebraic modular forms of weights $(\kappa,e)$ and $(\kappa,e')$.
+\item[(F2)] (\emph{Neatness of principal levels}; \cite{Gross}.) At the levels used (principal congruence subgroups reducing to $1$ modulo the chosen places above $M = p_0 p_1$, in rank $\le 2n_m$, where $p_0, p_1 \gg 2n_m$ by Section~\ref{sec:existence}), the finite stabilisers $\Gamma\cap gKg^{-1}$ are trivial (Minkowski's lemma on torsion matrices $\equiv 1 \pmod{p_0 p_1}$), so the class sum has no denominators.
+\item[(F3)] (\emph{Integrality of the splitting character}; \cite[Ch.~II]{Kudla1996}.) $\|\iota_p\chi(g,h)\|\le 1$ for $g,h$ integral above $p$ and $p$ prime to the level of $\vartheta$, since $\chi$ is unramified above $p$ and takes values in roots of unity / algebraic units on integral matrices.
+\end{itemize}
+
+\subsection{One lift}
+A datum $\Psi$ \emph{raises gauges by $B\ge0$} if $\mathrm{gauge}(\Theta_\Psi\phi)\le B\cdot\mathrm{gauge}(\phi)$ for every form $\phi$.
+
+\begin{proposition}\label{prop:raises-entries}
+Let $\Psi$ be standard data of level $\delta$, $x,y\in G_f(n')$ integral above $p$, and $d$ diagonal at the places above $p$ with entries $u_\tau$ under $z\mapsto\iota_p(\Phi_\tau(\bar z))$.
+If every standard datum $f$ of level $\delta$ has $\mathrm{dw}(u,i')\cdot\|\iota_pJ(f)_{i',i}\|\le B$ for all $i',i$, where $\mathrm{dw}(u,i')=\prod_\tau\bigl(\prod_b\|u_{\tau,b}\|\bigr)^{e'_\tau}\prod_\tau\prod_{\text{boxes of }i'}\|u_{\tau,\text{row}}\|$, then $\omega(1,xdy)\Psi$ raises gauges by $B$.
+\end{proposition}
+\begin{proof}
+Fix $h$ and a class $g$. By weak approximation choose rational $\gamma,\varepsilon$ such that $g_0=\gamma g$, $g_1=\varepsilon h x d$ and $dg_1d^{-1}$ are integral above $p$; gauges do
+not change. Standard data are stable under the Weil operators of points integral above $p$ (Proposition~\ref{prop:vacuum-product}(c)), so $\omega(g_0,g_1y)\Psi$ is again standard of level $\delta$. At $z\mapsto\iota_p(\Phi_\tau(\bar z))$ the point $d$ acts diagonally by $u_\tau$, so the operator from the gauge at $1$ to the gauge at $d^{-1}$ is the jet matrix with
+row $i'$ multiplied by $\mathrm{dw}(u,i')$. The hypothesis bounds its entries by $B$, so each term of the class sum has gauge at most $B$ times the gauge of $\phi(g)$; by
+(F2) and (F3) the coefficients are integral, and gauges are ultrametric.
+\end{proof}
+
+

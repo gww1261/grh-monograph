@@ -1,0 +1,329 @@
+\section{Periods of false lifts vanish}\label{sec:false-lifts}
+
+This section establishes the vanishing of theta periods of false lifts, proved by passing from the block datum to all finite Schwartz--Bruhat data at the bottom of the tower, climbing a tower of hyperbolic planes by Hecke-polynomial annihilation at small roots, and unfolding constant terms along isotropic flags. Throughout we work over the CM field $E$ and standard conventions of~\cite{PaperI,PaperIII,PaperIV,Weil,Gross}.
+
+Let $O = (W, I_n)$ be a descent pair over the CM field $E$ of ranks $r = |r| < |n| = n$, equipped with an embedding $e : r \hookrightarrow n$, two finite disjoint families of split finite places (the chosen places $M = \{v_i\}_{i \in I_{\mathrm{ch}}}$ and the twist places $Q = \{w_j\}_{j \in I_{\mathrm{tw}}}$, with union $S_O = M \cup Q$ disjoint from its complex conjugate $\overline{S_O}$), residue characters $\chi_v : k_v^\times \to \C^\times$ for $v \in S_O$, weight $(\kappa, \underline{e})$ on $I_n$, and twisting characters $\chi_W, \chi_V$ on $[U(1)]$. Denote by $K_O \subset K_0(n)$ the level subgroup of $O$: elements of $K_0(n)$ whose reductions modulo $v$ fix the inclusion matrix $\iota_e \in M_{n \times r}(k_v)$ for $v \in M$ and are block lower-triangular (entries in rows $e$ outside columns $e$ vanish) for $v \in Q$, with level character $\chi_O(h) = \prod_{w \in Q} \chi_w(\det h'_{w})^{-1}$. Write $\mathcal{A}(O)$ for the finite-dimensional space of algebraic modular forms on $U(I_n)$ of weight $(\kappa, \underline{e})$, level $K_O$, and character $\chi_O$~\cite{Gross}.
+
+\subsection{Complete theory of the descent tower and false-lift periods}\label{subsec:onelift-false-full}
+
+We divide the proof into three stages: the bottom of the tower, the hyperbolic-plane inductive step, and the passage from vanishing descents to vanishing periods.
+
+\subsubsection{Block matrices, hyperplane sums, and local annihilating rows}
+
+Let $R$ be a commutative ring, $e : r \hookrightarrow n$ an injection of finite sets, and $\iota_e \in M_{n \times r}(R)$ the inclusion matrix with $(\iota_e)_{a,b} = \delta_{a, e(b)}$. For $u \in M_{n \times r}(R)$, write $u' = \iota_e^T u \in M_{r \times r}(R)$ for the rows indexed by $e$ and $u''$ for the complementary rows.
+
+\begin{definition}\label{def:false-blocks}\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item The \emph{column completion} of $u \in M_{n \times r}(R)$ along $e$ is
+\[
+C_e(u) = 1_n + (u - \iota_e)\iota_e^T \in M_{n \times n}(R).
+\]
+\item For a column $v \in R^r$ and a row $\lambda \in R^n$, the \emph{row shear} along $e$ is
+\[
+H_e(v, \lambda) = 1_n + (\iota_e v)\lambda \in M_{n \times n}(R),
+\]
+where $(\iota_e v)\lambda$ is the rank-one outer product with $(a,b)$-entry $(\iota_e v)_a \lambda_b$.
+\item Over a field $k$, for a row $\lambda \in k^r$, the \emph{hyperplane group} is
+\[
+G(\lambda) = \bigl\{s \in GL_r(k) : \exists\, v \in k^r,\ s = 1_r + v\lambda\bigr\}.
+\]
+When $k$ is finite and $\chi : k^\times \to \C^\times$ is a multiplicative character, the \emph{hyperplane sum} in the group algebra $\C[GL_r(k)]$ is
+\[
+h_{\chi,\lambda} = \sum_{s \in G(\lambda)} \chi^{-1}(\det s)\,[s].
+\]
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[Block-matrix and hyperplane-sum identities]\label{lem:blocks-and-hyperplanes}\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item For every $u \in M_{n \times r}(R)$, one has $C_e(u)\iota_e = u$, $\det C_e(u) = \det u'$, and $C_e(u)_{e(a), b} = 0$ for all $a \in r$ and $b \notin \operatorname{im}(e)$.
+\item For every $v \in R^r$, $\lambda \in R^n$, and $x \in M_{n \times r}(R)$, if $\lambda x = 0$ then $H_e(v,\lambda) x = x$. Moreover,
+\[
+H_e(v,\lambda)\iota_e = \iota_e\bigl(1_r + v(\lambda\circ e)\bigr),
+\qquad
+\det H_e(v,\lambda) = \det\bigl(1_r + v(\lambda\circ e)\bigr),
+\]
+and if $\lambda_a = 0$ for all $a \notin \operatorname{im}(e)$, then
+\[
+H_e(v,\lambda)^T \iota_e = \iota_e\bigl(1_r + v(\lambda\circ e)\bigr)^T.
+\]
+\item If $t \in M_{n \times n}(R)$ and $s \in M_{r \times r}(R)$ satisfy $t^T \iota_e = \iota_e s^T$, then the $(e,e)$-block of $t$ equals $s$ and $t_{e(a),b} = 0$ for all $a \in r$ and $b \notin \operatorname{im}(e)$.
+\item Over a field $k$, $G(\lambda)$ is a subgroup of $GL_r(k)$. If $k$ is finite, then $h_{\chi,0} = [1_r]$; if $\chi \neq 1$ and $\lambda \neq 0$, then
+\[
+\sum_{s \in G(\lambda)} \chi^{-1}(\det s) = 0.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since $\iota_e^T \iota_e = 1_r$, we have $C_e(u)\iota_e = \iota_e + (u - \iota_e)1_r = u$. By Sylvester's determinant identity,
+\[
+\det C_e(u) = \det\bigl(1_n + (u - \iota_e)\iota_e^T\bigr) = \det\bigl(1_r + \iota_e^T(u - \iota_e)\bigr) = \det(\iota_e^T u) = \det u'.
+\]
+For $b \notin \operatorname{im}(e)$, the $b$-th column of $\iota_e^T$ is zero and $\delta_{e(a),b} = 0$, so $C_e(u)_{e(a),b} = 0$.
+
+(b) Expanding $H_e(v,\lambda)x = x + (\iota_e v)(\lambda x)$ gives $x$ when $\lambda x = 0$. Next, $\lambda \iota_e = \lambda \circ e$, so
+\[
+H_e(v,\lambda)\iota_e = \iota_e + (\iota_e v)(\lambda\circ e) = \iota_e\bigl(1_r + v(\lambda\circ e)\bigr).
+\]
+By Sylvester's identity for rank-one perturbations,
+\[
+\det H_e(v,\lambda) = 1 + \lambda(\iota_e v) = 1 + (\lambda\circ e)v = \det\bigl(1_r + v(\lambda\circ e)\bigr).
+\]
+If $\lambda_a = 0$ for all $a \notin \operatorname{im}(e)$, then $\iota_e(\lambda\circ e) = \lambda$, while $(\iota_e v)^T \iota_e = v^T$. Hence
+\[
+H_e(v,\lambda)^T \iota_e = \iota_e + \lambda^T v^T = \iota_e + \iota_e (\lambda\circ e)^T v^T = \iota_e\bigl(1_r + v(\lambda\circ e)\bigr)^T.
+\]
+
+(c) Multiplying $t^T \iota_e = \iota_e s^T$ on the left by $\iota_e^T$ gives $(t_{e,e})^T = s^T$, hence $t_{e,e} = s$. For $b \notin \operatorname{im}(e)$, taking the $(b,a)$-entry of $t^T \iota_e = \iota_e s^T$ yields $t_{e(a),b} = (\iota_e s^T)_{b,a} = 0$ since the $b$-th row of $\iota_e$ is zero.
+
+(d) Clearly $1_r = 1_r + 0\lambda \in G(\lambda)$. If $s = 1_r + v\lambda$ and $t = 1_r + v'\lambda$ lie in $G(\lambda)$, then $st = 1_r + (v + sv')\lambda \in G(\lambda)$, and $s^{-1} = 1_r - (s^{-1}v)\lambda \in G(\lambda)$ since $s(1_r - s^{-1}v\lambda) = s - v\lambda = 1_r$. Thus $G(\lambda) \le GL_r(k)$. When $\lambda = 0$, $G(0) = \{1_r\}$ and $h_{\chi,0} = [1_r]$. When $\lambda \neq 0$ and $\chi \neq 1$, pick $b \in r$ with $\lambda_b \neq 0$ and $\tau \in k^\times$ with $\chi^{-1}(\tau) \neq 1$. Setting $v \in k^r$ to have $(\tau - 1)/\lambda_b$ in coordinate $b$ and $0$ elsewhere, the matrix $s = 1_r + v\lambda$ has $\det s = 1 + \lambda v = \tau \in k^\times$, so $s \in G(\lambda)$ and $\chi^{-1}(\det s) = \chi^{-1}(\tau) \neq 1$. Hence $\chi^{-1}\circ\det$ is a nontrivial homomorphism $G(\lambda) \to \C^\times$, and its sum over the finite group $G(\lambda)$ is zero.
+\end{proof}
+
+Now let $w$ be a finite place of $E$ with local field $E_w$, valuation ring $\mathcal{O}_w$, valuation $|\cdot|_w$, and residue field $k_w$. Let $\mathrm{ch} \in \{\mathrm{true}, \mathrm{false}\}$ record whether $w$ is a chosen place.
+
+\begin{definition}\label{def:block-ratio-annih}
+Let $x \in M_{n \times r}(E_w)$.
+\begin{enumerate}[label=(\alph*)]
+\item We say $x$ has an \emph{integral block ratio} at $w$ (relative to $e$ and $\mathrm{ch}$) if $\det(x') \in E_w^\times$, $|(x (x')^{-1})_{a,b}|_w \le 1$ for all $a \notin \operatorname{im}(e)$ and $b \in r$, and in addition $|(x (x')^{-1})_{a,b}|_w < 1$ whenever $\mathrm{ch}$ holds.
+\item An \emph{annihilating row} for $x$ at $w$ is a row $l \in \mathcal{O}_w^n$ such that $l x = 0$, the reduction $\bar l \circ e \in k_w^r$ is nonzero, and if $\mathrm{ch}$ is false then $\bar l_a = 0$ for all $a \notin \operatorname{im}(e)$.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[Local dichotomy]\label{lem:local-dichotomy}
+If $x \in M_{n \times r}(E_w)$ does not have an integral block ratio at $w$, then $x$ admits an annihilating row $l \in \mathcal{O}_w^n$.
+\end{lemma}
+
+\begin{proof}
+Observe first that if $\mu \in E_w^n$ satisfies $\mu x = 0$ and there is $b \in r$ with $\mu_{e(b)} \neq 0$, $|\mu_a|_w \le |\mu_{e(b)}|_w$ for all $a \in n$, and $|\mu_a|_w < |\mu_{e(b)}|_w$ for all $a \notin \operatorname{im}(e)$ when $\mathrm{ch}$ is false, then $l = \mu_{e(b)}^{-1} \mu \in \mathcal{O}_w^n$ is an annihilating row: $l x = 0$, $l_{e(b)} = 1$ gives $\bar l \circ e \neq 0$, and $|l_a|_w < 1$ gives $\bar l_a = 0$ for $a \notin \operatorname{im}(e)$ when $\mathrm{ch}$ is false.
+
+\emph{Case 1: $\det x' = 0$.} Choose a nonzero row $\lambda \in E_w^r$ with $\lambda x' = 0$, and let $b \in r$ maximize $|\lambda_c|_w$. Setting $\mu = (\iota_e \lambda^T)^T \in E_w^n$ (equal to $\lambda_c$ at $e(c)$ and $0$ off $\operatorname{im}(e)$), we have $\mu x = \lambda x' = 0$, $\mu_{e(b)} = \lambda_b \neq 0$, $|\mu_a|_w \le |\mu_{e(b)}|_w$ for all $a$, and $|\mu_a|_w = 0 < |\mu_{e(b)}|_w$ for $a \notin \operatorname{im}(e)$. The preceding observation yields $l$.
+
+\emph{Case 2: $\det x' \neq 0$.} Put $y = x (x')^{-1} \in M_{n \times r}(E_w)$. Since $x$ lacks an integral block ratio, either there exist $a \notin \operatorname{im}(e)$ and $b_0 \in r$ with $|y_{a,b_0}|_w > 1$, or else $\mathrm{ch}$ holds and there exist $a \notin \operatorname{im}(e)$ and $b_0 \in r$ with $|y_{a,b_0}|_w \ge 1$. Pick $b \in r$ maximizing $|y_{a,c}|_w$, so $|y_{a,b}|_w \ge 1$ (and $> 1$ if $\mathrm{ch}$ is false). Define $\mu \in E_w^n$ by $\mu_{e(c)} = y_{a,c}$ for $c \in r$, $\mu_a = -1$, and $\mu_c = 0$ for all other $c \notin \operatorname{im}(e)$. Then $\mu x = (y x')_a - x_a = x_a - x_a = 0$, $\mu_{e(b)} = y_{a,b} \neq 0$, and for $c \notin \operatorname{im}(e)$ we have $|\mu_c|_w \le 1 \le |y_{a,b}|_w$ (strictly $< |y_{a,b}|_w$ when $\mathrm{ch}$ is false). Rescaling by $\mu_{e(b)}^{-1}$ gives the desired annihilating row $l$.
+\end{proof}
+
+\subsubsection{Nested cosets, finite-orbit averaging, and the bottom of the tower}
+
+\begin{lemma}[Nested cosets and finite-orbit averaging]\label{lem:nested-and-averaging}\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Let $X$ be an additive group, $U_0 \supseteq U_1 \supseteq \cdots$ a descending chain of subgroups, $i : X \to \N$, $F \subset X$ a finite subset, and $P \subset \C^X$ a subspace containing $\mathbf{1}_{x + U_{i(x)}}$ for all $x \in F$. If $\Psi : X \to \C$ is constant on $x + U_{i(x)}$ for every $x \in F$ and supported in $\bigcup_{x \in F}(x + U_{i(x)})$, then $\Psi \in P$.
+\item Let $\rho : J \to GL(V)$ be a complex representation of a group $J$ and $f \in V$ a vector whose orbit $T = \{\rho(h)f : h \in J\}$ is finite. Then $f_1 = |T|^{-1}\sum_{u \in T} u$ is $J$-invariant, and $L(f_1) = c$ for every linear functional $L : V \to \C$ taking the constant value $c$ on $T$.
+\item Let $S$ be a finite set of finite places of $E$. For each $i \in \N$, let $B_i(S) = \{x \in \mathbb{A}_{E,f}^m : (i!)^{-1} x \text{ is integral at } S\}$ and $\mathbf{1}_{z + B_i(S)}$ its coset indicator. If $P \subset \C^{\mathbb{A}_{E,f}^m}$ is a subspace such that for every $z \in \mathbb{A}_{E,f}^m$ one has $\mathbf{1}_{z + B_i(S)} \in P$ for all sufficiently large $i$, then $P$ contains every Schwartz--Bruhat function $\Psi$ depending only on the places of $S$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Proceed by induction on $|F|$. If $F = \emptyset$, then $\Psi = 0 \in P$. Otherwise choose $a \in F$ minimizing $i(a)$, and put $C = \mathbf{1}_{a + U_{i(a)}} \in P$ and $\Psi' = \Psi - \Psi(a)C$. For any $x \in F \setminus \{a\}$ and $y \in x + U_{i(x)}$, we have $i(a) \le i(x)$, so $y - x \in U_{i(x)} \subseteq U_{i(a)}$; thus $y - a \in U_{i(a)} \iff x - a \in U_{i(a)}$, whence $C(y) = C(x)$ and $\Psi'(y) = \Psi'(x)$. If $\Psi'(y) \neq 0$, then $y \notin a + U_{i(a)}$ (since $\Psi(y) = \Psi(a)$ on $a + U_{i(a)}$), so $C(y) = 0$, $\Psi(y) \neq 0$, and $y \in x + U_{i(x)}$ for some $x \in F \setminus \{a\}$. By the induction hypothesis $\Psi' \in P$, so $\Psi = \Psi' + \Psi(a)C \in P$.
+
+(b) For every $h \in J$, $\rho(h)$ bijects $T$ onto $T$ with inverse $\rho(h^{-1})$, so $\rho(h)f_1 = f_1$. Moreover $L(f_1) = |T|^{-1}\sum_{u \in T} L(u) = |T|^{-1}|T|c = c$.
+
+(c) For each $z$, local constancy of $\Psi$ on the compact set $\widehat{\mathcal{O}}_E^m$ yields $N \ge 1$ such that $\Psi(N u + e_S z) = \Psi(e_S z)$ for all $u \in \widehat{\mathcal{O}}_E^m$, where $e_S \in \mathbb{A}_{E,f}$ is the idempotent of $S$. For all $i \ge N$, $N \mid i!$, so $\Psi$ is constant on $z + B_i(S)$. Pick $i(z)$ large enough that $\mathbf{1}_{z + B_{i(z)}(S)} \in P$ and $\Psi$ is constant on $z + B_{i(z)}(S)$. Because $\Psi$ has compact support $C$ in the $S$-components, finitely many open cosets $z + B_{i(z)}(S)$ ($z \in F$) cover $C$. Since $i \le j \implies B_j(S) \subseteq B_i(S)$, part~(a) gives $\Psi \in P$.
+\end{proof}
+
+Now fix a descent pair $O = (W, I_n)$ with places $S_O = M \cup Q$ and level group $K_O \subset K_0(n)$. Let $G_{f,n}$ act on $M_{n \times r}(\mathbb{A}_{E,f})$ by left multiplication $x \mapsto h x$. The group $K_O$ acts on functions $\Psi : M_{n \times r}(\mathbb{A}_{E,f}) \to \C$ by the twisted translation
+\[
+(\mathcal{T}_h \Psi)(x) = \overline{\chi_O(h)}\,\Psi(h^{-1} x) \qquad (h \in K_O).
+\]
+For $A \in G_{f,r}$, write $\Psi_{\mathrm{bl}, A}(x) = \Psi_{\mathrm{bl}}(x A)$ for the right translate of the block datum $\Psi_{\mathrm{bl}}$ of $O$ (which vanishes unless $x$ is integral at $S_O$ and $x_v \equiv \iota_e \pmod v$ for $v \in M$, where it equals $\prod_{w \in Q} \chi_w(\det x'_w)$). For a linear functional $u$ on the weight space of $\mathcal{A}(O)$, a Fock polynomial $P$, and $g \in U(W)(\mathbb{A}_E)$, define the sesquilinear pairing
+\[
+B_{u,P,g}(\Psi, y) = \int_{[U(I_n)]} \theta_{W, I_n}^{\chi_W, 1}\bigl(v_P \otimes \mathcal{S}_{S_O}(\Psi) \otimes \mathrm{vac}\bigr)(g, h)\,\overline{c_u(y)(h)}\,dh,
+\]
+linear in $\Psi$ and conjugate-linear in $y \in \mathcal{A}(O)$, where $c_u(y)$ is the matrix coefficient of $y$ at $u$.
+
+\begin{lemma}[Equivariance, support characterization, and block action]\label{lem:bottom-aux}\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item For every $h \in K_O$ and $A \in G_{f,r}$, $\Psi_{\mathrm{bl}, A}(h x) = \overline{\chi_O(h)}\,\Psi_{\mathrm{bl}, A}(x)$. Moreover, if $\Psi_{\mathrm{bl}, A}(x) \neq 0$, then there exists $h \in K_O$ such that $x_v = (h \iota_e A^{-1})_v$ for all $v \in S_O$.
+\item Suppose $\Psi : M_{n \times r}(\mathbb{A}_{E,f}) \to \C$ depends only on the components at $S_O$, satisfies $\mathcal{T}_h \Psi = \Psi$ for all $h \in K_O$, and vanishes wherever $\Psi_{\mathrm{bl}, A}$ vanishes. If $\Psi_{\mathrm{bl}, A}(z) = 1$, then $\Psi = \Psi(z)\,\Psi_{\mathrm{bl}, A}$.
+\item If $z \in M_{n \times r}(\mathbb{A}_{E,f})$ has an integral block ratio at every $v \in S_O$, and $A \in G_{f,r}$ is supported on $S_O \cup \overline{S_O}$ with $A_v = (z'_v)^{-1}$ for all $v \in S_O$, then $\Psi_{\mathrm{bl}, A}(z) = 1$.
+\item For $k \in K_0(n)$ and $y' = \pi(k)y \in \mathcal{A}(O)$, one has $B_{u,P,g}(\Psi(k^{-1}\cdot), y') = B_{u,P,g}(\Psi, y)$ for all Schwartz--Bruhat $\Psi$ at $S_O$; in particular, $B_{u,P,g}(\mathcal{T}_h \Psi, y) = B_{u,P,g}(\Psi, y)$ for all $h \in K_O$. If $B_{u,P,g'}(\Psi_{\mathrm{bl}}, y) = 0$ for all $g' \in U(W)(\mathbb{A}_E)$, then $B_{u,P,g}(\Psi_{\mathrm{bl}, A}, y) = 0$ for all $A \in G_{f,r}$ supported on $S_O \cup \overline{S_O}$.
+\item Let $k \in K_0(n)$ have reductions $\tau_v \in GL_n(k_v)$ for $v \in S_O$ satisfying $\tau_v \iota_e = \iota_e s_v$ for $v \in M$ and $\tau_w^T \iota_e = \iota_e s_w^T$ for $w \in Q$, with $s_v \in GL_r(k_v)$. Then on any $y \in \mathcal{A}(O)$,
+\[
+\pi(k)y = \biggl(\prod_{v \in S_O} \chi_v^{-1}(\det s_v)\biggr)\,\overline{s}_M \cdot y,
+\]
+where $\overline{s}_M$ denotes the action of $(s_v)_{v \in M} \in \prod_{v \in M} GL_r(k_v)$ on $\mathcal{A}(O)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since $h \in K_0(n)$ preserves integrality at $S_O$, both sides vanish unless $x A$ is integral at $S_O$. When $x A$ is integral at $S_O$, reducing modulo each $v \in S_O$: at $v \in M$, $\bar h_v \iota_e = \iota_e$, so $\bar h_v \overline{(x A)}_v = \iota_e \iff \overline{(x A)}_v = \iota_e$; at $w \in Q$, $\bar h_w$ is block lower-triangular with $(e,e)$-block $h'_w$, so $(\bar h_w \overline{(x A)}_w)' = h'_w \overline{(x A)}'_w$ and $\chi_w(\det(\bar h_w \overline{(x A)}_w)') = \chi_w(\det h'_w)\chi_w(\det \overline{(x A)}'_w) = \overline{\chi_w^{-1}(\det h'_w)}\chi_w(\det \overline{(x A)}'_w)$. Taking the product over $w \in Q$ gives $\Psi_{\mathrm{bl}, A}(hx) = \overline{\chi_O(h)}\Psi_{\mathrm{bl}, A}(x)$.
+
+If $\Psi_{\mathrm{bl}, A}(x) \neq 0$, then $(x A)_v \in M_{n \times r}(\mathcal{O}_v)$ for all $v \in S_O$, with $\overline{(x A)}_v = \iota_e$ for $v \in M$ and $\det(\overline{(x A)}'_w) \in k_w^\times$ for $w \in Q$. By Lemma~\ref{lem:blocks-and-hyperplanes}(a), the column completion $C_e((x A)_v) \in M_{n \times n}(\mathcal{O}_v)$ has unit determinant at every $v \in S_O$. Since $S_O$ is disjoint from $\overline{S_O}$, weak approximation at split places produces $h \in K_0(n)$ with $h_v = C_e((x A)_v)$ for all $v \in S_O$. By Lemma~\ref{lem:blocks-and-hyperplanes}(a), $\bar h_v \iota_e = C_e(\iota_e)\iota_e = \iota_e$ for $v \in M$ and the upper-right block of $\bar h_w$ vanishes for $w \in Q$, so $h \in K_O$. Furthermore $h_v \iota_e A_v^{-1} = C_e((x A)_v)\iota_e A_v^{-1} = (x A)_v A_v^{-1} = x_v$ for every $v \in S_O$.
+
+(b) Let $x_0 = \iota_e A^{-1}$. For any $x$ with $\Psi_{\mathrm{bl}, A}(x) \neq 0$, part~(a) gives $h \in K_O$ with $e_{S_O} x = e_{S_O} (h x_0)$. Using $\mathcal{T}_h \Psi = \Psi$ and part~(a), both $\Psi(x) = \overline{\chi_O(h)}\Psi(x_0)$ and $\Psi_{\mathrm{bl}, A}(x) = \overline{\chi_O(h)}\Psi_{\mathrm{bl}, A}(x_0)$ transform by the same scalar $c = \overline{\chi_O(h)}$. Applying this to $x$ and to $z$ (with $\Psi_{\mathrm{bl}, A}(z) = 1$) gives $\Psi(x) = \Psi(z)\Psi_{\mathrm{bl}, A}(x)$. On the zero locus of $\Psi_{\mathrm{bl}, A}$, both sides vanish by hypothesis.
+
+(c) For each $v \in S_O$, $(z A)_v = z_v (z'_v)^{-1}$ has $(e,e)$-block $1_r$ and integral entries off $e$ (and strictly $< 1$ at $v \in M$). Hence $(z A)_v \in M_{n \times r}(\mathcal{O}_v)$, reduces to $\iota_e$ at $v \in M$, and has $(e,e)$-block $1_r$ modulo $w$ for $w \in Q$, giving $\Psi_{\mathrm{bl}, A}(z) = 1$.
+
+(d) The first identity is the $U(I_n)(\mathbb{A}_f)$-equivariance of the theta lift, since $k \in K_0(n)$ fixes the vacuum and moves $\Psi$ to $\Psi(k^{-1}\cdot)$ while translating $c_u(y)$ on the right to $c_u(\pi(k)y)$. For $h \in K_O$, $\pi(h)y = \chi_O(h)y$, and conjugate-linearity in $y$ absorbs $\overline{\chi_O(h)}$. For $A \in G_{f,r}$ supported on $S_O \cup \overline{S_O}$, the Weil action of $((1, A), (1, 1))$ sends $\Psi_{\mathrm{bl}} \otimes \mathrm{vac}$ to a nonzero scalar $c$ (an automorphic character value times $|\det A|^{n/2}$) times $\Psi_{\mathrm{bl}, A} \otimes \mathrm{vac}$, so $c\,B_{u,P,g}(\Psi_{\mathrm{bl}, A}, y)$ equals the descent by $\Psi_{\mathrm{bl}}$ at $g(1, A)$, which vanishes.
+
+(e) Let $k_0 \in K_0(n)$ lift $\operatorname{diag}(s_v, 1)$ at $v \in M$ and $1_n$ at $w \in Q$. Then $k_0^{-1} k \in K_0(n)$ has reductions fixing $\iota_e$ at $v \in M$ and block lower-triangular with $(e,e)$-block $s_w$ at $w \in Q$ (by Lemma~\ref{lem:blocks-and-hyperplanes}(c)). Thus $k_0^{-1} k \in K_O$ acts on $y$ by $\chi_O(k_0^{-1} k) = \prod_{w \in Q} \chi_w^{-1}(\det s_w)$. By definition, $\overline{s}_M \cdot y = (\prod_{v \in M} \chi_v(\det s_v))\pi(k_0)y$. Multiplying by $\prod_{v \in S_O} \chi_v^{-1}(\det s_v)$ cancels the $M$-factors and yields $(\prod_{w \in Q} \chi_w^{-1}(\det s_w))\pi(k_0)y = \pi(k_0)\pi(k_0^{-1}k)y = \pi(k)y$.
+\end{proof}
+
+\begin{theorem}[Bottom of the tower]\label{thm:bottom-of-tower}
+Let $O = (W, I_n)$ be a descent pair with $\chi_w \neq 1$ for all $w \in Q$, let $y \in \mathcal{A}(O)$, and let $u$ be a linear functional on the weight space of $\mathcal{A}(O)$. Assume that:
+\begin{enumerate}[label=(\roman*)]
+\item for every tuple of rows $(\lambda_v)_{v \in M}$ not all zero, the product $\bigotimes_{v \in M} h_{\chi_v, \lambda_v}$ annihilates $y$; and
+\item for every Fock polynomial $P$, the theta descent of $\overline{c_u(y)}$ to $W$ with datum $v_P \otimes \Psi_{\mathrm{bl}} \otimes \mathrm{vac}$ vanishes identically.
+\end{enumerate}
+Then all theta descents of $\overline{c_u(y)}$ to $W$ with character $\chi_W$ and Schwartz data vacuum outside $S_O \cup \overline{S_O}$ vanish identically.
+\end{theorem}
+
+\begin{proof}
+It suffices to show that $B_{u,P,g}(\Psi, y) = 0$ for every Fock polynomial $P$, every $g \in U(W)(\mathbb{A}_E)$, and every Schwartz--Bruhat function $\Psi$ depending only on the places of $S_O$. By Lemma~\ref{lem:nested-and-averaging}(c), it suffices to show that for every $z \in M_{n \times r}(\mathbb{A}_{E,f})$, $B_{u,P,g}(\mathbf{1}_{z + B_i(S_O)}, y) = 0$ for all sufficiently large $i$.
+
+\emph{Case 1: $z$ has an integral block ratio at every $v \in S_O$.} Choose $A \in G_{f,r}$ supported on $S_O \cup \overline{S_O}$ with $A_v = (z'_v)^{-1}$ for all $v \in S_O$. By Lemma~\ref{lem:bottom-aux}(c), $\Psi_{\mathrm{bl}, A}(z) = 1$. Since $\Psi_{\mathrm{bl}, A}$ is Schwartz--Bruhat at $S_O$, for all sufficiently large $i$ it is constant (hence equal to $1$) on $C_i = z + B_i(S_O)$. Since $K_0(n)$ is compact and $\chi_O$ has finite image, the orbit $\{\mathcal{T}_h \mathbf{1}_{C_i} : h \in K_O\}$ is finite. Applying Lemma~\ref{lem:nested-and-averaging}(b) yields a $K_O$-invariant mean $\Psi_1$ satisfying $B_{u,P,g}(\Psi_1, y) = B_{u,P,g}(\mathbf{1}_{C_i}, y)$ (using Lemma~\ref{lem:bottom-aux}(d)). Because $\Psi_{\mathrm{bl}, A}(x) = 0$ implies $\Psi_{\mathrm{bl}, A}(h^{-1}x) = 0$ (by Lemma~\ref{lem:bottom-aux}(a)), which forces $h^{-1}x \notin C_i$, we have $\Psi_1(x) = 0$ wherever $\Psi_{\mathrm{bl}, A}(x) = 0$. Moreover $\Psi_1$ depends only on $S_O$. By Lemma~\ref{lem:bottom-aux}(b), $\Psi_1 = \Psi_1(z)\Psi_{\mathrm{bl}, A}$, so Lemma~\ref{lem:bottom-aux}(d) gives
+\[
+B_{u,P,g}(\mathbf{1}_{C_i}, y) = B_{u,P,g}(\Psi_1, y) = \Psi_1(z)\,B_{u,P,g}(\Psi_{\mathrm{bl}, A}, y) = 0.
+\]
+
+\emph{Case 2: $z$ fails to have an integral block ratio at some place $w_0 \in S_O$.} By Lemma~\ref{lem:local-dichotomy}, $z_{w_0}$ admits an annihilating row $l \in \mathcal{O}_{w_0}^n$ with $\lambda_0 = \bar l \circ e \in k_{w_0}^r$ nonzero (and $\bar l_a = 0$ for $a \notin \operatorname{im}(e)$ if $w_0 \in Q$). For every $s = 1_r + v_0 \lambda_0 \in G(\lambda_0)$, lift $v_0 \in k_{w_0}^r$ to $v \in \mathcal{O}_{w_0}^r$. By Lemma~\ref{lem:blocks-and-hyperplanes}(b), $\det H_e(v, l) \equiv \det s \neq 0 \pmod{w_0}$, so $H_e(v, l) \in GL_n(\mathcal{O}_{w_0})$. Pick $h_s \in K_0(n)$ equal to $H_e(v, l)$ at $w_0$ and to $1_n$ at all other places of $S_O$. By Lemma~\ref{lem:blocks-and-hyperplanes}(b), $h_s$ fixes $z_v$ for all $v \in S_O$ (hence preserves the coset $C_i$ for every $i$), and its reductions satisfy the triangular conditions of Lemma~\ref{lem:bottom-aux}(e) with $s$ at $w_0$ and $1_r$ elsewhere. Thus $\pi(h_s)y = y_s$, where $y_s = \chi_{w_0}^{-1}(\det s)\,\overline{s}_{w_0}\cdot y$ if $w_0 \in M$ and $y_s = \chi_{w_0}^{-1}(\det s)\,y$ if $w_0 \in Q$.
+
+By Lemma~\ref{lem:bottom-aux}(d) and invariance of $\mathbf{1}_{C_i}$ under $h_s$, we have $B_{u,P,g}(\mathbf{1}_{C_i}, y_s) = B_{u,P,g}(\mathbf{1}_{C_i}, y)$ for every $s \in G(\lambda_0)$. Summing over $s \in G(\lambda_0)$:
+\begin{itemize}
+\item if $w_0 \in M$, then $\sum_{s \in G(\lambda_0)} y_s = 0$ by hypothesis~(i) applied to the tuple with $\lambda_0$ at $w_0$ and $0$ at all other $v \in M$ (since $h_{\chi_v, 0} = 1$);
+\item if $w_0 \in Q$, then $\sum_{s \in G(\lambda_0)} y_s = \bigl(\sum_{s \in G(\lambda_0)} \chi_{w_0}^{-1}(\det s)\bigr) y = 0$ by Lemma~\ref{lem:blocks-and-hyperplanes}(d) since $\chi_{w_0} \neq 1$ and $\lambda_0 \neq 0$.
+\end{itemize}
+In either case, $|G(\lambda_0)|\,B_{u,P,g}(\mathbf{1}_{C_i}, y) = B_{u,P,g}\bigl(\mathbf{1}_{C_i}, \sum_{s \in G(\lambda_0)} y_s\bigr) = 0$. Since $|G(\lambda_0)| \ge 1$, we conclude that $B_{u,P,g}(\mathbf{1}_{C_i}, y) = 0$ for all $i$.
+\end{proof}
+
+\subsubsection{The hyperbolic-plane inductive step}
+
+We next climb from $W$ to $W' = W \oplus \mathbb{H}^p$ via Hecke polynomials at split places. For a split place $w$ of norm $q_w$ and a group representation $\pi$ of $G_{f,m}$, recall the Hecke polynomial operator
+\[
+H_w(X) = \sum_{i=0}^{m} (-X)^i q_w^{\binom{i}{2}} T_{w,i},
+\]
+which on $w$-spherical vectors expands as $H_w(X)F(g) = \sum_{U \le k_w^m} c_X(U)\,F(g \gamma_U)$, where $c_X(U) = (-X)^{\dim U} q_w^{\binom{\dim U}{2}}$ and $\gamma_U$ is the standard coset representative attached to $U$~\cite{PaperI,PaperIV}.
+
+\begin{lemma}[Small-root vanishing]\label{lem:small-root}
+Let $F : U(W')(\mathbb{A}_E) \to \C$ be a bounded function on a unitary group of rank $m$ that is spherical at a split place $w$ of norm $q_w$. If $H_w(X)F = 0$ for some $X \in \C$ satisfying $q_w^{m+1}|X| \le 1$, then $F = 0$.
+\end{lemma}
+
+\begin{proof}
+Since $q_w \ge 2$, the hypothesis $q_w^{m+1}|X| \le 1$ gives $q_w^m |X| \le 1/2$, while $\sum_{j=0}^{m-1} q_w^j = (q_w^m - 1)/(q_w - 1) \le q_w^m$. By the $q$-binomial theorem applied to subspaces of $k_w^m$,
+\[
+\sum_{U \le k_w^m} |c_X(U)| = \prod_{j=0}^{m-1} (1 + q_w^j |X|) \le \exp\biggl(\sum_{j=0}^{m-1} q_w^j |X|\biggr) \le e^{1/2} < 2.
+\]
+Let $M = \sup_{g} |F(g)| < \infty$ and $\eta = \sum_{U \neq \{0\}} |c_X(U)| = (\sum_U |c_X(U)|) - 1 < 1$. Evaluating $H_w(X)F = 0$ at $g \gamma_{\{0\}}^{-1}$ and isolating the $U = \{0\}$ term (which has coefficient $1$) yields
+\[
+|F(g)| \le \sum_{U \neq \{0\}} |c_X(U)|\,|F(g \gamma_{\{0\}}^{-1} \gamma_U)| \le \eta M
+\]
+for every $g$. Taking the supremum over $g$ gives $M \le \eta M$; since $\eta < 1$, we obtain $M = 0$, hence $F = 0$.
+\end{proof}
+
+Now let $V = I_n$ be definite of rank $n$, and let $D$ be a base-adapted splitting of $W' = W \oplus \mathbb{H}^p$ (whose adelic isotropic frame is orthonormal at $\infty$ and integral at all finite places). Denote by $\theta_0 = \theta_{W,V} \circ \mathrm{CT}_D$ the constant (zero) term of the theta functional $\theta_{W',V}$ along the isotropic frame of $\operatorname{Hom}(W', V)$ induced by $D$, and by $\mathrm{sl}_0$ the corresponding slice map $\mathcal{S}(\operatorname{Hom}(W', V)) \to \mathcal{S}(\operatorname{Hom}(W, V))$.
+
+\begin{lemma}[Zero-term vanishing and uniform boundedness for one hyperbolic plane]\label{lem:hyperbolic-bounded}
+Let $A$ be a finite set of finite places disjoint from $\overline{A}$, let $S = (A \cup \overline{A})^c$, and let $Y$ be an automorphic function on $U(V)(\mathbb{A}_E)$ whose theta descents to $W$ with character $a$ and data vacuum at $S$ vanish identically.
+\begin{enumerate}[label=(\alph*)]
+\item For any base-adapted splitting $D$ of $W' = W \oplus \mathbb{H}^p$, any $\varphi \in \mathcal{S}(\operatorname{Hom}(W', V))$ vacuum at $S$, and any $g \in U(W')(\mathbb{A}_E)$,
+\[
+\int_{[U(V)]} \theta_{W,V}\bigl(\mathrm{sl}_0(\omega_{W',V}^{a\upsilon^p, 1}(g, h)\varphi)\bigr)\,Y(h)\,dh = 0.
+\]
+\item When $p = 1$, for every Fock polynomial $P$ and every Schwartz--Bruhat function $\Psi$ at $A$, writing $\varphi = v_P \otimes \mathcal{S}_A(\Psi) \otimes \mathrm{vac}$, there is a constant $K > 0$ such that for every $g \in U(W')(\mathbb{A}_E)$ there exists $\gamma \in U(W')(E)$ satisfying
+\[
+\bigl|(\theta_{W',V} - \theta_0)\bigl(\omega_{W',V}^{a\upsilon, 1}(\gamma g, h)\varphi\bigr)\bigr| \le K
+\qquad\text{for all } h \in U(V)(\mathbb{A}_E).
+\]
+Consequently, the theta descent of $Y$ to $W' = W \oplus \mathbb{H}$ by $\varphi$ with character $a\upsilon$ is bounded on $U(W')(\mathbb{A}_E)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By the Iwasawa decomposition for the parabolic stabilizing the isotropic subspace of $D$, write $g\kappa = n(c, z) m(u, g_0)$ with $\kappa$ in the maximal compact subgroup, $n(c, z)$ unipotent, and $m(u, g_0)$ in the Levi subgroup ($u \in GL_p(\mathbb{A}_E)$, $g_0 \in U(W)(\mathbb{A}_E)$). Then $\varphi' = \omega(\kappa^{-1}, 1)\varphi$ remains vacuum at $S$, hence so does $\mathrm{sl}_0(\varphi')$. On the zero slice, $n(c, z)$ acts trivially and $m(u, g_0)$ acts as $|\det u|_{\mathbb{A}}^{n/2}\,\omega_{W,V}^{a, 1}(g_0, h)$. Pulling the scalar out of the integral reduces the integral to a multiple of the descent of $Y$ to $W$ at $g_0$ by $\mathrm{sl}_0(\varphi')$, which vanishes by hypothesis.
+
+(b) Let $\ell = \theta_{W',V} - \theta_0$ and let $k \in W'$ be the isotropic basis vector of $D$. Because $\theta_0(\varphi)$ is the mean of $\theta_{W',V}(\varrho(k_{\mathbb{A}} b)\varphi)$ over $b \in \mathbb{A}_E^n / E^n$, we have $|\ell(\varphi)| \le \sup_b |\theta(\varphi) - \theta(\varrho(k_{\mathbb{A}} b)\varphi)|$, so $\ell$ satisfies the same moderate-growth estimate $|\ell(\omega(g', h)\varphi')| \le 2C \|\varphi'\| (\operatorname{ht}_V(h)\operatorname{ht}_{W'}(g))^i$ as $\theta$. Moreover, $\ell$ is invariant under translations by rational rank-one maps $z k^* J_{W'}$ ($z \in E^n$), and its mean over the adelic span of $\{d_j \langle k, \cdot\rangle\}$ modulo rational points vanishes for every basis $d = (d_j)$ of $V$ (since this span equals the isotropic frame of $\operatorname{Hom}(W', V)$, along which $\theta_0$ is the constant term).
+
+Given $g \in U(W')(\mathbb{A}_E)$, if $\operatorname{ht}_{W'}(g) \le 2$ take $\gamma = 1$; if $\operatorname{ht}_{W'}(g) > 2$, then the lattice moved by $g$ contains a nonzero isotropic vector $\xi$ of archimedean length $\le 2/\operatorname{ht}_{W'}(g)$, and Witt's theorem gives $\gamma \in U(W')(E)$ with $\gamma\xi = k$, so $k$ lies in the lattice moved by $g' = \gamma g$ with length $\le 2/\operatorname{ht}_{W'}(g)$. Because $V = I_n$ is definite, $\operatorname{ht}_V(h) = 1$ for all $h$, and a short basis $d$ of $V$ moved by $h$ has uniformly bounded lengths $\le c$. Applying the rapid-decay estimate for short isotropic pairs~\cite{Weil,KR} (at exponent $0$ in $\operatorname{ht}_{W'}(g)$) cancels the moderate growth and gives $|\ell(\omega(g', h)\varphi)| \le K = C' \mathcal{M}_i(v_P)$ uniformly in $g$ and $h$.
+
+Finally, since $Y$ is automorphic on the definite space $V$, it is bounded: $|Y(h)| \le B$. By left $U(W')(E)$-invariance of the descent and part~(a) (which kills the $\theta_0$ term),
+\[
+\bigl|\operatorname{desc}(Y)(g)\bigr| = \bigl|\operatorname{desc}(Y)(\gamma g)\bigr| = \biggl|\int_{[U(V)]} \ell\bigl(\omega(\gamma g, h)\varphi\bigr)\,Y(h)\,dh\biggr| \le K B \operatorname{vol}([U(V)]),
+\]
+proving boundedness.
+\end{proof}
+
+\begin{theorem}[Hyperbolic-plane inductive step]\label{thm:hyperbolic-step}
+Let $A$ be a finite set of finite places disjoint from $\overline{A}$, $S = (A \cup \overline{A})^c$, $W' = W \oplus \mathbb{H}^p$ with a base-adapted splitting $D$, and $V = I_n$ with $2r + 2p + 3 < n$. Let $Y$ be an automorphic function on $U(V)(\mathbb{A}_E)$ whose descents to $W$ with character $a$ and data vacuum at $S$ vanish. Suppose $w \in S$ is a split place of norm $q_w$ such that $a \circ \mathrm{BC}$ is unramified at $\bar w$, $Y$ is $w$-spherical, and $H_w(X)Y = 0$ for some $X \in \C$ with
+\[
+|X| = q_w^{-r/2 - (n - r - 1)}.
+\]
+Then all descents of $Y$ to $W'$ with character $a\upsilon^p$ and data vacuum at $S$ vanish identically.
+\end{theorem}
+
+\begin{proof}
+Induct on $p = |p|$. When $p = 0$, the zero slice is the entire kernel, so Lemma~\ref{lem:hyperbolic-bounded}(a) gives the claim directly. For the step $p = l + 1$, it suffices to treat data $\varphi = v_P \otimes \mathcal{S}_A(\Psi) \otimes \mathrm{vac}$. Splitting off one hyperbolic plane from $W' = (W \oplus \mathbb{H}^l) \oplus \mathbb{H}$, the induction hypothesis for $l$ together with Lemma~\ref{lem:hyperbolic-bounded}(b) shows that the descent $F$ of $Y$ to $W'$ by $\varphi$ with character $\chi = a\upsilon^{l+1}$ is bounded on $U(W')(\mathbb{A}_E)$.
+
+Write $m = r + 2(l+1) = \operatorname{rk} W'$ and $k = n - m > 0$ (since $2r + 2(l+1) + 3 < n$ implies $m < n$). Because $\chi \circ \mathrm{BC}$ is unramified at $\bar w$ and $\varphi$ is vacuum at $\bar w$, Hecke transfer along the theta correspondence~\cite{Rallis,PaperI} shows that $F$ is $w$-spherical and satisfies
+\[
+\biggl(\prod_{i=0}^{k-1} (1 - q_w^i X_0)\biggr)\,H_w(X')F = 0,
+\]
+where $X_0 = \chi_{\mathrm{Frob}, m}(\bar w)\,X$ and $X' = q_w^k \chi_{\mathrm{Frob}, m}(\bar w)\,\mathbf{1}_{\mathrm{Frob}, n}(\bar w)^{-1}\,X$. Since $|\chi_{\mathrm{Frob}, m}(\bar w)| = q_w^{m/2}$ and $|\mathbf{1}_{\mathrm{Frob}, n}(\bar w)| = q_w^{n/2} = q_w^{(m+k)/2}$, we have
+\[
+|X_0| = q_w^{m/2}|X|, \qquad |X'| = q_w^{k/2}|X|.
+\]
+Now $|X|^{-1} = q_w^{d/2}$ with $d = r + 2(n - r - 1) = 2n - r - 2$. Checking the two exponents:
+\begin{align*}
+m + 2k &= 2n - m = 2n - r - 2(l+1) \le 2n - r - 2 = d, \\
+2(m + 1) + k &= n + m + 2 = n + r + 2(l+1) + 2 < 2n - r - 1 \implies 2(m+1)+k \le d,
+\end{align*}
+using $2r + 2(l+1) + 3 < n$. Therefore $q_w^k |X_0| = q_w^{(m+2k)/2}|X| \le 1$ and $q_w^{m+1}|X'| = q_w^{(2(m+1)+k)/2}|X| \le 1$. The first inequality implies $q_w^i |X_0| < 1$ for all $0 \le i < k$, so the $q$-Pochhammer factor $\prod_{i=0}^{k-1}(1 - q_w^i X_0)$ is nonzero and cancels to give $H_w(X')F = 0$. The second inequality together with Lemma~\ref{lem:small-root} forces $F = 0$.
+\end{proof}
+
+\subsubsection{From vanishing descents to vanishing periods of false lifts}
+
+We now assemble Theorems~\ref{thm:bottom-of-tower} and~\ref{thm:hyperbolic-step} to prove the full false-lift vanishing theorem and its specializations. In what follows, $\mathcal{D}_O : \mathcal{A}(O) \to \mathcal{A}(W; l_0)$ denotes the normalized theta descent $\theta$ of Definition~\ref{def:vector-kernel}; at a split place $w \notin S_O \cup \overline{S_O}$, $X_{O,w} = (\alpha_w q_w^{n-r-1})^{-1}$ denotes the lift root (with $|X_{O,w}| = q_w^{-r/2 - (n-r-1)}$, where $\alpha_w$ is the Frobenius value of $\chi_W$ at $w$ as in Proposition~\ref{prop:D1}(v)); and for any $U(I_l)(E)$-left-invariant, $K$-right-invariant function $f$ on $G_{f,l}$ ($K \subset K_0(l)$), we write $\mathcal{S}_K(f) = \sum_{[h] \in U(I_l)(E) \backslash G_{f,l} / K} f(h)/|U(I_l)(E) \cap h K h^{-1}|$ for the weighted class sum.
+
+\begin{theorem}[Periods of false lifts vanish]\label{thm:onelift-false-full}
+Let $O = (W, I_n)$ be a descent pair of ranks $r < n$ fitting an archimedean parameter $l_0$ on $W$, with $\chi_w \neq 1$ for all $w \in Q$, and let $2r + 2N + 3 < n$. Let $\Xi \in \mathcal{A}(O)$ be killed by all nontrivial hyperplane sums at $M$, by $\mathcal{D}_O$, and by $H_w(X_{O,w})$ at a split place $w \notin S_O \cup \overline{S_O}$.
+\begin{enumerate}[label=(\alph*)]
+\item For every weight vector $\zeta$, all descents of $\overline{c_\zeta(\Xi)}$ to $W \oplus \mathbb{H}^N$ with character $\chi_W \upsilon^N$ and data vacuum outside $S_O \cup \overline{S_O}$ vanish identically.
+\item For any decomposition $I_n = I_N \oplus I_l$, any weight vector $\zeta$, any character $b$ of $[U(1)]$, any $g \in U(W)(\mathbb{A}_E)$, $h_1 \in U(I_N)(\mathbb{A}_E)$, $\gamma \in G_{f,n}$ supported on $S_O \cup \overline{S_O}$, and $\varphi \in \mathcal{S}(\operatorname{Hom}(W, I_l))$ vacuum outside $S_O \cup \overline{S_O}$,
+\[
+\int_{[U(I_l)]} \overline{\theta_{W, I_l}^{\chi_W, b}(\varphi)(g, h_2)}\,c_\zeta(\Xi)\bigl(\operatorname{diag}(h_1, h_2)(1, \gamma)\bigr)\,dh_2 = 0.
+\]
+\item Let $C : V_\kappa(l) \to V_{\kappa_O}(n)$ be a conjugate-linear $U(I_l)(\R)$-equivariant map, and let $\vartheta : G_{f,l} \to V_\kappa(l)$ be a function whose coordinates, translated by $U(I_l)(\R)$, are scalar multiples of conjugate $(W, I_l)$-theta kernels with data vacuum outside $S_O \cup \overline{S_O}$. Then for any $h_1 \in G_{f,N}$ and $x \in G_{f,n}$ supported on $S_O \cup \overline{S_O}$, the function
+\[
+f(h) = \langle C(\vartheta(h)), \Xi(\operatorname{diag}(h_1, h)x) \rangle_{\mathrm{Gram}}
+\]
+is $U(I_l)(E)$-left-invariant and satisfies $\mathcal{S}_K(f) = 0$ for every level $K \subset K_0(l)$ stabilizing $f$.
+\item In particular, part~(c) holds when $\vartheta$ is the kernel vector for a modulus $\mathfrak{m}$ with places in $S_O$, and applies to:
+\begin{itemize}
+\item rank-one false lifts ($r = 1$, $2N + 5 < n$) in the image of the idempotent $e_{X-1}$ at $M$ (assuming $\chi_v \neq 1$ for $v \in M \cup Q$);
+\item point forms $\delta_{\operatorname{diag}(h_1, h)x A}(C(\vartheta(h)))$ attached to full-column-rank residue matrices $Y_v$ at $M$ and rows $e'$ in $I_N$ at $Q$; and
+\item divided-lattice product forms on $I_n = I_N \oplus I_l$ at principal level $\varpi^2$ (the square of the product of chosen places).
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Let $\zeta_0$ be the highest weight vector of $V_{\kappa_O}(n)$. Since $\mathcal{D}_O(\Xi) = 0$ is a nonzero multiple of the conjugate of the descent of $\overline{c_{\zeta_0}(\Xi)}$ by the harmonic datum $v_{\zeta_0} \otimes \Psi_{\mathrm{bl}} \otimes \mathrm{vac}$, that harmonic descent vanishes. For any Fock polynomial $P$, the descent by $v_P \otimes \Psi_{\mathrm{bl}} \otimes \mathrm{vac}$ is obtained from the harmonic descent by right convolution with a test function $\alpha$ on $U(W)(\R)$, so it also vanishes (and removing $\chi_V$ only multiplies by a character of $\det g$). Thus Theorem~\ref{thm:bottom-of-tower} yields vanishing of all descents of $y(\zeta_0) = \overline{c_{\zeta_0}(\Xi)}$ to $W$.
+
+Next, $y(\zeta_0)$ is $w$-spherical and is killed by $H_w(\overline{X_{O,w}})$ (by conjugate-linear equivariance of $\Xi \mapsto \overline{c_{\zeta_0}(\Xi)}$), with $|\overline{X_{O,w}}| = q_w^{-r/2 - (n - r - 1)}$. Since $\chi_W \circ \mathrm{BC}$ is unramified at $\bar w$ and $2r + 2N + 3 < n$, Theorem~\ref{thm:hyperbolic-step} proves that all descents of $y(\zeta_0)$ to $W \oplus \mathbb{H}^N$ vanish. Because the right translates of $y(\zeta_0)$ by $x \in U(I_n)(\R)$ equal $y(x\cdot\zeta_0)$ and the vectors $x\cdot\zeta_0$ span the irreducible Weyl module $V_{\kappa_O}(n)$, the linearity of the descent in $\zeta$ extends vanishing to all $\zeta$.
+
+(b) Put $T = (S_O \cup \overline{S_O})^c$ and $y_1(h) = \overline{c_\zeta(\Xi)}(h(1, \gamma))$. Since $\gamma$ is trivial on $T$, right translation preserves vanishing of descents to $W \oplus \mathbb{H}^N$ for $y_1$. Pick $\varphi'' \in \mathcal{S}(\operatorname{Hom}(W, I_N))$ vacuum at $T$ such that $\theta_{W, I_N}^{\chi_W, b^{-1}}(\varphi'')(g, h_1) \neq 0$ (in a Schr\"odinger model on a polarization $L$ of $\operatorname{Hom}(W, I_N)$, the finite part $\phi_f = \omega_f(g_f, h_{1,f})\mathrm{vac}_f$ is nonzero by unitarity, so by density of $L(E)$ in $L(\mathbb{A}_{E,f})$ there exists $x_0 \in L(E)$ with $\phi_f(x_0) \neq 0$; since $\Lambda = L(E) \cap \operatorname{supp}(\phi_f)$ is discrete in $L_\infty$, choosing $\psi_\infty \in C_c^\infty(L_\infty)$ equal to $1$ at $x_{0,\infty}$ and supported in a ball meeting $\Lambda$ only at $x_0$, and setting $\varphi'' = (\omega_\infty(g_\infty, h_{1,\infty})^{-1}\psi_\infty) \otimes \mathrm{vac}_f$, gives $\theta_{W, I_N}^{\chi_W, b^{-1}}(\varphi'')(g, h_1) = \phi_f(x_0) \neq 0$). Form $\Phi = \varphi'' \boxtimes \varphi \in \mathcal{S}(\operatorname{Hom}(W, I_n))$, which is vacuum at $T$, and set $y_2(h) = \theta_{W, I_n}^{\chi_W, 1}(\Phi)(g, h)\,y_1(h)$. Then $y_2$ is $U(I_n)(E)$-left-invariant and right-invariant under $K_0(n) \cap G_{f,n}^T$. Moreover, for any $\varphi' \in \mathcal{S}(\operatorname{Hom}(\mathbb{H}^N, I_n))$ vacuum at $T$, the product of kernels on $\mathbb{H}^N \oplus W$ identifies the descent of $y_2$ to $\mathbb{H}^N$ (character $\upsilon^N$) with the descent of $y_1$ to $W \oplus \mathbb{H}^N$ by $\varphi' \boxtimes \Phi$, which vanishes by part~(a). By the Siegel--Weil Fourier-coefficient theorem~\cite{KR,Rallis}, vanishing of all descents of $y_2$ to $\mathbb{H}^N$ forces $\int_{[U(I_l)]} y_2(\operatorname{diag}(h_1, h_2))\,dh_2 = 0$. Factoring $\theta_{W, I_n}^{\chi_W, 1}(\Phi)(g, \operatorname{diag}(h_1, h_2)) = \theta_{W, I_N}^{\chi_W, b^{-1}}(\varphi'')(g, h_1)\,\theta_{W, I_l}^{\chi_W, b}(\varphi)(g, h_2)$, dividing by the nonzero first factor, and taking complex conjugates gives~(b).
+
+(c) For each basis index $j$ of $V_\kappa(l)$, set
+\[
+F_j(h_2) = \overline{\theta_{W, I_l}^{\chi_W, b_j}(\varphi_j)(g_j, h_2)}\,c_{C(e_j)}(\Xi)\bigl(\operatorname{diag}((1, h_1), h_2)(1, x)\bigr).
+\] By $U(I_l)(\R)$-equivariance of $C$ and invariance of the Gram form, $\sum_j c_j F_j(u, h) = f(h)$ for all $u \in U(I_l)(\R)$ and $h \in G_{f,l}$. Left $U(I_l)(E)$-invariance of each $F_j$ implies left $U(I_l)(E)$-invariance of $f$, and converting the quotient integral over $[U(I_l)]$ to a class sum at level $K$ gives
+\[
+[K_0(l) : K]^{-1}\,\mathcal{S}_K(f) = \sum_j c_j \int_{[U(I_l)]} F_j(h_2)\,dh_2 = 0
+\]
+by part~(b), whence $\mathcal{S}_K(f) = 0$.
+
+(d) For the kernel vector of a modulus $\mathfrak{m}$ with places in $S_O$, each coordinate datum is vacuum at $T$ and transforms under $U(I_l)(\R)$ by the Weyl representation, so part~(c) applies directly. For rank-one false lifts ($r = 1$), the idempotent $e_{X-1} \in \C[GL_1(k_v)]$ is the group mean $|GL_1(k_v)|^{-1}\sum_{s \in GL_1(k_v)} [s]$; for any $\chi_v \neq 1$ and $l \neq 0$, Lemma~\ref{lem:blocks-and-hyperplanes}(d) gives $h_{\chi_v, l} \cdot e_{X-1} = 0$, so every form in the image of $\bigotimes_{v \in M} e_{X-1}$ is killed by all nontrivial hyperplane sums at $M$, and $2\cdot 1 + 2N + 3 = 2N + 5 < n$. For point forms, let $A \in K_0(n)$ be the point lift with columns $Y_v$ at $v \in M$ and rows $e'$ equal to rows $e$ of $1_n$ at $w \in Q$. If $k \in K_0(l)$ satisfies $m = x^{-1}\operatorname{diag}(1, k)x \in K_0(n)$, $\bar m_v Y_v = Y_v$ at $v \in M$, and $\bar m_w^T \iota_{e'} = \iota_{e'}$ at $w \in Q$ (automatic for all $k \in K_0(l)$ when $x_w = 1$, since $e'$ lies in the $I_N$-block), then $(x A)^{-1}\operatorname{diag}(1, k)(x A)$ fixes $\iota_e$ at $v \in M$ and rows $e$ at $w \in Q$, so it fixes $\Xi$ by Lemma~\ref{lem:bottom-aux}(e); part~(c) then gives $\mathcal{S}_K(f) = 0$. Finally, for a divided lattice $L = \gamma \widehat{\mathcal{O}}_E^n$ ($\gamma$ supported at $M$) and $k \in K_0(l)$ congruent to $1$ modulo $\varpi^2$, $\gamma^{-1}\operatorname{diag}(1, k)\gamma \in K_0(n)$ is congruent to $1$ modulo $\varpi$ at $M$ and fixes the $I_N$-block at $Q$, hence fixes $\Xi$; taking $C(\zeta) = \operatorname{Cartan}(y, \bar\zeta)$ (which is conjugate-linear and $U(I_l)(\R)$-equivariant) yields vanishing of the class sum of inner products of product forms with $\Xi$.
+\end{proof}
+
+\subsection{Summary: periods of false lifts vanish}\label{subsec:false-lifts}
+
+\begin{theorem}[Tower of descents and false-lift periods]\label{thm:false-lifts}
+Let $O = (W, I_n)$ be a descent pair of ranks $r < n$ whose archimedean parameter $l_0$ on $W$ corresponds to the parameter of $O$ on $I_n$, and assume $\chi_w \neq 1$ for every $w \in Q$ and $2r + 2N + 3 < n$ for a finite index set $N$. Let $\Xi \in \mathcal{A}(O)$ be a form killed by the normalized theta descent $\mathcal{D}_O$ to $W$, by all nontrivial hyperplane sums at the chosen places $M$, and by the Hecke polynomial operator $H_w(X_*)$ at a split place $w \notin S_O \cup \overline{S_O}$ evaluated at the lift root $X_* = X_{O,w}$ of modulus $q_w^{1 - n + r/2}$. Then:
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Bottom of the tower.)} All theta descents to $W$ of the conjugate matrix coefficient of $\Xi$ at any weight vector $\zeta$, with Schwartz data vacuum outside $S_O \cup \overline{S_O}$, vanish identically.
+\item \emph{(Hyperbolic-plane step.)} Vanishing of all such theta descents passes inductively from $W$ to $W \oplus \mathbb{H}^N$, with twisting character $\chi_W \upsilon^N$.
+\item \emph{(Vanishing of periods.)} For any orthogonal decomposition $I_n = I_N \oplus I_l$, every theta period of $\Xi$ over $U(I_l)$ against conjugate $(W, I_l)$-theta kernels (with data vacuum outside $S_O \cup \overline{S_O}$), written as a class sum over any stabilizing level $K \subset K_0(l)$, vanishes.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Parts~(a), (b), and~(c) follow directly from Subsection~\ref{subsec:onelift-false-full} above: part~(a) follows from Theorem~\ref{thm:bottom-of-tower} and the highest-vector reduction in Theorem~\ref{thm:onelift-false-full}(a); part~(b) is Theorem~\ref{thm:hyperbolic-step}; and part~(c) is Theorem~\ref{thm:onelift-false-full}(b)--(c).
+\end{proof}

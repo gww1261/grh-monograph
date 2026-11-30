@@ -1,0 +1,80 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{array,booktabs,longtable}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{notation}[theorem]{Notation}
+
+\newcommand{\lean}[1]{{\ttfamily\small\def\_{\textunderscore\allowbreak}#1}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\hgt}{\operatorname{ht}}
+\newcommand{\rem}{\mathrm{rem}}
+\newcommand{\main}{\mathrm{main}}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+
+\title[Paper III: Global Harmonic Analysis and Theorem B]{The Riemann Hypothesis via the Alp\"oge--Claude Method,\\Paper~III: Global Harmonic Analysis and Proof of Theorem~B}
+\author{Joowon Seo}
+\date{29 November 2026}
+\subjclass[2020]{11M26, 11F70, 11F72, 11L05}
+\thanks{Prepared in collaboration with Claude Opus 5.5 and Gemini 4 Neon. This five-paper monograph series provides a human-readable mathematical exposition of the Alp\"oge--Claude proof of the Generalized Riemann Hypothesis and the Riemann Hypothesis~\cite{Alpoge}, corresponding to the Lean~4 formalization \texttt{grh-lean} by L.~Sernau et al.\ (Anthropic) and Claude~\cite{GRHLean} (commit \texttt{72fead10}, Lean~v4.35.0, Mathlib commit \texttt{56a00585}), released under the Apache License~2.0 (Copyright~2026 Anthropic, PBC)}
+
+\raggedbottom
+\begin{document}
+\sloppy
+\begin{abstract}
+This is Paper~III of a strictly acyclic five-paper monograph series establishing the Generalized Riemann Hypothesis for Dirichlet $L$-functions via the Alp\"oge--Claude method. Relying solely on the admissible data and grid objects of Paper~I and the local discrete-series, real Bessel, and floor-and-shell sieve systems of Paper~II, we prove Theorem~B in complete, self-contained, bottom-up detail: equality of Hecke multiplicities, unfolding of vector-valued Poincar\'e series and square expansion (U1)--(U3) and (E1a)--(E1b), functions of positive type and singular-minor criteria, rarity of bad representation types via Green's character theory for $\mathrm{GL}_r(\mathbb{F}_q)$, Kloosterman sums, Siegel's top bound, and the global one-sided Poisson sieve (E2)--(E4), Schur's test, the three-step link gain, and Siegel's lemma sublattice pair counts for remaining terms (RT1)--(RT3), second-moment bounds over the residue group, and the near-isometry and few-translates assembly of Theorem~B.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\input{sections/intro}
+
+\part{Unfolding, Bad Types, Main Term, and Remaining Terms}
+\input{sections/48a-multiplicities-and-setup}
+\input{sections/48b-square-expansion}
+\input{sections/32-unfolding}
+\input{sections/35-positivetype}
+\input{sections/34-badtypes}
+\input{sections/49-mainterm-inputs}
+\input{sections/33-mainterm}
+\input{sections/50a-rt1-rt2}
+\input{sections/50b-rt3}
+\input{sections/36-remaining-terms}
+
+\part{Second Moments and Final Assembly of Theorem B}
+\input{sections/31-secondmoment}
+\input{sections/30-spanning}
+\input{sections/19-thmB}
+
+\appendix
+\input{sections/appendix-lean-table}
+
+\makeatletter
+\def\sectionname{}
+\makeatother
+\input{sections/refs}
+\end{document}

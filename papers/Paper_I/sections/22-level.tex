@@ -1,0 +1,240 @@
+\section{The level prime \texorpdfstring{$N$}{N}}\label{sec:level}
+
+\subsection{Local set-up}
+Recall that $N\equiv1\pmod{q_2^2}$ splits completely in $E$, and $N=\pi_N\bar\pi_N$ in $E$. The embedding $\iota_N:\C\to\C_N$ and an infinite place
+$\tau\in\Phi$ induce a prime $\mathfrak P_\tau$ of $E$ above $N$; let $\Sigma_N=\{\bar{\mathfrak P}_\tau:\tau\in\Phi\}$. This is a set of places
+above $N$ containing exactly one of each conjugate pair, so $U(X_j)(\Q_N)\cong\prod_{w\in\Sigma_N}GL_{n_j}(E_w)$ with $E_w=\Q_N$.
+Write $O=\prod_{w\in\Sigma_N}\Z_N$, and index a basis of $X_j$ by $X_j=I_j\sqcup\{\ast\}$, the last index $\ast$ being distinguished.
+At $\Sigma_N$ let $L_j$ be the lattice spanned by the standard basis with the last vector replaced by $\pi_N$ times it, and $\delta_j$ the
+point carrying the standard lattice to $L_j$. The level of $X_j$ is the subgroup of the principal level whose last row is
+$\equiv(0,\dots,0,1)\bmod\pi_N$.
+
+\subsection{Lift laws}\label{subsec:liftlaw}
+In this subsection $P$ is any finite set of places of residue field $\Z/N$, $O=\prod_{w\in P}O_w$, and $\pi,\pi',\pi''$ are representations of
+$GL_{n+1}$, $GL_{n'+1}$, $GL_{n''+1}$ of $\prod_{w\in P}E_w$, written $\rho$. Let $e$ be the last basis vector and
+\[
+D=\mathrm{diag}(1,\dots,1,N^{-1}),\qquad \psi_N(y)=\psi(-y/N)\quad(y\in(\Z/N)^P),
+\]
+with $\psi$ the fixed additive character of $\mathbb A_{E,f}$. For $f$ a function of matrices modulo $N$, $\mathrm{lift}(f)$ is $T\mapsto f(T\bmod N)$ on integral
+matrices and $0$ elsewhere. For $y=(v,u)^{\mathsf T}$ with unit last entry $u\in(O/NO)^\times$, $k_y\in GL_{n+1}(O)$ is an integral matrix whose last column and last row are
+both $y$ modulo $N$ (it exists by lifting the symmetric matrix $\bigl(\begin{smallmatrix}I_n+u^{-1}vv^{\mathsf T}&v\\ v^{\mathsf T}&u\end{smallmatrix}\bigr)$, whose determinant is $u$ by Schur complement).
+
+\begin{definition}[Lift laws]\label{def:up}\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item $\mathrm{Up}=\rho(D)\sum_{y}\psi_N(y_\ast)\,\rho(k_y)$, the sum over $y\in((\Z/N)^P)^{n+1}$ with $y_\ast$ a unit.
+\item Data on integral $(n'+1)\times(n+1)$ matrices $T$ (all vanish off the integral matrices): the \emph{direct datum} $\mathrm{dir}(T)=\mathbf 1[Te\equiv e]$; the
+\emph{last-row datum} $\mathrm{row}(T)=\mathbf 1[e^{\mathsf T}T\equiv e^{\mathsf T}]$; the \emph{mirror datum} $\mu(T)=\psi_N(T_{\ast\ast})$; for a vector $y$ modulo $N$,
+$\mathrm{col}_y(T)=\mathbf 1[Te\equiv y]$ and $\mathrm{ch}_y(R)=\psi_N(\langle R_{\ast,\cdot},y\rangle)$ (the last row of $R$ paired with $y$).
+\item A vector $\varphi\in\pi$ is \emph{ramified} if for each $w\in P$ it has the form $\psi-\rho(x)\psi$ for an integral unit scalar $x\in O^\times$ that is $\equiv1\bmod N$ at the places
+other than $w$.
+\item A family of linear maps $L(\Psi):\pi\to\pi'$, linear in the datum $\Psi$, obeys the \emph{lift law} with factor $\gamma$ if
+\begin{itemize}
+\item[(L1)] $\rho'(b)\,L\bigl(\mathrm{lift}(T\mapsto f(\bar bT\bar a))\bigr)\,\rho(a)=L(\mathrm{lift}f)$ for $a\in GL_{n+1}(O)$, $b\in GL_{n'+1}(O)$ and all $f$ ($\bar a,\bar b$ the reductions);
+\item[(L2)] $\rho'(D)\,L(\mathrm{row})=\gamma\,L(\mathrm{dir})\,\rho(D)$.
+\end{itemize}
+\end{enumerate}
+\end{definition}
+
+Note that $D^{-1}TD$ is integral with last row $\equiv e^{\mathsf T}$ if and only if $T$ is integral with last column $\equiv e$: the entries of $D^{-1}TD$ are
+$T_{ij}$ off the last row and column, $NT_{\ast j}$ in the last row, $N^{-1}T_{i\ast}$ in the last column and $T_{\ast\ast}$ in the corner. Also $\mathrm{ch}_e=\mu$ and $\mathrm{col}_e=\mathrm{dir}$.
+
+\begin{lemma}[Scalars]\label{lem:law-scalars}
+Let $L$ obey the lift law. (i) $L(\mathrm{lift}f)$ commutes with integral unit scalars and maps ramified vectors to ramified vectors; so does $\mathrm{Up}$.
+(ii) If $f(Tx)=f(T)$ for every unit scalar $x$ that is $\equiv1$ away from $w$, then $L(\mathrm{lift}f)$ kills ramified vectors.
+\end{lemma}
+\begin{proof}
+(i) Apply (L1) with $a=x$, $b=x^{-1}$: $f(\bar x^{-1}T\bar x)=f(T)$, so $\rho'(x)^{-1}L(f)\rho(x)=L(f)$. Then $L(f)(\psi-\rho(x)\psi)=L(f)\psi-\rho'(x)L(f)\psi$ is ramified.
+$\mathrm{Up}$ is a combination of $\rho(D)\rho(k_y)$, and scalars are central. (ii) Apply (L1) with $a=x$, $b=1$: $L(f)\rho(x)=L(f)$, so
+$L(f)(\psi-\rho(x)\psi)=0$.
+\end{proof}
+
+\begin{lemma}[Unit corner]\label{lem:unit-corner}
+On ramified vectors, $L(\mu)=L(\mu\cdot\mathbf 1[T_{\ast\ast}\text{ a unit at every }w])$.
+\end{lemma}
+\begin{proof}
+Sort $\mu$ by the value $t$ of the corner modulo $N$: $\mu=\sum_t\psi_N(t)\,\mathbf 1[T_{\ast\ast}\equiv t]$. If $t_w=0$ then $\mathbf 1[T_{\ast\ast}\equiv t]$ is invariant under
+$T\mapsto Tx$ for unit scalars $x\equiv1$ away from $w$, so its lift kills ramified vectors by Lemma~\ref{lem:law-scalars}(ii).
+\end{proof}
+
+\begin{lemma}[Mirror lifts]\label{lem:mirror}
+Let $L$ obey the lift law with factor $\gamma$ and $\varphi$ be ramified. Then
+\[
+\rho'(D)L(\mu)\varphi=\mathrm{Up}'\bigl(L(\mathrm{dir})\varphi\bigr)=\gamma\,L(\mathrm{dir})(\mathrm{Up}\,\varphi),
+\]
+in particular $\mathrm{Up}'\circ L(\mathrm{dir})=\gamma\,L(\mathrm{dir})\circ\mathrm{Up}$ on ramified vectors.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:unit-corner} restrict $\mu$ to unit corners. \emph{First equality.} Sort by the last column $y$ modulo $N$ (its last entry is a unit):
+$\mu\cdot\mathbf 1[T_{\ast\ast}\text{ a unit}]=\sum_y\psi_N(y_\ast)\,\mathbf 1[Te\equiv y]$. Since $\mathbf 1[Te\equiv y]=\mathrm{dir}(k_y^{-1}T)$, (L1) with $a=1$, $b=k_y^{-1}$ gives
+$L(\mathbf 1[Te\equiv y])=\rho'(k_y)L(\mathrm{dir})$. Summing and applying $\rho'(D)$ gives $\mathrm{Up}'L(\mathrm{dir})\varphi$.
+\emph{Second equality.} Sort instead by the last row $y^{\mathsf T}$: $\mathbf 1[e^{\mathsf T}T\equiv y^{\mathsf T}]=\mathrm{row}(Tk_y^{-1})$, so by (L1) with $a=k_y^{-1}$, $b=1$ the term is
+$L(\mathrm{row})\rho(k_y)$. By (L2), $\rho'(D)L(\mathrm{row})\rho(k_y)\varphi=\gamma L(\mathrm{dir})\rho(D)\rho(k_y)\varphi$, and the sum over $y$ with weights $\psi_N(y_\ast)$ is
+$\gamma L(\mathrm{dir})\mathrm{Up}\,\varphi$.
+\end{proof}
+
+\begin{lemma}[Gluing]\label{lem:glue}
+Let $L:\pi\to\pi'$ and $L':\pi'\to\pi''$ obey lift laws and $\varphi$ be ramified. Then
+$\sum_yL'(\mathrm{ch}_y)L(\mathrm{col}_y)\varphi=\#\mathrm{Prim}\cdot L'(\mu)L(\mathrm{dir})\varphi$, the sum over all vectors $y$ modulo $N$ of the middle space and $\mathrm{Prim}$ the
+set of those that are non-zero at every $w\in P$.
+\end{lemma}
+\begin{proof}
+If $y_w=0$, then $\mathrm{col}_y(Tx)=\mathbf 1[x\,Te\equiv y]=\mathrm{col}_y(T)$ for unit scalars $x\equiv1$ away from $w$, so $L(\mathrm{col}_y)\varphi=0$ by Lemma~\ref{lem:law-scalars}(ii).
+If $y\in\mathrm{Prim}$, choose $k$ integral invertible with $ke\equiv y$. Then $\mathrm{col}_y(T)=\mathrm{dir}(\bar k^{-1}T)$ and
+$\mathrm{ch}_y(R)=\mu(R\bar k)$; by (L1) for $L$ and for $L'$, $L(\mathrm{col}_y)=\rho'(k)L(\mathrm{dir})$ and $L'(\mathrm{ch}_y)\rho'(k)=L'(\mu)$. So every primitive term equals $L'(\mu)L(\mathrm{dir})\varphi$.
+\end{proof}
+
+\begin{theorem}[All lifts become direct]\label{thm:all-direct}
+Let $L_j:\pi_j\to\pi_{j+1}$ obey lift laws with factors $\gamma_j$, let $d_i$ be scalars and define the glued double lift
+$\mathcal G_i=d_i\,\rho_{2i+2}(D)\sum_yL_{2i+1}(\mathrm{ch}_y)L_{2i}(\mathrm{col}_y):\pi_{2i}\to\pi_{2i+2}$. Write $C_j=L_{j-1}(\mathrm{dir})\circ\dots\circ L_0(\mathrm{dir})$.
+For ramified $\varphi$ and every $p\ge0$,
+\[
+\mathcal G_{p-1}\circ\dots\circ\mathcal G_0(\varphi)=\Bigl(\prod_{i<p}d_i\,\#\mathrm{Prim}_{2i+1}\prod_{l<2i+2}\gamma_l\Bigr)\,C_{2p}(\mathrm{Up}^p\varphi).
+\]
+\end{theorem}
+\begin{proof}
+\emph{One glued lift.} For ramified $\varphi$, Lemma~\ref{lem:glue}, then Lemma~\ref{lem:mirror} (second equality) for $L_{2i+1}$ applied to the ramified vector
+$L_{2i}(\mathrm{dir})\varphi$ (Lemma~\ref{lem:law-scalars}(i)), then Lemma~\ref{lem:mirror} (last statement) for $L_{2i}$, give
+$\mathcal G_i\varphi=d_i\,\#\mathrm{Prim}\,\gamma_{2i+1}\gamma_{2i}\,L_{2i+1}(\mathrm{dir})L_{2i}(\mathrm{dir})\,\mathrm{Up}\,\varphi$.
+\emph{Induction.} Iterating the last statement of Lemma~\ref{lem:mirror}, $\mathrm{Up}\circ C_j=(\prod_{l<j}\gamma_l)\,C_j\circ\mathrm{Up}$ on ramified vectors; all vectors involved are ramified by Lemma~\ref{lem:law-scalars}(i). If the claim holds for $p$, apply the one-lift step
+to the ramified vector $C_{2p}(\mathrm{Up}^p\varphi)$ and move the new $\mathrm{Up}$ through $C_{2p}$ at the cost $\prod_{l<2p}\gamma_l$; with $\gamma_{2p}\gamma_{2p+1}$ this is
+$\prod_{l<2p+2}\gamma_l$.
+\end{proof}
+
+\subsection{The theta lifts at \texorpdfstring{$N$}{N}}\label{subsec:atN}
+Let $\pi_j$ be the forms on $X_j$ with $GL_{n_j}$ at $\Sigma_N$ acting by right translation. For a finite datum $v$ of $\mathrm{Hom}(X_j,X_{j+1})$ and
+a function $\Psi$ of matrices at $\Sigma_N$, $S(\Psi)v$ puts $\Psi$ at $\Sigma_N$ on $v$, and
+\[
+\mathrm{lift}^N_j(v)(\Psi)\varphi=\rho(\delta_{j+1})\,\Theta_{S(\Psi)v}\bigl(\rho(\delta_j)^{-1}\varphi\bigr),
+\]
+the $j$-th theta lift (Section~\ref{sec:objects}) read in bases of $L_j$, $L_{j+1}$. Let $\chi_{j,r}(g)=\chi_j(\det g)\,|\det g|^{-r/2}$ for the base change $\chi_j$ of the
+$j$-th lift character.
+
+\begin{itemize}
+\item[(F4)] (Schr\"odinger-model equivariance; \cite[\S\S1--2]{Weil}, \cite[Ch.~I]{Kudla1996}):
+$\Theta_{S(T\mapsto\Psi(k^{-1}Tg))v}\varphi=\frac{\chi_{j+1,n_{j+1}}(g)}{\chi_{j+1,n_j}(k)}\,\rho(k)\,\Theta_{S(\Psi)v}(\rho(g)^{-1}\varphi)$.
+\end{itemize}
+
+\noindent\emph{Direct verification of \textup{(F4)} in our unitary normalisation.}
+At each split place $w\in\Sigma_N$, $E_w=\Q_N$ and the unitary groups split as $U(X_j)(E_w)\cong\mathrm{GL}_{n_j}(E_w)$ and $U(X_{j+1})(E_w)\cong\mathrm{GL}_{n_{j+1}}(E_w)$.
+In the local Schr\"odinger model of the Weil representation $\omega_{j+1}$ on $\mathcal{S}(M_{n_{j+1}\times n_j}(E_w))$, the pair $(g,k)\in\mathrm{GL}_{n_j}(E_w)\times\mathrm{GL}_{n_{j+1}}(E_w)$ acts linearly on matrices $T\in M_{n_{j+1}\times n_j}(E_w)$ by $T\mapsto k^{-1}Tg$ with volume Jacobian $|\det k|^{-n_j}|\det g|^{n_{j+1}}$.
+In our unitary normalisation, the square-root Jacobian $|\det k|^{-n_j/2}|\det g|^{n_{j+1}/2}$ combines with the splitting character $\chi_{j+1}(\det k)/\chi_{j+1}(\det g)$ to give
+\[
+\bigl(\omega_{j+1}(g,k)\Psi\bigr)(T)
+=\frac{\chi_{j+1,n_j}(k)}{\chi_{j+1,n_{j+1}}(g)}\,\Psi(k^{-1}Tg),
+\]
+where $\chi_{j+1,r}(h)=\chi_{j+1}(\det h)\,|\det h|^{-r/2}$ as above.
+Solving for $\Psi'(T):=\Psi(k^{-1}Tg)$ yields $\theta_{S(\Psi')v}(h,h')=\frac{\chi_{j+1,n_{j+1}}(g)}{\chi_{j+1,n_j}(k)}\,\theta_{S(\Psi)v}(hg,h'k)$ for the adelic theta kernel.
+Integrating against $\varphi(h)$ over $[U(X_j)]$ and changing variables $h\mapsto hg^{-1}$ (using right-invariance of the Haar measure) directly gives
+\begin{align*}
+\bigl(\Theta_{S(\Psi')v}\varphi\bigr)(h')
+&=\frac{\chi_{j+1,n_{j+1}}(g)}{\chi_{j+1,n_j}(k)}\int_{[U(X_j)]}\theta_{S(\Psi)v}(h,h'k)\,\varphi(hg^{-1})\,dh \\
+&=\frac{\chi_{j+1,n_{j+1}}(g)}{\chi_{j+1,n_j}(k)}\,\bigl(\rho(k)\,\Theta_{S(\Psi)v}(\rho(g)^{-1}\varphi)\bigr)(h'),
+\end{align*}
+establishing~\textup{(F4)} directly with no appeal to Lemma~\ref{lem:law-N} or Theorem~\ref{thm:pI-levelN-full}.
+
+\begin{lemma}\label{lem:law-N}
+$\Psi\mapsto\mathrm{lift}^N_j(v)(\Psi)$ obeys the lift law at $P=\Sigma_N$ with factor $\gamma_j=\chi_{j+1,n_{j+1}}(D^{-1}_{(j)})/\chi_{j+1,n_j}(D^{-1}_{(j+1)})$, where $D^{-1}_{(j)}=\mathrm{diag}(1,\dots,1,N)$ of
+size $n_j$ at $\Sigma_N$; and $\|\iota_N\gamma_j\|\le1$.
+\end{lemma}
+\begin{proof}
+(L1) is (F4) with integral $k,g$ (conjugated by $\delta_j,\delta_{j+1}$, which normalise the integral matrices of the marked lattices), as the characters are
+unramified above $N$ and so trivial on integral matrices. (L2) is (F4) with $k$ and $g$ the two matrices $D$, by the identity
+$\mathrm{row}(D^{-1}TD)=\mathrm{dir}(T)$ noted above. Finally both determinants in $\gamma_j$ are the same idele (equal to $N$ at the places of $\Sigma_N$ and $1$ elsewhere), so the
+values of $\chi_{j+1}$ cancel and $\gamma_j=|\det D^{-1}_{(j)}|^{-(n_{j+1}-n_j)/2}=N^{(n_{j+1}-n_j)\#\Sigma_N/2}$, a power of $N$ with non-negative exponent; its $\iota_N$-norm is $\le1$.
+\end{proof}
+
+\begin{lemma}[Character values]\label{lem:char-N}
+For $i\le2m$, $r\in\Z_{\ge0}$, and $S\subset\Sigma_N$ let $g_S=\mathrm{diag}(1,\dots,1,N)$ at the places of $S$ and $1$ elsewhere. Then
+$\|\iota_N\chi_{i,r}(g_S)\|\le\prod_{\tau:\bar{\mathfrak P}_\tau\in S}N^{2b}$. Consequently, for $0\le i\le\varrho:=m/2-1$ the glued factor
+$c_i=\chi_{2i+2,n_{2i+1}}(g_{\Sigma_N\setminus S_\pi})\,\chi_{2i+1,n_{2i+1}}(g_{S_\pi\cap\Sigma_N})$, with $S_\pi$ the places dividing $\pi_N$, satisfies $\|\iota_Nc_i\|\le N^{2fb}$.
+\end{lemma}
+\begin{proof}
+The factor $|\det g_S|^{-r/2}$ is a non-negative power of $N$ and only decreases the norm, so take $r=0$. The character
+$\chi_i$ has weight $\kappa_i(\tau)\le2b$ at $\tau$, so $\|\iota_N\chi_i(\det g_S)\|=\prod_\tau\|\iota_N(\det g_S)_\tau\|^{\kappa_i(\tau)}$. Since $g_S$ is
+unitary, its determinant at $\tau$ is the inverse conjugate of the determinant at the conjugate place: it is $N^{-1}$ if $\bar{\mathfrak P}_\tau\in S$ and $1$ otherwise. This gives
+the bound. For $c_i$, each $\tau$ has $\bar{\mathfrak P}_\tau\in\Sigma_N$, so lies in exactly one of $S_\pi\cap\Sigma_N$ and $\Sigma_N\setminus S_\pi$; there are $f$ places $\tau$.
+\end{proof}
+
+For a twist $\vartheta$ of level $q=\mathrm{Nm}\,Q(\vartheta)$ and a tuple $x=(x_0,\dots,x_{m-1})$ of admissible finite adelic translations (integral at all places prime to $Mq$), let $\Phi_{\mathrm{tr}}(x,j)$ denote the translated integral vacuum on $\mathrm{Hom}(X_j,X_{j+1})$ at translation $x_j$ (trivial, i.e.\ equal to the vacuum, at the places above $N$ since $N\nmid Mq$). A \emph{chain datum} $\Psi$ for $\vartheta$ is a finitely supported function on admissible tuples $x$ with values integral away from $q$ whose glued tensor is jointly invariant under the principal level; its \emph{composite lift} $B_{\vartheta,\Psi}$ is the restriction to $Y_m$ of the sum over $x$ with weights $\Psi(x)$ of the $m/2=\varrho+1$ glued double lifts on $X_0\to X_2\to\dots\to X_m$.
+
+\begin{itemize}
+\item[(F5)] (Double-lift translation formula; \cite{Weil,Liu2025}): For data $v_j$ trivial (the vacuum) at the places above $N$, the double lift
+$X_{2i}\to X_{2i+1}\to X_{2i+2}$ by the glued datum $\mathrm{Glue}(v_{2i}\otimes v_{2i+1})$ (the sum over $y$ modulo $N$ at $\Sigma_N$ of the translates of
+$v_{2i}\otimes v_{2i+1}$ by the last column $-y/N$ and the last row $-\bar y/N$), read in bases of $L_{2i}$ and $L_{2i+2}$, equals
+$c_i\,\rho(D)\sum_y\mathrm{lift}^N_{2i+1}(v_{2i+1})(\mathrm{ch}_y)\,\mathrm{lift}^N_{2i}(v_{2i})(\mathrm{col}_y)$. Indeed, in the Schr\"odinger model at $w\in\Sigma_N$, a Heisenberg translate of $v_{2i}\otimes v_{2i+1}$ by $(-y/N,-\bar y/N)$ shifts the last column of $T_1\in M_{n_{2i+1}\times n_{2i}}(O)$ by $-y/N$ (yielding $\mathrm{col}_y$ after conjugating into $L_{2i},L_{2i+1},L_{2i+2}$ via $\delta_j$ and extracting $c_i$ and $\rho(D)$) and multiplies $T_2\in M_{n_{2i+2}\times n_{2i+1}}(O)$ by the additive character $\psi_N(\langle(T_2)_{\ast,\cdot},y\rangle)=\mathrm{ch}_y(T_2)$.
+\item[(F6)] (Translated direct-datum bound; \cite{Liu2025}): Let $\Theta$ be the datum $S(\mathrm{dir})$ put on the translated vacuum $\Phi_{\mathrm{tr}}(x,j)$.
+Expanding $\mathrm{dir}(T)=\mathbf 1[Te\equiv e\pmod N]$ on $M_{n_{j+1}\times n_j}(O)$ as $N^{-fn_{j+1}}\sum_{v\in(\Z/N)^{fn_{j+1}}}\psi_N(\langle v,Te-e\rangle)$ and multiplying by $N^{2fn_{j+1}n_j}$ clears the denominator and expresses $N^{2fn_{j+1}n_j}\Theta$ as an $N$-integral combination of Heisenberg translates of the integral vacuum with simple poles above $N$ located at the induced places $\mathfrak P_\tau$.
+\end{itemize}
+
+\begin{lemma}[Direct lifts lose little]\label{lem:direct-N}
+For $j<m$ and $x$ in the support of a chain datum, $\mathrm{lift}^N_j(\Phi_{\mathrm{tr}}(x,j))(\mathrm{dir})$ raises $N$-adic gauges from the base point $\delta_j$ to $\delta_{j+1}$ by at most $N^{fb}$.
+\end{lemma}
+\begin{proof}
+Translating by $(\delta_j,\delta_{j+1})$ reduces this to the claim that $\Theta$ of (F6) raises gauges from $1$ to $1$ by at most $N^{fb}$. There is an integer $\delta\in O_K$
+lying in every $\mathfrak P_\tau$ with $\|\iota_N(\bar\delta d)\|\ge1$: reduce $O_K$ modulo the prime induced by $\iota_N$, a field with
+$N$ elements, let $c\in\Z$ be the residue of the generator $\beta_K$ and take $\delta=\beta_K-c$; then $\delta\in\mathfrak P_\tau$, while $\bar\delta d$ is a unit because $N\nmid d$ and
+$\bar\beta_K-c\not\equiv0$. Multiplying by $\delta$ clears the simple poles of (F6), so $N^{2fn_{j+1}n_j}\Theta$ is standard data of level $\delta$ at $N$. The scale of the
+$j$-th lift kernel is $\bar\pi_M\cdot\lambda_{\mathrm{jet}}$ with $\pi_M$ prime to $N$, so by Proposition~\ref{prop:raises-entries} and Theorem~\ref{thm:std-int} this datum raises gauges by at most
+$(1/\|\iota_N(\bar\delta d)\|)^L\le1$. Hence $\Theta$ raises gauges by at most $\|\iota_NN^{2fn_{j+1}n_j}\|^{-1}=N^{2fn_{j+1}n_j}\le N^{fb}$, because $2n_m^2\le b$ (the ranks are
+$\le n_m\le40x^{5.5}$ and $b\ge x_1^{10^6}$).
+\end{proof}
+
+\begin{theorem}[Valuation at $N$]\label{thm:val-N}
+There is $c\in\C$ with $\|\iota_Nc\|\le N^{mfb}$ such that for every chain datum $\Psi$ and every ramified source form $\varphi$,
+$B_{\vartheta,\Psi}\varphi=c\cdot\mathrm{res}_{Y_m}\sum_x\Psi(x)\,C^{(x)}_m(\mathrm{Up}^{m/2}\varphi)$, with $C^{(x)}_m$ the composite of the $m$ direct lifts $\mathrm{lift}^N_j(v_{x,j})(\mathrm{dir})$.
+If moreover $\mathrm{Up}^{m/2}\varphi$ is integral for $L_0$ (gauge $\le1$ at $\delta_0$), then $B_{\vartheta,\Psi}\varphi$ has $N$-adic gauge $\le N^{2mfb}$.
+\end{theorem}
+\begin{proof}
+The composite lift $B_{\vartheta,\Psi}$ is the restriction to $Y_m$ of the chain of $m/2=\varrho+1$ glued double lifts with the glued tensor of $\Psi$. The translations in the support of $\Psi$ are admissible, hence integral at the places above $N$ ($N\nmid Mq$), so the data $v_{x,j}$ are the vacuum
+there and (F5) applies. Ramified source forms are ramified vectors at $\Sigma_N$ in the sense of Definition~\ref{def:up}(c). Theorem~\ref{thm:all-direct} with
+$d_i=c_i$, Lemma~\ref{lem:law-N} and Lemma~\ref{lem:char-N} give the identity with $c=\prod_{i\le\varrho}c_i\,\#\mathrm{Prim}\prod_l\gamma_l$, and
+$\|\iota_Nc\|\le N^{2fb(\varrho+1)}=N^{mfb}$, as $\#\mathrm{Prim}$ is an integer and $\|\iota_N\gamma_l\|\le1$. For the bound, $C^{(x)}_m$ raises gauges from $\delta_0$ to $\delta_m$ by at most
+$N^{mfb}$ (Lemma~\ref{lem:direct-N} and composition); the coefficients $\Psi(x)$ are integral away from $q$, and $N\nmid q$; gauges are ultrametric. A
+bound at $\delta_m$ gives the same bound for the restriction to $Y_m$ at $1$: the change of lattice cancels the normalising division by the last entry in the restriction map. In total the gauge is $\le N^{mfb}\cdot N^{mfb}$.
+\end{proof}
+
+\subsection{The colength at \texorpdfstring{$N$}{N}}\label{subsec:colengthN}
+Let $\mathcal A_\iota,\mathcal A^L,\mathcal A^\vee$ be the source forms whose values are $N$-integral at the base points $1$, $\delta_0$ and $\delta_0^\vee$ (the dual lattice point), i.e. with gauge $\le1$ there, and $\mathcal A'=\{\varphi:\mathrm{Up}^{m/2}\varphi\in\mathcal A^L\}$. For $u\in X_0$ let
+$\mathrm{sd}(u)=\sum_{(c,i)}\sum_\tau\mathrm{wt}_\tau(i)_u$ be the number of entries $u$ in the tableaux $i$ of the Weyl basis, summed over the pairs of a class $c$ for the level of
+$X_0$ and a basis vector $i$; there are $D_X=\dim(\text{source forms})$ such pairs, the stabilisers being trivial by (F2).
+
+\begin{itemize}
+\item[(F7)] (Lattice inclusions): $\mathcal A_\iota\subset\mathcal A^\vee$ (as $(\delta_0^\vee)^{-1}$ has $N$-integral matrix entries at $\Sigma_N$, equal to $1$ on $\Sigma_N\cap S_\pi$ and $\mathrm{diag}(1,\dots,1,N)$ on $\Sigma_N\setminus S_\pi$) and $\mathrm{Up}(\mathcal A^L)\subset\mathcal A^\vee$ (since $\mathrm{Up}$ averages right translates with root-of-unity coefficients mapping $\delta_0$ into $\delta_0^\vee$-integral points).
+\item[(F8)] (Strong approximation at $N$): For every finite point $c$ there is, by weak approximation at $\Sigma_N$ on $U(X_0)$, a rational point $\gamma$ with $\gamma c\delta_0^\vee$ integral above $N$ and $\gamma c\delta_0=\mathrm{diag}(1,\dots,1,N)_{\Sigma_N}\cdot(\text{integral above }N)$.
+\end{itemize}
+
+\begin{lemma}\label{lem:AL-in-Avee}
+$\mathcal A^L$ has colength dividing $N^{\mathrm{sd}(\ast)}$ in $\mathcal A^\vee$.
+\end{lemma}
+\begin{proof}
+Choose class representatives $c$ as in (F8). A form is determined by its values at the $c$, freely by (F2), and by gauge invariance $\varphi\in\mathcal A^\vee$ means that the
+coordinates of $\varphi(c)$ in the Weyl basis, read through $(\gamma c\delta_0^\vee)^{-1}$, are integral, i.e. that the coordinates in the basis $(\gamma c\delta_0^\vee)\cdot e_i$ are integral.
+Comparing the two base points by (F8), $\varphi\in\mathcal A^L$ means that in the same coordinates (up to an integral change of basis) the coordinate of the tableau $i$ is
+divisible by $N^{\#\{\text{entries }\ast\text{ in }i\}}$, because $\mathrm{diag}(1,\dots,1,N)$ acts on the Weyl basis vector of a tableau by $N$ to the number of its entries equal to the last
+index. So $\mathcal A^L\subset\mathcal A^\vee$ is, in a basis of $\mathcal A^\vee$, the span of the vectors $N^{\alpha_\ast}e_\alpha$, of index $N^{\sum\alpha_\ast}=N^{\mathrm{sd}(\ast)}$
+(the model case: in the free module on monomials $z^\alpha$, the span of $N^{\alpha_i}z^\alpha$ has index $N^{\sum_\alpha\alpha_i}$).
+\end{proof}
+
+\begin{lemma}[Mean degree]\label{lem:mean-degree}
+$\mathrm{sd}(u)$ does not depend on $u\in X_0$, and $k\cdot\mathrm{sd}(u)\le D_X\,f\,a$.
+\end{lemma}
+\begin{proof}
+Up to the number of classes, $\mathrm{sd}(u)$ is the exponent of $2$ in the determinant of the action of $\mathrm{diag}(1,\dots,2,\dots,1)$ ($2$ in position $u$) on the space of
+values, and a permutation matrix conjugates this to the same element with $2$ in position $u'$; so $\mathrm{sd}(u)=\mathrm{sd}(u')$. At each place a basis vector has total degree at most $a$
+in all $k=\#X_0$ variables together (the source weight is $(a,0,\dots,0)$ at the $a$-places and $0$ elsewhere). Summing over the $k$ variables,
+$k\,\mathrm{sd}(u)=\sum_{u'}\mathrm{sd}(u')\le D_X\cdot fa$.
+\end{proof}
+
+\begin{theorem}[Colength at $N$]\label{thm:colength-N}
+For every $i\ge0$ the forms $\varphi\in\mathcal A_\iota$ with $\mathrm{Up}^i\varphi\in\mathcal A^L$ have colength dividing $N^{(i+1)\mathrm{sd}(\ast)}$ in $\mathcal A_\iota$. In particular
+$\mathcal A'\cap\mathcal A_\iota$ has colength dividing $N^e$ with $e\le mfb\,D_X$.
+\end{theorem}
+\begin{proof}
+Let $M_i=\{\varphi\in\mathcal A_\iota:\mathrm{Up}^l\varphi\in\mathcal A^L\text{ for all }l\le i\}$; since $\mathrm{Up}(\mathcal A^L)\subset\mathcal A^\vee$, the condition for $l=i$ alone gives a module containing $M_i$,
+so it suffices to bound $M_i$. $M_0=\mathcal A_\iota\cap\mathcal A^L$ is the kernel of $\mathcal A_\iota\to\mathcal A^\vee/\mathcal A^L$ ((F7)), so its colength divides $N^{\mathrm{sd}(\ast)}$ by
+Lemma~\ref{lem:AL-in-Avee}. For $\varphi\in M_i$, $\mathrm{Up}^{i+1}\varphi=\mathrm{Up}(\mathrm{Up}^i\varphi)\in\mathcal A^\vee$ by (F7), and $M_{i+1}$ is the kernel of $M_i\to\mathcal A^\vee/\mathcal A^L$,
+$\varphi\mapsto\mathrm{Up}^{i+1}\varphi$; since $M_i/M_{i+1}$ embeds into the finite-length torsion module $\mathcal A^\vee/\mathcal A^L$ of colength dividing $N^{\mathrm{sd}(\ast)}$, $[M_i:M_{i+1}]$ divides $N^{\mathrm{sd}(\ast)}$, and multiplicativity of index in the tower $\mathcal A_\iota\supset M_0\supset M_1\supset\dots\supset M_i$ gives $[\mathcal A_\iota:M_i]\mid N^{(i+1)\mathrm{sd}(\ast)}$. For $i=m/2$, Lemma~\ref{lem:mean-degree} gives $e=(m/2+1)\,\mathrm{sd}(\ast)\le(m/2+1)D_Xfa/k\le mfbD_X$, because $a=xb$, $k\ge x^5-2\sqrt x\ge x$ and
+$m/2+1\le m$.
+\end{proof}
+
+

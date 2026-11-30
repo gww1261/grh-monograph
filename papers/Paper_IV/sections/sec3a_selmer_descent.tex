@@ -1,0 +1,1795 @@
+\section{Tied Selmer descent and the twisting theorem}\label{sec:twisting}
+
+We establish in this section a general anticyclotomic twisting theorem
+controlling simultaneously the Selmer groups of finitely many Galois lattices
+and the values of finitely many Stickelberger systems. Throughout the section,
+$E \subset \Omega = \overline{\Q}$ is a CM number field with complex
+conjugation $c \in \operatorname{Aut}(\Omega)$, $\ell$ is a rational prime,
+and $S_0$ is a finite set of finite places of $E$ containing the set
+$S_\ell$ of all places dividing $\ell$. We write $G_E = \operatorname{Gal}(\Omega/E)$,
+$g^c = c g c$ and $g^{-c} = (g^c)^{-1}$ for $g \in G_E$, and $\bar{v}$ for
+the complex conjugate of a finite place $v$ of $E$; for finite sets $S, J$
+of finite places, we set $S \cup J \cup \bar{J} = S \cup \{v, \bar{v} : v \in J\}$.
+Fix an element $g_0 \in G_E$ lying in an inertia group at a place of
+$S_0 \setminus S_\ell$. Let $O$ denote the ring of integers of a finite
+Galois extension of $\Q_\ell$ inside $\overline{\Q}_\ell$, with uniformizer
+$\varpi$, residue field $\kappa_O$, discrete valuation $v_O : O \to \N \cup \{\infty\}$,
+and $\ell$-adic valuation $v : \overline{\Q}_\ell \to \R \cup \{\infty\}$
+normalized by $v(\ell) = 1$, with ring of integers $\overline{\Z}_\ell$.
+For a finitely generated $O$-module $M$ we write $\operatorname{len}_O(M) \in \N \cup \{\infty\}$
+for its composition length and $\operatorname{len}_O^{\mathrm{norm}}(M) = v(\varpi)\operatorname{len}_O(M)$
+for its normalized length (so that $\operatorname{len}_O^{\mathrm{norm}}(O/\ell) = 1$),
+and by abuse of notation we also write $\operatorname{len}_O^{\mathrm{norm}}(x) = v(\varpi) x$
+for the corresponding rescaling of any numerical $O$-length or valuation $x \in \N \cup \{\infty\}$,
+and $\operatorname{len}_O(M/N) = \operatorname{len}_O(M/(M \cap N))$ for the
+relative length of two submodules $M, N$ of a common ambient module. For any
+finite abelian group $X$, $X^* = \operatorname{Hom}(X, \Q/\Z)$ denotes its
+Pontryagin dual.
+
+\subsection{Auxiliary primes, anticyclotomic characters, and tied prime sets}\label{seld:subsec-aux}
+
+\begin{definition}\label{seld:def-aux}
+Let $q \ge 1$ be an integer and let $T$ be a set of finite places of $E$.
+\begin{enumerate}[label=(\alph*)]
+\item A locally constant homomorphism $\chi : G_E \to C$ into a finite abelian
+group $C$ is \emph{anticyclotomic of level $Q$ trivial above $T$} if there
+exists a continuous idele class character $\theta : \mathbb{A}_{E,f}^\times / E^\times \to C$
+which is trivial on every finite idele that is a unit outside $T \cup \bar{T}$
+and congruent to $1$ at every $v \in Q \setminus (T \cup \bar{T})$, such that
+$\chi(\operatorname{Art}(x)) = \theta(x/\bar{x})$ for all $x \in \mathbb{A}_{E,f}^\times$,
+where $\operatorname{Art}$ is the global Artin map. In particular, $\chi$ is
+unramified outside $Q \cup \bar{Q}$, trivial on the decomposition groups
+above $T$, and satisfies $\chi(g^{-c}) = \chi(g)$ for all $g \in G_E$.
+\item \emph{Auxiliary prime data} of level $q$ at a finite place $P$ of $E$
+relative to $T$ consist of a quadruple $(A_P, \gamma_P, \varphi_P, \lambda_P)$
+where $A_P$ is a place of $\Omega$ above $P$, $\gamma_P$ is a chosen
+generator of tame inertia at $A_P$, $\varphi_P$ is an arithmetic Frobenius
+element at $A_P$, and $\lambda_P : G_E \to \Z/q\Z$ is an anticyclotomic
+homomorphism of level $\{P\}$ trivial above $T$, such that
+$q_P := \operatorname{Nm}(P) \equiv 1 \pmod{q}$, $P \notin T$, $\bar{P} \neq P$,
+and $\lambda_P(\gamma_P) = 1 \in \Z/q\Z$.
+\item A finite set $I$ of finite places of $E$ is \emph{auxiliary} for $S_0$
+if every $v \in I$ has prime absolute norm $q_v$ and satisfies
+$v \notin S_0$, $\bar{v} \notin I$, and $\bar{v} \notin S_0$.
+\item Let $\iota$ be an index set, $V_i$ a property of elements of $G_E$ for
+each $i \in \iota$, $W \subseteq G_E$ a subset, and $N \ge 1$. A \emph{set of
+tied primes} of level $\ell^N$ for $(S_0, (V_i), W)$ consists of a finite
+auxiliary set $J$ for $S_0$, a distinguished \emph{first prime} $P_0 \in J$,
+auxiliary prime data $(A_v, \gamma_v, \varphi_v, \lambda_v)$ of level $\ell^N$
+at each $v \in J$ relative to $S_\ell$, and \emph{slopes} $s_{v,i} \in O$
+($v \in J$, $i \in \iota$), satisfying:
+\begin{enumerate}[label=(\roman*)]
+\item for every $v \in J \setminus \{P_0\}$ and $w \in J$,
+$\lambda_w(\varphi_v) = 1$ if $w = P_0$ and $\lambda_w(\varphi_v) = 0$ otherwise;
+\item $\varphi_{P_0} \in W$ and $s_{P_0, i} = 0$ for all $i \in \iota$;
+\item no prime of $S_0 \cup (J \setminus \{P_0\})$ divides the rational prime $q_{P_0}$;
+\item whenever $v \in J$ and $s_{v,i} \neq 0$, both $\varphi_v$ and $\varphi_v^{-c}$
+satisfy $V_i$.
+\end{enumerate}
+For $i \in \iota$ and any $O$-module $B$, the \emph{tie relations} on $J$ for
+index $i$ are the linear conditions
+\begin{equation}\label{seld:eq-ties}
+z(\gamma_v) = s_{v,i}\, z(\varphi_v), \qquad
+z(\gamma_v^{-c}) = s_{v,i}\, z(\varphi_v^{-c}) \qquad (v \in J)
+\end{equation}
+on functions $z : G_E \to B^n$.
+\end{enumerate}
+\end{definition}
+
+To construct the characters $\lambda_P$, we descend a local discrete logarithm
+at $P$ to the idele class group and invoke global class field theory.
+
+\begin{lemma}\label{seld:lem-discrete-log}
+Let $q, k \ge 1$ be integers and let $T$ be a set of finite places of $E$ such
+that $E^\times$ and the $T$-ideles $\mathbb{A}_{E,f}^{\times, T}$ (finite ideles
+that are local units outside $T$) generate $\mathbb{A}_{E,f}^\times$. Let
+$S_{\mathrm{gen}}$ be a finite generating set of the $T$-unit group $\mathcal{O}_{E,T}^\times$.
+Suppose $P \notin T$ is a finite place with $\bar{P} \neq P$ and prime norm
+$q_P = 1 + q k$, let $A_P$ be a place of $\Omega$ above $P$, let $\gamma_P \in I_{A_P}$ be a tame inertia generator at $A_P$, and let $\sigma$
+be an arithmetic Frobenius at $A_P$. If for every $u \in S_{\mathrm{gen}}$ there
+exists $y \in \Omega$ with $y^q = u$ and $\sigma(y) = y$, then there exist a
+continuous homomorphism $\chi : G_E \to \Z/q\Z$ and a continuous idele class
+character $\theta : \mathbb{A}_{E,f}^\times / E^\times \to \Z/q\Z$ such that
+$\chi(\gamma_P) = 1$, $\theta$ vanishes on every $a \in \mathbb{A}_{E,f}^{\times, T}$
+with $a_P \equiv 1 \pmod{P}$, and $\chi(\operatorname{Art}(x)) = \theta(x/\bar{x})$
+for all $x \in \mathbb{A}_{E,f}^\times$.
+\end{lemma}
+
+\begin{proof}
+Choose a local unit $u_0 \in \mathcal{O}_{E_P}^\times$ whose residue generates
+the cyclic group $\kappa_P^\times$ of order $q_P - 1 = q k$ and whose local
+Artin symbol at $A_P$ is $\gamma_P$. Fixing a uniformizer $\pi_P$ of $E_P$,
+the map $t \mapsto t \pi_P^{-v_P(t)} \bmod P$ defines a homomorphism
+$r_P : E_P^\times \to \kappa_P^\times$ sending $u_0$ to a generator $g$ of
+order $q k$ and vanishing on $1 + P \mathcal{O}_{E_P}$. Since $q \mid qk$,
+there is a unique homomorphism $\operatorname{lg} : E_P^\times \to \Z/q\Z$
+factoring through $r_P$ with $\operatorname{lg}(u_0) = 1$. It vanishes on
+$1 + P \mathcal{O}_{E_P}$ and on every $t \in E_P^\times$ with
+$t^k \equiv 1 \pmod{P}$: indeed, writing $r_P(t) = g^e$, we have
+$g^{ek} = 1$, so $qk \mid ek$ and hence $q \mid e$ (as $k \ge 1$).
+
+For any $u \in S_{\mathrm{gen}}$, let $y \in \Omega$ satisfy $y^q = u$ and
+$\sigma(y) = y$. Since $u$ is a unit at $P \notin T$, $y$ is a unit at $A_P$.
+As $\sigma$ is a Frobenius of norm $q_P = 1 + qk$, we have
+$y = \sigma(y) \equiv y^{1+qk} = y u^k \pmod{\mathfrak{m}_{A_P}}$, whence
+$u^k \equiv 1 \pmod{P}$ and therefore $\operatorname{lg}(u) = 0$. Since
+$S_{\mathrm{gen}}$ generates $\mathcal{O}_{E,T}^\times$, $\operatorname{lg}$
+vanishes on all $T$-units. Moreover, $\ker(\operatorname{lg})$ contains the open subgroup $1 + P\mathcal{O}_{E_P}$ and is therefore open in $E_P^\times$, so $\operatorname{lg}$ is continuous.
+
+Because $E^\times \cdot \mathbb{A}_{E,f}^{\times, T} = \mathbb{A}_{E,f}^\times$,
+the natural map $\mathbb{A}_{E,f}^{\times, T} \to \mathbb{A}_{E,f}^\times / E^\times$
+is surjective with kernel $\mathcal{O}_{E,T}^\times$. Since the projection
+$a \mapsto \operatorname{lg}(a_P)$ kills $\mathcal{O}_{E,T}^\times$, it
+descends to a homomorphism $\theta : \mathbb{A}_{E,f}^\times / E^\times \to \Z/q\Z$
+which agrees with $a \mapsto \operatorname{lg}(a_P)$ on the open subgroup
+$\mathbb{A}_{E,f}^{\times, T}$ and is therefore continuous. Set
+$\theta'(x) = \theta(x / \bar{x})$; then $\theta'$ is a continuous idele
+class character. By the existence theorem of global class field theory
+\cite[Ch.~VI]{Neukirch}, there is a continuous homomorphism
+$\chi : G_E \to \Z/q\Z$ with $\chi(\operatorname{Art}(x)) = \theta'(x)$ for
+all $x \in \mathbb{A}_{E,f}^\times$. For the local idele $\iota_P(u_0)$
+supported at $P$, we have $\operatorname{Art}(\iota_P(u_0)) = \gamma_P$,
+while $\overline{\iota_P(u_0)} = \iota_{\bar{P}}(\bar{u}_0) \in \mathbb{A}_{E,f}^{\times, T}$
+has component $1$ at $P$ because $\bar{P} \neq P$. Hence
+$\theta(\overline{\iota_P(u_0)}) = \operatorname{lg}(1) = 0$ and
+$\chi(\gamma_P) = \theta(\iota_P(u_0)) = \operatorname{lg}(u_0) = 1$.
+\end{proof}
+
+\begin{proposition}\label{seld:prop-chebotarev-aux}
+Let $N \ge 0$, let $S$ and $R$ be finite sets of finite places of $E$, and
+let $W$ be a neighborhood in $G_E$ of an element $z$ lying in the normal
+closure of the union of all inertia groups above
+$R \setminus (S \cup \bar{S} \cup S_\ell)$. Then there exist a finite place
+$P \notin R \cup \bar{R}$ of prime norm and auxiliary prime data
+$(A_P, \gamma_P, \varphi_P, \lambda_P)$ of level $\ell^N$ at $P$ such that
+$\varphi_P \in W$, $\lambda_P(\varphi_P) = 0$, and $(A_P, \gamma_P, \varphi_P, \lambda_P)$
+satisfies Definition~\ref{seld:def-aux}(b) relative to every subset
+$T' \subseteq S \cup S_\ell$.
+\end{proposition}
+
+\begin{proof}
+Because the ideal class group of $E$ is finite, we can choose a finite set $T$
+of finite places containing $S \cup \bar{S} \cup S_\ell$, disjoint from
+$R \setminus (S \cup \bar{S} \cup S_\ell)$, such that
+$E^\times \cdot \mathbb{A}_{E,f}^{\times, T} = \mathbb{A}_{E,f}^\times$.
+By Dirichlet's $S$-unit theorem \cite[Ch.~I, \S 11]{Neukirch},
+$\mathcal{O}_{E,T}^\times$ is generated by a finite set $S_{\mathrm{gen}}$.
+For each $u \in S_{\mathrm{gen}}$, choose $y_u \in \Omega$ with
+$y_u^{\ell^N} = u$, and define the open subgroup
+\[
+U = \ker(\chi_{\mathrm{cyc}} \bmod \ell^N) \cap \bigcap_{u \in S_{\mathrm{gen}}} \operatorname{Stab}_{G_E}(y_u) \le G_E.
+\]
+Let $w \in R \setminus (S \cup \bar{S} \cup S_\ell)$, so $w \notin T$ and in
+particular $w \nmid \ell$. Every $u \in S_{\mathrm{gen}}$ is a unit at $w$,
+so the extensions $E(\mu_{\ell^N})/E$ and $E(y_u)/E$ are unramified at $w$;
+hence every inertia group above $w$ (and all its $G_E$-conjugates) lies in
+$U$. Thus $U$ contains the normal closure of the union of all inertia groups above $R \setminus (S \cup \bar{S} \cup S_\ell)$, and
+consequently $z \in U$.
+
+The set of places $P$ of prime norm with $\bar{P} = P$ is finite (they divide
+the discriminant of $E$ over its maximal totally real subfield). By the
+Chebotarev density theorem \cite[Ch.~VII, \S 13]{Neukirch} applied to the
+open neighborhood $U \cap \operatorname{int}(W)$ of $z$, there exist a prime
+$P \notin T \cup R \cup \bar{R}$ of prime norm with $\bar{P} \neq P$, a place
+$A_P \mid P$, and a Frobenius $\sigma$ at $A_P$ such that every Frobenius at
+$A_P$ lies in $U \cap W$. Since $\sigma \in \ker(\chi_{\mathrm{cyc}} \bmod \ell^N)$
+and $P \nmid \ell$, we have $q_P \equiv 1 \pmod{\ell^N}$, say
+$q_P = 1 + \ell^N k$. As $\sigma$ fixes each $y_u$,
+Lemma~\ref{seld:lem-discrete-log} yields $\lambda_P : G_E \to \Z/\ell^N\Z$
+and $\theta$ with $\lambda_P(\gamma_P) = 1$. Setting
+$\varphi_P = \sigma \gamma_P^m$, where $m \in \{0, \dots, \ell^N - 1\}$
+represents $-\lambda_P(\sigma) \in \Z/\ell^N\Z$, we obtain an arithmetic
+Frobenius $\varphi_P \in W$ at $A_P$ with $\lambda_P(\varphi_P) = 0$. Finally,
+for any $T' \subseteq S \cup S_\ell$ we have $T' \cup \bar{T}' \subseteq T$,
+so $P \notin T'$ and $\mathbb{A}_{E,f}^{\times, T' \cup \bar{T}'} \subseteq \mathbb{A}_{E,f}^{\times, T}$,
+giving all axioms of Definition~\ref{seld:def-aux}(b).
+\end{proof}
+
+\subsection{Selmer data, Sah's group, and the global congruence term}\label{seld:subsec-data}
+
+\begin{definition}\label{seld:def-selmer-datum}
+A \emph{Selmer datum} $T$ of rank $n \ge 1$ over $O$ for $(S_0, g_0)$
+consists of:
+\begin{enumerate}[label=(\alph*)]
+\item a continuous homomorphism $\rho : G_E \to \operatorname{GL}_n(O)$
+unramified outside a finite set of places $S_T$ satisfying
+$S_\ell \subseteq S_T \subseteq S_0$, whose image $\rho(G_E)$ spans
+$M_n(O)$ over $O$;
+\item for each $w \in S_\ell$, a finitely generated $O$-submodule
+$Z_w \subseteq Z^1(G_{E_w}, O^n)$ of local cocycles containing all
+coboundaries $g \mapsto \rho(g)b - b$, such that
+\[
+\sum_{w \in S_\ell} \operatorname{rank}_O(Z_w) \le (|S_\ell| + f_E)\, n,
+\]
+where $f_E = [E : \Q]/2$ is the number of archimedean places of $E$;
+\item an element $\gamma_* \in G_E$ lying in an inertia group above a place
+of $S_T \setminus S_\ell$, and a scalar $\zeta_* \in O$ with
+$\zeta_*^2 - 1 \in O^\times$, such that
+$\rho(\gamma_*) = \rho(\gamma_*^{-c}) = \zeta_* I_n$;
+\item finiteness of the global, local, and first-prime terms defined below.
+\end{enumerate}
+For any nonzero $a \in O$, write $W_a = (O/a)^n$ with the $G_E$-action $\rho$.
+Let $\operatorname{Hom}_{G_E}(W_a, W_a^{*c})$ be the $O$-module of $O$-linear
+maps $\eta : W_a \to W_a^*$ satisfying
+\[
+\eta(\rho(g) u)(m) = \eta(u)\bigl(\chi_{\mathrm{cyc}}(g^c)\, \rho(g^{-c}) m\bigr)
+\qquad (g \in G_E,\; u, m \in W_a).
+\]
+We define the \emph{global term}, \emph{local term}, \emph{first-prime term},
+and \emph{total constant} of $T$ by
+\begin{align*}
+\beta_{\mathrm{gl}}(T) &= \sup_{a \neq 0} \operatorname{len}_O \operatorname{Hom}_{G_E}(W_a, W_a^{*c}), \\
+\beta_{\mathrm{loc}}(T) &= \sum_{v \in S_T \setminus S_\ell} \sup_{a \neq 0} \bigl(\operatorname{len}_O Z^1_{\mathrm{loc}}(E_v, W_a) - \operatorname{len}_O(W_a)\bigr), \\
+\beta_0(T) &= \sum_{g \in \{g_0, g_0^{-c}\}} v_O\det(\rho(g) - 1), \qquad
+\beta_T = \beta_{\mathrm{gl}}(T) + \beta_{\mathrm{loc}}(T) + \beta_0(T),
+\end{align*}
+where $Z^1_{\mathrm{loc}}(E_v, W_a)$ denotes the image of the restriction of
+all locally constant global cocycles $G_E \to W_a$ to the decomposition group
+at a fixed place over $v$. The \emph{local relations} $\mathcal{L}_{\mathrm{loc}}(T)$
+consist of all finite $M_n(O)$-linear relations $\sum_{g \in G_{E_w}} A_g z(g) = 0$
+($w \in S_\ell$) that hold for every $z \in Z_w$; the \emph{class relations}
+$\mathcal{L}_{\mathrm{cl}}(T)$ adjoin the single relation $z(\gamma_*) = 0$.
+For finite sets $R, J$ of places and tied prime data on $J$, the \emph{tied
+Selmer group} $\operatorname{Sel}_R(T, J; a)$ is the $O$-module of locally
+constant cocycles $z : G_E \to W_a$ unramified outside $S_T \cup R \cup \bar{R}$
+satisfying $\mathcal{L}_{\mathrm{cl}}(T)$ and the tie relations~\eqref{seld:eq-ties}
+on $J$.
+
+Given a set of tied primes $(P_0, J, d)$ of level $\ell^N$ for $(S_0, (V_i), W)$,
+a prime $P$ with auxiliary data $(A_P, \gamma_P, \varphi_P, \lambda_P)$ is a
+\emph{new auxiliary prime} for datum $i$ if $P$ has prime norm,
+$P, \bar{P} \notin J \cup S_0$, $P \nmid q_{P_0}$, the data satisfy
+Definition~\ref{seld:def-aux}(b) relative to every subset of
+$(J \setminus \{P_0\}) \cup S_\ell$, $\lambda_P(\varphi_P) = 0$,
+$\lambda_v(\varphi_P) = 1$ for $v = P_0$ and $0$ for $v \in J \setminus \{P_0\}$,
+and both $\varphi_P$ and $\varphi_P^{-c}$ satisfy $V_i$.
+\end{definition}
+
+\begin{lemma}\label{seld:lem-local-relations}
+Let $T$ be a Selmer datum over $O$ and $a \in O$ nonzero.
+\begin{enumerate}[label=(\alph*)]
+\item Every coboundary $g \mapsto \rho(g)b - b$ ($b \in W_a$) obeys
+$\mathcal{L}_{\mathrm{loc}}(T)$.
+\item For each $w \in S_\ell$, the module $Z^1_{\mathrm{loc}}(T, w; a)$ of
+restrictions to $G_{E_w}$ of locally constant global cocycles obeying
+$\mathcal{L}_{\mathrm{loc}}(T)$ satisfies
+$\operatorname{len}_O Z^1_{\mathrm{loc}}(T, w; a) \le \operatorname{rank}_O(Z_w)\operatorname{len}_O(O/a)$.
+\item For any set of tied primes $(P_0, J, d)$ of level $\ell^N$ and any
+$v, w \in J$, we have $\lambda_w(\gamma_v) = 1$ if $w = v$ and $0$ otherwise.
+Adjoining a new auxiliary prime $P$ for index $i$ with slope $t \in O$ for
+index $i$ and slope $0$ for all $j \neq i$ yields a set of tied primes on
+$J \cup \{P\}$ with the same first prime $P_0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Lift $b \in (O/a)^n$ to $\tilde{b} \in O^n$. For each $w \in S_\ell$, the
+coboundary $g \mapsto \rho(g)\tilde{b} - \tilde{b}$ belongs to $Z_w$ by
+Definition~\ref{seld:def-selmer-datum}(b), so its reduction modulo $a$ obeys
+every $M_n(O)$-linear relation satisfied by $Z_w$.
+
+(b) Since $Z_w$ is a finitely generated torsion-free $O$-module over the DVR
+$O$, it is free of rank $r_w = \operatorname{rank}_O(Z_w)$. Let $M$ denote the
+$O$-module of all functions $G_{E_w} \to W_a$ obeying all $M_n(O)$-linear
+relations of $Z_w$; every element of $Z^1_{\mathrm{loc}}(T, w; a)$ lies in
+$M$. For any finite subset $F \subset G_{E_w}$, let $Z_{w,F} \subseteq (O^n)^F$
+be the image of $Z_w$ under evaluation $\operatorname{ev}_F$, and let
+$Z_{w,F}^{\mathrm{sat}} = (Z_{w,F} \otimes_O \operatorname{Frac}(O)) \cap (O^n)^F$
+be its $O$-saturation. Then $\operatorname{rank}_O(Z_{w,F}^{\mathrm{sat}}) = \operatorname{rank}_O(Z_{w,F}) \le r_w$,
+$Z_{w,F}^{\mathrm{sat}}$ obeys the same $M_n(O)$-linear relations supported on
+$F$ as $Z_w$, and $(O^n)^F / Z_{w,F}^{\mathrm{sat}}$ is free over the PID $O$.
+Dualizing over $O$ shows that $\operatorname{ev}_F(M) \subseteq Z_{w,F}^{\mathrm{sat}} \otimes_O (O/a)$,
+whence $\operatorname{len}_O(\operatorname{ev}_F(M)) \le r_w \operatorname{len}_O(O/a)$.
+If $\operatorname{len}_O(M) > r_w \operatorname{len}_O(O/a)$, then $M$ would
+contain a finitely generated (hence finite) submodule $M_0$ of length strictly
+exceeding $r_w \operatorname{len}_O(O/a)$; choosing a finite subset
+$F \subset G_{E_w}$ separating the finitely many elements of $M_0$ would make
+$\operatorname{ev}_F|_{M_0}$ injective, contradicting
+$\operatorname{len}_O(\operatorname{ev}_F(M)) \le r_w \operatorname{len}_O(O/a)$.
+Thus $\operatorname{len}_O Z^1_{\mathrm{loc}}(T, w; a) \le \operatorname{len}_O(M) \le r_w \operatorname{len}_O(O/a)$.
+
+(c) If $w = v$, then $\lambda_v(\gamma_v) = 1$ by Definition~\ref{seld:def-aux}(b).
+If $w \neq v$, then since $J$ is auxiliary we have $v \notin \{w, \bar{w}\}$,
+so $\lambda_w$ is unramified at $v$ and therefore $\lambda_w(\gamma_v) = 0$.
+For the insertion of $P$, the auxiliary property of $J \cup \{P\}$ follows
+from $P, \bar{P} \notin J \cup S_0$ and $\bar{P} \neq P$. Since $P \neq P_0$,
+the conditions at $P_0$ are unchanged. For $v \in J \setminus \{P_0\}$,
+$\lambda_P$ is trivial on the decomposition group at $v$, hence
+$\lambda_P(\varphi_v) = 0$; combined with $\lambda_P(\varphi_P) = 0$ and the
+prescribed values of $\lambda_w(\varphi_P)$ ($w \in J$), condition~(i) of
+Definition~\ref{seld:def-aux}(d) holds on $J \cup \{P\}$. Conditions~(iii)
+and~(iv) follow directly from the definition of a new auxiliary prime and the
+fact that the new slope vanishes for all $j \neq i$.
+\end{proof}
+
+Define \emph{Sah's group} $H \le G_E$ as the subgroup generated by all
+commutators $[g, \gamma_*]$ and $[g, \gamma_*^c]$ for $g \in G_E$.
+
+\begin{proposition}\label{seld:prop-sah}
+Let $T$ be a Selmer datum over $O$ and let $a \in O$ be nonzero.
+\begin{enumerate}[label=(\alph*)]
+\item The subgroup $H \le G_E$ is normal, stable under $g \mapsto g^c$, and
+contained in $\ker(\rho)$ as well as $\ker(\chi)$ for every homomorphism
+$\chi : G_E \to C$ into an abelian group $C$. Moreover, if $R$ is a set of
+finite places containing $(S_T \setminus S_\ell) \cup \overline{S_T \setminus S_\ell}$,
+then $H$ lies in the normal closure of the union of all inertia groups above $R$.
+\item Every cocycle $z : G_E \to W_a$ with $z(\gamma_*) = 0$ satisfies Sah's
+identity $z([g, \gamma_*]) = (1 - \zeta_*) z(g)$ for all $g \in G_E$. In
+particular, if $z$ vanishes on $H$, then $z = 0$.
+\item If a cocycle $z : G_E \to W_a$ with $z(\gamma_*) = 0$ has some value
+$z(g)$ possessing a unit coordinate in $O/a$, then $\operatorname{span}_O z(H) = W_a$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) For any $g, g', \delta \in G_E$, the identity
+$g' [g, \delta] (g')^{-1} = [g' g, \delta][g', \delta]^{-1}$ shows that $H$
+is normal in $G_E$. Complex conjugation sends $[g, \gamma_*]$ to
+$[g^c, \gamma_*^c]$ and $[g, \gamma_*^c]$ to $[g^c, \gamma_*]$, so $H^c = H$.
+Since $H$ is generated by commutators, every abelian character vanishes on $H$;
+since $\rho(\gamma_*) = \zeta_* I_n$ and $\rho(\gamma_*^c) = \zeta_*^{-1} I_n$
+are central in $\operatorname{GL}_n(O)$, $\rho$ maps all generators of $H$
+to $I_n$. Finally, $\gamma_*$ lies in an inertia group above $S_T \setminus S_\ell$,
+so both $\gamma_*$ and $\gamma_*^{-c}$ lie in the normal closure $N_R$ of the
+inertia groups above $R$; hence $[g, \delta] = (g \delta g^{-1})\delta^{-1} \in N_R$
+for $\delta \in \{\gamma_*, \gamma_*^c\}$.
+
+(b) Since $\rho([g, \gamma_*]) = I_n$ and $z(\gamma_*) = 0$, applying $z$ to
+$[g, \gamma_*] \gamma_* g = g \gamma_*$ gives
+$z([g, \gamma_*]) + \zeta_* z(g) = z(g)$, i.e.\ $z([g, \gamma_*]) = (1 - \zeta_*) z(g)$.
+Since $\zeta_*^2 - 1 = (\zeta_* - 1)(\zeta_* + 1) \in O^\times$, $1 - \zeta_*$
+is a unit in $O$, so $z|_H = 0$ forces $z = 0$.
+
+(c) Assume $O/a \neq 0$, so $O/a$ is a local ring with residue field $\kappa_O$.
+Reducing $z$ to a cocycle $\bar{z} : G_E \to \kappa_O^n$ gives
+$\bar{z}(\gamma_*) = 0$ and $\bar{z}(g) \neq 0$. By (b) applied over
+$\kappa_O$, $\bar{z}|_H \neq 0$, so there exist $h_0 \in H$ and a coordinate
+$j$ such that $z(h_0)_j \in (O/a)^\times$. Let $X = \operatorname{span}_O z(H) \subseteq W_a$.
+For any $g \in G_E$ and $h \in H$, because $\rho(h) = I_n$ and
+$\rho(g) z(g^{-1}) = -z(g)$, the cocycle identity gives
+$z(g h g^{-1}) = \rho(g) z(h)$. Since $H$ is normal, $X$ is stable under
+$\rho(G_E)$. Because $\rho(G_E)$ spans $M_n(O)$ over $O$, $X$ is stable under
+all $M \in M_n(O)$. For any $m \in W_a$, choosing $M \in M_n(O)$ whose $j$-th
+column lifts $z(h_0)_j^{-1} m$ and whose other columns vanish gives
+$M z(h_0) = m \in X$, so $X = W_a$.
+\end{proof}
+
+\begin{proposition}\label{seld:prop-global-term}
+Let $T$ be a Selmer datum of rank $n$ over $O$. Suppose $g \in G_E$ satisfies
+$\rho(g) = \alpha I_n$ and $\rho(g^{-c}) = \alpha' I_n$ for scalars
+$\alpha, \alpha' \in O$. Then
+\[
+\beta_{\mathrm{gl}}(T) \le n \, v_O\bigl(\alpha - \chi_{\mathrm{cyc}}(g^c)\alpha'\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Set $\Delta = \alpha - \chi_{\mathrm{cyc}}(g^c)\alpha' \in O$, and let
+$a \in O$ be nonzero. For any $\eta \in \operatorname{Hom}_{G_E}(W_a, W_a^{*c})$
+and $u, m \in W_a$, the equivariance condition at $g$ reads
+$\eta(\alpha u)(m) = \eta(u)(\chi_{\mathrm{cyc}}(g^c)\alpha' m)$, so
+$\Delta \cdot \eta(u) = 0$ in $W_a^*$. Fix a standard basis vector
+$e_1 \in W_a$. By the same Burnside-spanning argument as in
+Proposition~\ref{seld:prop-sah}(c), the translates $\{\rho(k)e_1 : k \in G_E\}$
+span $W_a$. Hence the evaluation map $\eta \mapsto \eta(e_1)$ injects
+$\operatorname{Hom}_{G_E}(W_a, W_a^{*c})$ into the $\Delta$-torsion
+$W_a^*[\Delta]$.
+
+For any finite $O$-module $X$, a character $\chi \in X^*[\Delta]$ vanishes on
+$\Delta X$ and therefore factors through $X/\Delta X$. Because
+$| (X/\Delta X)^* | = |X/\Delta X| = |X[\Delta]|$, we obtain
+$\operatorname{len}_O(X^*[\Delta]) \le \operatorname{len}_O(X[\Delta])$.
+Applying this to $X = W_a = (O/a)^n$, we have
+$\operatorname{len}_O(W_a[\Delta]) \le v_O(\det(\Delta I_n)) = n \, v_O(\Delta)$.
+Taking the supremum over $a \neq 0$ yields the claim.
+\end{proof}
+
+\subsection{Dual Selmer groups and the Greenberg--Wiles count}\label{seld:subsec-count}
+
+Fix a Selmer datum $T$ of rank $n$ over $O$, integers $0 \le M < N$, a
+divisor $a \mid \ell^M$ in $O$, and a set of tied primes $(P_0, J, d)$ of
+level $\ell^N$ for $(S_0, (V_i), W)$ where $V_i(g)$ is the condition
+$\rho(g) \equiv I_n \pmod{\ell^M}$. Define the open normal subgroup
+\[
+U = \ker(\rho \bmod \ell^M) \cap \ker(\chi_{\mathrm{cyc}} \bmod \ell^N) \trianglelefteq G_E.
+\]
+By Proposition~\ref{seld:prop-sah}(a), $H \le U$, and inertia at every place
+outside $S_T$ lies in $U$ (since $S_\ell \subseteq S_T$). Let
+$S' = S_T \cup (J \setminus \{P_0\}) \cup \overline{J \setminus \{P_0\}}$,
+and fix a choice $A = (A_v)_v$ of places of $\Omega$ above each finite place
+$v$ of $E$. For each $v$, let $L_v \subseteq Z^1(G_{E_v}, W_a)$ be the
+restrictions to $G_{E_{A_v}}$ of locally constant global cocycles obeying
+$\mathcal{L}_{\mathrm{loc}}(T)$ and the tie relations~\eqref{seld:eq-ties} on $J$.
+Let $Z(\emptyset)$ be the module of locally constant cocycles $G_E \to W_a$
+unramified outside $S'$ whose restriction at $A_v$ lies in $L_v$ for all
+$v \in S'$.
+
+\begin{definition}\label{seld:def-dual-selmer}
+For any finite set $R$ of finite places of $E$, the \emph{dual Selmer group}
+$\operatorname{Sel}^*(T, J; a; A, R)$ is the $O$-module of locally constant
+functions $y : G_E \to W_a^*$ supported on $U$ such that:
+\begin{enumerate}[label=(\alph*)]
+\item $y|_U : U \to W_a^*$ is a homomorphism satisfying the equivariance
+$y(g u g^{-1})(m) = y(u)(\chi_{\mathrm{cyc}}(g)\, \rho(g^{-1}) m)$ for all
+$g \in G_E$, $u \in U$, and $m \in W_a$;
+\item $y$ vanishes on all inertia groups outside $R \setminus \{P_0, \bar{P}_0\}$
+(in particular, $y$ is unramified at $P_0$ and $\bar{P}_0$);
+\item (global reciprocity at split primes) for every finite tuple of distinct
+primes $v_1, \dots, v_r \notin R \setminus \{P_0, \bar{P}_0\}$ with places
+$B_j \mid v_j$, Frobenius elements $\varphi_j \in U$, and normalized
+$\ell^N$-tame inertia generators $\delta_j$ at $B_j$, every cocycle
+$z \in Z(\{v_1, \dots, v_r\})$ (allowing ramification at $v_1, \dots, v_r$
+while keeping the local conditions $L_v$ at $v \in S'$) satisfies
+$\sum_{j=1}^r y(\varphi_j)(z(\delta_j)) = 0$ in $\Q/\Z$.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}\label{seld:lem-count-prep}
+In the setting above, with $a \mid \ell^M$ and $M < N$:
+\begin{enumerate}[label=(\alph*)]
+\item Every coboundary $g \mapsto \rho(g)b - b$ ($b \in W_a$) is unramified
+outside $S_T$ and obeys both $\mathcal{L}_{\mathrm{loc}}(T)$ and the tie
+relations on $J$.
+\item Every $z \in \operatorname{Sel}_R(T, J; a)$ vanishes at $\gamma_{P_0}$
+and $\gamma_{P_0}^{-c}$, and is unramified at $P_0$ and $\bar{P}_0$ (hence
+unramified outside $S_T \cup (R \setminus \{P_0\}) \cup \overline{R \setminus \{P_0\}}$).
+\item For every $v \in (S_T \cup J \cup \bar{J}) \setminus S_T$, there exists
+a place $B \mid v$ such that the local cocycle module $L_v$ at $B$ satisfies
+$\operatorname{len}_O(L_v) \le \operatorname{len}_O(W_a)$.
+\item For any choice of places $A$, we have
+$\operatorname{len}_O(W_a) + \operatorname{len}_O \operatorname{Sel}_J(T, J; a) \le \operatorname{len}_O Z(\emptyset)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Coboundaries are unramified outside $S_T$ since $\rho$ is, and obey
+$\mathcal{L}_{\mathrm{loc}}(T)$ by Lemma~\ref{seld:lem-local-relations}(a).
+For $v \in J$, both $\gamma_v$ and $\gamma_v^{-c}$ lie in inertia outside
+$S_0 \supseteq S_T$, so they act trivially on $W_a$. If $s_{v,i} = 0$, the tie
+relation holds trivially; if $s_{v,i} \neq 0$, then $\varphi_v, \varphi_v^{-c}$
+satisfy $V_i$, hence act trivially on $W_a$ (as $a \mid \ell^M$), so the
+coboundary vanishes at $\varphi_v, \varphi_v^{-c}$ as well.
+
+(b) Since $s_{P_0, i} = 0$, the tie relations at $P_0$ read
+$z(\gamma_{P_0}) = z(\gamma_{P_0}^{-c}) = 0$. Because $P_0, \bar{P}_0 \notin S_T$
+(hence prime to $\ell$ and unramified for $\rho$), the restriction of $z$ to
+inertia at $A_{P_0}$ (resp.\ $\bar{A}_{P_0}$) is a locally constant
+homomorphism into the $\ell^M$-torsion group $W_a$, so it factors through tame
+inertia and is determined by its value at $\gamma_{P_0}$ (resp.\ $\gamma_{P_0}^{-c}$).
+Thus $z$ is unramified at $P_0$ and $\bar{P}_0$.
+
+(c) Write $v = w$ or $v = \bar{w}$ with $w \in J$, and take $B = A_w$ or
+$\bar{A}_w$ accordingly. Let $c$ be a global cocycle obeying
+$\mathcal{L}_{\mathrm{loc}}(T)$ and the ties on $J$. If $c(\varphi_w) = 0$
+(resp.\ $c(\varphi_w^{-c}) = 0$), then the tie relation forces
+$c(\gamma_w) = 0$ (resp.\ $c(\gamma_w^{-c}) = 0$). As in (b), $c$ then
+vanishes on the inertia group at $B$; since inertia and $\varphi_w$ (resp.\
+$\varphi_w^{-c}$) topologically generate $G_{E_B}$, $c|_{G_{E_B}} = 0$. Hence
+evaluation at $\varphi_w$ (resp.\ $\varphi_w^{-c}$) embeds $L_v$ into $W_a$,
+giving $\operatorname{len}_O(L_v) \le \operatorname{len}_O(W_a)$.
+
+(d) Consider evaluation $\operatorname{ev}_{\gamma_*} : Z(\emptyset) \to W_a$,
+$z \mapsto z(\gamma_*)$. Because $\zeta_* - 1 \in O^\times$, the map
+$b \mapsto \rho(\gamma_*)b - b = (\zeta_* - 1)b$ is bijective on $W_a$. By
+(a), all coboundaries belong to $Z(\emptyset)$, so $\operatorname{ev}_{\gamma_*}$
+is surjective onto $W_a$. By (b), every $z \in \operatorname{Sel}_J(T, J; a)$
+is unramified outside $S'$ and satisfies $z(\gamma_*) = 0$, so
+$\operatorname{Sel}_J(T, J; a) \subseteq \ker(\operatorname{ev}_{\gamma_*})$.
+Additivity of length in the short exact sequence
+$0 \to \ker(\operatorname{ev}_{\gamma_*}) \to Z(\emptyset) \to W_a \to 0$
+yields $\operatorname{len}_O(W_a) + \operatorname{len}_O \operatorname{Sel}_J(T, J; a) \le \operatorname{len}_O Z(\emptyset)$.
+\end{proof}
+
+\begin{proposition}[Greenberg--Wiles count]\label{seld:prop-gw-count}
+Let $T$ be a Selmer datum over $O$, let $(P_0, J, d)$ be a set of tied primes
+of level $\ell^N$ with $M < N$, and let $a \mid \ell^M$. Then there exist a
+choice of places $A = (A_v)_v$ and a finite set $R$ of finite places of $E$
+such that
+\[
+\operatorname{len}_O \operatorname{Sel}_J(T, J; a)
+  \le \operatorname{len}_O \operatorname{Sel}^*(T, J; a; A, R) + \beta_{\mathrm{loc}}(T).
+\]
+\end{proposition}
+
+\begin{proof}
+Choose $A_v$ to be the fixed place over $v$ for $v \in S_T$ and the place
+$B \mid v$ from Lemma~\ref{seld:lem-count-prep}(c) for
+$v \in S' \setminus S_T$. Because $E$ is totally complex (so there are no
+complex conjugations in $G_E$), $\gamma_*$ satisfies
+$\chi_{\mathrm{cyc}}(\gamma_*) = 1$, $[\gamma_*, g] \in U$ for all $g \in G_E$,
+and $W_a^{\gamma_* = 1} = 0$ (as $\zeta_* - 1 \in O^\times$). Moreover,
+$q_{P_0} \equiv 1 \pmod{\ell^N}$ is coprime to $\ell^N$, no prime of $S'$
+divides $q_{P_0}$ by Definition~\ref{seld:def-aux}(d)(iii), and inertia at
+primes dividing $q_{P_0}$ lies in $U$. Applying the Greenberg--Wiles Euler
+characteristic inequality \cite[Prop.~1.6]{Wiles}, \cite[Thm.~2]{WashingtonGC}
+to the finite Galois module $W_a$ with local conditions $(L_v)_{v \in S'}$
+yields a finite set $R$ of primes avoiding all primes dividing $q_{P_0}$
+(so $R \setminus \{P_0, \bar{P}_0\} = R$) such that
+\[
+|Z(\emptyset)| \cdot |W_a|^{|S'| + f_E}
+  \le |\operatorname{Sel}^*(T, J; a; A, R)| \cdot |W_a| \cdot \prod_{v \in S'} |L_v|.
+\]
+Taking $O$-module lengths (using $|X| = |\kappa_O|^{\operatorname{len}_O(X)}$
+for finite $O$-modules) gives
+\[
+\operatorname{len}_O Z(\emptyset) + (|S'| + f_E)\operatorname{len}_O(W_a)
+  \le \operatorname{len}_O \operatorname{Sel}^*(T, J; a; A, R)
+      + \operatorname{len}_O(W_a) + \sum_{v \in S'} \operatorname{len}_O(L_v).
+\]
+We bound $\sum_{v \in S'} \operatorname{len}_O(L_v)$ by splitting $S'$ into
+three disjoint parts:
+\begin{enumerate}[label=(\roman*)]
+\item For $w \in S_\ell$, Lemma~\ref{seld:lem-local-relations}(b) and
+Definition~\ref{seld:def-selmer-datum}(b) give
+\[
+\sum_{w \in S_\ell} \operatorname{len}_O(L_w)
+  \le \sum_{w \in S_\ell} \operatorname{rank}_O(Z_w)\operatorname{len}_O(O/a)
+  \le (|S_\ell| + f_E) n \operatorname{len}_O(O/a)
+  = (|S_\ell| + f_E) \operatorname{len}_O(W_a).
+\]
+\item For $v \in S_T \setminus S_\ell$, dropping the local and tie relations
+gives $\operatorname{len}_O(L_v) \le \operatorname{len}_O Z^1_{\mathrm{loc}}(E_v, W_a)$,
+so summing over $S_T \setminus S_\ell$ yields at most
+$|S_T \setminus S_\ell| \operatorname{len}_O(W_a) + \beta_{\mathrm{loc}}(T)$.
+\item For $v \in S' \setminus S_T$, Lemma~\ref{seld:lem-count-prep}(c) gives
+$\operatorname{len}_O(L_v) \le \operatorname{len}_O(W_a)$.
+\end{enumerate}
+Summing (i)--(iii) yields
+$\sum_{v \in S'} \operatorname{len}_O(L_v) \le (|S'| + f_E)\operatorname{len}_O(W_a) + \beta_{\mathrm{loc}}(T)$.
+Substituting this and Lemma~\ref{seld:lem-count-prep}(d) into the
+Greenberg--Wiles inequality and canceling the finite quantity
+$(1 + |S'| + f_E)\operatorname{len}_O(W_a)$ from both sides gives the stated bound.
+\end{proof}
+
+\subsection{Mirror reciprocity at conjugate primes}\label{seld:subsec-mirror}
+
+Keep the notation of Subsection~\ref{seld:subsec-count}, and write
+$U_{\mathrm{sym}} = U \cap U^c = \{g \in G_E : g \in U,\; g^c \in U\}$. Since
+$U$ is open and $g \mapsto g^c$ is continuous, $U_{\mathrm{sym}}$ is open in
+$G_E$; it contains $H$ and the inertia group at every place $B \mid P$ with
+$P, \bar{P} \notin S_0$ (in particular, $\gamma_0 := \gamma_{P_0} \in U_{\mathrm{sym}}$).
+
+\begin{lemma}\label{seld:lem-new-aux-prime}
+Let $(P_0, J, d)$ be a set of tied primes of level $\ell^N$ with $M < N$ and
+$a \mid \ell^M$.
+\begin{enumerate}[label=(\alph*)]
+\item For any $h \in H$, any finite set $R$ of finite places of $E$, and any
+neighborhood $X$ of $\gamma_0 h$ in $G_E$, there exist a new auxiliary prime
+$P$ for datum $i$ with data $(A_P, \gamma_P, \varphi_P, \lambda_P)$ such that
+$P, \bar{P} \notin R$ and $\varphi_P \in X$.
+\item If $B \mid P$ and $\delta$ is a normalized $\ell^N$-tame inertia
+generator at $B$ (multiplying an $\ell^N$-th root of a uniformizer by the
+fixed primitive $\ell^N$-th root of unity), then $\delta^{-c}$ is a normalized
+$\ell^N$-tame inertia generator at $\bar{B} \mid \bar{P}$.
+\item If $P, \bar{P} \notin S_0$, $B \mid P$, $\tau \in I_B$, and $\delta$
+is a normalized $\ell^N$-tame generator at $B$, then for every locally
+constant cocycle $z : G_E \to W_a$ there exists $k \in \N$ such that
+$z(\tau) = k z(\delta)$ and $z(\tau^{-c}) = k z(\delta^{-c})$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $R' = J \cup S_0 \cup \bar{S}_0 \cup R \cup \{v : v \mid q_{P_0}\}$.
+By Proposition~\ref{seld:prop-sah}(a), $H$ lies in the normal closure of
+inertia above $R' \setminus ((J \setminus \{P_0\}) \cup \overline{J \setminus \{P_0\}} \cup S_\ell)$,
+and so does $\gamma_0$ (since $P_0 \in R'$ and $P_0 \notin S_\ell \cup (J \setminus \{P_0\}) \cup \overline{J \setminus \{P_0\}}$).
+Hence $\gamma_0 h$ lies in this normal closure. Shrink $X$ to an open
+neighborhood $X' \subseteq X \cap U_{\mathrm{sym}}$ of $\gamma_0 h$ on which
+every $\lambda_v$ ($v \in J$) is constant. Proposition~\ref{seld:prop-chebotarev-aux}
+produces $P \notin R' \cup \bar{R}'$ of prime norm with auxiliary data
+$(A_P, \gamma_P, \varphi_P, \lambda_P)$ of level $\ell^N$ such that
+$\varphi_P \in X'$ and $\lambda_P(\varphi_P) = 0$. Since $\varphi_P \in U_{\mathrm{sym}}$,
+both $\varphi_P$ and $\varphi_P^{-c}$ lie in $U$, so they satisfy $V_i$. For
+each $v \in J$, since $\lambda_v|_H = 0$ by Proposition~\ref{seld:prop-sah}(a),
+Lemma~\ref{seld:lem-local-relations}(c) gives
+$\lambda_v(\varphi_P) = \lambda_v(\gamma_0 h) = \lambda_v(\gamma_0) = \delta_{v, P_0}$.
+Thus $P$ is a new auxiliary prime with $P, \bar{P} \notin R$ and $\varphi_P \in X$.
+
+(b) Let $\pi \in E^\times$ be a uniformizer at $B$ and $r \in \Omega^\times$
+satisfy $r^{\ell^N} = \pi$ and $\delta(r)/r = \zeta_{\ell^N}$. Then
+$\bar{\pi}$ is a uniformizer at $\bar{B}$, $c(\delta(r))$ is an $\ell^N$-th
+root of $\bar{\pi}$, and
+$\delta^{-c}(c(\delta(r))) / c(\delta(r)) = c(r) / c(\delta(r)) = c(\zeta_{\ell^N}^{-1}) = \zeta_{\ell^N}$.
+
+(c) Since $P, \bar{P} \notin S_0$, inertia at $B$ lies in $U_{\mathrm{sym}}$
+and hence acts trivially on $W_a$ (as do its conjugate inverses). Thus
+$g \mapsto (z(g), z(g^{-c}))$ is a locally constant homomorphism from $I_B$
+into the $\ell^N$-torsion group $W_a \times W_a$. Since $P \nmid \ell$, it
+factors through the cyclic tame quotient $I_B / I_B^{\mathrm{wild}} \otimes \Z/\ell^N\Z$
+generated by $\delta$, yielding $k \in \N$ with both equalities simultaneously.
+\end{proof}
+
+\begin{definition}\label{seld:def-mirror-form}
+For $z : G_E \to W_a$, $y : G_E \to W_a^*$, and $t \in O$, define the
+\emph{mirror form} $\Psi_t : G_E \times G_E \to \Q/\Z$ by
+\[
+\Psi_t(h, h') = y(h')(t z(h)) - y(h^c)(t z(h'^c)).
+\]
+For any $g \in G_E$, let $\operatorname{ev}_g : (G_E \to W_a) \to W_a \times W_a$
+be the evaluation map $\operatorname{ev}_g(z) = (z(g), z(g^{-c}))$. For a new
+auxiliary prime $P$ with data $(A_P, \gamma_P, \varphi_P, \lambda_P)$, define
+the submodule
+\[
+\mathcal{F}_P(T, J; a) = \operatorname{ev}_{\varphi_P}^{-1}\!\bigl(\operatorname{ev}_{\gamma_P}(\operatorname{Sel}_{J \cup \{P\}}(T, J; a))\bigr).
+\]
+\end{definition}
+
+\begin{theorem}[Mirror reciprocity]\label{seld:thm-mirror}
+Let $T$ be a Selmer datum over $O$, let $(P_0, J, d)$ be a set of tied primes
+of level $\ell^N$ with $M < N$, $a \mid \ell^M$, and let $A, R$ be as in
+Definition~\ref{seld:def-dual-selmer}. Suppose $z \in \operatorname{Sel}_J(T, J; a)$
+has a value with a unit coordinate in $O/a$, and satisfies
+$z \in \mathcal{F}_P(T, J; a)$ for every new auxiliary prime $P$ for datum $i$.
+Then for every $y \in \operatorname{Sel}^*(T, J; a; A, R)$ and every $t \in O$:
+\begin{enumerate}[label=(\alph*)]
+\item $\Psi_t(h, h) = 0$ for all $h \in H$;
+\item $\Psi_t(h, h') = 0$ for all $h, h' \in H$;
+\item there exists a unique $\eta_y \in \operatorname{Hom}_{G_E}(W_a, W_a^{*c})$
+such that $\eta_y(z(h)) = y(h^c)$ for all $h \in H$;
+\item the $O$-linear map $y \mapsto \eta_y$ is injective, and consequently
+$\operatorname{len}_O \operatorname{Sel}^*(T, J; a; A, R) \le \beta_{\mathrm{gl}}(T)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Let $h \in H$ and set $g = \gamma_0 h$. Both $\gamma_0$ and $h$ lie in
+$U_{\mathrm{sym}}$, and both $z$ and $y$ vanish at $\gamma_0$ and $\gamma_0^c$
+(by Lemma~\ref{seld:lem-count-prep}(b) and Definition~\ref{seld:def-dual-selmer}(b)).
+Hence $z(g) = z(h)$, $z(g^c) = z(h^c)$, $y(g) = y(h)$, and $y(g^c) = y(h^c)$,
+so $\Psi_t(h, h) = \Psi_t(g, g)$. Since $u \mapsto \Psi_t(u, u)$ is locally
+constant, Lemma~\ref{seld:lem-new-aux-prime}(a) produces a new auxiliary prime
+$P$ with $P, \bar{P} \notin R$, $\varphi_P \in U_{\mathrm{sym}}$, and
+$\Psi_t(\varphi_P, \varphi_P) = \Psi_t(g, g)$.
+
+By hypothesis $z \in \mathcal{F}_P(T, J; a)$, so there exists
+$z' \in \operatorname{Sel}_{J \cup \{P\}}(T, J; a)$ with
+$z'(\gamma_P) = z(\varphi_P)$ and $z'(\gamma_P^{-c}) = z(\varphi_P^{-c})$.
+Because $\varphi_P^c \in U$, the cocycle identity gives
+$z(\varphi_P^{-c}) = -\rho(\varphi_P^{-c}) z(\varphi_P^c) = -z(\varphi_P^c)$.
+Let $\delta$ be a normalized $\ell^N$-tame generator at $A_P$; by
+Lemma~\ref{seld:lem-new-aux-prime}(b), $\delta^{-c}$ is a normalized
+$\ell^N$-tame generator at $\bar{A}_P$. By Lemma~\ref{seld:lem-new-aux-prime}(c),
+there is $k \in \N$ such that $z'(\gamma_P) = k z'(\delta)$ and
+$z'(\gamma_P^{-c}) = k z'(\delta^{-c})$. Because $t k z'$ is unramified at
+$P_0, \bar{P}_0$ (Lemma~\ref{seld:lem-count-prep}(b)), it belongs to
+$Z(\{P, \bar{P}\})$. Applying global reciprocity
+(Definition~\ref{seld:def-dual-selmer}(c)) to the pair $(P, \bar{P})$ with
+Frobenii $(\varphi_P, \varphi_P^c)$ and tame generators $(\delta, \delta^{-c})$
+yields
+\[
+0 = y(\varphi_P)(t k z'(\delta)) + y(\varphi_P^c)(t k z'(\delta^{-c}))
+  = y(\varphi_P)(t z(\varphi_P)) - y(\varphi_P^c)(t z(\varphi_P^c))
+  = \Psi_t(\varphi_P, \varphi_P),
+\]
+whence $\Psi_t(h, h) = \Psi_t(g, g) = 0$.
+
+(b) On $H \subseteq U_{\mathrm{sym}}$, both $z$ and $y$ are homomorphisms, so
+$\Psi_t$ is biadditive on $H \times H$. Expanding
+$0 = \Psi_t(hh', hh') = \Psi_t(h, h) + \Psi_t(h', h') + \Psi_t(h, h') + \Psi_t(h', h)$
+using (a) gives antisymmetry: $\Psi_t(h, h') + \Psi_t(h', h) = 0$ for all
+$h, h' \in H$ and $t \in O$. Next, for $h \in H \subseteq U_{\mathrm{sym}}$
+and $h' \in H$, recall that $\chi_{\mathrm{cyc}}(\gamma_*) = 1$ (since
+$\gamma_*$ is inertial away from $\ell$) and $\rho(\gamma_*) = \rho(\gamma_*^{-c}) = \zeta_* I_n$.
+Using $z(\gamma_* h \gamma_*^{-1}) = \zeta_* z(h)$ and
+$y(\gamma_*^c h^c \gamma_*^{-c})(b) = y(h^c)(\zeta_* b)$, we obtain
+$\Psi_t(\gamma_* h \gamma_*^{-1}, h') = \Psi_{\zeta_* t}(h, h')$. Similarly,
+$y(\gamma_* h \gamma_*^{-1})(\zeta_* b) = y(h)(b)$ and
+$\zeta_* z(\gamma_*^c h^c \gamma_*^{-c}) = z(h^c)$ give
+$\Psi_{\zeta_* t}(h', \gamma_* h \gamma_*^{-1}) = \Psi_t(h', h)$.
+Since $\zeta_*^2 - 1 \in O^\times$, write $t = (\zeta_*^2 - 1) s$ with $s \in O$.
+Applying antisymmetry to $(\gamma_* h \gamma_*^{-1}, h')$ with parameter
+$\zeta_* s$ and subtracting antisymmetry at $(h, h')$ with parameter $s$ gives
+\begin{align*}
+\Psi_t(h, h')
+  &= \Psi_{\zeta_*^2 s}(h, h') - \Psi_s(h, h') \\
+  &= \bigl(\Psi_{\zeta_* s}(\gamma_* h \gamma_*^{-1}, h') + \Psi_{\zeta_* s}(h', \gamma_* h \gamma_*^{-1})\bigr)
+     - \bigl(\Psi_s(h, h') + \Psi_s(h', h)\bigr)
+   = 0.
+\end{align*}
+
+(c) By Proposition~\ref{seld:prop-sah}(c), $z(H)$ spans $W_a$ over $O$.
+Suppose $\sum_j t_j z(h_j) = 0$ for $t_j \in O$ and $h_j \in H$. Then for
+every $t \in O$ and $h' \in H$, part~(b) gives
+\[
+\Bigl(\sum_j t_j y(h_j^c)\Bigr)(t z(h'^c))
+  = \sum_j y(h_j^c)(t t_j z(h'^c))
+  = \sum_j y(h')(t t_j z(h_j))
+  = y(h')\Bigl(t \sum_j t_j z(h_j)\Bigr) = 0.
+\]
+Since $H^c = H$, the vectors $z(h'^c)$ span $W_a$, so
+$\sum_j t_j y(h_j^c) = 0$ in $W_a^*$. Thus $\eta_y(z(h)) := y(h^c)$ defines a
+unique $O$-linear map $\eta_y : W_a \to W_a^*$. To verify $G_E$-equivariance,
+let $g \in G_E$, $h \in H$, and $m \in W_a$:
+\begin{align*}
+\eta_y(\rho(g) z(h))(m)
+  &= \eta_y(z(g h g^{-1}))(m)
+   = y(g^c h^c (g^c)^{-1})(m) \\
+  &= y(h^c)\bigl(\chi_{\mathrm{cyc}}(g^c)\, \rho(g^{-c}) m\bigr)
+   = \eta_y(z(h))\bigl(\chi_{\mathrm{cyc}}(g^c)\, \rho(g^{-c}) m\bigr).
+\end{align*}
+Since $z(H)$ spans $W_a$, $\eta_y \in \operatorname{Hom}_{G_E}(W_a, W_a^{*c})$.
+
+(d) The map $y \mapsto \eta_y$ is clearly $O$-linear. Suppose $\eta_y = 0$;
+then $y|_H = 0$ because $H^c = H$. We show $y = 0$ by Sah's argument for the
+dual module: for any $g \in U$, both $[g, \gamma_*] \in H \le U$ and
+$\gamma_* g \gamma_*^{-1} \in U$, so $[g, \gamma_*](\gamma_* g \gamma_*^{-1}) = g$
+implies $y(g) = y([g, \gamma_*]) + y(\gamma_* g \gamma_*^{-1}) = y(\gamma_* g \gamma_*^{-1})$.
+Hence for every $m \in W_a$,
+$y(g)(\rho(\gamma_*) m) = y(\gamma_* g \gamma_*^{-1})(\rho(\gamma_*) m) = y(g)(\chi_{\mathrm{cyc}}(\gamma_*) m) = y(g)(m)$,
+so $y(g)$ vanishes on $(\rho(\gamma_*) - 1) W_a = (\zeta_* - 1) W_a = W_a$.
+Since $y$ is supported on $U$, $y = 0$. Injectivity yields
+$\operatorname{len}_O \operatorname{Sel}^*(T, J; a; A, R) \le \operatorname{len}_O \operatorname{Hom}_{G_E}(W_a, W_a^{*c}) \le \beta_{\mathrm{gl}}(T)$.
+\end{proof}
+
+\subsection{The tilting lemma and tied Selmer descent}\label{seld:subsec-descent}
+
+The descent lowers tied Selmer groups by adjoining auxiliary primes with
+suitably chosen slopes (compare the prime-selection frameworks of
+\cite{DDT, MazurRubin, FKP}). The linear-algebraic engine is the following
+tilting lemma.
+
+\begin{lemma}[Tilting]\label{seld:lem-tilting}
+Let $O$ be a DVR, $I \subseteq O$ a nonzero ideal, $m \ge 1$,
+$\operatorname{ev}_\gamma, \operatorname{ev}_\varphi : B \to (O/I)^m$
+$O$-linear maps, and $C \subseteq B$ an $O$-submodule. There exists a set of
+at most $m$ elements of the residue field $\kappa_O$ such that for every
+$a \in O$ whose residue lies outside this set,
+\[
+\operatorname{len}_O\bigl(C \cap \ker(a \operatorname{ev}_\gamma - \operatorname{ev}_\varphi)\bigr)
+  \le \operatorname{len}_O\bigl(C \cap \ker(\operatorname{ev}_\gamma) \cap \operatorname{ev}_\varphi^{-1}(\operatorname{ev}_\gamma(C))\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Set $C' = \sum_{a \in O} (C \cap \ker(a \operatorname{ev}_\gamma - \operatorname{ev}_\varphi)) \subseteq C$.
+For each $a \in O$ and $z \in C \cap \ker(a \operatorname{ev}_\gamma - \operatorname{ev}_\varphi)$,
+we have $\operatorname{ev}_\varphi(z) = \operatorname{ev}_\gamma(a z) \in \operatorname{ev}_\gamma(C')$,
+so $\operatorname{ev}_\varphi(C') \subseteq \operatorname{ev}_\gamma(C')$.
+Let $\Lambda \subseteq O^m$ be the preimage of $\operatorname{ev}_\gamma(C')$
+under the reduction $O^m \twoheadrightarrow (O/I)^m$. Since $O$ is a PID,
+$\Lambda$ is a free $O$-module of rank $r \le m$, with a surjection
+$\pi : \Lambda \twoheadrightarrow \operatorname{ev}_\gamma(C')$. Because
+$\Lambda$ is projective, we can lift $\pi$ to an $O$-linear map
+$\sigma : \Lambda \to C'$ with $\operatorname{ev}_\gamma \circ \sigma = \pi$,
+and lift $\operatorname{ev}_\varphi \circ \sigma : \Lambda \to \operatorname{ev}_\gamma(C')$
+to an endomorphism $U \in \operatorname{End}_O(\Lambda)$ with
+$\pi \circ U = \operatorname{ev}_\varphi \circ \sigma$.
+
+Let $f_U(X) = \det(X - U) \in O[X]$ be the characteristic polynomial of $U$.
+Its reduction $\bar{f}_U(X) \in \kappa_O[X]$ is monic of degree $r \le m$, so
+it has at most $m$ roots in $\kappa_O$. For any $a \in O$ whose residue is
+not a root of $\bar{f}_U$, we have $\det(a - U) = f_U(a) \in O^\times$, so
+$a - U : \Lambda \to \Lambda$ is bijective. Therefore
+$(a \operatorname{ev}_\gamma - \operatorname{ev}_\varphi) \circ \sigma = \pi \circ (a - U)$
+maps $\Lambda$ onto $\operatorname{ev}_\gamma(C')$, which shows
+$\operatorname{ev}_\gamma(C') \subseteq (a \operatorname{ev}_\gamma - \operatorname{ev}_\varphi)(C')$.
+Moreover, $C' \cap \ker(\operatorname{ev}_\gamma) \subseteq C \cap \ker(\operatorname{ev}_\gamma) \cap \operatorname{ev}_\varphi^{-1}(\operatorname{ev}_\gamma(C))$.
+If $\operatorname{len}_O(C \cap \ker(\operatorname{ev}_\gamma) \cap \operatorname{ev}_\varphi^{-1}(\operatorname{ev}_\gamma(C))) = \infty$, the desired inequality holds trivially. Assume therefore that this right-hand length is finite. Since $I \subseteq O$ is a nonzero ideal in a DVR, $(O/I)^m$ has finite length $m\operatorname{len}_O(O/I) < \infty$, so for any $O$-linear map $\Phi : B \to (O/I)^m$ the image $\Phi(C') \subseteq (O/I)^m$ has finite length and $\operatorname{len}_O \Phi(C') + \operatorname{len}_O(C' \cap \ker \Phi) = \operatorname{len}_O(C')$. Taking $\Phi = \operatorname{ev}_\gamma$ shows that $\operatorname{len}_O(C') = \operatorname{len}_O(\operatorname{ev}_\gamma(C')) + \operatorname{len}_O(C' \cap \ker\operatorname{ev}_\gamma) < \infty$, so every term below is finite. Applying the same identity to $\Phi = a \operatorname{ev}_\gamma - \operatorname{ev}_\varphi$ gives
+\begin{align*}
+&\operatorname{len}_O\bigl((a \operatorname{ev}_\gamma - \operatorname{ev}_\varphi)(C')\bigr)
+  + \operatorname{len}_O\bigl(C \cap \ker(a \operatorname{ev}_\gamma - \operatorname{ev}_\varphi)\bigr) \\
+&\quad \le \operatorname{len}_O\bigl((a \operatorname{ev}_\gamma - \operatorname{ev}_\varphi)(C')\bigr)
+  + \operatorname{len}_O\bigl(C' \cap \ker(a \operatorname{ev}_\gamma - \operatorname{ev}_\varphi)\bigr) \\
+&\quad = \operatorname{len}_O(\operatorname{ev}_\gamma(C')) + \operatorname{len}_O(C' \cap \ker \operatorname{ev}_\gamma) \\
+&\quad \le \operatorname{len}_O\bigl((a \operatorname{ev}_\gamma - \operatorname{ev}_\varphi)(C')\bigr)
+  + \operatorname{len}_O\bigl(C \cap \ker(\operatorname{ev}_\gamma) \cap \operatorname{ev}_\varphi^{-1}(\operatorname{ev}_\gamma(C))\bigr).
+\end{align*}
+Canceling the finite quantity $\operatorname{len}_O((a \operatorname{ev}_\gamma - \operatorname{ev}_\varphi)(C')) \le m\operatorname{len}_O(O/I) < \infty$ completes the proof.
+\end{proof}
+
+\begin{lemma}\label{seld:lem-exponent}
+\leavevmode\begin{enumerate}[label=(\alph*)]
+\item Let $O$ be a DVR with uniformizer $\varpi$, $k \ge 0$, and let
+$\operatorname{Sel}(a)$ denote the Selmer module of locally constant cocycles
+$G_E \to (O/a)^n$ for $\rho$ unramified outside $S$ and obeying linear
+relations $K$. Then there exists $0 \le r \le k$ such that
+$\operatorname{len}_O \operatorname{Sel}(\varpi^k) \le \operatorname{len}_O \operatorname{Sel}(\varpi^r)$
+and, if $r \neq 0$, some $z \in \operatorname{Sel}(\varpi^r)$ has a value
+with a unit coordinate in $O/\varpi^r$.
+\item Let $W$ be a neighborhood of $g_0 \in I(S_0 \setminus S_\ell)$. For any
+$N \ge 0$ and $(V_i)_{i \in \iota}$, there exist a prime $P_0$ and auxiliary
+data $(A_{P_0}, \gamma_{P_0}, \varphi_{P_0}, \lambda_{P_0})$ of level $\ell^N$
+such that $\{P_0\}$ with all slopes $0$ is a set of tied primes for
+$(S_0, (V_i), W)$.
+\item Let $(P_0, J, d)$ be a set of tied primes of level $\ell^N$ and
+$a \mid \ell^M$. If $s_{v,i} = 0$ for all $v \in J$, then
+$\operatorname{Sel}_J(T_i, J; a) \subseteq \operatorname{Sel}_\emptyset(T_i, \emptyset; a)$.
+Similarly, if $P$ is a new auxiliary prime, then
+$\operatorname{Sel}_{J \cup \{P\}}(T_j, J; a) \cap \ker(\operatorname{ev}_{\gamma_P}) \subseteq \operatorname{Sel}_J(T_j, J; a)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since $\varpi^k$ annihilates $\operatorname{Sel}(\varpi^k)$, let
+$r \le k$ be minimal such that $\varpi^r \operatorname{Sel}(\varpi^k) = 0$.
+Multiplication by $\varpi^{k-r}$ embeds $O/\varpi^r$ onto the
+$\varpi^r$-torsion of $O/\varpi^k$, hence identifies
+$\operatorname{Sel}(\varpi^r)$ with
+$\operatorname{Sel}(\varpi^k)[\varpi^r] = \operatorname{Sel}(\varpi^k)$.
+Thus both modules have the same length. If $r \ge 1$, minimality of $r$
+gives $z \in \operatorname{Sel}(\varpi^r)$ with $\varpi^{r-1} z \neq 0$, so
+some coordinate $z(g)_j \in O/\varpi^r$ is not killed by $\varpi^{r-1}$ and
+is therefore a unit.
+
+(b) Let $R = \bigcup_{v \in S_0} \{w : w \mid q_v\}$. Since $g_0$ is inertial
+at a place of $S_0 \setminus S_\ell \subseteq R \setminus S_\ell$,
+Proposition~\ref{seld:prop-chebotarev-aux} (with $S = \emptyset$) yields a
+prime $P_0 \notin R \cup \bar{R}$ of prime norm with auxiliary data of level
+$\ell^N$ and $\varphi_{P_0} \in W$. If some $v \in S_0$ divided the prime
+$q_{P_0}$, then $q_{P_0} \mid q_v$ and hence $P_0 \in R$, a contradiction.
+Thus $\{P_0\}$ with zero slopes satisfies all axioms of
+Definition~\ref{seld:def-aux}(d).
+
+(c) If $z$ is unramified outside $S_T \cup J \cup \bar{J}$ and vanishes at
+$\gamma_v, \gamma_v^{-c}$ for every $v \in J \setminus R$, then because
+$v, \bar{v} \notin S_T$ (hence unramified for $\rho$ and prime to $\ell$)
+and $W_a$ is $\ell^M$-torsion, $z$ vanishes on the inertia groups at $v$ and
+$\bar{v}$ exactly as in Lemma~\ref{seld:lem-count-prep}(b). Applying this
+with $R = \emptyset$ gives the first claim, and adjoining $P$ with slope $0$
+and taking $R = J$ gives the second.
+\end{proof}
+
+\begin{theorem}[Tied Selmer descent]\label{seld:thm-descent}
+Let $(T_i)_{i \in \iota}$ be a finite family of Selmer data over $O$ of ranks
+$n_i$ for $(S_0, g_0)$, let $M \ge 0$, and assume that
+\[
+|\kappa_O| > 2 n_i\, v_O(\ell^M) + 1 \qquad (\forall i \in \iota).
+\]
+Let $W$ be a neighborhood of $g_0$ in $G_E$. Then there exists an integer
+$s \ge 1$ such that for every $N > M$ there is a set of tied primes
+$(P_0, J, d)$ of level $\ell^N$ for $(S_0, (V_i), W)$ (where $V_i(g)$ is
+$\rho_i(g) \equiv I_{n_i} \pmod{\ell^M}$) satisfying $|J| \le s$ and
+\[
+\operatorname{len}_O \operatorname{Sel}_J(T_i, J; \ell^M)
+  \le \beta_{\mathrm{gl}}(T_i) + \beta_{\mathrm{loc}}(T_i)
+  \qquad (\forall i \in \iota).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $e = v_O(\ell^M)$, so $(\ell^M) = (\varpi^e)$ in $O$ and
+$|\kappa_O| > 2 n_i e + 1$ for all $i \in \iota$. For any tied prime set
+$(P_0, J, d)$ of level $\ell^N$, define the \emph{total tied length}
+\[
+L_{\mathrm{tot}}(J, d) = \sum_{i \in \iota} \sum_{m=1}^{e} \operatorname{len}_O \operatorname{Sel}_J(T_i, J; \varpi^m).
+\]
+Note that every Selmer group $\operatorname{Sel}_J(T_i, J; \varpi^m)$ is
+finite (as it consists of locally constant cocycles unramified outside a
+finite set with values in a finite module), so $L_{\mathrm{tot}}(J, d) < \infty$.
+Set
+\[
+b = \sum_{i \in \iota} \sum_{m=1}^{e} \operatorname{len}_O \operatorname{Sel}_\emptyset(T_i, \emptyset; \varpi^m) < \infty,
+\qquad s = 1 + b.
+\]
+Clearly $s$ depends only on $(T_i)$ and $M$, not on $N$.
+
+Fix $N > M$. By Lemma~\ref{seld:lem-exponent}(b), there exists an initial
+singleton tied prime set $(P_0, \{P_0\}, d_0)$ of level $\ell^N$ with all
+slopes $0$. By Lemma~\ref{seld:lem-exponent}(c),
+$L_{\mathrm{tot}}(\{P_0\}, d_0) \le b$. Among all tied prime sets $(P_0, J, d)$
+of level $\ell^N$ with the same first prime $P_0$ satisfying
+$|J| + L_{\mathrm{tot}}(J, d) \le 1 + L_{\mathrm{tot}}(\{P_0\}, d_0)$, choose
+one minimizing the natural number $L_{\mathrm{tot}}(J, d)$. Then
+$|J| \le 1 + L_{\mathrm{tot}}(\{P_0\}, d_0) \le 1 + b = s$.
+
+We claim that for every $i \in \iota$, every $1 \le k \le e$, and every new
+auxiliary prime $P$ for datum $i$, we have
+$\operatorname{Sel}_J(T_i, J; \varpi^k) \subseteq \mathcal{F}_P(T_i, J; \varpi^k)$.
+Suppose for contradiction that this inclusion fails for some $(i, k, P)$. For
+each $1 \le m \le e$, apply Lemma~\ref{seld:lem-tilting} to the submodule
+$C_m = \operatorname{Sel}_{J \cup \{P\}}(T_i, J; \varpi^m)$ with maps
+$\operatorname{ev}_{\gamma_P}, \operatorname{ev}_{\varphi_P} : C_m \to (O/\varpi^m)^{2 n_i}$.
+We obtain a bad set $B_m \subseteq \kappa_O$ of size at most $2 n_i$ such
+that for every unit $u \in O^\times$ with $\bar{u} \notin B_m$, adjoining $P$
+with slope $u^{-1}$ for datum $i$ (and slope $0$ for $j \neq i$) satisfies
+\begin{align*}
+\operatorname{len}_O \operatorname{Sel}_{J \cup \{P\}}(T_i, J \cup \{P\}; \varpi^m)
+  &\le \operatorname{len}_O\bigl(C_m \cap \ker(u \operatorname{ev}_{\gamma_P} - \operatorname{ev}_{\varphi_P})\bigr) \\
+  &\le \operatorname{len}_O\bigl(C_m \cap \ker(\operatorname{ev}_{\gamma_P}) \cap \mathcal{F}_P(T_i, J; \varpi^m)\bigr) \\
+  &\le \operatorname{len}_O\bigl(\operatorname{Sel}_J(T_i, J; \varpi^m) \cap \mathcal{F}_P(T_i, J; \varpi^m)\bigr),
+\end{align*}
+where the last step uses Lemma~\ref{seld:lem-exponent}(c). Since
+$|\bigcup_{m=1}^e B_m| \le 2 n_i e < |\kappa_O| - 1$, there exists a unit
+$u \in O^\times$ whose residue misses $\bigcup_{m=1}^e B_m$ (as well as $0$).
+Form the new tied prime set $(P_0, J \cup \{P\}, d')$ by
+Lemma~\ref{seld:lem-local-relations}(c) with slope $u^{-1}$ for $i$ and $0$
+for $j \neq i$. For $j \neq i$ and all $1 \le m \le e$,
+Lemma~\ref{seld:lem-exponent}(c) shows
+$\operatorname{Sel}_{J \cup \{P\}}(T_j, J \cup \{P\}; \varpi^m) \subseteq \operatorname{Sel}_J(T_j, J; \varpi^m)$,
+so no length increases; for $i$ and $m = k$, the failure of
+$\operatorname{Sel}_J(T_i, J; \varpi^k) \subseteq \mathcal{F}_P(T_i, J; \varpi^k)$
+makes the inequality strict. Hence
+$L_{\mathrm{tot}}(J \cup \{P\}, d') \le L_{\mathrm{tot}}(J, d) - 1$, so
+$|J \cup \{P\}| + L_{\mathrm{tot}}(J \cup \{P\}, d') \le |J| + L_{\mathrm{tot}}(J, d)$,
+contradicting minimality of $L_{\mathrm{tot}}(J, d)$.
+
+Thus the inclusion holds for all $(i, k, P)$. Fix $i \in \iota$ and apply
+Lemma~\ref{seld:lem-exponent}(a) to $\operatorname{Sel}_J(T_i, J; \varpi^e)$
+to find $0 \le r \le e$ with
+$\operatorname{len}_O \operatorname{Sel}_J(T_i, J; \varpi^e) \le \operatorname{len}_O \operatorname{Sel}_J(T_i, J; \varpi^r)$.
+If $r = 0$, the right-hand side is $0$. If $1 \le r \le e$, then
+$\operatorname{Sel}_J(T_i, J; \varpi^r)$ contains an element $z$ with a unit
+coordinate, and satisfies $z \in \mathcal{F}_P(T_i, J; \varpi^r)$ for every
+new auxiliary prime $P$. Combining Proposition~\ref{seld:prop-gw-count} and
+Theorem~\ref{seld:thm-mirror}(d) yields
+\[
+\operatorname{len}_O \operatorname{Sel}_J(T_i, J; \ell^M)
+  = \operatorname{len}_O \operatorname{Sel}_J(T_i, J; \varpi^e)
+  \le \operatorname{len}_O \operatorname{Sel}_J(T_i, J; \varpi^r)
+  \le \beta_{\mathrm{gl}}(T_i) + \beta_{\mathrm{loc}}(T_i). \qedhere
+\]
+\end{proof}
+
+\subsection{Roots of unity, class sums, and Stickelberger lines}\label{selt:subsec-stickelberger}
+
+Throughout this subsection we fix a CM number field $E \subset \Omega = \bar{\Q}$ with complex conjugation $c$, a rational prime $\ell$, and the normalized $\ell$-adic valuation $v \colon \bar{\Q}_\ell \to [0,\infty]$ truncated below at $0$, namely $v(x) = \max(-\log_\ell |x|_\ell, 0)$ with $v(\ell) = 1$ and $v(0) = \infty$. Let $\bar{\Z}_\ell = \{x \in \bar{\Q}_\ell : |x|_\ell \le 1\}$ denote its valuation ring. For any rational radius $\rho \in \Q_{\ge 0}$ and any polynomial $g(Y) = \sum_i y_i Y^i \in \bar{\Z}_\ell[Y]$, its \emph{Gauss valuation} of radius $\rho$ is
+\[
+v_\rho(g) \;=\; \min_{i \ge 0}\bigl(v(y_i) + \rho i\bigr) \;\in\; [0,\infty].
+\]
+Let $v_{\mathrm{full}}(x) = -\log_\ell |x|_\ell \in \Q \cup \{\infty\}$ denote the untruncated normalized $\ell$-adic valuation on $\bar{\Q}_\ell$ (which agrees with $v$ on $\bar{\Z}_\ell$). Recall that $v_\rho(g_1 g_2) = v_\rho(g_1) + v_\rho(g_2)$ and that $v_\rho(g) \le v(g(y))$ whenever $v(y) \ge \rho$. For any nonzero $g \in \bar{\Z}_\ell[Y]$ with leading coefficient $a_g \in \bar{\Z}_\ell \setminus \{0\}$, factor $g(Y) = a_g \prod_{\alpha} (Y - \alpha)$ over $\bar{\Q}_\ell$ and partition its multiset of roots (counted with multiplicity) into the integral roots $\mathcal{Z}_{\ge 0}(g) = \{\alpha : v_{\mathrm{full}}(\alpha) \ge 0\} \subset \bar{\Z}_\ell$ and the non-integral roots $\mathcal{Z}_{< 0}(g) = \{\alpha : v_{\mathrm{full}}(\alpha) < 0\}$. For every $y \in \bar{\Z}_\ell$ and every $\rho \in \Q_{\ge 0}$, each non-integral root $\alpha \in \mathcal{Z}_{<0}(g)$ satisfies $v_{\mathrm{full}}(y - \alpha) = \min(v_{\mathrm{full}}(y), v_{\mathrm{full}}(\alpha)) = v_{\mathrm{full}}(\alpha) = \min(v_{\mathrm{full}}(\alpha), \rho)$. Setting $c_g = v_{\mathrm{full}}(a_g) + \sum_{\alpha \in \mathcal{Z}_{<0}(g)} v_{\mathrm{full}}(\alpha)$, we have $c_g = v_0(g) = \min_i v(y_i) \ge 0$ (since $g \in \bar{\Z}_\ell[Y]$), and for every $y \in \bar{\Z}_\ell$ and $\rho \in \Q_{\ge 0}$,
+\begin{equation}\label{selt:eq-gauss-roots}
+v(g(y)) = c_g + \sum_{\alpha \in \mathcal{Z}_{\ge 0}(g)} v(y - \alpha), \qquad
+v_\rho(g) = c_g + \sum_{\alpha \in \mathcal{Z}_{\ge 0}(g)} \min\bigl(v(\alpha), \rho\bigr),
+\end{equation}
+with $c_g \ge 0$ (handling non-integral roots such as those of $1 + \ell Y$ unconditionally).
+
+We begin with a degree-free root-counting theorem showing that finitely many integral polynomials that are mildly divisible at given points of positive valuation remain mildly divisible at a common tuple $(\zeta_j - 1)_j$ of $\ell$-power roots of unity of uniformly bounded order. Related degree-free non-vanishing and divisibility results at $\ell$-power roots of unity appear in the work of Kurihara~\cite{Kurihara}, Serban~\cite{Serban}, and Kriz--Nordentoft~\cite{KrizNordentoft}.
+
+\begin{definition}\label{selt:def-root-radius}
+For each integer $h \ge 0$, set $\rho_h = \varphi(\ell^h)^{-1} \in \Q_{>0}$, where $\varphi$ is Euler's totient function. Given $\rho \in \Q_{>0}$ and $h_0 \in \N$, define the finite set of exponents
+\[
+\mathcal{H}_\ell(\rho, h_0) \;=\; \{\, h \in \Z : 1 \le h \le h_0,\; \rho_h \le \rho \,\}.
+\]
+For $g \in \bar{\Z}_\ell[Y]$ and $r \in \Q_{\ge 0}$, let $R_r(g)$ be the multiset of roots $\alpha \in \bar{\Z}_\ell$ of $g$ (counted with multiplicity) satisfying $v(\alpha) = r$.
+\end{definition}
+
+For every integer $h \ge 1$ and every primitive $\ell^h$-th root of unity $\zeta \in \bar{\Z}_\ell$, one has $v(\zeta - 1) = \rho_h$ (see Washington~\cite[Lemma~1.4]{Washington}). Moreover, since $\varphi(\ell^{k+1}) = \ell^k(\ell-1)$ is strictly increasing in $k \ge 0$, the map $h \mapsto \rho_h$ is strictly decreasing (hence injective) on $\{h \in \N : h \ge 1\}$, and $\rho_h \le \rho$ holds for all $h \ge \lceil \rho^{-1} \rceil + 1$.
+
+\begin{lemma}[Harmonic threshold and root-radius accounting]\label{selt:lem-harmonic-roots}
+Let $\rho \in \Q_{>0}$, $B \in \R_{\ge 0}$, and $\delta \in \R_{>0}$.
+\begin{enumerate}[label=(\alph*)]
+\item There exists $h_0 \in \N$ such that
+\[
+B \;<\; \delta \sum_{h \in \mathcal{H}_\ell(\rho, h_0)} \frac{1}{h+1}.
+\]
+\item For every $g \in \bar{\Z}_\ell[Y]$, every $r \in \Q_{\ge 0}$, and every $y \in \bar{\Z}_\ell$ with $v(y) = r$,
+\[
+v(g(y)) + |R_r(g)|\, r \;=\; v_r(g) + \sum_{\alpha \in R_r(g)} v(y - \alpha).
+\]
+\item For every $g \in \bar{\Z}_\ell[Y]$ and every $h_0 \in \N$,
+\[
+\sum_{h \in \mathcal{H}_\ell(\rho, h_0)} |R_{\rho_h}(g)|\, \rho_h \;\le\; v_\rho(g).
+\]
+In particular, if $v_\rho(g) \le B$ and $h_0$ satisfies the inequality of~(a), then there exists $h \in \mathcal{H}_\ell(\rho, h_0)$ such that $|R_{\rho_h}(g)|\, \rho_h \le \delta / (h+1)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Choose $N \ge 1$ such that $\rho_h \le \rho$ for all $h \ge N$. Since the harmonic series $\sum_{h=0}^\infty (h+1)^{-1}$ diverges, there exists $h_0 \ge N$ with
+\[
+\frac{B}{\delta} + \sum_{h=0}^{N-1} \frac{1}{h+1} \;<\; \sum_{h=0}^{h_0 - 1} \frac{1}{h+1},
+\]
+whence $B/\delta < \sum_{h=N}^{h_0-1} (h+1)^{-1}$. Every integer $h$ with $N \le h < h_0$ lies in $\mathcal{H}_\ell(\rho, h_0)$, so multiplying by $\delta$ yields the stated inequality.
+
+(b) If $g = 0$, both sides equal $\infty$. Assume $g \neq 0$, and partition the integral roots $\mathcal{Z}_{\ge 0}(g) = R_r(g) + R'$ where $R'$ consists of those $\alpha \in \mathcal{Z}_{\ge 0}(g)$ with $v(\alpha) \neq r$. For $\alpha \in R'$, the ultrametric triangle inequality gives $v(y - \alpha) = \min(v(y), v(\alpha)) = \min(v(\alpha), r)$. For $\alpha \in R_r(g)$, we have $\min(v(\alpha), r) = r$. Substituting these into~\eqref{selt:eq-gauss-roots} gives
+\begin{align*}
+v(g(y)) + |R_r(g)|\,r
+&= c_g + \sum_{\alpha \in R'} \min(v(\alpha), r) + \sum_{\alpha \in R_r(g)} v(y-\alpha) + \sum_{\alpha \in R_r(g)} \min(v(\alpha), r) \\
+&= v_r(g) + \sum_{\alpha \in R_r(g)} v(y - \alpha).
+\end{align*}
+
+(c) If $g = 0$, then $v_\rho(g) = \infty$ and the bound is trivial. Assume $g \neq 0$. For each integral root $\alpha \in \mathcal{Z}_{\ge 0}(g)$, the injectivity of $h \mapsto \rho_h$ on $\mathcal{H}_\ell(\rho, h_0)$ implies that at most one $h \in \mathcal{H}_\ell(\rho, h_0)$ satisfies $v(\alpha) = \rho_h$; if such an $h$ exists, then $\rho_h = \min(v(\alpha), \rho)$ because $\rho_h \le \rho$. Summing over $\alpha \in \mathcal{Z}_{\ge 0}(g)$ and interchanging the order of summation gives
+\[
+\sum_{h \in \mathcal{H}_\ell(\rho, h_0)} |R_{\rho_h}(g)|\, \rho_h
+\;=\; \sum_{\alpha \in \mathcal{Z}_{\ge 0}(g)} \sum_{\substack{h \in \mathcal{H}_\ell(\rho, h_0) \\ v(\alpha) = \rho_h}} \rho_h
+\;\le\; \sum_{\alpha \in \mathcal{Z}_{\ge 0}(g)} \min\bigl(v(\alpha), \rho\bigr)
+\;\le\; v_\rho(g),
+\]
+where the last step uses~\eqref{selt:eq-gauss-roots} and $c_g = v_0(g) \ge 0$. If $|R_{\rho_h}(g)|\,\rho_h > \delta/(h+1)$ held for every $h \in \mathcal{H}_\ell(\rho, h_0)$, summing over $h$ would give $v_\rho(g) \ge \sum_h |R_{\rho_h}(g)|\,\rho_h > \delta \sum_h (h+1)^{-1} > B$, contradicting $v_\rho(g) \le B$.
+\end{proof}
+
+\begin{lemma}[Separation from primitive $\ell^h$-th roots of unity]\label{selt:lem-root-sep}
+Let $h \ge 0$ and let $\mu_{\ell^h}^* \subset \bar{\Z}_\ell$ be the set of primitive $\ell^h$-th roots of unity.
+\begin{enumerate}[label=(\alph*)]
+\item For every $\alpha \in \bar{\Z}_\ell$ such that $1 + \alpha \in \bar{\Z}_\ell^\times$,
+\[
+\sum_{\zeta \in \mu_{\ell^h}^*} \min\bigl(v(\zeta - 1 - \alpha), 1\bigr) \;\le\; h + 1.
+\]
+\item For any finite multiset $R$ of elements $\alpha \in \bar{\Z}_\ell$ with $1 + \alpha \in \bar{\Z}_\ell^\times$, there exists $\zeta \in \mu_{\ell^h}^*$ such that
+\[
+\sum_{\alpha \in R} \min\bigl(v(\zeta - 1 - \alpha), 1\bigr) \;\le\; |R|\, \rho_h\, (h + 1).
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Consider $f(Y) = (Y + 1 + \alpha)^{\ell^h} - 1 \in \bar{\Z}_\ell[Y]$. Its linear coefficient is $\ell^h (1 + \alpha)^{\ell^h - 1}$, whose valuation is $v(\ell^h) + (\ell^h - 1) v(1 + \alpha) = h$ since $1 + \alpha \in \bar{\Z}_\ell^\times$. In particular $f \neq 0$. As $\zeta$ varies over $\mu_{\ell^h}^*$, the elements $y = \zeta - 1 - \alpha \in \bar{\Z}_\ell$ are pairwise distinct and satisfy $f(y) = \zeta^{\ell^h} - 1 = 0$, so they form a submultiset of $\mathcal{Z}_{\ge 0}(f)$. By~\eqref{selt:eq-gauss-roots} at $\rho = 1$ and the definition of $v_1(f)$,
+\[
+\sum_{\zeta \in \mu_{\ell^h}^*} \min\bigl(v(\zeta - 1 - \alpha), 1\bigr)
+\;\le\; \sum_{y \in \mathcal{Z}_{\ge 0}(f)} \min\bigl(v(y), 1\bigr)
+\;\le\; v_1(f)
+\;\le\; v\bigl(\mathrm{coeff}_1(f)\bigr) + 1
+\;=\; h + 1.
+\]
+
+(b) Since $|\mu_{\ell^h}^*| = \varphi(\ell^h) = \rho_h^{-1} > 0$, summing~(a) over $\alpha \in R$ and interchanging sums gives
+\begin{align*}
+\sum_{\zeta \in \mu_{\ell^h}^*} \sum_{\alpha \in R} \min\bigl(v(\zeta - 1 - \alpha), 1\bigr)
+&\;=\; \sum_{\alpha \in R} \sum_{\zeta \in \mu_{\ell^h}^*} \min\bigl(v(\zeta - 1 - \alpha), 1\bigr) \\
+&\;\le\; |R|\,(h + 1)
+\;=\; \sum_{\zeta \in \mu_{\ell^h}^*} |R|\,\rho_h\,(h+1).
+\end{align*}
+Since $\mu_{\ell^h}^*$ is nonempty, at least one $\zeta \in \mu_{\ell^h}^*$ attains a value no larger than the average $|R|\,\rho_h\,(h+1)$.
+\end{proof}
+
+\begin{theorem}[Root-counting theorem in one and several variables]\label{selt:thm-roots-of-unity}
+\leavevmode\begin{enumerate}[label=(\alph*)]
+\item Let $\rho \in \Q_{>0}$, $h_0 \in \N$, $B \in \R_{\ge 0}$, and $\delta \in (0, 1)$ satisfy $B < \delta \sum_{h \in \mathcal{H}_\ell(\rho, h_0)} (h+1)^{-1}$. For every $g \in \bar{\Z}_\ell[Y]$ with $v_\rho(g) \le B$, there exist $h \in \mathcal{H}_\ell(\rho, h_0)$ and $\zeta \in \mu_{\ell^h}^*$ such that
+\[
+v\bigl(g(\zeta - 1)\bigr) \;\le\; v_{\rho_h}(g) + \delta.
+\]
+\item Let $s_0 \in \N$, $\rho \in \Q_{>0}$, $\beta \in \R_{\ge 0}$, and $\varepsilon \in \R_{>0}$. There exists $h_0 \in \N$ with the following property: for any finite index sets $\sigma, \iota$ with $|\sigma| \le s_0$, any polynomials $P_i \in \bar{\Z}_\ell[X_j]_{j \in \sigma}$ ($i \in \iota$), and any points $x_i \in \bar{\Z}_\ell^\sigma$ such that $v(x_{i,j}) \ge \rho$ for all $i, j$ and $\sum_{i \in \iota} v(P_i(x_i)) \le \beta$, there exist $\zeta_j \in \bar{\Z}_\ell$ ($j \in \sigma$) with $\zeta_j^{\ell^{h_0}} = 1$, $v(\zeta_j - 1) \le \rho$, and
+\[
+v\bigl(P_i((\zeta_j - 1)_{j \in \sigma})\bigr) \;\le\; v\bigl(P_i(x_i)\bigr) + \varepsilon \qquad (\forall i \in \iota).
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) By Lemma~\ref{selt:lem-harmonic-roots}(c), choose $h \in \mathcal{H}_\ell(\rho, h_0)$ with $|R_{\rho_h}(g)|\,\rho_h \le \delta/(h+1)$. Every $\alpha \in R_{\rho_h}(g)$ satisfies $v(\alpha) = \rho_h > 0$, whence $v(1 + \alpha) = \min(v(1), v(\alpha)) = 0$ and $1 + \alpha \in \bar{\Z}_\ell^\times$. By Lemma~\ref{selt:lem-root-sep}(b), pick $\zeta \in \mu_{\ell^h}^*$ such that
+\[
+\sum_{\alpha \in R_{\rho_h}(g)} \min\bigl(v(\zeta - 1 - \alpha), 1\bigr) \;\le\; |R_{\rho_h}(g)|\,\rho_h\,(h+1) \;\le\; \delta.
+\]
+Because $\delta < 1$, every summand satisfies $\min(v(\zeta - 1 - \alpha), 1) \le \delta < 1$, forcing $v(\zeta - 1 - \alpha) < 1$ and hence $\min(v(\zeta - 1 - \alpha), 1) = v(\zeta - 1 - \alpha)$. Since $h \ge 1$, we have $v(\zeta - 1) = \rho_h$; applying Lemma~\ref{selt:lem-harmonic-roots}(b) at $y = \zeta - 1$ gives
+\[
+v\bigl(g(\zeta - 1)\bigr) \;\le\; v\bigl(g(\zeta - 1)\bigr) + |R_{\rho_h}(g)|\,\rho_h \;=\; v_{\rho_h}(g) + \sum_{\alpha \in R_{\rho_h}(g)} v(\zeta - 1 - \alpha) \;\le\; v_{\rho_h}(g) + \delta.
+\]
+
+(b) Set $\delta = \min(\varepsilon, 1) / (s_0 + 2) \in (0, 1)$. By Lemma~\ref{selt:lem-harmonic-roots}(a), choose $h_0 \in \N$ such that $\beta + 1 < \delta \sum_{h \in \mathcal{H}_\ell(\rho, h_0)} (h+1)^{-1}$. Given $\sigma, \iota, P_i, x_i$ with $|\sigma| \le s_0$, note that $|\sigma|\delta \le (s_0 + 2)\delta = \min(\varepsilon, 1)$. We claim by induction on a subset $t \subseteq \sigma$ that there exist $\zeta_j \in \bar{\Z}_\ell$ ($j \in t$) with $\zeta_j^{\ell^{h_0}} = 1$ and $v(\zeta_j - 1) \le \rho$ such that, writing $y_i^{(t)} \in \bar{\Z}_\ell^\sigma$ for the point equal to $\zeta_j - 1$ on $t$ and $x_{i,j}$ outside $t$,
+\[
+v\bigl(P_i(y_i^{(t)})\bigr) \;\le\; v\bigl(P_i(x_i)\bigr) + |t|\delta \quad (\forall i \in \iota),
+\qquad
+\sum_{i \in \iota} v\bigl(P_i(y_i^{(t)})\bigr) \;\le\; \beta + |t|\delta.
+\]
+The base case $t = \emptyset$ holds immediately. Suppose the claim holds for $t \subsetneq \sigma$ and pick $j \in \sigma \setminus t$. Since $|t|\delta \le |\sigma|\delta \le 1$, we have $\sum_{i \in \iota} v(P_i(y_i^{(t)})) \le \beta + 1$. For each $i \in \iota$, define the univariate polynomial $g_i(Y) = P_i(y_{i,1}^{(t)}, \dots, Y, \dots) \in \bar{\Z}_\ell[Y]$ by freeing the $j$-th coordinate. Since $y_{i,j}^{(t)} = x_{i,j}$ has valuation $\ge \rho$, we have $v_\rho(g_i) \le v(g_i(x_{i,j})) = v(P_i(y_i^{(t)}))$, so the product $G = \prod_{i \in \iota} g_i$ satisfies
+\[
+v_\rho(G) \;=\; \sum_{i \in \iota} v_\rho(g_i) \;\le\; \sum_{i \in \iota} v\bigl(P_i(y_i^{(t)})\bigr) \;\le\; \beta + 1.
+\]
+Applying~(a) to $G$ with $B = \beta + 1$ gives $h \in \mathcal{H}_\ell(\rho, h_0)$ and $\xi \in \mu_{\ell^h}^*$ with $\xi^{\ell^{h_0}} = 1$, $v(\xi - 1) = \rho_h \le \rho$, and
+\[
+\sum_{i \in \iota} v\bigl(g_i(\xi - 1)\bigr) \;=\; v\bigl(G(\xi - 1)\bigr) \;\le\; v_{\rho_h}(G) + \delta \;=\; \sum_{i \in \iota} v_{\rho_h}(g_i) + \delta.
+\]
+Because $v(\xi - 1) = \rho_h$, we have $v_{\rho_h}(g_k) \le v(g_k(\xi - 1))$ for every $k \in \iota$. Also $v_{\rho_h}(g_k) \le v_\rho(g_k) \le v(P_k(y_k^{(t)}))$ by monotonicity of Gauss valuations ($\rho_h \le \rho$), so $\sum_{k \in \iota} v_{\rho_h}(g_k) \le \beta + 1 < \infty$. Canceling $\sum_{k \neq i} v_{\rho_h}(g_k)$ from the sum inequality gives $v(g_i(\xi - 1)) \le v_{\rho_h}(g_i) + \delta \le v(P_i(y_i^{(t)})) + \delta$ for each $i \in \iota$, and likewise $\sum_i v(g_i(\xi - 1)) \le \sum_i v(P_i(y_i^{(t)})) + \delta$. Setting $\zeta_j = \xi$ completes the induction step for $t \cup \{j\}$. Taking $t = \sigma$ and noting $|\sigma|\delta \le \varepsilon$ yields~(b).
+\end{proof}
+
+We now define Stickelberger systems over the class groups of norm-one finite ideles and establish their congruence on a line of tied primes. For a finite set $Q$ of finite places of $E$, let $\mathbb{A}_{E,f}^\times$ be the finite ideles of $E$, and let $U(1)(\mathbb{A}_{E,f}) = \{u \in \mathbb{A}_{E,f}^\times : u \bar{u} = 1\}$. Define the norm-one ray class group
+\[
+\mathrm{Cl}_Q \;=\; U(1)(\mathbb{A}_{E,f}) \Big/ \Bigl\langle\, \bigl(U(1)(\mathbb{A}_{E,f}) \cap E^\times\bigr) \cup \bigl\{u \in U(1)(\widehat{\mathcal{O}}_E) : u_w \equiv 1 \pmod{\mathfrak{m}_w}\;\forall w \in Q\bigr\} \,\Bigr\rangle.
+\]
+Write $[y/\bar{y}]_Q \in \mathrm{Cl}_Q$ for the class of $y / \bar{y}$ ($y \in \mathbb{A}_{E,f}^\times$).
+
+\begin{lemma}[Surjectivity and well-definedness on $\mathrm{Cl}_Q$]\label{selt:lem-classgroup}
+Let $Q$ be a finite set of finite places of $E$.
+\begin{enumerate}[label=(\alph*)]
+\item The homomorphism $\mathbb{A}_{E,f}^\times \to \mathrm{Cl}_Q$, $y \mapsto [y/\bar{y}]_Q$, is surjective.
+\item Fix a section $c \mapsto g_c \in G_E = \operatorname{Gal}(\Omega/E)$ lifting $\operatorname{Art}(y_c)$ for a chosen preimage $y_c \in \mathbb{A}_{E,f}^\times$ of $c \in \mathrm{Cl}_Q$. If $\chi \colon G_E \to C$ is a character into a commutative monoid arising from an idele class character $\eta$ of modulus $Q$ trivial on a set $S$ and its conjugate $\bar{S}$ (i.e.\ $\chi(\operatorname{Art}(y)) = \eta(y/\bar{y})$), then $\chi(g_{[y/\bar{y}]_Q}) = \chi(g)$ whenever $\operatorname{Art}(y) = g$ in $G_E^{\mathrm{ab}}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $u \in U(1)(\mathbb{A}_{E,f})$. Then $u\bar{u} = 1$, i.e.\ the relative norm of $u$ for the quadratic CM extension $E/E^+$ is $1$ at every finite place. By Hilbert's Theorem~90 for finite ideles, there exists $y \in \mathbb{A}_{E,f}^\times$ with $u \bar{y} = y$, so $y/\bar{y} = u$ and $[y/\bar{y}]_Q$ hits the class of $u$.
+
+(b) The restriction of $\eta$ to $U(1)(\mathbb{A}_{E,f})$ kills $U(1)(E)$ (since $\eta$ is trivial on $E^\times$) and kills every integral norm-one idele congruent to $1$ at all $w \in Q$, so it factors through a homomorphism $\bar{\eta} \colon \mathrm{Cl}_Q \to C$ satisfying $\bar{\eta}([x/\bar{x}]_Q) = \eta(x/\bar{x})$. If $z = y_{[y/\bar{y}]_Q}$ is the chosen preimage of $[y/\bar{y}]_Q$, then $\chi(g_{[y/\bar{y}]_Q}) = \eta(z/\bar{z}) = \bar{\eta}([z/\bar{z}]_Q) = \bar{\eta}([y/\bar{y}]_Q) = \eta(y/\bar{y}) = \chi(g)$.
+\end{proof}
+
+For any $O$-module $R$, any function $f \colon G_E \to R$, and any element $\Theta = \sum_c a_c [c] \in O[\mathrm{Cl}_Q]$, define the linear evaluation $f(\Theta) = \sum_c a_c f(g_c) \in R$. Any $O$-linear map $L \colon R \to R'$ satisfies $L(f(\Theta)) = (L \circ f)(\Theta)$. By Lemma~\ref{selt:lem-classgroup}(b), when $f = \chi$ comes from $U(1)$ with modulus $Q$, the value $\chi(\Theta)$ is independent of the choice of lifts $g_c$.
+
+Given a field $K$, a finite list of integers $\mathbf{e} = (e_1, \dots, e_r)$, an element $a \in K^\times$, and $q \in \N$, define the symmetric Euler factor
+\[
+\mathcal{E}_{\mathbf{e}}(a, q) \;=\; \prod_{m=1}^{r} \bigl(1 - a q^{-e_m}\bigr)\bigl(1 - a^{-1} q^{-e_m}\bigr),
+\]
+which clearly satisfies $\mathcal{E}_{\mathbf{e}}(a^{-1}, q) = \mathcal{E}_{\mathbf{e}}(a, q)$.
+
+\begin{definition}[Stickelberger system]\label{selt:def-stickelberger}
+Let $S_0$ be a finite set of finite places of $E$ and $g_0 \in G_E$. A \emph{Stickelberger system} $Y$ for $(S_0, g_0)$ consists of:
+\begin{itemize}
+\item a continuous character $\vartheta \colon G_E \to \bar{\Q}_\ell^\times$, unramified outside $S_0$, with $\vartheta(g_0) \neq 1$;
+\item a finite list of integers $\mathbf{e} = (e_1, \dots, e_r)$;
+\item for every finite set $Q$ of finite places of $E$, an element $\Theta_Q \in \bar{\Z}_\ell[\mathrm{Cl}_Q]$ such that $1(\Theta_\emptyset) \neq 0$,
+\end{itemize}
+satisfying the \emph{norm relation}: whenever $P \notin Q$ is a finite place such that $Q \cup \{P\}$ is auxiliary for $S_0$, $\psi \colon G_E \to \bar{\Q}_\ell^\times$ arises from $U(1)$ of modulus $Q$ trivial above $\ell$, and $\varphi \in G_E$ is a Frobenius element at a place of $\Omega$ above $P$ (of residue norm $q_P$),
+\begin{equation}\label{selt:eq-norm-rel}
+\psi(\Theta_{Q \cup \{P\}}) \;=\; \psi(\Theta_Q)\, \mathcal{E}_{\mathbf{e}}\bigl(\vartheta(\varphi)\psi(\varphi),\, q_P\bigr).
+\end{equation}
+Its invariant constant is $\beta_Y = v(1(\Theta_\emptyset)) + 2r\, v(\vartheta(g_0) - 1)$.
+\end{definition}
+
+Because $\vartheta$ is continuous on the compact group $G_E$, every value $\vartheta(g)$ is an $\ell$-adic unit ($|\vartheta(g)|_\ell = 1$). Since $1(\Theta_\emptyset) \in \bar{\Z}_\ell \setminus \{0\}$ and $\vartheta(g_0) \neq 1$, we have $\beta_Y < \infty$. By induction on $|I|$, if $Q \cap I = \emptyset$, $Q \cup I$ is auxiliary for $S_0$, $\psi$ arises from $U(1)$ of modulus $Q$ trivial above $\ell$, and $\varphi_v$ is a Frobenius at $v \in I$, then
+\begin{equation}\label{selt:eq-norm-rel-multi}
+\psi(\Theta_{Q \cup I}) \;=\; \psi(\Theta_Q) \prod_{v \in I} \mathcal{E}_{\mathbf{e}}\bigl(\vartheta(\varphi_v)\psi(\varphi_v),\, q_v\bigr).
+\end{equation}
+
+We next prepare the elementary valuation and polynomial congruences needed to analyze Stickelberger systems along a line of tied primes.
+
+\begin{lemma}[Euler factor valuations and polynomial realizations]\label{selt:lem-euler-poly}
+Let $\mathbf{e} = (e_1, \dots, e_r)$ be a list of integers and $\rho \in \Q_{\ge 0}$.
+\begin{enumerate}[label=(\alph*)]
+\item Let $a, b \in \bar{\Z}_\ell^\times$, $q \in \N$ with $|q|_\ell = 1$, and $M \in \R_{\ge 0}$ satisfy $v(a - b) \ge M$, $v(q - 1) \ge M$, and $2r\,v(b - 1) < M$. Then $v(\mathcal{E}_{\mathbf{e}}(a, q)) \le 2r\,v(b - 1)$.
+\item Let $\alpha \in \bar{\Z}_\ell^\times$ and $q \in \N$ with $|q|_\ell = 1$. There exists $R \in \bar{\Z}_\ell[X]$ with $v_\rho(R) \le 2r\rho$ such that for every nonzero $\zeta \in \bar{\Z}_\ell$,
+\[
+R(\zeta - 1) \;=\; \zeta^r\, \mathcal{E}_{\mathbf{e}}(\alpha\zeta, q).
+\]
+\item Let $q \ge 1$ and $D \in \bar{\Z}_\ell[X]$. If $D(\zeta - 1) = 0$ for every $\zeta \in \bar{\Z}_\ell$ with $\zeta^q = 1$, then $(1+X)^q - 1$ divides $D$ in $\bar{\Z}_\ell[X]$.
+\item Let $\rho \in \Q \cap [0, 1]$, $N, j \in \N$, and $P, R \in \bar{\Z}_\ell[X]$ satisfy $(1+X)^{\ell^N} - 1 \mid (1+X)^j P(X) - R(X)$ in $\bar{\Z}_\ell[X]$ and $v_\rho(R) < N\rho$. Then there exists $y \in \bar{\Z}_\ell$ with $v(y) \ge \rho$ and $v(P(y)) \le v_\rho(R)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) For each $e \in \mathbf{e}$, since $q - 1 \mid q^{|e|} - 1$ and $|q^{-1} - 1|_\ell = |q - 1|_\ell$, we have $v(q^{-e} - 1) \ge v(q - 1) \ge M$. Writing $a q^{-e} - 1 - (b - 1) = a(q^{-e} - 1) + (a - b)$ and noting $|a|_\ell = 1$ gives $v((a q^{-e} - 1) - (b - 1)) \ge M > v(b - 1)$, so the ultrametric inequality yields $v(1 - a q^{-e}) = v(b - 1)$. Likewise $v(a^{-1} - b^{-1}) = v(a - b) \ge M$ and $v(b^{-1} - 1) = v(b - 1) < M$, giving $v(1 - a^{-1} q^{-e}) = v(b - 1)$. Multiplying over all $e \in \mathbf{e}$ gives $v(\mathcal{E}_{\mathbf{e}}(a, q)) \le 2r\,v(b - 1)$.
+
+(b) For a single exponent $e \in \mathbf{e}$, set $c = q^{-e} \in \bar{\Z}_\ell^\times$ and define
+\[
+S_e(X) \;=\; \bigl(1 - \alpha c(1 + X)\bigr)\bigl(1 + X - \alpha^{-1} c\bigr) \;\in\; \bar{\Z}_\ell[X].
+\]
+Each linear factor has a unit coefficient of $X$, hence Gauss valuation at most $\rho$, so $v_\rho(S_e) \le 2\rho$. For $\zeta \neq 0$, $S_e(\zeta - 1) = (1 - \alpha c \zeta)(\zeta - \alpha^{-1} c) = \zeta(1 - \alpha\zeta c)(1 - (\alpha\zeta)^{-1} c)$. Taking $R(X) = \prod_{m=1}^r S_{e_m}(X)$ gives $v_\rho(R) \le 2r\rho$ and the stated identity.
+
+(c) The polynomial $F(X) = (1+X)^q - 1 \in \bar{\Z}_\ell[X]$ is monic of degree $q$. Let $D_0 \in \bar{\Z}_\ell[X]$ be the remainder of $D$ on Euclidean division by $F$, so $\deg D_0 < q$. Pick a primitive $q$-th root of unity $\zeta_0 \in \bar{\Z}_\ell$; the $q$ elements $\zeta_0^i - 1$ ($0 \le i < q$) are pairwise distinct roots of $F$ and hence roots of $D_0$. Since $\deg D_0 < q$, we conclude $D_0 = 0$, so $F \mid D$.
+
+(d) Pick $y \in \bar{\Z}_\ell$ with $v(y) \ge \rho$ where $R$ attains its Gauss valuation, $v(R(y)) = v_\rho(R)$ (such $y$ exists because $\bar{\Z}_\ell$ has infinite residue field and value group $\Q$). Since $\rho \le 1$ and $v(y) \ge \rho$, the geometric sum $\sum_{i=0}^{\ell^N - 1} (1+y)^i$ has valuation at least $N\rho$ (by induction on $N$ via $\sum_{i=0}^{\ell-1} (1+u)^i = \ell + \sum_{k=2}^{\ell-1}\binom{\ell}{k} u^{k-1} + u^{\ell-1}$ for $v(u) \ge \rho$ and $\rho \le 1$), whence $v((1+y)^{\ell^N} - 1) \ge N\rho$. Evaluating the divisibility hypothesis at $y$ gives
+\[
+v\bigl((1+y)^j P(y) - R(y)\bigr) \;\ge\; v\bigl((1+y)^{\ell^N} - 1\bigr) \;\ge\; N\rho \;>\; v_\rho(R) \;=\; v(R(y)).
+\]
+By the ultrametric inequality, $v((1+y)^j P(y)) = v(R(y)) = v_\rho(R)$, and since $1 + y \in \bar{\Z}_\ell$, we obtain $v(P(y)) \le v((1+y)^j P(y)) = v_\rho(R)$.
+\end{proof}
+
+Now let $J$ be a set of tied auxiliary primes of level $\ell^N$ for $S_0$ with distinguished first prime $P_0 \in J$, Frobenius elements $\varphi_v$, and anticyclotomic characters $h_v \colon G_E \to \Z/\ell^N\Z$ ($v \in J$) arising from $U(1)$ of modulus $\{v\}$ trivial above $\ell$, satisfying $h_{P_0}(\varphi_v) = 1$ and $h_w(\varphi_v) = 0$ for all $v, w \in J \setminus \{P_0\}$, as well as $q_v \equiv 1 \pmod{\ell^N}$ for all $v \in J$. Recall the universal polynomial character $\psi_X(g) = \prod_{v \in J} (1 + X_v)^{\tilde{h}_v(g)} \in \bar{\Z}_\ell[X_v]_{v \in J}$, where $\tilde{h}_v(g) \in \{0, \dots, \ell^N - 1\}$ lifts $h_v(g)$, and its restriction to the $P_0$-axis, $\psi_{P_0, X}(g) = (1 + X)^{\tilde{h}_{P_0}(g)} \in \bar{\Z}_\ell[X]$.
+
+\begin{proposition}[Congruence and point bound for a Stickelberger system on a line]\label{selt:prop-stickelberger-line}
+Let $Y = (\vartheta, \mathbf{e}, (\Theta_Q))$ be a Stickelberger system for $(S_0, g_0)$ with $r = |\mathbf{e}|$, and let $J$ be a set of tied auxiliary primes of level $\ell^N$ ($N \ge 1$) with first prime $P_0 \in J$.
+\begin{enumerate}[label=(\alph*)]
+\item For every $\rho \in \Q_{\ge 0}$, setting $j_0 = r |J \setminus \{P_0\}|$, there exists $R_1 \in \bar{\Z}_\ell[X]$ with $v_\rho(R_1) \le 2 j_0 \rho$ such that
+\[
+(1+X)^{\ell^N} - 1 \;\Big|\; (1+X)^{j_0}\, \psi_{P_0, X}(\Theta_J) \;-\; \psi_{P_0, X}(\Theta_{\{P_0\}})\, R_1(X) \qquad \text{in } \bar{\Z}_\ell[X].
+\]
+\item Suppose $M \in \N$ satisfies $\beta_Y < M \le N$ and $v(\vartheta(\varphi_{P_0}) - \vartheta(g_0)) \ge M$. Then $v(1(\Theta_{\{P_0\}})) \le \beta_Y$.
+\item Suppose further that $\beta_Y + 1 < M$, $s_0 \ge 1$ satisfies $2r|J| \le s_0$, and $\rho \in \Q_{>0}$ satisfies $s_0 \rho < 1$ and $M \le N\rho$. Then there exists a point $y \in \bar{\Z}_\ell^J$ with $v(y_v) \ge \rho$ for all $v \in J$ such that
+\[
+v\bigl((\psi_X(\Theta_J))(y)\bigr) \;\le\; \beta_Y + s_0 \rho.
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) For each $v \in J \setminus \{P_0\}$, we have $|\vartheta(\varphi_v)|_\ell = 1$ and $|q_v|_\ell = 1$ (since $q_v \equiv 1 \pmod{\ell^N}$ with $N \ge 1$). Lemma~\ref{selt:lem-euler-poly}(b) yields $R_v \in \bar{\Z}_\ell[X]$ with $v_\rho(R_v) \le 2r\rho$ and $R_v(\zeta - 1) = \zeta^r \mathcal{E}_{\mathbf{e}}(\vartheta(\varphi_v)\zeta, q_v)$ for all nonzero $\zeta \in \bar{\Z}_\ell$. Set $R_1 = \prod_{v \in J \setminus \{P_0\}} R_v$; then $v_\rho(R_1) \le 2 j_0 \rho$. For any $\zeta \in \bar{\Z}_\ell$ with $\zeta^{\ell^N} = 1$, evaluating $\psi_{P_0, X}(\Theta_Q)$ at $X = \zeta - 1$ gives $\chi_\zeta(\Theta_Q)$ where $\chi_\zeta = \zeta^{h_{P_0}}$. Since $\chi_\zeta$ arises from $U(1)$ of modulus $\{P_0\}$ trivial above $\ell$ and $\chi_\zeta(\varphi_v) = \zeta^{h_{P_0}(\varphi_v)} = \zeta$ for $v \in J \setminus \{P_0\}$, the multi-prime norm relation~\eqref{selt:eq-norm-rel-multi} gives
+\[
+\chi_\zeta(\Theta_J) \;=\; \chi_\zeta(\Theta_{\{P_0\}}) \prod_{v \in J \setminus \{P_0\}} \mathcal{E}_{\mathbf{e}}(\vartheta(\varphi_v)\zeta, q_v).
+\]
+Multiplying by $\zeta^{j_0}$ shows that $(1+X)^{j_0} \psi_{P_0, X}(\Theta_J) - \psi_{P_0, X}(\Theta_{\{P_0\}}) R_1(X)$ vanishes at $\zeta - 1$ for every $\ell^N$-th root of unity $\zeta$. Lemma~\ref{selt:lem-euler-poly}(c) gives the divisibility.
+
+(b) Applying~\eqref{selt:eq-norm-rel} to $Q = \emptyset$ and $P = P_0$ with $\psi = 1$ gives $1(\Theta_{\{P_0\}}) = 1(\Theta_\emptyset)\,\mathcal{E}_{\mathbf{e}}(\vartheta(\varphi_{P_0}), q_{P_0})$. Since $q_{P_0} \equiv 1 \pmod{\ell^N}$ and $M \le N$, we have $v(q_{P_0} - 1) \ge N \ge M$ and $|q_{P_0}|_\ell = 1$. Moreover $2r\,v(\vartheta(g_0) - 1) \le \beta_Y < M$. Lemma~\ref{selt:lem-euler-poly}(a) gives $v(\mathcal{E}_{\mathbf{e}}(\vartheta(\varphi_{P_0}), q_{P_0})) \le 2r\,v(\vartheta(g_0) - 1)$, whence $v(1(\Theta_{\{P_0\}})) \le v(1(\Theta_\emptyset)) + 2r\,v(\vartheta(g_0) - 1) = \beta_Y$.
+
+(c) Since $s_0 \ge 1$ and $s_0 \rho < 1$, we have $\rho < 1$ and $M \le N\rho \le N$, so $N \ge 1$. Put $R_0(X) = \psi_{P_0, X}(\Theta_{\{P_0\}})$ and let $R_1$ be as in~(a). At $X = 0$, $R_0(0) = 1(\Theta_{\{P_0\}})$, so~(b) yields $v_\rho(R_0) \le v(R_0(0)) \le \beta_Y$. Also $v_\rho(R_1) \le 2 j_0 \rho \le 2r|J|\rho \le s_0 \rho$, whence
+\[
+v_\rho(R_0 R_1) \;=\; v_\rho(R_0) + v_\rho(R_1) \;\le\; \beta_Y + s_0 \rho \;<\; \beta_Y + 1 \;<\; M \;\le\; N\rho.
+\]
+By Lemma~\ref{selt:lem-euler-poly}(d), there exists $y_0 \in \bar{\Z}_\ell$ with $v(y_0) \ge \rho$ and $v(\psi_{P_0, X}(\Theta_J)(y_0)) \le v_\rho(R_0 R_1) \le \beta_Y + s_0 \rho$. Define $y \in \bar{\Z}_\ell^J$ by $y_{P_0} = y_0$ and $y_v = 0$ for $v \neq P_0$. Then $v(y_v) \ge \rho$ for all $v \in J$ (as $v(0) = \infty$), and $(\psi_X(\Theta_J))(y) = (\psi_{P_0, X}(\Theta_J))(y_0)$ has valuation at most $\beta_Y + s_0 \rho$.
+\end{proof}
+
+\subsection{The universal twist and a single linear system over \texorpdfstring{$O[X]$}{O[X]}}\label{selt:subsec-onesystem}
+
+We now construct a single matrix over a polynomial ring $O[X_j]_{j \in \sigma}$ whose kernel modulo $\ell^M$ at any specialization $x$ computes the twisted Selmer module, and deduce the existence of sharp maximal-minor polynomials over discrete valuation rings of characteristic zero.
+
+Let $E \subset \Omega$ be a number field, $O$ a commutative ring, $n$ a finite index set, $\ell \ge 1$ and $M \ge 0$ integers, and $S$ a finite set of finite places of $E$. Given a homomorphism $\rho \colon G_E \to \mathrm{GL}_n(O)$, a set $L$ of linear relations (each a finitely supported map $f \colon G_E \to M_n(O)$, obeyed by $c \colon G_E \to B^n$ if $\sum_{g \in G_E} f(g) c(g) = 0$), and an $O$-module $B$, we denote by $\mathrm{Sel}(\rho, S, L; B)$ the $O$-module of locally constant $1$-cocycles $z \colon G_E \to B^n$ for $\rho$ that vanish on all inertia groups outside $S$ and obey every relation in $L$.
+
+\begin{lemma}[Finiteness and uniform factorization of torsion cocycles]\label{selt:lem-uniform-quotient}
+\leavevmode\begin{enumerate}[label=(\alph*)]
+\item Let $\rho \colon G_E \to \mathrm{GL}_n(O)$ be locally constant modulo $\ell^M$, let $a \in O$ divide $\ell^M$ with $O/a$ finite, and let $S$ be finite. Then $\mathrm{Sel}(\rho, S, L; O/a)$ is finite.
+\item Let $G' \le G_E$ be an open subgroup, $m \ge 1$, and $S$ a finite set of finite places of $E$. There exists an open normal subgroup $G'' \trianglelefteq G_E$ contained in $G'$ such that for every abelian group $B$ annihilated by $m$, every locally constant map $z \colon G_E \to B$ that is a homomorphism on $G'$ and vanishes on all inertia groups outside $S$ satisfies $z(g) = 0$ for all $g \in G''$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Because $a \mid \ell^M$, the action of $\rho$ on $(O/a)^n$ factors through $\rho \bmod \ell^M$ and is therefore continuous for the discrete topology on $O/a$. By Hermite--Minkowski finiteness of extensions of $E$ of bounded degree and ramification, the set of continuous $1$-cocycles $G_E \to (O/a)^n$ unramified outside $S$ is finite, and $\mathrm{Sel}(\rho, S, L; O/a)$ is a subset thereof.
+
+(b) Let $E' = \Omega^{G'}$ be the finite extension of $E$ fixed by $G'$, and let $S'$ be the finite set of finite places of $E'$ lying above $S$. By~(a) applied to the trivial representation on $\Z/m\Z$ over $E'$, the set $\mathcal{Y}$ of continuous homomorphisms $G' \to \Z/m\Z$ unramified outside $S'$ is finite. For each $y \in \mathcal{Y}$, the kernel $\ker(y)$ is open in $G'$, hence open in $G_E$; thus $U = \bigcap_{y \in \mathcal{Y}} \ker(y)$ is an open neighborhood of $1$ in $G_E$ contained in $G'$. Since $G_E$ is profinite, there exists an open normal subgroup $G'' \trianglelefteq G_E$ with $G'' \subseteq U \subseteq G'$. Now let $B$ be annihilated by $m$, and let $z \colon G_E \to B$ be locally constant, additive on $G'$, and zero on all inertia groups outside $S$. For any homomorphism $\chi \colon B \to \Z/m\Z$, the restriction $(\chi \circ z)|_{G'}$ is a continuous homomorphism $G' \to \Z/m\Z$ unramified outside $S'$, hence belongs to $\mathcal{Y}$. Consequently $\chi(z(g)) = \chi(z(1)) = 0$ for every $g \in G''$. Because homomorphisms $B \to \Z/m\Z$ separate points of any $m$-torsion abelian group (via Pontryagin duality $B \hookrightarrow \operatorname{Hom}(\operatorname{Hom}(B, \Q/\Z), \Q/\Z)$ and the fact that every homomorphism $B \to \Q/\Z$ lands in $\frac{1}{m}\Z/\Z \cong \Z/m\Z$), we conclude $z(g) = 0$ for all $g \in G''$.
+\end{proof}
+
+Now let $\sigma$ be a finite index set, $q \ge 1$, and $h_j \colon G_E \to \Z/q\Z$ ($j \in \sigma$) locally constant homomorphisms. Define the universal polynomial character
+\[
+\psi_X(g) \;=\; \prod_{j \in \sigma} (1 + X_j)^{\tilde{h}_j(g)} \;\in\; O[X_j]_{j \in \sigma},
+\]
+where $\tilde{h}_j(g) \in \{0, \dots, q-1\}$ lifts $h_j(g)$. When $h_j$ are the anticyclotomic characters of a set $J$ of tied primes of level $\ell^N$ ($N \ge 1$) with first prime $P_0 \in J$, each $h_w$ satisfies $h_w(g^{-c}) = h_w(g)$, whence $\psi_X(\varphi_v) = \psi_X(\varphi_v^{-c}) = 1 + X_{P_0}$ for all $v \in J \setminus \{P_0\}$ and $\psi_X(\gamma_v) = \psi_X(\gamma_v^{-c}) = 1 + X_v$ for all $v \in J$.
+
+For any ring homomorphism $e \colon O \to O'$ and point $x \in (O')^\sigma$, write $\psi_x(g) = \prod_{j \in \sigma} (1 + x_j)^{\tilde{h}_j(g)} \in O'$ and $(\psi_x \cdot e(\rho))(g) = \psi_x(g)\, e(\rho(g)) \in M_n(O')$. Define the \emph{formal cocycle solution module} $\mathcal{Z}(e, x) = \mathcal{Z}(e, x; S, L)$ to be the $O'$-module of all locally constant functions $z \colon G_E \to (O'/\ell^M)^n$ satisfying the linear functional equations
+\[
+z(gg') \;=\; \psi_x(g)\,e(\rho(g))\,z(g') + z(g) \qquad (\forall g, g' \in G_E),
+\]
+vanishing on all inertia groups outside $S$, and obeying every mapped relation in $e(L)$. For arbitrary $x \in (O')^\sigma$, the map $g \mapsto \psi_x(g) e(\rho(g)) \bmod \ell^M$ need not be a group homomorphism (since $(1 + x_j)^q$ need not equal $1$ modulo $\ell^M$), so $\mathcal{Z}(e, x)$ is defined purely as the solution space of this linear system.
+
+\begin{proposition}[Single linear system, sharp maximal minors, and specialization]\label{selt:prop-one-system}
+Assume $\ell \ge 1$, the homomorphisms $h_j \colon G_E \to \Z/q\Z$ ($j \in \sigma$) and $\rho \bmod \ell^M$ are locally constant, and $S$ is finite.
+\begin{enumerate}[label=(\alph*)]
+\item There exist a finite index set $k$ and a matrix $A$ over $O[X_j]_{j \in \sigma}$ with columns indexed by $k$ (and rows indexed by a set $r$) such that for every commutative ring $O'$, every ring homomorphism $e \colon O \to O'$, and every $x \in (O')^\sigma$,
+\[
+\mathcal{Z}(e, x) \;\cong\; \ker\Bigl(A(e, x) \colon (O'/\ell^M)^k \longrightarrow (O'/\ell^M)^r\Bigr)
+\]
+as $O'$-modules, where $A(e, x)$ is obtained by evaluating the entries of $A$ via $e$ at $x$.
+\item Let $\mathcal{M} \subset O[X_j]_{j \in \sigma}$ be the set of all $|k| \times |k|$ minors of the block matrix $\binom{A}{\ell^M I_k}$. Then for every discrete valuation ring $O'$ of characteristic $0$, every $e \colon O \to O'$, and every $x \in (O')^\sigma$,
+\[
+\operatorname{len}_{O'}\bigl(\mathcal{Z}(e, x)\bigr) \;=\; \min_{P \in \mathcal{M}} v_{O'}\bigl(P(e, x)\bigr).
+\]
+In particular, for any fixed $(O_0, e_0, x_0)$ with $O_0$ a discrete valuation ring of characteristic $0$, there exists $P \in O[X_j]_{j \in \sigma}$ such that $v_{O_0}(P(e_0, x_0)) = \operatorname{len}_{O_0}(\mathcal{Z}(e_0, x_0))$ and $\operatorname{len}_{O'}(\mathcal{Z}(e, x)) \le v_{O'}(P(e, x))$ for all $(O', e, x)$ with $O'$ a discrete valuation ring of characteristic $0$.
+\item (\emph{Specialization to genuine Selmer groups}) Whenever $(1 + x_j)^q \equiv 1 \pmod{\ell^M}$ in $O'$ for all $j \in \sigma$, the map $\psi_x \bmod \ell^M \colon G_E \to (O'/\ell^M)^\times$ is a genuine group homomorphism, $\psi_x \cdot e(\rho) \bmod \ell^M \colon G_E \to \mathrm{GL}_n(O'/\ell^M)$ is a genuine $G_E$-representation on $(O'/\ell^M)^n$, and
+\[
+\mathcal{Z}(e, x; S, L) \;=\; \mathrm{Sel}\bigl(\psi_x \cdot e(\rho),\, S,\, e(L);\, O'/\ell^M\bigr).
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Let $G' = \bigl(\bigcap_{j \in \sigma} \ker h_j\bigr) \cap \ker(\rho \bmod \ell^M)$. Since $\sigma$ is finite and $h_j$ and $\rho \bmod \ell^M$ are locally constant, $G'$ is an open subgroup of $G_E$. For any $(O', e, x)$ and any $u \in G'$, we have $\tilde{h}_j(u) = 0$ for all $j \in \sigma$ and hence $\psi_x(u) = 1$ unconditionally (without assuming $\psi_x$ is a homomorphism), while $e(\rho(u)) \equiv I_n \pmod{\ell^M}$; thus $(\psi_x \cdot e(\rho))(u)$ acts trivially on $(O'/\ell^M)^n$. Apply Lemma~\ref{selt:lem-uniform-quotient}(b) to $G'$, $m = \ell^M$, and $S$ to obtain an open normal subgroup $G'' \trianglelefteq G_E$ contained in $G'$, and set $\mathcal{G} = G_E / G''$ with quotient map $\pi \colon G_E \to \mathcal{G}$. Because $G''$ is open and $G_E$ is compact, $\mathcal{G}$ is finite.
+
+For any $z \in \mathcal{Z}(e, x)$, the defining linear equation $z(uu') = (\psi_x \cdot e(\rho))(u) z(u') + z(u)$ reduces to $z(uu') = z(u) + z(u')$ for all $u, u' \in G'$. By Lemma~\ref{selt:lem-uniform-quotient}(b), $z$ vanishes on $G''$, and therefore $z(gg'') = (\psi_x \cdot e(\rho))(g) z(g'') + z(g) = z(g)$ for all $g \in G_E$ and $g'' \in G''$. Thus every $z \in \mathcal{Z}(e, x)$ factors uniquely through $\pi$, i.e.\ is determined by the finite tuple $w = (z(\bar{g})_i)_{(\bar{g}, i) \in \mathcal{G} \times n} \in (O'/\ell^M)^{\mathcal{G} \times n}$. Conversely, any function $G_E \to (O'/\ell^M)^n$ factoring through the finite quotient $\mathcal{G}$ is automatically locally constant.
+
+Let $\Lambda = O[X_j]_{j \in \sigma}$ and $\rho_X(g) = \psi_X(g)\,\rho(g) \in M_n(\Lambda)$. Consider the set $\mathcal{R}$ of linear relations over $\Lambda$ consisting of: (i) the cocycle relations $\mathbf{1}_{gg'} I_n - \mathbf{1}_g I_n - \mathbf{1}_{g'} \rho_X(g)$ for all $g, g' \in G_E$; (ii) the unramifiedness relations $\mathbf{1}_g I_n$ for all $g$ in inertia groups outside $S$; and (iii) the given relations $L$ regarded over $\Lambda$. Define the matrix $A$ over $\Lambda$ with columns indexed by $k = \mathcal{G} \times n$ and rows indexed by $r = \mathcal{R} \times n$ by pushing forward each $f \in \mathcal{R}$ along $\pi$:
+\[
+A_{(f, i), (\bar{g}, j)} \;=\; \sum_{g \in \pi^{-1}(\bar{g})} f(g)_{i, j} \;\in\; \Lambda.
+\]
+For any $(O', e, x)$ and $w \in (O'/\ell^M)^{\mathcal{G} \times n}$, the $(f, i)$-entry of $A(e, x) w$ is $\sum_{g \in G_E} (f(e, x)(g) w(\pi(g)))_i$, so $w \in \ker A(e, x)$ if and only if $g \mapsto w(\pi(g))$ obeys all mapped relations in $\mathcal{R}$, i.e.\ belongs to $\mathcal{Z}(e, x)$. This gives the isomorphism $\mathcal{Z}(e, x) \cong \ker A(e, x)$.
+
+(b) Let $O'$ be a discrete valuation ring of characteristic $0$, so $\ell^M \neq 0$ in $O'$. By~(a), $\mathcal{Z}(e, x)$ is isomorphic to the kernel of $A(e, x)$ on $(O'/\ell^M)^k$, which is the quotient of $\{v \in (O')^k : A(e, x) v \in (\ell^M O')^r\}$ by $(\ell^M O')^k$. Write $B = \binom{A(e, x)}{\ell^M I_k}$ and consider the submodule $N \subseteq (O')^k$ generated by the rows of $B$. Since $N \supseteq (\ell^M O')^k$, $N$ is a free $O'$-module of full rank $|k|$ and $(O')^k / N$ is a finite-length torsion module. By Pontryagin (or Matlis) duality for finite-length modules over a DVR, $\operatorname{len}_{O'}(\ker(A(e, x) \text{ on } (O'/\ell^M)^k)) = \operatorname{len}_{O'}((O')^k / N)$. Over the PID $O'$, the $0$-th Fitting ideal $\operatorname{Fitt}_0((O')^k / N)$ is generated by the $|k| \times |k|$ minors of $B$ (by Smith normal form, a basis of $N$ can be chosen so that $B$ diagonalizes to $\operatorname{diag}(d_1, \dots, d_{|k|})$ with $d_i \mid \ell^M$, whence $\operatorname{len}_{O'}((O')^k / N) = \sum_{i=1}^{|k|} v_{O'}(d_i) = \min_{\Delta \in \mathcal{M}} v_{O'}(\Delta(e, x))$). Selecting $P \in \mathcal{M}$ achieving this minimum at $(O_0, e_0, x_0)$ yields the final claim.
+
+(c) Assume $(1 + x_j)^q \equiv 1 \pmod{\ell^M}$ for every $j \in \sigma$. Then each $1 + x_j$ is a unit modulo $\ell^M$ (with inverse $(1 + x_j)^{q-1}$). For any $g, g' \in G_E$, since $h_j \colon G_E \to \Z/q\Z$ is a homomorphism, $\tilde{h}_j(gg') - (\tilde{h}_j(g) + \tilde{h}_j(g')) \in q\Z$, whence $(1 + x_j)^{\tilde{h}_j(gg')} \equiv (1 + x_j)^{\tilde{h}_j(g)} (1 + x_j)^{\tilde{h}_j(g')} \pmod{\ell^M}$. Taking the product over $j \in \sigma$ shows that $\psi_x \bmod \ell^M \colon G_E \to (O'/\ell^M)^\times$ is a group homomorphism, so $\psi_x \cdot e(\rho) \bmod \ell^M \colon G_E \to \mathrm{GL}_n(O'/\ell^M)$ is a genuine $G_E$-representation on $(O'/\ell^M)^n$. The defining linear equations of $\mathcal{Z}(e, x; S, L)$ then coincide verbatim with the $1$-cocycle, unramifiedness, and relation conditions defining $\mathrm{Sel}(\psi_x \cdot e(\rho), S, e(L); O'/\ell^M)$.
+\end{proof}
+
+
+\subsection{Tame commutation and the cost of untying}\label{seld:subsec-untied}
+
+To pass from tied Selmer groups to untied twisted Selmer groups, we quantify
+how much a cocycle can fail to satisfy the tie relations along a line in the
+universal twist space.
+
+\begin{lemma}\label{seld:lem-tame-comm}
+Let $R$ be a commutative ring, $\rho : G_E \to \operatorname{GL}_n(R)$ a
+representation, $B$ an $R$-module, and $c : G_E \to B^n$ a locally constant
+cocycle for $\rho$. Let $A$ be a place of $\Omega$ above $v$, let $q \ge 1$
+be coprime to $v$, and assume that $\rho$ is trivial on $I_A$ in a
+neighborhood of $1 \in G_E$, and that every $g \in I_A$ acts by a scalar
+$\alpha \in R$ satisfying $\sum_{j=0}^{q-1} \alpha^j = 0$. If $\varphi$ or
+$\varphi^{-1}$ is an arithmetic Frobenius at $A$ of norm $k \equiv 1 \pmod{q}$
+and $\gamma \in I_A$, then
+\[
+(\rho(\varphi) - 1) c(\gamma) = (\rho(\gamma) - 1) c(\varphi).
+\]
+\end{lemma}
+
+\begin{proof}
+Define the affine action $\alpha_c : G_E \to \operatorname{Aut}_{\mathrm{set}}(B^n)$
+by $\alpha_c(g)(u) = c(g) + \rho(g)u$. By the cocycle identity, $\alpha_c$ is
+a group homomorphism. If $\rho(g) = \alpha I_n$, induction on $m$ gives
+$\alpha_c(g)^m(u) = \alpha^m u + (\sum_{j=0}^{m-1} \alpha^j) c(g)$. For
+$g \in I_A$, we have $\sum_{j=0}^{q-1}\alpha^j = 0$, hence also
+$\alpha^q - 1 = (\alpha - 1)\sum_{j=0}^{q-1}\alpha^j = 0$, so
+$\alpha_c(g)^q = 1$. Since $c$ is locally constant with $c(1) = 0$ and $\rho$
+is trivial on $I_A$ near $1$, $\alpha_c|_{I_A}$ has open kernel and exponent
+dividing $q$; as $q$ is coprime to $v$, $\alpha_c|_{I_A}$ factors through the
+tame inertia quotient \cite[Ch.~IV]{SerreLF}.
+
+Assume first that $\varphi$ is a Frobenius at $A$ of norm $k \equiv 1 \pmod{q}$.
+In tame inertia, $\varphi \gamma \varphi^{-1} = \gamma^k$, so
+$\alpha_c(\varphi \gamma \varphi^{-1}) = \alpha_c(\gamma)^k = \alpha_c(\gamma)$,
+meaning $\alpha_c(\varphi)$ and $\alpha_c(\gamma)$ commute. Evaluating both
+sides of $\alpha_c(\varphi)\alpha_c(\gamma) = \alpha_c(\gamma)\alpha_c(\varphi)$
+at $0 \in B^n$ gives $c(\varphi) + \rho(\varphi) c(\gamma) = c(\gamma) + \rho(\gamma) c(\varphi)$,
+which rearranges to $(\rho(\varphi) - 1) c(\gamma) = (\rho(\gamma) - 1) c(\varphi)$.
+If instead $\varphi^{-1}$ is a Frobenius, the identity holds for $\varphi^{-1}$;
+multiplying on the left by $-\rho(\varphi)$ (which commutes with the scalar
+$\rho(\gamma) - 1$) and using $-\rho(\varphi) c(\varphi^{-1}) = c(\varphi)$
+yields the same identity for $\varphi$.
+\end{proof}
+
+For a finite family of locally constant homomorphisms
+$h_u : G_E \to \Z/q\Z$ ($u \in \sigma$), the \emph{universal character} is
+$\psi_X(g) = \prod_{u \in \sigma} (1 + X_u)^{\tilde{h}_u(g)} \in O[X_u]_{u \in \sigma}$,
+where $\tilde{h}_u(g) \in \{0, \dots, q-1\}$ lifts $h_u(g)$. Given a ring
+homomorphism $e : O \to O'$ and a point $x \in (O')^\sigma$, write
+$\mathcal{Z}(x; S, L) = \mathcal{Z}(e, x; S, L)$ for the \emph{formal cocycle
+solution module}: the $O'$-module of all locally constant functions
+$z : G_E \to (O'/\ell^M)^n$ satisfying the linear functional equations
+$z(gg') = \psi_x(g) e(\rho(g)) z(g') + z(g)$ for all $g, g' \in G_E$,
+vanishing on all inertia groups outside $S$, and obeying the mapped linear
+relations $e(L)$. For arbitrary $x \in (O')^\sigma$, the matrix-valued map
+$g \mapsto \psi_x(g) e(\rho(g))$ need not be a group homomorphism modulo
+$\ell^M$ (since $(1 + x_u)^q$ need not equal $1$ modulo $\ell^M$), so
+$\mathcal{Z}(x; S, L)$ is defined purely as the solution space of this linear
+system. Whenever $(1 + x_u)^q \equiv 1 \pmod{\ell^M}$ for all $u \in \sigma$,
+Proposition~\ref{selt:prop-one-system}(c) shows that $\psi_x \cdot e(\rho) \bmod \ell^M$
+is a genuine $G_E$-representation on $(O'/\ell^M)^n$ and $\mathcal{Z}(x; S, L)$
+coincides identically with the cohomological Selmer module
+$\operatorname{Sel}(\psi_x \cdot e(\rho), S, e(L); O'/\ell^M)$.
+
+Now let $(P_0, J, d)$ be a set of tied primes of level $\ell^N$ ($N \ge 1$)
+for datum $i$. Define the \emph{line direction} $a \in O^J$ by $a_{P_0} = 1$
+and $a_v = s_{v,i}$ for $v \in J \setminus \{P_0\}$, and for $y \in O'$ set
+$x(y) = (e(a_v) y)_{v \in J} \in (O')^J$. Define the \emph{tie polynomial}
+\[
+P^1(Y) = \prod_{v \in J \setminus \{P_0\}} \prod_{g \in \{\varphi_v, \varphi_v^{-c}\}} \det\bigl((1 + Y)\rho(g) - 1\bigr) \in O[Y].
+\]
+
+\begin{proposition}[Cost of untying]\label{seld:prop-untied}
+Let $(P_0, J, d)$ be a set of tied primes of level $\ell^N$ ($N \ge 1$) for
+datum $i$, with $\rho \bmod \ell^M$ unramified outside $S_0$ and trivial on
+elements satisfying $V_i$. Let $e : O \to O'$ be a homomorphism into a DVR
+$O'$, and let $y \in O'$ satisfy: whenever $\alpha \in O'$ has $y \mid \alpha - 1$,
+we have $\ell^M \mid \sum_{j=0}^{\ell^N - 1} \alpha^j$ in $O'$. For any set
+$S$ of places and any set $L$ of linear relations:
+\begin{enumerate}[label=(\alph*)]
+\item The specialization $\psi_{x(y)} \cdot e(\rho) \bmod \ell^M$ is a genuine
+$G_E$-representation on $(O'/\ell^M)^n$ (so $\mathcal{Z}(x(y); S, L) = \operatorname{Sel}(\psi_{x(y)} \cdot e(\rho), S, e(L); O'/\ell^M)$),
+and imposing the tie relations $L_{\mathrm{tie}}(J \setminus \{P_0\})$ at
+$J \setminus \{P_0\}$ inside $\mathcal{Z}(x(y); S, L)$ lowers the
+length by at most $v_{O'}(e(P^1)(y))$:
+\[
+\operatorname{len}_{O'}\!\bigl(\mathcal{Z}(x(y); S, L) / \mathcal{Z}(x(y); S, L \cup L_{\mathrm{tie}}(J \setminus \{P_0\}))\bigr)
+  \le v_{O'}(e(P^1)(y)).
+\]
+\item At $y = 0$ (with $O' = O$, $e = \operatorname{id}_O$), where
+$\mathcal{Z}(0; S, L) = \operatorname{Sel}(\rho, S, L; O/\ell^M)$, if $M \le N$ and
+$\rho(\varphi_{P_0}) \equiv \rho(g_0)$, $\rho(\varphi_{P_0}^{-c}) \equiv \rho(g_0^{-c}) \pmod{\ell^M}$,
+then
+\[
+\operatorname{len}_O\!\bigl(\mathcal{Z}(0; S, L) / \mathcal{Z}(0; S, L \cup L_{\mathrm{tie}}(\{P_0\}))\bigr)
+  \le \beta_0(T).
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $B = O'/\ell^M$. Since $y \mid e(a_u) y = x(y)_u$ for all $u \in J$,
+every $\psi_{x(y)}(g) \equiv 1 \pmod{y}$, so the geometric-sum hypothesis implies
+$\sum_{j=0}^{\ell^N - 1} \psi_{x(y)}(g)^j = 0$ in $B$, and in particular
+$(1 + x(y)_u)^{\ell^N} - 1 = x(y)_u \sum_{j=0}^{\ell^N - 1} (1 + x(y)_u)^j \equiv 0 \pmod{\ell^M}$
+for all $u \in J$. By Proposition~\ref{selt:prop-one-system}(c),
+$\psi_{x(y)} \bmod \ell^M$ is a genuine homomorphism $G_E \to B^\times$,
+$R(g) := \psi_{x(y)}(g) e(\rho(g)) \bmod \ell^M$ is a genuine representation
+$G_E \to \operatorname{GL}_n(B)$, and $\mathcal{Z}(x(y); S, L') = \operatorname{Sel}(R, S, e(L'); B)$
+for every set of relations $L'$. On inertia outside $S_0$, $\rho \equiv 1 \pmod{\ell^M}$,
+so $R(g) = \psi_{x(y)}(g) I_n$ is a scalar with vanishing $\ell^N$-geometric
+sum, and $R(g) = I_n$ near $1$ because each $\lambda_u$ is locally constant.
+
+Let $I \subseteq J$ be a subset containing $P_0$ only if $y = 0$, and let
+$v \in I$ and $g \in \{\varphi_v, \varphi_v^{-c}\}$, with corresponding tame
+generator $\gamma \in \{\gamma_v, \gamma_v^{-c}\}$. Applying
+Lemma~\ref{seld:lem-tame-comm} to $R$ at $A_v$ (resp.\ $\bar{A}_v$, where
+$\varphi_v^{-c}$ is the inverse of a Frobenius) gives
+$(R(g) - 1) z(\gamma) = (R(\gamma) - 1) z(g)$ for every
+$z \in \mathcal{Z}(x(y); S, L)$. Now compute $\psi_{x(y)}$ at $g$ and
+$\gamma$: if $v \neq P_0$, then by Definition~\ref{seld:def-aux}(d)(i) and
+Lemma~\ref{seld:lem-local-relations}(c) (and $\lambda_u(h^{-c}) = \lambda_u(h)$),
+we have $\psi_{x(y)}(g) = 1 + y$ and $\psi_{x(y)}(\gamma) = 1 + e(s_{v,i}) y$;
+if $v = P_0$ then $y = 0$, so both values are $1$ and $s_{P_0,i} = 0$, and
+the same formulas hold. Setting $\Phi_g = (1 + y) e(\rho(g)) \in M_n(O')$,
+since $\rho(\gamma) \equiv I_n \pmod{\ell^M}$ we obtain
+$(\Phi_g - 1) z(\gamma) = e(s_{v,i}) y \, z(g)$. Moreover,
+$e(s_{v,i})(\Phi_g - 1) z(g) = e(s_{v,i}) y \, z(g)$: this is trivial if
+$s_{v,i} = 0$, and if $s_{v,i} \neq 0$ then $g$ satisfies $V_i$, so
+$e(\rho(g))$ acts trivially on $B^n$ and $\Phi_g - 1$ acts as $y$. Subtracting
+gives
+\[
+(\Phi_g - 1)\bigl(z(\gamma) - e(s_{v,i}) z(g)\bigr) = 0.
+\]
+Hence the map $z \mapsto z(\gamma) - e(s_{v,i}) z(g)$ carries
+$\mathcal{Z}(x(y); S, L)$ into $\ker(\Phi_g - 1 \text{ on } B^n)$.
+Intersecting the kernels over all $v \in I$ and $g \in \{\varphi_v, \varphi_v^{-c}\}$
+yields $\mathcal{Z}(x(y); S, L \cup L_{\mathrm{tie}}(I))$, so subadditivity
+of relative length gives
+\[
+\operatorname{len}_{O'}\!\bigl(\mathcal{Z}(x(y); S, L) / \mathcal{Z}(x(y); S, L \cup L_{\mathrm{tie}}(I))\bigr)
+  \le \sum_{v \in I} \sum_{g \in \{\varphi_v, \varphi_v^{-c}\}} \operatorname{len}_{O'}\ker(\Phi_g - 1 \text{ on } B^n).
+\]
+For any $A \in M_n(O')$, Smith normal form over the DVR $O'$ gives
+$\operatorname{len}_{O'}\ker(A \text{ on } B^n) \le v_{O'}(\det A)$.
+Taking $I = J \setminus \{P_0\}$ yields (a), since
+$\sum_{v, g} v_{O'}(\det(\Phi_g - 1)) = v_{O'}(e(P^1)(y))$. For (b), take
+$I = \{P_0\}$ and $y = 0$: the geometric-sum hypothesis holds at $y = 0$
+because $0 \mid \alpha - 1$ forces $\alpha = 1$ and $\ell^M \mid \ell^N$.
+Since $\varphi_{P_0}, \varphi_{P_0}^{-c}$ agree with $g_0, g_0^{-c}$ modulo
+$\ell^M$, we have $\ker(\rho(\varphi_{P_0}) - 1) = \ker(\rho(g_0) - 1)$ on
+$(O/\ell^M)^n$ (and similarly for $g_0^{-c}$), giving the bound
+$\sum_{g \in \{g_0, g_0^{-c}\}} v_O(\det(\rho(g) - 1)) = \beta_0(T)$.
+\end{proof}
+
+\subsection{Restriction to a line and twist polynomials}\label{seld:subsec-line}
+
+For a Selmer datum $T$ over $O$, a finite set $Q$ of places, a ring map
+$e : O \to O'$ into a DVR $O'$, and a character $\psi : G_E \to (O')^\times$,
+let $\operatorname{Sel}_Q(T \otimes \psi; \operatorname{Frac}(O')/O')$ denote
+the divisible Selmer module of locally constant cocycles
+$G_E \to (\operatorname{Frac}(O')/O')^n$ for $e(\rho) \otimes \psi$ unramified
+outside $S_T \cup Q \cup \bar{Q}$ and obeying $e(\mathcal{L}_{\mathrm{cl}}(T))$.
+For a character $\psi : G_E \to \overline{\Q}_\ell^\times$ and
+$b \in [0, \infty]$, we say that $\operatorname{Sel}_Q(T \otimes \psi)$ has
+\emph{divisible normalized length at most $b$} if for all sufficiently large
+coefficient rings $O' \supseteq O$, $\psi$ takes values in $(O')^\times$ and
+$\operatorname{len}_{O'}^{\mathrm{norm}} \operatorname{Sel}_Q(T \otimes \psi; \operatorname{Frac}(O')/O') \le b$.
+
+\begin{lemma}\label{seld:lem-divisible-level}
+\leavevmode\begin{enumerate}[label=(\alph*)]
+\item Let $O'$ be a DVR and $a \in O'$ nonzero. If a Selmer module
+$\operatorname{Sel}(O'/a)$ has length strictly less than $v_{O'}(a)$, then
+$\operatorname{len}_{O'} \operatorname{Sel}(\operatorname{Frac}(O')/O') \le \operatorname{len}_{O'} \operatorname{Sel}(O'/a)$.
+\item Let $P \in O[X_u]_{u \in \sigma}$ satisfy
+$\operatorname{len}_{O'} \mathcal{Z}(x; S_T \cup J \cup \bar{J}, \mathcal{L}_{\mathrm{cl}}(T)) \le v_{O'}(e(P)(x))$
+for every characteristic-$0$ DVR $O'$, $e : O \to O'$, and $x \in (O')^\sigma$.
+If $\zeta_u \in \overline{\Z}_\ell$ are $q$-th roots of unity,
+$\psi = \prod_{u \in \sigma} \zeta_u^{h_u}$, and $v(P((\zeta_u - 1)_u)) < M$,
+then $\operatorname{Sel}_J(T \otimes \psi)$ has divisible normalized length
+at most $v(P((\zeta_u - 1)_u))$.
+\item For any $r \in \Q_{\ge 0}$ and $s_0 \in \N$ with $2 n |I| \le s_0$, the
+Gauss valuation $v_r(f) = \min_k (v(c_k) + k r)$ of the tie polynomial
+$P^1(Y) = \prod_{v \in I} \prod_{g \in \{\varphi_v, \varphi_v^{-c}\}} \det((1+Y)\rho(g) - 1)$
+satisfies $v_r(P^1) \le s_0 r$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Every locally constant cocycle $z$ with values in $(\operatorname{Frac}(O')/O')^n$
+takes finitely many values, so the product of the denominators of all its
+coordinates is a nonzero element of $O'$ annihilating $z$. Thus
+$\operatorname{Sel}(\operatorname{Frac}(O')/O')$ is a torsion $O'$-module.
+Its $a$-torsion is isomorphic to $\operatorname{Sel}(O'/a)$. If
+$\operatorname{Sel}(\operatorname{Frac}(O')/O')[a]$ were a proper submodule
+of $\operatorname{Sel}(\operatorname{Frac}(O')/O')$, then picking an element
+not killed by $a$ would yield a cyclic submodule containing $O'/a$ inside the
+$a$-torsion, forcing $\operatorname{len}_{O'} \operatorname{Sel}(O'/a) \ge v_{O'}(a)$,
+a contradiction. Hence $a$ kills $\operatorname{Sel}(\operatorname{Frac}(O')/O')$,
+so the two modules have equal length.
+
+(b) For any large coefficient ring $O' \supseteq O$ containing all $\zeta_u$,
+let $x = (\zeta_u - 1)_u \in (O')^\sigma$. Since $(1 + x_u)^q = \zeta_u^q = 1 \equiv 1 \pmod{\ell^M}$
+for all $u \in \sigma$, Proposition~\ref{selt:prop-one-system}(c) shows that
+$\psi_x(g) = \psi(g)$ is a genuine character and
+$\mathcal{Z}(x) = \mathcal{Z}(x; S_T \cup J \cup \bar{J}, \mathcal{L}_{\mathrm{cl}}(T))$
+coincides with the genuine modulo-$\ell^M$ Selmer module of $T \otimes \psi$. Because
+$v(\varpi_{O'}) v_{O'}(P(x)) = v(P(x)) < M = v(\varpi_{O'}) v_{O'}(\ell^M)$,
+we have $v_{O'}(P(x)) < v_{O'}(\ell^M)$. By hypothesis
+$\operatorname{len}_{O'} \mathcal{Z}(x) \le v_{O'}(P(x)) < v_{O'}(\ell^M)$,
+so (a) gives
+$\operatorname{len}_{O'} \operatorname{Sel}_J(T \otimes \psi; \operatorname{Frac}(O')/O') \le v_{O'}(P(x))$.
+Multiplying by $v(\varpi_{O'})$ yields the normalized bound.
+
+(c) For each $A \in \operatorname{GL}_n(O)$, the coefficient of $Y^n$ in
+$\det((1+Y)A - 1) = \det(Y A + (A - 1))$ is $\det(A) \in O^\times$, which has
+valuation $0$. Hence $v_r(\det((1+Y)A - 1)) \le n r$. By multiplicativity of
+the Gauss valuation over the $2|I|$ factors of $P^1(Y)$, we obtain
+$v_r(P^1) \le 2 n |I| r \le s_0 r$.
+\end{proof}
+
+In the next proposition we invoke the single-system sharp-minor theorem
+(Proposition~\ref{selt:prop-one-system}(b)): for any finite family of locally
+constant homomorphisms $h_u : G_E \to \Z/q\Z$, any finite set $S$ of places,
+any relations $L$, and any point $x_0$ over a characteristic-$0$ DVR $O_0$,
+there exists a polynomial $P \in O[X_u]$ such that
+$v_{O_0}(P(x_0)) = \operatorname{len}_{O_0} \mathcal{Z}(x_0; S, L)$
+and $\operatorname{len}_{O'} \mathcal{Z}(x; S, L) \le v_{O'}(e(P)(x))$
+for every characteristic-$0$ DVR $O'$, $e : O \to O'$, and $x \in (O')^\sigma$.
+
+\begin{proposition}\label{seld:prop-datum-poly}
+Let $T$ be a Selmer datum of rank $n$ over $O$, let $(P_0, J, d)$ be a set of
+tied primes of level $\ell^N$ ($N \ge 1$) for datum $i$, and assume that
+$\operatorname{len}_O \operatorname{Sel}_J(T, J \setminus \{P_0\}; \ell^M) \le \beta_T$,
+$2 n |J| \le s_0$, $r \in \Q_{\ge 0}$ with $r \le 1$, and $M \le N r$. Then
+there exist a polynomial $P \in O[X_v]_{v \in J}$ and a point
+$x_0 \in (\overline{\Z}_\ell)^J$ such that:
+\begin{enumerate}[label=(\alph*)]
+\item $v(x_{0,v}) \ge r$ for all $v \in J$;
+\item $v(P(x_0)) \le \operatorname{len}_O^{\mathrm{norm}}(\beta_T) + s_0 r$;
+\item $\operatorname{len}_{O'} \mathcal{Z}(x; S_T \cup J \cup \bar{J}, \mathcal{L}_{\mathrm{cl}}(T)) \le v_{O'}(e(P)(x))$
+for every characteristic-$0$ DVR $O'$, $e : O \to O'$, and $x \in (O')^J$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $S = S_T \cup J \cup \bar{J}$ and
+$L_0 = \mathcal{L}_{\mathrm{cl}}(T) \cup L_{\mathrm{tie}}(J \setminus \{P_0\})$.
+By Proposition~\ref{selt:prop-one-system}(b) at $x = 0$ over $O$ for $(S, L_0)$,
+there exists $G \in O[X_v]_{v \in J}$ bounding $\mathcal{Z}(x; S, L_0)$ at all
+points $x$ over all characteristic-$0$ DVRs and satisfying
+$v_O(G(0)) = \operatorname{len}_O \mathcal{Z}(0; S, L_0) = \operatorname{len}_O \operatorname{Sel}_J(T, J \setminus \{P_0\}; \ell^M) \le \beta_T$
+(since at $x = 0$, Proposition~\ref{selt:prop-one-system}(c) identifies
+$\mathcal{Z}(0; S, L_0)$ with the genuine untwisted Selmer module).
+Let $P^0(Y) = G(a_v Y) \in O[Y]$ be the restriction of $G$ to the line
+$X_v = a_v Y$, so $v(P^0(0)) = v(G(0)) \le \operatorname{len}_O^{\mathrm{norm}}(\beta_T)$
+and hence $v_r(P^0) \le v(P^0(0)) \le \operatorname{len}_O^{\mathrm{norm}}(\beta_T)$.
+By Lemma~\ref{seld:lem-divisible-level}(c), $v_r(P^1) \le 2 n |J \setminus \{P_0\}| r \le s_0 r$.
+
+Choose $y \in \overline{\Z}_\ell$ with $v(y) \ge r$ that is generic for
+$P^0$ and $P^1$, meaning $v(P^0(y)) = v_r(P^0)$ and $v(P^1(y)) = v_r(P^1)$
+(such $y$ exists by avoiding finitely many residue classes on the sphere
+$v(y) = r$ in the infinite residue field of $\overline{\Z}_\ell$). Let
+$O' \supseteq O$ be a coefficient ring containing $y$, and set
+$x_0 = (a_v y)_{v \in J} \in (O')^J \subseteq (\overline{\Z}_\ell)^J$. Since
+$a_v \in O$, we have $v(x_{0,v}) \ge v(y) \ge r$ for all $v \in J$.
+
+We verify the geometric-sum hypothesis of Proposition~\ref{seld:prop-untied}
+for $y \in O'$: if $\alpha \in O'$ satisfies $y \mid \alpha - 1$, then
+$v(\alpha - 1) \ge v(y) \ge r$. For $0 < r \le 1$, elementary $p$-adic
+binomial expansion shows $v(\sum_{j=0}^{\ell^N - 1} \alpha^j) \ge N r \ge M$ (and when $r = 0$, the hypothesis $M \le N r$ forces $M = 0$, so $\ell^M = 1$ divides the sum trivially),
+whence $\ell^M \mid \sum_{j=0}^{\ell^N - 1} \alpha^j$ in $O'$. In particular,
+$(1 + a_v y)^{\ell^N} \equiv 1 \pmod{\ell^M}$ for all $v \in J$, so
+$\mathcal{Z}(x_0; S, \cdot)$ coincides with the genuine Selmer module of
+$\psi_{x_0} \cdot \rho$ by Proposition~\ref{selt:prop-one-system}(c). Now apply
+Proposition~\ref{selt:prop-one-system}(b) at $x_0$ over $O'$ for
+$(S, \mathcal{L}_{\mathrm{cl}}(T))$ to obtain $P \in O[X_v]_{v \in J}$
+satisfying (c) and
+$v_{O'}(P(x_0)) = \operatorname{len}_{O'} \mathcal{Z}(x_0; S, \mathcal{L}_{\mathrm{cl}}(T))$.
+Combining this with Proposition~\ref{seld:prop-untied}(a) and the bound for
+$G$ at $x_0$ gives
+\begin{align*}
+v_{O'}(P(x_0))
+  &= \operatorname{len}_{O'} \mathcal{Z}(x_0; S, \mathcal{L}_{\mathrm{cl}}(T)) \\
+  &\le \operatorname{len}_{O'} \mathcal{Z}(x_0; S, L_0) + v_{O'}(P^1(y)) \\
+  &\le v_{O'}(G(x_0)) + v_{O'}(P^1(y))
+   = v_{O'}(P^0(y)) + v_{O'}(P^1(y)).
+\end{align*}
+Multiplying by $v(\varpi_{O'})$ yields
+$v(P(x_0)) \le v(P^0(y)) + v(P^1(y)) = v_r(P^0) + v_r(P^1) \le \operatorname{len}_O^{\mathrm{norm}}(\beta_T) + s_0 r$.
+\end{proof}
+
+We now assemble the simultaneous twist polynomials for finitely many Selmer
+data $(T_i)_{i \in \iota}$ and finitely many Stickelberger systems
+$(Y_k)_{k \in \kappa}$ for $(S_0, g_0)$. Recall (Definition~\ref{selt:def-stickelberger} and Proposition~\ref{selt:prop-stickelberger-line}(c)) that a Stickelberger system $Y_k$ consists
+of a continuous character $\vartheta_k \colon G_E \to \overline{\Q}_\ell^\times$ unramified outside $S_0$ with
+$\vartheta_k(g_0) \neq 1$, a finite list of exponents of length $m_k$, a
+finite constant $\beta_{Y_k} = v(1(\Theta_{k,\emptyset})) + 2 m_k v(\vartheta_k(g_0) - 1)$,
+and group-ring elements $\Theta_{k, Q}$ satisfying a norm relation; its
+Stickelberger-line bound states that for a tied prime set $(P_0, J, d)$ of
+level $\ell^N$ with $v(\vartheta_k(\varphi_{P_0}) - \vartheta_k(g_0)) \ge M' > \beta_{Y_k} + 1$,
+$2 m_k |J| \le s_0$, $s_0 r < 1$, and $M' \le N r$, the polynomial
+$Q_k(X) = \psi_X(\Theta_{k, J}) \in \overline{\Z}_\ell[X_v]_{v \in J}$ admits
+a point $x'_k \in (\overline{\Z}_\ell)^J$ with $v(x'_{k,v}) \ge r$ and
+$v(Q_k(x'_k)) \le \beta_{Y_k} + s_0 r$.
+
+\begin{theorem}[Existence of twist polynomials]\label{seld:thm-twist-polys}
+Let $(T_i)_{i \in \iota}$ be finitely many Selmer data over $O$ of ranks $n_i$
+and $(Y_k)_{k \in \kappa}$ finitely many Stickelberger systems for $(S_0, g_0)$.
+Let $M \ge 0$ be a torsion level satisfying
+\[
+\operatorname{len}_O^{\mathrm{norm}}(\beta_{T_i}) + 1 < M
+\qquad\text{and}\qquad
+2 n_i\, v_O(\ell^M) + 1 < |\kappa_O| \qquad (\forall i \in \iota).
+\]
+Then there exists an integer $s_0 \ge 1$ such that for every rational $r > 0$
+with $s_0 r < 1$ and all sufficiently large $N$, there exist:
+\begin{enumerate}[label=(\roman*)]
+\item an auxiliary set $Q$ for $S_0$ with $2|Q| \le s_0$;
+\item for each $\mathfrak{q} \in Q$, an anticyclotomic homomorphism
+$\lambda_{\mathfrak{q}} : G_E \to \Z/\ell^N\Z$ of level $\{\mathfrak{q}\}$
+trivial above $S_\ell$, surjective on inertia at $\mathfrak{q}$;
+\item polynomials $P_i, Q_k \in \overline{\Z}_\ell[X_{\mathfrak{q}}]_{\mathfrak{q} \in Q}$
+and points $x_i, x'_k \in (\overline{\Z}_\ell)^Q$ with coordinates of
+valuation at least $r$, such that
+\[
+v(P_i(x_i)) \le \operatorname{len}_O^{\mathrm{norm}}(\beta_{T_i}) + s_0 r,
+\qquad
+v(Q_k(x'_k)) \le \beta_{Y_k} + s_0 r
+\]
+for all $i \in \iota$ and $k \in \kappa$;
+\item for every tuple $(\zeta_{\mathfrak{q}})_{\mathfrak{q} \in Q}$ of
+$\ell^N$-th roots of unity in $\overline{\Z}_\ell$, setting
+$\psi = \prod_{\mathfrak{q} \in Q} \zeta_{\mathfrak{q}}^{\lambda_{\mathfrak{q}}}$
+and $x(\zeta) = (\zeta_{\mathfrak{q}} - 1)_{\mathfrak{q} \in Q}$:
+for every $k \in \kappa$, $\psi(\Theta_{k, Q}) = Q_k(x(\zeta))$; and for
+every $i \in \iota$, whenever
+$v(P_i(x(\zeta))) < \operatorname{len}_O^{\mathrm{norm}}(\beta_{T_i}) + 1$,
+$\operatorname{Sel}_Q(T_i \otimes \psi)$ has divisible normalized length at
+most $v(P_i(x(\zeta)))$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Choose integers $c \ge \max(1, \max_i n_i, \max_k m_k)$ and
+$M' > \max_k (\beta_{Y_k} + 1)$. Since each $\rho_i \bmod \ell^M$ and each
+$\vartheta_k \bmod \ell^{M'}$ is locally constant, there is an open neighborhood $W$ of $g_0$
+in $G_E$ such that for all $g \in W$, $\rho_i(g) \equiv \rho_i(g_0)$ and
+$\rho_i(g^{-c}) \equiv \rho_i(g_0^{-c}) \pmod{\ell^M}$ for all $i \in \iota$,
+and $v(\vartheta_k(g) - \vartheta_k(g_0)) \ge M'$ for all $k \in \kappa$.
+
+Apply Theorem~\ref{seld:thm-descent} to $(T_i)_{i \in \iota}$, $M$, and $W$
+to obtain $s \ge 1$ such that for every $N > M$ there is a tied prime set
+$(P_0, J, d)$ of level $\ell^N$ with $|J| \le s$, $\varphi_{P_0} \in W$, and
+$\operatorname{len}_O \operatorname{Sel}_J(T_i, J; \ell^M) \le \beta_{\mathrm{gl}}(T_i) + \beta_{\mathrm{loc}}(T_i)$
+for all $i \in \iota$. Set $s_0 = 2 c (1 + s) \ge 1$.
+
+Let $r \in \Q_{>0}$ satisfy $s_0 r < 1$ (in particular $r \le 1$), and let
+$N$ be large enough that $N > M$, $M \le N r$, and $M' \le N r$. Take
+$Q = J$ and $\lambda_{\mathfrak{q}} = \lambda_{\mathfrak{q}}$ from $d$. Then
+$2|Q| \le 2 c |J| \le 2 c s \le s_0$, and each $\lambda_{\mathfrak{q}}$ is
+surjective on inertia at $\mathfrak{q}$ since $\lambda_{\mathfrak{q}}(\gamma_{\mathfrak{q}}) = 1$.
+For each $i \in \iota$, Proposition~\ref{seld:prop-untied}(b) shows that
+dropping the ties at $P_0$ increases the length by at most $\beta_0(T_i)$, so
+$\operatorname{len}_O \operatorname{Sel}_J(T_i, J \setminus \{P_0\}; \ell^M) \le \beta_{T_i}$.
+Since $2 n_i |J| \le 2 c |J| \le s_0$, Proposition~\ref{seld:prop-datum-poly}
+yields $P_i \in O[X_{\mathfrak{q}}] \subseteq \overline{\Z}_\ell[X_{\mathfrak{q}}]$
+and $x_i$ satisfying (iii), and Lemma~\ref{seld:lem-divisible-level}(b) gives
+the Selmer bound in (iv) because
+$v(P_i(x(\zeta))) < \operatorname{len}_O^{\mathrm{norm}}(\beta_{T_i}) + 1 < M$.
+For each $k \in \kappa$, Proposition~\ref{selt:prop-stickelberger-line}(c) provides $x'_k$ for
+$Q_k(X) = \psi_X(\Theta_{k, J})$ satisfying (iii) and (iv).
+\end{proof}
+
+\subsection{The general twisting theorem}\label{seld:subsec-general}
+
+\begin{definition}\label{seld:def-small-twist}
+Given Selmer data $(T_i)_{i \in \iota}$, Stickelberger systems
+$(Y_k)_{k \in \kappa}$, a real number $\varepsilon > 0$, and an auxiliary set
+$Q$ for $S_0$, a homomorphism $\psi : G_E \to \overline{\Q}_\ell^\times$ is an
+\emph{$\varepsilon$-small twist} if:
+\begin{enumerate}[label=(\alph*)]
+\item $\psi$ is anticyclotomic of level $Q$ trivial above $S_\ell$, has
+$\ell$-power order, and is ramified at every $v \in Q$;
+\item for every $i \in \iota$, $\operatorname{Sel}_Q(T_i \otimes \psi)$ has
+divisible normalized length at most $\operatorname{len}_O^{\mathrm{norm}}(\beta_{T_i}) + \varepsilon$;
+\item for every $k \in \kappa$, $v(\psi(\Theta_{k, Q})) \le \beta_{Y_k} + \varepsilon$;
+\item for any choice of places $A_w \mid w$ and any tame inertia generators
+$\gamma_w \in I_{A_w}$ ($w \in Q \cup \bar{Q}$),
+\[
+\sum_{w \in Q \cup \bar{Q}} v(\psi(\gamma_w) - 1) \le \varepsilon.
+\]
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}\label{seld:lem-tame-val-sum}
+Let $(Q, (\lambda_{\mathfrak{q}}), (P_i), (Q_k))$ be as in
+Theorem~\ref{seld:thm-twist-polys} for parameters $(s_0, r, N)$, and let
+$\zeta_{\mathfrak{q}} \in \overline{\Z}_\ell$ satisfy
+$\zeta_{\mathfrak{q}}^{\ell^N} = 1$ for all $\mathfrak{q} \in Q$. Set
+$\psi = \prod_{\mathfrak{q} \in Q} \zeta_{\mathfrak{q}}^{\lambda_{\mathfrak{q}}}$
+and $x(\zeta) = (\zeta_{\mathfrak{q}} - 1)_{\mathfrak{q} \in Q}$.
+\begin{enumerate}[label=(\alph*)]
+\item For every $\mathfrak{q} \in Q$ and $w \in \{\mathfrak{q}, \bar{\mathfrak{q}}\}$,
+there exists $g \in I_w$ such that $\psi(g) = \zeta_{\mathfrak{q}}$.
+Consequently, for any place $A_w \mid w$ and any tame inertia generator
+$\gamma_w \in I_{A_w}$, we have $v(\psi(\gamma_w) - 1) \le v(\zeta_{\mathfrak{q}} - 1)$.
+\item Assume $0 < \varepsilon < 1$, $s_0 r \le \varepsilon$,
+$v(\zeta_{\mathfrak{q}} - 1) \le r$ for all $\mathfrak{q} \in Q$,
+$v(P_i(x(\zeta))) \le \operatorname{len}_O^{\mathrm{norm}}(\beta_{T_i}) + \varepsilon$
+for all $i \in \iota$, and $v(Q_k(x(\zeta))) \le \beta_{Y_k} + \varepsilon$
+for all $k \in \kappa$. Then $\psi$ is an $\varepsilon$-small twist.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By Theorem~\ref{seld:thm-twist-polys}(ii), there is $g \in I_{\mathfrak{q}}$
+with $\lambda_{\mathfrak{q}}(g) = 1$. Since $Q$ is auxiliary, for every
+$\mathfrak{q}' \in Q \setminus \{\mathfrak{q}\}$ we have
+$\mathfrak{q} \notin \{\mathfrak{q}', \bar{\mathfrak{q}}'\}$, so
+$\lambda_{\mathfrak{q}'}$ is unramified at $\mathfrak{q}$ and kills $g$. Thus
+$\psi(g) = \zeta_{\mathfrak{q}}$. For $w = \bar{\mathfrak{q}}$, the element
+$g^{-c}$ lies in inertia above $\bar{\mathfrak{q}}$ and satisfies
+$\psi(g^{-c}) = \psi(g) = \zeta_{\mathfrak{q}}$ because $\psi$ is
+anticyclotomic. Now let $A_w \mid w$ and let $\gamma_w \in I_{A_w}$ be a tame
+inertia generator. Since $w \notin S_0 \supseteq S_\ell$, $\ell^N$ is coprime
+to $w$; because $\psi$ is locally constant of order dividing $\ell^N$ and
+constant on conjugacy classes, $\psi|_{I_{A_w}}$ factors through the tame
+quotient generated by $\gamma_w$. Thus $\zeta_{\mathfrak{q}} = \psi(g) = \psi(\gamma_w)^a$
+for some $a \in \N$. Since $\psi(\gamma_w)$ is a root of unity, the
+ultrametric inequality gives
+$|\zeta_{\mathfrak{q}} - 1|_\ell = |\psi(\gamma_w)^a - 1|_\ell \le |\psi(\gamma_w) - 1|_\ell$,
+i.e.\ $v(\psi(\gamma_w) - 1) \le v(\zeta_{\mathfrak{q}} - 1)$.
+
+(b) As a product of anticyclotomic characters of level $\{\mathfrak{q}\}$
+trivial above $S_\ell$, $\psi$ is anticyclotomic of level $Q$ trivial above
+$S_\ell$ and satisfies $\psi^{\ell^N} = 1$. Since
+$v(\zeta_{\mathfrak{q}} - 1) \le r < \infty$, we have $\zeta_{\mathfrak{q}} \neq 1$,
+so $\psi$ is ramified at $\mathfrak{q}$ by (a). Since $\varepsilon < 1$, we
+have $v(P_i(x(\zeta))) \le \operatorname{len}_O^{\mathrm{norm}}(\beta_{T_i}) + \varepsilon < \operatorname{len}_O^{\mathrm{norm}}(\beta_{T_i}) + 1$,
+so Theorem~\ref{seld:thm-twist-polys}(iv) gives the Selmer length bound and
+the Stickelberger valuation bound. Finally, since
+$|Q \cup \bar{Q}| \le 2|Q| \le s_0$, part~(a) implies
+$\sum_{w \in Q \cup \bar{Q}} v(\psi(\gamma_w) - 1) \le |Q \cup \bar{Q}| r \le s_0 r \le \varepsilon$.
+\end{proof}
+
+To control all powers $\psi^j$ ($1 \le j \le m$) simultaneously, we reduce
+to Theorem~\ref{selt:thm-roots-of-unity}(b) (which handles $m = 1$ for any finite family of integral polynomials
+in at most $s_0$ variables with a uniform bound $B$ on the sum of valuations).
+
+\begin{lemma}\label{seld:lem-multi-power-roots}
+Let $s_0 \ge 0$, $m \ge 1$, $r \in \Q_{>0}$, $\varepsilon > 0$, and let
+$(\beta_t)_{t \in \tau}$ be a finite family of finite nonnegative real
+numbers. Then there exists $h_0 \in \N$ such that for every finite index set
+$\sigma$ with $|\sigma| \le s_0$, every family of polynomials
+$P_t \in \overline{\Z}_\ell[X_u]_{u \in \sigma}$, and every family of points
+$x_t \in (\overline{\Z}_\ell)^\sigma$ satisfying $v(x_{t,u}) \ge r$ and
+$v(P_t(x_t)) \le \beta_t$, there exist $\ell^{h_0}$-th roots of unity
+$\zeta_u \in \overline{\Z}_\ell$ ($u \in \sigma$) such that
+$v(\zeta_u - 1) \le r/m$ for all $u \in \sigma$ and
+\[
+v\bigl(P_t((\zeta_u^j - 1)_{u \in \sigma})\bigr) \le v(P_t(x_t)) + \varepsilon
+\qquad (\forall t \in \tau,\; 1 \le j \le m).
+\]
+\end{lemma}
+
+\begin{proof}
+Set $B = m \sum_{t \in \tau} \beta_t$, and apply Theorem~\ref{selt:thm-roots-of-unity}(b) with
+parameters $(s_0, r/m, B, \varepsilon)$ to obtain $h_0 \in \N$. Given
+$(P_t, x_t)_{t \in \tau}$, define for each $(t, j) \in \tau \times \{1, \dots, m\}$
+the polynomial
+\[
+P_t^{(j)}(X) = P_t\bigl(((1 + X_u)^j - 1)_{u \in \sigma}\bigr) \in \overline{\Z}_\ell[X_u]_{u \in \sigma}.
+\]
+For each $t \in \tau$, $1 \le j \le m$, and $u \in \sigma$, choose
+$x'_{t,j,u} \in \overline{\Z}_\ell$ solving $(1 + x'_{t,j,u})^j = 1 + x_{t,u}$
+in the algebraically closed field $\overline{\Q}_\ell$. Because
+$v((1 + x'_{t,j,u})^j - 1) = v(x_{t,u}) \ge r$ and $j \le m$, the Newton
+polygon of $(1+T)^j - 1 - x_{t,u}$ shows that some root satisfies
+$v(x'_{t,j,u}) \ge r/m$. Then $P_t^{(j)}(x'_{t,j}) = P_t(x_t)$, so
+$\sum_{t, j} v(P_t^{(j)}(x'_{t,j})) = m \sum_t v(P_t(x_t)) \le B$. Theorem~\ref{selt:thm-roots-of-unity}(b) produces $\ell^{h_0}$-th roots of unity
+$\zeta_u$ with $v(\zeta_u - 1) \le r/m$ and
+$v(P_t^{(j)}((\zeta_u - 1)_u)) \le v(P_t^{(j)}(x'_{t,j})) + \varepsilon$,
+which is $v(P_t((\zeta_u^j - 1)_u)) \le v(P_t(x_t)) + \varepsilon$.
+\end{proof}
+
+\begin{theorem}[General twisting theorem]\label{seld:thm-general-twisting}
+Let $(T_i)_{i \in \iota}$ be finitely many Selmer data over $O$ of ranks $n_i$
+and $(Y_k)_{k \in \kappa}$ finitely many Stickelberger systems for $(S_0, g_0)$.
+Assume that $M \ge 0$ satisfies
+\[
+\operatorname{len}_O^{\mathrm{norm}}(\beta_{T_i}) + 1 < M
+\qquad\text{and}\qquad
+2 n_i\, v_O(\ell^M) + 1 < |\kappa_O| \qquad (\forall i \in \iota).
+\]
+Then for every integer $m \ge 1$ and every real $\varepsilon > 0$, there
+exist an auxiliary set $Q$ for $S_0$ and a character
+$\psi : G_E \to \overline{\Q}_\ell^\times$ such that $\psi^j$ is an
+$\varepsilon$-small twist (Definition~\ref{seld:def-small-twist}) for every
+$1 \le j \le m$.
+\end{theorem}
+
+\begin{proof}
+If $\varepsilon \ge 1$, it suffices to prove the theorem for $\varepsilon = 1/2$,
+since any $(1/2)$-small twist is automatically an $\varepsilon$-small twist.
+Assume therefore that $0 < \varepsilon < 1$.
+
+Let $s_0 \ge 1$ be the integer provided by Theorem~\ref{seld:thm-twist-polys}.
+Choose a rational $r > 0$ such that $s_0 r \le \varepsilon/2$; since
+$\varepsilon < 1$, we have $s_0 r < 1$ and $r < 1$. Apply
+Lemma~\ref{seld:lem-multi-power-roots} to the finite index set
+$\tau = \iota \sqcup \kappa$ with bounds
+$\beta_t = \operatorname{len}_O^{\mathrm{norm}}(\beta_{T_i}) + 1$ (for
+$t = i \in \iota$) and $\beta_t = \beta_{Y_k} + 1$ (for $t = k \in \kappa$)
+and tolerance $\varepsilon/2$, obtaining an integer $h_0 \in \N$.
+
+By Theorem~\ref{seld:thm-twist-polys}, choose $N \ge h_0$ large enough that
+there exist an auxiliary set $Q$ with $2|Q| \le s_0$, anticyclotomic
+characters $(\lambda_{\mathfrak{q}})_{\mathfrak{q} \in Q}$ of level $\ell^N$,
+polynomials $P_i, Q_k \in \overline{\Z}_\ell[X_{\mathfrak{q}}]$, and points
+$x_i, x'_k$ with coordinates of valuation at least $r$ such that
+\[
+v(P_i(x_i)) \le \operatorname{len}_O^{\mathrm{norm}}(\beta_{T_i}) + s_0 r,
+\qquad
+v(Q_k(x'_k)) \le \beta_{Y_k} + s_0 r.
+\]
+In particular, since $s_0 r < 1$, each value is bounded by $\beta_t$, and
+$|Q| \le s_0$. Hence Lemma~\ref{seld:lem-multi-power-roots} yields
+$\ell^{h_0}$-th roots of unity $\zeta_{\mathfrak{q}} \in \overline{\Z}_\ell$
+($\mathfrak{q} \in Q$) with $v(\zeta_{\mathfrak{q}} - 1) \le r/m$ and, for
+every $1 \le j \le m$,
+\begin{align*}
+v\bigl(P_i((\zeta_{\mathfrak{q}}^j - 1)_{\mathfrak{q}})\bigr)
+  &\le v(P_i(x_i)) + \frac{\varepsilon}{2}
+   \le \operatorname{len}_O^{\mathrm{norm}}(\beta_{T_i}) + s_0 r + \frac{\varepsilon}{2}
+   \le \operatorname{len}_O^{\mathrm{norm}}(\beta_{T_i}) + \varepsilon, \\
+v\bigl(Q_k((\zeta_{\mathfrak{q}}^j - 1)_{\mathfrak{q}})\bigr)
+  &\le v(Q_k(x'_k)) + \frac{\varepsilon}{2}
+   \le \beta_{Y_k} + s_0 r + \frac{\varepsilon}{2}
+   \le \beta_{Y_k} + \varepsilon.
+\end{align*}
+Since $N \ge h_0$, every $\zeta_{\mathfrak{q}}$ is an $\ell^N$-th root of
+unity. Set $\psi = \prod_{\mathfrak{q} \in Q} \zeta_{\mathfrak{q}}^{\lambda_{\mathfrak{q}}}$.
+For each $1 \le j \le m$, we have
+$\psi^j = \prod_{\mathfrak{q} \in Q} (\zeta_{\mathfrak{q}}^j)^{\lambda_{\mathfrak{q}}}$.
+Writing $\zeta_{\mathfrak{q}} = 1 + u$ with $v(u) \le r/m < 1/m$, the
+valuation of $\zeta_{\mathfrak{q}}^j - 1$ satisfies
+$v(\zeta_{\mathfrak{q}}^j - 1) \le j v(u) \le r$ (by the ultrametric
+inequality for $j$th powers of $\ell$-power roots of unity: if
+$v(\zeta_{\mathfrak{q}} - 1) = 1/\varphi(\ell^a) \le r/m$ and $j = \ell^b j'$
+with $\ell \nmid j'$, then
+$v(\zeta_{\mathfrak{q}}^j - 1) = \ell^b / \varphi(\ell^a) \le j v(\zeta_{\mathfrak{q}} - 1) \le r$).
+Because $s_0 r \le \varepsilon/2 < \varepsilon < 1$,
+Lemma~\ref{seld:lem-tame-val-sum}(b) applies to $(\zeta_{\mathfrak{q}}^j)_{\mathfrak{q}}$
+and shows that $\psi^j$ is an $\varepsilon$-small twist for every
+$1 \le j \le m$.
+\end{proof}

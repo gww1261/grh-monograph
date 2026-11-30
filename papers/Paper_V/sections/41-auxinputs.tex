@@ -1,0 +1,690 @@
+\section{The auxiliary form inputs (A1)--(A4)}\label{sec:auxinputs}
+
+In this section we establish the four structural inputs~(A1)--(A4) required for the construction of auxiliary forms on $Y_0$ with integral twisted lifts and bounded untwisted conjugates. Throughout, $E$ is the CM field of admissible data \cite{PaperI} with infinite places $\Phi$ ($f = |\Phi|$), $m = 2\varrho + 2$ is the number of lifts in the chain, $\varpi = \pi_M \in \mathcal{O}_E$ generates the product of the chosen places with $\varpi\overline{\varpi} = M$, and $b_0 := b \in \N_{>0}$ is the integral exponent (equal to the admissible data scale $b$) in the deep-level generator $a_{\mathfrak{b}} = \varpi^{b_0}$. An \emph{$m$-fold twist} $\vartheta$ is a tame character whose local components have nontrivial powers $\psi_w^n$ for all $1 \le n \le m$ at every place $w$ in its finite support $Q = Q(\vartheta)$ \cite{PaperIV}; we write $\mathrm{Nm}\,Q = \prod_{w \in Q} q_w$.
+
+\subsection{Monotone grid paths and turn induction}
+
+We work with two $(m+1) \times (m+1)$ grids of Hermitian spaces over $E$: the grid $Y_b^a$ (indexed by $z = 0$) and the grid $\tilde{Y}_a^b$ (indexed by $z = 1$), for $0 \le a, b \le m$. A path from $\tilde{Y}_0^m$ to $Y_m^0$ by unit steps up or left meets the diagonal once at some node $(l,l)$. Both halves are recorded in a uniform shape as monotone paths from $(0,m)$ to $(l,l)$ by steps down or right: the half $z = 0$ records the segment in the $Y$-grid read backwards (the direction in which conjugate forms move), while the half $z = 1$ records the segment in the $\tilde{Y}$-grid read forwards with its two coordinates swapped.
+
+\begin{definition}[Half-paths, two-grid paths, and turns]\label{def:grid-paths}\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item For $a_0, c_0, a, b \in \N$, a \emph{half-path} $p$ from $(a_0, c_0)$ to $(a, b)$ is a finite sequence of steps, each either \emph{down} from $(i, j+1)$ to $(i, j)$ or \emph{right} from $(i, j)$ to $(i+1, j)$. We write $p \cdot q$ for concatenation of half-paths. For $b \le m$, $\operatorname{col}_b$ denotes the vertical path down the first column from $(0,m)$ to $(0,b)$; for $a \in \N$, $\operatorname{row}_{m,a}$ denotes the horizontal path along row $m$ from $(0,m)$ to $(a,m)$.
+\item The set $\mathcal{S}(p) \subset \N^2$ of \emph{enclosed squares} of a half-path $p$ (each unit square named by its lower-left corner) is defined inductively by $\mathcal{S}(\emptyset) = \emptyset$, $\mathcal{S}(p \text{ followed by down to }(a,b)) = \mathcal{S}(p) \cup (\{0,\dots,a-1\} \times \{b\})$, and $\mathcal{S}(p \text{ followed by right}) = \mathcal{S}(p)$.
+\item A \emph{two-grid path} $\Gamma = (l, \Gamma_0, \Gamma_1)$ of size $m$ consists of a diagonal index $l \in \N$ and two half-paths $\Gamma_0, \Gamma_1$ from $(0,m)$ to $(l,l)$. The \emph{first path} is $\Gamma_{\mathrm{first}} = (0, \operatorname{col}_0, \operatorname{col}_0)$ and the \emph{last path} is $\Gamma_{\mathrm{last}} = (m, \operatorname{row}_{m,m}, \operatorname{row}_{m,m})$. The set of unit squares between $\Gamma_{\mathrm{first}}$ and $\Gamma$ is
+\[
+  \mathcal{S}(\Gamma) = \bigl(\{0,\dots,l-1\}^2\bigr) \cup \mathcal{S}(\Gamma_0) \cup \tau(\mathcal{S}(\Gamma_1)),
+\]
+where $\tau(i,j) = (j,i)$ is reflection across the diagonal.
+\item A \emph{turn} of $\Gamma$ at $(i,j) \in \N^2$ to $\Gamma'$, written $\Gamma \xrightarrow{(i,j)} \Gamma'$, is one of two moves:
+\begin{itemize}
+\item \emph{Inner (off-diagonal) turn}: for some $z \in \{0,1\}$ and $(a,b)$ with $(i,j) = (a,b)$ if $z=0$ and $(i,j) = (b,a)$ if $z=1$, the half $\Gamma_z$ decomposes as $q$ to $(a,b+1)$, then down to $(a,b)$, then right to $(a+1,b)$, then $r$ to $(l,l)$; and $\Gamma'$ has the same diagonal index $l$, the same other half, and $\Gamma'_z$ replaces the down-then-right corner by right to $(a+1,b+1)$ then down to $(a+1,b)$.
+\item \emph{Diagonal turn}: $i = j = l$, both halves end with a step down from $(l,l+1)$ to $(l,l)$ (say $\Gamma_z = q_z \text{ down}$), and $\Gamma' = (l+1, q_0 \text{ right}, q_1 \text{ right})$.
+\end{itemize}
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[Combinatorics of half-paths and enclosed squares]\label{lem:half-path-comb}\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Along any half-path $p$ from $(a_0,c_0)$ to $(a,b)$, we have $a_0 \le a$ and $b \le c_0$. In particular, the unique half-path from $(0,m)$ to $(a,m)$ is $\operatorname{row}_{m,a}$, and $\mathcal{S}(\operatorname{row}_{m,a}) = \emptyset$.
+\item For composable half-paths $p, q$, $\mathcal{S}(p \cdot q) = \mathcal{S}(p) \cup \mathcal{S}(q)$. Every $(u,v) \in \mathcal{S}(p)$ satisfies $u < a$ and $b \le v < c_0$.
+\item If $q$ goes from $(a_0,c_0)$ to $(i,j+1)$ and $r$ from $(i+1,j)$ to $(a,b)$, then $(i,j) \notin \mathcal{S}(q \cdot \mathrm{down} \cdot \mathrm{right} \cdot r)$ and
+\[
+  \mathcal{S}(q \cdot \mathrm{right} \cdot \mathrm{down} \cdot r)
+  = \mathcal{S}(q \cdot \mathrm{down} \cdot \mathrm{right} \cdot r) \cup \{(i,j)\}.
+\]
+\item Every half-path $p$ from $(a_0,c_0)$ to $(a,b)$ either contains a down-then-right corner $p = q \cdot \mathrm{down} \cdot \mathrm{right} \cdot r$, or ends with a step down, or satisfies $b = c_0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Parts~(a) and~(b) follow by immediate induction on the length of the half-path: each step right increments the first coordinate and adds no squares, while each step down decrements the second coordinate and adds $\{0,\dots,a-1\} \times \{b\}$, all of whose elements satisfy $u < a$ and $b \le v < b + 1 \le c_0$. If $b = c_0 = m$, no step down can occur (as that would pass through second coordinate $m+1 > m$), so $p$ consists solely of $a$ steps right, i.e.\ $p = \operatorname{row}_{m,a}$.
+
+For~(c), part~(b) shows that every $(u,v) \in \mathcal{S}(q)$ satisfies $u < i$ (so $(i,j) \notin \mathcal{S}(q)$) and every $(u,v) \in \mathcal{S}(r)$ satisfies $v < j$ (so $(i,j) \notin \mathcal{S}(r)$). In $q \cdot \mathrm{down} \cdot \mathrm{right} \cdot r$, the down step contributes $\{0,\dots,i-1\} \times \{j\}$, which excludes $(i,j)$; in $q \cdot \mathrm{right} \cdot \mathrm{down} \cdot r$, the down step contributes $\{0,\dots,i\} \times \{j\} = (\{0,\dots,i-1\} \times \{j\}) \cup \{(i,j)\}$.
+
+For~(d), induct on $p$: an empty path has $b = c_0$; a path ending in down satisfies the second alternative; if $p = p' \cdot \mathrm{right}$, apply the induction hypothesis to $p'$: a corner in $p'$ persists in $p$, a final down step in $p'$ combines with $\mathrm{right}$ to form a corner at the end of $p$, and $b = c_0$ persists.
+\end{proof}
+
+\begin{lemma}[Enclosed squares and turn classification]\label{lem:two-grid-squares}
+Let $\Gamma = (l, \Gamma_0, \Gamma_1)$ be a two-grid path of size $m$.
+\begin{enumerate}[label=(\alph*)]
+\item We have $l \le m$ and $\mathcal{S}(\Gamma) \subseteq \{0,\dots,m-1\}^2$, with $\mathcal{S}(\Gamma_{\mathrm{first}}) = \emptyset$ and $\mathcal{S}(\Gamma_{\mathrm{last}}) = \{0,\dots,m-1\}^2$.
+\item If $\Gamma \xrightarrow{s} \Gamma'$, then $s \notin \mathcal{S}(\Gamma)$, $\mathcal{S}(\Gamma') = \mathcal{S}(\Gamma) \cup \{s\}$, and $s \in \{0,\dots,m-1\}^2$.
+\item If $\Gamma \xrightarrow{(i,j)} \Gamma'$: when $i < j$, the turn is an inner turn in $\Gamma_0$ at $(i,j)$; when $j < i$, it is an inner turn in $\Gamma_1$ at $(j,i)$; when $i = j$, it is a diagonal turn at $(j,j)$ with $l = j$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Lemma~\ref{lem:half-path-comb}(a)--(b) gives $l \le m$ and shows every $(u,v) \in \mathcal{S}(\Gamma_z)$ satisfies $u < l \le m$ and $v < m$, so $\mathcal{S}(\Gamma) \subseteq \{0,\dots,m-1\}^2$. For $\Gamma_{\mathrm{first}}$ we have $l = 0$ and all down steps occur at first coordinate $0$, contributing $\emptyset$; for $\Gamma_{\mathrm{last}}$ we have $l = m$ and $\mathcal{S}(\operatorname{row}_{m,m}) = \emptyset$.
+
+(b) For an inner turn in $\Gamma_z$ at $(a,b)$ with suffix $r$ from $(a+1,b)$ to $(l,l)$, Lemma~\ref{lem:half-path-comb}(a) gives $a + 1 \le l \le b$, so $a < b$. Thus $(a,b) \notin \{0,\dots,l-1\}^2$, $(a,b) \notin \mathcal{S}(\Gamma_z)$ by Lemma~\ref{lem:half-path-comb}(c), and $(b,a) \notin \mathcal{S}(\Gamma_{1-z})$ since every $(u,v) \in \mathcal{S}(\Gamma_{1-z})$ has $u < l \le b$. Hence $s \notin \mathcal{S}(\Gamma)$ and $\mathcal{S}(\Gamma') = \mathcal{S}(\Gamma) \cup \{s\}$. For a diagonal turn at $(j,j)$ ($l=j$), $(j,j) \notin \{0,\dots,j-1\}^2$ and $(j,j) \notin \mathcal{S}(q_z \cdot \mathrm{down})$ by Lemma~\ref{lem:half-path-comb}(b), while
+\[
+  \{0,\dots,j\}^2 = \{(j,j)\} \cup \{0,\dots,j-1\}^2 \cup (\{0,\dots,j-1\} \times \{j\}) \cup (\{j\} \times \{0,\dots,j-1\})
+\]
+gives $\mathcal{S}(\Gamma') = \mathcal{S}(\Gamma) \cup \{(j,j)\}$. Since $\mathcal{S}(\Gamma') \subseteq \{0,\dots,m-1\}^2$, we have $s \in \{0,\dots,m-1\}^2$.
+
+(c) In an inner turn at $(a,b)$ in $\Gamma_z$, we saw $a < l \le b$, so $s = (a,b)$ has first coordinate strictly less than second when $z = 0$, and $s = (b,a)$ has second strictly less than first when $z = 1$; a diagonal turn has $s = (l,l)$ with equal coordinates. Thus the three cases are mutually exclusive and exhaustive.
+\end{proof}
+
+\begin{lemma}[Existence of turns and turn induction]\label{lem:turn-induction}\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Every two-grid path $\Gamma \neq \Gamma_{\mathrm{last}}$ admits a turn $\Gamma \xrightarrow{s} \Gamma'$.
+\item Let $P(\Gamma, T)$ be a predicate on two-grid paths $\Gamma$ of size $m$ and subsets $T \subseteq \{0,\dots,m-1\}^2$. Suppose $P(\Gamma_{\mathrm{last}}, \emptyset)$ holds, and whenever $\Gamma \xrightarrow{s} \Gamma'$, $s \notin T$, and $P(\Gamma', T)$ hold, $P(\Gamma, T \cup \{s\})$ also holds. Then $P(\Gamma_{\mathrm{first}}, \{0,\dots,m-1\}^2)$ holds. In particular, there is a sequence of exactly $m^2$ turns, one at each $(i,j)$ with $0 \le i,j < m$, leading from $\Gamma_{\mathrm{first}}$ to $\Gamma_{\mathrm{last}}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If either half $\Gamma_z$ contains a down-then-right corner, then $\Gamma$ admits an inner turn. Otherwise, by Lemma~\ref{lem:half-path-comb}(d), each $\Gamma_z$ either ends in a step down or has $l = m$. If $l = m$, then Lemma~\ref{lem:half-path-comb}(a) forces $\Gamma_0 = \Gamma_1 = \operatorname{row}_{m,m}$, contradicting $\Gamma \neq \Gamma_{\mathrm{last}}$. Hence $l < m$ and both halves end with a step down from $(l,l+1)$ to $(l,l)$, so $\Gamma$ admits a diagonal turn at $(l,l)$.
+
+(b) We prove by strong induction on $k = |\{0,\dots,m-1\}^2 \setminus \mathcal{S}(\Gamma)|$ that $P(\Gamma, \{0,\dots,m-1\}^2 \setminus \mathcal{S}(\Gamma))$ holds for every $\Gamma$. If $\Gamma = \Gamma_{\mathrm{last}}$, then $\mathcal{S}(\Gamma) = \{0,\dots,m-1\}^2$ by Lemma~\ref{lem:two-grid-squares}(a), so $P(\Gamma_{\mathrm{last}}, \emptyset)$ applies. Otherwise, part~(a) provides a turn $\Gamma \xrightarrow{s} \Gamma'$. By Lemma~\ref{lem:two-grid-squares}(b), $s \notin \mathcal{S}(\Gamma)$ and $\mathcal{S}(\Gamma') = \mathcal{S}(\Gamma) \cup \{s\}$, so $T := \{0,\dots,m-1\}^2 \setminus \mathcal{S}(\Gamma')$ satisfies $s \notin T$, $|T| = k - 1$, and $\{0,\dots,m-1\}^2 \setminus \mathcal{S}(\Gamma) = T \cup \{s\}$. Applying the induction hypothesis to $\Gamma'$ and then the turn step yields $P(\Gamma, T \cup \{s\})$. Evaluating at $\Gamma = \Gamma_{\mathrm{first}}$ (where $\mathcal{S}(\Gamma_{\mathrm{first}}) = \emptyset$) gives $P(\Gamma_{\mathrm{first}}, \{0,\dots,m-1\}^2)$.
+\end{proof}
+
+\subsection{Moduli, grid spaces, path data, and periods}
+
+Fix an $m$-fold twist $\vartheta$ with support $Q = Q(\vartheta)$ and recall the moduli
+\[
+  \mathfrak{b} = (\varpi^{b_0}), \qquad \mathfrak{m}_0(\vartheta) = \varpi Q, \qquad \mathfrak{m}(\vartheta) = \mathfrak{b} Q.
+\]
+For $z \in \{0,1\}$, define the \emph{triangle modulus} $\mathfrak{n}_z(\vartheta)$ to be $\mathfrak{m}_0(\vartheta)$ for $z = 0$ and $\mathfrak{b}$ for $z = 1$. Since $b_0 \ge 1$, we have ideal inclusions $\mathfrak{m}(\vartheta) \subseteq \mathfrak{n}_z(\vartheta)$ in both grids, inducing surjective reduction homomorphisms $\mathcal{O}_E/\mathfrak{m}(\vartheta) \twoheadrightarrow \mathcal{O}_E/\mathfrak{n}_z(\vartheta)$.
+
+A \emph{grid node} is a triple $p = (z, a, b) \in \{0,1\} \times \N^2$, representing the Hermitian space $V_p = Y_b^a$ if $z = 0$ and $V_p = \tilde{Y}_a^b$ if $z = 1$, with basis index set $I_p$ and signs $s_p$ \cite{PaperI}. Specifically, $V_{0,0,j} = Y_j$, $V_{1,0,0} = Y_0 \oplus \langle 1 \rangle$, and all other spaces are standard diagonal Hermitian spaces $\operatorname{diag}(s_p)$. The doubled Harish-Chandra parameter at node $p$ is $\ell_p$, with kernel pair $e_p^{\pm}$ (of parameters $\pm \ell_p$); we write $\mathcal{F}_p = \mathcal{F}(V_p, e_p^{-})$ for the space of automorphic forms of type $e_p^{-}$ at node $p$ (conjugate forms in grid $Y$, and forms in grid $\tilde{Y}$, where $\ell_p$ carries the opposite sign). At node $p$, define the finite level subgroup $J_p(\vartheta) \le \operatorname{GL}(I_p, \mathcal{O}_E/\mathfrak{m}(\vartheta))$ to be $\{1\}$ when $z = 0$ and $a = 0$ (i.e.\ at $Y_b$), and the kernel of reduction modulo $\mathfrak{b}$ otherwise; write $\iota_p(\vartheta) = [\operatorname{GL}(I_p, \mathcal{O}_E/\mathfrak{m}(\vartheta)) : J_p(\vartheta)]$. For $0 \le i \le m$, let $\mathcal{A}_{\mathfrak{b}}(\tilde{Y}_0^i) \subset \mathcal{F}_{1,0,i}$ denote the subspace of forms fixed by the principal congruence subgroup $K(\varpi^{b_0})$ of level $\mathfrak{b}$.
+
+An edge $e = (p, q)$ of a grid is called \emph{vertical} if its character carries a power of $\vartheta$: for $p = (z, a, b)$ and $q = (z, a', b')$, this means $a = a'$ when $z = 0$ (vertical edges $Y_b^a \to Y_{b+1}^a$) and $a \neq a'$ when $z = 1$ (vertical edges $\tilde{Y}_a^b \to \tilde{Y}_{a+1}^b$). Write $c(e) \in \{0,1\}$ for the indicator that $e$ is vertical, and $l(e) = b$ if $a = a'$ and $l(e) = a$ otherwise. The automorphic character of $U(1)(\mathbb{A})$ attached to an edge of type $c \in \{0,1\}$ and index $l$ at an end of index set $n$ is
+\[
+  \chi_{c,l,\vartheta,n} = \mu_{l+1} \cdot \vartheta^{c(l+1)} \cdot \upsilon^{\lfloor (|n| + 1 - c)/2 \rfloor},
+\]
+where $\mu_{l+1}$ is the untwisted lift character of weight $-\kappa_{l+1}$ and $\upsilon$ is the Weil splitting character restricted to $U(1)$ \cite{PaperI, Weil}. Its tame part $\psi_{c,l,\vartheta}$ is $\omega^{l+1}$ times the tame part of $\vartheta^{c(l+1)}$, inducing a multiplicative character $\chi_e : (\mathcal{O}_E/\mathfrak{m}(\vartheta))^\times \to \C^\times$ on the residue ring modulo $\mathfrak{m}(\vartheta)$.
+
+\begin{lemma}[Basic properties of grid spaces, characters, and levels]\label{lem:grid-basics}
+Let $0 \le a, b \le m$ and $0 \le j \le m$.
+\begin{enumerate}[label=(\alph*)]
+\item The kernel pair $e_{z,a,b}^{\pm}$ is a conjugate pair of cuspidal discrete-series kernels, and every horizontal edge $(z,a,b) \to (z,a+1,b)$ ($a+1 \le m$) and vertical edge $(z,a,b) \to (z,a,b+1)$ ($b+1 \le m$) forms an edge family in the sense of \cite{PaperII}.
+\item There is a canonical isomorphism $\tilde{Y}_j^j \cong Y_j^j \oplus \langle (-1)^j \rangle$ via a basis bijection $\delta_j : I_{0,j,j} \sqcup \{\ast\} \xrightarrow{\sim} I_{1,j,j}$, and a sign-preserving bijection $\tau_j : I_{1,j,j+1} \xrightarrow{\sim} I_{0,j+1,j}$ identifying $\tilde{Y}_j^{j+1} \cong Y_j^{j+1}$.
+\item For any integral finite point $k$ in the standard maximal compact subgroup of $G_f(E,n')$,
+\[
+  \chi_{c,l,\vartheta,n}(\det(1,k)) = \chi_{c,l,\vartheta}\bigl(\det(k \bmod \mathfrak{m}(\vartheta))\bigr).
+\]
+\item Whenever $z = 1$ or $a \neq 0$, we have $\iota_{z,a,b}(\vartheta) = |\operatorname{GL}(I_{z,a,b}, \mathcal{O}_E/\mathfrak{b})|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Every node with $a, b \le m$ has rank at most $2n_m$, and the parameter gap $\Delta$ exceeds the cuspidality threshold for rank $2n_m$ \cite{PaperI}, giving cuspidal conjugate pairs. The parameter correspondences across $(a,b) \to (a+1,b)$ and $(a,b) \to (a,b+1)$ hold by construction of the grid parameters \cite{PaperI}, and $\chi_{c,l,\vartheta,n}$ has weight $\lfloor(|n|+1-c)/2\rfloor - \kappa_{l+1}$, establishing the edge-family axioms.
+
+(b) For $j = 0$, $\tilde{Y}_0^0 = Y_0 \oplus \langle 1 \rangle$ by definition; for $j \ge 1$, both $\tilde{Y}_j^j$ and $Y_j^j \oplus \langle (-1)^j \rangle$ are standard diagonal spaces with the same sign tuple along $\delta_j$. For the subdiagonal nodes $(1,j,j+1)$ and $(0,j+1,j)$, since $t$ is odd, direct inspection of the grid rank and negative-sign formulas gives $|I_{1,j,j+1}| = |I_{0,j+1,j}|$ and equal counts of $-1$ signs; hence a sign-preserving bijection $\tau_j$ exists, identifying the two standard diagonal spaces.
+
+(c) Outside the primes dividing $\mathfrak{m}(\vartheta)$, every finite place is neither a chosen place nor in $Q(\vartheta)$, so the tame part $\psi_{c,l,\vartheta}$ is trivial there; the determinant evaluation formula for characters with tame part then reduces to the residue ring modulo $\mathfrak{m}(\vartheta)$.
+
+(d) When $z = 1$ or $a \neq 0$, $J_{z,a,b}(\vartheta)$ is the kernel of the surjective reduction homomorphism
+\[
+  \operatorname{GL}(I_{z,a,b}, \mathcal{O}_E/\mathfrak{m}(\vartheta))
+  \twoheadrightarrow \operatorname{GL}(I_{z,a,b}, \mathcal{O}_E/\mathfrak{b}),
+\]
+whose index therefore equals $|\operatorname{GL}(I_{z,a,b}, \mathcal{O}_E/\mathfrak{b})|$.
+\end{proof}
+
+Along a column edge $e = ((z,a,b),(z,a,b+1))$ with a matrix
+\[
+  y \in \operatorname{Mat}_{I_{z,a,b+1} \times I_{z,a,b}}(\mathcal{O}_E/\mathfrak{m}(\vartheta))
+\]
+as finite Schwartz datum (point mass $\delta_y$), let $T^\flat_y : \mathcal{F}_{z,a,b+1} \to \mathcal{F}_{z,a,b}$ denote the transposed theta lift \cite{Weil}; along a row edge $((z,a,b),(z,a+1,b))$ with matrix $y$, let $T_y : \mathcal{F}_{z,a,b} \to \mathcal{F}_{z,a+1,b}$ denote the theta lift.
+
+An \emph{edge tuple} $S$ for $\vartheta$ assigns to each pair of nodes $e = (p,q)$ a matrix $S_e \in \operatorname{Mat}_{I_q \times I_p}(\mathcal{O}_E/\mathfrak{m}(\vartheta))$. For a finite set of edges $w$, let $\mathcal{T}_\vartheta(w)$ be the set of edge tuples supported on $w$ (vanishing off $w$). A \emph{node family} $g = (g_p)$ assigns to each node $p$ an element $g_p \in \operatorname{GL}(I_p, \mathcal{O}_E/\mathfrak{m}(\vartheta))$; it acts on edge tuples on the right by $(g \cdot S)_{(p,q)} = g_q^{-1} S_{(p,q)} g_p$, with associated character factor
+\[
+  \chi_w(g) = \prod_{e = (p,q) \in w} \chi_e\bigl(\det(g_q)/\det(g_p)\bigr).
+\]
+A node family $g$ is called \emph{admissible} if $g_{(z,0,m)} \in J_{(z,0,m)}(\vartheta)$ for $z \in \{0,1\}$ and $g_{(1,a,a)} = \operatorname{diag}(g_{(0,a,a)}, 1)$ (via $\delta_a$) for all $a \in \N$.
+
+For a half-path $p$ from $(a_0,c_0)$ to $(a,b)$ in grid $z$, let $E_z(p)$ denote its set of edges (down steps give column edges, right steps give row edges), and let $M_{S,z}(p) : \mathcal{F}_{z,a_0,c_0} \to \mathcal{F}_{z,a,b}$ denote the composite of $T^\flat_{S_e}$ on down steps and $T_{S_e}$ on right steps. For a two-grid path $\Gamma = (l, \Gamma_0, \Gamma_1)$, set $E(\Gamma) = E_0(\Gamma_0) \cup E_1(\Gamma_1)$.
+
+At a diagonal node $(l,l)$ ($l \le m$) and an archimedean point $g \in U(\tilde{Y}_l^l)(F_\infty)$, define the \emph{diagonal period pairing} $B_{\vartheta,l,g} : \mathcal{F}_{0,l,l} \times \mathcal{F}_{1,l,l} \to \C$ by
+\[
+  B_{\vartheta,l,g}(y, \varphi)
+  = \int_{[U(Y_l^l)]} y(x)\,\varphi\bigl(\operatorname{diag}(x, (1, u_{\mathfrak{m}}^l))\,(g, 1)\bigr)\,dx,
+\]
+where $u_{\mathfrak{m}} = \overline{t\alpha}/(t\alpha) \in U(1)(\mathbb{A}_{E,f})$ is the flip scalar of $\mathfrak{m}(\vartheta)$ ($t$ a finite idele generating $\mathfrak{m}(\vartheta)$ and $\alpha$ the fixed idele of \cite{PaperI}).
+
+\begin{definition}[Path data, grid periods, and proportionality]\label{def:path-datum}
+Let $N \in \N$ and let $w$ be a finite set of edges. A function $\Psi : \mathcal{T}_\vartheta(w) \to \C$ (extended to all edge tuples via dependence only on $w$) is a \emph{path datum of bound $N$ on $w$} if:
+\begin{enumerate}[label=(\roman*)]
+\item $\chi_w(g)\,\Psi(g \cdot S) = \Psi(S)$ for every admissible node family $g$ and every tuple $S$;
+\item whenever $\Psi(S) \neq 0$, the matrix $S_e$ admits a left inverse over $\mathcal{O}_E/\mathfrak{m}(\vartheta)$ for every vertical edge $e \in w$;
+\item for every $S$, $\Psi(S)$ is a sum of at most $N$ roots of unity in $\C$.
+\end{enumerate}
+Given a two-grid path $\Gamma = (l, \Gamma_0, \Gamma_1)$ and a family $\Psi = (\Psi_\vartheta)$ of functions on edge tuples, the \emph{grid period} at $g \in U(\tilde{Y}_l^l)(F_\infty)$ is the function of triples $x = (\vartheta, y', \varphi)$ ($y' \in \mathcal{F}_{0,0,m}$, $\varphi \in \mathcal{F}_{1,0,m}$) defined by
+\[
+  I(\Psi; g)(\vartheta, y', \varphi)
+  = \sum_{S \in \mathcal{T}_\vartheta(E(\Gamma))} \Psi_\vartheta(S)\,
+    B_{\vartheta,l,g}\bigl(M_{S,0}(\Gamma_0)y',\, M_{S,1}(\Gamma_1)\varphi\bigr).
+\]
+We write $\Psi \propto \Xi$ (read ``$\Psi$ is proportional to $\Xi$'') if for every $g \in U(\tilde{Y}_l^l)(F_\infty)$ there exists $\beta(g) \in \C$, independent of $(\vartheta, y', \varphi)$, such that $I(\Psi;g)(\vartheta,y',\varphi) = \beta(g)\,\Xi(\vartheta,y',\varphi)$ for all triples.
+\end{definition}
+
+Set $B_{\mathrm{mat}}(\vartheta) = |\mathcal{O}_E/\mathfrak{m}(\vartheta)|^{(2n_m)^2}$ and $B_{\mathrm{vec}}(\vartheta) = |\mathcal{O}_E/\mathfrak{m}(\vartheta)|^{2n_m}$.
+
+\begin{lemma}[Combinatorial properties of path data and tuples]\label{lem:path-datum-basic}\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item If $z_x$ is a sum of at most $N$ roots of unity for each $x$ in a finite set $X$, then $\sum_{x \in X} z_x$ is a sum of at most $|X|\,N$ roots of unity; multiplying a sum of at most $N$ roots of unity by a root of unity preserves the bound $N$. If $A \subseteq \C$ contains $0$ and $c a \in A$ for every root of unity $c$, then $z a$ is a sum of $N$ elements of $A$ whenever $z$ is a sum of at most $N$ roots of unity.
+\item For any path datum $\Psi$ on $w$, admissible node family $g$, and function $f$ on edge tuples,
+\[
+  \sum_{S \in \mathcal{T}_\vartheta(w)} \Psi(S)\,f(g \cdot S)
+  = \chi_w(g) \sum_{S \in \mathcal{T}_\vartheta(w)} \Psi(S)\,f(S).
+\]
+\item Every two-grid path $\Gamma$ of size $m$ has $|E(\Gamma)| \le 2m$, and $|\mathcal{T}_\vartheta(E(\Gamma))| \le B_{\mathrm{mat}}(\vartheta)^{2m}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Summing multisets of roots of unity adds their cardinalities ($\le |X|\,N$), multiplying each element of a multiset by a root of unity preserves finite order and cardinality, and expanding $(\sum_{j=1}^k c_j)a = \sum_{j=1}^k (c_j a)$ (padded with $N - k$ zeros from $0 \in A$) expresses $za$ as a sum of $N$ elements of $A$.
+
+(b) Since $S \mapsto g \cdot S$ permutes $\mathcal{T}_\vartheta(w)$, reindexing by $S \mapsto g \cdot S$ and applying $\chi_w(g)\Psi(g \cdot S) = \Psi(S)$ gives the identity.
+
+(c) By induction on half-path length, a half-path from $(0,m)$ to $(l,l)$ has at most $l + (m - l) = m$ edges, so $|E(\Gamma)| \le 2m$. Every endpoint $(a,b)$ of an edge in $E(\Gamma)$ satisfies $a, b \le m$, so its rank is at most $2n_m$, giving at most $B_{\mathrm{mat}}(\vartheta)$ matrices per edge and hence $|\mathcal{T}_\vartheta(E(\Gamma))| \le B_{\mathrm{mat}}(\vartheta)^{2m}$.
+\end{proof}
+
+\subsection{(A1): the first path}
+
+Along the first columns $(z, 0, i)$ ($0 \le i \le m$), let $N_z(\vartheta, i) = |\operatorname{GL}(I_{z,0,i}, \mathcal{O}_E/\mathfrak{n}_z(\vartheta))|$. Let $T^{\flat,\mathrm{pt}}_{\vartheta,z,i} : \mathcal{F}_{z,0,i+1} \to \mathcal{F}_{z,0,i}$ be $N_z(\vartheta,i)$ times the transposed theta lift whose finite datum is the point mass of the standard inclusion matrix modulo $\mathfrak{n}_z(\vartheta)$, and let $\Theta^\flat_{\vartheta,z,b} : \mathcal{F}_{z,0,m} \to \mathcal{F}_{z,0,b}$ be the composite $T^{\flat,\mathrm{pt}}_{\vartheta,z,b} \circ \cdots \circ T^{\flat,\mathrm{pt}}_{\vartheta,z,m-1}$ (with $\Theta^\flat_{\vartheta,z,m} = \mathrm{id}$). For $z = 1$ (grid $\tilde{Y}$), $\mathfrak{n}_1(\vartheta) = \mathfrak{b}$ is independent of $\vartheta$, and we write $\Theta^\flat = \Theta^\flat_{1,1,0} : \mathcal{F}_{1,0,m} \to \mathcal{F}_{1,0,0}$.
+
+\begin{lemma}[GL-order ratio and Petersson representation of the diagonal period]\label{lem:gl-ratio-and-petersson}\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item For each $0 \le j \le m$, the reduction homomorphism $\mathcal{O}_E/\mathfrak{m}(\vartheta) \to \mathcal{O}_E/\mathfrak{m}_0(\vartheta)$ is local, and there exists a constant $C_j \in \C^\times$, independent of $\vartheta$, such that
+\[
+  N_0(\vartheta, j) = C_j\,\iota_{0,0,j}(\vartheta)
+  \qquad \text{for every } m\text{-fold twist } \vartheta.
+\]
+\item For any $0 \le j \le m$, $g \in U(\tilde{Y}_j^j)(F_\infty)$, finite adelic point $u \in G_f(E, I_{0,j,j})$, $y \in \mathcal{F}_{0,j,j}$, and $\varphi \in \mathcal{F}_{1,j,j}$,
+\[
+  B_{\vartheta,j,g}\bigl(\rho(u)y,\, \rho(\operatorname{diag}(u,1))\varphi\bigr)
+  = B_{\vartheta,j,g}(y, \varphi).
+\]
+\item For any $g \in U(\tilde{Y}_0^0)(F_\infty)$, there exists a $\C$-linear map $r_0 : \mathcal{A}_{\mathfrak{b}}(\tilde{Y}_0^0) \to \mathcal{A}_{J_M}(Y_0)$ such that for every $\varphi \in \mathcal{A}_{\mathfrak{b}}(\tilde{Y}_0^0)$, every $m$-fold twist $\vartheta$, and every form $y$ on $Y_0$ of level $J(\mathfrak{m}_0(\vartheta))$,
+\[
+  \langle y, r_0(\varphi) \rangle_{Y_0} = B_{\vartheta,0,g}(\bar{y}, \varphi).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Because $\mathfrak{m}(\vartheta) = \mathfrak{b}Q$ and $\mathfrak{m}_0(\vartheta) = \varpi Q$ have the same prime divisors, an element of $\mathcal{O}_E$ is a unit modulo $\mathfrak{m}(\vartheta)$ if and only if it is a unit modulo $\mathfrak{m}_0(\vartheta)$. Consequently, a matrix over $R = \mathcal{O}_E/\mathfrak{m}(\vartheta)$ is invertible if and only if its reduction over $R_0 = \mathcal{O}_E/\mathfrak{m}_0(\vartheta)$ is invertible. Since the reduction map on matrices is surjective, the proportion of invertible matrices is identical over $R$ and $R_0$:
+\[
+  \frac{|\operatorname{GL}(Y_j, R_0)|}{|R_0|^{|Y_j|^2}}
+  = \frac{|\operatorname{GL}(Y_j, R)|}{|R|^{|Y_j|^2}}.
+\]
+Here $|\operatorname{GL}(Y_j, R)| = \iota_{0,0,j}(\vartheta)$ because $J_{0,0,j}(\vartheta) = \{1\}$. In the ratio
+$|R_0|/|R| = (\mathrm{Nm}\,\varpi \cdot \mathrm{Nm}\,Q)/(\mathrm{Nm}\,\mathfrak{b} \cdot \mathrm{Nm}\,Q)$,
+the factor $\mathrm{Nm}\,Q$ cancels, leaving $C_j = (\mathrm{Nm}\,\varpi / \mathrm{Nm}\,\mathfrak{b})^{|Y_j|^2}$ independent of $\vartheta$.
+
+(b) The integrand $F(x) = y(x)\varphi(\operatorname{diag}(x, (1, u_{\mathfrak{m}}^j))(g,1))$ is continuous and left $\Gamma_{Y_j^j}$-invariant (since $\operatorname{diag}(\gamma,1) \in \Gamma_{\tilde{Y}_j^j}$ for $\gamma \in \Gamma_{Y_j^j}$). Right translation by $(1,u)$ on $G(E, s_{0,j,j})$ shifts the second argument by $\operatorname{diag}(1, (1, u_{\mathfrak{m}}^j)) \mapsto \operatorname{diag}(u, 1)$ on the right, and unimodularity of the quotient integral leaves the value unchanged.
+
+(c) Since $\mathcal{A}_{J_M}(Y_0)$ is finite-dimensional, the $\C$-linear functional $y \mapsto \overline{B_{1,0,g}(\bar{y}, \varphi)}$ on $\mathcal{A}_{J_M}(Y_0)$ is represented via the Petersson inner product by a unique element $r_0(\varphi) \in \mathcal{A}_{J_M}(Y_0)$, depending linearly on $\varphi$:
+\[
+  \langle r_0(\varphi), y \rangle_{Y_0} = \overline{B_{1,0,g}(\bar{y}, \varphi)}
+  \qquad \text{for all } y \in \mathcal{A}_{J_M}(Y_0).
+\]
+Now let $y$ be any form on $Y_0$ of level $J(\mathfrak{m}_0(\vartheta))$, and let $\bar{y}_{J_M} \in \mathcal{A}_{J_M}(Y_0)$ be its average over the compact open subgroup $J_M$. For every $u \in J_M$, right $J_M$-invariance of $r_0(\varphi)$ gives $\langle r_0(\varphi), \rho(u)y \rangle = \langle r_0(\varphi), y \rangle = \overline{\langle y, r_0(\varphi)\rangle}$. On the other hand, by strong approximation at the places of $\mathfrak{b}$, there exists a standard integral element $v$ supported solely on the places dividing $\mathfrak{b}$ (hence trivial at all places of $Q(\vartheta)$) such that $uv \in K_{Y_0}(a_{\mathfrak{b}})$. Then $v \in J_M$ as well, so $v \in J(\mathfrak{m}_0(\vartheta))$ fixes $y$, while $\operatorname{diag}(uv,1) \in K_{\tilde{Y}_0^0}(a_{\mathfrak{b}})$ fixes $\varphi$. By part~(b),
+\[
+  B_{\vartheta,0,g}\bigl(\overline{\rho(u)y}, \varphi\bigr)
+  = B_{\vartheta,0,g}\bigl(\rho(uv)\bar{y}, \varphi\bigr)
+  = B_{\vartheta,0,g}\bigl(\bar{y}, \rho(\operatorname{diag}((uv)^{-1},1))\varphi\bigr)
+  = B_{\vartheta,0,g}(\bar{y}, \varphi).
+\]
+Averaging over $u \in J_M$ yields $\overline{\langle y, r_0(\varphi)\rangle} = \langle r_0(\varphi), \bar{y}_{J_M} \rangle = \overline{B_{\vartheta,0,g}(\bar{y}, \varphi)}$, and taking complex conjugates proves~(c).
+\end{proof}
+
+\begin{lemma}[Transposition and surjectivity of $\Theta^\flat$]\label{lem:transposed-onto}\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item For $z \in \{0,1\}$, $i < m$, and any integral point $u$ reducing to $1$ modulo $\mathfrak{n}_z(\vartheta)$, $\Theta^\flat_{\vartheta,z,i}(\varphi)$ is fixed by $u$; similarly, the $i$-step weighted theta-lift chain $\Theta_{\vartheta,z,i}(y)$ ($0 < i \le m$) is fixed by any $u$ reducing to $1$ modulo $\mathfrak{n}_z(\vartheta)$.
+\item For every $0 \le i \le m$, $y$ of conjugate type at $(z,0,0)$, and $\varphi \in \mathcal{F}_{z,0,m}$,
+\[
+  \int_{[U(V_{z,0,i})]} \Theta^\flat_{\vartheta,z,i}(\varphi)(g)\,\Theta_{\vartheta,z,i}(y)(g)\,dg
+  = \int_{[U(V_{z,0,0})]} \Theta^\flat_{\vartheta,z,0}(\varphi)(g)\,y(g)\,dg.
+\]
+\item The map $\Theta^\flat = \Theta^\flat_{1,1,0}$ maps $\mathcal{A}_{\mathfrak{b}}(\tilde{Y}_0^m)$ surjectively onto $\mathcal{A}_{\mathfrak{b}}(\tilde{Y}_0^0)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Outside the places of $\mathfrak{n}_z(\vartheta)$, the tame part of the edge character is trivial, so $\chi_e(\det u) = 1$ whenever $u \equiv 1 \pmod{\mathfrak{n}_z(\vartheta)}$. Hence $(u,1)$ fixes the Schwartz datum of $T^{\flat,\mathrm{pt}}_{\vartheta,z,i}$ under the twisted Weil action, which implies $u$ fixes the output of $T^{\flat,\mathrm{pt}}_{\vartheta,z,i}$ and therefore $\Theta^\flat_{\vartheta,z,i}(\varphi)$. The dual statement for $(1,u)$ and the last step of $\Theta_{\vartheta,z,i}$ is identical.
+
+(b) We induct on $i$. For $i = 0$ both sides agree. For the step $i \to i+1$, the lift and transposed lift along the edge $(z,0,i) \to (z,0,i+1)$ are formal transposes with respect to the quotient pairings and carry the same scalar weight $N_z(\vartheta,i)$, so integrating $\Theta^\flat_{\vartheta,z,i+1}(\varphi)$ against $T^{\mathrm{pt}}_{\vartheta,z,i}(\Theta_{\vartheta,z,i}(y))$ equals integrating $T^{\flat,\mathrm{pt}}_{\vartheta,z,i}(\Theta^\flat_{\vartheta,z,i+1}(\varphi)) = \Theta^\flat_{\vartheta,z,i}(\varphi)$ against $\Theta_{\vartheta,z,i}(y)$, and the induction hypothesis completes the step.
+
+(c) By~(a), $\Theta^\flat(\mathcal{A}_{\mathfrak{b}}(\tilde{Y}_0^m)) \subseteq \mathcal{A}_{\mathfrak{b}}(\tilde{Y}_0^0)$. Since $\mathcal{A}_{\mathfrak{b}}(\tilde{Y}_0^m)$ is finite-dimensional, it suffices to show that any $z_0 \in \mathcal{A}_{\mathfrak{b}}(\tilde{Y}_0^0)$ orthogonal to $\Theta^\flat(\mathcal{A}_{\mathfrak{b}}(\tilde{Y}_0^m))$ vanishes. Set $y = \overline{z_0}$, let $U = \Theta_{1,1,m}(y)$ be its $m$-step weighted lift on $\tilde{Y}_0^m$, and set $\varphi = \overline{U}$. By~(a), $U$ and hence $\varphi$ have level $\mathfrak{b}$, so $\varphi \in \mathcal{A}_{\mathfrak{b}}(\tilde{Y}_0^m)$. Applying~(b) at $i = m$ (where $\Theta^\flat_{1,1,m} = \mathrm{id}$) gives
+\[
+  \|U\|_{L^2}^2 = \int_{[U(\tilde{Y}_0^m)]} \varphi(g)\,U(g)\,dg
+  = \int_{[U(\tilde{Y}_0^0)]} \overline{z_0(g)}\,\Theta^\flat(\varphi)(g)\,dg
+  = \langle z_0, \Theta^\flat(\varphi) \rangle = 0.
+\]
+Hence $U = 0$. By injectivity of the weighted lift chain along the first column of the $\tilde{Y}$-grid (Lemma~\ref{lem:chain-step}), $y = 0$, and therefore $z_0 = 0$.
+\end{proof}
+
+\begin{lemma}[Point data and symmetrized path data on the first path]\label{lem:first-path-data}
+For an $m$-fold twist $\vartheta$ and edge tuple $S$, let $\Psi^1_\vartheta(S) \in \{0,1\}$ be the indicator that for every $z \in \{0,1\}$ and $0 \le i < m$, the matrix $S_{(z,0,i)\to(z,0,i+1)}$ reduces modulo $\mathfrak{n}_z(\vartheta)$ to the standard inclusion matrix. Let
+\[
+  \mathcal{C}(\vartheta)
+  = \prod_{i=0}^{m-1} \bigl(\operatorname{GL}(I_{0,0,i}, \mathcal{O}_E/\mathfrak{m}(\vartheta)) / J_{0,0,i}(\vartheta)\bigr)
+    \times \prod_{i=1}^{m-1} \bigl(\operatorname{GL}(I_{1,0,i}, \mathcal{O}_E/\mathfrak{m}(\vartheta)) / J_{1,0,i}(\vartheta)\bigr)
+\]
+be the finite product of level cosets; for each $x \in \mathcal{C}(\vartheta)$, choose coset representatives $g(x)_{(0,0,i)}$ ($0 \le i < m$) and $g(x)_{(1,0,i)}$ ($1 \le i < m$), set $g(x)_{(1,0,0)} = \operatorname{diag}(g(x)_{(0,0,0)}, 1)$ and $g(x)_p = 1$ at all other nodes, forming a node family $g(x)$, and define the symmetrized datum
+\[
+  \Psi^0_\vartheta(S) = \sum_{x \in \mathcal{C}(\vartheta)} \chi_{E(\Gamma_{\mathrm{first}})}(g(x))\,\Psi^1_\vartheta(g(x) \cdot S).
+\]
+Then:
+\begin{enumerate}[label=(\alph*)]
+\item For any node family $g$ with $g_{(z,0,m)} = 1$ and $g_{(1,0,0)} = \operatorname{diag}(g_{(0,0,0)}, 1)$,
+\[
+  B_{\vartheta,0,g_\infty}\bigl(M_{g \cdot S, 0}(\operatorname{col}_0)y',\, M_{g \cdot S, 1}(\operatorname{col}_0)\varphi\bigr)
+  = \chi_{E(\Gamma_{\mathrm{first}})}(g)\,
+    B_{\vartheta,0,g_\infty}\bigl(M_{S,0}(\operatorname{col}_0)y',\, M_{S,1}(\operatorname{col}_0)\varphi\bigr).
+\]
+\item $\Psi^0_\vartheta$ is a path datum on $E(\Gamma_{\mathrm{first}})$ of bound $B_{\mathrm{mat}}(\vartheta)^{2m}$.
+\item There exists a constant $C \in \C$, independent of $\vartheta$, such that for every $\vartheta$, $g_\infty \in U(\tilde{Y}_0^0)(F_\infty)$, $y' \in \mathcal{F}_{0,0,m}$, and $\varphi \in \mathcal{F}_{1,0,m}$,
+\[
+  B_{\vartheta,0,g_\infty}\bigl(\Theta^\flat_{\vartheta,0,0}(y'),\, \Theta^\flat(\varphi)\bigr)
+  = C\,I(\Psi^0; g_\infty)(\vartheta, y', \varphi).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By downward induction on $b \le m$, lifting $g_{(z,0,b)}$ to an integral point $k_b$ (with $k_m = 1$) and using the Weil equivariance of each single-matrix transposed move $T^\flat_{(g_{b+1})^{-1} S_b g_b}$ yields
+\[
+  \rho(k_b)\,M_{g \cdot S, z}(\operatorname{col}_b) F
+  = \chi_{E_z(\operatorname{col}_b)}(g)\,M_{S,z}(\operatorname{col}_b) F.
+\]
+At $b = 0$, we may lift $g_{(0,0,0)}$ to $u$ and $g_{(1,0,0)} = \operatorname{diag}(g_{(0,0,0)}, 1)$ to $\operatorname{diag}(u, 1)$. By Lemma~\ref{lem:gl-ratio-and-petersson}(b), the translations by $u$ and $\operatorname{diag}(u,1)$ cancel in $B_{\vartheta,0,g_\infty}$, leaving the product $\chi_{E_0(\operatorname{col}_0)}(g)\chi_{E_1(\operatorname{col}_0)}(g) = \chi_{E(\Gamma_{\mathrm{first}})}(g)$ since the two columns have disjoint edge sets.
+
+(b) Clearly $\Psi^0_\vartheta$ depends only on $E(\Gamma_{\mathrm{first}})$. If a node family $h$ lies in $J_{z,0,i}(\vartheta)$ at every node $(z,0,i)$ ($i \le m$), then $h$ reduces to $1$ modulo $\mathfrak{n}_z(\vartheta)$ and $\chi_e(\det h_p) = 1$ on every edge of the first path, so $\chi_{E(\Gamma_{\mathrm{first}})}(h)\Psi^1_\vartheta(h \cdot S) = \Psi^1_\vartheta(S)$. For any admissible node family $g$, left multiplication by $g$ permutes $\mathcal{C}(\vartheta)$ up to a family $h$ in the node levels (with $h_{(0,0,0)} = 1$ since $J_{0,0,0}(\vartheta) = \{1\}$, whence $h_{(1,0,0)} = \operatorname{diag}(1,1) = 1$ as well); reindexing the sum over $\mathcal{C}(\vartheta)$ gives $\chi_{E(\Gamma_{\mathrm{first}})}(g)\Psi^0_\vartheta(g \cdot S) = \Psi^0_\vartheta(S)$.
+
+For the left-inverse condition, if $\Psi^0_\vartheta(S) \neq 0$, then $\Psi^1_\vartheta(g(x) \cdot S) \neq 0$ for some $x \in \mathcal{C}(\vartheta)$. On every vertical edge $e = ((0,0,i),(0,0,i+1))$ of $\Gamma_{\mathrm{first}}$, the matrix $Y = (g(x) \cdot S)_e$ reduces modulo $\mathfrak{m}_0(\vartheta)$ to the standard inclusion $J_0$, so $J_0^T Y \equiv I \pmod{\mathfrak{m}_0(\vartheta)}$. Because reduction $\mathcal{O}_E/\mathfrak{m}(\vartheta) \to \mathcal{O}_E/\mathfrak{m}_0(\vartheta)$ is local (Lemma~\ref{lem:gl-ratio-and-petersson}(a)), $J_0^T Y$ is invertible modulo $\mathfrak{m}(\vartheta)$, giving a left inverse of $Y$ and hence of $S_e$.
+
+Finally, each $\Psi^1_\vartheta(g(x) \cdot S) \in \{0,1\}$ is a sum of at most $1$ root of unity, each $\chi_{E(\Gamma_{\mathrm{first}})}(g(x))$ is a root of unity, and $|\mathcal{C}(\vartheta)| \le B_{\mathrm{mat}}(\vartheta)^{2m}$, so $\Psi^0_\vartheta(S)$ is a sum of at most $B_{\mathrm{mat}}(\vartheta)^{2m}$ roots of unity by Lemma~\ref{lem:path-datum-basic}(a).
+
+(c) Pulling back the point datum of each $T^{\flat,\mathrm{pt}}_{\vartheta,z,i}$ from $\mathfrak{n}_z(\vartheta)$ to $\mathfrak{m}(\vartheta)$ and expanding into single-matrix point masses gives
+\begin{multline*}
+  B_{\vartheta,0,g_\infty}\bigl(\Theta^\flat_{\vartheta,0,0}(y'), \Theta^\flat(\varphi)\bigr)
+  = \left(\prod_{i=0}^{m-1} N_0(\vartheta,i) N_1(\vartheta,i)\right) \\
+  \times \sum_{S \in \mathcal{T}_\vartheta(E(\Gamma_{\mathrm{first}}))} \Psi^1_\vartheta(S)\,
+    B_{\vartheta,0,g_\infty}\bigl(M_{S,0}(\operatorname{col}_0)y',\, M_{S,1}(\operatorname{col}_0)\varphi\bigr).
+\end{multline*}
+On the other hand, expanding $\Psi^0_\vartheta$ in $I(\Psi^0;g_\infty)(\vartheta,y',\varphi)$ and applying part~(a) together with invariance of the sum over $\mathcal{T}_\vartheta(E(\Gamma_{\mathrm{first}}))$ under $S \mapsto g(x) \cdot S$ shows that every coset $x \in \mathcal{C}(\vartheta)$ contributes the same sum as $\Psi^1_\vartheta$, so $I(\Psi^0; g_\infty)$ equals $|\mathcal{C}(\vartheta)|$ times the $\Psi^1_\vartheta$-sum. By Lemma~\ref{lem:grid-basics}(d),
+\[
+  |\mathcal{C}(\vartheta)|
+  = \biggl(\prod_{i=0}^{m-1} \iota_{0,0,i}(\vartheta)\biggr)\biggl(\prod_{i=1}^{m-1} \iota_{1,0,i}(\vartheta)\biggr)
+  = \biggl(\prod_{i=0}^{m-1} \iota_{0,0,i}(\vartheta)\biggr)\biggl(\prod_{i=1}^{m-1} N_1(\vartheta,i)\biggr).
+\]
+By Lemma~\ref{lem:gl-ratio-and-petersson}(a), $N_0(\vartheta,i) = C_i\,\iota_{0,0,i}(\vartheta)$ with $C_i$ independent of $\vartheta$, and $N_1(\vartheta,0) = |\operatorname{GL}(I_{1,0,0}, \mathcal{O}_E/\mathfrak{b})| = N_1(1,0)$ is independent of $\vartheta$. Setting $C = N_1(1,0)\prod_{i=0}^{m-1} C_i$ yields~(c).
+\end{proof}
+
+\begin{proposition}[Input (A1): the first path]\label{prop:A1}
+There exist an archimedean point $g \in U(\tilde{Y}_0^0)(F_\infty)$, a surjective $\C$-linear map $r : \mathcal{A}_{\mathfrak{b}}(\tilde{Y}_0^m) \twoheadrightarrow \mathcal{A}_{J_M}(Y_0)$, path data $\Psi_\vartheta$ of bound $B_{\mathrm{mat}}(\vartheta)^{2m}$ on the first path $\Gamma_{\mathrm{first}}$, and a constant $\alpha \in \C$ such that for every $m$-fold twist $\vartheta$, every $y' \in \mathcal{F}_{0,0,m}$, and every $\varphi \in \mathcal{A}_{\mathfrak{b}}(\tilde{Y}_0^m)$,
+\[
+  \int_{[U(Y_m)]} y'(x)\,\Theta_\vartheta(r\varphi)(x)\,dx
+  = \alpha\,I(\Psi; g)(\vartheta, y', \varphi).
+\]
+\end{proposition}
+
+\begin{proof}
+By Theorem~\ref{thm:a4-deeplevel}, there exists $g \in U(\tilde{Y}_0^0)(F_\infty)$ such that any nonzero $y \in \mathcal{A}_{J_M}(Y_0)$ has nonzero Petersson pairing with $x \mapsto \psi((x \oplus 1)g)$ for some $\psi \in \mathcal{A}_{\mathfrak{b}}(\tilde{Y}_0^0)$. Let $r_0 : \mathcal{A}_{\mathfrak{b}}(\tilde{Y}_0^0) \to \mathcal{A}_{J_M}(Y_0)$ be the linear map of Lemma~\ref{lem:gl-ratio-and-petersson}(c), and define $r = r_0 \circ \Theta^\flat : \mathcal{A}_{\mathfrak{b}}(\tilde{Y}_0^m) \to \mathcal{A}_{J_M}(Y_0)$.
+
+To verify that $r$ is surjective, suppose $y \in \mathcal{A}_{J_M}(Y_0)$ is orthogonal to $\operatorname{im}(r)$. By Lemma~\ref{lem:transposed-onto}(c), $\Theta^\flat$ is surjective onto $\mathcal{A}_{\mathfrak{b}}(\tilde{Y}_0^0)$, so for every $\psi \in \mathcal{A}_{\mathfrak{b}}(\tilde{Y}_0^0)$ there exists $\varphi \in \mathcal{A}_{\mathfrak{b}}(\tilde{Y}_0^m)$ with $\Theta^\flat(\varphi) = \psi$. Since $y$ has level $J_M \supseteq J(\mathfrak{m}_0(1))$, Lemma~\ref{lem:gl-ratio-and-petersson}(c) at $\vartheta = 1$ gives
+\[
+  \langle y, x \mapsto \psi((x \oplus 1)g)\rangle_{Y_0}
+  = B_{1,0,g}(\bar{y}, \psi)
+  = \langle y, r(\varphi) \rangle_{Y_0} = 0.
+\]
+Hence $y = 0$ by choice of $g$, so $r$ is surjective.
+
+Now let $\vartheta$ be any $m$-fold twist, $y' \in \mathcal{F}_{0,0,m}$, and $\varphi \in \mathcal{A}_{\mathfrak{b}}(\tilde{Y}_0^m)$. By Lemma~\ref{lem:transposed-onto}(b) for $z = 0$ and $i = m$,
+\[
+  \int_{[U(Y_m)]} y'(x)\,\Theta_\vartheta(r\varphi)(x)\,dx
+  = \int_{[U(Y_0)]} \Theta^\flat_{\vartheta,0,0}(y')(x)\,(r\varphi)(x)\,dx.
+\]
+By Lemma~\ref{lem:transposed-onto}(a), $\overline{\Theta^\flat_{\vartheta,0,0}(y')}$ has level $J(\mathfrak{m}_0(\vartheta))$. Applying Lemma~\ref{lem:gl-ratio-and-petersson}(c) converts the right-hand side into $B_{\vartheta,0,g}(\Theta^\flat_{\vartheta,0,0}(y'), \Theta^\flat(\varphi))$. Finally, Lemma~\ref{lem:first-path-data}(b)--(c) gives the path data $\Psi = \Psi^0$ and constant $\alpha = C$ with the required identity.
+\end{proof}
+
+\subsection{(A2): turns and transfer of periods}
+
+\subsubsection{Turning a path datum across a corner}
+
+To treat both off-diagonal and diagonal turns uniformly, consider a \emph{corner} $K$ consisting of six grid nodes $(V', \tilde{V}', W_1, W_2, V, \tilde{V})$ together with a finite index set $T$ (empty off the diagonal, a singleton $\{\ast\}$ on the diagonal) and index bijections $I_{V'} \sqcup T \xrightarrow{\sim} I_{\tilde{V}'}$, $I_V \sqcup T \xrightarrow{\sim} I_{\tilde{V}}$, and $B \xrightarrow{\sim} I_{W_2}$. Given a set $w$ of preserved edges, the old path has edge set $w_{\mathrm{old}} = w \cup \{(V', W_1), (\tilde{V}', W_2)\}$ and the new path has $w_{\mathrm{new}} = w \cup \{(W_1, V), (W_2, \tilde{V})\}$. Define the corner character
+\[
+  \chi_K(\vartheta) = \bigl(\chi_{(V',W_1)}\,\chi_{(\tilde{V}',W_2)}\bigr)^{-1}.
+\]
+We say $K$ is a \emph{turn} for $(\vartheta, w)$ if: $W_1 \neq W_2$; $V', \tilde{V}'$ are distinct from $W_1, W_2, V, \tilde{V}$; no edge in $w$ starts at $V', \tilde{V}'$ or ends at $V', \tilde{V}', V, \tilde{V}$; one of the old edges is vertical and the new edge at the same kept node is not; opposite edges have the same character ($\chi_{(W_1,V)} = \chi_{(\tilde{V}',W_2)}$ and $\chi_{(W_2,\tilde{V})} = \chi_{(V',W_1)}$); every admissible family $g$ satisfies $g_{\tilde{V}} = \operatorname{diag}(g_V, 1)$; and for every admissible $g$ and every $k \in \operatorname{GL}(I_{V'}, \mathcal{O}_E/\mathfrak{m}(\vartheta))$ there is an admissible $g'$ equal to $k$ at $V'$, $\operatorname{diag}(k,1)$ at $\tilde{V}'$, and $g$ elsewhere.
+
+On an edge tuple $S$, we split the matrices on the two old edges into $y = \binom{y_1}{y_2} : I_{V'} \to I_{W_1} \oplus B$ and $v : T \to B$, and the matrices on the two new edges into $x = (x_1 \;\; x_2) : I_{W_1} \oplus B \to I_V$ and $v' : B \to T$. Given a tuple $S$ on $w$, write $S_{\mathrm{old}}(y,v)$ and $S_{\mathrm{new}}(x,v')$ for the extensions by $(y,v)$ and $(x,v')$. Given an additive character $\psi$ of $R = \mathcal{O}_E/\mathfrak{m}(\vartheta)$, define the \emph{column Fourier transform} of a datum $\Psi'$ on $w_{\mathrm{old}}$ by
+\[
+  \widehat{\Psi}'_S(v', y) = \sum_{v \in \operatorname{Mat}_{B \times T}(R)} \psi\bigl(\operatorname{tr}(v' v)\bigr)\,\Psi'\bigl(S_{\mathrm{old}}(y,v)\bigr).
+\]
+Given a bijection $\varepsilon : I_{V'} \sqcup I_V \xrightarrow{\sim} I_{W_1} \sqcup B$, recall from Section~\ref{sec:exchange} the matched-function operator $\Phi = \mathcal{M}_{\chi,\varepsilon}(H)$ satisfying $\Phi(x_\gamma) = \chi(\det \gamma) H(y_\gamma)$ for all $\gamma \in \operatorname{GL}(I_{W_1} \oplus B, R)$, where $y_\gamma$ consists of the first columns of $\gamma$ (indexed by $I_{V'}$) and $x_\gamma$ consists of the last rows of $\gamma^{-1}$ (indexed by $I_V$). Define the \emph{turned datum} on $w_{\mathrm{new}}$ by
+\[
+  \Psi(S) = \mathcal{M}_{\chi_K(\vartheta), \varepsilon}\bigl(\widehat{\Psi}'_S(v'(S), \cdot)\bigr)\bigl(x(S)\bigr).
+\]
+
+\begin{lemma}[Turning a path datum and square-law summation]\label{lem:turn-datum}
+Let $K$ be a turn for $(\vartheta, w)$, $\varepsilon : I_{V'} \sqcup I_V \xrightarrow{\sim} I_{W_1} \sqcup B$ a bijection, $\psi$ an additive character of $R = \mathcal{O}_E/\mathfrak{m}(\vartheta)$, and $\Psi'$ a path datum of bound $N$ on $w_{\mathrm{old}}$.
+\begin{enumerate}[label=(\alph*)]
+\item The turned datum $\Psi$ is a path datum on $w_{\mathrm{new}}$ of bound $|\operatorname{Mat}_{B \times T}(R)| \cdot N$, and for every $S$ and $v'$, the functions $x \mapsto \Psi(S_{\mathrm{new}}(x,v'))$ and $y \mapsto \widehat{\Psi}'_S(v', y)$ are matched with respect to $(\varepsilon, \chi_K(\vartheta))$.
+\item Suppose $L_j, L'_j$ ($j \in J$) satisfy the square law $\sum_y H(y) L'_j(y) = C \sum_x \Phi(x) L_j(x)$ for all matched $(\Phi, H)$, and $f(S, v') \in J$ depends on $S$ only through its restriction to $w$. Then
+\begin{multline*}
+  \sum_{S \in \mathcal{T}_\vartheta(w_{\mathrm{old}})} \Psi'(S) \sum_{v' \in \operatorname{Mat}_{T \times B}(R)}
+    \psi\bigl(\operatorname{tr}(v'\,v(S))\bigr)\,L'_{f(S,v')}(y(S)) \\
+  = C \sum_{S \in \mathcal{T}_\vartheta(w_{\mathrm{new}})} \Psi(S)\,L_{f(S,v'(S))}(x(S)).
+\end{multline*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For any admissible family $g$ and any $k \in \operatorname{GL}(I_{V'}, R)$, let $g'$ be the admissible family equal to $k$ at $V'$, $\operatorname{diag}(k,1)$ at $\tilde{V}'$, and $g$ elsewhere. Applying the invariance of $\Psi'$ to $g'$ and reindexing the sum over $v$ by $v \mapsto g_{W_2}^{-1} v$ (which cancels $g_{W_2}$ in $\operatorname{tr}(v' g_{W_2} \cdot g_{W_2}^{-1} v) = \operatorname{tr}(v' v)$) yields
+\begin{equation}\label{eq:col-fourier-action}
+  \chi_K(\vartheta)(\det k)\,a(g)\,\widehat{\Psi}'_{g \cdot S}\bigl(v' g_{W_2},\, g_{W_1 \oplus W_2}^{-1} y k\bigr)
+  = \widehat{\Psi}'_S(v', y),
+\end{equation}
+where $a(g) = \chi_{(V',W_1)}(\det g_{W_1})\,\chi_{(\tilde{V}',W_2)}(\det g_{W_2})\,\chi_w(g)$. Taking $g = 1$ shows $\widehat{\Psi}'_S(v', yk) = \chi_K(\vartheta)(\det k)^{-1}\widehat{\Psi}'_S(v', y)$. Moreover, if $\widehat{\Psi}'_S(v', y) \neq 0$, then $\Psi'(S_{\mathrm{old}}(y,v)) \neq 0$ for some $v$; since one of the two old edges is vertical, the corresponding block $y_1$ or $y_2$ has a left inverse over $R$, so $y$ extends to an invertible matrix $\gamma \in \operatorname{GL}(I_{W_1} \oplus B, R)$. Thus $\widehat{\Psi}'_S(v', \cdot)$ satisfies the support and character conditions for the matching operator $\mathcal{M}_{\chi_K(\vartheta),\varepsilon}$, establishing that $x \mapsto \Psi(S_{\mathrm{new}}(x,v'))$ and $\widehat{\Psi}'_S(v', \cdot)$ are matched.
+
+Now let $g$ be admissible. Since $g_{\tilde{V}} = \operatorname{diag}(g_V,1)$, we have $v'(g \cdot S) = v'(S) g_{W_2}$ and $x(g \cdot S) = g_V^{-1} x(S) g_{W_1 \oplus W_2}$. By~\eqref{eq:col-fourier-action} with $k = 1$, uniqueness of matched functions under right translation by $g_{W_1 \oplus W_2}$, and left equivariance of matched functions under $g_V^{-1}$, we obtain
+\begin{align*}
+  \Psi(g \cdot S) &= \chi_K(\vartheta)(\det g_V)\,\Phi_g(x(S) g_{W_1 \oplus W_2}), \\
+  \Psi(S) &= a(g)\,\chi_K(\vartheta)(\det g_{W_1 \oplus W_2})\,\Phi_g(x(S) g_{W_1 \oplus W_2}).
+\end{align*}
+Using $\chi_{(W_1,V)} = \chi_{(\tilde{V}',W_2)}$, $\chi_{(W_2,\tilde{V})} = \chi_{(V',W_1)}$, and $\det(g_{\tilde{V}}) = \det(g_V)$, we verify directly that $\chi_{w_{\mathrm{new}}}(g)\,\chi_K(\vartheta)(\det g_V) = a(g)\,\chi_K(\vartheta)(\det g_{W_1 \oplus W_2})$, proving $\chi_{w_{\mathrm{new}}}(g)\Psi(g \cdot S) = \Psi(S)$.
+
+For left inverses, if $\Psi(S) \neq 0$, then $x(S) = x_\gamma$ for some $\gamma \in \operatorname{GL}(I_{W_1} \oplus B, R)$ with $\Psi(S) = \chi_K(\vartheta)(\det \gamma)\widehat{\Psi}'_S(v'(S), y_\gamma) \neq 0$. By duality of split injectivity between row blocks of $y_\gamma$ and column blocks of $x_\gamma$ (Section~\ref{sec:exchange}), a left inverse of $(y_\gamma)_1$ yields a left inverse of $(x_\gamma)_2$ (and hence of $\binom{(x_\gamma)_2}{v'}$), and a left inverse of $(y_\gamma)_2$ yields a left inverse of $(x_\gamma)_1$. Since each vertical new edge is opposite to a vertical old edge, all vertical edges of $w_{\mathrm{new}}$ carry left-invertible matrices. Finally, $\Psi(S) = \chi_K(\vartheta)(\det \gamma) \sum_v \psi(\operatorname{tr}(v'(S)v))\Psi'(S_{\mathrm{old}}(y_\gamma, v))$ is a sum of at most $|\operatorname{Mat}_{B \times T}(R)| \cdot N$ roots of unity by Lemma~\ref{lem:path-datum-basic}(a).
+
+(b) Decompose the sum over $\mathcal{T}_\vartheta(w_{\mathrm{old}})$ into sums over $S \in \mathcal{T}_\vartheta(w)$, $y$, and $v$, and similarly for $\mathcal{T}_\vartheta(w_{\mathrm{new}})$ into $S \in \mathcal{T}_\vartheta(w)$, $v'$, and $x$. Since $f$ depends only on $w$, moving the sum over $v$ inside produces $\sum_{v'} \sum_y \widehat{\Psi}'_S(v', y) L'_{f(S,v')}(y)$. Applying the square law for each $(S, v')$ transforms this into $C \sum_{v'} \sum_x \Psi(S_{\mathrm{new}}(x,v')) L_{f(S,v')}(x)$, which reassembles to the right-hand side.
+\end{proof}
+
+\subsubsection{The square law on grid squares and off-diagonal turns}
+
+For $0 \le i, j < m$ and an $m$-fold twist $\vartheta$, define the \emph{turn ratio}
+\[
+  \mathrm{turn}_{i,j}(\vartheta)
+  = \prod_{s=1}^{t} \left|\frac{L^{MQ}(s, \mu_{i+1}\mu_{j+1}\vartheta^{j+1})}{L^M(s, \mu_{i+1}\mu_{j+1})}\right|
+  \in \R_{\ge 0},
+\]
+the product of the $t$ ratios of Hecke $L$-values of the ramified critical pair $\nu_{i,j} = \mu_{i+1}\mu_{j+1}$ at the twist $\vartheta^{j+1}$ \cite{PaperI, PaperIV}. We say a function $c : \vartheta \mapsto c(\vartheta) \in \C^\times$ has \emph{modulus $f(\vartheta)$ up to a constant and a power of $\mathrm{Nm}\,Q$} if there exist $C > 0$ and $k \in \Z$, independent of $\vartheta$, such that $|c(\vartheta)|^2 = C\,(\mathrm{Nm}\,Q)^k f(\vartheta)^2$ for all $m$-fold twists $\vartheta$.
+
+\begin{lemma}[Square law on a grid square]\label{lem:grid-square}
+Fix $z \in \{0,1\}$ and $0 \le a, b < m$. There exist a constant $\kappa \in \C$, a bijection $\sigma : I_{z,a,b} \sqcup I_{z,a+1,b+1} \xrightarrow{\sim} I_{z,a,b+1} \sqcup I_{z,a+1,b}$, and nonzero scalars $c(\vartheta) \in \C^\times$ whose modulus is $\mathrm{turn}_{a,b}(\vartheta)$ (if $z = 0$) or $\mathrm{turn}_{b,a}(\vartheta)$ (if $z = 1$) up to a constant and a power of $\mathrm{Nm}\,Q$, such that for every $m$-fold twist $\vartheta$, every $f \in \mathcal{F}_{z,a,b+1}$, and every linear functional $l : \mathcal{F}_{z,a+1,b} \to \C$, the functionals
+\[
+  L(x) = l\bigl(T^\flat_{x_2}(T_{x_1} f)\bigr), \qquad L'(y) = l\bigl(T_{y_2}(T^\flat_{y_1} f)\bigr)
+\]
+satisfy the square law with character $\bigl(\chi_{(z,a,b)\to(z,a,b+1)}\,\chi_{(z,a,b)\to(z,a+1,b)}\bigr)^{-1}$, bijection $\sigma$, and constant $\kappa / c(\vartheta)$.
+\end{lemma}
+
+\begin{proof}
+Consider the critical pair $\nu = \mu_{a+1}\mu_{b+1}$ of weight $-(\kappa_{a+1} + \kappa_{b+1})$ and integer $t$, with tame part $\omega^{a+b+2}$ ramified precisely at the chosen places. Set $n = a + 1$ if $z = 1$ and $n = b + 1$ if $z = 0$. We verify the hypotheses of the one-square exchange theorem (Theorem~\ref{thm:one-square}) for the four spaces at $(a,b)$, $(a+1,b+1)$, $(a,b+1)$, $(a+1,b)$ in grid $z$:
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Rank and sign balances}: Direct evaluation of the grid rank and negative-sign formulas \cite{PaperI} yields $|I_{z,a,b}| + |I_{z,a+1,b+1}| = |I_{z,a,b+1}| + |I_{z,a+1,b}|$, $|I_{z,a+1,b+1}| = |I_{z,a,b}| + 2t$, equal total negative signs on opposite pairs of corners, and at least two more positive than negative signs on $W = V_{z,a,b+1} \oplus V_{z,a+1,b}$.
+\item \emph{Weight inequality}: Since each node has rank at most $2n_m \le \Delta$ and $\kappa_{a+1}(\tau), \kappa_{b+1}(\tau) \ge \Delta/2$, we have
+\[
+  \operatorname{rk}(W) \le 2\bigl(\kappa_{a+1}(\tau) + \kappa_{b+1}(\tau)\bigr) + 2\,\mathrm{neg}(W)
+\]
+at every $\tau \in \Phi$.
+\item \emph{Character identification}: The sum of the ranks of the two kept corners is even, so the rounded halves in the $\upsilon$-exponents add up, giving $\chi_{z,a,\vartheta,p}\,\chi_{1-z,b,\vartheta,q} = (\nu\vartheta^n)\,\upsilon^{\operatorname{rk}(W)/2}$ whenever $|p| + |q| = \operatorname{rk}(W)$, and the residue-ring character of the two edges at $(a,b)$ is induced by $\omega^{a+b+2}\psi_\vartheta^n$.
+\end{enumerate}
+Theorem~\ref{thm:one-square} therefore produces $\kappa \in \C$, a bijection $\sigma$, and $c(\vartheta) \in \C^\times$ satisfying the square law with constant $\kappa / c(\vartheta)$ and $|c(\vartheta)|^2 = C_0\,L_*(\nu\vartheta^n, t)$, where $L_*$ is the partial $L$-value product away from $\mathfrak{m}(\vartheta)$. By the tame critical-pair $L$-value comparison of \cite{PaperIV}, $|c(\vartheta)|^2 = C\,(\mathrm{Nm}\,Q)^k\,\mathrm{turn}_{a,b}(\vartheta)^2$ (for $z = 0$) or $C\,(\mathrm{Nm}\,Q)^k\,\mathrm{turn}_{b,a}(\vartheta)^2$ (for $z = 1$).
+\end{proof}
+
+\begin{definition}[Period transfer]\label{def:transfers-periods}
+Given two-grid paths $\Gamma', \Gamma$ of size $m$, a bound function $k : \vartheta \mapsto k(\vartheta) \in \N$, and nonzero scalars $c : \vartheta \mapsto c(\vartheta) \in \C^\times$, we say that \emph{$(\Gamma', \Gamma)$ transfers periods with bound $k$ and scalars $c$} if for every family $\Psi' = (\Psi'_\vartheta)$ of path data on $E(\Gamma')$ of bounds $N(\vartheta)$, there exists a family $\Psi = (\Psi_\vartheta)$ of path data on $E(\Gamma)$ of bounds $k(\vartheta) N(\vartheta)$ such that $\Psi \propto \Xi$ implies $\Psi' \propto \Xi / c$.
+\end{definition}
+
+Period transfer is reflexive (with $k = 1, c = 1$), monotone in $k$, and transitive: if $(\Gamma_1, \Gamma_2)$ transfers periods with $(k, c)$ and $(\Gamma_2, \Gamma_3)$ with $(k', c')$, then $(\Gamma_1, \Gamma_3)$ transfers periods with $(k k', c c')$.
+
+\begin{proposition}[Off-diagonal turns]\label{prop:turn-off}
+Let $z \in \{0,1\}$ and $0 \le a < b < m$. There exist nonzero scalars $c(\vartheta) \in \C^\times$ whose modulus is $\mathrm{turn}_{a,b}(\vartheta)$ (if $z = 0$) or $\mathrm{turn}_{b,a}(\vartheta)$ (if $z = 1$) up to a constant and a power of $\mathrm{Nm}\,Q$, such that every off-diagonal turn $\Gamma' \xrightarrow{s} \Gamma$ at corner $(a,b)$ of half $z$ transfers periods with bound $1$ and scalars $c$.
+\end{proposition}
+
+\begin{proof}
+Let $\kappa, \sigma, c(\vartheta)$ be provided by Lemma~\ref{lem:grid-square}. Write $\Gamma'_z = q \cdot \mathrm{down} \cdot \mathrm{right} \cdot r$ and $\Gamma_z = q \cdot \mathrm{right} \cdot \mathrm{down} \cdot r$, and let $w = E_z(q) \cup E_z(r) \cup E_{1-z}(\Gamma'_{1-z})$ be the set of preserved edges. The inner corner $K$ at $(z,a,b)$ with empty line index $T = \emptyset$ satisfies all axioms of a turn for $(\vartheta, w)$: $(z,a,b)$ is neither an end nor on the diagonal (since $a < b < m$), so admissible families are unconstrained at $(z,a,b)$, and edges in $w$ stay outside $(z,a,b)$ and do not enter $(z,a+1,b+1)$ by Lemma~\ref{lem:half-path-comb}(b).
+
+Given path data $\Psi'_\vartheta$ of bound $N(\vartheta)$ on $E(\Gamma') = w_{\mathrm{old}}$, Lemma~\ref{lem:turn-datum}(a) with $T = \emptyset$ and $\psi = 1$ yields path data $\Psi_\vartheta$ of bound $1 \cdot N(\vartheta)$ on $E(\Gamma) = w_{\mathrm{new}}$ matched with $\Psi'_\vartheta$ (since $|\operatorname{Mat}_{B \times \emptyset}(R)| = 1$). Fix $g \in U(\tilde{Y}_l^l)(F_\infty)$ and a triple $(\vartheta, F_0, F_1)$. Applying Lemma~\ref{lem:turn-datum}(b) to the form $f = M_{S,z}(q)F_z$ arriving at $(z,a,b+1)$ and the functional $l_S(\cdot) = B_{\vartheta,l,g}(M_{S,z}(r)(\cdot), M_{S,1-z}(\Gamma'_{1-z})F_{1-z})$ (with the two arguments swapped if $z = 1$), which depends only on $w$, we obtain
+\[
+  I(\Psi'; g)(\vartheta, F_0, F_1)
+  = \frac{\kappa}{c(\vartheta)}\,I(\Psi; g)(\vartheta, F_0, F_1).
+\]
+Hence if $I(\Psi;g) = \beta(g)\,\Xi$, then $I(\Psi';g) = (\kappa\beta(g))\,\Xi / c$, proving that $(\Gamma',\Gamma)$ transfers periods with bound $1$ and scalars $c$.
+\end{proof}
+
+\subsubsection{Diagonal turns via seesaws and line reversal}
+
+Now fix $0 \le j < m$, and let $S_j = Y_j^{j+1} \cong \tilde{Y}_j^{j+1}$ (via the sign-preserving bijection $\tau_j$ of Lemma~\ref{lem:grid-basics}(b)). Let $E\tilde{e}_j = \langle (-1)^j \rangle$ and $E\tilde{e}_{j+1} = \langle (-1)^{j+1} \rangle$ be the lines by which $\tilde{Y}_j^j$ exceeds $Y_j^j$ and $\tilde{Y}_{j+1}^{j+1}$ exceeds $Y_{j+1}^{j+1}$. For a column $v \in \operatorname{Mat}_{I_{S_j} \times \{\ast\}}(R)$ and polynomial $p$, let $\theta^j_{v,p}$ denote the theta kernel on $U(E\tilde{e}_j) \times U(S_j)$ (evaluated at $(1, u_{\mathfrak{m}}^j)$ on $E\tilde{e}_j$) with finite datum $\delta_v$, polynomial $p$, and characters $1$ and $\chi_{0,j,\vartheta,I_{S_j}}$. Symmetrically, for a row $v' \in \operatorname{Mat}_{\{\ast\} \times I_{S_j}}(R)$ and polynomial $p'$, let $\tilde{\theta}^{j+1}_{v',p'}$ denote the theta kernel on $U(S_j) \times U(E\tilde{e}_{j+1})$ (evaluated at $(1, u_{\mathfrak{m}}^{j+1})$ on $E\tilde{e}_{j+1}$) with finite datum $\delta_{v'}$, polynomial $p'$, and characters $\chi_{1,j,\vartheta,I_{S_j}}$ and $\upsilon$.
+
+For a pair of half-paths $q = (q_0, q_1)$ from $(0,m)$ to $(j,j+1)$, let $\Gamma_{\mathrm{dn}} = (j, q_0 \cdot \mathrm{down}, q_1 \cdot \mathrm{down})$ and $\Gamma_{\mathrm{rt}} = (j+1, q_0 \cdot \mathrm{right}, q_1 \cdot \mathrm{right})$ be the paths before and after the diagonal turn at $(j,j)$. Define the \emph{column period} $I^{\mathrm{col}}(\Psi'; z, p)$ and \emph{row period} $I^{\mathrm{row}}(\Psi; z, p')$ (for $z \in U(S_j)(F_\infty)$) by integrating over $[U(S_j)]$:
+\begin{align*}
+  I^{\mathrm{col}}(\Psi'; z, p)(\vartheta, y', \varphi)
+  &= \sum_{S \in \mathcal{T}_\vartheta(E(\Gamma_{\mathrm{dn}}))} \Psi'_\vartheta(S)
+     \int_{[U(S_j)]} \theta^j_{v(S),p}(h)\,\bigl(M_{S,1}(q_1)\varphi\bigr)(h) \\
+  &\qquad\qquad \times
+     \bigl(T_{y_2(S)} T^\flat_{y_1(S)} M_{S,0}(q_0)y'\bigr)(hz)\,dh, \\
+  I^{\mathrm{row}}(\Psi; z, p')(\vartheta, y', \varphi)
+  &= \sum_{S \in \mathcal{T}_\vartheta(E(\Gamma_{\mathrm{rt}}))} \Psi_\vartheta(S)
+     \int_{[U(S_j)]} \tilde{\theta}^{j+1}_{v'(S),p'}(h)\,\bigl(M_{S,1}(q_1)\varphi\bigr)(h) \\
+  &\qquad\qquad \times
+     \bigl(T^\flat_{x_2(S)} T_{x_1(S)} M_{S,0}(q_0)y'\bigr)(hz)\,dh.
+\end{align*}
+
+\begin{lemma}[Seesaw identities and line reversal]\label{lem:diag-seesaw-reversal}\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item \emph{First seesaw}: Suppose that for all $z \in U(S_j)(F_\infty)$ and all polynomials $p$, the period $I^{\mathrm{col}}(\Psi'; z, p)$ is a constant multiple of $\Xi$ (independent of $(\vartheta, y', \varphi)$). Then $\Psi' \propto \Xi$ on $\Gamma_{\mathrm{dn}}$.
+\item \emph{Second seesaw}: If $\Psi \propto \Xi$ on $\Gamma_{\mathrm{rt}}$, then for every $z \in U(S_j)(F_\infty)$ and polynomial $p'$, there exists $\beta \in \C$ such that $I^{\mathrm{row}}(\Psi; z, p') = \beta\,\Xi$.
+\item \emph{Reversal of the line}: There exist a polynomial map $\tau$ (independent of $\vartheta$), additive characters $\psi_\vartheta$ of $R = \mathcal{O}_E/\mathfrak{m}(\vartheta)$, and scalars $c_{\mathrm{line}}(\vartheta) \in \C^\times$ satisfying $|c_{\mathrm{line}}(\vartheta)|^2 \cdot |R|^{\operatorname{rk}(S_j)} = 1$, such that for every $\vartheta, v, p, h$,
+\[
+  \theta^j_{v,p}(h) = c_{\mathrm{line}}(\vartheta)
+    \sum_{v' \in \operatorname{Mat}_{\{\ast\} \times I_{S_j}}(R)}
+      \psi_\vartheta\bigl(\operatorname{tr}(v' v)\bigr)\,\tilde{\theta}^{j+1}_{v', \tau(p)}(h).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since $\tilde{Y}_j^j = Y_j^j \oplus E\tilde{e}_j$ and $t$ is odd, the parity of the ranks implies $\chi_{0,j,\vartheta,I_{\tilde{Y}_j^j}} = \chi_{0,j,\vartheta,I_{Y_j^j}}$. Hence the theta kernel on $\tilde{Y}_j^j \times \tilde{Y}_j^{j+1}$ with point mass $\delta_X$ and factored polynomial $A \cdot B$ splits into the product of the kernel on $Y_j^j \times S_j$ (with column block $X_1$ and polynomial $A$) and the line kernel $\theta^j_{X_2, B}$ on $E\tilde{e}_j \times S_j$. Because the products $A \cdot B$ span all polynomials in the variables of $\operatorname{Hom}(\tilde{Y}_j^j, S_j)$, the seesaw period identity of \cite{PaperII, KR} transfers proportionality from all $I^{\mathrm{col}}(\Psi'; z, B)$ to $I(\Psi'; g)$ on $\Gamma_{\mathrm{dn}}$.
+
+(b) Symmetrically, on $S_j \times \tilde{Y}_{j+1}^{j+1} = S_j \times (Y_{j+1}^{j+1} \oplus E\tilde{e}_{j+1})$, the parity of the ranks gives $\chi_{1,j,\vartheta,I_{\tilde{Y}_{j+1}^{j+1}}} = \chi_{1,j,\vartheta,I_{Y_{j+1}^{j+1}}} \cdot \upsilon$. Thus the product of $\tilde{\theta}^{j+1}_{X_2, p'}$ and the kernel on $S_j \times Y_{j+1}^{j+1}$ with polynomial $A$ equals the kernel on $\tilde{Y}_j^{j+1} \times \tilde{Y}_{j+1}^{j+1}$ with polynomial $A \cdot p'$. Applying the seesaw period identity in the opposite direction transfers proportionality from $\Gamma_{\mathrm{rt}}$ to $I^{\mathrm{row}}(\Psi; z, p')$.
+
+(c) Since $(-1)^j = -(-1)^{j+1}$ and $u_{\mathfrak{m}}^{j+1} = u_{\mathfrak{m}}^j \cdot u_{\mathfrak{m}}$, the dual-pair line-flip identity of \cite{Weil, PaperII} expresses $\theta^j_{f, p}$ as $c_{\mathrm{line}}(\vartheta)$ times $\tilde{\theta}^{j+1}_{\widehat{f}, \tau(p)}$, where $\widehat{f}(v') = \sum_v \psi_\vartheta(\operatorname{tr}(v' v)) f(v)$ is the finite Fourier transform over $R$, with $|c_{\mathrm{line}}(\vartheta)|^2 = |R|^{-\operatorname{rk}(S_j)}$ and $\tau$ independent of $\vartheta$. Evaluating at $f = \delta_v$ (so $\widehat{\delta_v}(v') = \psi_\vartheta(\operatorname{tr}(v' v))$) and expanding the theta kernel linearly in $\widehat{\delta_v}$ gives~(c).
+\end{proof}
+
+\begin{proposition}[Diagonal turns]\label{prop:turn-diag}
+Let $0 \le j < m$. There exist nonzero scalars $c(\vartheta) \in \C^\times$ whose modulus is $\mathrm{turn}_{j,j}(\vartheta)$ up to a constant and a power of $\mathrm{Nm}\,Q$, such that every diagonal turn $\Gamma_{\mathrm{dn}} \xrightarrow{(j,j)} \Gamma_{\mathrm{rt}}$ at $(j,j)$ transfers periods with bound $B_{\mathrm{vec}}(\vartheta) = (\mathrm{Nm}\,\mathfrak{m}(\vartheta))^{2n_m}$ and scalars $c$.
+\end{proposition}
+
+\begin{proof}
+Let $\kappa, \sigma, c_{\mathrm{sq}}(\vartheta)$ be given by Lemma~\ref{lem:grid-square} for $z = 0$ and $(a,b) = (j,j)$, and let $\tau, \psi_\vartheta, c_{\mathrm{line}}(\vartheta)$ be given by Lemma~\ref{lem:diag-seesaw-reversal}(c). Set $c(\vartheta) = c_{\mathrm{sq}}(\vartheta) / c_{\mathrm{line}}(\vartheta)$. Because $|c_{\mathrm{line}}(\vartheta)|^{-2} = |R|^{\operatorname{rk}(S_j)} = (\mathrm{Nm}\,\mathfrak{b})^{\operatorname{rk}(S_j)} (\mathrm{Nm}\,Q)^{\operatorname{rk}(S_j)}$ is a constant times a power of $\mathrm{Nm}\,Q$, the modulus of $c(\vartheta)$ is still $\mathrm{turn}_{j,j}(\vartheta)$ up to a constant and a power of $\mathrm{Nm}\,Q$.
+
+Consider the diagonal corner $K$ with $V' = Y_j^j$, $\tilde{V}' = \tilde{Y}_j^j$, $W_1 = Y_{j+1}^j$, $W_2 = \tilde{Y}_j^{j+1} \cong S_j$, $V = Y_{j+1}^{j+1}$, $\tilde{V} = \tilde{Y}_{j+1}^{j+1}$, and $T = \{\ast\}$. Its preserved edge set is $w = E_0(q_0) \cup E_1(q_1)$, and $K$ satisfies all turn axioms: $(j,j)$ is not an end of $w$, admissible families satisfy $g_{(1,j+1,j+1)} = \operatorname{diag}(g_{(0,j+1,j+1)}, 1)$, and changing $g$ to $k$ at $Y_j^j$ and $\operatorname{diag}(k,1)$ at $\tilde{Y}_j^j$ preserves admissibility. Since $\operatorname{rk}(S_j) \le 2n_m$, the number of column vectors $v$ is $|R|^{\operatorname{rk}(S_j)} \le B_{\mathrm{vec}}(\vartheta)$.
+
+Given path data $\Psi'_\vartheta$ of bound $N(\vartheta)$ on $E(\Gamma_{\mathrm{dn}})$, Lemma~\ref{lem:turn-datum}(a) produces path data $\Psi_\vartheta$ of bound $B_{\mathrm{vec}}(\vartheta) N(\vartheta)$ on $E(\Gamma_{\mathrm{rt}})$ matched with the column Fourier transform of $\Psi'_\vartheta$. Suppose $\Psi \propto \Xi$ on $\Gamma_{\mathrm{rt}}$. Fix $z \in U(S_j)(F_\infty)$ and a polynomial $p$. By Lemma~\ref{lem:diag-seesaw-reversal}(b), there exists $\beta \in \C$ such that $I^{\mathrm{row}}(\Psi; z, \tau(p)) = \beta\,\Xi$. Substituting Lemma~\ref{lem:diag-seesaw-reversal}(c) into $I^{\mathrm{col}}(\Psi'; z, p)$ and applying Lemma~\ref{lem:turn-datum}(b) with the square law of Lemma~\ref{lem:grid-square} yields, for every triple $x = (\vartheta, y', \varphi)$,
+\[
+  I^{\mathrm{col}}(\Psi'; z, p)(x)
+  = c_{\mathrm{line}}(\vartheta)\,\frac{\kappa}{c_{\mathrm{sq}}(\vartheta)}\,I^{\mathrm{row}}(\Psi; z, \tau(p))(x)
+  = \kappa\beta\,\frac{\Xi(x)}{c(\vartheta)}.
+\]
+By Lemma~\ref{lem:diag-seesaw-reversal}(a), this implies $\Psi' \propto \Xi / c$ on $\Gamma_{\mathrm{dn}}$.
+\end{proof}
+
+\subsubsection{Composition of all \texorpdfstring{$m^2$}{m^2} turns}
+
+\begin{proposition}[Transfer across all $m^2$ turns]\label{prop:A2-transfer}
+There exist nonzero scalars $c(\vartheta) \in \C^\times$ satisfying
+\[
+  |c(\vartheta)|^2 = C\,(\mathrm{Nm}\,Q)^k \prod_{0 \le i,j < m} \mathrm{turn}_{i,j}(\vartheta)^2
+\]
+for fixed $C > 0$ and $k \in \Z$ independent of $\vartheta$, such that $(\Gamma_{\mathrm{first}}, \Gamma_{\mathrm{last}})$ transfers periods with bound $B_{\mathrm{vec}}(\vartheta)^{m^2}$ and scalars $c$.
+\end{proposition}
+
+\begin{proof}
+For each pair $s = (i,j) \in \{0,\dots,m-1\}^2$, combining Propositions~\ref{prop:turn-off} and~\ref{prop:turn-diag} (with the monotonicity $1 \le B_{\mathrm{vec}}(\vartheta)$ for off-diagonal turns) via Lemma~\ref{lem:two-grid-squares}(c) yields scalars $c_s(\vartheta) \in \C^\times$ of modulus $\mathrm{turn}_{i,j}(\vartheta)$ up to a constant and a power of $\mathrm{Nm}\,Q$, such that every turn at $s$ transfers periods with bound $B_{\mathrm{vec}}(\vartheta)$ and scalars $c_s$. Applying turn induction (Lemma~\ref{lem:turn-induction}(b)) to the predicate ``$(\Gamma, \Gamma_{\mathrm{last}})$ transfers periods with bound $B_{\mathrm{vec}}(\vartheta)^{|T|}$ and scalars $\prod_{s \in T} c_s$'' shows that $(\Gamma_{\mathrm{first}}, \Gamma_{\mathrm{last}})$ transfers periods with bound $B_{\mathrm{vec}}(\vartheta)^{m^2}$ and scalars $c(\vartheta) = \prod_{0 \le i,j < m} c_{(i,j)}(\vartheta)$.
+\end{proof}
+
+\subsection{(A3): regular parameters, branching pairings, and the last path}
+
+\subsubsection{Regular parameters and box bounds}
+
+A finite-dimensional algebraic weight of $\operatorname{GL}_N$ over $E$ is specified by a pair $(\kappa, e)$ where $\kappa : \Phi \times \N \to \N$ records column multiplicities of Young diagrams at each place $w \in \Phi$ and $e : \Phi \to \Z$ records determinant exponents. The $p$-th entry ($0 \le p < N$) of twice its Harish-Chandra parameter at place $w$ is
+\[
+  h_{\kappa,e,N}(w, p) = 2\bigl(e(w) + d_N(\kappa; w, p)\bigr) + N - 1 - 2p,
+  \qquad d_N(\kappa; w, p) = \sum_{p < h < N} \kappa(w, h).
+\]
+We write $\operatorname{boxes}_N(\kappa) = \sum_{w \in \Phi} \sum_{h < N} h\,\kappa(w, h) = \sum_{w \in \Phi} \sum_{p=0}^{N-1} d_N(\kappa; w, p)$ for the total number of boxes in columns of height below $N$.
+
+\begin{lemma}[Box and determinant bounds, and weights of regular parameters]\label{lem:reg-params}
+Let $n$ be a finite index set of cardinality $N = |n|$.
+\begin{enumerate}[label=(\alph*)]
+\item If $\ell : \Phi \times n \to \Z$ lists twice the Harish-Chandra parameter of $(\kappa, e)$ at each place and $|\ell(w,i)| \le \beta$ for all $w \in \Phi$, $i \in n$, then $\operatorname{boxes}_N(\kappa) \le f N \beta$, and if $N > 0$ then $|e(w)| \le \beta$ for all $w \in \Phi$.
+\item Let $S$ be a finite set, $v : S \to \Z$ injective, $g \in \Z$ with $g \le v(i)$ for all $i \in S$, and $f_0 : \N \to \N$. Then there exists $\kappa : \N \to \N$ with $\kappa(k) = f_0(k)$ for all $k > |S|$ such that every $i \in S$ corresponds to a position $0 \le p < |S|$ with $v(i) + p + 1 = g + |S| + \sum_{k=p+1}^{|S|} \kappa(k)$.
+\item Let $\ell : \Phi \times n \to \Z$ be regular at every place $w \in \Phi$ (distinct entries of the parity of $N - 1$). Given $\kappa_0 : \Phi \times \N \to \N$ and $e : \Phi \to \Z$ satisfying $e(w) \le \lfloor \ell(w,i)/2 \rfloor + \lfloor N/2 \rfloor$ for all $w,i$, there exists $\kappa : \Phi \times \N \to \N$ agreeing with $\kappa_0$ at all heights $k > N$ such that $\ell$ is twice the Harish-Chandra parameter of $(\kappa, w \mapsto e(w) + \kappa(w, N))$. In particular, every regular parameter $\ell$ arises from some weight $(\kappa, e)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $N > 0$, the last entry is $h_{\kappa,e,N}(w, N-1) = 2e(w) + 1 - N$, so $|2e(w) + 1 - N| \le \beta$. For each $0 \le p < N$, we also have $|2(e(w) + d_N(\kappa; w, p)) + N - 1 - 2p| \le \beta$. Subtracting the two inequalities gives
+\[
+  0 \le 2d_N(\kappa; w, p) + 2(N - 1 - p) \le 2\beta,
+\]
+whence $d_N(\kappa; w, p) \le \beta$. Summing over $w \in \Phi$ and $0 \le p < N$ gives $\operatorname{boxes}_N(\kappa) \le f N \beta$. Similarly, at $p = 0$, $2e(w) + N - 1 \le 2(e(w) + d_N(\kappa; w, 0)) + N - 1 \le \beta$, which combined with $-\beta \le 2e(w) + 1 - N$ yields $2|e(w)| \le 2\beta$, i.e.\ $|e(w)| \le \beta$.
+
+(b) Induct on $|S|$ by removing the element $a \in S$ minimizing $v(a)$. For $S = \emptyset$, take $\kappa = f_0$. For $S' = S \cup \{a\}$ with $v(a) < v(i)$ for all $i \in S$, apply the induction hypothesis to $S$ with lower bound $v(a) + 1$ and function $f_1$ obtained from $f_0$ by setting $f_1(|S|+1) = v(a) - g \ge 0$. Then $\kappa(|S|+1) = v(a) - g$ places $a$ at position $p = |S|$, while every $i \in S$ retains its position $p < |S|$ with $\kappa(|S|+1)$ absorbed into $v(a) + 1 = g + 1 + \kappa(|S|+1)$.
+
+(c) Since $\ell(w,i) \equiv N - 1 \pmod{2}$ for all $i$, the integer halves $v_w(i) = \lfloor \ell(w,i)/2 \rfloor$ are injective. Applying~(b) at each place $w$ with $g = e(w) - \lfloor N/2 \rfloor$ and $f_0 = \kappa_0(w, \cdot)$ produces $\kappa(w, \cdot)$ matching $\kappa_0(w, \cdot)$ above height $N$ such that $\ell$ is twice the Harish-Chandra parameter of $(\kappa, w \mapsto e(w) + \kappa(w,N))$. Taking $e(w) = \min_i (\lfloor \ell(w,i)/2 \rfloor + \lfloor N/2 \rfloor)$ yields the final claim.
+\end{proof}
+
+\subsubsection{Branching pairings for interlacing definite weights}
+
+\begin{definition}[Branching pairing]\label{def:branching-pairing}
+Let $|n'| = |n| + 1$ via a bijection $\sigma : n \sqcup \{\ast\} \xrightarrow{\sim} n'$, with all signs equal to $+1$. Let $(\kappa, e)$ be a weight of $\operatorname{GL}_{n'}$ of doubled parameter $\ell'$ and $(\kappa', e')$ a weight of $\operatorname{GL}_n$ of doubled parameter $-\ell$. An integer matrix $B$ pairing the Weyl modules of $(\kappa', e')$ and $(\kappa, e)$ via $(v', v) \mapsto v' \cdot B v$ is called a \emph{branching pairing} if:
+\begin{enumerate}[label=(\roman*)]
+\item there exist integers $N_\tau$ ($\tau \in \Phi$) with $|N_\tau| \le \operatorname{boxes}_{|n'|}(\kappa) + |e(\tau)|$ such that for any commutative $\ast$-ring $S$, characteristic-zero field $R$, homomorphisms $f_\tau : S \to R$, and unitary matrices $g \in U_n(S)$, $u \in U_1(S)$,
+\[
+  \bigl(\rho_{\kappa',e'}(g) v'\bigr) \cdot B \bigl(\rho_{\kappa,e}(\operatorname{diag}(g,u)) v\bigr)
+  = \left(\prod_{\tau \in \Phi} \det(f_\tau(u))^{N_\tau}\right) (v' \cdot B v);
+\]
+\item whenever $\operatorname{boxes}_{|n'|}(\kappa) \le M$, $|v' \cdot B v| \le (M^M)^3 \|v'\|_{\mathrm{W}} \|v\|_{\mathrm{W}}$, where $\|\cdot\|_{\mathrm{W}}$ denotes the square root of the Weyl Gram norm;
+\item for every $g \in G_\infty(E, 1_{n'})$, there exists $c(g) \in \C$ such that for any standard definite space $V$ of index set $n$, algebraic forms $\eta$ of weight $(\kappa', e')$ and $\varphi$ of weight $(\kappa, e)$, finite point $u \in G_f(E, 1)$, and level subgroup $K \subset G_f(E, n)$,
+\begin{align*}
+  \int_{[U(V)]} \eta_{\mathrm{ad}}(x)\,&\varphi_{\mathrm{ad}}\bigl(\operatorname{diag}(x, (1,u))(g,1)\bigr)\,dx \\
+  &= \frac{c(g)}{[K_0 : K \cap K_0]} \int_{\Gamma_n \backslash G_f(E,n) / K}
+    \eta(h) \cdot B \varphi(\operatorname{diag}(h,u))\,dh,
+\end{align*}
+where $\eta_{\mathrm{ad}}, \varphi_{\mathrm{ad}}$ denote the adelic functions associated to algebraic forms \cite{Gross} and the right-hand integral is the normalized class integral with $\operatorname{vol}(K) = 1$.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[Existence of branching pairings]\label{lem:branching}
+If $n$ is nonempty and the doubled parameters $\ell'$ and $\ell$ interlace at every $w \in \Phi$ (meaning $|\{j \in n' : x < \ell'(w,j)\}| - |\{i \in n : x < \ell(w,i)\}| \in \{0,1\}$ for all $x \in \Z$), then a branching pairing $B$ exists.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:reg-params}(c), there exists a weight $(\kappa_0, e_0)$ of $\operatorname{GL}_n$ with doubled parameter $\ell$. For every $w \in \Phi$ and $0 \le q < N := |n|$, comparing the decreasing positions $q$ of $\ell(w,\cdot)$ and $q, q+1$ of $\ell'(w,\cdot)$ shows that interlacing of $\ell$ and $\ell'$ implies interlacing of the highest weights:
+\[
+  e(w) + d_{N+1}(\kappa; w, q+1) \le e_0(w) + d_N(\kappa_0; w, q) \le e(w) + d_{N+1}(\kappa; w, q).
+\]
+At $q = N - 1$ the lower bound gives $e(w) \le e_0(w)$, so $d_N(\kappa_0; w, q) \le d_{N+1}(\kappa; w, q)$ for all $q < N$, whence $\operatorname{boxes}_N(\kappa_0) \le \operatorname{boxes}_{N+1}(\kappa)$. Moreover, setting $d(w,q) = (e_0(w) + d_N(\kappa_0; w, q)) - (e(w) + d_{N+1}(\kappa; w, q+1)) \in [0, \kappa(w,q+1)]$, the decomposition $\kappa(w,q) = \gamma(w,q) + \kappa_1(w,q)$ with $\kappa_1(w,q) = d(w,q-1)$ satisfies $\kappa_0(w,q) = \kappa_1(w,q) + \gamma(w,q+1)$ for $0 < q < N$ and $e_0(w) = e(w) + \kappa_1(w,N)$; that is, $\kappa / \kappa_0$ is a horizontal strip $\gamma$.
+
+By the classical branching theorem for $\operatorname{GL}_{N+1} \downarrow \operatorname{GL}_N$ \cite{PaperI}, there exists a multiplicity-one integral branching matrix $b$ from $(\kappa, e)$ to $(\kappa_0, e_0)$ that is equivariant under $\operatorname{diag}(g,u)$ with exponent $N_\tau = d_{N+1}(\gamma; \tau, 0) + e(\tau)$ and satisfies $\|b v\|_{\mathrm{W}} \le (M^M)^3 \|v\|_{\mathrm{W}}$ whenever $\operatorname{boxes}_{N+1}(\kappa) \le M$. Also, since $(\kappa', e')$ and $(\kappa_0, e_0)$ have opposite parameters $-\ell$ and $\ell$, there exists an integral duality pairing $A$ between them \cite{PaperI}, which satisfies $|v' \cdot A w| \le \|v'\|_{\mathrm{W}} \|w\|_{\mathrm{W}}$ by Cauchy--Schwarz for the positive-definite Weyl Gram form.
+
+Set $B = A b$. Then~(i) follows immediately from equivariance of $b$ and invariance of $A$, with $|N_\tau| \le d_{N+1}(\gamma; \tau, 0) + |e(\tau)| \le d_{N+1}(\kappa; \tau, 0) + |e(\tau)| \le \operatorname{boxes}_{N+1}(\kappa) + |e(\tau)|$. Part~(ii) follows by combining the Cauchy--Schwarz bound for $A$ with the norm bound for $b$:
+\[
+  |v' \cdot A b v| \le \|v'\|_{\mathrm{W}} \|b v\|_{\mathrm{W}} \le (M^M)^3 \|v'\|_{\mathrm{W}} \|v\|_{\mathrm{W}}.
+\]
+Finally,~(iii) follows from multiplicity one of the branching map $b$ when integrating the real matrix coefficients over the compact group $U(n)_\infty$.
+\end{proof}
+
+\subsubsection{Algebraic lifts and periods on the last path}
+
+On the last path $\Gamma_{\mathrm{last}}$, all nodes $(z, j, m)$ ($0 \le j \le m$) are standard positive-definite Hermitian spaces $Y_m^j$ ($z=0$) and $\tilde{Y}_j^m$ ($z=1$), with ranks strictly increasing in $j$ and bounded by $2n_m$.
+
+\begin{lemma}[Last-path weights, algebraic lifts, and proportionality]\label{lem:last-path-prop}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item For each $z \in \{0,1\}$, there exist column multiplicities $\kappa_z$ and exponents $e_{z,j}$ ($0 \le j \le m$) of the determinant such that $(\kappa_z, e_{z,j})$ has doubled parameter $-\ell_{z,j,m}$, lifts across every edge $(z,j,m) \to (z,j+1,m)$ along the edge character weight, and satisfies
+\[
+  \operatorname{boxes}(\kappa_z) \le b_0 r^4 \qquad \text{and} \qquad |e_{z,j}(\tau)| \le \lceil 20b \rceil.
+\]
+\item Let $B_{\mathrm{last}}$ be the branching pairing of Lemma~\ref{lem:branching} at $(m,m)$, and for each tuple $S \in \mathcal{T}_\vartheta(E(\Gamma_{\mathrm{last}}))$ and $y = (y_0, y_1)$ with $y_z \in \mathcal{F}_{z,0,m}$, let $\Phi_{S,z}(y_z)$ be the $m$-step algebraic theta lift of the algebraic form corresponding to $y_z$ along half $z$ of $\Gamma_{\mathrm{last}}$ with finite edge data $S_e$. Define the \emph{last-path period sum}
+\begin{equation}\label{eq:last-path-period}
+\begin{split}
+  \Xi_\vartheta(\Psi_\vartheta; y_0, y_1)
+  &= \sum_{S \in \mathcal{T}_\vartheta(E(\Gamma_{\mathrm{last}}))} \Psi_\vartheta(S)
+    \int_{\Gamma_{Y_m^m} \backslash G_f(E, I_{0,m,m}) / K_{0,m}}
+      \Phi_{S,0}(y_0)(h) \\
+  &\qquad\qquad \cdot B_{\mathrm{last}}\,
+      \Phi_{S,1}(y_1)\bigl(\operatorname{diag}(h, u_{\mathfrak{m}}^m)\bigr)\,dh,
+\end{split}
+\end{equation}
+where $K_{z,j}(\vartheta)$ is the level subgroup of $G_f(E, I_{z,j,m})$ corresponding to $J_{z,j,m}(\vartheta)$. Then on $\Gamma_{\mathrm{last}}$, $\Psi \propto \Xi(\Psi; \cdot) / N_0(\cdot, m)$.
+\item Let $\Psi$ be a path datum of bound $N$ on $E(\Gamma_{\mathrm{last}})$, let $y = (y_0, y_1)$ be fixed by the outer levels $K_{z,0}(\vartheta)$, let $\sigma : \C \to F_0$ be a ring homomorphism to a normed field, and let $\mathcal{R}_{z,j}(g, v)$ be a property preserved by every edge lift along $\Gamma_{\mathrm{last}}$ that holds at $j = 0$ for the values of $y_z$. If $|\sigma(M_0\,(v' \cdot B_{\mathrm{last}} v))| \le R$ whenever $\mathcal{R}_{0,m}(g, v')$ and $\mathcal{R}_{1,m}(\operatorname{diag}(g, u_{\mathfrak{m}}^m), v)$ hold, then $\Xi_\vartheta(\Psi; y_0, y_1)$ is a sum of $L \prod_{z,j} h(K_{z,j}(\vartheta))$ elements of $\{a \in \C : |\sigma(M_0 a)| \le R\}$, for some $L \le N\,B_{\mathrm{mat}}(\vartheta)^{2m}$, where the product runs over the $2m + 1$ class numbers $h(K_{0,j}(\vartheta))$ ($0 \le j \le m$) and $h(K_{1,j}(\vartheta))$ ($0 \le j < m$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Across each definite edge $(z,j,m) \to (z,j+1,m)$, the parameter correspondence places every shifted entry of $-\ell_{z,j,m}$ above the rank difference, which forces the upper character weight to be at most $\lfloor -\ell_{z,j,m}(w,i)/2 \rfloor + \lfloor |I_{z,j,m}|/2 \rfloor$. Applying Lemma~\ref{lem:reg-params}(c) at $j = 0$ with prescribed column multiplicities $\Delta - t - z$ at each height $|I_{z,i,m}|$ ($i \ge 1$) and $0$ at all intermediate heights yields $\kappa_z$ and $e_{z,j}$, with the parameter at $j + 1$ following by induction on $j$. Lemma~\ref{lem:reg-params}(a) then gives $|e_{z,j}(\tau)| \le \lceil 20b \rceil$ and $\operatorname{boxes}(\kappa_z) \le f \cdot 2n_m \cdot \lceil 20b \rceil \le b_0 r^4$.
+
+(b) Inducting on $j \le m$, each definite theta lift $T_{S_e}$ along row $m$ equals a constant (independent of $\vartheta, S, F$) divided by $\iota_{z,j,m}(\vartheta)$ times the algebraic lift, and for $j \ge 1$ the index $\iota_{z,j,m}(\vartheta)$ is independent of $\vartheta$ by Lemma~\ref{lem:grid-basics}(d). Hence $M_{S,z}(\operatorname{row}_{m,m}) F$ is $c_z \cdot (\iota_{z,m,m}(\vartheta)/\iota_{z,0,m}(\vartheta))$ times the adelic function of $\Phi_{S,z}(F)$. Applying Definition~\ref{def:branching-pairing}(iii) for $B_{\mathrm{last}}$ at $(m,m)$, the factor $\iota_{0,m,m}(\vartheta)$ cancels with $[K_0 : K_{0,m}(\vartheta)]$, leaving a $\vartheta$-independent multiple of $\Xi_\vartheta(\Psi_\vartheta; y_0, y_1) / \iota_{0,0,m}(\vartheta)$. By Lemma~\ref{lem:gl-ratio-and-petersson}(a), $\iota_{0,0,m}(\vartheta)$ differs from $N_0(\vartheta, m)$ by a $\vartheta$-independent constant, proving~(b).
+
+(c) Every level $K_{z,j}(\vartheta)$ is contained in $K(\varpi^{b_0}) \subseteq J_M$, which is neat (trivial class-automorphism groups) for ranks $\le 2n_m$ \cite{PaperI}. Moreover, by Lemma~\ref{lem:path-datum-basic}(b), the invariance of the path datum $\Psi$ under admissible families makes the $\Psi$-weighted sum invariant under the levels $K_{z,j}(\vartheta)$ at every node along both chains and at $(m,m)$. Consequently, the class integral at $(m,m)$ and all $2m$ algebraic lifts unfold into plain finite sums over the $2m + 1$ double-coset class sets, and each tuple $S \in \mathcal{T}_\vartheta(E(\Gamma_{\mathrm{last}}))$ (of which there are at most $B_{\mathrm{mat}}(\vartheta)^{2m}$ by Lemma~\ref{lem:path-datum-basic}(c)) contributes at most $N$ roots of unity via $\Psi(S)$ (Lemma~\ref{lem:path-datum-basic}(a)). Since $|\sigma(c)| = 1$ for every root of unity $c$, each summand satisfies $|\sigma(M_0 a)| \le R$.
+\end{proof}
+
+\begin{theorem}[Input (A2): transfer from the first path to the last]\label{thm:A2}
+There exist nonzero scalars $c(\vartheta) \in \C^\times$ satisfying
+\[
+  |c(\vartheta)|^2 = C\,(\mathrm{Nm}\,Q)^k \prod_{0 \le i,j < m} \mathrm{turn}_{i,j}(\vartheta)^2
+\]
+for fixed $C > 0$ and $k \in \Z$ independent of $\vartheta$, path data $\Psi_\vartheta$ on the last path $\Gamma_{\mathrm{last}}$ of bound $N_{\mathrm{last}}(\vartheta) = B_{\mathrm{vec}}(\vartheta)^{m^2} B_{\mathrm{mat}}(\vartheta)^{2m}$, a scalar $\beta \in \C$, and the surjective map $r : \mathcal{A}_{\mathfrak{b}}(\tilde{Y}_0^m) \twoheadrightarrow \mathcal{A}_{J_M}(Y_0)$ of Proposition~\ref{prop:A1}, such that for every $m$-fold twist $\vartheta$, every $y' \in \mathcal{F}_{0,0,m}$, and every $\varphi \in \mathcal{A}_{\mathfrak{b}}(\tilde{Y}_0^m)$,
+\[
+  [K_0 : J(\mathfrak{m}_0(\vartheta))] \cdot \int_{[U(Y_m)]} y'(x)\,\Theta_\vartheta(r\varphi)(x)\,dx
+  = \beta\,\frac{\Xi_\vartheta(y', \varphi)}{c(\vartheta)},
+\]
+where $\Xi_\vartheta(y', \varphi) = \Xi_\vartheta(\Psi_\vartheta; y', \varphi)$ is the last-path algebraic period sum~\eqref{eq:last-path-period}.
+\end{theorem}
+
+\begin{proof}
+Applying Proposition~\ref{prop:A2-transfer} to the path data $\Psi^0_\vartheta$ of Proposition~\ref{prop:A1} (of bound $B_{\mathrm{mat}}(\vartheta)^{2m}$) produces path data $\Psi_\vartheta$ of bound $N_{\mathrm{last}}(\vartheta)$ on $\Gamma_{\mathrm{last}}$. By Lemma~\ref{lem:last-path-prop}(b), $\Psi \propto \Xi / N_0(\cdot, m)$ on $\Gamma_{\mathrm{last}}$, so transfer back gives $\Psi^0 \propto \Xi / (N_0(\cdot, m)\,c(\cdot))$ on $\Gamma_{\mathrm{first}}$. Evaluating at the archimedean point $g$ of Proposition~\ref{prop:A1} and noting that $N_0(\vartheta, m) = [K_0 : J(\mathfrak{m}_0(\vartheta))]$ yields the stated identity.
+\end{proof}
+
+\begin{proposition}[Input (A3): denominators and conjugates on the last path]\label{prop:A3}
+Let $\Psi$ be a path datum on $E(\Gamma_{\mathrm{last}})$ of bound $N_{\mathrm{last}}(\vartheta) = B_{\mathrm{vec}}(\vartheta)^{m^2} B_{\mathrm{mat}}(\vartheta)^{2m}$, and let $y = (y_0, y_1)$ be fixed by the outer levels $K_{z,0}(\vartheta)$.
+\begin{enumerate}[label=(\alph*)]
+\item There exists a positive integer $N_\Xi \le \exp(x^{99} b^2)$ (independent of $\vartheta, \Psi, y$) such that for every prime $p \nmid \mathrm{Nm}\,Q$, if the algebraic forms of $y_0$ and $y_1$ have $p$-adic Weyl gauge at most $1$ everywhere, then $N_\Xi\,\Xi_\vartheta(\Psi; y_0, y_1)$ is $p$-integral.
+\item For the trivial twist $\vartheta = 1$ and any $\sigma \in \operatorname{Aut}(\C)$, if the $\sigma$-conjugates of the values of the algebraic forms of $y_0$ and $y_1$ have squared Weyl Gram norms at most $B_0$ and $B_1$ respectively, then
+\[
+  \bigl|\sigma\bigl(\Xi_1(\Psi; y_0, y_1)\bigr)\bigr|
+  \le \exp(x^{200} b^2)\,\sqrt{B_0 B_1}.
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Set
+\[
+  d_{\mathrm{lift}} = (M^{b_0})^{2f(2n_m)^2}\,(M^{b_0} d_K)^{b_0 r^4},
+\]
+where $d_K$ is the prime discriminant parameter of the base quadratic field \cite{PaperI}. At every prime $p \nmid \mathrm{Nm}\,Q$, since $\mathrm{Nm}\,Q \cdot M^{b_0} \in \mathfrak{m}(\vartheta)$, multiplying each single-matrix edge datum on $\Gamma_{\mathrm{last}}$ by $d_{\mathrm{lift}}$ clears its denominators so that the edge lift preserves $p$-adic gauge $\le 1$.
+
+At the meeting node $(m,m)$, let $N_\tau$ be the equivariance exponents of $B_{\mathrm{last}}$ (Definition~\ref{def:branching-pairing}(i)), which satisfy $|N_\tau| \le b_0 r^4 + \lceil 20b \rceil$ by Lemma~\ref{lem:last-path-prop}(a). Set $M_{\mathrm{pair}} = \prod_{\tau \in \Phi} (M^{b_0} q_1)^{m|N_\tau|}$. Because the generator $t$ of $\mathfrak{m}(\vartheta)$ divides $\mathrm{Nm}\,Q \cdot M^{b_0}$ and $q_1 \alpha, \alpha^{-1}$ are integral, the flip scalar $u_{\mathfrak{m}} = \overline{t\alpha}/(t\alpha)$ becomes integral after multiplication by $\mathrm{Nm}\,Q \cdot M^{b_0} q_1$; since $p \nmid \mathrm{Nm}\,Q$, this implies $|M_{\mathrm{pair}} \prod_\tau \det(u_{\mathfrak{m}}^{-m})_\tau^{-N_\tau}|_p \le 1$. By equivariance of $B_{\mathrm{last}}$, whenever $v'$ has $p$-adic gauge $\le 1$ at $g$ and $v$ has $p$-adic gauge $\le 1$ at $\operatorname{diag}(g, u_{\mathfrak{m}}^m)$, we have $|M_{\mathrm{pair}}(v' \cdot B_{\mathrm{last}} v)|_p \le 1$.
+
+Now set $N_\Xi = M_{\mathrm{pair}}\,d_{\mathrm{lift}}^{2m}$. The logarithmic bounds of \cite{PaperI} give $\log M_{\mathrm{pair}} \le x^{98} b^2$ and $\log N_\Xi \le x^{99} b^2$. Applying Lemma~\ref{lem:last-path-prop}(c) with the property ``$d_{\mathrm{lift}}^j v$ has $p$-adic gauge $\le 1$'' shows that $N_\Xi\,\Xi_\vartheta(\Psi; y_0, y_1)$ is a finite sum of $p$-integral numbers, hence $p$-integral.
+
+(b) For $\vartheta = 1$, each class number satisfies $h(K_{z,j}(1)) \le G := \exp(x^{99} b^2)$, and by the Schur jet norm bound of \cite{PaperI}, each edge lift multiplies $\sqrt{\|\sigma(\cdot)\|_{\mathrm{W}}^2}$ by at most $G$. After $m$ lifts along each half, the vectors $v'$ and $v$ have $\sigma$-conjugate Weyl norms at most $G^m \sqrt{B_0}$ and $G^m \sqrt{B_1}$, so by Definition~\ref{def:branching-pairing}(ii) their branching pairing has $|\sigma(v' \cdot B_{\mathrm{last}} v)| \le C_{\mathrm{br}} G^{2m} \sqrt{B_0 B_1}$ with $C_{\mathrm{br}} = ((b_0 r^4)^{b_0 r^4})^3$. Applying Lemma~\ref{lem:last-path-prop}(c) with $\sigma \in \operatorname{Aut}(\C)$ and $M_0 = 1$, we obtain
+\[
+  \bigl|\sigma\bigl(\Xi_1(\Psi; y_0, y_1)\bigr)\bigr|
+  \le L\,G^{2m+1} \cdot C_{\mathrm{br}}\,G^{2m} \sqrt{B_0 B_1},
+\]
+with $L \le N_{\mathrm{last}}(1)\,B_{\mathrm{mat}}(1)^{2m}$. By the logarithmic parameter inequalities of \cite{PaperI}, $L\,C_{\mathrm{br}}\,G^{4m+1} \le \exp(x^{200} b^2)$, proving~(b).
+\end{proof}
+
+\subsection{(A4): deep level and short spanning forms}
+
+\begin{proposition}[Input (A4): deep-level detection and short spanning]\label{prop:A4}\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item There exists an archimedean point $g \in U(\tilde{Y}_0^0)(F_\infty)$ such that every form $y \in \mathcal{A}_{J_M}(Y_0)$ orthogonal to $x \mapsto \varphi((x \oplus 1)g)$ for all $\varphi \in \mathcal{A}_{\mathfrak{b}}(\tilde{Y}_0^0)$ vanishes identically.
+\item The space $\mathcal{A}_{\mathfrak{b}}(\tilde{Y}_0^m)$ is spanned over $\C$ by forms $\varphi$ whose associated algebraic forms are $p$-integral at every prime $p$ and satisfy $\|\sigma(\varphi(h))\|_{\mathrm{W}}^2 \le \exp(x^{99} b^2)$ for every $\sigma \in \operatorname{Aut}(\C)$ and every $h \in G_f(E, I_{1,0,m})$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(a) is Theorem~\ref{thm:a4-deeplevel}, proved in full in Section~\ref{sec:deeplevel-and-gaps}.
+
+For~(b), the definite space $\tilde{Y}_0^m$ is standard positive definite, so $\mathcal{A}_{\mathfrak{b}}(\tilde{Y}_0^m)$ is isomorphic to the space of algebraic modular forms of weight $(\kappa_1, e_{1,0})$ and principal congruence level $K(\varpi^{b_0}) \subseteq J_M$. Because $K(\varpi^{b_0})$ is neat for rank $|I_{1,0,m}| \le 2n_m$ and $\operatorname{boxes}(\kappa_1) \le b_0 r^4$, the short-basis theorem of \cite{PaperI} (via Siegel's lemma \cite{BV}) spans this algebraic space by integral forms whose conjugates have squared Weyl Gram norms at most the short-basis constant, which is bounded by $\exp(x^{99} b^2)$. Transporting back along the isomorphism with $\mathcal{A}_{\mathfrak{b}}(\tilde{Y}_0^m)$ proves~(b).
+\end{proof}

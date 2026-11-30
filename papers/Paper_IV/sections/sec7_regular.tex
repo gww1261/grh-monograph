@@ -1,0 +1,195 @@
+\section{Prime-sum bounds and proof of the main theorem}\label{sec:regular}
+
+We now combine the four pillars established in Sections~\ref{sec:galois}--\ref{sec:ribet} to prove Theorem~\ref{thm:main-regular}. We first establish the weighted prime-sum estimates for all local losses, twist errors, denominator errors, and class numbers, then construct the desired $m$-fold twist at each single prime $\ell$ and isomorphism $\iota\colon \C \xrightarrow{\sim} \overline{\Q}_\ell$, and finally assemble the global regular family.
+
+\subsection{Weighted prime-sum estimates and the denominator budget}\label{reg:subsec-budget}
+
+Recall that a sequence of nonnegative real numbers $(a_\ell)_{\ell \text{ prime}}$ is \emph{negligible with exponent $C$} if $\sum_{\ell \in T} a_\ell \log \ell \le x^C$ for every finite set $T$ of primes. We begin with two elementary summation lemmas.
+
+\begin{lemma}[Logarithmic valuation and geometric sums]\label{reg:lem-elem-sums}
+For every finite set $T$ of rational primes:
+\begin{enumerate}
+\item[(a)] If $a, b \in \N$ satisfy $1 \le a \le b$, then $\sum_{\ell \in T} v_\ell(a) \log \ell \le \log b$.
+\item[(b)] $\sum_{\ell \in T} 2^{-\ell} \log \ell \le 2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since every $\ell \in T$ is prime and $v_\ell(a) \ge 0$, enlarging $T$ to $T \cup \{\ell : \ell \mid a\}$ only increases the sum:
+\[
+\sum_{\ell \in T} v_\ell(a) \log \ell \;\le\; \sum_{\ell \mid a} v_\ell(a) \log \ell \;=\; \log\!\left(\prod_{\ell \mid a} \ell^{v_\ell(a)}\right) \;=\; \log a \;\le\; \log b.
+\]
+(b) Using the elementary inequality $\log u \le u$ for $u \ge 1$ and the standard identity $\sum_{n=0}^{\infty} n r^n = r/(1 - r)^2$ for $r = 1/2$, we obtain
+\[
+\sum_{\ell \in T} 2^{-\ell} \log \ell \;\le\; \sum_{\ell \in T} \ell \cdot 2^{-\ell} \;\le\; \sum_{n=0}^{\infty} n \cdot 2^{-n} \;=\; \frac{1/2}{(1 - 1/2)^2} \;=\; 2. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Prime-sum bound for the local crystalline loss]\label{reg:lem-sum-ldb}
+For every finite set $T$ of primes,
+\begin{equation}\label{reg:eq-sum-ldb}
+\sum_{\ell \in T} \mathrm{ldb}_\ell \log \ell \;\le\; 4 \cdot 10^6 e^{180}\, f \frac{m}{k}\, b L,
+\end{equation}
+where $\mathrm{ldb}_\ell = 4f\,\delta_\ell$ and $\delta_\ell = 10^6 \frac{m}{k}\bigl(b\,v_\ell(M) + \lambda_\ell(h_2, b)\bigr)$.
+\end{lemma}
+
+\begin{proof}
+Set $H_3 = h_2^3$ and let $P_{\mathrm{win}} = \prod_{b - 30 H_3 < n \le b + 30 H_3} n$ (with truncated subtraction $b - 30 H_3 = \max(b - 30 H_3, 0)$). The half-open interval $(b - 30 H_3, b + 30 H_3]$ contains at most $60 H_3$ integers, each bounded above by $b + 30 H_3$, so
+\[
+P_{\mathrm{win}} \;\le\; (b + 30 H_3)^{60 H_3}.
+\]
+Hence the integer $N_{\mathrm{crys}} = (2b)!\, P_{\mathrm{win}}^{H_3}$ satisfies
+\[
+N_{\mathrm{crys}} \;\le\; (2b)!\, \bigl((b + 30 H_3)^{60 H_3}\bigr)^{H_3}.
+\]
+Expanding $\delta_\ell$ and applying Lemma~\ref{reg:lem-elem-sums}(a) separately to $M$ and to $N_{\mathrm{crys}}$ gives
+\begin{align*}
+\sum_{\ell \in T} \delta_\ell \log \ell
+&= 10^6 \frac{m}{k}\left(b \sum_{\ell \in T} v_\ell(M)\log\ell + \sum_{\ell \in T} v_\ell(N_{\mathrm{crys}})\log\ell\right) \\
+&\le 10^6 \frac{m}{k}\Bigl(b \log M + \log\!\bigl((2b)!\,(b + 30 H_3)^{60 H_3^2}\bigr)\Bigr).
+\end{align*}
+By the scale ledger of Paper~I~\cite{PaperI}, $\log M$, $\log((2b)!)/b$, and $60 H_3^2 \log(b + 30 H_3)/b$ are controlled by $L = \log b$ so that the bracketed quantity satisfies
+\[
+b \log M + \log\!\bigl((2b)!\,(b + 30 H_3)^{60 H_3^2}\bigr) \;\le\; e^{180}\, b L.
+\]
+Multiplying both sides by $4f$ yields \eqref{reg:eq-sum-ldb}.
+\end{proof}
+
+\begin{proposition}[Negligibility of twist errors, odd-class bounds, denominator errors, and class numbers]\label{reg:prop-negligible}
+For every finite set $T$ of primes:
+\begin{enumerate}
+\item[(a)] (\emph{Odd-class bound}) Letting $B_{\mathrm{odd}}$ denote the integer bound for odd Galois cohomology classes of $E$ from Section~\ref{sec:ribet} (satisfying $B_{\mathrm{odd}} \le 2^{4(N_{\mathrm{cyc}} + t + 3)^{27}} h_E$, where $h_E$ is the class number of $E$), we have $\sum_{\ell \in T} v_\ell(B_{\mathrm{odd}}) \log \ell \le x^{2000}$.
+\item[(b)] (\emph{Twist error}) With $e_\ell = (4f + 3)r\,v_\ell(n_{\mathrm{Aut}}) + 2^{-\ell}$, we have $\sum_{\ell \in T} e_\ell \log \ell \le x^{999}$.
+\item[(c)] (\emph{Denominator error}) With $\mathrm{err}_\ell = t\,v_\ell(B_{\mathrm{odd}}) + \bigl(8ft + 2 + (4t + 1)h_2^{22} + h_2\bigr)\,v_\ell(n_{\mathrm{Aut}})$ from Section~\ref{sec:ribet}, we have $\sum_{\ell \in T} \mathrm{err}_\ell \log \ell \le x^{4000}$.
+\item[(d)] (\emph{Class number of $U(1)$}) With $h_1 = |\mathrm{Cl}_{U(1)}(J_M)|$, we have $\sum_{\ell \in T} v_\ell(h_1) \log \ell \le x^{30}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) By Lemma~\ref{reg:lem-elem-sums}(a) applied to $B_{\mathrm{odd}} \le 2^{4(N_{\mathrm{cyc}} + t + 3)^{27}} h_E$ and the class-number bound $\log h_E \le x^{30}$ from Paper~I~\cite{PaperI},
+\[
+\sum_{\ell \in T} v_\ell(B_{\mathrm{odd}})\log\ell \;\le\; 4(N_{\mathrm{cyc}} + t + 3)^{27} \log 2 + \log h_E \;\le\; 4(N_{\mathrm{cyc}} + t + 3)^{27}\log 2 + x^{30} \;\le\; x^{2000},
+\]
+where the final inequality follows from the polynomial bounds on $N_{\mathrm{cyc}}$ and $t$ in terms of $x$ in Paper~I~\cite{PaperI}.
+
+(b) Splitting the sum and applying Lemma~\ref{reg:lem-elem-sums}(a)--(b) gives
+\[
+\sum_{\ell \in T} e_\ell \log\ell \;=\; (4f + 3)r \sum_{\ell \in T} v_\ell(n_{\mathrm{Aut}})\log\ell + \sum_{\ell \in T} 2^{-\ell}\log\ell \;\le\; (4f + 3)r \log n_{\mathrm{Aut}} + 2 \;\le\; x^{999},
+\]
+using the scale bounds on $f$, $r$, and $\log n_{\mathrm{Aut}}$ from Paper~I~\cite{PaperI}.
+
+(c) Setting $c_0 = 8ft + 2 + (4t + 1)h_2^{22} + h_2$ and applying (a) together with Lemma~\ref{reg:lem-elem-sums}(a) gives
+\[
+\sum_{\ell \in T} \mathrm{err}_\ell \log\ell \;\le\; t\,x^{2000} + c_0 \log n_{\mathrm{Aut}} \;\le\; x^{4000},
+\]
+again because $t$, $f$, $h_2 = r^8$, and $\log n_{\mathrm{Aut}}$ are polynomial in $x$ with exponents well below $2000$.
+
+(d) By the class-number estimate $h_1 \le \exp(x^{30})$ for $U(1)$ at level $J_M$ from Paper~I~\cite{PaperI}, Lemma~\ref{reg:lem-elem-sums}(a) yields
+\[
+\sum_{\ell \in T} v_\ell(h_1) \log \ell \;\le\; \log h_1 \;\le\; x^{30}. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Total clearing-bound budget]\label{reg:lem-budget}
+Let $\mathrm{cb}_\ell = \mathrm{ldb}_\ell + (1 + 2t)e_\ell + \mathrm{err}_\ell + v_\ell(n_{\mathrm{Aut}})$. Then for every finite set $T$ of primes,
+\[
+\sum_{\ell \in T} \bigl(\mathrm{cb}_\ell + v_\ell(h_1)\bigr)\log\ell \;\le\; \mathcal{B}(D) \;=\; \frac{f a L^3}{mk}.
+\]
+\end{lemma}
+
+\begin{proof}
+Expanding $\mathrm{cb}_\ell$ and applying Lemma~\ref{reg:lem-sum-ldb}, Proposition~\ref{reg:prop-negligible}(b)--(d), and Lemma~\ref{reg:lem-elem-sums}(a) for $n_{\mathrm{Aut}}$ yields
+\begin{align*}
+\sum_{\ell \in T} \bigl(\mathrm{cb}_\ell + v_\ell(h_1)\bigr)\log\ell
+&\le 4 \cdot 10^6 e^{180}\, f \frac{m}{k}\, b L + (1 + 2t) x^{999} + x^{4000} + \log n_{\mathrm{Aut}} + x^{30}.
+\end{align*}
+Since $a = xb$, $m \le 2\sqrt{x}$, and $L = \log b$ satisfies $\log\log b \ge 10^{12} C_P$, the ratio of the first term to $f a L^3/(mk)$ is
+\[
+4 \cdot 10^6 e^{180} \frac{m^2}{x L^2} \;\le\; \frac{16 \cdot 10^6 e^{180}}{L^2} \;<\; \frac{1}{2}.
+\]
+For the remaining four terms, note that $t = 5r \le 15 x^5$ and $\log n_{\mathrm{Aut}} \ll f r^2 t^2 \log M \ll x^{36} L^2$, so their sum is bounded by $O(x^{4000} L^2)$. On the other hand, by the scale ledger of Paper~I~\cite[Section~4]{PaperI}, we have $x_1 \ge x^{10^6}$, $b \ge x_1^{10^6} \ge x^{10^{12}}$, $L = \log b \ge (\log x_1)^6 \ge (10^6 \log x)^6$, and $\log L = \log\log b \ge 10^{12} C_P$. Consequently,
+\[
+\mathcal{B}(D) \;=\; \frac{f a L^3}{m k} \;\ge\; \frac{x^{12} b L^3}{2\sqrt{x}\cdot 3 x^5} \;=\; \frac{1}{6} x^{13/2} b L^3 \;\ge\; \frac{1}{6} x^{10^{12}} L^3,
+\]
+which dominates the $O(x^{4000} L^2)$ remainder by a huge margin (with all implicit constants depending on $q_0, d$ absorbed via $\log L \ge 10^{12} C_P$). Hence the sum of the remaining four terms is strictly less than $\frac{1}{2}\mathcal{B}(D)$, and the total is at most $\mathcal{B}(D)$.
+\end{proof}
+
+\subsection{Lift generators, main pairs, and the one-prime twist}\label{reg:subsec-oneprime}
+
+We now assemble the representation-theoretic and Ribet-method inputs at a fixed prime $\ell$ and isomorphism $\iota\colon \C \xrightarrow{\sim} \overline{\Q}_\ell$.
+
+\begin{lemma}[Main summands for main pairs]\label{reg:lem-mainpair-summand}
+For every main pair $p = (\nu, z)$ at step $1 \le j \le m$, there exists a rank-$1$ $\ell$-adic Galois representation $T$ of $G_E$ that is a main summand for the untwisted theta lift of $\nu$ from $U(1)$ to $U(2z)$ and the constant Hecke eigensystem $1$.
+\end{lemma}
+
+\begin{proof}
+Consider the trivial rank-$1$ representation $\mathbf{1}$ of $G_E$, which is continuous, trace-nondegenerate, conjugate self-dual of parameter $1$ and empty level, has the single Hodge--Tate jump $\{0\}$ at every complex embedding, and is killed on inertia at every chosen place by the label polynomial $X - 1$ (whose unique root is $1$). By the results of Section~\ref{sec:galois}, the constant label tuple $(X - 1)$ forms a lift setting for the untwisted lift from $U(1)$ to $U(2z)$. Twisting $\mathbf{1}$ by the $\ell$-adic avatar of the $U(1)$-character of the descent pair shifts the single jump $0$ to
+\[
+0 - \bigl((1 - z) - \operatorname{sgn}_\Phi(\sigma)(-c(\sigma))\bigr) \;=\; z - 1 - \operatorname{sgn}_\Phi(\sigma)\,c(\sigma),
+\]
+where $-c$ is the weight of $\nu$ (satisfying $w_j(v) + r - t \le c(v) \le w_j(v)$ at each $v \in \Phi$ and $2 \le z \le r$). By Section~\ref{sec:galois}, this shifted jump satisfies the rank-$1$ main-summand weight conditions, so the twisted representation $T$ is a main summand for the main pair $p$.
+\end{proof}
+
+\begin{lemma}[Twist-independent spanning by lift generators]\label{reg:lem-span-generators}
+For every $1 \le j \le m$ and every twist $\vartheta$, the space of good theta lifts $\mathrm{range}\,u_j(\vartheta)$ is spanned over $\C$ by forms $y \in \mathrm{range}\,u_j(\vartheta)$ such that:
+\begin{enumerate}
+\item[(i)] there exists a tuple $c$ of label polynomials at the chosen places forming a lift setting for $O_j(\vartheta)$ such that $y$ lies in the image of the type projector of $c$, which is contained in the image of $e_0$;
+\item[(ii)] there exists a Hecke eigensystem $q$ occurring in the space of good forms on $W_m$ (independent of $\vartheta$) such that $y$ has the lift Hecke polynomials of $q$ at all split places outside the level.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By Paper~I~\cite{PaperI}, $\mathrm{range}\,u_j(\vartheta)$ is spanned by lifts $y = u_j(\vartheta)(z)$ of nonzero good Hecke eigenforms $z$ on $W_j$ that lie in the image of the idempotent of a good label tuple $c$ (since $e_0$ decomposes as the sum of the idempotents of good label tuples, each contained in $e_0$ and forming a lift setting for $O_j(\vartheta)$). Let $q$ be the Hecke eigensystem of $z$ on $W_j$. For every $1 \le j \le m$, the rank-$r$ hermitian space $W_j$ (of odd rank $r$) and the definite hermitian space $W_m$ (of signature $(r, 0)$ at every archimedean place of $E^+$) are inner forms of the same quasi-split unitary group over $E^+$ with common regular Harish-Chandra parameter $\lambda$ at infinity and isomorphic localizations $W_{j, v} \cong W_{m, v}$ at every finite place $v$, equipped with the same compact open principal level and the same local idempotent $e_0$ at the chosen places above $M = p_0 p_1$ (Paper~I~\cite{PaperI}). Because $e_0$ projects onto a sum of primitive (hence supercuspidal) types at the split chosen places above $M$, every discrete-series automorphic representation $\pi$ contributing to the space of good forms on $W_j$ has a supercuspidal local component at a split place and therefore admits a \emph{cuspidal} base change $\mathrm{BC}(\pi)$ to $\mathrm{GL}_r(\mathbb{A}_E)$~\cite[Thm.~5.4]{Labesse}. By Labesse's multiplicity-one and transfer theorem for inner forms of unitary groups~\cite[Thm.~5.4, Cor.~5.5]{Labesse}, the cuspidal base change $\mathrm{BC}(\pi)$ transfers back to an automorphic representation of algebraic weight $\lambda$ on the definite unitary group $U(W_m)$ with the same local components at all finite places (in particular surviving the identical local idempotent $e_0$ and principal level) and the same spherical Hecke eigensystem $q$ at all unramified split places. Hence $q$ occurs in the space of good forms on $W_m$, without any appeal to results outside Paper~I~\cite{PaperI} and~\cite{Labesse}. By the Hecke-compatibility of theta lifts (Paper~I~\cite{PaperI}), $u_j(\vartheta)(z)$ has the lift Hecke polynomials of $q$ at all split places outside the level.
+\end{proof}
+
+\begin{proposition}[Existence of a twist with few congruences at one prime]\label{reg:prop-one-prime}
+For each rational prime $\ell$ and each field isomorphism $\iota\colon \C \xrightarrow{\sim} \overline{\Q}_\ell$ onto a fixed algebraic closure $\overline{\Q}_\ell$ of $\Q_\ell$, there exists an $m$-fold twist $\tau$ for $D$ such that:
+\begin{enumerate}
+\item[(1)] $\gcd(\ell, \mathrm{Nm}\,Q(\tau)) = 1$;
+\item[(2)] for every $1 \le j \le m$, every ramified critical pair $p$, and every sign $s \in \{\pm 1\}$,
+\[
+\bigl|\iota\bigl(\mathrm{ratio}_p(\tau^j, s)^{-1}\bigr)\bigr|_\ell \;\le\; \exp(e_\ell \log \ell);
+\]
+\item[(3)] for every $1 \le j \le m$, the twist $\tau^j$ has denominators bounded by $\beta_\ell = \bigl(\mathrm{cb}_\ell + v_\ell(h_1)\bigr)\log\ell$ at $(\ell, \iota, j)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $\mathcal{E}$ be the set of all Hecke eigensystems $q$ occurring in the space of good forms on $W_m$. Because the space of good forms on $W_m$ is finite-dimensional over $\C$, $\mathcal{E}$ is finite. By Section~\ref{sec:galois}, for each pair $(j, q) \in \{1, \dots, m\} \times \mathcal{E}$ there exists a rank-$r$ main summand $R_{j, q}$ for the untwisted $j$-th descent pair and $q$. Likewise, by Lemma~\ref{reg:lem-mainpair-summand}, for each main pair $(p, j)$ (finitely many in number) there exists a rank-$1$ main summand $R'_{p, j}$.
+
+Apply the Twisting Theorem of Section~\ref{sec:twisting} to the finite combined family $\{R_{j, q}\} \cup \{R'_{p, j}\}$. This produces an $m$-fold twist $\tau$ such that for every $1 \le j \le m$, writing $\vartheta = \tau^j$:
+\begin{itemize}
+\item $\vartheta$ is an auxiliary twist avoiding $\Sigma_{\mathrm{bad}}(\ell)$ with ramification error at most $e_\ell$;
+\item every $R_{j, q}$ and every $R'_{p, j}$ has a short divisible crystalline Selmer group for $\vartheta^{-1}$ (of normalized length $\le e_\ell$ for all sufficiently large coefficient rings $\mathcal{O}$);
+\item for every ramified critical pair $p$ and sign $s \in \{\pm 1\}$, $\bigl|\iota(\mathrm{ratio}_p(\vartheta, s)^{-1})\bigr|_\ell \le \ell^{e_\ell} = \exp(e_\ell \log \ell)$.
+\end{itemize}
+Because $Q(\tau) = Q(\tau^1)$ consists of auxiliary places avoiding $\Sigma_{\mathrm{bad}}(\ell)$ (which includes all places above $\ell$), each place $w \in Q(\tau)$ has prime norm distinct from $\ell$, so $\gcd(\ell, \mathrm{Nm}\,Q(\tau)) = 1$, proving (1) and (2).
+
+For (3), fix $1 \le j \le m$ and set $\vartheta = \tau^j$. By Lemma~\ref{reg:lem-span-generators}, the lift space $Z = \mathrm{range}\,u_j(\vartheta)$ is spanned by lift generators attached to eigensystems $q \in \mathcal{E}$, each having main summand $R_{j, q}$ with Selmer length $\le e_\ell$. Applying the clearing-bound theorem of Section~\ref{sec:ribet} (whose local crystalline colength above $\ell$ is bounded by $r\,\mathrm{ldb}_\ell$ by Theorem~\ref{loc:thm-total-defect}(b)) yields an operator $\Lambda \in \mathrm{End}_\C(Z)$ clearing the orthogonal projection $\mathrm{pr}_Z$ with exponent $\mathrm{cb}_\ell \log \ell \le \beta_\ell$. Because increasing the exponent from $\mathrm{cb}_\ell \log \ell$ to $\beta_\ell = (\mathrm{cb}_\ell + v_\ell(h_1))\log\ell$ only relaxes the lower bound on $|\iota(\det \Lambda)|_\ell$, the first clause of Definition~\ref{intro:def-regular}(d) holds with $\beta_\ell$.
+
+Finally, let $p$ be any main pair for $j$. Its trivial lift spans a one-dimensional subspace $Z_p$ generated by a single lift generator with label tuple $(X - 1)$, eigensystem $1$, and rank-$1$ main summand $R'_{p, j}$ of Selmer length $\le e_\ell$. Theorem~\ref{ribd:denom-le-clearing}(c) therefore yields a clearing operator $\Lambda_0 \in \mathrm{End}_\C(Z_p)$ (multiplication by a nonzero scalar $\mu_p \in \C^\times$ on the one-dimensional space $Z_p$ with $|\iota(\mu_p)|_\ell \ge \exp(-\mathrm{cb}_\ell \log \ell)$) such that $|\iota(\langle y, \Lambda_0(\mathrm{pr}_{Z_p}(y')) \rangle)|_\ell \le 1$ for every $y$ integral at all places above $\ell$ and every $\iota$-integral $y'$ orthogonal to false lifts. Since the chosen compact open level $J_M$ of $U(1)$ is neat (Paper~I~\cite{PaperI}), dividing by $\mu_p$ (and accounting for any $U(1)$ class-number normalization $h_1 = |\mathrm{Cl}_{U(1)}(J_M)|$) gives $|\iota(\langle y, \mathrm{pr}_{Z_p}(y') \rangle)|_\ell \le \exp\bigl((\mathrm{cb}_\ell + v_\ell(h_1))\log\ell\bigr) = \exp(\beta_\ell)$, establishing (3).
+\end{proof}
+
+\subsection{Completion of the proof of Theorem~\ref{thm:main-regular}}\label{reg:subsec-proof-main}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-regular}]
+For each pair $\kappa = (\ell, \iota)$ consisting of a rational prime $\ell$ and a field isomorphism $\iota\colon \C \xrightarrow{\sim} \overline{\Q}_\ell$, apply Proposition~\ref{reg:prop-one-prime} to select an $m$-fold twist $\tau_\kappa$ for $D$. We verify the three conditions of Definition~\ref{intro:def-regular}(e):
+\begin{enumerate}
+\item[(i)] (\emph{Coprimality}) By Proposition~\ref{reg:prop-one-prime}(1), $\gcd(\ell, \mathrm{Nm}\,Q(\tau_\kappa)) = 1$ for every $\kappa = (\ell, \iota)$.
+\item[(ii)] (\emph{Small inverse $L$-value ratios}) Fix $1 \le j \le m$, a ramified critical pair $p$, and a sign $s \in \{\pm 1\}$. By Proposition~\ref{reg:prop-one-prime}(2), for every $\kappa = (\ell, \iota)$ we have
+\[
+\bigl|\iota\bigl(\mathrm{ratio}_p(\tau_\kappa^j, s)^{-1}\bigr)\bigr|_\ell \;\le\; \exp(e_\ell \log \ell).
+\]
+By Proposition~\ref{reg:prop-negligible}(b) and the scale inequality $x^{999} \le x_1$ from Paper~I~\cite{PaperI}, every finite set $T$ of primes satisfies
+\[
+\sum_{\ell \in T} e_\ell \log \ell \;\le\; x^{999} \;\le\; x_1.
+\]
+Hence the family $\kappa \mapsto \mathrm{ratio}_p(\tau_\kappa^j, s)^{-1}$ has logarithmic height at most $x_1$ (with archimedean multiplier $1$).
+\item[(iii)] (\emph{Denominator budget}) Define $\gamma(\ell) = \bigl(\mathrm{cb}_\ell + v_\ell(h_1)\bigr)\log\ell \ge 0$ for each prime $\ell$. By Lemma~\ref{reg:lem-budget}, every finite set $T$ of primes satisfies
+\[
+\sum_{\ell \in T} \gamma(\ell) \;\le\; \mathcal{B}(D) \;=\; \frac{f a L^3}{mk}.
+\]
+By Proposition~\ref{reg:prop-one-prime}(3), for every $1 \le j \le m$ and every $\kappa = (\ell, \iota)$, the twist $\tau_\kappa^j$ has denominators bounded by $\gamma(\ell)$ at $(\ell, \iota, j)$.
+\end{enumerate}
+Therefore $\kappa \mapsto \tau_\kappa$ is a regular family of $m$-fold twists for $D$, completing the proof of Theorem~\ref{thm:main-regular}.
+\end{proof}

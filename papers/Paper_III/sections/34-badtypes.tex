@@ -1,0 +1,226 @@
+\section{Bad types are rare}\label{sec:badtypes}
+
+In this section we show that, in the regular representation of a finite product of general linear groups $\mathrm{GL}_r(\mathbb{F}_q)$, the Plancherel share of types that fail to be good is negligible. Combining Green's character theory for $\mathrm{GL}_r(\mathbb{F}_q)$~\cite{Green} with explicit counts of squarefree, allowed, and primitive polynomials over finite fields, we prove the general bad-share bound (Theorem~\ref{thm:bad-share}) and specialize it to the admissible data of Paper~I~\cite[\S 2]{PaperI} to establish the bad-type estimate~(B3) (Proposition~\ref{prop:B3}).
+
+\subsection{Labels, Green characters, and central idempotents}\label{subsec:badtypes-green}
+
+Let $k$ be a finite field of order $q = |k|$, and let $m_0 \ge 1$ and $1 < r < q$. Write $\mathcal{M}_r(k)$ for the set of monic polynomials of degree $r$ in $k[X]$, so $|\mathcal{M}_r(k)| = q^r$.
+
+\begin{definition}[Labels, allowed polynomials, and primitive polynomials]\label{def:labels}
+Let $c \in \mathcal{M}_r(k)$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $c$ is a \emph{label} of degree $r$ if $c$ is squarefree and $c(0) \ne 0$.
+  \item $c$ is \emph{allowed} for $m_0$ if $c$ is a label of degree $r$ with no root $a \in k$ satisfying $a^{m_0} = 1$.
+  \item $c$ is \emph{primitive} of degree $r$ if $c$ is an irreducible label of degree $r$ having a root $\xi$ in an algebraic closure $\bar k$ of $k$ of exact multiplicative order $q^r - 1$.
+\end{enumerate}
+\end{definition}
+
+Let $G = \mathrm{GL}_r(k)$, whose order is $|G| = \prod_{j=0}^{r-1}(q^r - q^j) = q^{r(r-1)/2}\prod_{j=1}^r (q^j - 1)$. Fix an algebraic closure $\bar k$ of $k$ together with an injective homomorphism $\bar k^\times \hookrightarrow \C^\times$ (as in~\cite[\S 1]{Green}), which identifies Frobenius orbits of regular characters $\mathbb{F}_{q^d}^\times \to \C^\times$ with monic irreducible polynomials $P \in k[X]$ of degree $d$ satisfying $P(0) \ne 0$. By Green's classification of the complex irreducible characters of $\mathrm{GL}_r(\mathbb{F}_q)$~\cite{Green}, each label $c = \prod_{i=1}^t P_i \in \mathcal{M}_r(k)$ (with $P_i \in k[X]$ distinct monic irreducibles of degrees $d_i = \deg P_i$, $\sum_{i=1}^t d_i = r$, and $P_i(0) \ne 0$) attaches a cuspidal irreducible character $\theta_{P_i}$ of $\mathrm{GL}_{d_i}(k)$ of degree $\prod_{j=1}^{d_i - 1}(q^j - 1)$ to each factor $P_i$, and defines via Harish-Chandra (parabolic) induction from a Levi subgroup $\prod_{i=1}^t \mathrm{GL}_{d_i}(k)$ an irreducible character
+\[
+  \Xi_c = \operatorname{Ind}_{P_{d_1,\dots,d_t}}^{\mathrm{GL}_r(k)}
+          (\theta_{P_1} \boxtimes \dots \boxtimes \theta_{P_t})
+\]
+of $G$~\cite[Theorem~14]{Green}. Because the factors $P_i$ are pairwise distinct, $\Xi_c$ is irreducible, and distinct labels $c \ne c'$ yield inequivalent irreducible characters $\Xi_c \ne \Xi_{c'}$.
+
+To each label $c$ we attach the element of the group algebra $\C[G]$ given by
+\begin{equation}\label{eq:label-idem}
+  e_c = \sum_{g \in G} \frac{\Xi_c(1)}{|G|}\,\overline{\Xi_c(g)}\,g \in \C[G].
+\end{equation}
+By Schur orthogonality for irreducible characters of $G$, each $e_c$ is a central self-adjoint idempotent ($e_c \in Z(\C[G])$, $e_c^2 = e_c$, $e_c^* = e_c$), distinct labels give mutually orthogonal idempotents ($e_c e_{c'} = 0$ for $c \ne c'$), and the coefficient of $e_c$ at the identity $1 \in G$ is the Plancherel share $e_c(1) = |\Xi_c(1)|^2 / |G| > 0$.
+
+\begin{proposition}[Green's degree bound~\textup{(G)}]\label{prop:green-bound}
+For $1 < r < q$ and any label $c \in \mathcal{M}_r(k)$ of degree $r$, one has $\re\,\Xi_c(1) = \Xi_c(1) > 0$ and
+\begin{equation}\label{eq:green-weight}
+  e_c(1) = \frac{|\Xi_c(1)|^2}{|\mathrm{GL}_r(k)|}
+  \ge m := \frac{1 - r/q}{q^r}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Factor $c = \prod_{i=1}^t P_i$ into distinct monic irreducibles of degrees $d_i$ ($\sum_{i=1}^t d_i = r$). By Green's degree formula~\cite[Theorem~14]{Green},
+\[
+  \Xi_c(1) = \frac{\prod_{j=1}^r (q^j - 1)}{\prod_{i=1}^t (q^{d_i} - 1)} > 0.
+\]
+Using $|\mathrm{GL}_r(k)| = q^{r(r-1)/2}\prod_{j=1}^r (q^j - 1)$ and factoring $q^j$ from each numerator factor and $q^{2d_i}$ from each squared denominator factor (noting $\sum_{j=1}^r j = r(r+1)/2$ and $\sum_{i=1}^t 2d_i = 2r$), we find
+\[
+  \frac{|\Xi_c(1)|^2}{|\mathrm{GL}_r(k)|}
+  = \frac{\prod_{j=1}^r (q^j - 1)}{q^{r(r-1)/2}\prod_{i=1}^t (q^{d_i} - 1)^2}
+  = \frac{1}{q^r} \cdot \frac{\prod_{j=1}^r (1 - q^{-j})}{\prod_{i=1}^t (1 - q^{-d_i})^2}.
+\]
+Since $0 < 1 - q^{-d_i} < 1$, the denominator is at most $1$. By the elementary product inequality $\prod_{j=1}^r (1 - x_j) \ge 1 - \sum_{j=1}^r x_j$ for $x_j \in [0, 1]$ (immediate by induction on $r$), we have
+\[
+  \prod_{j=1}^r (1 - q^{-j})
+  \ge 1 - \sum_{j=1}^r q^{-j}
+  \ge 1 - \sum_{j=1}^r q^{-1} = 1 - \frac{r}{q},
+\]
+whence $|\Xi_c(1)|^2 / |\mathrm{GL}_r(k)| \ge (1 - r/q)/q^r = m$.
+\end{proof}
+
+Now let $I$ be a finite set of cardinality $f = |I|$, let $(k_w)_{w \in I}$ be finite fields each of order $q$, and set $\mathbf{G} = \prod_{w \in I} \mathrm{GL}_r(k_w)$, so $\C[\mathbf{G}] \cong \bigotimes_{w \in I} \C[\mathrm{GL}_r(k_w)]$. For a tuple $c = (c_w)_{w \in I}$ of labels of degree $r$, define the tensor-product idempotent $e_c = \bigotimes_{w \in I} e_{c_w} \in \C[\mathbf{G}]$, with coefficients $e_c(g) = \prod_{w \in I} e_{c_w}(g_w)$.
+
+\begin{definition}[Good tuples]\label{def:good-tuple}
+A tuple $c = (c_w)_{w \in I} \in \prod_{w \in I} \mathcal{M}_r(k_w)$ is \emph{good} (for $m_0$) if every $c_w$ is allowed for $m_0$ and at least one $c_w$ is primitive of degree $r$. Denote the set of good tuples by $\mathcal{G}(m_0, r)$.
+\end{definition}
+
+The tensor products $e_c$ ($c \in \mathcal{G}(m_0, r)$) are pairwise orthogonal central self-adjoint idempotents of $\C[\mathbf{G}]$, so $\sum_{c \in \mathcal{G}(m_0, r)} e_c$ is a central self-adjoint idempotent. Moreover, for every tuple $c$ of labels, Proposition~\ref{prop:green-bound} gives
+\begin{equation}\label{eq:tuple-idem-weight}
+  \re\,e_c(1) = \prod_{w \in I} e_{c_w}(1) \ge m^f,
+  \qquad m = \frac{1 - r/q}{q^r}.
+\end{equation}
+
+\subsection{Counting allowed and primitive polynomials}\label{subsec:badtypes-count}
+
+Fix a finite field $k$ of order $q$ and integers $m_0 \ge 1$, $1 < r < q$. Equip $\mathcal{M}_r(k)$ with the uniform weight $m = (1 - r/q)/q^r > 0$, and write $\mathcal{A}(m_0, r)$ and $\mathcal{P}(r)$ for the subsets of allowed and primitive polynomials in $\mathcal{M}_r(k)$, respectively.
+
+\begin{lemma}\label{lem:allowed-count}
+Let $k$ be a finite field of order $q$, $m_0 \ge 1$, and $r \ge 1$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $|\mathcal{M}_r(k) \setminus \mathcal{A}(m_0, r)| \le (1 + m_0 + r)\,q^{r-1}$.
+  \item If $1 < r < q$ and $(1 + m_0 + 2r)/q \le \varepsilon$, then $|\mathcal{A}(m_0, r)| \cdot m \ge 1 - \varepsilon$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Put $R = \{0\} \cup \{a \in k : a^{m_0} = 1\}$, so $|R| \le 1 + m_0$ because $X^{m_0} - 1$ has at most $m_0$ roots in $k$. Define $\mathcal{U} = \{(X - a) B : a \in R,\, B \in \mathcal{M}_{r-1}(k)\}$ and, for each $0 \le d < r$, $\mathcal{V}_d = \{P^2 B : P \in \mathcal{M}_{\lfloor(r-d)/2\rfloor}(k),\, B \in \mathcal{M}_d(k)\}$. We claim that
+\begin{equation}\label{eq:not-allowed-cover}
+  \mathcal{M}_r(k) \setminus \mathcal{A}(m_0, r)
+  \subseteq \mathcal{U} \cup \bigcup_{d=0}^{r-1} \mathcal{V}_d.
+\end{equation}
+Indeed, suppose $c \in \mathcal{M}_r(k)$ lies outside the right-hand side of~\eqref{eq:not-allowed-cover}. If $c(a) = 0$ for some $a \in R$, then $c = (X - a)B$ with $B \in \mathcal{M}_{r-1}(k)$, contradicting $c \notin \mathcal{U}$; thus $c(0) \ne 0$ and $c$ has no $m_0$-th root of unity in $k$. If $c$ is not squarefree, then $Q^2 \mid c$ for some non-unit $Q \in k[X]$, so choosing a monic irreducible factor $P \mid Q$ (of degree $\deg P \ge 1$) gives $c = P^2 B$ with $B$ monic of degree $d = \deg B = r - 2\deg P < r$ and $\deg P = \lfloor(r - d)/2\rfloor$, contradicting $c \notin \mathcal{V}_d$. Hence $c \in \mathcal{A}(m_0, r)$, proving~\eqref{eq:not-allowed-cover}.
+
+Clearly $|\mathcal{U}| \le |R|\,|\mathcal{M}_{r-1}(k)| \le (1 + m_0)q^{r-1}$. For each $0 \le d \le r - 1$, we have $2\lfloor(r-d)/2\rfloor + 2d \le r + d \le 2r - 1$, so $\lfloor(r-d)/2\rfloor + d \le r - 1$, giving $|\mathcal{V}_d| \le q^{\lfloor(r-d)/2\rfloor + d} \le q^{r-1}$. Summing over~\eqref{eq:not-allowed-cover} yields $|\mathcal{M}_r(k) \setminus \mathcal{A}(m_0, r)| \le (1 + m_0)q^{r-1} + r\,q^{r-1} = (1 + m_0 + r)q^{r-1}$.
+
+(ii) Since $|\mathcal{A}(m_0, r)| = q^r - |\mathcal{M}_r(k) \setminus \mathcal{A}(m_0, r)|$, part~(i) gives $|\mathcal{A}(m_0, r)| \ge q^r(1 - (1 + m_0 + r)/q)$. Multiplying by $m = (1 - r/q)/q^r \ge 0$ yields
+\[
+  |\mathcal{A}(m_0, r)| \cdot m
+  \ge \left(1 - \frac{1 + m_0 + r}{q}\right)\left(1 - \frac{r}{q}\right)
+  = 1 - \frac{1 + m_0 + 2r}{q} + \frac{(1 + m_0 + r)r}{q^2}
+  \ge 1 - \varepsilon. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Elementary totient bound]\label{lem:totient-log}
+For every integer $N \ge 1$, $N \le \varphi(N)\,(2\log N + 1)$.
+\end{lemma}
+
+\begin{proof}
+The case $N = 1$ is trivial. For $N \ge 2$, let $p_1 < p_2 < \dots < p_t$ be the distinct prime divisors of $N$. Inductively $p_j \ge j + 1$ for all $1 \le j \le t$. Since $x \mapsto x/(x - 1)$ decreases on $(1, \infty)$,
+\[
+  \frac{N}{\varphi(N)}
+  = \prod_{j=1}^t \frac{p_j}{p_j - 1}
+  \le \prod_{j=1}^t \frac{j + 1}{j} = t + 1.
+\]
+Meanwhile $N \ge \prod_{j=1}^t p_j \ge 2^t$, so $t \le (\log N)/(\log 2) \le 2\log N$ (as $e < 4$ gives $2\log 2 > 1$). Thus $N/\varphi(N) \le 2\log N + 1$.
+\end{proof}
+
+\begin{lemma}\label{lem:primitive-count}
+Let $k$ be a finite field of order $q$ and $r \ge 1$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $\varphi(q^r - 1) \le r \cdot |\mathcal{P}(r)|$.
+  \item If $1 < r < q$, then $|\mathcal{M}_r(k) \setminus \mathcal{P}(r)| \cdot m \le \exp\bigl(-1/(2r(2r\log q + 1))\bigr)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) In an algebraic closure $\bar k$ of $k$, the polynomial $X^{q^r - 1} - 1$ is separable (as $\gcd(q^r - 1, \operatorname{char}(k)) = 1$), so its roots form a cyclic group $\mathbb{F}_{q^r}^\times$ of order $q^r - 1$. The set $\Omega \subset \bar k^\times$ of elements of exact order $q^r - 1$ therefore has cardinality $\varphi(q^r - 1)$.
+
+Send $\xi \in \Omega$ to its minimal polynomial $c = \mathrm{minpoly}_k(\xi) \in k[X]$. Then $c$ is monic, irreducible (hence squarefree), and satisfies $c(0) \ne 0$ (since $\xi \ne 0$). Set $d = \deg c$. Because $|k(\xi)| = q^d$, we have $\xi^{q^d - 1} = 1$, so $(q^r - 1) \mid (q^d - 1)$. Conversely, $\xi \in \mathbb{F}_{q^r}$ gives $k(\xi) \subseteq \mathbb{F}_{q^r}$, so $d \mid r$ and hence $(q^d - 1) \mid (q^r - 1)$. Thus $q^d - 1 = q^r - 1$, forcing $d = r$ and $c \in \mathcal{P}(r)$. Since each $c \in \mathcal{P}(r)$ has at most $r$ roots in $\bar k$, every fiber of $\xi \mapsto \mathrm{minpoly}_k(\xi)$ has size at most $r$, giving $\varphi(q^r - 1) = |\Omega| \le r \cdot |\mathcal{P}(r)|$.
+
+(ii) Put $A = 2r(2r\log q + 1) > 0$. Since $q^r \ge 2$, we have $q^r \le 2(q^r - 1)$ and $\log(q^r - 1) \le r\log q$. Combining Lemma~\ref{lem:totient-log} (with $N = q^r - 1$) and part~(i) gives
+\[
+  q^r \le 2(q^r - 1)
+  \le 2\,\varphi(q^r - 1)\,\bigl(2\log(q^r - 1) + 1\bigr)
+  \le 2r\,|\mathcal{P}(r)|\,(2r\log q + 1) = A\,|\mathcal{P}(r)|,
+\]
+so $|\mathcal{P}(r)| / q^r \ge 1/A$. Using $m = (1 - r/q)/q^r \le 1/q^r$ and $1 - x \le e^{-x}$ yields
+\[
+  \bigl|\mathcal{M}_r(k) \setminus \mathcal{P}(r)\bigr| \cdot m
+  \le \bigl(q^r - |\mathcal{P}(r)|\bigr)\,\frac{1}{q^r}
+  = 1 - \frac{|\mathcal{P}(r)|}{q^r}
+  \le 1 - \frac{1}{A}
+  \le \exp\!\left(-\frac{1}{A}\right). \qedhere
+\]
+\end{proof}
+
+\subsection{The share of the bad types and proof of Input~(B3)}\label{subsec:badtypes-B3}
+
+\begin{theorem}\label{thm:bad-share}
+Let $I$ be a finite set of cardinality $f$, $(k_w)_{w \in I}$ finite fields of order $q$, and $m_0 \ge 1$, $1 < r < q$. If $\varepsilon, L \in \R$ satisfy $(1 + m_0 + 2r)/q \le \varepsilon \le 1$ and $2r(2r\log q + 1)\,L \le f$, then in $\C\bigl[\prod_{w \in I} \mathrm{GL}_r(k_w)\bigr]$,
+\begin{equation}\label{eq:bad-share-bound}
+  \re\!\left(1 - \sum_{c \in \mathcal{G}(m_0,r)} e_c\right)\!(1)
+  \le f\varepsilon + e^{-L}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Set $u = \bigl(2r(2r\log q + 1)\bigr)^{-1} > 0$ and $m = (1 - r/q)/q^r > 0$. For $w \in I$, let $\mathcal{A}_w = \mathcal{A}_{k_w}(m_0, r)$ and $\mathcal{N}_w = \mathcal{M}_r(k_w) \setminus \mathcal{P}_{k_w}(r)$, and put $\mathcal{A} = \prod_{w \in I} \mathcal{A}_w$, $\mathcal{N} = \prod_{w \in I} \mathcal{N}_w$. By Definition~\ref{def:good-tuple}, $\mathcal{A} \setminus \mathcal{N} \subseteq \mathcal{G}(m_0, r)$, so $|\mathcal{A}| \le |\mathcal{G}(m_0, r)| + |\mathcal{N}|$.
+
+Since $1 - \varepsilon \ge 0$, applying Lemma~\ref{lem:allowed-count}(ii) at each $w \in I$,~\eqref{eq:tuple-idem-weight} on $\mathcal{G}(m_0, r)$, and Lemma~\ref{lem:primitive-count}(ii) on each $\mathcal{N}_w$ gives
+\begin{align*}
+  (1 - \varepsilon)^f
+  &\le \prod_{w \in I} \bigl(|\mathcal{A}_w| \cdot m\bigr)
+   = |\mathcal{A}| \cdot m^f
+   \le |\mathcal{G}(m_0, r)| \cdot m^f + \prod_{w \in I} \bigl(|\mathcal{N}_w| \cdot m\bigr) \\
+  &\le \sum_{c \in \mathcal{G}(m_0, r)} \re\,e_c(1) + e^{-fu}.
+\end{align*}
+By Bernoulli's inequality $(1 - \varepsilon)^f \ge 1 - f\varepsilon$ (valid for $\varepsilon \le 1$), and $fu \ge L$ implies $e^{-fu} \le e^{-L}$. Since $1 \in \C[\mathbf{G}]$ has coefficient $1$ at the identity, rearranging gives
+\[
+  \re\!\left(1 - \sum_{c \in \mathcal{G}(m_0, r)} e_c\right)\!(1)
+  = 1 - \sum_{c \in \mathcal{G}(m_0, r)} \re\,e_c(1)
+  \le f\varepsilon + e^{-fu} \le f\varepsilon + e^{-L}. \qedhere
+\]
+\end{proof}
+
+We now specialize Theorem~\ref{thm:bad-share} to the two auxiliary level primes $p_0, p_1$ of the admissible data of Paper~I~\cite[\S 2]{PaperI}. Recall from Paper~I~\cite[\S 2]{PaperI} that the admissible tower data come equipped with an integer root-of-unity exclusion order $q_2 \ge 1$ (controlling the roots of unity excluded from local Green labels at $p_0, p_1$), and that the standing admissibility inequalities of Paper~I~\cite[\S 4]{PaperI} ensure
+\begin{equation}\label{eq:b3-standing-bounds}
+  b \ge 1000, \qquad
+  b^{10} \le p_i \le b^{11}\;\;(i \in \{0,1\}), \qquad
+  r = 2\varrho + k + 1 \ge 2, \qquad
+  f \ge 1,
+\end{equation}
+together with
+\begin{equation}\label{eq:b3-scale-bounds}
+  f(1 + q_2 + 2r) \le \frac{1}{4}\,b^2,
+  \qquad
+  414\,r^2(\log b)^2 \le f.
+\end{equation}
+For $i \in \{0, 1\}$, let $\mathcal{W}_i$ be the $f$ chosen split places of degree~$1$ above $p_i$ (so the residue field $\mathbb{F}_w$ has cardinality $|\mathbb{F}_w| = p_i$ for $w \in \mathcal{W}_i$), set $\bar G_i = \prod_{w \in \mathcal{W}_i} \mathrm{GL}_r(\mathbb{F}_w)$ and $\bar G = \bar G_0 \times \bar G_1$, and define $g_i = \sum_{c \in \mathcal{G}_i} e_c \in \C[\bar G_i]$, where $\mathcal{G}_i = \mathcal{G}(q_2, r)$ is the set of good tuples for $m_0 = q_2$. Let $\mathcal{W} = \bigsqcup_{i \in \{0,1\}} \mathcal{W}_i$ be the indexed union of all chosen places above $p_0$ and $p_1$, let $\iota \colon \bar G_0 \times \bar G_1 \xrightarrow{\sim} \prod_{(i,w) \in \mathcal{W}} \mathrm{GL}_r(\mathbb{F}_w)$ be the canonical isomorphism, and let $\rho_{\mathrm{prin}} \colon \prod_{(i,w) \in \mathcal{W}} \mathrm{GL}_r(\mathbb{F}_w) \to \mathrm{Aut}_{\C}(\mathcal{M}(Y_0))$ be the principal-level representation on the space $\mathcal{M}(Y_0)$ of automorphic forms of discrete-series type and principal level on $U(Y_0)$~\cite[\S 5]{PaperI}; the level representation $\rho$ of $\bar G = \bar G_0 \times \bar G_1$ on $\mathcal{M}(Y_0)$ is the pullback $\rho = \rho_{\mathrm{prin}} \circ \iota$ (extended linearly to $\C[\bar G]$). Let $\tilde e_0 \in \C\bigl[\prod_{(i,w) \in \mathcal{W}} \mathrm{GL}_r(\mathbb{F}_w)\bigr]$ be the good-form group-algebra idempotent summed over families $(c^{(0)}, c^{(1)}) \in \mathcal{G}_0 \times \mathcal{G}_1$, and let $e_0 = \rho_{\mathrm{prin}}(\tilde e_0) \in \mathrm{End}_{\C}(\mathcal{M}(Y_0))$ denote the resulting good-form projector.
+
+\begin{proposition}[Input~(B3): Bad types are rare]\label{prop:B3}
+For each $i \in \{0, 1\}$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $g_i$ is a central self-adjoint idempotent of $\C[\bar G_i]$.
+  \item The tensor product $g_0 \otimes g_1 \in \C[\bar G_0 \times \bar G_1] = \C[\bar G]$ acts via the level representation $\rho$ as the good-form projector $e_0 = \rho_{\mathrm{prin}}(\tilde e_0) \in \mathrm{End}_{\C}(\mathcal{M}(Y_0))$.
+  \item With $\varepsilon_i = (1 + q_2 + 2r)/p_i$, one has $\re\,(1 - g_i)(1) \le f\varepsilon_i + b^{-9} \le b^{-8}/2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) For each $w \in \mathcal{W}_i$, the idempotents $e_{c_w}$ for distinct labels are pairwise orthogonal central self-adjoint idempotents of $\C[\mathrm{GL}_r(\mathbb{F}_w)]$, so their tensor products $e_c$ ($c \in \mathcal{G}_i$) are pairwise orthogonal central self-adjoint idempotents of $\C[\bar G_i]$, and their sum $g_i$ is again a central self-adjoint idempotent.
+
+(ii) At any $s = (s_0, s_1) \in \bar G_0 \times \bar G_1$, expanding the product of sums gives
+\[
+  (g_0 \otimes g_1)(s_0, s_1)
+  = \sum_{(c^{(0)}, c^{(1)}) \in \mathcal{G}_0 \times \mathcal{G}_1}
+    \prod_{i \in \{0,1\}} \prod_{w \in \mathcal{W}_i} e_{c^{(i)}_w}(s_{i,w})
+  = \tilde e_0\bigl(\iota(s_0, s_1)\bigr).
+\]
+Thus the algebra isomorphism $\C[\bar G_0 \times \bar G_1] \xrightarrow{\sim} \C\bigl[\prod_{(i,w) \in \mathcal{W}} \mathrm{GL}_r(\mathbb{F}_w)\bigr]$ induced by $\iota$ carries $g_0 \otimes g_1$ to $\tilde e_0$. Since $\rho = \rho_{\mathrm{prin}} \circ \iota$, linearity yields
+\[
+  \rho(g_0 \otimes g_1)
+  = \sum_{s \in \bar G_0 \times \bar G_1} (g_0 \otimes g_1)(s)\,\rho_{\mathrm{prin}}\bigl(\iota(s)\bigr)
+  = \sum_{t \in \prod_{(i,w)} \mathrm{GL}_r(\mathbb{F}_w)} \tilde e_0(t)\,\rho_{\mathrm{prin}}(t)
+  = \rho_{\mathrm{prin}}(\tilde e_0) = e_0.
+\]
+
+(iii) We apply Theorem~\ref{thm:bad-share} with $I = \mathcal{W}_i$, $q = p_i$, $m_0 = q_2$, $\varepsilon = \varepsilon_i = (1 + q_2 + 2r)/p_i$, and $L = 9\log b$. We verify the hypotheses from~\eqref{eq:b3-standing-bounds}--\eqref{eq:b3-scale-bounds}: first, $q_2 \ge 1$ and $r \ge 2 > 1$, while $f \ge 1$ and $b \ge 1000$ give $r < 1 + q_2 + 2r \le f(1 + q_2 + 2r) \le \frac{1}{4}b^2 < b^{10} \le p_i$, so $1 < r < p_i$ and $\varepsilon_i \le \frac{1}{4}b^{-8} < 1$. Next, $p_i \le b^{11}$ implies $\log p_i \le 11\log b$, and $b \ge 1000 > e$ with $r \ge 2$ gives $1 < r\log b$, whence $2r\log p_i + 1 \le 23r\log b$ and therefore
+\[
+  2r(2r\log p_i + 1)\cdot 9\log b \le 18r(23r\log b)\log b = 414\,r^2(\log b)^2 \le f.
+\]
+Finally, $f\varepsilon_i = f(1 + q_2 + 2r)/p_i \le (\frac{1}{4}b^2)/b^{10} = \frac{1}{4}b^{-8}$ and $b^{-9} \le \frac{1}{1000}b^{-8} \le \frac{1}{4}b^{-8}$, so $f\varepsilon_i + b^{-9} \le b^{-8}/2$. Theorem~\ref{thm:bad-share} therefore yields
+\[
+  \re\,(1 - g_i)(1)
+  \le f\varepsilon_i + e^{-9\log b}
+  = f\varepsilon_i + b^{-9} \le \frac{b^{-8}}{2}. \qedhere
+\]
+\end{proof}

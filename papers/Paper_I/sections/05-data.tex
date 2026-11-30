@@ -1,0 +1,139 @@
+\section{Admissible data, prime sums and the main amount}\label{sec:data}
+
+This section fixes the objects on which Theorems~A, B, and~C are stated. The shared parameters, scales, and prime sums are defined in full below; the deeper objects (automorphic forms, theta lifts) are introduced briefly here and constructed in Section~\ref{sec:vacuum} and Part~II (beginning in Section~\ref{sec:objects}).
+
+\subsection{Parameters and the field}
+\begin{definition}\label{def:params}
+\emph{Parameters} $P$ are a positive multiple $q_0$ of $18480=16\cdot3\cdot5\cdot7\cdot11$ and a prime $d$
+with $q_0\mid2(d+1)$ and $q_0\nmid d+1$, i.e.\ $d\equiv q_0/2-1\pmod{q_0}$. Then $d\equiv7\pmod 8$,
+$K=\Q(\sqrt{-d})$, $\chi_K=(\cdot/d)$, and every prime $p\mid q_0$ splits in $K$.
+\end{definition}
+
+For $s\ge1$ let $l_0(s)$ be the least power of $3$ above $27s$, $T(s)=3l_0(s)2^s$, $q_1=q_0T(s)$, and $E=K(\zeta)$ with $\zeta$ of order $q_1$. The cyclotomic
+polynomial of order $q_1$ is irreducible over $K$, so $\mathrm{Gal}(E/K)\cong(\Z/q_1)^\times$; $E$ is a CM
+field, abelian over $\Q$ (it lies in $\Q(\zeta_{q_1d})$). Its infinite places form a group $\Phi$
+identified with $(\Z/q_1)^\times$; there are $f=T(s)\varphi(q_0)$ of them, and $T(s)$ of them are $\equiv1\pmod{q_0}$. For $\nu\in\Z$ prime to $q_1$ and
+$\tau\in\Phi$, $-\nu\tau$ denotes the place of class $-\nu$ times $\tau$.
+
+\subsection{Admissible data}
+\begin{definition}[Admissible data]\label{def:data}
+Admissible data $D$ for $P$ consist of integer scales $x,x_1,b$ and further objects, with:
+\begin{itemize}
+\item $(\log b)^{100}\le x$, $x^{10^6}\le x_1$, $x_1^{10^6}\le b$, $(\log x_1)^6\le\log b$, and $\log\log b\ge10^{12}C_P$
+for a constant $C_P\ge\max\bigl(64,q_0,2d+6,|\gamma-\re(L'/L(1,\chi_K))|+6,\sum_{\Phi_{q_0}(w)=0}|\log|\Phi'_{q_0}(w)||\bigr)$ depending on $P$ only;
+\item $a=xb$; the number of lifts $m$, a power of $2$ with $\sqrt x\le m\le2\sqrt x$; ranks $r\in[x^5,3x^5]$
+(a power of $3$), $k=r+1-m$, $t=5r$;
+\item the exponent $s$ with $2^s=m^{22}$, hence the field $E$ and $f$ as above, with $x^{11}\le f\le x^{12}$;
+\item the \emph{$a$-places} $\Phi_a=\{\tau\in\Phi:\tau\equiv1\ (q_0)\}$, $\#\Phi_a=T(s)$;
+\item a set of \emph{$b$-places} $\Phi_b\subset\{\tau\equiv-1\ (q_0)\}$ that is \emph{sparse} for all primes $\ell\le kt$---meaning no three places $\sigma,\tau,\rho\in\Phi_b$ satisfy $\tau/\sigma\equiv\pm\ell^i$ and $\rho/\sigma\equiv\pm\ell^j$ ($0<i<j<l_0(s)$) modulo the prime-to-$\ell$ part of $q_1$---with $\#\Phi_a\le\#\Phi_b\log b$;
+\item $q_1x_1\mid b$, and the \emph{weight} $\kappa(\tau)=b=a/x$ for $\tau\in\Phi_b$ and $\kappa(\tau)=a/x_1$ otherwise, with geometric mean $\log\bar\kappa=f^{-1}\sum_{\tau\in\Phi}\log\kappa(\tau)$;
+\item distinct level primes $p_0,p_1\in[b^{10},b^{11}]$ with $M=p_0p_1=\bar\pi_M\pi_M$ for an integer $\bar\pi_M\in\mathcal O_K$ (so $M\in[b^{20},b^{22}]$), and a prime level $N=\pi_N\bar\pi_N$ ($\pi_N\in\mathcal O_E$), all $\equiv1\pmod{q_2^2}$ with $q_2=(q_0d)^{s+6}$, satisfying
+\[
+\log N_-\;\le\;\log N\;\le\;\log N_-+\sqrt{\log b},
+\qquad
+\log N_-=m\log\bar\kappa+(m-1)\log\frac{M\,\mathrm{rd}_E}{2\pi}-\frac{15}{2}\log b,
+\]
+where $\mathrm{rd}_E$ is the root discriminant of $E$ (this implies in particular $\log N\in[m\log b,30m\log b]$);
+\item the gap $\Delta=2r^8$ and the lift weights $\kappa_j(\tau)=\kappa(\tau)+(j+\frac12)\Delta$.
+\end{itemize}
+\end{definition}
+
+\begin{proposition}\label{prop:data-exist}
+For every $0<\varepsilon<\frac1{100}$ and every sufficiently large integer $x$ there are admissible
+data $D$ with scale parameter $x$, $\log b\le 2x^\varepsilon$, $m\ge\sqrt x$ and $\log x_1\ge x^{\varepsilon/12}$.
+\end{proposition}
+
+\subsection{Prime sums, sizes and the main amount}
+Let $\Lambda_K(n)=\Lambda(n)(1-\chi_K(n))$. For $q\mid q_0$, set $\lambda_q(n)=\Lambda_K(n)\,\mathbf{1}_{n\equiv 1\pmod q}$ (so $\lambda_1=\Lambda_K$), and define the constant $c_q$ and remainder $R_q(y)$ ($y\ge 1$) by the identity
+\[
+\frac{1}{A}\sum_{1\le n\le A}\lambda_q(n)\pos{\frac{A}{n}-\frac{A}{y}}
+\;=\;\frac{\log y}{\varphi(q)}+c_q+R_q(y)
+\qquad(A\ge y\ge 1),
+\]
+where $c_1=-\gamma-1+\re(L'/L(1,\chi_K))$ (and $c_q$ is the corresponding constant for the congruence class $1\pmod q$, which cancels in the difference $R_{q_0}(x)-R_{q_0}(x_1)$ below).
+
+\begin{definition}\label{def:amounts}
+Let $\Omega=e^{\gamma-\re L'/L(1,\chi_K)}\cdot2\pi/\mathrm{rd}_E$, $\mathrm{rd}_E$ the root discriminant of $E$.
+\begin{enumerate}[label=(\alph*)]
+\item $s_{\rm fin}(y,\tau)=\sum_{1\le n\le a}\Lambda_K(n)\pos{y/n-\kappa(-n\tau)}$ (the divisibility
+asked of a derivative of order $y$ at the place $\tau$);
+\item $s_\infty(j)=\log j!+j\log(M/\Omega)$ (the archimedean size charged to a derivative of order $j$);
+\item the \emph{direction amount} $h_{\rm dir}=\sum_{\tau\in\Phi}\bigl(s_\infty(\kappa(\tau))-s_{\rm fin}(\kappa(\tau),\tau)\bigr)$;
+\item the \emph{main amount} $\main=m\,k\,h_{\rm dir}$;
+\item the \emph{expected value} $s_{\rm main}=a\bigl(\log(a/\bar\kappa)+c_1\bigr)$, where
+$\log\bar\kappa=f^{-1}\sum_{\tau\in\Phi}\log\kappa(\tau)$;
+\item the \emph{total remainder} $\rem=\sum_{\tau\in\Phi_a}\bigl(s_{\rm fin}(a,\tau)-s_{\rm main}\bigr)$;
+\item the \emph{error unit} $f\,a\log^3b$.
+\end{enumerate}
+\end{definition}
+
+\begin{remark}
+By Legendre's formula $\log j!=\sum_{n\le j}\Lambda(n)\lfloor j/n\rfloor$, so $s_\infty$ and $s_{\rm
+fin}$ are two weighted counts of prime powers: the first is what a derivative of order $j$ of a
+theta function costs in size, the second what it is guaranteed to gain in divisibility at the
+non-split primes. For a prime power $p^e$ ($e\ge 1$), $\Lambda_K(p^e)=\log p\,(1-\chi_K(p)^e)$ equals $2\log p$ when $p$ is inert in $K$ and $e$ is odd, $0$ when $p$ is inert and $e$ is even or when $p$ splits in $K$, and $\log d$ when $p=d$ is ramified in $K$ ($\chi_K(d)=0$). In particular, $\Lambda_K(p^e)=2\log p\cdot v(\pi_p)\mathbf{1}_{e\in I_p}$ (where $v(\pi_p)=1$ if $p$ is inert in $K$ and $\frac12$ if $p=d$, and $I_p$ is the set of odd $e\ge 1$ if $p$ is inert, all $e\ge 1$ if $p=d$, and $\emptyset$ if $p$ splits in $K$), which is the exact formula used throughout Sections~\ref{sec:composite} and~\ref{sec:size}. On average $\Lambda_K$ and $\Lambda$ agree, and the deviation is measured by $R_q$.
+\end{remark}
+
+\begin{lemma}\label{lem:totalRemainder}
+$\rem=a\bigl(\#\Phi_b\,(R_{q_0}(x)-R_{q_0}(x_1))+\#\Phi_a\,R_1(x_1)\bigr)$.
+\end{lemma}
+\begin{proof}
+For $\tau\in\Phi_a$ and $n$ prime to $q_1$, the place $-n\tau$ is a $b$-place only if $-n\tau\equiv-1$,
+i.e.\ $n\equiv1\pmod{q_0}$; and for $n\equiv1\pmod{q_0}$, multiplication by $-n$ is a bijection from
+$\{\tau\in\Phi_a:-n\tau\in\Phi_b\}$ onto $\Phi_b$. (For $n$ not prime to
+$q_1$, $\Lambda_K(n)=0$ since every prime dividing $q_1$ divides $q_0$ or $2\cdot3$ and splits in $K$.)
+Since $\kappa(-n\tau)\in\{a/x,a/x_1\}$,
+\[
+\sum_{\tau\in\Phi_a}s_{\rm fin}(a,\tau)=\#\Phi_a\sum_{n\le a}\lambda_1(n)\pos{\tfrac an-\tfrac a{x_1}}
++\#\Phi_b\sum_{n\le a}\lambda_{q_0}(n)\Bigl(\pos{\tfrac an-\tfrac ax}-\pos{\tfrac an-\tfrac a{x_1}}\Bigr).
+\]
+By the defining identity for $R_q$ above with $A=a$, the first sum is $a(R_1(x_1)+\log x_1+c_1)$ and the bracket
+sums to $a\bigl(R_{q_0}(x)-R_{q_0}(x_1)+\log(x/x_1)/\varphi(q_0)\bigr)$. On the other hand
+$\log(a/\bar\kappa)=\log x_1+\frac{\#\Phi_b}{f}\log(x/x_1)$ because $\kappa=a/x$ on $\Phi_b$ and $a/x_1$
+elsewhere, so, using $f=\#\Phi_a\varphi(q_0)$,
+$\#\Phi_a s_{\rm main}=a\#\Phi_a(\log x_1+c_1)+a\#\Phi_b\log(x/x_1)/\varphi(q_0)$. Subtracting gives the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:main-nonneg}
+$x^4fa\le\main$; in particular $\main\ge0$.
+\end{lemma}
+\begin{proof}
+Write $L=\log b$. For every $y\le a\le b^2$, Stirling's trivial bound $y!\le y^y\le b^{2y}$ gives $0\le\log y!\le 2yL$. Moreover, since $E=K(\zeta_{q_1})$ has root discriminant $\mathrm{rd}_E\in[x^{10},x^{12}]$ (from $q_1\ge m^{22}\ge x^{11}$ and $q_1 d\le x^{12}$) and $|\gamma-\re(L'/L(1,\chi_K))|+6\le C_P\le\log x$, we have $x^{-13}\le\Omega\le 1$, which together with $M\in[b^{20},b^{22}]$ and $x^{13}\le b$ yields $20L\le\log(M/\Omega)\le 23L$; hence $20yL\le s_\infty(y)\le 25yL$. On the other hand, for every $\tau\in\Phi$ and $y=\kappa(\tau)\le b$, every term with $n\ge x_1$ vanishes because $\kappa(-n\tau)\ge a/x_1\ge y/n$; hence
+\[
+0\;\le\;s_{\rm fin}(y,\tau)\;\le\;y\sum_{1\le n\le x_1}\frac{\Lambda_K(n)}{n}\;\le\;2y\sum_{1\le n\le x_1}\frac{\Lambda(n)}{n}\;\le\;4y\log x_1\;\le\;yL,
+\]
+using $4\log x_1\le 10^6\log x_1\le\log b=L$. Subtracting yields $s_\infty(\kappa(\tau))-s_{\rm fin}(\kappa(\tau),\tau)\ge 19\kappa(\tau)L\ge\kappa(\tau)L$ for all $\tau\in\Phi$. Restricting the sum defining $h_{\rm dir}$ to $\tau\in\Phi_b$ (where $\kappa(\tau)=b$) and using $\#\Phi_a\le\#\Phi_b L$ (Definition~\ref{def:data}) gives
+\[
+h_{\rm dir}\;\ge\;\sum_{\tau\in\Phi_b}bL\;=\;bL\,\#\Phi_b\;\ge\;b\,\#\Phi_a.
+\]
+Since $f=\varphi(q_0)\#\Phi_a$, $a=xb$, $m\in[\sqrt x,2\sqrt x]$, and $k=r+1-m\ge x^5-2\sqrt x\ge e^{-2}x^5$, we conclude that
+\[
+\main\;=\;mk\,h_{\rm dir}\;\ge\;mk\,b\,\#\Phi_a\;=\;\frac{mk}{\varphi(q_0)x}\,fa\;\ge\;\frac{e^{-2}x^{1/2}}{\varphi(q_0)}\,x^4fa\;\ge\;x^4fa,
+\]
+because $x^{1/2}\ge e^2\varphi(q_0)$ follows from $10^{12}C_P\le\log\log b\le\frac1{100}\log x$.
+\end{proof}
+
+\subsection{Forms, lifts and the target lattice}\label{subsec:forms}
+The following objects are constructed in Section~\ref{sec:vacuum} and Part~II; we describe them here only as far as the statements of Theorems~A--C require.
+\begin{itemize}
+\item $X_0,\dots,X_m$ are definite hermitian spaces over $E$ of ranks $n_j=k+j(t+1)$, and
+$Y_0,\dots,Y_m$ hermitian spaces with $Y_j$ of rank $r+jt$; $Y_m\subset X_m$ is definite.
+\item \emph{Source forms} are algebraic modular forms on $U(X_0)$ of weight $(a,0,\dots,0)$ at the
+$a$-places and $0$ elsewhere, of a principal level at chosen places; the \emph{ramified} source forms
+$\mathcal S$ are those whose mean under the scalings at the primes dividing $\pi_N$ vanishes.
+\item \emph{Target forms} $\mathcal T$ are the good forms of principal level on $U(Y_0)$
+(image of a central idempotent $e_0$ of a finite group $\bar G$); $d_T=\dim\mathcal T$.
+\item For a twist $\vartheta$ (an automorphic character of $U(1)$ of weight $0$, tamely ramified
+on a finite set $Q(\vartheta)$ of places), $\Theta_\vartheta:\mathcal T\to\mathcal F(Y_m)$ is the
+chain of $m$ theta lifts $Y_0\to Y_1\to\dots\to Y_m$ twisted by $\vartheta,\vartheta^2,\dots,\vartheta^m$; $\vartheta$ is \emph{$m$-fold} if $\vartheta,\dots,\vartheta^m$ are all twists.
+\item The \emph{target lattice} is the twisted lattice on $\mathcal T$ with twists
+the $m$-fold twists, maps $\Theta_\vartheta$, $\vartheta$ allowed at $l$ iff $l\nmid\mathrm{Nm}\,Q(\vartheta)$,
+integral vectors the forms whose values are $l$-adically integral (Weyl gauge $\le1$), and the
+Petersson-type product on $\mathcal F(Y_m)$, which is rational in suitable coordinates.
+\item The \emph{normalised Poincar\'e maps} $\mathfrak p_g:\mathcal S\to\mathcal T$, $g\in\bar G$, are
+$\mathfrak p_g=g\cdot c_B\,c_{\rm ss}^{-1}\#\bar G\,e_0\mathcal P$, where $\mathcal P$ is the
+Poincar\'e series map from forms on $X_0$ to forms on $Y_0$, $c_{\rm ss}\ne0$ the constant of the seesaw
+identity, and $c_B=\prod_l l^{-g_l}$ the \emph{gain factor}, $g_l=\lfloor\mathrm{gain}_l-\mathrm{err}_l\rfloor$, over the
+non-split primes $l<x_1$ and $l=N$.
+\item $\mathcal S^{\rm int}\subset\mathcal S$ denotes the ramified source forms integral at every $\iota$.
+\end{itemize}

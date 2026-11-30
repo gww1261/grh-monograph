@@ -1,0 +1,622 @@
+\section{Unified floor-and-shell sieve systems: gauges, quadric Plancherel, and dyadic shells}\label{sec:frames-foundations}
+
+Throughout this section, $A$ denotes an abstract \emph{place}: a locally compact commutative ring with continuous involution $a\mapsto a^*$, Haar volume $\mathrm{vol}$ on $A$, multiplicative modulus $|\cdot|:A\to[0,\infty)$ scaling Haar volume via $d(ux)=|u|\,dx$ for $u\in A^\times$, a fixed trace-one element $\tau\in A$ ($\tau+\tau^*=1$), a skew unit $\delta\in A^\times$ ($\delta^*=-\delta$), Haar measure $\mu_{\mathrm{skew}}$ on the skew-adjoint subspace $A_-=\{a\in A:a^*=-a\}$ normalized so that $(\beta_1,\beta_2)\mapsto \tau\delta^{-1}\beta_1+\beta_2$ pushes $\mu_{\mathrm{skew}}\times\mu_{\mathrm{skew}}$ forward to $\mathrm{vol}$ on $A$, a unitary additive character $\psi:A\to\C^\times$, and a Plancherel constant $c_P\ge 1$. In applications $A$ is either $\C$ at a real place or a finite product of finite places read as a single semilocal ring.
+
+Fix a shape $\mathfrak{s}$ with $\varrho\ge 0$ hyperbolic pairs $(e_a,e_a^*)$ ($0\le a<\varrho$), frame length $n=\varrho+1$, middle orthonormal block $X_0$ indexed by a finite set $\kappa$ of cardinality $k=|\kappa|$, distinguished norm-negative middle vector $z$ orthogonal to $X_0$, and total rank $r=2\varrho+k+1$. Let $I_{\mathrm{B}}$ be the resulting basis index set, with $e_a$ at level $a$ and floor $a$, the middle block $X_0\oplus Az$ at level $\varrho$ (with $z$ at floor $\varrho$ and $X_0$ at floor $\varrho+1$), and $e_a^*$ at level $2\varrho-a$ and floor $a$. Let $J=J_{\mathrm{split}}\in M_{I_{\mathrm{B}}}(A)$ be the invertible Hermitian Gram matrix of the form $\langle v,w\rangle=v^*Jw$, and let $G=U(J)$ be its unitary group. The frame vectors are $f_b=e_b$ for $0\le b<\varrho$ and $f_\varrho=z$. For each $l\ge 0$:
+\begin{itemize}
+\item $G^{(l)}\le G$ is the subgroup fixing all basis vectors of floor $<l$; in particular $G^{(0)}=G$, $H=G^{(n)}=G^{(\varrho+1)}$ fixes the hyperbolic pairs and $z$, and $G^{(l)}=\{1\}$ for $l>n$.
+\item $U_{(<l)}\le G$ is the unipotent subgroup acting upper-unitriangularly on $e_0,\dots,e_{\min(l,\varrho)-1}$ and fixing all coordinates of floor $\ge l$ on vectors orthogonal to $e_0,\dots,e_{\min(l,\varrho)-1}$ (for $l\ge\varrho$, $U_{(<l)}=U$ is the Bessel unipotent subgroup), and $R^{(l)}=G^{(l)}U_{(<l)}\le G$ (for $l\le n$, the subgroup acting upper-unitriangularly on $f_0,\dots,f_{l-1}$; for $l>n$, $R^{(l)}=U$).
+\item For $0\le a<\varrho$, $N_a=G^{(a)}\cap U_{(<a+1)}$ is the Heisenberg group of floor $a$, parametrized by $n_a(\omega,\beta)$ with $\omega\in V_{a+1}$ (the span of basis vectors of floor $\ge a+1$, of rank $r_a=k+1+2(\varrho-(a+1))$) and $\beta\in A_-$, acting on $e_a^*$ by $(n_a(\omega,\beta)-1)e_a^*=\omega+(\beta-\tau\langle\omega,\omega\rangle)e_a$, with Haar measure $\eta_a$ obtained by pushing forward $d\omega\,d\mu_{\mathrm{skew}}(\beta)$. For $a\ge\varrho$, we set $\eta_a=\delta_1$.
+\item $V_l\subset A^{I_{\mathrm{B}}}$ is the span of basis vectors of floor $\ge l$ (carrying Haar volume $\mu_{\mathrm{fl},l}$), and for $l\le\varrho$, $Y^{(l)}$ is the quotient of $\{v\in A^{I_{\mathrm{B}}}:\langle e_b,v\rangle=0\text{ for all }b<l\}$ by $\mathrm{span}\{e_0,\dots,e_{l-1}\}$.
+\end{itemize}
+For a sequence of units $p:\N\to A^\times$ and $j\ge 0$, let $w_p^{(j)}\in G$ be the Weyl element sending $e_a\mapsto p_a e_a^*$ and $e_a^*\mapsto (p_a^*)^{-1}e_a$ for $a<\min(j,\varrho)$ and fixing all other basis vectors, and let $w_{p,q}^{(j)}=(w_q^{(j)})^{-1}w_p^{(j)}$ be the diagonal isometry scaling $e_a$ by $p_a/q_a$ and $e_a^*$ by $(q_a/p_a)^*$ for $a<\min(j,\varrho)$. For $a<\varrho$ and $t\in A^\times$, let $w_a(t)$ be the single-floor Weyl element on floor $a$, and let $\omega_a$ be the pushforward of $|t|^{r_a}\,dt$ along $t\mapsto w_a(t)^{-1}$. For $b<n$, the orbit map is $\pi_b(\sigma)=\sigma^{-1}f_b$. Given a family of $s$-finite measures $\mu_a$ on $G$, we write $\mathop{\ast^{\downarrow}}_{a=l}^{l+i-1}\mu_a=\mu_{l+i-1}\ast\cdots\ast\mu_l$ and $\mathop{\ast^{\uparrow}}_{a=0}^{j-1}\mu_a=\mu_0\ast\cdots\ast\mu_{j-1}$ (with empty convolutions equal to $\delta_1$).
+
+\subsection{Place data, floor measures, and group-measure invariance}\label{fra:subsec-levels}
+
+\begin{definition}[Place datum, floor measures, and depth]\label{fra:def-place-datum}
+A \emph{place datum} $F$ over $(A,\mathfrak{s},J)$ with $m\ge 0$ auxiliary hyperbolic pairs and orthonormal index set $\iota$ consists of: a hyperbolic basis of $X_0\oplus Az$ with $m+1$ hyperbolic pairs and orthonormal vectors indexed by $\iota$ (giving a basis $B_{\mathrm{fl},b}$ of $V_b$ and quadric disintegration measures $\sigma_{\mathrm{fl},b}=\sigma_{\mathrm{fl},b,\delta\langle f_b,f_b\rangle}$ on $V_b$ for $b<n$); $s$-finite measures $\theta_\varrho$ on $G^{(\varrho)}$ and $\mu_H\neq 0$ on $H$; a self-adjoint level unit $M=M_F\in A^\times$ ($M^*=M$); an open set $\mathcal{C}_F\subset A^{I_{\mathrm{B}}}\times A^{I_{\mathrm{B}}}$ of \emph{close pairs} containing $(0,0)$ with compact closure; a compact \emph{box} $K_F\subset G$; and a measurable set $\mathcal{P}_F\subset G$ of \emph{positions}, subject to:
+\begin{enumerate}[label=(\roman*)]
+\item $\theta_\varrho$ is concentrated on $G^{(\varrho)}$ and $(\pi_\varrho)_*\theta_\varrho=\sigma_{\mathrm{fl},\varrho}$;
+\item $\mu_H$ is concentrated on $H$, right-$H$-invariant, and satisfies $\mu_H(\{h\in G:\exists u\in U,\,uhg\in K_F\})\le 1$ for every $g\in G$.
+\end{enumerate}
+The \emph{floor measures} $\theta_l$ ($l\ge 0$) on $G$ are defined by
+\[
+\theta_l =
+\begin{cases}
+\omega_l\ast\eta_l, & l<\varrho,\\
+\theta_\varrho, & l=\varrho,\\
+\mu_H, & l=n=\varrho+1,\\
+\delta_1, & l>n.
+\end{cases}
+\]
+We set $\mu_{l,i}=\mathop{\ast^{\downarrow}}_{a=l}^{l+i-1}(\eta_a\ast\theta_a)$, $\mu_G=\mu_{0,\varrho+2}$, and $\nu_l=\mathop{\ast^{\downarrow}}_{a=l}^{\varrho+1}\theta_a$. A point $g\in G$ is \emph{near at $j$}, written $\mathrm{Near}_F(j,g)$, if $R^{(j)}g\cap K_F\neq\emptyset$. Let $p_{\mathrm{blk}}=2m+2$ be the block rank, $I_{\mathrm{free},F}=\{0,\dots,|\iota|-2p_{\mathrm{blk}}-1\}$ the index set of the free orthonormal subspace $X'\subset X_0\oplus Az$ of rank $d_{\mathrm{free}}=|I_{\mathrm{free},F}|$, and $E_{X'}:A^{I_{\mathrm{free},F}}\to A^{I_{\mathrm{B}}}$ the inclusion of $X'$ (writing $y_{X'}=E_{X'}^*Jy$). A vector $\omega\in A^{I_{\mathrm{B}}}$ is \emph{short from $g,g'$} if $(g^{-1}\omega,(g')^{-1}\omega)\in\mathcal{C}_F$, and \emph{stable at level $l$ for $(g,g')$} if $\omega$ is orthogonal to $e_0,\dots,e_{l-1}$ and there exists $\omega'\equiv\omega\pmod{\mathrm{span}\{e_b:b<l\}}$ with $(g^{-1}\omega,(g')^{-1}\omega')\in\mathcal{C}_F$. For $a<\varrho$ and $x,y\in G$, the \emph{stable-product set} and \emph{depth} are
+\[
+\mathfrak{d}_a(x,y)=\{\langle e_a,\omega\rangle:\omega\text{ is stable at level }a\text{ for }(x,xy)\},
+\qquad
+\mathrm{depth}_F(a,x,y)=\mathrm{vol}(\mathfrak{d}_a(x,y))^{-1}.
+\]
+With volume exponent $s_{\mathrm{vol}}=\pos{d_{\mathrm{free}}-(3n+1+m)}=\max(0,d_{\mathrm{free}}-(3n+1+m))$, the \emph{depth weight} of length $j$ is $\wp_j(x,y)=\prod_{a<\min(j,\varrho)}\mathrm{depth}_F(a,x,y)^{-s_{\mathrm{vol}}}$. For $g,z\in G$ and $v\in M_{\varrho\times d_{\mathrm{free}}}(A)$, the \emph{common vectors} are $W_F(g,z,v)=\{\omega\in A^{I_{\mathrm{free},F}}:v\omega=0\text{ and }E_{X'}\omega\text{ is short from }g,gz\}$, and the \emph{product differences} are $\mathcal{D}_F=\{M^{-1}(\langle z_1,z_1'\rangle-\langle z_2,z_2'\rangle):(z_1,z_2),(z_1',z_2')\in\mathcal{C}_F\}$. Finally, for $l\ge 0$ and $u\in A^\times$, the \emph{floor modulus} is $\Delta_F(l,u)=|u|^{r_l+1/2}$, with default $\Delta_F(l)=\Delta_F(l,M)$.
+\end{definition}
+
+\begin{lemma}[Orbit pushforward of floor measures]\label{fra:lem-orbit-pushforward}
+For every $b<n$ and every $s\in G^{(b)}$, both $\sigma\mapsto\pi_b(\sigma)=\sigma^{-1}f_b$ and $\sigma\mapsto s\pi_b(\sigma)$ push $\theta_b$ forward to the quadric measure $\sigma_{\mathrm{fl},b}$.
+\end{lemma}
+\begin{proof}
+For $b=\varrho$ the claim for $\pi_\varrho$ is axiom (i) of Definition~\ref{fra:def-place-datum}. For $b=a<\varrho$, order the basis of $V_a$ as $(e_a,e_a^*)$ followed by the basis of $V_{a+1}$. In this basis, $J|_{V_a}$ is the orthogonal sum of a hyperbolic plane and $J_{a+1}=J|_{V_{a+1}}$. Since $\sigma_{\mathrm{fl},a}$ and the pushforward of the flat-chart quadric measure $\sigma_{\mathrm{flat},a,0}$ both disintegrate $\mu_{\mathrm{fl},a}$ along $v\mapsto\langle v,v\rangle$, uniqueness of disintegration gives $\sigma_{\mathrm{fl},a}=\chi_*(dt\,du\,d\mu_{\mathrm{skew}}(\beta))$, where the flat chart $\chi(t,v,\beta)$ has coordinates $(t\beta-(t^*)^{-1}\tau\langle v,v\rangle,t)$ on $(e_a,e_a^*)$ and $v$ on $V_{a+1}$. Direct matrix multiplication shows that for $t\in A^\times$, $u\in V_{a+1}$, and $\beta\in A_-$,
+\[
+\chi(t,tu,\beta)=n_a(u,\beta)w_a(t)e_a.
+\]
+For any measurable $\Phi:A^{I_{\mathrm{B}}}\to[0,\infty]$, integrating $\Phi(\pi_a(w_a(t)^{-1}n_a(u,\beta)))$ against the measure $|t|^{r_a}\,dt\,du\,d\mu_{\mathrm{skew}}(\beta)$ and applying the measure-preserving substitutions $u\mapsto -u$ and $\beta\mapsto c(u)-\beta$, coming from $n_a(-u,\beta)^{-1}=n_a(u,c(u)-\beta)$, yields
+\[
+\int\Phi\circ\pi_a\,d\theta_a
+=\int_{A^\times}|t|^{r_a}\int_{V_{a+1}}\int_{A_-}\Phi(\chi(t,tu,\beta))\,d\mu_{\mathrm{skew}}(\beta)\,du\,dt.
+\]
+The linear rescaling $u\mapsto tu$ on the $r_a$-dimensional space $V_{a+1}$ has Jacobian $|t|^{-r_a}$, which cancels $|t|^{r_a}$ and recovers $\int\Phi\,d\sigma_{\mathrm{fl},a}$.
+
+For $s\in G^{(b)}$, left multiplication by $s$ preserves both $\mu_{\mathrm{fl},b}$ (as the $V_b$-block of a unitary operator) and the Hermitian form $J$. Hence the pushed-forward disintegration $s_*\sigma_{\mathrm{fl},b,\beta}$ is again a disintegration of $\mu_{\mathrm{fl},b}$ along $J$, so uniqueness forces $s_*\sigma_{\mathrm{fl},b}=\sigma_{\mathrm{fl},b}$. Composing with $(\pi_b)_*\theta_b=\sigma_{\mathrm{fl},b}$ completes the proof.
+\end{proof}
+
+\begin{proposition}[Weyl-ratio scaling and floor-measure invariance]\label{fra:prop-measure-invariance}
+Let $F$ be a place datum.
+\begin{enumerate}[label=(\alph*)]
+\item For every $j\le\varrho$, sequences $p,q:\N\to A^\times$, and measurable $\Phi:G\to[0,\infty]$,
+\[
+\int_G \Phi(w_{p,q}^{(j)}x)\,d\nu_0(x)
+=\Bigl(\prod_{a=0}^{j-1}\Bigl|\frac{p_a}{q_a}\Bigr|^{k+2(\varrho-a)}\Bigr)\int_G\Phi(x)\,d\nu_0(x).
+\]
+\item Let $S\le G$ contain $G^{(l)}$. If $f:G\to[0,\infty]$ is measurable and left-$(R^{(l+1)}\cap S)$-invariant, then $\int f(xs)\,d\theta_l(x)=\int f(x)\,d\theta_l(x)$ for every $s\in R^{(l)}\cap S$.
+\item Whenever $l+i=\varrho+2$, the measure $\mu_{l,i}$ is right-$G^{(l)}$-invariant; in particular $\mu_G$ is right-invariant on $G$. Moreover, for every $j\ge 0$, $\mu_{0,j}=(\mathop{\ast^{\uparrow}}_{a=0}^{j-1}\eta_a)\ast(\mathop{\ast^{\downarrow}}_{a=0}^{j-1}\theta_a)$.
+\item Assume $\mu_G$ is a Haar measure on $G$. More generally, if $\mu_G=\rho\ast\nu$ for $s$-finite measures $\rho,\nu$ on $G$ with $\rho\neq 0$ concentrated on a subgroup $S\le G$ and right-$S$-invariant, and $s\in G$ satisfies $\delta_s\ast\rho=\rho\ast\delta_s$, then $\int_G\Phi(sg)\,d\nu(g)=\int_G\Phi(g)\,d\nu(g)$ for every measurable left-$S$-invariant $\Phi:G\to[0,\infty]$. In particular, for $j\le\varrho+2$, $\int_G\Phi((w_p^{(j)})^{-1}g)\,d\mu_{0,j}(g)=\int_G\Phi(g)\,d\mu_{0,j}(g)$ for every left-$G^{(j)}$-invariant $\Phi$, and for $l\le\varrho$ and $\sigma\in G^{(l+1)}$, $\int_G\Phi(\sigma y)\,d\rho_{l+1}(y)=\int_G\Phi(y)\,d\rho_{l+1}(y)$ for every left-$U_{(<l+1)}$-invariant $\Phi$, where $\rho_{l+1}=(\mathop{\ast^{\uparrow}}_{a=l+1}^{\varrho}\eta_a)\ast\nu_0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Induct on $j$. For $j=0$, $w_{p,q}^{(0)}=1$. For $j+1\le\varrho$, since $\theta_a$ is concentrated on $G^{(a)}$ and $w_j(c)^{-1}$ commutes with $G^{(j+1)}$, we factor $\nu_0=\omega_j\ast\mu$ with $\mu=(\mathop{\ast^{\downarrow}}_{a=j+1}^{\varrho+1}\theta_a)\ast\eta_j\ast(\mathop{\ast^{\downarrow}}_{a=0}^{j-1}\theta_a)$. Setting $r=p_j/q_j$, comparing matrix entries gives $w_{p,q}^{(j+1)}w_j(rc)^{-1}=w_{p,q}^{(j)}w_j(c)^{-1}$ for all $c\in A^\times$. Substituting $c\mapsto rc$ in the $c$-integral against $|c|^{r_j}\,dc$ introduces the Jacobian $|r|\cdot |r|^{r_j}=|r|^{r_j+1}=|r|^{k+2(\varrho-j)}$, and the induction hypothesis completes the step.
+
+(b) Write $s=\gamma\nu$ with $\gamma\in G^{(l)}$ and $\nu\in U_{(<l)}$. For $x\in G^{(l)}$, the conjugate $(x\gamma)\nu(x\gamma)^{-1}$ lies in $U_{(<l)}\cap S\le R^{(l+1)}\cap S$, so $f(x\gamma\nu)=f(x\gamma)$. If $l<n$, left-$(R^{(l+1)}\cap G^{(l)})$-invariance implies $f|_{G^{(l)}}=f_0\circ\pi_l$ for a measurable $f_0$, and Lemma~\ref{fra:lem-orbit-pushforward} gives
+\[
+\int f(x\gamma)\,d\theta_l(x)=\int f_0(\gamma^{-1}\pi_l(x))\,d\theta_l(x)=\int f_0\,d\sigma_{\mathrm{fl},l}=\int f\,d\theta_l.
+\]
+If $l=n$, $\theta_n=\mu_H$ is right-$H$-invariant; if $l>n$, $G^{(l)}=\{1\}$.
+
+(c) Induct on $i$. For $i=0$, $l\ge\varrho+2$ so $G^{(l)}=\{1\}$. For $i+1$, write $\mu_{l,i+1}=\rho\ast\theta_l$ with $\rho=\mu_{l+1,i}\ast\eta_l$. Every $t\in R^{(l+1)}\cap G^{(l)}$ factors as $t=un$ with $u\in G^{(l+1)}$ and $n\in N_l$. Since $u$ commutes with $\eta_l$ and fixes $\mu_{l+1,i}$ by induction while $n$ fixes $\eta_l$, we get $\rho\ast\delta_t=\rho$. Thus the $\rho$-average $\mathrm{avg}(y)=\int f(xy)\,d\rho(x)$ is left-$(R^{(l+1)}\cap G^{(l)})$-invariant, so (b) with $S=G^{(l)}$ gives right-$G^{(l)}$-invariance of $\rho\ast\theta_l$. The factorization of $\mu_{0,j}$ follows by induction on $j$ because $\eta_j\ast\theta_j$ is supported on $G^{(j)}$, whose conjugation action preserves each $\eta_a$ ($a<j$), so $\eta_j\ast\theta_j$ commutes with $\mathop{\ast^{\uparrow}}_{a=0}^{j-1}\eta_a$.
+
+(d) Given $\mu_G=\rho\ast\nu$ with $\rho\neq 0$ concentrated on $S\le G$, right-$S$-invariant, and commuting with $\delta_s$, choose a measurable $f>0$ with $\int f\,d\mu_G<\infty$ and set $\mathrm{avg}(g)=\int f(yg)\,d\rho(y)$. Then $\mathrm{avg}$ is left-$S$-invariant and $0<\mathrm{avg}(g)<\infty$ for $\nu$-a.e.\ $g$. For any $s$-finite $\mu$ with $\mu_G=\rho\ast\mu$, Fubini gives $\int\Phi(x)\mathrm{avg}(x)^{-1}f(x)\,d\mu_G(x)=\int\Phi\,d\mu$. Since $\mu_G$ is left-invariant and $\delta_s$ commutes with $\rho$, both $\mu=\nu$ and $\mu=\delta_s\ast\nu$ satisfy $\mu_G=\rho\ast\mu$, yielding $\int\Phi(sg)\,d\nu(g)=\int\Phi(g)\,d\nu(g)$. The first specialization takes $S=G^{(j)}$, $\rho=\mu_{j,\varrho+2-j}$ (non-zero by Lemma~\ref{fra:lem-orbit-pushforward} and $\mu_H\neq 0$, right-$G^{(j)}$-invariant by (c)), $\nu=\mu_{0,j}$, and $s=(w_p^{(j)})^{-1}$ (which commutes with $G^{(j)}$). The second takes $S=U_{(<l+1)}$, $\rho=\mathop{\ast^{\uparrow}}_{a=0}^{l}\eta_a$ (non-zero, right-$U_{(<l+1)}$-invariant, and satisfying $\rho\ast\rho_{l+1}=\mu_G$ by (c)), $\nu=\rho_{l+1}$, and $s=\sigma\in G^{(l+1)}$ (whose conjugation action preserves each $\eta_a$ for $a\le l$).
+\end{proof}
+
+\subsection{Size filtrations, induced lengths, and two-gauge comparison}\label{fra:subsec-gauges}
+
+\begin{definition}[Size filtration, balanced vectors, and two-gauge nearness]\label{fra:def-size-filtration}
+A \emph{size filtration} $S=(\mathcal{O}_{\mathrm{sz},S}(i))_{i\in\N}$ on $A$ consists of subsets $\mathcal{O}_{\mathrm{sz},S}(i)\subset A$ such that:
+\begin{enumerate}[label=(\roman*)]
+\item $\mathcal{O}_{\mathrm{sz},S}(i)\cdot\mathcal{O}_{\mathrm{sz},S}(j)\subseteq\mathcal{O}_{\mathrm{sz},S}(i+j)$;
+\item any sum of at most $r+1$ elements of $\mathcal{O}_{\mathrm{sz},S}(i)$ lies in $\mathcal{O}_{\mathrm{sz},S}(i+1)$;
+\item $x\in\mathcal{O}_{\mathrm{sz},S}(i)\iff -x\in\mathcal{O}_{\mathrm{sz},S}(i)\iff x^*\in\mathcal{O}_{\mathrm{sz},S}(i)$, and $0,1\in\mathcal{O}_{\mathrm{sz},S}(i)$ for all $i$;
+\item every entry of $J$ and $J^{-1}$ lies in $\mathcal{O}_{\mathrm{sz},S}(1)$.
+\end{enumerate}
+Let $\mathcal{V}_{\mathrm{sz},S}(i)$ and $\mathcal{M}_{\mathrm{sz},S}(i)$ denote vectors and matrices with all entries in $\mathcal{O}_{\mathrm{sz},S}(i)$. A vector $y\in A^{I_{\mathrm{B}}}$ has \emph{length $\le i$ at $g$} if $g^{-1}y\in\mathcal{V}_{\mathrm{sz},S}(i)$, and \emph{induced length $\le i$ on $Y^{(l)}$ at $g$} if some $y'\equiv y\pmod{\mathrm{span}\{e_b:b<l\}}$ has length $\le i$ at $g$. The vector $e_a$ ($a<\varrho$) is \emph{balanced at $g$ with bound $i$} if $e_a$ has induced length $\le i$ on $Y^{(a)}$ at $g$ and admits a dual $\zeta\perp\{e_b:b<a\}$ with $\langle e_a,\zeta\rangle=1$ of length $\le i$ at $g$. For $r\in A^\times$, $\omega$ \emph{agrees modulo $r$ at level $l$ up to size $i$} between $g,g'$ if there exists $\omega'\equiv\omega\pmod{\mathrm{span}\{e_b:b<l\}}$ with $r^{-1}(g^{-1}\omega-(g')^{-1}\omega')\in\mathcal{V}_{\mathrm{sz},S}(i)$. We write $\mathcal{N}_S(r,g,g',l,t)$ if every $\omega\perp\{e_b:b<l\}$ of length $\le i$ at $g$ agrees modulo $r$ at level $l$ up to size $i+t$ between $g,g'$. We say $e_a$ has a \emph{short dual of size $c$} modulo $r$ for $(g,g')$ if some $\zeta\perp\{e_b:b<a\}$ with $\langle e_a,\zeta\rangle=1$ has length $\le c$ at $g$ and agrees modulo $r$ at level $a$ up to size $c$ between $g,g'$. A sequence $p:\N\to A^\times$ is an \emph{adapted head of length $j$} for $S$ if $(\prod_{a<l}p_a)^{-1}\in\mathcal{O}_{\mathrm{sz},S}(1)$ for all $l\le j$.
+\end{definition}
+
+\begin{lemma}[Size calculus for forms, determinants, and adjoints]\label{fra:lem-size-calculus}
+Let $S$ be a size filtration on $A$.
+\begin{enumerate}[label=(\alph*)]
+\item $\mathcal{O}_{\mathrm{sz},S}(i)$ is increasing in $i$; differences of size-$i$ elements have size $i+1$; products of matrices of sizes $i,j$ (or matrix-vector products) have size $i+j+1$; and $\langle v,w\rangle\in\mathcal{O}_{\mathrm{sz},S}(i+j+3)$ for $v\in\mathcal{V}_{\mathrm{sz},S}(i)$, $w\in\mathcal{V}_{\mathrm{sz},S}(j)$.
+\item If $r\in A^\times$ satisfies $r^*=r\in\mathcal{O}_{\mathrm{sz},S}(1)$, $v,r^{-1}(v-v')\in\mathcal{V}_{\mathrm{sz},S}(i)$, and $w,r^{-1}(w-w')\in\mathcal{V}_{\mathrm{sz},S}(j)$, then $r^{-1}(\langle v',w'\rangle-\langle v,w\rangle)\in\mathcal{O}_{\mathrm{sz},S}(i+j+6)$.
+\item If $Z\in M_{j\times j}(A)$ ($j\le\varrho$) has size $7$, then $\det(Z)\in\mathcal{O}_{\mathrm{sz},S}(8j)$. If $Z\in M_{(j+1)\times(j+1)}(A)$ ($j\le\varrho$) has first $j$ rows of size $7$ and last row of size $9$, then $\det(Z)\in\mathcal{O}_{\mathrm{sz},S}(9(j+1))$.
+\item If $JX=Y^*J$ and every row $m$ of $Y$ with $J_{mb}\neq 0$ lies in $\mathcal{V}_{\mathrm{sz},S}(i)$, then column $b$ of $X$ lies in $\mathcal{V}_{\mathrm{sz},S}(i+4)$. In particular, if $x\in G$ has matrix size $i$, then $x^{-1}$ has matrix size $i+4$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Monotonicity follows from $x=x\cdot 1\in\mathcal{O}_{\mathrm{sz},S}(i+(j-i))$, and differences from $x-y=x+(-y)$ with $2\le r+1$. A dot product of vectors of sizes $i,j$ is a sum of $r$ products of size $i+j$, hence has size $i+j+1$. Since $J$ has size $1$, $Jw$ has size $j+2$ and $\langle v,w\rangle=v^*(Jw)$ has size $i+j+3$.
+
+(b) Write $v'=v-r\cdot r^{-1}(v-v')$; since $r\in\mathcal{O}_{\mathrm{sz},S}(1)$, $v'\in\mathcal{V}_{\mathrm{sz},S}(i+2)$. Since $(r^{-1})^*=r^{-1}$,
+\[
+r^{-1}(\langle v',w'\rangle-\langle v,w\rangle)=-\langle v',r^{-1}(w-w')\rangle-\langle r^{-1}(v-v'),w\rangle.
+\]
+The first term has size $(i+2)+j+3=i+j+5$ and the second has size $i+j+3\le i+j+5$, so their difference has size $i+j+6$.
+
+(c) Induct on $j$ by cofactor expansion along row $0$: each of the $j\le\varrho+1\le r+1$ terms has size $7+8(j-1)$, so the sum has size $8j$. For the $(j+1)\times(j+1)$ case, $j=0$ is immediate (size $9$), and for $j\ge 1$ cofactor expansion along the last row sums $j+1\le\varrho+1$ terms of size $9+8j$, giving size $9+8j+1\le 9(j+1)$.
+
+(d) Since $X=J^{-1}(Y^*J)$, each entry $(Y^*J)_{mb}$ sums products of size $i+1$, hence has size $i+2$, and multiplying on the left by $J^{-1}$ (size $1$) yields size $i+4$. For $x\in G$, $Jx^{-1}=x^*J$.
+\end{proof}
+
+\begin{proposition}[Nearness induction and whole-space comparison]\label{fra:prop-gauge-descent}
+Let $S$ be a size filtration and $r\in A^\times$ with $r^*=r\in\mathcal{O}_{\mathrm{sz},S}(1)$.
+\begin{enumerate}[label=(\alph*)]
+\item Suppose $a<\varrho$, $e_a$ has induced length $\le c$ on $Y^{(a)}$ at both $g$ and $g'$, and $e_a$ has a short dual of size $c$ modulo $r$ for $(g,g')$. If $\mathcal{N}_S(r,g,g',a+1,t)$ holds, then $\mathcal{N}_S(r,g,g',a,t+4c+12)$ holds.
+\item Consequently, if $j\le\varrho$ and the hypotheses of \textnormal{(a)} hold for every $a<j$ together with $\mathcal{N}_S(r,g,g',j,t)$, then $\mathcal{N}_S(r,g,g',0,t+(4c+12)j)$ holds.
+\item If $\mathcal{N}_S(r,g,gx,0,i)$ holds, then $r^{-1}(x-1)\in\mathcal{M}_{\mathrm{sz},S}(i+4)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Let $f,f'\equiv e_a\pmod{\mathrm{span}\{e_b:b<a\}}$ satisfy $g^{-1}f,(g')^{-1}f'\in\mathcal{V}_{\mathrm{sz},S}(c)$, and let $\zeta,\zeta'$ be the short dual and its lift at $g'$. Given $\omega\perp\{e_b:b<a\}$ with $g^{-1}\omega\in\mathcal{V}_{\mathrm{sz},S}(i)$, set $\alpha=\langle e_a,\omega\rangle$. Since $f\equiv e_a$ and $\omega\perp\{e_b:b<a\}$, $\alpha=\langle f,\omega\rangle=\langle g^{-1}f,g^{-1}\omega\rangle\in\mathcal{O}_{\mathrm{sz},S}(c+i+3)$ by Lemma~\ref{fra:lem-size-calculus}(a). Set $\omega_0=\omega-\alpha\zeta$; then $\omega_0\perp\{e_b:b\le a\}$ and $g^{-1}\omega_0=g^{-1}\omega-\alpha(g^{-1}\zeta)\in\mathcal{V}_{\mathrm{sz},S}(2c+i+4)$. By $\mathcal{N}_S(r,g,g',a+1,t)$, there exists $\omega_0'\equiv\omega_0\pmod{\mathrm{span}\{e_b:b\le a\}}$ with
+\[
+r^{-1}(g^{-1}\omega_0-(g')^{-1}\omega_0')\in\mathcal{V}_{\mathrm{sz},S}(2c+i+4+t).
+\]
+Let $\mu=(\omega_0'-\omega_0)_{e_a}$ be the $e_a$-coordinate. Because $\omega_0'\equiv\omega_0+\mu e_a\pmod{\mathrm{span}\{e_b:b<a\}}$ and $\langle\zeta',e_a\rangle=1$, we have $\mu=\langle\zeta',\omega_0'\rangle-\langle\zeta,\omega_0\rangle=\langle (g')^{-1}\zeta',(g')^{-1}\omega_0'\rangle-\langle g^{-1}\zeta,g^{-1}\omega_0\rangle$. By Lemma~\ref{fra:lem-size-calculus}(b), $r^{-1}\mu\in\mathcal{O}_{\mathrm{sz},S}(c+(2c+i+4+t)+6)=\mathcal{O}_{\mathrm{sz},S}(3c+i+t+10)$. Set $\omega'=\alpha\zeta'+\omega_0'-\mu f'$; then $\omega'\equiv\omega\pmod{\mathrm{span}\{e_b:b<a\}}$ and
+\begin{align*}
+r^{-1}(g^{-1}\omega-(g')^{-1}\omega')
+&= r^{-1}(g^{-1}\omega_0-(g')^{-1}\omega_0') \\
+&\quad - \bigl(-\alpha r^{-1}(g^{-1}\zeta-(g')^{-1}\zeta')-(r^{-1}\mu)(g')^{-1}f'\bigr).
+\end{align*}
+Here $-\alpha r^{-1}(g^{-1}\zeta-(g')^{-1}\zeta')$ has size $2c+i+3$, and $(r^{-1}\mu)(g')^{-1}f'$ has size $4c+i+t+10$. Taking two differences adds $2$ to the size, yielding $r^{-1}(g^{-1}\omega-(g')^{-1}\omega')\in\mathcal{V}_{\mathrm{sz},S}(i+t+4c+12)$.
+
+(b) Immediate by induction on $j$ from (a).
+
+(c) For each basis index $k$, $\omega=ge_k$ has length $0$ at $g$. Since congruence at level $0$ is equality, $\mathcal{N}_S(r,g,gx,0,i)$ yields $r^{-1}(e_k-x^{-1}e_k)\in\mathcal{V}_{\mathrm{sz},S}(i)$, so $N=r^{-1}(x^{-1}-1)\in\mathcal{M}_{\mathrm{sz},S}(i)$. Since $J\cdot r^{-1}(x-1)=N^*J$, Lemma~\ref{fra:lem-size-calculus}(d) gives $r^{-1}(x-1)\in\mathcal{M}_{\mathrm{sz},S}(i+4)$.
+\end{proof}
+
+\begin{proposition}[Leading minors, Cramer's rule, and head matrix bounds]\label{fra:prop-minors-heads}
+Let $S$ be a size filtration and $K\subset G$ a subset with $K\subseteq\mathcal{M}_{\mathrm{sz},S}(1)$.
+\begin{enumerate}[label=(\alph*)]
+\item If $\xi,\xi'\in R^{(l)}$ satisfy $\xi g,\xi'\gamma^{-1}g\in K$, then every leading minor of order $j\le\min(l,n)$ of the frame Gram matrix $(\langle f_a,\gamma f_b\rangle)_{a,b<n}$ lies in $\mathcal{O}_{\mathrm{sz},S}(9n)$. In particular, if $j\le\varrho$, $\eta(w_p^{(j)})^{-1}g\in K$ ($\eta\in R^{(j)}$), and $sg\in K$ ($s\in R^{(j)}$), then $\prod_{a<l}p_a\in\mathcal{O}_{\mathrm{sz},S}(9n)$ for all $l\le j$.
+\item Under the same hypotheses with $p$ an adapted head of length $j\le\varrho$, for every $a<j$ we have $p_a,p_a^{-1}\in\mathcal{O}_{\mathrm{sz},S}(10n)$ and $s e_a^*\in\mathcal{V}_{\mathrm{sz},S}(8\varrho+1)\subseteq\mathcal{V}_{\mathrm{sz},S}(10n)$.
+\item If $s\in R^{(j)}\cap U_{(<j)}$ ($j\le\varrho$) has columns $s e_a^*\in\mathcal{V}_{\mathrm{sz},S}(d)$ for all $a<j$, then $s^{-1}\in\mathcal{M}_{\mathrm{sz},S}((4(d+1)+12)j+5)$. Consequently, under the hypotheses of \textnormal{(b)} with $s\in U_{(<j)}$, $g\in\mathcal{M}_{\mathrm{sz},S}(60n^2)$ and $(w_p^{(j)})^{-1}g\in\mathcal{M}_{\mathrm{sz},S}(99n^2)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Set $x=(\xi g)(\xi'\gamma^{-1}g)^{-1}=\xi\gamma(\xi')^{-1}$. By Lemma~\ref{fra:lem-size-calculus}(a),(d), $x$ has size $1+5+1=7$, and $Jx$ has size $9$. Because $\xi,\xi'\in R^{(l)}$, the leading $j\times j$ minor of the frame Gram matrix of $\gamma$ equals that of $x$. For $a<\varrho$, row $e_a$ of $Jx$ is row $e_a^*$ of $x$, which has size $7$, while the last row has size $9$. Lemma~\ref{fra:lem-size-calculus}(c) gives size $9j\le 9n$. The second claim follows from $\gamma=w_p^{(j)}$, whose leading $l\times l$ minor is $\prod_{a<l}p_a$.
+
+(b) For $a<j$ and any index $i\in I_{\mathrm{B}}$, let $Z$ be the $(a+1)\times(a+1)$ submatrix of $sw_p^{(j)}\eta^{-1}=(sg)(\eta(w_p^{(j)})^{-1}g)^{-1}$ (of size $7$) with rows $e_0^*,\dots,e_{a-1}^*,i$ and columns $e_0,\dots,e_a$. Since $\eta^{-1}\in R^{(j)}$, its columns $e_0,\dots,e_a$ are supported on $\{e_0,\dots,e_a\}$ and form an upper-unitriangular block $C$ of determinant $1$. Thus $Z=LC$, where $L$ is lower-triangular with diagonal entries $p_0,\dots,p_{a-1},s_{i,e_a^*}p_a$. Hence $\det(Z)=(\prod_{b\le a}p_b)s_{i,e_a^*}\in\mathcal{O}_{\mathrm{sz},S}(8\varrho)$ by Lemma~\ref{fra:lem-size-calculus}(c). Multiplying by $(\prod_{b\le a}p_b)^{-1}\in\mathcal{O}_{\mathrm{sz},S}(1)$ gives $s e_a^*\in\mathcal{V}_{\mathrm{sz},S}(8\varrho+1)$. Writing $p_a=P_a^{-1}P_{a+1}$ and $p_a^{-1}=P_{a+1}^{-1}P_a$ with $P_l=\prod_{b<l}p_b\in\mathcal{O}_{\mathrm{sz},S}(9n)$ and $P_l^{-1}\in\mathcal{O}_{\mathrm{sz},S}(1)$ gives $p_a,p_a^{-1}\in\mathcal{O}_{\mathrm{sz},S}(9n+1)\subseteq\mathcal{O}_{\mathrm{sz},S}(10n)$.
+
+(c) Compare the gauges at $1$ and $s^{-1}$ with $r=1$ and $c=d+1$. On $Y^{(j)}$, $s^{-1}\in U_{(<j)}$ acts trivially, so $\mathcal{N}_S(1,1,s^{-1},j,0)$ holds. For $a<j$, $s^{-1}\in R^{(j)}$ gives $s^{-1}e_a\equiv e_a\pmod{\mathrm{span}\{e_b:b<a\}}$ with length $0$ at $s^{-1}$, and $e_a^*$ is a short dual of size $d+1$ since $e_a^*-s e_a^*\in\mathcal{V}_{\mathrm{sz},S}(d+1)$. Proposition~\ref{fra:prop-gauge-descent}(b),(c) yields $s^{-1}-1\in\mathcal{M}_{\mathrm{sz},S}((4c+12)j+4)$, so $s^{-1}=1-(1-s^{-1})\in\mathcal{M}_{\mathrm{sz},S}((4c+12)j+5)$. With $d=10n$, $g=s^{-1}(sg)$ has size $(4(10n+1)+12)j+7\le 60n^2$ (as $j\le\varrho=n-1$). Finally $(w_p^{(j)})^{-1}$ has entries in $\{0,1,p_a^*,p_a^{-1}\}\subset\mathcal{O}_{\mathrm{sz},S}(10n)$, so $(w_p^{(j)})^{-1}g$ has size $10n+60n^2+1\le 99n^2$.
+\end{proof}
+
+\subsection{Fiber measures of the standard form and the top quadric}\label{fra:subsec-fiber}
+
+In this subsection, assume $A$ is a finite place (a finite product of nonarchimedean local extensions with involution) in which $-1$ is a norm from $A^\times$, i.e.\ there exists $u\in A^\times$ with $u^*u=-1$ (this holds automatically at every split place $F_v\times F_v$ via $u=(1,-1)$, and at every odd unramified quadratic extension of a local field since the norm map on units is surjective; in particular it holds at every finite place used in Section~\ref{sec:frames-local} and Papers~I--V), and assume $|\kappa|\ge 2$.
+
+\begin{lemma}[Continuity of disintegrations and standard-form fiber measures]\label{fra:lem-disintegration-cont}
+If $(\lambda_b)_{b\in A_-}$ disintegrates a measure $\mu$ on $A^\iota$ along a Hermitian matrix $J$, then $b\mapsto\int f\,d\lambda_b$ is continuous for every $f\in C_c(A^\iota,\C)$. Moreover, for $|\kappa|\ge 2$ there exists a unique disintegration $(\lambda_{\mathrm{std},b})_{b\in A_-}$ of the Haar volume on $A^\kappa$ along the identity form $x\mapsto x^*x$; for every $b\in A_-$, $\lambda_{\mathrm{std},b}$ is concentrated on the sphere $\{x\in A^\kappa:x^*x=\delta^{-1}b\}$.
+\end{lemma}
+\begin{proof}
+Splitting $f=\re(f)+i\im(f)$ and each real part into positive and negative parts reduces continuity of $b\mapsto\int f\,d\lambda_b$ to the defining continuity and finiteness of $b\mapsto\int\varphi\,d\lambda_b$ for $\varphi\in C_c(A^\iota,[0,\infty))$. Pick two distinct indices $i_1,i_2\in\kappa$ and $u\in A^\times$ with $u^*u=-1$. Setting $e=e_{i_1}+u e_{i_2}$ and $e^*=\tau e_{i_1}-\tau^* u e_{i_2}$ (where $\tau+\tau^*=1$, so $\tau-\tau^*$ is skew and $\tau^*+\tau=1$) gives $\langle e,e\rangle=1+u^*u=0$, $\langle e^*,e^*\rangle=\tau^*\tau-\tau\tau^*=0$, and $\langle e,e^*\rangle=\tau+\tau^*=1$. Replacing $(e_{i_1},e_{i_2})$ by $(e,e^*)$ and keeping the remaining $|\kappa|-2$ standard basis vectors yields a basis $B$ of $A^\kappa$ in which the identity form becomes a hyperbolic plane plus an orthonormal space of rank $|\kappa|-2$. Pushing forward the flat-chart quadric measures along $B$ produces a disintegration $(\lambda_{\mathrm{std},b})$ of Haar volume along $x^*x$, which is unique by uniqueness of disintegrations. Since the flat chart lands on $x^*x=\delta^{-1}b$ whenever its first coordinate is a unit (an a.e.\ condition), $\lambda_{\mathrm{std},b}$ is concentrated on $\{x^*x=\delta^{-1}b\}$.
+\end{proof}
+
+\begin{proposition}[Disintegration of the top quadric by its last entry]\label{fra:prop-top-quadric-fiber}
+Let $\pi\in A^\times$ with $N=\pi\pi^*$, and let $T_{\mathrm{mid}}$ be a unimodular lattice middle Gram matrix ($|\det T_{\mathrm{mid}}|=1$) of $X_0\oplus Az$ (where $X_0=A^\kappa$ is orthonormal of rank $|\kappa|\ge 2$ and $z\perp X_0$ has norm $-N$). For $t\in A$ and $x\in A^\kappa$, set $\iota_{\mathrm{last}}(\pi,t,x)=x-N^{-1}tz\in X_0\oplus Az\subset A^{I_{\mathrm{B}}}$ and $b(\pi,t)=\delta(N^{-1}tt^*-N)\in A_-$. Then for every $f\in C_c(A^{I_{\mathrm{B}}},\C)$, the function
+\[
+t\longmapsto |\pi|^{-1}\int_{A^\kappa}f(\iota_{\mathrm{last}}(\pi,t,x))\,d\lambda_{\mathrm{std},b(\pi,t)}(x)
+\]
+is integrable on $A$, and its integral equals $\int_{A^{I_{\mathrm{B}}}}f(e)\,d\sigma_{\mathrm{fl},\varrho}(e)$.
+\end{proposition}
+\begin{proof}
+In the basis of $X_0\oplus Az$ consisting of the orthonormal basis of $X_0$ followed by $\pi^{-1}z$, direct block multiplication shows $T_{\mathrm{mid}}$ becomes $\mathrm{diag}(1_{|\kappa|},-1)$, and $\iota_{\mathrm{last}}(\pi,t,x)$ has coordinates $(x,-(\pi^*)^{-1}t)$. Choose a basis $B$ of $X_0$ in which $1_{|\kappa|}$ becomes a hyperbolic plane plus $1_{|\kappa|-2}$; appending $\pi^{-1}z$ gives a basis $E$ of $X_0\oplus Az$ in which $T_{\mathrm{mid}}$ is a hyperbolic plane plus $S=\mathrm{diag}(1_{|\kappa|-2},-1)$ (Hermitian with $S^2=1$). Since $|\det T_{\mathrm{mid}}|=1$ and the Gram matrix in the basis $E$ has determinant of modulus $1$ (as $|\det B|=|u|=1$), we have $|\det E|=1$, so $E$ preserves $\mu_{\mathrm{fl},\varrho}$. By uniqueness of disintegration of $\mu_{\mathrm{fl},\varrho}$, the flat chart $\chi_S$ at level $b_0=\delta(-N)$ pushes $ds\,dw\,du\,d\mu_{\mathrm{skew}}(\alpha)$ forward to $\sigma_{\mathrm{fl},\varrho}$. Setting $u=-(\pi^*)^{-1}t$ (whose modulus is $|(\pi^*)^{-1}|=|\pi|^{-1}$) gives
+\[
+\delta^{-1}b_0-(w^*w-u^*u)=\delta^{-1}b(\pi,t)-w^*w,
+\]
+so $\chi_S((s,(w,-(\pi^*)^{-1}t)),\alpha)$ coincides with $(\chi_{1_{|\kappa|-2}}((s,w),\alpha),-(\pi^*)^{-1}t)$. Hence the map $(t,p)\mapsto\iota_{\mathrm{last}}(\pi,t,B\chi_{1_{|\kappa|-2}}(b(\pi,t),p))$ pushes the product measure $(|\pi|^{-1}\,dt)\otimes(ds\,dw\,d\mu_{\mathrm{skew}})$ forward to $\sigma_{\mathrm{fl},\varrho}$. Since $\sigma_{\mathrm{fl},\varrho}$ is finite on compacts, $f$ is integrable against $\sigma_{\mathrm{fl},\varrho}$, and Fubini's theorem together with Lemma~\ref{fra:lem-disintegration-cont} yields both integrability in $t$ and the stated identity.
+\end{proof}
+
+\subsection{Gauges, near points, and partial correlations}\label{fra:subsec-correlations}
+
+\begin{definition}[Gauge, pairing kernels, and partial correlations]\label{fra:def-gauge-kernel}
+A \emph{gauge} $\Gamma$ for a place datum $F$ consists of a size filtration $S_\Gamma$ on $A$ and a finite loss constant $\Lambda=\Lambda_\Gamma\in[2,\infty)$ such that:
+\begin{enumerate}[label=(\roman*)]
+\item each $\mathcal{O}_{\mathrm{sz},\Gamma}(j)$ is compact, $m\le 9n$, $c_P\ge 1$, and $2p_{\mathrm{blk}}\le|\iota|$;
+\item $M_F$, $\tau\delta^{-1}$, the entries of the hyperbolic basis matrix of $F$, and every $x\in K_F$ have size $1$;
+\item every $(\omega_1,\omega_2)\in\mathcal{C}_F$ satisfies $\omega_1,M_F^{-1}(\omega_1-\omega_2)\in\mathcal{V}_{\mathrm{sz},\Gamma}(1)$; if $M_F^{-1}\in\mathcal{O}_{\mathrm{sz},\Gamma}(1)$, then for every $i\ge 0$ there exists $c\in A^\times$ with $c^{-1}\in\mathcal{O}_{\mathrm{sz},\Gamma}(i+2)$ such that $(c\omega_1,c\omega_2)\in\mathcal{C}_F$ for all $\omega_1,\omega_2\in\mathcal{V}_{\mathrm{sz},\Gamma}(i)$;
+\item $|u|\le\Lambda^j$ for every $u\in A^\times\cap\mathcal{O}_{\mathrm{sz},\Gamma}(j)$, and $\mathrm{vol}(\mathcal{O}_{\mathrm{sz},\Gamma}(j))\le\Lambda^{j+1}$;
+\item there is an $s$-finite disintegration kernel $(\lambda_{\mathrm{blk},\beta})_{\beta\in A_-}$ of $\mathrm{vol}$ on $A^{p_{\mathrm{blk}}}$ along $1_{p_{\mathrm{blk}}}$ with $\lambda_{\mathrm{blk},\beta}(\mathcal{V}_{\mathrm{sz},\Gamma}(j))\le\Lambda^{p_{\mathrm{blk}}(j+1)}$;
+\item for every $g\in K_F$, $z\in\mathcal{P}_F$, and $v\in M_{\varrho\times d_{\mathrm{free}}}(A)$, there exists a measurable $\varphi:A^{I_{\mathrm{free},F}}\to[0,\infty]$ bounding both $\mathrm{vol}(\{\langle u,\omega\rangle:\omega\in W_F(g,z,v)\})^{-1}$ and $\mathrm{vol}(\{c\in A:\forall\omega\in W_F(g,z,v),\,\langle cu,\omega\rangle\in\mathcal{D}_F\})$, with $\int_{\mathcal{V}_{\mathrm{sz},\Gamma}(j)}\varphi(u)^{s_{\mathrm{vol}}}\,du\le\Lambda^{99n(j+1)}$ for all $j\ge 0$.
+\end{enumerate}
+The \emph{position ball} of $\Gamma$ is $\mathcal{B}_\Gamma=\{z\in\mathcal{P}_F:M_F^{-1}(z-1)\in\mathcal{M}_{\mathrm{sz},\Gamma}(1)\}$. We write $\mathrm{Mass}_F(j,C,c)$ if $\int_{\{\sigma:\mathrm{Near}_F(j+1,\sigma g)\}}c(\sigma g)\,d\theta_j(\sigma)\le C$ for all $g\in G$.
+
+For a measurable kernel $k:G\times G\to\C$, its \emph{partial correlation} from floor $l$ upward is $k_l(g,y)=\int_G k(xg,xy)\,d\nu_l(x)$. We say $k$ is a \emph{pairing kernel at floor $j$ with twist $d\in G$} if: $d$ commutes with $G^{(j)}$; for every $l\ge 0$, $\sup_{g,y}\int|k(xg,xy)|\,d\nu_l(x)<\infty$; $k_l(g,y)\neq 0\implies\mathrm{Near}_F(l,g)$; and for all $n,n'\in U_{(<l)}$,
+\[
+k_{l+1}(ng,n'y)=\psi\bigl(M_F^{-1}(\sigma_0(dn'd^{-1})-\sigma_0(n))\bigr)\,k_{l+1}(g,y),
+\]
+where $\sigma_0$ is the superdiagonal simple-root sum on the frame block. We define the pivot $L^1$ norm $\mathcal{L}_j(k,g,y)=\int_G|k_{j+1}(\sigma g,\sigma y)|\,d\theta_j(\sigma)$, the weighted square $a_j(k,x,g)=\wp_j(g,x)|k_{j+1}(g,gx)|^2$, the recursive weighted square sum $b_j(k,x,g)=\int_G(a_j+b_{j+1})(k,x,\sigma g)\,d\theta_j(\sigma)$ for $j<n$ (and $0$ for $j\ge n$), and the weighted square integral $I_j(k,x)=\int_G b_j(k,x,g)\,d(\mathop{\ast^{\downarrow}}_{a=0}^{j-1}\theta_a)(g)$.
+\end{definition}
+
+\begin{lemma}[Near points, balanced vectors, and Heisenberg coordinates]\label{fra:lem-near-balanced}
+Let $\Gamma$ be a gauge for $F$.
+\begin{enumerate}[label=(\alph*)]
+\item $\mathrm{Near}_F(j,\xi g)\iff\mathrm{Near}_F(j,g)$ for $\xi\in R^{(j)}$; $\mathrm{Near}_F(i,g)\implies\mathrm{Near}_F(j,g)$ for $j\le i$; and $\mathrm{Near}_F(i,xg)$ with $x\in G^{(j)}$ ($j\le i$) implies $\mathrm{Near}_F(j,g)$. If $\mathrm{Mass}_F(a,V,1)$ holds for all $a<n$, then $\nu_l(\{g:\mathrm{Near}_F(\varrho+2,gc)\})\le V^{\max(n-l,0)}$ for all $l\ge 0$ and $c\in G$.
+\item If $\mathrm{Near}_F(j,g)$ holds, then every $e_a$ ($a<j$) is balanced at $g$ with bound $5$. If $\sigma\in G^{(b)}$, $g\in\mathcal{M}_{\mathrm{sz},\Gamma}(i)$, and $\mathrm{Near}_F(b+1,\sigma g)$, then $\pi_b(\sigma)\in\mathcal{V}_{\mathrm{sz},\Gamma}(i+6)$.
+\item Let $n=n_a(\omega,\beta)\in N_a$ and $u\in A^\times$. If $u^{-1}v\in\mathcal{V}_{\mathrm{sz},\Gamma}(i)$ for some $v\equiv(n-1)e_a^*\pmod{\mathrm{span}\{e_b:b<a\}}$ (in particular, if $v=(\nu n-1)e_a^*$ with $\nu\in U_{(<a)}$), then $u^{-1}\omega\in\mathcal{V}_{\mathrm{sz},\Gamma}(i)$ and $u^{-1}(\beta-\tau\langle\omega,\omega\rangle)\in\mathcal{O}_{\mathrm{sz},\Gamma}(i)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The first three statements follow from $R^{(i)}\le R^{(j)}$ and $G^{(j)}\le R^{(j)}$ for $j\le i$. For the mass bound, induct on $\max(n-l,0)$. If $l=n$, $\nu_n=\mu_H$ and axiom (ii) of Definition~\ref{fra:def-place-datum} gives mass $\le 1=V^0$; if $l>n$, $\nu_l=\delta_1$ also has mass $\le 1=V^0$. For $l<n$, $\nu_l=\nu_{l+1}\ast\theta_l$. For $\sigma$ outside $N=\{\sigma:\mathrm{Near}_F(l+1,\sigma c)\}$, every $x\in G^{(l+1)}$ satisfies $\neg\mathrm{Near}_F(\varrho+2,x\sigma c)$, so the inner $\nu_{l+1}$-measure vanishes; integrating the induction bound $V^{n-l-1}$ over $N$ gives $\le V\cdot V^{n-l-1}=V^{n-l}$.
+
+(b) Choose $\xi\in R^{(j)}$ with $\xi g\in K_F$. Then $(\xi g)^{-1}\in\mathcal{M}_{\mathrm{sz},\Gamma}(5)$ by Lemma~\ref{fra:lem-size-calculus}(d). The vectors $\xi^{-1}e_a$ and $\xi^{-1}e_a^*$ are a lift and a dual of $e_a$ in $Y^{(a)}$ whose images under $g^{-1}$ are columns of $(\xi g)^{-1}$, hence of size $5$. Similarly, if $\xi\in R^{(b+1)}$ satisfies $\xi\sigma g\in K_F$, then $\sigma^{-1}\xi^{-1}=g(\xi\sigma g)^{-1}$ has size $i+5+1=i+6$; since $\sigma^{-1}\in G^{(b)}$ and $\xi^{-1}\in R^{(b+1)}$, $\pi_b(\sigma)=\sigma^{-1}f_b$ agrees with column $f_b$ of $\sigma^{-1}\xi^{-1}$ on floors $\ge b$ and vanishes on floors $<b$.
+
+(c) Since $(n-1)e_a^*=\omega+(\beta-\tau\langle\omega,\omega\rangle)e_a$, congruence modulo $\{e_b:b<a\}$ preserves all coordinates of level $\ge a$, which include $e_a$ (giving $\beta-\tau\langle\omega,\omega\rangle$) and all coordinates of floor $\ge a+1$ (giving $\omega$). Since $U_{(<a)}$ acts trivially on $Y^{(a)}$, $(\nu n-1)e_a^*\equiv(n-1)e_a^*\pmod{\mathrm{span}\{e_b:b<a\}}$.
+\end{proof}
+
+\begin{proposition}[Recursion and invariance of partial correlations]\label{fra:prop-partial-corr}
+Let $k$ be a pairing kernel at floor $j$ with twist $d$.
+\begin{enumerate}[label=(\alph*)]
+\item For every $l\ge 0$ and $g,y\in G$, the map $\sigma\mapsto k_{l+1}(\sigma g,\sigma y)$ is $\theta_l$-integrable and satisfies $k_l(g,y)=\int_G k_{l+1}(\sigma g,\sigma y)\,d\theta_l(\sigma)$; hence $|k_l(g,y)|\le\mathcal{L}_l(k,g,y)$.
+\item For every $l\ge j$ and $s\in R^{(l)}\cap G^{(j)}$, $k_l(sg,sy)=k_l(g,y)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Since $\nu_l=\nu_{l+1}\ast\theta_l$ and $x\mapsto k(xg,xy)$ is $\nu_l$-integrable, Fubini's theorem gives $\theta_l$-integrability of $k_{l+1}(\sigma g,\sigma y)$ and the stated identity.
+
+(b) Induct downward on $\varrho+2-l$. When $l\ge\varrho+2$, $\nu_l=\delta_1$ and $s\in U\cap G^{(j)}$, so $dsd^{-1}=s$ and the equivariance law gives $k_l(sg,sy)=\psi(0)k_l(g,y)=k_l(g,y)$. For $l<\varrho+2$, let $\Phi(\sigma)=k_{l+1}(\sigma g,\sigma y)$. By induction $\Phi$ is left-$(R^{(l+1)}\cap G^{(j)})$-invariant. Applying Proposition~\ref{fra:prop-measure-invariance}(b) with $S=G^{(j)}\ge G^{(l)}$ shows that $\sigma\mapsto\Phi(\sigma s)$ and $\Phi$ have the same distribution under $\theta_l$, so integrating via (a) yields $k_l(sg,sy)=k_l(g,y)$.
+\end{proof}
+
+\subsection{Quadric volumes, sections, and Plancherel along Heisenberg groups}\label{fra:subsec-plancherel}
+
+\begin{lemma}[Block solvability and orthonormal-projection integrals]\label{fra:lem-quadric-solved}
+Let $\Gamma$ be a gauge for $F$ and $b<n$.
+\begin{enumerate}[label=(\alph*)]
+\item If $B_{\mathrm{fl},b}x\in\mathcal{V}_{\mathrm{sz},\Gamma}(j)$, then $x\in\mathcal{V}_{\mathrm{sz},\Gamma}(j+4)$.
+\item There exist two disjoint blocks $\mathrm{blk}_1,\mathrm{blk}_2$ of $p_{\mathrm{blk}}=2m+2$ orthonormal vectors in $\iota$, both disjoint from $I_{\mathrm{free},F}$. For $\rho\in\{\mu_{\mathrm{fl},b},\sigma_{\mathrm{fl},b}\}$, $\rho=(B_{\mathrm{fl},b})_*\rho_0$ where $\rho_0$ is solved in every block of $p_{\mathrm{blk}}$ orthonormal vectors with fiber bound $\Lambda^{p_{\mathrm{blk}}(j+1)}$ on $\mathcal{V}_{\mathrm{sz},\Gamma}(j)$.
+\item For any measurable $\varphi:A^{I_{\mathrm{free},F}}\to[0,\infty]$ with $\int_{\mathcal{V}_{\mathrm{sz},\Gamma}(j+4)}\varphi(w)\,dw\le B$ and $\rho\in\{\mu_{\mathrm{fl},b},\sigma_{\mathrm{fl},b}\}$,
+\[
+\int_{\mathcal{V}_{\mathrm{sz},\Gamma}(j)}\varphi(y_{X'})\,d\rho(y)\le\Lambda^{99n(j+6)}B.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Since $B_{\mathrm{fl},b}^*$ and $J$ have size $1$, $B_{\mathrm{fl},b}^*J$ has size $3$, so $(B_{\mathrm{fl},b}^*JB_{\mathrm{fl},b})x\in\mathcal{V}_{\mathrm{sz},\Gamma}(j+4)$. Because $B_{\mathrm{fl},b}^*JB_{\mathrm{fl},b}$ is a permutation matrix swapping hyperbolic pairs and fixing orthonormal coordinates, $x\in\mathcal{V}_{\mathrm{sz},\Gamma}(j+4)$.
+
+(b) Since $2p_{\mathrm{blk}}\le|\iota|$, the last $2p_{\mathrm{blk}}$ indices of $\iota$ split into $\mathrm{blk}_1,\mathrm{blk}_2$ disjoint from the first $|\iota|-2p_{\mathrm{blk}}$ indices $I_{\mathrm{free},F}$. For $\rho=\mu_{\mathrm{fl},b}$, $\rho_0$ is Haar volume and $\mathrm{vol}(\mathcal{O}_{\mathrm{sz},\Gamma}(j))^{p_{\mathrm{blk}}}\le\Lambda^{p_{\mathrm{blk}}(j+1)}$. For $\rho=\sigma_{\mathrm{fl},b}$, axiom (v) of Definition~\ref{fra:def-gauge-kernel} solves the quadric equation in any block of $p_{\mathrm{blk}}$ orthonormal vectors with fiber bound $\Lambda^{p_{\mathrm{blk}}(j+1)}$.
+
+(c) Let $d$ be the number of coordinates of $V_b$ outside $X'$ and outside one block $\mathrm{blk}_2$. Since there are at most $m+\varrho$ hyperbolic pairs in $V_b$ plus the first pair and $m\le 9n$, we have $d+p_{\mathrm{blk}}\le 2+2(m+\varrho)+2p_{\mathrm{blk}}\le 99n$, hence $\mathrm{vol}(\mathcal{O}_{\mathrm{sz},\Gamma}(l))^d\Lambda^{p_{\mathrm{blk}}(l+1)}\le\Lambda^{(d+p_{\mathrm{blk}})(l+1)}\le\Lambda^{99n(l+2)}$. Passing to coordinates $x$ via (a) shifts $j$ to $l=j+4$, where $(B_{\mathrm{fl},b}x)_{X'}$ is the $I_{\mathrm{free},F}$-coordinate of $x$; integrating over the block and outer coordinates gives $\Lambda^{99n(j+6)}B$.
+\end{proof}
+
+\begin{lemma}[Heisenberg integrals and isotropic sections]\label{fra:lem-heisenberg-section}
+Let $\Gamma$ be a gauge for $F$ and $a<\varrho$.
+\begin{enumerate}[label=(\alph*)]
+\item If $S\subseteq A_-$ and $u\in A^\times$ satisfy $u^{-1}(\beta-\beta')\in\mathcal{O}_{\mathrm{sz},\Gamma}(j+1)$ for all $\beta,\beta'\in S$, then $\mu_{\mathrm{skew}}(S)\le |u|^{1/2}\Lambda^{j+2}$.
+\item Suppose $\Phi:G\to[0,\infty]$, $\Psi:A^{I_{\mathrm{B}}}\to[0,\infty]$ is measurable with $\int_{\mathcal{V}_{\mathrm{sz},\Gamma}(j)}\Psi\,d\mu_{\mathrm{fl},a+1}\le I$, and whenever $\Phi(n_a(\omega,\beta))\neq 0$ we have $\Phi(n_a(\omega,\beta))\le C\Psi(u^{-1}\omega)$ and $u^{-1}v\in\mathcal{V}_{\mathrm{sz},\Gamma}(j)$ for some $v\equiv(n_a(\omega,\beta)^{-1}-1)e_a^*\pmod{\mathrm{span}\{e_b:b<a\}}$. Then
+\[
+\int_G\Phi(n)\,d\eta_a(n)\le C\,\Delta_F(a,u)\,\Lambda^{j+2}\,I.
+\]
+\item For $c\in A$, define the section map $\mathrm{sec}_{a,c}(n)=cn^{-1}e_a^*$ and section measure $\sigma_{\mathrm{sec},a,c}=|c|^{r_a}(\mathrm{sec}_{a,c})_*\eta_a$. Then $\int f\,d\sigma_{\mathrm{fl},a}=\int_A\int f\,d\sigma_{\mathrm{sec},a,c}\,dc$ for measurable $f\ge 0$. If $p$ is an adapted head of length $a+1$, $y\in K_F$, $n\in N_a$, $\nu\in U_{(<a)}$, and $\mathrm{Near}_F(a+1,w_p^{(a+1)}n\nu y)$, then $\mathrm{sec}_{a,p_a^*}(n)\in\mathcal{V}_{\mathrm{sz},\Gamma}(20n)$. Moreover, if $c\in A^\times$ and $\int_{\mathcal{V}_{\mathrm{sz},\Gamma}(j+5)}\varphi(w)\,dw\le B$, then
+\[
+\int_{\mathcal{V}_{\mathrm{sz},\Gamma}(j)}\varphi(y_{X'})\,d\sigma_{\mathrm{sec},a,c}(y)\le |c|^{-1/2}\Lambda^{j+3}\Lambda^{99n(j+7)}B.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) For $\beta_1,\beta_2,\beta_1',\beta_2'\in S$, since $\tau\delta^{-1}\in\mathcal{O}_{\mathrm{sz},\Gamma}(1)$, the element $u^{-1}(\tau\delta^{-1}(\beta_1-\beta_1')+(\beta_2-\beta_2'))$ lies in $\mathcal{O}_{\mathrm{sz},\Gamma}(j+3)$. Since the map $(\beta_1,\beta_2)\mapsto\tau\delta^{-1}\beta_1+\beta_2$ preserves Haar measure from $A_-\times A_-$ to $A$, we get $\mu_{\mathrm{skew}}(S)^2\le |u|\,\mathrm{vol}(\mathcal{O}_{\mathrm{sz},\Gamma}(j+3))\le |u|\Lambda^{j+4}\le(|u|^{1/2}\Lambda^{j+2})^2$.
+
+(b) Rescale $\omega=u\tilde\omega$ in $V_{a+1}$, contributing Jacobian $|u|^{r_a}$. For fixed $\tilde\omega$, on the support $S(\tilde\omega)=\{\beta:\Phi(n_a(u\tilde\omega,\beta))\neq 0\}$, Lemma~\ref{fra:lem-near-balanced}(c) applied to $n_a(u\tilde\omega,\beta)^{-1}$ forces $\tilde\omega\in\mathcal{V}_{\mathrm{sz},\Gamma}(j)$ and $u^{-1}(c(\tilde\omega)-\beta)\in\mathcal{O}_{\mathrm{sz},\Gamma}(j)$, so differences lie in $\mathcal{O}_{\mathrm{sz},\Gamma}(j+1)$. By (a), the $\beta$-integral is at most $|u|^{1/2}\Lambda^{j+2}C\Psi(\tilde\omega)\mathbf{1}_{\mathcal{V}_{\mathrm{sz},\Gamma}(j)}(\tilde\omega)$; integrating over $\tilde\omega$ gives $C|u|^{r_a+1/2}\Lambda^{j+2}I$.
+
+(c) Since $\pi_a(w_a(c)^{-1}n)=\mathrm{sec}_{a,c}(n)$ for $c\in A^\times$, Lemma~\ref{fra:lem-orbit-pushforward} and $\theta_a=\omega_a\ast\eta_a$ yield the section disintegration. For the size bound, applying Proposition~\ref{fra:prop-minors-heads}(b) to the adapted head $p^*$ with $s=(n\nu)^{-1}\in R^{(a+1)}$ and $g=n\nu y$ gives $p_a^*\in\mathcal{O}_{\mathrm{sz},\Gamma}(10n)$ and $(n\nu)^{-1}e_a^*\in\mathcal{V}_{\mathrm{sz},\Gamma}(10n)$, so $\pi_a(w_p^{(a+1)}n\nu)=p_a^*(n\nu)^{-1}e_a^*\in\mathcal{V}_{\mathrm{sz},\Gamma}(20n)$; since this vector is congruent modulo $\{e_b:b<a\}$ to $\mathrm{sec}_{a,p_a^*}(n)$ and the latter vanishes on floors $<a$, we get $\mathrm{sec}_{a,p_a^*}(n)\in\mathcal{V}_{\mathrm{sz},\Gamma}(20n)$. Finally, for the section integral, apply (b) with $u=(-c)^{-1}$ and size $j+1$ (noting $\mathrm{sec}_{a,c}(n_a(\omega,\beta))=c(e_a^*-\omega+\mu e_a)$ has $c\in\mathcal{O}_{\mathrm{sz},\Gamma}(j)$ on $\mathcal{V}_{\mathrm{sz},\Gamma}(j)$ and $X'$-projection $(-c\omega)_{X'}$), combined with Lemma~\ref{fra:lem-quadric-solved}(c) at size $j+1$; the $|c|^{r_a}$ factor cancels $|c|^{-r_a}$ in $\Delta_F(a,c^{-1})$, leaving $|c|^{-1/2}\Lambda^{j+3}\Lambda^{99n(j+7)}B$.
+\end{proof}
+
+\begin{lemma}[Chart reduction and floor-mass bound]\label{fra:lem-floor-mass}
+Let $b<n$ and $f:G\to[0,\infty]$ be measurable and left-$R^{(b+1)}$-invariant. If for every $g\in K_F$ there exists measurable $\Psi:A^{I_{\mathrm{B}}}\to[0,\infty]$ with $\int_{\mathcal{V}_{\mathrm{sz},\Gamma}(7)}\Psi\,d\sigma_{\mathrm{fl},b}\le C$ and $f(\sigma g)\le\Psi(\pi_b(\sigma))$ for all $\sigma\in G^{(b)}$, then $\mathrm{Mass}_F(b,C,f)$ holds. In particular,
+\[
+\mathrm{Mass}_F\bigl(b,\Lambda^{99n\cdot 13}\mathrm{vol}(\mathcal{O}_{\mathrm{sz},\Gamma}(11))^{d_{\mathrm{free}}},1\bigr)
+\]
+holds for every $b<n$.
+\end{lemma}
+\begin{proof}
+Fix $g\in G$. If $\neg\mathrm{Near}_F(b,g)$, then $\neg\mathrm{Near}_F(b+1,\sigma g)$ for all $\sigma\in G^{(b)}$ by Lemma~\ref{fra:lem-near-balanced}(a), so the integral is $0$. Otherwise choose $\xi\in R^{(b)}$ with $\xi g\in K_F$. By Proposition~\ref{fra:prop-measure-invariance}(b) (with $S=G$), replacing $g$ by $\xi g$ leaves the $\theta_b$-integral of $\mathbf{1}_{\mathrm{Near}_F(b+1)}(\sigma g)f(\sigma g)$ unchanged. On $\mathrm{Near}_F(b+1,\sigma\xi g)$, Lemma~\ref{fra:lem-near-balanced}(b) gives $\pi_b(\sigma)\in\mathcal{V}_{\mathrm{sz},\Gamma}(7)$, so Lemma~\ref{fra:lem-orbit-pushforward} bounds the integral by $\int_{\mathcal{V}_{\mathrm{sz},\Gamma}(7)}\Psi\,d\sigma_{\mathrm{fl},b}\le C$. Taking $f=\Psi=1$ and applying Lemma~\ref{fra:lem-quadric-solved}(c) at $j=7$ with $B=\mathrm{vol}(\mathcal{O}_{\mathrm{sz},\Gamma}(11))^{d_{\mathrm{free}}}$ yields the second statement.
+\end{proof}
+
+\begin{theorem}[Quadric Plancherel]\label{fra:thm-quadric-plancherel}
+Let $\Gamma$ be a gauge for $F$, $b<n$, $\xi\in A^\times$, and $\rho\in\{\mu_{\mathrm{fl},b},\sigma_{\mathrm{fl},b}\}$.
+\begin{enumerate}[label=(\alph*)]
+\item For every measurable $\varphi\in L^1(\sigma_{\mathrm{fl},b})$ supported on $\mathcal{V}_{\mathrm{sz},\Gamma}(j)$,
+\[
+\int_{\mathcal{V}_{\mathrm{sz},\Gamma}(i)}\Bigl|\int\psi(\xi\langle v,w\rangle)\,\varphi(w)\,d\sigma_{\mathrm{fl},b}(w)\Bigr|^2\,d\rho(v)
+\le\Lambda^{99n(i+6)}\Lambda^{99n(j+6)}\Bigl(\frac{c_P}{|\xi|}\Bigr)^{d_{\mathrm{free}}}\int|\varphi(w)|^2\,d\sigma_{\mathrm{fl},b}(w).
+\]
+\item Let $k$ be a pairing kernel at floor $b$ with twist $d$, $t\in G^{(b)}$, $q\in G$ with $t^{-1}q\in U_{(<b)}$ and $qx\in\mathcal{M}_{\mathrm{sz},\Gamma}(j)$, and $v_0\in A^{I_{\mathrm{B}}}$. Then
+\begin{align*}
+\int_{\mathcal{V}_{\mathrm{sz},\Gamma}(i)}&\Bigl|\int_{G^{(b)}}\psi\bigl(\xi\langle v+v_0,t\pi_b(\sigma)\rangle\bigr)\,k_{b+1}(\sigma x,\sigma y)\,d\theta_b(\sigma)\Bigr|^2\,d\rho(v)\\
+&\le\Lambda^{99n(i+6)}\Lambda^{99n(j+12)}\Bigl(\frac{c_P}{|\xi|}\Bigr)^{d_{\mathrm{free}}}\int_{G^{(b)}}|k_{b+1}(\sigma x,\sigma y)|^2\,d\theta_b(\sigma).
+\end{align*}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) By Lemma~\ref{fra:lem-quadric-solved}(b), pull back along $B_{\mathrm{fl},b}$ (which shifts sizes $i,j$ to $i+4,j+4$ by Lemma~\ref{fra:lem-quadric-solved}(a)) and solve $\rho_0'$ in $\mathrm{blk}_1$ and $\rho_0$ in the disjoint block $\mathrm{blk}_2$, both disjoint from $I_{\mathrm{free},F}$. Applying Cauchy--Schwarz over the outer and block coordinates (which contribute $\Lambda^{99n(i+6)}$ and $\Lambda^{99n(j+6)}$ as in the proof of Lemma~\ref{fra:lem-quadric-solved}(c)) and Plancherel's theorem on the $d_{\mathrm{free}}$-dimensional orthonormal block $X'$ (contributing $(c_P/|\xi|)^{d_{\mathrm{free}}}$) yields (a).
+
+(b) For $\sigma\in G^{(b)}$ with $k_{b+1}(\sigma x,\sigma y)\neq 0$, we have $\mathrm{Near}_F(b+1,\sigma x)$, and conjugating $t^{-1}q\in U_{(<b)}$ by $\sigma$ gives $\mathrm{Near}_F(b+1,\sigma t^{-1}qx)$, so Lemma~\ref{fra:lem-near-balanced}(b) yields $t\pi_b(\sigma)=\pi_b(\sigma t^{-1})\in\mathcal{V}_{\mathrm{sz},\Gamma}(j+6)$. By Proposition~\ref{fra:prop-partial-corr}(b), $\sigma\mapsto k_{b+1}(\sigma x,\sigma y)$ on $G^{(b)}$ is left-$(R^{(b+1)}\cap G^{(b)})$-invariant, hence factors as $f_0(\pi_b(\sigma))$. Set $f(w)=\mathbf{1}_{\mathcal{V}_{\mathrm{sz},\Gamma}(j+6)}(w)f_0(t^{-1}w)$ and $\varphi(w)=\psi(\xi\langle v_0,w\rangle)f(w)$. By Lemma~\ref{fra:lem-orbit-pushforward}, $t\pi_b$ pushes $\theta_b$ forward to $\sigma_{\mathrm{fl},b}$, so $\int|\varphi|^2\,d\sigma_{\mathrm{fl},b}=\int|k_{b+1}(\sigma x,\sigma y)|^2\,d\theta_b(\sigma)$ and the $\theta_b$-integral becomes $\int\psi(\xi\langle v,w\rangle)\varphi(w)\,d\sigma_{\mathrm{fl},b}(w)$. Applying (a) at size $j+6$ gives the exponent $99n((j+6)+6)=99n(j+12)$.
+\end{proof}
+
+\begin{theorem}[Heisenberg Parseval]\label{fra:thm-heisenberg-parseval}
+Let $a<\varrho$, $k$ be a pairing kernel at floor $a+1$ with twist $d$, $\xi,u\in A^\times$, $\varepsilon\in\N$, $C\ge 0$, and $S\subseteq N_a$. Assume:
+\begin{enumerate}[label=(\roman*)]
+\item $M_F^{-1}(\sigma_0(dsd^{-1})-\sigma_0(s^\varepsilon))=\xi\sigma_0(s)$ for all $s\in N_a$;
+\item for every $n\in N_a$ with $\Phi(n)\neq 0$, $n\in S$ and $\Phi(n)\le C|k_{a+1}(n^\varepsilon x,ny)|^2$;
+\item for every $n_0\in S$ there exist $t_0\in R^{(a+1)}\cap G^{(a)}$ and $q\in U_{(<a+1)}$ with $t_0qx\in\mathcal{M}_{\mathrm{sz},\Gamma}(i)$ such that for every $n\in S$, $(t_0n_0(t_0n)^{-1}-1)e_a^*$ is congruent modulo $\{e_b:b<a\}$ to a vector $v$ with $u^{-1}v\in\mathcal{V}_{\mathrm{sz},\Gamma}(j)$.
+\end{enumerate}
+Then
+\begin{align*}
+\int_{N_a}\Phi(n)\,d\eta_a(n)
+&\le C\Bigl(\frac{c_P}{|\xi u|}\Bigr)^{d_{\mathrm{free}}}\Delta_F(a,u)\,\Lambda^{100n(i+j+31)}\\
+&\quad\times\int_{G^{(a+1)}}|k_{a+2}(\sigma x,\sigma y)|^2\,d\theta_{a+1}(\sigma).
+\end{align*}
+\end{theorem}
+\begin{proof}
+First, expanding $k_{a+1}(n^\varepsilon x,ny)$ over $\theta_{a+1}$ via Proposition~\ref{fra:prop-partial-corr}(a), conjugating $n=n_a(\omega,\beta)$ past $\sigma\in G^{(a+1)}$ to $s=\sigma n\sigma^{-1}\in N_a$, and applying the equivariance law with (i) and $\sigma_0(\sigma n\sigma^{-1})=-\langle\omega,\pi_{a+1}(\sigma)\rangle$ gives
+\[
+k_{a+1}(n^\varepsilon x,ny)=\int_{G^{(a+1)}}\psi\bigl(-\xi\langle\omega,\pi_{a+1}(\sigma)\rangle\bigr)\,k_{a+2}(\sigma x,\sigma y)\,d\theta_{a+1}(\sigma).
+\]
+If $\int\Phi\,d\eta_a=0$, the bound is trivial. Otherwise pick $n_0=n_a(\omega_0,\beta_0)\in S$ with $\Phi(n_0)\neq 0$, and let $t_0,q$ be given by (iii). Factor $t_0=tr$ with $t\in G^{(a+1)}$ and $r\in N_a$, and make the $\eta_a$-preserving substitution $n=r^{-1}(t^{-1}n_a(\omega,\beta)t)rn_0$. Its vector part is $t^{-1}\omega+\omega_0$, so
+\[
+-\xi\langle t^{-1}\omega+\omega_0,\pi_{a+1}(\sigma)\rangle=(-\xi u^*)\langle u^{-1}\omega+u^{-1}t\omega_0,t\pi_{a+1}(\sigma)\rangle.
+\]
+Moreover, $t_0n_0(t_0n)^{-1}=n_a(\omega,\beta)^{-1}$, and $t^{-1}(t_0q)=rq\in U_{(<a+1)}$ while $t_0qx\in\mathcal{M}_{\mathrm{sz},\Gamma}(i)$. Applying Lemma~\ref{fra:lem-heisenberg-section}(b) at scale $u$ and size $j$, with $\Psi(v)$ the squared Fourier transform on $\mu_{\mathrm{fl},a+1}$ bounded by Theorem~\ref{fra:thm-quadric-plancherel}(b) at frequency $-\xi u^*$ (of modulus $|\xi u|$), yields the $\Lambda$-factor
+\[
+\Lambda^{j+2}\cdot\Lambda^{99n(j+6)}\cdot\Lambda^{99n(i+12)}\le\Lambda^{100n(i+j+31)},
+\]
+completing the proof.
+\end{proof}
+
+\subsection{Depth bounds, rareness of deep vectors, and position control}\label{fra:subsec-depth}
+
+\begin{lemma}[Properties of depth and depth weights]\label{fra:lem-depth-invariance}
+For every $a<\varrho$ and $x,y\in G$:
+\begin{enumerate}[label=(\alph*)]
+\item The set $\{((x,y),c):c\in\mathfrak{d}_a(x,y)\}$ is open, and $0<\mathrm{vol}(\mathfrak{d}_a(x,y))<\infty$; hence $0<\mathrm{depth}_F(a,x,y)<\infty$, and $\mathrm{depth}_F(a,\cdot,\cdot)$ is measurable.
+\item $\mathfrak{d}_a(\xi x,y)=\mathfrak{d}_a(x,y)$ for $\xi\in R^{(a+1)}$, and $\mathfrak{d}_a(x,x^{-1}\nu y)=\mathfrak{d}_a(x,x^{-1}y)$ for $\nu\in U_{(<a)}$; hence $\wp_j(\xi x,y)=\wp_j(x,y)$ for $\xi\in R^{(j)}$ and $\wp_a/\wp_{a+1}=\mathrm{depth}_F(a,\cdot)^{s_{\mathrm{vol}}}$.
+\item If $\varphi$ is a common bound for $W_F(g,x,v)$ and $\sigma\in G$ maps $E_{X'}W_F(g,x,v)$ into $\{e_b:b<a\}^\perp$, then $\mathrm{depth}_F(a,\sigma g,x)\le\varphi(\pi_a(\sigma)_{X'})$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Openness of $\mathcal{C}_F$ implies that perturbing the $e_a^*$-coordinate of both lifts preserves closeness, so the family is open; $(0,0)\in\mathcal{C}_F$ gives $0\in\mathfrak{d}_a(x,y)$ (hence positive volume), and $\mathfrak{d}_a(x,y)$ lies in the compact image of $\overline{\mathcal{C}_F}$ under $(z_1,z_2)\mapsto(xz_1)_{e_a^*}$ (hence finite volume).
+
+(b) Left multiplication by $\xi\in R^{(a+1)}$ preserves orthogonality below $a$, congruence modulo $\{e_b:b<a\}$, and the $e_a^*$-coordinate; replacing the second lift $\omega'$ by $\nu\omega'$ ($\nu\in U_{(<a)}$) preserves congruence modulo $\{e_b:b<a\}$. The weight identities are immediate.
+
+(c) For any $w\in W_F(g,x,v)$, the vector $\sigma E_{X'}w$ is stable at level $a$ for $(\sigma g,\sigma gx)$ and satisfies $\langle e_a,\sigma E_{X'}w\rangle=\langle\pi_a(\sigma),E_{X'}w\rangle=\langle\pi_a(\sigma)_{X'},w\rangle\in\mathfrak{d}_a(\sigma g,x)$. Taking inverse volumes and using axiom (vi) of Definition~\ref{fra:def-gauge-kernel} yields the bound.
+\end{proof}
+
+\begin{proposition}[Deep vectors are rare]\label{fra:prop-deep-rare}
+Let $\Gamma$ be a gauge for $F$ and $x\in\mathcal{P}_F$. Set $\Lambda_{\mathrm{fl}}=\Lambda^{10^6 n^3}$ and $\wp_j^{\mathrm{inv}}(x,g)=\mathbf{1}_{\mathrm{Near}_F(j,g)}\wp_j(g,x)^{-1}$.
+\begin{enumerate}[label=(\alph*)]
+\item For every $a<\varrho$, $\mathrm{Mass}_F(a,\Lambda^{10^4 n},\mathrm{depth}_F(a,\cdot,x)^{s_{\mathrm{vol}}})$ holds.
+\item If $p$ is an adapted head of length $a+1\le\varrho$, $y\in K_F$, and $\nu\in U_{(<a)}$, then
+\[
+\int_{N_a}\mathbf{1}_{\mathrm{Near}_F(a+1,w_p^{(a+1)}n\nu y)}\,\mathrm{depth}_F(a,w_p^{(a+1)}n\nu y,x)^{s_{\mathrm{vol}}}\,d\eta_a(n)\le\Delta_F(a,p_a^{-1})\Lambda^{10^6 n^2}.
+\]
+\item If $p$ is an adapted head of length $j\le\varrho$ and $\mathrm{Near}_F(j,g)$ holds, then
+\[
+\int_G\wp_j^{\mathrm{inv}}(x,w_p^{(j)}\nu g)\,d(\mathop{\ast^{\uparrow}}_{a=0}^{j-1}\eta_a)(\nu)\le\Bigl(\prod_{a=0}^{j-1}\Delta_F(a,p_a^{-1})\Bigr)\Lambda_{\mathrm{fl}}.
+\]
+Consequently, if $j\le b$ and $\Phi:G\to[0,\infty]$ is measurable, left-$R^{(b)}$-invariant, and vanishes off $\mathrm{Near}_F(b,\cdot)$, then for any $s$-finite measure $\rho$ on $G$,
+\[
+\int_G\Phi(g)\,\wp_j^{\mathrm{inv}}(x,w_p^{(j)}g)\,d\bigl((\mathop{\ast^{\uparrow}}_{a=0}^{j-1}\eta_a)\ast\rho\bigr)(g)\le\Bigl(\prod_{a=0}^{j-1}\Delta_F(a,p_a^{-1})\Bigr)\Lambda_{\mathrm{fl}}\int_G\Phi\,d\rho.
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) By Lemma~\ref{fra:lem-depth-invariance}(b), $g\mapsto\mathrm{depth}_F(a,g,x)^{s_{\mathrm{vol}}}$ is left-$R^{(a+1)}$-invariant. For $g\in K_F$, choose a common bound $\varphi$ for $W_F(g,x,0)$ via Definition~\ref{fra:def-gauge-kernel}(vi). Every $\sigma\in G^{(a)}$ maps $X'$ into $\{e_b:b<a\}^\perp$, so Lemma~\ref{fra:lem-depth-invariance}(c) gives $\mathrm{depth}_F(a,\sigma g,x)^{s_{\mathrm{vol}}}\le\varphi(\pi_a(\sigma)_{X'})^{s_{\mathrm{vol}}}$. By Lemma~\ref{fra:lem-quadric-solved}(c) at $j=7$ and axiom (vi) at $j=11$,
+\[
+\int_{\mathcal{V}_{\mathrm{sz},\Gamma}(7)}\varphi(v_{X'})^{s_{\mathrm{vol}}}\,d\sigma_{\mathrm{fl},a}(v)\le\Lambda^{99n\cdot 13}\Lambda^{99n\cdot 12}\le\Lambda^{10^4 n},
+\]
+and Lemma~\ref{fra:lem-floor-mass} concludes.
+
+(b) Let $v\in M_{\varrho\times d_{\mathrm{free}}}(A)$ be the top $\varrho$ rows of $\nu E_{X'}$, and choose a common bound $\varphi$ for $W_F(y,x,v)$. For $n\in N_a$ and $w\in W_F(y,x,v)$, $v w=0$ implies that $w_p^{(a+1)}n\nu E_{X'}w$ is orthogonal to $e_b$ for all $b<a$. Since $\pi_a(w_p^{(a+1)}n\nu)$ is congruent modulo $\{e_b:b<a\}$ to $\mathrm{sec}_{a,p_a^*}(n)$, they have the same $X'$-projection, so Lemma~\ref{fra:lem-depth-invariance}(c) gives $\mathrm{depth}_F(a,w_p^{(a+1)}n\nu y,x)\le\varphi(\mathrm{sec}_{a,p_a^*}(n)_{X'})$. On $\mathrm{Near}_F(a+1,w_p^{(a+1)}n\nu y)$, Lemma~\ref{fra:lem-heisenberg-section}(c) yields $\mathrm{sec}_{a,p_a^*}(n)\in\mathcal{V}_{\mathrm{sz},\Gamma}(20n)$ and bounds the $\sigma_{\mathrm{sec},a,p_a^*}$-integral by $|p_a|^{-1/2}\Lambda^{20n+3+99n(20n+7)+99n(20n+6)}\le|p_a|^{-1/2}\Lambda^{10^6 n^2}$. Dividing by $|p_a|^{r_a}$ converts $\sigma_{\mathrm{sec},a,p_a^*}$ to $\eta_a$, yielding $\Delta_F(a,p_a^{-1})\Lambda^{10^6 n^2}$.
+
+(c) Factor $\xi\in R^{(j)}$ with $\xi g\in K_F$ as $\xi=\gamma n$ ($\gamma\in G^{(j)}$, $n\in U_{(<j)}$). Using invariance of $\mathop{\ast^{\uparrow}}_{a=0}^{j-1}\eta_a$ under right translation by $n$ and conjugation by $\gamma$ (which commutes with $w_p^{(j)}$ and preserves $\wp_j^{\mathrm{inv}}$) reduces to $g\in K_F$, where induction on $a\le j$ using (b) yields $\bigl(\prod_{a<j}\Delta_F(a,p_a^{-1})\bigr)\Lambda^{10^6 n^2 j}\le\bigl(\prod_{a<j}\Delta_F(a,p_a^{-1})\bigr)\Lambda_{\mathrm{fl}}$. The second inequality follows by Fubini since $\Phi(\nu y)=\Phi(y)$ for $\nu\in U_{(<j)}\le R^{(b)}$ and $\mathrm{Near}_F(b,y)\implies\mathrm{Near}_F(j,y)$.
+\end{proof}
+
+\begin{proposition}[Long coordinates force depth]\label{fra:prop-long-forces-depth}
+Let $\Gamma$ be a gauge for $F$. For $l\ge 0$ and $g\in G$, set $\mathrm{Cl}_\Gamma(l,g)=\{z\in G:\exists\nu\in U_{(<l)},\,g^{-1}\nu z\in\mathcal{B}_\Gamma\}$ and $C_{\mathrm{fl},\Gamma}(l)=\Delta_F(l)\,c_P^{d_{\mathrm{free}}}\,\Lambda^{4900n}$.
+\begin{enumerate}[label=(\alph*)]
+\item If $g\in K_F$ and $x,y\in\mathcal{B}_\Gamma$, then $M_F^{-1}(gx(gy)^{-1}-1)\in\mathcal{M}_{\mathrm{sz},\Gamma}(14)$. If $g\in K_F$, $g^{-1}y\in\mathcal{B}_\Gamma$, $n\in N_a$, and $ny\in\mathrm{Cl}_\Gamma(a,g)$, then $(n^{-1}-1)e_a^*$ is congruent modulo $\{e_b:b<a\}$ to a vector $v$ with $M_F^{-1}v\in\mathcal{V}_{\mathrm{sz},\Gamma}(17)$.
+\item If $g\in K_F$ and $g^{-1}y\in\mathcal{B}_\Gamma$, then for every $a<\varrho$,
+\[
+\int_{N_a}\mathbf{1}_{\mathrm{Cl}_\Gamma(a,g)}(ny)\,\mathrm{depth}_F(a,g,g^{-1}ny)^{-s_{\mathrm{vol}}}\,d\eta_a(n)\le\Delta_F(a)\,\Lambda^{4600n}.
+\]
+\item For every $j\le\varrho$ and $g,y\in G$ with $\mathrm{Near}_F(j,g)$,
+\[
+\int_G\mathbf{1}_{\mathcal{B}_\Gamma}(g^{-1}\nu y)\,\wp_j(g,g^{-1}\nu y)\,d(\mathop{\ast^{\uparrow}}_{a=0}^{j-1}\eta_a)(\nu)\le\prod_{l=0}^{j-1}C_{\mathrm{fl},\Gamma}(l).
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Since $y=M_F\cdot M_F^{-1}(y-1)-(-1)$ has size $3$, $gy$ has size $5$ and $(gy)^{-1}$ has size $9$ by Lemma~\ref{fra:lem-size-calculus}(d). Hence $M_F^{-1}(gx(gy)^{-1}-1)=g(M_F^{-1}(x-1)-M_F^{-1}(y-1))(gy)^{-1}$ has size $(1+2+1)+9+1=14$. For $ny\in\mathrm{Cl}_\Gamma(a,g)$ with $g^{-1}\nu ny\in\mathcal{B}_\Gamma$, set $\mu=n^{-1}\nu^{-1}n\in U_{(<a)}$; then $\mu n^{-1}=y(\nu ny)^{-1}$ has $M_F^{-1}(\mu n^{-1}-1)$ of size $14\le 17$, and column $e_a^*$ of $(\mu n^{-1}-1)$ is congruent to $(n^{-1}-1)e_a^*$ modulo $\{e_b:b<a\}$.
+
+(b) Choose a common bound $\varphi$ for $W_F(g,g^{-1}y,0)$. For $n=n_a(\omega,\beta)\in N_a$, any $c=\langle e_a,\zeta\rangle\in\mathfrak{d}_a(g,g^{-1}ny)$ (with lifts $\zeta,\zeta'$) and $u\in W_F(g,g^{-1}y,0)$ satisfy, by unitarity and $nE_{X'}u=E_{X'}u-\langle\omega,E_{X'}u\rangle e_a$,
+\[
+\langle c(M_F^{-1}\omega)_{X'},u\rangle=M_F^{-1}\bigl(\langle g^{-1}\zeta,g^{-1}E_{X'}u\rangle-\langle(ny)^{-1}\zeta',y^{-1}E_{X'}u\rangle\bigr)\in\mathcal{D}_F.
+\]
+Hence $\mathrm{depth}_F(a,g,g^{-1}ny)^{-1}=\mathrm{vol}(\mathfrak{d}_a(g,g^{-1}ny))\le\varphi((M_F^{-1}\omega)_{X'})$. Applying Lemma~\ref{fra:lem-heisenberg-section}(b) with $u=M_F$, $j=17$ (using (a)), and Lemma~\ref{fra:lem-quadric-solved}(c) on $\mu_{\mathrm{fl},a+1}$ gives
+\[
+\Delta_F(a)\,\Lambda^{19}\cdot\Lambda^{99n(17+6)}\cdot\Lambda^{99n(21+1)}\le\Delta_F(a)\,\Lambda^{4600n}.
+\]
+
+(c) As in Proposition~\ref{fra:prop-deep-rare}(c), reduce to $g\in K_F$ using $\xi=\gamma n\in R^{(j)}$ and induct on $a\le j$. If the integral at step $a+1$ is non-zero, translate by $\tau\in U_{(<a+1)}$ with $g^{-1}\tau y\in\mathcal{B}_\Gamma$; on each coset $U_{(<a)}z$, $\mathrm{depth}_F(a,g,g^{-1}\nu z)$ is constant in $\nu$ by Lemma~\ref{fra:lem-depth-invariance}(b), so Fubini and (b) multiply the bound by $\Delta_F(a)\Lambda^{4600n}\le C_{\mathrm{fl},\Gamma}(a)$.
+\end{proof}
+
+\begin{proposition}[Bounded depths bound the position]\label{fra:prop-bounded-depth-position}
+Let $\Gamma,S$ be gauges for $F$, $j\le\varrho$, and $p,q:\N\to A^\times$ be adapted heads of length $j$ for $S$. Assume that if $j\neq 0$, then $M_F^{-1}\in\mathcal{O}_{\mathrm{sz},S}(1)$ and $\mathcal{O}_{\mathrm{sz},S}(10n)\subseteq\mathcal{O}_{\mathrm{sz},\Gamma}(1)$. Suppose there exist $u,v\in U$ with $ux,vxy\in K_F$ and $M_F^{-1}(vxy-ux)\in\mathcal{M}_{\mathrm{sz},\Gamma}(2)$, that $\mathrm{Near}_F(j,(w_p^{(j)})^{-1}x)$ and $\mathrm{Near}_F(j,(w_q^{(j)})^{-1}xy)$ hold, and that for every $a\in\{j,\dots,\varrho-1\}$ there exists $c\in A^\times\cap\mathfrak{d}_a(x,y)$ with $c^{-1}\in\mathcal{O}_{\mathrm{sz},\Gamma}(1)$. Then $M_F^{-1}(y-1)\in\mathcal{M}_{\mathrm{sz},\Gamma}(99n)$.
+\end{proposition}
+\begin{proof}
+First, if $a<j$ (so $j\neq 0$), then $\mathrm{Near}_F(j,x)$ and $\mathrm{Near}_F(j,xy)$ hold (since $U\le R^{(j)}$). For $z\in\{x,xy\}$ and $r\in\{p,q\}$ with $s\in R^{(j)}$ such that $sz\in K_F$, Proposition~\ref{fra:prop-minors-heads}(b) in $S$ gives $s e_a^*\in\mathcal{V}_{\mathrm{sz},S}(8\varrho+1)$, so $z^{-1}e_a^*=(sz)^{-1}(s e_a^*)\in\mathcal{V}_{\mathrm{sz},S}(8\varrho+7)$. By Definition~\ref{fra:def-gauge-kernel}(iii) in $S$, there exists $c\in A^\times$ with $c^{-1}\in\mathcal{O}_{\mathrm{sz},S}(8\varrho+9)\subseteq\mathcal{O}_{\mathrm{sz},S}(10n)\subseteq\mathcal{O}_{\mathrm{sz},\Gamma}(1)$ such that $ce_a^*$ is short from $x,xy$, hence $c\in\mathfrak{d}_a(x,y)$. Thus every $a<\varrho$ admits $c\in A^\times\cap\mathfrak{d}_a(x,y)$ with $c^{-1}\in\mathcal{O}_{\mathrm{sz},\Gamma}(1)$.
+
+Dividing a stable vector $\omega$ (with $\langle e_a,\omega\rangle=c$) by $c$ produces a short dual $c^{-1}\omega$ of size $2\le 5$ modulo $M_F$ for $(x,xy)$ in $\Gamma$. Next, for $\omega\perp\{e_b:b<\varrho\}$ with $x^{-1}\omega\in\mathcal{V}_{\mathrm{sz},\Gamma}(i)$, $\omega'=v^{-1}u\omega$ satisfies $\omega'\equiv\omega\pmod{\mathrm{span}\{e_b:b<\varrho\}}$ (as $v^{-1}u\in U=U_{(<\varrho)}$) and
+\[
+M_F^{-1}(x^{-1}\omega-(xy)^{-1}\omega')=(vxy)^{-1}\bigl(M_F^{-1}(vxy-ux)\bigr)(x^{-1}\omega)\in\mathcal{V}_{\mathrm{sz},\Gamma}(i+9),
+\]
+since $(vxy)^{-1}$ has size $5$ and $M_F^{-1}(vxy-ux)$ has size $2$. Thus $\mathcal{N}_\Gamma(M_F,x,xy,\varrho,9)$ holds. Since $x,xy$ are near at $\varrho$, every $e_a$ is balanced with bound $5$ by Lemma~\ref{fra:lem-near-balanced}(b). Proposition~\ref{fra:prop-gauge-descent}(b),(c) yields $M_F^{-1}(y-1)\in\mathcal{M}_{\mathrm{sz},\Gamma}(9+32\varrho+4)\subseteq\mathcal{M}_{\mathrm{sz},\Gamma}(99n)$.
+\end{proof}
+
+\subsection{One frame, two-frame separation, gains, and dyadic shells}\label{fra:subsec-shells}
+
+Fix a finite-dimensional Hilbert space $\mathcal{H}$. A \emph{cut Bessel function} $W:G\to\mathcal{H}$ for $F$ is a bounded measurable function satisfying $W(ux)=\psi(M_F^{-1}\sigma_0(u))W(x)$ for all $u\in U$ and vanishing unless $Ux\cap K_F\neq\emptyset$. Its pairing correlation is $k^{(d)}(g,y)=\langle W(g),W(dy)\rangle_{\mathcal{H}}$, which is a pairing kernel at floor $j$ whenever $d$ commutes with $G^{(j)}$ (in particular $k^{(1)}$ at floor $0$ and $k^{(w_{p,q}^{(j)})}$ at floor $j$), with squared pairing norm $\|W\|_{\mathrm{pair}}^2=\iint|k^{(1)}(g,y)|^2\,d\nu_0(y)\,d\nu_0(g)$. For $j\le\varrho$ and heads $p,q:\N\to A^\times$, define:
+\begin{itemize}
+\item the \emph{head density} $\delta_{\mathrm{hd},F}(j,p,q)=\prod_{a<j}|p_a q_a|^{r_a/2}$;
+\item the \emph{weighted square product} $\Pi_j(x)=\bigl(\prod_{a<j}\Delta_F(a,p_a^{-1})\bigr)^2\Lambda_{\mathrm{fl}}^3\,I_0(k^{(1)},x)\,I_j(k^{(w_{p,q}^{(j)})},x)$;
+\item the \emph{form majorant} $M_j(x)=\int_G \mathcal{L}_j(k^{(1)},g,gx)\,\mathcal{L}_j(k^{(w_{p,q}^{(j)})},(w_p^{(j)})^{-1}g,(w_p^{(j)})^{-1}gx)\,d\mu_{0,j}(g)$;
+\item for a weight $\omega:G\to\C$, the \emph{form integrand $L^1$ norm}
+\begin{align*}
+\mathcal{I}_1(j,p,q,W,x,\omega)
+&=\int_G\Bigl|\iint_{G^{(j)}\times G^{(j)}}\omega(\sigma\tau^{-1})\,k^{(1)}_{j+1}(\sigma g,\sigma gx)\,\\
+&\quad\times\overline{k^{(w_{p,q}^{(j)})}_{j+1}(\tau(w_p^{(j)})^{-1}g,\tau(w_p^{(j)})^{-1}gx)}\,d\theta_j(\tau)\,d\theta_j(\sigma)\Bigr|\,d\mu_{0,j}(g).
+\end{align*}
+\end{itemize}
+A point $y\in G$ is \emph{active} for $(j,p,q,W,x)$ if $\langle W(y),W(yx)\rangle_{\mathcal{H}}\neq 0$ and both $(w_p^{(j)})^{-1}y$ and $(w_q^{(j)})^{-1}yx$ are near at $j$. We say $x$ has a \emph{deep vector of strength $D$} for $(j,p,q,W)$ if every active $y$ has some $a\in\{j,\dots,\varrho-1\}$ with $\mathrm{depth}_F(a,y,x)\ge D$. Finally, the \emph{shell normalization} is
+\[
+\mathcal{N}_{\mathrm{sh},F}(W)=\Bigl(\prod_{l=0}^{\varrho-1}\Delta_F(l)\Bigr)\,c_P^{d_{\mathrm{free}}\varrho}\,\|W\|_{\mathrm{pair}}^2.
+\]
+
+\begin{theorem}[One-frame bound and integrated position-ball estimate]\label{fra:thm-one-frame}
+Assume $\mu_G$ is a Haar measure on $G$.
+\begin{enumerate}[label=(\alph*)]
+\item Let $k$ be a pairing kernel at floor $j\le\varrho$ with twist $d$. Then
+\[
+\int_{\mathcal{B}_\Gamma}I_j(k,x)\,d\mu_G(x)\le n\Bigl(\prod_{l=0}^{\varrho-1}C_{\mathrm{fl},\Gamma}(l)\Bigr)\iint_{G\times G}|k(g,y)|^2\,d\nu_0(y)\,d\nu_0(g).
+\]
+\item Let $\Gamma,\Gamma'$ be gauges for $F$, $W$ a cut Bessel function, $j\le\varrho$, $q$ an adapted head of length $j$ for $\Gamma$, and $S\subseteq\mathcal{B}_{\Gamma'}$. If $f(x)^2\le e^2\Pi_j(x)$ for all $x\in S$, then
+\[
+\delta_{\mathrm{hd},F}(j,p,q)\int_S f(x)\,d\mu_G(x)\le e\,\Lambda^{1500000n^3+1}\,\Lambda_{\Gamma'}^{25000n^2}\,\mathcal{N}_{\mathrm{sh},F}(W).
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Define the ball mass $m_l(g,y)=\int\mathbf{1}_{\mathcal{B}_\Gamma}(g^{-1}\nu y)\,d(\mathop{\ast^{\uparrow}}_{a=0}^{l-1}\eta_a)(\nu)$, the cut square $q_l(g,y)=\min(\infty\cdot m_l(g,y),|k_{l+1}(g,y)|^2)$, and the climb cost $c_{\mathrm{cl}}(l)=C_{\mathrm{fl},\Gamma}(l)$ for $l<\varrho$ and $c_{\mathrm{cl}}(\varrho)=1$. We claim that for every $j\le l\le\varrho$ and $g,y\in G$,
+\[
+\int_{N_l}q_l(g,ny)\,d\eta_l(n)\le c_{\mathrm{cl}}(l)\int_{G^{(l+1)}}q_{l+1}(\sigma g,\sigma y)\,d\theta_{l+1}(\sigma).
+\]
+If $m_{l+1}(g,y)=0$, then $m_l(g,ny)=0$ for $\eta_l$-a.e.\ $n$ by Fubini, so the left side is $0$. Otherwise $m_{l+1}(\sigma g,\sigma y)=m_{l+1}(g,y)>0$ for all $\sigma\in G^{(l+1)}$, so the truncation on the right is inactive. For $l<\varrho$, on the support $S=\{n\in N_l:ny\in\mathrm{Cl}_\Gamma(l,g)\text{ and }\mathrm{Near}_F(l+1,g)\}$, factoring $\xi\in R^{(l+1)}$ with $\xi g\in K_F$ as $\xi=t\nu$ ($t\in R^{(l+1)}\cap G^{(l)}$, $\nu\in U_{(<l)}$) and applying Proposition~\ref{fra:prop-long-forces-depth}(a) to the conjugate translates verifies hypothesis (iii) of Theorem~\ref{fra:thm-heisenberg-parseval} with $i=1$, $j=17$, $\xi=M_F^{-1}$, $u=M_F$, and $\varepsilon=0$. Since $|\xi u|=1$ and $100n(1+17+31)=4900n$, Theorem~\ref{fra:thm-heisenberg-parseval} yields $C_{\mathrm{fl},\Gamma}(l)$. For $l=\varrho$, $\eta_\varrho=\delta_1$ and $\theta_{\varrho+1}=\mu_H$ has mass $\le 1$ on near points, so Cauchy--Schwarz gives $c_{\mathrm{cl}}(\varrho)=1$.
+
+By descending induction on $l\le\varrho+1$, $\mu_G=(\mathop{\ast^{\uparrow}}_{a=0}^{l-1}\eta_a)\ast\rho_l$ where $\rho_{\varrho+1}=\nu_0$ and $\rho_l=\eta_l\ast\rho_{l+1}$; since $y\mapsto q_{l+1}(\sigma g,y)$ is left-$U_{(<l+1)}$-invariant (by right-$U_{(<l+1)}$-invariance of $\mathop{\ast^{\uparrow}}_{a=0}^{l}\eta_a$ and the equivariance law for $k_{l+2}$), integrating the one-step climb bound and applying Proposition~\ref{fra:prop-measure-invariance}(d) (to remove left translation by $\sigma\in G^{(l+1)}$ in $y$) gives
+\[
+\Bigl(\prod_{a=0}^{l-1}c_{\mathrm{cl}}(a)\Bigr)\iint q_l(g,y)\,d\rho_l(y)\,d(\mathop{\ast^{\downarrow}}_{a=0}^{l}\theta_a)(g)\le\Bigl(\prod_{a=0}^{\varrho-1}C_{\mathrm{fl},\Gamma}(a)\Bigr)\iint|k|^2\,d\nu_0\,d\nu_0.
+\]
+For each $l\in\{j,\dots,\varrho\}$, substituting $x=g^{-1}\nu y$ in $\int_{\mathcal{B}_\Gamma}\int a_l(k,x,g)\,d(\mathop{\ast^{\downarrow}}_{a=0}^{l}\theta_a)(g)\,d\mu_G(x)$ via $\mu_G=(\mathop{\ast^{\uparrow}}_{a=0}^{l-1}\eta_a)\ast\rho_l$, noting $|k_{l+1}(g,\nu y)|=|k_{l+1}(g,y)|$, and bounding the $\nu$-integral of $\wp_l$ by $\prod_{a<l}C_{\mathrm{fl},\Gamma}(a)$ via Proposition~\ref{fra:prop-long-forces-depth}(c) bounds the $l$-th floor integral by $\bigl(\prod_{a<\varrho}C_{\mathrm{fl},\Gamma}(a)\bigr)\|k\|_{L^2}^2$. Summing the $n-j\le n$ floors from $j$ to $\varrho$ proves (a).
+
+(b) Let $D=\bigl(\prod_{a<j}\Delta_F(a,p_a^{-1})\bigr)^2$, $J_{\mathrm{rat}}=\prod_{a<j}|p_a/q_a|^{k+2(\varrho-a)}$, and $V'=\prod_{l<\varrho}C_{\mathrm{fl},\Gamma'}(l)$. Comparing exponents of $|p_a|$ and $|q_a|$ using $k+2(\varrho-a)=r_a+1$ gives the exact cancellation
+\[
+\delta_{\mathrm{hd},F}(j,p,q)^2\,D\,J_{\mathrm{rat}}=\Bigl|\prod_{a=0}^{j-1}q_a\Bigr|^{-1}\le\Lambda\le\Lambda^2,
+\]
+since $q$ is an adapted head for $\Gamma$. Applying Cauchy--Schwarz on $S\subseteq\mathcal{B}_{\Gamma'}$ to $f(x)\le e\,\Pi_j(x)^{1/2}$ splits the squared integral into $e^2 D\Lambda_{\mathrm{fl}}^3 E_1 E_2$, where $E_1=\int_{\mathcal{B}_{\Gamma'}}I_0(k^{(1)},x)\,d\mu_G(x)\le nV'\|W\|_{\mathrm{pair}}^2$ by (a) and $E_2=\int_{\mathcal{B}_{\Gamma'}}I_j(k^{(w_{p,q}^{(j)})},x)\,d\mu_G(x)\le nV'J_{\mathrm{rat}}\|W\|_{\mathrm{pair}}^2$ by (a) and Proposition~\ref{fra:prop-measure-invariance}(a). Since $n\le 2^n\le\Lambda_{\Gamma'}^n$ and $n+4900n\varrho\le 25000n^2$, we have $(nV')^2\le(\mathcal{N}_{\mathrm{sh},F}(W)/\|W\|_{\mathrm{pair}}^2)^2\Lambda_{\Gamma'}^{50000n^2}$. Multiplying by $\delta_{\mathrm{hd},F}(j,p,q)^2$, using $\Lambda_{\mathrm{fl}}^3=\Lambda^{3\cdot 10^6 n^3}$, and taking square roots yields (b).
+\end{proof}
+
+\begin{proposition}[Two-frame separation]\label{fra:prop-frame-separation}
+Assume $\mu_G$ is a Haar measure, $x\in\mathcal{P}_F$, and $p$ is an adapted head of length $j\le\varrho$ for $\Gamma$.
+\begin{enumerate}[label=(\alph*)]
+\item Let $W$ be a cut Bessel function and $f:G\to[0,\infty]$. If for every $g\in G$ with $f(g)\neq 0$,
+\[
+f(g)^2\le K\,\Lambda_{\mathrm{fl}}\,\frac{b_j(k^{(1)},x,g)}{\wp_j(g,x)}\,\frac{b_j(k^{(w_{p,q}^{(j)})},x,(w_p^{(j)})^{-1}g)}{\wp_j((w_p^{(j)})^{-1}g,x)},
+\]
+then $\bigl(\int_G f\,d\mu_{0,j}\bigr)^2\le K\,\Pi_j(x)$.
+\item Let $j=i+1\le\varrho$, and let $\varphi_1,\varphi_2,B:G\to[0,\infty]$ be measurable such that $\wp_i(\cdot,x)\varphi_1^2$ and $B$ are left-$R^{(i+1)}$-invariant, $\varphi_2$ is left-$G^{(i+1)}$-invariant, and all three vanish off $\mathrm{Near}_F(i+1,\cdot)$. If for every $g\in G$,
+\[
+\int_{\{n\in N_i:\mathrm{Near}_F(i+1,w_p^{(i+1)}ng)\}}\varphi_2(ng)^2\,d\eta_i(n)\le K\,\Delta_F(i,p_i^{-1})\,\Lambda_{\mathrm{fl}}\,\frac{B(g)}{\wp_{i+1}(g,x)},
+\]
+then
+\begin{align*}
+\Bigl(\int_G\varphi_1(g)\varphi_2\bigl((w_p^{(i+1)})^{-1}g\bigr)\,d\mu_{0,i+1}(g)\Bigr)^2
+&\le K\Bigl(\prod_{a=0}^i\Delta_F(a,p_a^{-1})\Bigr)^2\Lambda_{\mathrm{fl}}^3\\
+&\quad\times\Bigl(\int_G\wp_i(g,x)\varphi_1(g)^2\,d\theta_{0\dots i}(g)\Bigr)\Bigl(\int_G B(g)\,d\theta_{0\dots i}(g)\Bigr),
+\end{align*}
+where $\theta_{0\dots i}=\mathop{\ast^{\downarrow}}_{a=0}^{i}\theta_a$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Write $B_1(g)=b_j(k^{(1)},x,g)$ and $B_2(g)=b_j(k^{(w_{p,q}^{(j)})},x,g)$; both are left-$R^{(j)}$-invariant and vanish off $\mathrm{Near}_F(j,\cdot)$ by Proposition~\ref{fra:prop-partial-corr}. Cross the weights in Cauchy--Schwarz on $\mu_{0,j}$:
+\[
+f(g)^2\le\bigl(B_2((w_p^{(j)})^{-1}g)\wp_j^{\mathrm{inv}}(x,g)\bigr)\cdot\bigl(K\Lambda_{\mathrm{fl}}B_1(g)\wp_j^{\mathrm{inv}}(x,(w_p^{(j)})^{-1}g)\bigr).
+\]
+In the first factor, left invariance of $\mu_{0,j}$ under $(w_p^{(j)})^{-1}$ (Proposition~\ref{fra:prop-measure-invariance}(d)) shifts $g\mapsto w_p^{(j)}g$; in the second, $(w_p^{(j)})^{-1}=w_{p^*}^{(j)}$ for the adapted head $p^*$. Using $\mu_{0,j}=(\mathop{\ast^{\uparrow}}_{a<j}\eta_a)\ast(\mathop{\ast^{\downarrow}}_{a<j}\theta_a)$ and Proposition~\ref{fra:prop-deep-rare}(c) on each factor bounds the two integrals respectively by
+\begin{align*}
+&\Bigl(\prod_{a=0}^{j-1}\Delta_F(a,p_a^{-1})\Bigr)\Lambda_{\mathrm{fl}}\,I_j\bigl(k^{(w_{p,q}^{(j)})},x\bigr),\\
+&K\Lambda_{\mathrm{fl}}^2\Bigl(\prod_{a=0}^{j-1}\Delta_F(a,p_a^{-1})\Bigr)\,I_j\bigl(k^{(1)},x\bigr).
+\end{align*}
+Since $I_j(k^{(1)},x)\le I_0(k^{(1)},x)$, multiplying yields $K\,\Pi_j(x)$.
+
+(b) Set $w=w_p^{(i+1)}$ and define
+\[
+u(g)=\mathbf{1}_{\mathrm{Near}_F(i+1,wg)}\,\wp_{i+1}(g,x)\,\wp_i^{\mathrm{inv}}(x,w_p^{(i)}g)\,\varphi_2(g)^2.
+\]
+Where $\varphi_1(g)\varphi_2(w^{-1}g)\neq 0$, both $g$ and $w^{-1}g$ are near at $i+1$, and $\wp_i^{\mathrm{inv}}(x,w_p^{(i)}w^{-1}g)=\wp_i(g,x)^{-1}$, so
+\[
+\bigl(\varphi_1(g)\varphi_2(w^{-1}g)\bigr)^2\le\bigl(\wp_i(g,x)\varphi_1(g)^2\wp_{i+1}^{\mathrm{inv}}(x,w^{-1}g)\bigr)\,u(w^{-1}g).
+\]
+Apply Cauchy--Schwarz on $\mu_{0,i+1}$. The first integral is bounded via $w^{-1}=w_{p^*}^{(i+1)}$ and Proposition~\ref{fra:prop-deep-rare}(c). For the second, $u$ is left-$G^{(i+1)}$-invariant, so Proposition~\ref{fra:prop-measure-invariance}(d) removes $w^{-1}$. Factoring $\mu_{0,i+1}=\eta_i\ast(\mathop{\ast^{\uparrow}}_{a<i}\eta_a)\ast\theta_{0\dots i}$, integrating $\eta_i$ first via the hypothesis cancels $\wp_{i+1}$ and leaves $K\Delta_F(i,p_i^{-1})\Lambda_{\mathrm{fl}}B(g)\wp_i^{\mathrm{inv}}(x,w_p^{(i)}g)$; applying Proposition~\ref{fra:prop-deep-rare}(c) to the remaining floors $a<i$ completes the proof.
+\end{proof}
+
+\begin{theorem}[The three gains at one position]\label{fra:thm-three-gains}
+Assume $\mu_G$ is a Haar measure, $W$ is a cut Bessel function, $j\le\varrho$, $p$ is an adapted head of length $j$ for $\Gamma$, and $x\in\mathcal{P}_F$.
+\begin{enumerate}[label=(\alph*)]
+\item (\emph{Deep-vector gain}) Let $V\ge 1$ satisfy $\mathrm{Mass}_F(j,V,1)$. If $\sigma<1$ implies that $x$ has a deep vector of strength $\sigma^{-1}$ for $(j,p,q,W)$, then $M_j(x)^2\le\sigma^{s_{\mathrm{vol}}}V^2\Pi_j(x)$. When $j=0$ and $p=q=1$, if $x$ has a deep vector of strength $\sigma^{-1}$, then $M_0(x)^2\le\sigma^{2s_{\mathrm{vol}}}\Pi_0(x)$.
+\item (\emph{Frequency gain}) If $\eta\in A$ and $\xi\in A^\times$ satisfy $\psi(\eta z)=\psi(\xi z)$ for all $z\in\mathcal{O}_{\mathrm{sz},\Gamma}(200n^2)$, then with $\omega(y)=\psi(\eta\langle f_j,yf_j\rangle)$,
+\[
+\mathcal{I}_1(j,p,q,W,x,\omega)^2\le\Bigl(\frac{c_P}{|\xi|}\Bigr)^{d_{\mathrm{free}}}\Pi_j(x).
+\]
+\item (\emph{Two-head gain}) If $j=i+1\le\varrho$ and $\xi=M_F^{-1}(p_i^{-1}-q_i^{-1})\in A^\times$, then
+\[
+\mathcal{I}_1(i+1,p,q,W,x,1)^2\le\Bigl(\frac{c_P}{|\xi|}\Bigr)^{d_{\mathrm{free}}}\Pi_{i+1}(x).
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) For any pairing kernel $k$ and $l\le\varrho$ such that every $\sigma\in G^{(l)}$ with $k(\sigma g,\sigma gx)\neq 0$ has some $a\in\{l,\dots,\varrho-1\}$ with $\mathrm{depth}_F(a,\sigma g,x)\ge\varepsilon^{-1}$, descending induction on $\varrho-l$ cuts $\mathcal{L}_l(k,g,gx)$ at the first deep floor:
+\[
+\mathcal{L}_l(k,g,gx)\le\sum_{a=l}^{\varrho-1}\int_G\mathbf{1}_{\{\mathrm{depth}_F(a,\cdot,x)\ge\varepsilon^{-1}\}}(\sigma g)\,|k_{a+1}(\sigma g,\sigma gx)|\,d(\mathop{\ast^{\downarrow}}_{b=l}^{a}\theta_b)(\sigma).
+\]
+For each $a\ge l$, multiplying by $1\le(\varepsilon\,\mathrm{depth}_F(a,y,x))^{s_{\mathrm{vol}}}=\varepsilon^{s_{\mathrm{vol}}}\wp_a(y,x)\wp_{a+1}(y,x)^{-1}$ and applying Cauchy--Schwarz against $\wp_{a+1}^{\mathrm{inv}}(x,\sigma g)$ (whose integral over floors $l,\dots,a$ is at most $(\Lambda^{10^4 n})^{a-l+1}\wp_l(g,x)^{-1}$ by iterating Proposition~\ref{fra:prop-deep-rare}(a)) and $a_a(k,x,\sigma g)$ (whose integral is at most $b_l(k,x,g)$) bounds the $a$-th term squared by $\varepsilon^{s_{\mathrm{vol}}}\Lambda^{10^4 n\varrho}b_l(k,x,g)/\wp_l(g,x)$. Summing at most $\varrho\le\Lambda^\varrho$ terms and using $\Lambda^{2\varrho+10^4 n\varrho}\le\Lambda_{\mathrm{fl}}$ yields
+\[
+\mathcal{L}_l(k,g,gx)^2\le\varepsilon^{s_{\mathrm{vol}}}\Lambda_{\mathrm{fl}}\,\frac{b_l(k,x,g)}{\wp_l(g,x)}.
+\]
+If $\sigma\ge 1$, Cauchy--Schwarz on floor $j$ for both $\mathcal{L}_j$-factors via $\mathrm{Mass}_F(j,V,1)$ gives $M_j(x)^2\le V^2\Pi_j(x)$ by Proposition~\ref{fra:prop-frame-separation}(a). If $\sigma<1$, applying the deep-vector bound to the first factor and $\mathrm{Mass}_F(j,V,1)$ to the second (with $V\le V^2$) yields $M_j(x)^2\le\sigma^{s_{\mathrm{vol}}}V^2\Pi_j(x)$ by Proposition~\ref{fra:prop-frame-separation}(a). At $j=0$, $M_0(x)=\mathcal{L}_0(k^{(1)},1,x)^2$ and $\wp_0=1$, so squaring the single-pivot bound gives $M_0(x)^2\le\sigma^{2s_{\mathrm{vol}}}\Lambda_{\mathrm{fl}}^2 b_0(k^{(1)},x,1)^2\le\sigma^{2s_{\mathrm{vol}}}\Pi_0(x)$.
+
+(b) By Proposition~\ref{fra:prop-frame-separation}(a), it suffices to bound the squared modulus of the double $\theta_j$-integral at $g$ by $(c_P/|\xi|)^{d_{\mathrm{free}}}\Lambda_{\mathrm{fl}}\int|f|^2\,d\theta_j\int|f'|^2\,d\theta_j$, where $f(\sigma)=k^{(1)}_{j+1}(\sigma g,\sigma gx)$ and $f'(\tau)=k^{(w_{p,q}^{(j)})}_{j+1}(\tau(w_p^{(j)})^{-1}g,\tau(w_p^{(j)})^{-1}gx)$. When the double integral is non-zero, both $g$ and $(w_p^{(j)})^{-1}g$ are near at $j$, so factoring $\xi_{\mathrm{near}}=t\nu\in R^{(j)}$ and applying Proposition~\ref{fra:prop-minors-heads}(c) gives $t\in G^{(j)}$ with $tg\in\mathcal{M}_{\mathrm{sz},\Gamma}(60n^2)$ and $t(w_p^{(j)})^{-1}g\in\mathcal{M}_{\mathrm{sz},\Gamma}(99n^2)$. On the supports of $f,f'$, Lemma~\ref{fra:lem-near-balanced}(b) gives $t\pi_j(\sigma)\in\mathcal{V}_{\mathrm{sz},\Gamma}(60n^2+6)$ and $t\pi_j(\tau)\in\mathcal{V}_{\mathrm{sz},\Gamma}(99n^2+6)$, so their inner product $\langle f_j,\sigma\tau^{-1}f_j\rangle=\langle t\pi_j(\sigma),t\pi_j(\tau)\rangle$ lies in $\mathcal{O}_{\mathrm{sz},\Gamma}(200n^2)$, where $\psi(\eta z)=\psi(\xi z)$. Writing the $\tau$-integral as $\overline{G(t\pi_j(\sigma))}$, applying Cauchy--Schwarz in $\sigma$, pushing $t\pi_j$ to $\sigma_{\mathrm{fl},j}$ via Lemma~\ref{fra:lem-orbit-pushforward}, and applying Theorem~\ref{fra:thm-quadric-plancherel}(b) at sizes $60n^2+6$ and $99n^2$ yields the $\Lambda$-factor $\Lambda^{99n(60n^2+12)}\Lambda^{99n(99n^2+12)}\le\Lambda_{\mathrm{fl}}$, proving (b).
+
+(c) For $n=n_i(\omega,\beta)\in N_i$, since $w_{p,q}^{(i+1)}$ scales $\sigma_0$ on $N_i$ by $p_i/q_i$ and $\pi_{i+1}(\sigma)\perp\{e_i,e_i^*\}$, we have $\langle\mathrm{sec}_{i,p_i^*}(n),\pi_{i+1}(\sigma)\rangle=-p_i\langle\omega,\pi_{i+1}(\sigma)\rangle$, so the character formula of Theorem~\ref{fra:thm-heisenberg-parseval} gives
+\[
+k^{(w_{p,q}^{(i+1)})}_{i+1}(ng,ngx)=\int_{G^{(i+1)}}\psi\bigl(-\xi\langle\mathrm{sec}_{i,p_i^*}(n),\pi_{i+1}(\sigma)\rangle\bigr)\,k^{(w_{p,q}^{(i+1)})}_{i+2}(\sigma g,\sigma gx)\,d\theta_{i+1}(\sigma).
+\]
+On $S=\{n\in N_i:\mathrm{Near}_F(i+1,w_p^{(i+1)}ng)\text{ and }\mathrm{Near}_F(i+1,ng)\}$, Proposition~\ref{fra:prop-minors-heads}(b),(c) gives $p_i\in\mathcal{O}_{\mathrm{sz},\Gamma}(10n)$ and for each $n\in S$ some $t\in G^{(i+1)}$ with $tng\in\mathcal{M}_{\mathrm{sz},\Gamma}(99n^2)$. For $n_0,n\in S$, $(t_0n_0(t_0n)^{-1}-1)e_i^*$ is column $e_i^*$ of $(t_0n_0g)(tng)^{-1}-1$ (since $t_0^{-1},t^{-1}$ fix $e_i^*$), hence has size $2(99n^2)+6$, so $p_i(t_0n_0(t_0n)^{-1}-1)e_i^*\in\mathcal{V}_{\mathrm{sz},\Gamma}(999n^2)$. Applying Theorem~\ref{fra:thm-heisenberg-parseval} with frequency $-\xi p_i$, scale $u=p_i^{-1}$ (so $|(-\xi p_i)u|=|\xi|$), $\varepsilon=1$, and $100n(99n^2+999n^2+31)\le 10^6 n^3$ verifies the section hypothesis of Proposition~\ref{fra:prop-frame-separation}(b) with $K=(c_P/|\xi|)^{d_{\mathrm{free}}}$, $\varphi_1(g)=|k^{(1)}_{i+1}(g,gx)|$, $\varphi_2(g)=|k^{(w_{p,q}^{(i+1)})}_{i+1}(g,gx)|$, and $B(g)=b_{i+1}(k^{(w_{p,q}^{(i+1)})},x,g)$. Proposition~\ref{fra:prop-frame-separation}(b) then yields (c).
+\end{proof}
+
+\begin{definition}[Shell of height $H$]\label{fra:def-shell}
+For a gauge $\Gamma$, $j\le\varrho$, $p,q:\N\to A^\times$, and a cut Bessel function $W$, a subset $S\subseteq G$ is a \emph{shell of height $H\in[1,\infty)$} if:
+\begin{enumerate}[label=(\roman*)]
+\item there is a finite collection $\mathcal{G}$ of gauges for $F$ with $|\mathcal{G}|\le 2H^{9n}$, $S\subseteq\bigcup_{\Gamma'\in\mathcal{G}}\mathcal{B}_{\Gamma'}$ (in particular $S\subseteq\mathcal{P}_F$), and $\Lambda_{\Gamma'}\le\Lambda H^2$ for every $\Gamma'\in\mathcal{G}$;
+\item whenever $x\in S$, $\sigma\in[0,1)$, and $\Lambda^{1200n^2}\le\sigma^{400n^2}H$, the position $x$ has a deep vector of strength $\sigma^{-2}$ for $(j,p,q,W)$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Dyadic shell summation]\label{fra:thm-dyadic-shells}
+Assume $\mu_G$ is a Haar measure, $W$ is a cut Bessel function, $j\le\varrho$, $p,q$ are adapted heads of length $j$ for $\Gamma$, and $V\ge 1$ satisfies $\mathrm{Mass}_F(j,V,1)$.
+\begin{enumerate}[label=(\alph*)]
+\item (\emph{One shell}) Let $S$ be a shell of height $H$ for $(\Gamma,j,p,q,W)$. If $f(x)^2\le e^2\Pi_j(x)$ on $S$, then
+\[
+\delta_{\mathrm{hd},F}(j,p,q)\int_S f(x)\,d\mu_G(x)\le e\,\Lambda^{2\cdot 10^6 n^3}\,H^{10^5 n^2}\,\mathcal{N}_{\mathrm{sh},F}(W).
+\]
+\item (\emph{Remote shell}) If $H>\Lambda^{2400n^2}$ and $\tau\in[0,1)$ satisfies $\tau^{800n^2}=H^{-1}$, then
+\[
+\delta_{\mathrm{hd},F}(j,p,q)\int_S M_j(x)\,d\mu_G(x)\le V\,\tau^{s_{\mathrm{vol}}}\,\Lambda^{2\cdot 10^6 n^3}\,H^{10^5 n^2}\,\mathcal{N}_{\mathrm{sh},F}(W).
+\]
+\item (\emph{Height cancellation}) Suppose $f\le M_j$ on $G$, $e\le 1$, $f(x)^2\le(Ve^{s_{\mathrm{vol}}})^2\Pi_j(x)$ on $S$, and $9\cdot 10^7 n^4+r_0\le s_{\mathrm{vol}}$. Then
+\[
+\delta_{\mathrm{hd},F}(j,p,q)\int_S f(x)\,d\mu_G(x)\le H^{-1}\bigl(V\,e^{r_0}\,\Lambda^{3\cdot 10^8 n^4}\,\mathcal{N}_{\mathrm{sh},F}(W)\bigr).
+\]
+\item (\emph{Sum over dyadic shells}) Let $(S_i)_{i\ge 0}$ be shells of heights $2^i$ covering $\mathrm{supp}(f)$, with $f\le M_j$ on $G$. Suppose that whenever $e<1$, $f(x)^2\le(Ve^{s_{\mathrm{vol}}})^2\Pi_j(x)$ for all $x\in\mathcal{P}_F$, and that $9\cdot 10^7 n^4+r_0\le s_{\mathrm{vol}}$. Then
+\[
+\delta_{\mathrm{hd},F}(j,p,q)\int_G f(x)\,d\mu_G(x)\le V\,\min(1,e)^{r_0}\,\Lambda^{4\cdot 10^8 n^4}\,\mathcal{N}_{\mathrm{sh},F}(W).
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Cover $S$ by $\{S\cap\mathcal{B}_{\Gamma'}:\Gamma'\in\mathcal{G}\}$ using Definition~\ref{fra:def-shell}(i). On each piece, Theorem~\ref{fra:thm-one-frame}(b) and $\Lambda_{\Gamma'}\le\Lambda H^2$ give
+\[
+\delta_{\mathrm{hd},F}(j,p,q)\int_{S\cap\mathcal{B}_{\Gamma'}}f\,d\mu_G\le e\,\Lambda^{1500000n^3+25000n^2+1}H^{50000n^2}\mathcal{N}_{\mathrm{sh},F}(W).
+\]
+Summing over $|\mathcal{G}|\le 2H^{9n}\le\Lambda H^{9n}$ and using $1500000n^3+25000n^2+2\le 2\cdot 10^6 n^3$ and $50000n^2+9n\le 10^5 n^2$ proves (a).
+
+(b) Since $H>\Lambda^{2400n^2}\ge 1$, $\tau=H^{-1/(800n^2)}<1$ and
+\[
+\bigl(\tau^{400n^2}H\bigr)^2=\tau^{800n^2}H^2=H>\Lambda^{2400n^2}=\bigl(\Lambda^{1200n^2}\bigr)^2,
+\]
+so $\Lambda^{1200n^2}\le\tau^{400n^2}H$. By Definition~\ref{fra:def-shell}(ii), every $x\in S$ has a deep vector of strength $\tau^{-2}$. Applying Theorem~\ref{fra:thm-three-gains}(a) with $\sigma=\tau^2$ gives $M_j(x)^2\le\tau^{2s_{\mathrm{vol}}}V^2\Pi_j(x)=(V\tau^{s_{\mathrm{vol}}})^2\Pi_j(x)$ on $S$, and (a) yields (b).
+
+(c) We exhibit $g\le e$ such that $g^{9\cdot 10^7 n^4}H^{1+10^5 n^2}\le\Lambda^{29\cdot 10^7 n^4}$ and
+\[
+\delta_{\mathrm{hd},F}(j,p,q)\int_S f\,d\mu_G\le V\,g^{s_{\mathrm{vol}}}\,\Lambda^{2\cdot 10^6 n^3}\,H^{10^5 n^2}\,\mathcal{N}_{\mathrm{sh},F}(W).
+\]
+Indeed, if $H\le\Lambda^{2400n^2}$ (the \emph{close} regime), take $g=e$: the integral bound is (a), while $e\le 1$ gives $e^{9\cdot 10^7 n^4}H^{1+10^5 n^2}\le\Lambda^{2400n^2(1+10^5 n^2)}\le\Lambda^{29\cdot 10^7 n^4}$. If $H>\Lambda^{2400n^2}$ (the \emph{remote} regime), set $\tau=H^{-1/(800n^2)}$ and $g=\min(e,\tau)$. Using $800n^2\cdot 112500n^2=9\cdot 10^7 n^4$ and $1+10^5 n^2\le 112500n^2$, we obtain
+\[
+g^{9\cdot 10^7 n^4}H^{1+10^5 n^2}\le\bigl(\tau^{800n^2}H\bigr)^{112500n^2}=1\le\Lambda^{29\cdot 10^7 n^4},
+\]
+while the integral bound follows from (a) if $e\le\tau$ and from $f\le M_j$ and (b) if $\tau\le e$. Finally, since $g\le e\le 1$ and $9\cdot 10^7 n^4+r_0\le s_{\mathrm{vol}}$, we have $g^{s_{\mathrm{vol}}}\le g^{9\cdot 10^7 n^4}e^{r_0}$, so multiplying by $H^{-1}H=1$ and combining $\Lambda^{29\cdot 10^7 n^4}\Lambda^{2\cdot 10^6 n^3}\le\Lambda^{3\cdot 10^8 n^4}$ proves (c).
+
+(d) Set $e_0=\min(1,e)\le 1$. If $e<1$, the hypothesis gives $f(x)^2\le(Ve_0^{s_{\mathrm{vol}}})^2\Pi_j(x)$ on $S_i\subseteq\mathcal{P}_F$; if $e\ge 1$, then $e_0=1$ and $f\le M_j$ together with Theorem~\ref{fra:thm-three-gains}(a) (at $\sigma=1$) gives $f(x)^2\le V^2\Pi_j(x)$. Applying (c) to each $S_i$ with $H=2^i$ and summing over $i\ge 0$ yields
+\[
+\delta_{\mathrm{hd},F}(j,p,q)\int_G f\,d\mu_G\le\Bigl(\sum_{i=0}^\infty 2^{-i}\Bigr)V\,e_0^{r_0}\,\Lambda^{3\cdot 10^8 n^4}\,\mathcal{N}_{\mathrm{sh},F}(W).
+\]
+Since $\sum_{i=0}^\infty 2^{-i}=2\le\Lambda\le\Lambda^{10^8 n^4}$, multiplying gives (d).
+\end{proof}

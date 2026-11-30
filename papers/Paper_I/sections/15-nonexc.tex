@@ -1,0 +1,83 @@
+\section{Single lifts and the non-exceptional primes}\label{sec:nonexc}
+
+\subsection{The diagrams of the lifts}
+The lift $X_j\to X_{j+1}$ ($j<m$) is a theta lift for the definite pair of ranks $n_j=k+j(t+1)$ and $n_{j+1}$; its kernel on a source
+form of weight $\kappa_j$ is a Schur matrix of jets of standard data on $\mathrm{Hom}(V_{n_j},V_{n_{j+1}})$ along the diagram
+$\kappa^{(j)}$ whose numbers of columns are: at height $1$, $a$ at the $a$-places and $0$ elsewhere; at height $k$,
+$\kappa_1(\tau)-\lfloor(k+t+1)/2\rfloor$; at heights $h>k$, $h\equiv k\pmod{t+1}$, the gap $\Delta-(t+1)$; and $0$ otherwise. Write $B_j$ for the
+number of boxes below height $n_{j+1}$, and for a set $S$ of places let $\kappa^{(j)}_S$ be the diagram with the columns of height one at $S$
+removed and $B_{j,S}$ its number of boxes below height $n_{j+1}$. The \emph{divisibility bound} of stage $j$ is 
+\[
+\mathrm{db}(p,j,S)=\mathrm{pd}\bigl(\kappa^{(j)}_S\bigr)+\gamma_p\,(B_j-B_{j,S})-fn_{j+1}^3\bigl(1+\log_p\max(B_j,1)\bigr).
+\]
+
+\begin{lemma}[One lift]\label{lem:one-lift}
+Let $p$ be non-split. A standard datum of level one for the kernel of the $j$-th lift raises $p$-adic valuations by at least
+$\mathrm{db}(p,j,\emptyset)$: the lift of a form of gauge $\le c$ has gauge $\le c\,p^{-\mathrm{db}(p,j,\emptyset)}$.
+\end{lemma}
+\begin{proof}
+Take $d=1$, so $\mathrm{dw}=1$. By Corollary~\ref{cor:schur} every standard datum of level one has $v(\iota_pJ(f)_{i',i})\ge\mathrm{pd}(\kappa^{(j)})-fn_{j+1}^3(1+\log_p\max(B_j,1))=\mathrm{db}(p,j,\emptyset)$,
+the diagram of the $j$-th lift having no column of height strictly between $n_j$ and $n_{j+1}$ by the choice of the column counts. Proposition~\ref{prop:raises-entries}
+with $B=p^{-\mathrm{db}(p,j,\emptyset)}$ gives the claim.
+\end{proof}
+
+\begin{lemma}[Chains]\label{lem:chain-mult}
+If for every tuple of translations in the support of a weak chain datum $\Psi$ the $j$-th translated datum raises valuations by $r_j$,
+then the combination of chains $\sum_x\Psi(x)\,\theta_{x_{m-1}}\circ\cdots\circ\theta_{x_0}$ sends integral source forms to forms of valuation
+$\ge\sum_jr_j$ (for $p\ne N$ prime to the level of the twist).
+\end{lemma}
+\begin{proof}
+Gauge bounds compose: if $\theta_j$ multiplies gauges by at most $p^{-r_j}$, the composite multiplies them by at most $p^{-\sum r_j}$. The
+coefficients $\Psi(x)$ of a weak chain datum are $p$-integral for such $p$, and gauges are ultrametric under
+sums and integral scalars.
+\end{proof}
+
+\begin{lemma}[Only collisions lose]\label{lem:only-collisions}
+For non-split $p<x_1$, $j<m$, and any $S\subseteq\Phi$, let ${\Sigma_{\mathrm{coll}}}_p(S)=\sum_{(\tau,e)}a/p^e$ over pairs with $e\in I_p$ and $\tau,-p^e\tau\in\Phi_a\setminus S$ (collisions avoiding $S$). Then
+\[
+\frac{\mathrm{gain}_p}m-{\Sigma_{\mathrm{coll}}}_p(S)+v(\pi_p)\,\#(\Phi_a\cap S)\frac a{x_1}-\frac{fL^2a}{mp}\le\mathrm{db}(p,j,S).
+\]
+\end{lemma}
+\begin{proof}
+Write $v=v(\pi_p)$, $\tau'=-p^e\tau$, $L_S(\tau)=a$ if $\tau\in\Phi_a\setminus S$ and $0$ otherwise, $c_j(\tau)$ and $l_j(\tau)$ the numbers of columns and of
+boxes at $\tau$ of height $<n_{j+1}$ other than $1$. From the column counts:
+\[
+k\,\kappa(\tau)\le l_j(\tau)\le k\,\kappa(\tau)+x^{60},\qquad c_j(\tau)\le\kappa(\tau)+x^{60}.\tag{$*$}
+\]
+\emph{The predicted divisibility.} By Lemma~\ref{lem:pd-identity} applied to $\kappa^{(j)}_S$ (whose height-one columns are the long rows $L_S$),
+$\mathrm{pd}(\kappa^{(j)}_S)=v\sum_\tau\sum_{e\in I_p}\mathrm{pt}(\tau,e)$ with the \emph{partner term}
+$\mathrm{pt}(\tau,e)=\pos{\frac{L_S(\tau)}{p^e}-L_S(\tau')-c_j(\tau')}+\pos{\frac{l_j(\tau)}{p^e}-l_j(\tau')}-\frac{c_j(\tau)}{p^e}$, less, if $p=d$, half of
+$\sum_\tau(\min(L_S(\tau),L_S(-\tau)+c_j(-\tau))+c_j(\tau)+\min(l_j(\tau),l_j(-\tau)))$. Since $\tau$ and $-\tau$ are never both $a$-places nor both $b$-places (classes
+$\pm1$ modulo $q_0$), this correction is at most $f\cdot3a/(dm)$.
+
+\emph{Term-by-term comparison.} Fix $\tau$ and $e\in I_p$.
+(i) If $\tau\in\Phi_a\setminus S$ and $(\tau,e)$ is not a collision, then $L_S(\tau)=a$, $L_S(\tau')=0$, and by $(*)$
+$\pos{a/p^e-\kappa(\tau')}\le\pos{a/p^e-c_j(\tau')}+x^{60}$. If $(\tau,e)$ is a collision or $\tau\in S$, then $\pos{a/p^e-\kappa(\tau')}\le a/p^e$; for $\tau\in\Phi_a\cap S$ and
+$e=1$ even $\pos{a/p-\kappa(\tau')}+a/x_1\le a/p$, because $\kappa\ge a/x_1$ and $p<x_1$.
+(ii) By $(*)$, $k\pos{\kappa(\tau)/p^e-\kappa(\tau')}\le\pos{l_j(\tau)/p^e-l_j(\tau')}+x^{60}$.
+(iii) $v\sum_{e\in I_p}c_j(\tau)/p^e=\gamma_pc_j(\tau)\le a/(pm)$, by $(*)$, $\gamma_p\le\frac1{p-1}\le\frac2p$ and $\kappa+x^{60}\le a/(2m)$.
+The terms in (i), (ii) vanish unless $p^e<x_1$ (as $\kappa\ge a/x_1$ and $\kappa(\tau)\le a/x$), so at most $1+\log_2x_1$ exponents carry an $x^{60}$.
+
+\emph{Summation.} The share of $\tau$ in $\mathrm{gain}_p/m$ is $v\sum_{e\in I_p}\bigl(\mathbf 1_{\Phi_a}(\tau)\pos{a/p^e-\kappa(\tau')}+k\pos{\kappa(\tau)/p^e-\kappa(\tau')}\bigr)$. Adding (i)--(iii)
+over $e$ and $\tau$, using $v\le1$ and $v\sum_{e\in I_p}a/p^e=\gamma_pa$:
+\begin{align*}
+\frac{\mathrm{gain}_p}m+v\#(\Phi_a\cap S)\frac a{x_1}&\le\mathrm{pd}(\kappa^{(j)}_S)+\frac{3fa}{dm}\mathbf 1_{p=d}+{\Sigma_{\mathrm{coll}}}_p(S)\\
+&\qquad+\gamma_pa\#(\Phi_a\cap S)+f\Bigl(\frac a{pm}+2x^{60}(1+\log_2x_1)\Bigr).
+\end{align*}
+Since $B_j-B_{j,S}=a\#(\Phi_a\cap S)$, the right side minus ${\Sigma_{\mathrm{coll}}}_p(S)$ is $\mathrm{db}(p,j,S)$ plus
+$3fa/(dm)\mathbf 1_{p=d}+fa/(pm)+2fx^{60}(1+\log_2x_1)+fn_{j+1}^3(1+\log_p\max(B_j,1))$, and this is at most $fL^2a/(mp)$: indeed $a/(pm)\ge b/(2x_1)$ is far larger
+than $x^{60}\log x_1$ and than $n_{j+1}^3\log B_j\le x^{20}L$ (sizes of Definition~\ref{def:data}), and $L^2\ge10$.
+\end{proof}
+
+\begin{lemma}\label{lem:collision-loss}
+If $p<x_1$ is non-split and not exceptional, then $m\cdot{\Sigma_{\mathrm{coll}}}_p(\emptyset)\le\mathrm{loss}_p$.
+\end{lemma}
+\begin{proof}
+A collision $(\tau,e)$ needs $\tau$ and $-p^e\tau$ to be $a$-places, i.e.\ $-p^e\equiv1\pmod{q_0}$.
+\emph{Case $p\equiv\pm1\pmod m$.} Then ${\Sigma_{\mathrm{coll}}}_p\le\#\Phi_a\sum_{e\ge1}a/p^e\le2fa/p$, and $m\cdot2fa/p\le mfL^2a/p=\mathrm{loss}_p$ as $L^2\ge2$.
+\emph{Case $p=d$.} Since $(q_0/2)^2\equiv0\pmod{q_0}$, $d^2\equiv1$ and $d^e\equiv d$ or $1\pmod{q_0}$; neither is $\equiv-1$ (as $q_0/2\ne0$), so there are no
+collisions.
+\emph{Case $p$ inert, $p\not\equiv\pm1\pmod m$.} For odd $e$, $-p^e=(-p)^e$, so $-p^e\equiv1$ iff $o_0\mid e$. As $p$ is not exceptional, $o_0$ is even (then no
+odd $e$ qualifies) or $o_0>\mathfrak r=\lceil\log_pm\rceil$; in the latter case every collision has $e\ge\mathfrak r+1$, so $p^e\ge p\,p^{\mathfrak r}\ge pm$ and
+${\Sigma_{\mathrm{coll}}}_p\le f\sum_{e\ge\mathfrak r+1}a/p^e\le2fa/(pm)$, whence $m\cdot{\Sigma_{\mathrm{coll}}}_p\le2fa/p\le\mathrm{loss}_p$.
+\end{proof}

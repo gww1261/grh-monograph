@@ -1,0 +1,209 @@
+\appendix
+\section{Correspondence with the Lean~4 Formalization}\label{app:lean-correspondence}
+
+\noindent\textbf{Formalization Provenance \& License Notice.}
+This correspondence table maps every section and main result of Paper~I to the verified file paths and declaration names in the Lean~4 formalization \texttt{grh-lean}~\cite{GRHLean} (\url{https://github.com/lsernau/grh-lean}, commit \texttt{72fead10}, built with Lean~\texttt{v4.35.0} and Mathlib commit \texttt{56a00585}).
+All formal proofs in the repository depend only on the three standard Lean~4 axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+The \texttt{grh-lean} formalization is released under the Apache License~2.0 (Copyright~2026 Anthropic, PBC); full licensing and attribution details are recorded in the repository files \texttt{LICENSE}, \texttt{NOTICE}, and \texttt{ATTRIBUTION.md}.
+
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.50\textwidth}@{}}
+\toprule
+\textbf{Paper~I Section} & \textbf{Main Results} & \textbf{Lean~4 Files ({\footnotesize\lean{New/...}}) \& Verified Declarations} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Paper~I Section} & \textbf{Main Results} & \textbf{Lean~4 Files ({\footnotesize\lean{New/...}}) \& Verified Declarations} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{\small\emph{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+
+\textbf{\S1.\ Introduction} \newline ({\footnotesize\lean{intro.tex}}) &
+Series overview and dependency structure &
+\emph{Expository overview}; cites original announcement \cite{Alpoge} and Lean~4 formalization \cite{GRHLean}. \\
+\midrule
+
+\textbf{\S2.\ Admissible data, prime sums and the main amount} \newline ({\footnotesize\lean{05-data.tex}}) &
+Defs.~\ref{def:params}--\ref{def:data}, Prop.~\ref{prop:data-exist}, Def.~\ref{def:amounts}, Lems.~\ref{lem:totalRemainder}, \ref{lem:main-nonneg} &
+{\footnotesize\lean{Reduction/\allowbreak{}Data/\allowbreak{}FieldsAndPlaces.\allowbreak{}lean}}: {\footnotesize\lean{New.\allowbreak{}Parameters}};
+{\footnotesize\lean{Reduction/\allowbreak{}Data/\allowbreak{}AdmissibleData.\allowbreak{}lean}}: {\footnotesize\lean{New.\allowbreak{}Data}}, {\footnotesize\lean{New.\allowbreak{}Parameters.\allowbreak{}IsSparse}}, {\footnotesize\lean{New.\allowbreak{}Parameters.\allowbreak{}logLevelMin}}, {\footnotesize\lean{jetSize}}, {\footnotesize\lean{directionAmount}};
+{\footnotesize\lean{Reduction/\allowbreak{}Data/\allowbreak{}LevelAndTwists.\allowbreak{}lean}}: {\footnotesize\lean{MFoldTwist}}, {\footnotesize\lean{liftChar}}, {\footnotesize\lean{chainChar}};
+{\footnotesize\lean{Reduction/\allowbreak{}PrimeSums.\allowbreak{}lean}}: {\footnotesize\lean{mainAmount}}, {\footnotesize\lean{mainPrimeSum}}, {\footnotesize\lean{totalRemainder}}, {\footnotesize\lean{totalRemainder\_eq}}, {\footnotesize\lean{mainAmount\_nonneg}};
+{\footnotesize\lean{Derivatives/\allowbreak{}Field/\allowbreak{}ChosenPlaces.\allowbreak{}lean}}: {\footnotesize\lean{IsChosen}}, {\footnotesize\lean{ChosenPlace}}, {\footnotesize\lean{CriticalPair}}, {\footnotesize\lean{abs\_log\_deltaE\_sub\_log\_rootDiscr\_le}};
+{\footnotesize\lean{Derivatives/\allowbreak{}Field/\allowbreak{}PrimeDecomposition.\allowbreak{}lean}}: {\footnotesize\lean{placePerm}}, {\footnotesize\lean{q\_eq\_pow\_lcm\_of\_inert}};
+{\footnotesize\lean{Derivatives/\allowbreak{}Field/\allowbreak{}WeilData.\allowbreak{}lean}}: {\footnotesize\lean{vacuumRoot}}, {\footnotesize\lean{ideleAbs\_alpha\_eq\_prod}}. \\
+\midrule
+
+\textbf{\S3.\ Existence of admissible data} \newline ({\footnotesize\lean{17-existence.tex}}) &
+Lems.~\ref{lem:behrend}, \ref{lem:sparse}, \ref{lem:pigeon}, \ref{lem:windows}, \ref{lem:pairnorm}, \ref{lem:level-norm}, \ref{lem:ranks} &
+{\footnotesize\lean{Reduction/\allowbreak{}Data/\allowbreak{}Existence.\allowbreak{}lean}}: {\footnotesize\lean{exists\_three\_term\_free}}, {\footnotesize\lean{Parameters.\allowbreak{}exists\_large\_isSparse}}, {\footnotesize\lean{Parameters.\allowbreak{}exists\_isSparse}}, {\footnotesize\lean{Parameters.\allowbreak{}exists\_prime\_pair\_norm}}, {\footnotesize\lean{Parameters.\allowbreak{}IsPrincipalLevelPrime}}, {\footnotesize\lean{Parameters.\allowbreak{}exists\_mul\_star\_eq\_prime}}, {\footnotesize\lean{Parameters.\allowbreak{}IsLargeScale.\allowbreak{}exists\_isAdmissibleData}}, {\footnotesize\lean{eventually\_exists\_data}}. \\
+\midrule
+
+\textbf{\S4.\ Master log-scale inequality ledger} \newline ({\footnotesize\lean{scale\_and\_gaps.tex}}) &
+Props.~\ref{prop:scale-ledger}, \ref{prop:short-frames} &
+{\footnotesize\lean{Reduction/\allowbreak{}Data/\allowbreak{}Magnitudes.\allowbreak{}lean}}: {\footnotesize\lean{HasLogBound}}, {\footnotesize\lean{scale\_inequalities}};
+{\footnotesize\lean{Reduction/\allowbreak{}Data/\allowbreak{}Sizes.\allowbreak{}lean}}: {\footnotesize\lean{m\_sq\_mem\_Icc}}, {\footnotesize\lean{levelPrime\_mem\_Ioo}}, {\footnotesize\lean{abs\_log\_M\_mul\_rootDisc\_le}};
+{\footnotesize\lean{Derivatives/\allowbreak{}Vacuum/\allowbreak{}ShortVectors.\allowbreak{}lean}}: {\footnotesize\lean{exists\_short\_isTightFrame\_coprime}}, {\footnotesize\lean{exists\_isTightFrame}};
+{\footnotesize\lean{Reduction/\allowbreak{}Data/\allowbreak{}Existence.\allowbreak{}lean}}: {\footnotesize\lean{Parameters.\allowbreak{}exists\_large\_isSparse}}. \\
+\midrule
+
+\textbf{\S5.\ Theta functions of standard data} \newline ({\footnotesize\lean{23-vacuum.tex}}) &
+Lems.~\ref{lem:frame-zeta}--\ref{lem:frame-periods}, Thms.~\ref{thm:res-product}--\ref{thm:std-product}, Props.~\ref{prop:std-stable}--\ref{prop:jet-ring} &
+{\footnotesize\lean{Derivatives/\allowbreak{}Vacuum/\allowbreak{}ShortVectors.\allowbreak{}lean}}: {\footnotesize\lean{exists\_short\_isTightFrame\_coprime}}, {\footnotesize\lean{exists\_isTightFrame}};
+{\footnotesize\lean{Derivatives/\allowbreak{}Vacuum/\allowbreak{}TightFrames.\allowbreak{}lean}}: {\footnotesize\lean{cmCurve}}, {\footnotesize\lean{cmPeriod}}, {\footnotesize\lean{IsResolutionProduct}}, {\footnotesize\lean{exists\_isResolutionProduct\_of\_isTightFrame}};
+{\footnotesize\lean{Derivatives/\allowbreak{}Vacuum/\allowbreak{}StandardDataProducts.\allowbreak{}lean}}: {\footnotesize\lean{resolutionVectors}}, {\footnotesize\lean{IsVacuumExpansion}}, {\footnotesize\lean{exists\_isVacuumExpansion}}, {\footnotesize\lean{exists\_jetSeries\_map\_eq\_thetaProd\_pow\_mul}};
+{\footnotesize\lean{Derivatives/\allowbreak{}Vacuum/\allowbreak{}IntegralVacuum.\allowbreak{}lean}}: {\footnotesize\lean{zetaCoord}}, {\footnotesize\lean{finitePart\_le\_span\_translates}}, {\footnotesize\lean{exists\_isJetConjugate\_translates}};
+{\footnotesize\lean{Derivatives/\allowbreak{}Vacuum/\allowbreak{}JetIntegrality.\allowbreak{}lean}}: {\footnotesize\lean{jetRing}}, {\footnotesize\lean{theta\_mem\_jetRing}}, {\footnotesize\lean{omega\_mem\_standardData}};
+{\footnotesize\lean{Derivatives/\allowbreak{}Vacuum/\allowbreak{}Scale.\allowbreak{}lean}}: {\footnotesize\lean{jet\_rescale}}, {\footnotesize\lean{norm\_jetScale\_sq}}. \\
+\midrule
+
+\textbf{\S6.\ Divisibility of jets at non-split primes} \newline ({\footnotesize\lean{10-jets.tex}}) &
+Lems.~\ref{lem:legendre}--\ref{lem:jet-homog}, Defs.~\ref{def:normalform}--\ref{def:predicted}, Lem.~\ref{lem:pd-identity}, Thm.~\ref{thm:count}, Lems.~\ref{lem:elim}--\ref{lem:choice}, Prop.~\ref{prop:newdir}, Lems.~\ref{lem:coupling-dvd}--\ref{lem:chainrule} &
+{\footnotesize\lean{Derivatives/\allowbreak{}Divisibility/\allowbreak{}Count.\allowbreak{}lean}}: {\footnotesize\lean{norm\_prod\_factorial\_le}}, {\footnotesize\lean{norm\_jet\_le\_of\_isHomogeneous}}, {\footnotesize\lean{minorProd}}, {\footnotesize\lean{norm\_jet\_minorProd\_le\_of\_hasNormalForm}}, {\footnotesize\lean{exists\_norm\_schurJet\_le\_norm\_jet\_minorProd}};
+{\footnotesize\lean{Derivatives/\allowbreak{}Divisibility/\allowbreak{}NullFrames.\allowbreak{}lean}}: {\footnotesize\lean{New.\allowbreak{}exists\_det\_dvd\_and\_dvd\_mulVec}}, {\footnotesize\lean{New.\allowbreak{}dvd\_sum\_pow\_mul\_of\_root\_dvd}}, {\footnotesize\lean{New.\allowbreak{}deductionTerm}}, {\footnotesize\lean{New.\allowbreak{}exists\_congruenceChoice\_cost\_eq\_and\_covers}}, {\footnotesize\lean{New.\allowbreak{}exists\_newDirection\_dvd}};
+{\footnotesize\lean{Derivatives/\allowbreak{}Divisibility/\allowbreak{}NormalForm.\allowbreak{}lean}}: {\footnotesize\lean{coupling}}, {\footnotesize\lean{couplingSum}}, {\footnotesize\lean{HasNormalForm}}, {\footnotesize\lean{dvd\_pderiv\_couplingSum\_sub}}, {\footnotesize\lean{residue\_coeff\_pderiv\_couplingSum}}. \\
+\midrule
+
+\textbf{\S7.\ The normal form at a non-split prime} \newline ({\footnotesize\lean{11-normalform.tex}}) &
+Lems.~\ref{lem:frob}--\ref{lem:scaledT}, Thms.~\ref{thm:one-curve}--\ref{thm:nf-products}, Lem.~\ref{lem:frob-places} &
+{\footnotesize\lean{Derivatives/\allowbreak{}FormalGroup/\allowbreak{}FrobeniusCongruence.\allowbreak{}lean}}: {\footnotesize\lean{norm\_coeff\_pow\_taylorVia\_translatedX\_lt\_one}}, {\footnotesize\lean{norm\_coeff\_taylorVia\_translatedX\_eq\_one}};
+{\footnotesize\lean{Derivatives/\allowbreak{}FormalGroup/\allowbreak{}Exponent.\allowbreak{}lean}}: {\footnotesize\lean{leastFlatDegree}}, {\footnotesize\lean{CMLattice.\allowbreak{}norm\_coeff\_exponentSeries\_eq\_one}}, {\footnotesize\lean{CMLattice.\allowbreak{}exists\_exponent\_tsum}};
+{\footnotesize\lean{Derivatives/\allowbreak{}FormalGroup/\allowbreak{}Resolution.\allowbreak{}lean}}: {\footnotesize\lean{dagger}}, {\footnotesize\lean{IsResolution}}, {\footnotesize\lean{CMLattice.\allowbreak{}thetaProd}}, {\footnotesize\lean{rescale\_thetaProd}};
+{\footnotesize\lean{Derivatives/\allowbreak{}FormalGroup/\allowbreak{}ThetaProducts.\allowbreak{}lean}}: {\footnotesize\lean{partner}}, {\footnotesize\lean{rescale\_thetaProd\_eq\_mul\_expSubst}}, {\footnotesize\lean{exists\_hasNormalForm}}. \\
+\midrule
+
+\textbf{\S8.\ Standard data and divisibility of their jets} \newline ({\footnotesize\lean{12-standard.tex}}) &
+Prop.~\ref{prop:vacuum-product}, Thms.~\ref{thm:std-int}--\ref{thm:std-div}, Cor.~\ref{cor:schur} &
+{\footnotesize\lean{Derivatives/\allowbreak{}Vacuum/\allowbreak{}Divisibility.\allowbreak{}lean}}: {\footnotesize\lean{norm\_jet\_jetSeries\_le\_pow}}, {\footnotesize\lean{exists\_hasNormalForm\_jetSeries}}, {\footnotesize\lean{norm\_jet\_minorProd\_jetSeries\_le}}, {\footnotesize\lean{norm\_schurJet\_jetSeries\_le\_of\_charges}}. \\
+\midrule
+
+\textbf{\S9.\ Objects: algebraic forms, theta kernels, gauges} \newline ({\footnotesize\lean{21-objects.tex}}) &
+Grid objects, lift chains, Poincar\'e map, Prop.~\ref{prop:raises-entries} &
+{\footnotesize\lean{UpperBound/\allowbreak{}Objects/\allowbreak{}InsertBlock.\allowbreak{}lean}}: {\footnotesize\lean{CentreSystem}}, {\footnotesize\lean{IsParam.\allowbreak{}hasGap}}, {\footnotesize\lean{IsParam.\allowbreak{}isBlockRule\_insert\_of\_down}}, {\footnotesize\lean{IsParam.\allowbreak{}isBlockRule\_neg\_insert\_of\_up}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Objects/\allowbreak{}Parameters.\allowbreak{}lean}}: {\footnotesize\lean{GridIndex}}, {\footnotesize\lean{paramsCorrespond\_grid}}, {\footnotesize\lean{paramsCorrespond\_leftPair}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Objects/\allowbreak{}Weights.\allowbreak{}lean}}: {\footnotesize\lean{columnCount}}, {\footnotesize\lean{columnsY}}, {\footnotesize\lean{branchExponent}}, {\footnotesize\lean{sum\_branchExponent}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Objects/\allowbreak{}AuxiliaryPair.\allowbreak{}lean}}: {\footnotesize\lean{firstBlockHom}}, {\footnotesize\lean{descentResidueLevel}}, {\footnotesize\lean{FitsParams.\allowbreak{}isEdge}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Objects/\allowbreak{}Rows.\allowbreak{}lean}}: {\footnotesize\lean{levelPlaces}}, {\footnotesize\lean{paramsCorrespond\_descentPair}}, {\footnotesize\lean{fitsParams\_descentPair}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Objects/\allowbreak{}RowChain.\allowbreak{}lean}}: {\footnotesize\lean{FormY}}, {\footnotesize\lean{lowerChainAtLevel}}, {\footnotesize\lean{firstBlockLift}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Objects/\allowbreak{}Columns.\allowbreak{}lean}}: {\footnotesize\lean{IsChainDatum}}, {\footnotesize\lean{IsWeakChainDatum}}, {\footnotesize\lean{compositeLift}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Objects/\allowbreak{}LabelsAndIndexTypes.\allowbreak{}lean}}: {\footnotesize\lean{goodTupleFamilies}}, {\footnotesize\lean{e\textsubscript{0}}}, {\footnotesize\lean{isCentralProj\_e\textsubscript{0}}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Objects/\allowbreak{}LiftChains.\allowbreak{}lean}}: {\footnotesize\lean{chain}}, {\footnotesize\lean{doubleLiftChain}}, {\footnotesize\lean{TensorChain.\allowbreak{}lift\_kernelLift\_map\_omega}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Objects/\allowbreak{}PoincareMap.\allowbreak{}lean}}: {\footnotesize\lean{besselPeriod}}, {\footnotesize\lean{poincareAt}}, {\footnotesize\lean{inner\_poincareAt}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Kernels/\allowbreak{}ThetaLiftGauge.\allowbreak{}lean}}: {\footnotesize\lean{New.\allowbreak{}Kernel.\allowbreak{}raises}}, {\footnotesize\lean{New.\allowbreak{}Kernel.\allowbreak{}omega\_mem\_raises\_iff}}, {\footnotesize\lean{smul\_schrodingerOp\_mem\_standardData}}. \\
+\midrule
+
+\textbf{\S10.\ The level prime $N$} \newline ({\footnotesize\lean{22-level.tex}}) &
+Def.~\ref{def:up}, Lems.~\ref{lem:law-scalars}--\ref{lem:glue}, Thm.~\ref{thm:all-direct}, Lems.~\ref{lem:law-N}--\ref{lem:direct-N}, Thm.~\ref{thm:val-N}, Lems.~\ref{lem:AL-in-Avee}--\ref{lem:mean-degree}, Thm.~\ref{thm:colength-N} &
+{\footnotesize\lean{UpperBound/\allowbreak{}Objects/\allowbreak{}LiftLawsModuloN.\allowbreak{}lean}}: {\footnotesize\lean{IsSplitLevel}}, {\footnotesize\lean{LiftLaw}}, {\footnotesize\lean{directDatum}}, {\footnotesize\lean{gluedDatum}}, {\footnotesize\lean{mirror\_eq\_upOperator\_direct}}, {\footnotesize\lean{glued\_eq\_direct\_direct\_upOperator}}, {\footnotesize\lean{compUpTo\_gluedLift\_eq\_smul}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Objects/\allowbreak{}CharactersAtLevel.\allowbreak{}lean}}: {\footnotesize\lean{liftKernel\_lift\_scaling}}, {\footnotesize\lean{doubleLiftChain\_eq\_zero\_of\_ramified}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Divisibility/\allowbreak{}SetupAtLevel.\allowbreak{}lean}}: {\footnotesize\lean{diagPointN}}, {\footnotesize\lean{upOperator\_mem\_sourceForm}}, {\footnotesize\lean{upIntegralForms}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Divisibility/\allowbreak{}ValuationAtLevel.\allowbreak{}lean}}: {\footnotesize\lean{liftAtN}}, {\footnotesize\lean{liftLaw\_liftAtN}}, {\footnotesize\lean{schrodingerOpAtN\_directDatum\_mem\_raises}}, {\footnotesize\lean{gaugeLe\_compositeLift\_at\_N}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Divisibility/\allowbreak{}ColengthAtLevel.\allowbreak{}lean}}: {\footnotesize\lean{sumDegreeOf}}, {\footnotesize\lean{colengthDvd\_integralFormsAt\_diagPointN}}, {\footnotesize\lean{exists\_colengthDvd\_upIntegralForms\_pow}}. \\
+\midrule
+
+\textbf{\S11.\ Sharpness of jet valuations} \newline ({\footnotesize\lean{pI\_sharpness\_full.tex}}) &
+Prop.~\ref{prop:sharp-onecurve}, Lem.~\ref{lem:sharp-sixcopy}, Prop.~\ref{prop:sharp-couplings}, Lem.~\ref{lem:sharp-nearpairs}, Thm.~\ref{thm:sharp-twelve-attained} &
+{\footnotesize\lean{Derivatives/\allowbreak{}Sharpness/\allowbreak{}OneCurve.\allowbreak{}lean}}: {\footnotesize\lean{katz\_divisibility\_limit}};
+{\footnotesize\lean{Derivatives/\allowbreak{}Sharpness/\allowbreak{}LeastValuation.\allowbreak{}lean}}: {\footnotesize\lean{IsLowestTerm}}, {\footnotesize\lean{exists\_scaledThetaProd\_mem\_mul\_eq\_one}}, {\footnotesize\lean{leastValLE\_of\_unit\_coefficients}};
+{\footnotesize\lean{Derivatives/\allowbreak{}Sharpness/\allowbreak{}Couplings.\allowbreak{}lean}}: {\footnotesize\lean{IsCouplingFamily}}, {\footnotesize\lean{powerDegree}}, {\footnotesize\lean{partnerDegree}}, {\footnotesize\lean{leastValLE\_six\_of\_isCouplingFamily}};
+{\footnotesize\lean{Derivatives/\allowbreak{}Sharpness/\allowbreak{}NearPairs.\allowbreak{}lean}}: {\footnotesize\lean{IsNearPair}}, {\footnotesize\lean{partnerMinSum\_le}}, {\footnotesize\lean{error\_le\_padicValNat\_lossProduct}};
+{\footnotesize\lean{Derivatives/\allowbreak{}Sharpness/\allowbreak{}Cases.\allowbreak{}lean}}: {\footnotesize\lean{leastValLE\_six\_of\_isNearPair}}, {\footnotesize\lean{leastValLE\_twelve}};
+{\footnotesize\lean{Derivatives/\allowbreak{}Sharpness/\allowbreak{}BoundAttained.\allowbreak{}lean}}: {\footnotesize\lean{twelveTaylor}}, {\footnotesize\lean{indicatorDatum}}, {\footnotesize\lean{exists\_rpow\_neg\_localPrimeSumTotal\_le\_norm\_coeff}}. \\
+\midrule
+
+\textbf{\S12.\ The theorem on elementary divisors} \newline ({\footnotesize\lean{37-elemdiv.tex}}) &
+Lem.~\ref{lem:sfin-sp}, Def.~\ref{def:loss}, Lems.~\ref{lem:cl-basic}--\ref{lem:cl-chain}, Thm.~\ref{thm:deep-weight}, Lem.~\ref{lem:stepanov}, Thm.~\ref{thm:root-lemma}, Prop.~\ref{prop:pieri-volume}, Thm.~\ref{thm:average-exists}, Thm.~\ref{thm:ed-abstract}, Prop.~\ref{prop:hecke-edges}, Thm.~\ref{thm:elem-div} &
+{\footnotesize\lean{Reduction/\allowbreak{}Lattices/\allowbreak{}Colength.\allowbreak{}lean}}: {\footnotesize\lean{ColengthDvd}}, {\footnotesize\lean{ColengthDvd.\allowbreak{}of\_det\_dvd}}, {\footnotesize\lean{IsOntoUpToColength.\allowbreak{}exists\_relLength\_le}};
+{\footnotesize\lean{UpperBound/\allowbreak{}ElementaryDivisors/\allowbreak{}TwistingData.\allowbreak{}lean}}: {\footnotesize\lean{FrobeniusCycle}}, {\footnotesize\lean{defectThreshold}};
+{\footnotesize\lean{UpperBound/\allowbreak{}ElementaryDivisors/\allowbreak{}Edges.\allowbreak{}lean}}: {\footnotesize\lean{exists\_originFunctions\_factorization\_det\_dvd}}, {\footnotesize\lean{IsEdgePairing.\allowbreak{}pow\_dvd\_pairing\_letterRep}};
+{\footnotesize\lean{UpperBound/\allowbreak{}ElementaryDivisors/\allowbreak{}ElementaryDivisorTheorem.\allowbreak{}lean}}: {\footnotesize\lean{elementary\_divisors}}, {\footnotesize\lean{elementary\_divisors\_length}};
+{\footnotesize\lean{UpperBound/\allowbreak{}ElementaryDivisors/\allowbreak{}Depth.\allowbreak{}lean}}: {\footnotesize\lean{deepOrder}}, {\footnotesize\lean{exists\_le\_weight\_of\_mem\_deepForms}}, {\footnotesize\lean{New.\allowbreak{}FrobeniusCycle.\allowbreak{}sum\_finrank\_deepForms\_le}};
+{\footnotesize\lean{UpperBound/\allowbreak{}ElementaryDivisors/\allowbreak{}RootLemma.\allowbreak{}lean}}: {\footnotesize\lean{stepanov\_count}}, {\footnotesize\lean{gaussFiltration}}, {\footnotesize\lean{FrobeniusCycle.\allowbreak{}defect\_nonpos\_of\_extreme\_term}}, {\footnotesize\lean{FrobeniusCycle.\allowbreak{}mem\_gaussFiltration\_sub\_defect\_div\_three}};
+{\footnotesize\lean{UpperBound/\allowbreak{}ElementaryDivisors/\allowbreak{}FrobeniusFactors.\allowbreak{}lean}}: {\footnotesize\lean{substitutionOperator}}, {\footnotesize\lean{substitutionOperator\_conj\_mem\_gaussFiltration}};
+{\footnotesize\lean{UpperBound/\allowbreak{}ElementaryDivisors/\allowbreak{}PieriCone.\allowbreak{}lean}}: {\footnotesize\lean{pieriCone}}, {\footnotesize\lean{prod\_mul\_volume\_real\_inter\_degreeSlab}};
+{\footnotesize\lean{UpperBound/\allowbreak{}ElementaryDivisors/\allowbreak{}DefectCount.\allowbreak{}lean}}: {\footnotesize\lean{FrobeniusCycle.\allowbreak{}defectCone}}, {\footnotesize\lean{FrobeniusCycle.\allowbreak{}index\_mul\_finrank\_defectConditions\_le}};
+{\footnotesize\lean{UpperBound/\allowbreak{}ElementaryDivisors/\allowbreak{}InvariantAverage.\allowbreak{}lean}}: {\footnotesize\lean{exists\_isAverage}};
+{\footnotesize\lean{UpperBound/\allowbreak{}ElementaryDivisors/\allowbreak{}AveragingMap.\allowbreak{}lean}}: {\footnotesize\lean{partialAverage}}, {\footnotesize\lean{exists\_average\_mem\_defectConditions\_and\_dvd\_sub}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Divisibility/\allowbreak{}HeckeEdges.\allowbreak{}lean}}: {\footnotesize\lean{localGL}}, {\footnotesize\lean{sourceFormOfValues}}, {\footnotesize\lean{isOntoUpToColength\_scaledHeckeOperator\_of\_frobeniusCycle}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Divisibility/\allowbreak{}MarkOperator.\allowbreak{}lean}}: {\footnotesize\lean{isLargeDegree\_of\_le\_card}}, {\footnotesize\lean{IsMarked.\allowbreak{}exists\_frobeniusCycle}}, {\footnotesize\lean{IsMarked.\allowbreak{}isOntoUpToColength\_scaledHeckeOperator}}. \\
+\midrule
+
+\textbf{\S13.\ Level-$N$ divisibility (F4)--(F8), Hecke transfer (H1)--(H2), grid laws} \newline ({\footnotesize\lean{p1\_sharpness\_objects\_divisibility.tex}}) &
+Prop.~\ref{prop:pI-liftlaws}, Thms.~\ref{thm:pI-levelN-full}, \ref{thm:pI-nonsplit-full} &
+{\footnotesize\lean{UpperBound/\allowbreak{}Objects/\allowbreak{}LiftLawsModuloN.\allowbreak{}lean}}: {\footnotesize\lean{LiftLaw}}, {\footnotesize\lean{glued\_eq\_direct\_direct\_upOperator}}, {\footnotesize\lean{compUpTo\_gluedLift\_eq\_smul}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Divisibility/\allowbreak{}ValuationAtLevel.\allowbreak{}lean}}: {\footnotesize\lean{liftLaw\_liftAtN}}, {\footnotesize\lean{schrodingerOpAtN\_directDatum\_mem\_raises}}, {\footnotesize\lean{gaugeLe\_compositeLift\_at\_N}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Divisibility/\allowbreak{}ColengthAtLevel.\allowbreak{}lean}}: {\footnotesize\lean{exists\_colengthDvd\_upIntegralForms\_pow}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Divisibility/\allowbreak{}ValuationAtNonSplitPrimes.\allowbreak{}lean}}: {\footnotesize\lean{IsWeakChainDatum.\allowbreak{}exists\_hecke\_transfer}}, {\footnotesize\lean{IsWeakChainDatum.\allowbreak{}gaugeLe\_scaledHeckeOperator\_pow}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Divisibility/\allowbreak{}JetExponent.\allowbreak{}lean}}: {\footnotesize\lean{divisibilityBound}}, {\footnotesize\lean{le\_divisibilityBound}}. \\
+\midrule
+
+\textbf{\S14.\ Single lifts and non-exceptional primes} \newline ({\footnotesize\lean{15-nonexc.tex}}) &
+Lems.~\ref{lem:one-lift}, \ref{lem:chain-mult}, \ref{lem:only-collisions}, \ref{lem:collision-loss} &
+{\footnotesize\lean{UpperBound/\allowbreak{}Divisibility/\allowbreak{}ChainDatumExpansion.\allowbreak{}lean}}: {\footnotesize\lean{IsChainDatum.\allowbreak{}gluedTensor\_eq\_sum\_translates}}, {\footnotesize\lean{IsChainDatum.\allowbreak{}isWeakChainDatum}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Divisibility/\allowbreak{}ChainValuation.\allowbreak{}lean}}: {\footnotesize\lean{chainCombination\_eq\_sum}}, {\footnotesize\lean{IsWeakChainDatum.\allowbreak{}gaugeLe\_chain}}, {\footnotesize\lean{GaugeLe.\allowbreak{}restrictToY}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Divisibility/\allowbreak{}JetExponent.\allowbreak{}lean}}: {\footnotesize\lean{lowColumns}}, {\footnotesize\lean{lowBoxes}}, {\footnotesize\lean{divisibilityBound}}, {\footnotesize\lean{sub\_le\_predictedDivisibility}}, {\footnotesize\lean{le\_divisibilityBound}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Divisibility/\allowbreak{}ValuationAtNonSplitPrimes.\allowbreak{}lean}}: {\footnotesize\lean{liftLoss}}, {\footnotesize\lean{mem\_raises\_neg\_divisibilityBound}}. \\
+\midrule
+
+\textbf{\S15.\ Exceptional primes: Hecke operators} \newline ({\footnotesize\lean{16-exceptional.tex}}) &
+Lem.~\ref{lem:marked-basic}, Prop.~\ref{prop:hecke-transfer}, Cor.~\ref{cor:hecke-chain}, Lems.~\ref{lem:neighbor-count}--\ref{lem:neighbor-lift}, Thms.~\ref{thm:hecke-into-data}--\ref{thm:exc-val} &
+{\footnotesize\lean{UpperBound/\allowbreak{}Divisibility/\allowbreak{}MarkedPrimes.\allowbreak{}lean}}: {\footnotesize\lean{IsMarked}}, {\footnotesize\lean{IsFullMark}}, {\footnotesize\lean{IsMarked.\allowbreak{}scaledHeckeOperator}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Divisibility/\allowbreak{}ValuationAtNonSplitPrimes.\allowbreak{}lean}}: {\footnotesize\lean{IsWeakChainDatum.\allowbreak{}exists\_hecke\_transfer}}, {\footnotesize\lean{IsWeakChainDatum.\allowbreak{}exists\_lift\_eq\_chain\_scaledHeckeOperator}}, {\footnotesize\lean{IsWeakChainDatum.\allowbreak{}gaugeLe\_scaledHeckeOperator\_pow}}. \\
+\midrule
+
+\textbf{\S16.\ Divisibility of the composite lift} \newline ({\footnotesize\lean{13-composite.tex}}) &
+Thm.~\ref{thm:comp-div-p}, Lems.~\ref{lem:case-int}--\ref{lem:case-N}, Thm.~\ref{thm:comp-div} &
+{\footnotesize\lean{UpperBound/\allowbreak{}Divisibility/\allowbreak{}LocalDivisibility.\allowbreak{}lean}}: {\footnotesize\lean{IsWeakChainDatum.\allowbreak{}gaugeLe\_restrictedChain\_of\_isFullMark}}, {\footnotesize\lean{IsMarked.\allowbreak{}isOntoUpToColength\_prod\_scaledHeckeOperator\_pow}}, {\footnotesize\lean{IsChainDatum.\allowbreak{}gaugeLe\_compositeLift\_of\_isFullMark}}, {\footnotesize\lean{exists\_colengthDvd\_gaugeLe\_compositeLift}}, {\footnotesize\lean{exists\_err\_gaugeLe\_compositeLift}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Size/\allowbreak{}Estimates.\allowbreak{}lean}}: {\footnotesize\lean{smallNonsplitPrimes}}, {\footnotesize\lean{allowedLoss}}, {\footnotesize\lean{sum\_allowedLoss\_mul\_log\_le}}. \\
+\midrule
+
+\textbf{\S17.\ The seesaw inputs (S1)--(S6)} \newline ({\footnotesize\lean{39-seesaw\allowbreak{}inputs.tex}}) &
+Props.~\ref{prop:S1}--\ref{prop:S4}, \ref{prop:cut-exist}--\ref{prop:cut-integral}, Thm.~\ref{thm:support}, Prop.~\ref{prop:S5}, Thm.~\ref{thm:fin-eval}, Prop.~\ref{prop:S6} &
+{\footnotesize\lean{UpperBound/\allowbreak{}Seesaw/\allowbreak{}GluedLevel.\allowbreak{}lean}}: {\footnotesize\lean{Grading.\allowbreak{}inclXFin\_mem\_stdLevel}}, {\footnotesize\lean{Grading.\allowbreak{}inclXFin\_mem\_levelOf}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Seesaw/\allowbreak{}LevelIdeles.\allowbreak{}lean}}: {\footnotesize\lean{spansLattice\_gradingY}}, {\footnotesize\lean{chosenLevel\_inf\_trivialOn\_le}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Seesaw/\allowbreak{}IntegralAsCosetSum.\allowbreak{}lean}}: {\footnotesize\lean{coverMultiplicity}}, {\footnotesize\lean{\_root\_.\allowbreak{}New.\allowbreak{}Grading.\allowbreak{}exists\_integral\_eq\_sum\_over\_cut}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Seesaw/\allowbreak{}Cut.\allowbreak{}lean}}: {\footnotesize\lean{IsStageCut}}, {\footnotesize\lean{exists\_isStageCut}}, {\footnotesize\lean{cutSum}}, {\footnotesize\lean{isAdmissibleCombination\_cutSum}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Seesaw/\allowbreak{}StandardLines.\allowbreak{}lean}}: {\footnotesize\lean{lineIdele}}, {\footnotesize\lean{odd\_and\_exists\_place\_of\_notMem\_latticeMinus}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Seesaw/\allowbreak{}Frequency.\allowbreak{}lean}}: {\footnotesize\lean{smul\_map\_stringMapFin\_latticePlus\_le}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Seesaw/\allowbreak{}Sandwich.\allowbreak{}lean}}: {\footnotesize\lean{LatticeSplitsAt}}, {\footnotesize\lean{SpansLattice.\allowbreak{}hasLatticeBounds\_or\_latticeSplitsAt}}, {\footnotesize\lean{SpansLattice.\allowbreak{}hasBoundedOrbit\_zero}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Seesaw/\allowbreak{}AdmissibleCombinations.\allowbreak{}lean}}: {\footnotesize\lean{IsAdmissibleCoeffs}}, {\footnotesize\lean{New.\allowbreak{}Seesaw.\allowbreak{}isAdmissibleCombination\_weil\_vacElem}}, {\footnotesize\lean{isAdmissibleCombination\_schrodingerOp}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Seesaw/\allowbreak{}NeighbourLattice.\allowbreak{}lean}}: {\footnotesize\lean{neighbourCosetRep}}, {\footnotesize\lean{existsUnique\_sub\_neighbourCosetRep\_mem}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Seesaw/\allowbreak{}NeighbourVacuum.\allowbreak{}lean}}: {\footnotesize\lean{IsAdmissibleEval}}, {\footnotesize\lean{isAdmissibleCombination\_finHeisenbergOp\_sum\_neighbourCosetRep}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Seesaw/\allowbreak{}AdmissibleEvaluation.\allowbreak{}lean}}: {\footnotesize\lean{isAdmissibleEval\_finEval}}, {\footnotesize\lean{liftsNeighbours\_middleDoubleLift}}, {\footnotesize\lean{liftsNeighbours\_lastDoubleLift}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Seesaw/\allowbreak{}EdgePairEvaluation.\allowbreak{}lean}}: {\footnotesize\lean{zeroTermFin}}, {\footnotesize\lean{doubleLiftEvalY}}, {\footnotesize\lean{evaluatedDatum}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Seesaw/\allowbreak{}GoodDatum.\allowbreak{}lean}}: {\footnotesize\lean{exists\_isAdmissibleCombination\_evaluatedDatum}}, {\footnotesize\lean{exists\_isAdmissibleCombination\_gluedVacuum}}. \\
+\midrule
+
+\textbf{\S18.\ The seesaw identity} \newline ({\footnotesize\lean{24-seesaw.tex}}) &
+Lem.~\ref{lem:seesaw-first}, Thm.~\ref{thm:outer}, Lem.~\ref{lem:seesaw-invariant}, Thm.~\ref{thm:lower-upper}, Prop.~\ref{prop:seesaw} &
+{\footnotesize\lean{UpperBound/\allowbreak{}Seesaw/\allowbreak{}UnfoldingStages.\allowbreak{}lean}}: {\footnotesize\lean{integral\_theta\_tripleWeil\_eq\_lift\_comp}}, {\footnotesize\lean{exists\_unfoldStage\_eq\_algFormCoeff}}, {\footnotesize\lean{hasLatticeBounds\_of\_unfoldStage\_ne\_zero}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Seesaw/\allowbreak{}SeesawIdentity.\allowbreak{}lean}}: {\footnotesize\lean{transposedLiftY}}, {\footnotesize\lean{seesawDatum}}, {\footnotesize\lean{isInvariant\_seesawDatum}}, {\footnotesize\lean{exists\_lowerChainUpTo\_poincareAt\_eq}}, {\footnotesize\lean{seesaw\_identity}}. \\
+\midrule
+
+\textbf{\S19.\ The size inputs (Z1)--(Z3)} \newline ({\footnotesize\lean{38-sizeinputs.tex}}) &
+Prop.~\ref{prop:Z2}, Thms.~\ref{thm:jet-conj}, \ref{thm:schur-jets}, Props.~\ref{prop:Z1}, \ref{prop:Z3}, Lem.~\ref{lem:rowsize} &
+{\footnotesize\lean{UpperBound/\allowbreak{}Size/\allowbreak{}ClassCount.\allowbreak{}lean}}: {\footnotesize\lean{New.\allowbreak{}Space.\allowbreak{}card\_stdClasses\_le}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Size/\allowbreak{}Estimates.\allowbreak{}lean}}: {\footnotesize\lean{card\_stdClasses\_le\_exp}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Size/\allowbreak{}ShortColumns.\allowbreak{}lean}}: {\footnotesize\lean{IsShort}}, {\footnotesize\lean{sum\_scalingGenerator\_pow\_eq\_zero\_iff\_exists\_eq\_sub}}, {\footnotesize\lean{span\_isShort\_ramifiedSourceForms\_eq\_top}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Kernels/\allowbreak{}JetConjugatesAndBounds.\allowbreak{}lean}}: {\footnotesize\lean{New.\allowbreak{}Parameters.\allowbreak{}IsJetConjugation}}, {\footnotesize\lean{New.\allowbreak{}Parameters.\allowbreak{}exists\_isJetConjugation}}, {\footnotesize\lean{Parameters.\allowbreak{}sqrt\_weylNormSq\_schurJet\_le\_of\_isVacuumCombination}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Kernels/\allowbreak{}DefiniteKernelSize.\allowbreak{}lean}}: {\footnotesize\lean{IsModKernelScale}}, {\footnotesize\lean{norm\_modKernelScale\_mul\_modKernelStdSpace\_le}}, {\footnotesize\lean{exists\_ne\_zero\_isModKernelScale}}. \\
+\midrule
+
+\textbf{\S20.\ Sizes: short forms, archimedean size, good parts} \newline ({\footnotesize\lean{25-size.tex}}) &
+Lems.~\ref{lem:gain-identity}--\ref{lem:chainsize}, Thm.~\ref{thm:chain-size}, Lem.~\ref{lem:ramified-range}, Props.~\ref{prop:size}, \ref{prop:goodproj} &
+{\footnotesize\lean{UpperBound/\allowbreak{}Size/\allowbreak{}ShortColumns.\allowbreak{}lean}}: {\footnotesize\lean{localPrimeSum}}, {\footnotesize\lean{gain}}, {\footnotesize\lean{le\_finrank\_ramifiedSourceForms}}, {\footnotesize\lean{span\_isShort\_ramifiedSourceForms\_eq\_top}};
+{\footnotesize\lean{UpperBound/\allowbreak{}Size/\allowbreak{}ArchimedeanSize.\allowbreak{}lean}}: {\footnotesize\lean{mainAmount\_sub\_add\_two\_mul\_sum\_gain}}, {\footnotesize\lean{weylNormSq\_restrictedChain\_le}}, {\footnotesize\lean{weylNormSq\_compositeLift\_le}}, {\footnotesize\lean{goodProjTranslate\_mem\_integralForms}}, {\footnotesize\lean{normSqAt\_goodProjTranslate\_le}}. \\
+\midrule
+
+\textbf{\S21.\ Statement and proof of Theorem~A} \newline ({\footnotesize\lean{14-thmA.tex}}) &
+\hyperref[thm:A]{Theorem~A} (\S\ref{sec:thmA}), Lems.~\ref{lem:cB}, \ref{lem:np-integral} &
+{\footnotesize\lean{Reduction/\allowbreak{}Lattices/\allowbreak{}Heights.\allowbreak{}lean}}: {\footnotesize\lean{HeightLe}}, {\footnotesize\lean{log\_product\_formula}};
+{\footnotesize\lean{Reduction/\allowbreak{}Lattices/\allowbreak{}TwistedLattice.\allowbreak{}lean}}: {\footnotesize\lean{covolume\_add\_index\_nonneg}};
+{\footnotesize\lean{Reduction/\allowbreak{}IntegralTargetForms.\allowbreak{}lean}}: {\footnotesize\lean{targetLattice}}, {\footnotesize\lean{mem\_integralVectors\_targetLattice}}, {\footnotesize\lean{volume\_targetLattice}};
+{\footnotesize\lean{Reduction/\allowbreak{}ShortAndEnough.\allowbreak{}lean}}: {\footnotesize\lean{divisibilityError}}, {\footnotesize\lean{normalizedPoincare}}, {\footnotesize\lean{span\_short\_integralRamified\_eq\_top}}, {\footnotesize\lean{indexLe\_normalizedPoincare}}. \\
+
+\end{longtable}

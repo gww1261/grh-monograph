@@ -1,0 +1,14 @@
+The Riemann Hypothesis via the Alpöge–Claude Method (Papers I–V)
+Copyright 2026 Joowon Seo
+
+This monograph is an independent mathematical exposition (in LaTeX/PDF) of the
+Lean 4 formalization of the Generalized Riemann Hypothesis (GRH) and Riemann
+Hypothesis (RH) developed in:
+
+  - grh-lean: https://github.com/lsernau/grh-lean
+    Commit 72fead10 (published 25 November 2026; Lean v4.35.0, Mathlib 56a00585)
+    Copyright 2026 Anthropic, PBC, licensed under the Apache License, Version 2.0.
+  - Reading Guide: https://github.com/lsernau/grh-lean/blob/main/grh/GUIDE.md
+  - Announcement: L. Alpöge, https://alpo.ge/remark.pdf (20 November 2026).
+
+Prepared by Joowon Seo in collaboration with Claude Opus 5.5 and Gemini 4 Neon.

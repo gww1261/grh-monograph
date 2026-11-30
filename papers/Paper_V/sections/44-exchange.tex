@@ -1,0 +1,1063 @@
+\section{The exchange theorem}\label{sec:exchange}
+
+This section gives a complete, self-contained proof of the exchange theorem (Theorem~\ref{thm:exchange}), together with its two principal consequences used in the remainder of Paper~V: the square law exchanging lifts and transposed lifts across a dual-pair square, and the explicit archimedean matching for products of determinants on definite unitary groups. The argument proceeds in seven stages: (i)~lifting matched functions to same-section pairs and representing the difference of the two theta integrals as an equivariant lift; (ii)~proving that a $GL_n$-stable space containing a standard datum contains all matched functions, and reducing vanishing of an equivariant lift to self-dual test lattices via matrix Gauss sums and shear invariance of partial means; (iii)~proving that Fourier coefficients vanish off negative definite forms by compact-stabilizer averaging in the Fock model; (iv)~unfolding the large triple $(X, V' \oplus W_1, V')$ through a period identity over $[U(W_1)]$; (v)~constructing real Schwartz sections satisfying the period identity via a smooth local Witt theorem; (vi)~descending the identity along hyperbolic planes via cone integrals and Tate's zeta integral, and proving constancy and nonvanishing of the equal-rank theta ratio; and (vii)~deducing Theorem~\ref{thm:exchange}, the square law, and explicit determinant matching.
+
+\subsection{Setting, standard data, and the row--column identity}
+
+Let $E$ be a CM field unramified at all finite places over its totally real subfield $E^+$, with ring of integers $\mathcal{O}_E$, adele ring $\mathbb{A}_E = \mathbb{A}_{E,\infty} \times \mathbb{A}_{E,f}$, and integral finite adeles $\widehat{\mathcal{O}}_E$. Write $\Sigma_\infty(E)$ for the set of infinite places of $E$, and $w \mapsto \bar w$ for the action of complex conjugation on places and adeles. Fix global Weil data for $E$ as in \cite{Weil} and \cite{PaperI}: a splitting Hecke character $\upsilon$ of $\mathbb{A}_E^\times / E^\times$ whose restriction to the norm-one idele class group $[U(1)] = \mathbb{A}_E^1 / E^1$ is also denoted $\upsilon$, a purely imaginary element $j \in E^\times$ with $\bar j = -j$, and a normalizing idele $\delta_0 \in \mathbb{A}_E^\times$ making $\widehat{\mathcal{O}}_E$ self-dual with respect to the standard additive character $\psi_E$ of $\mathbb{A}_E / E$, so that the inverse different idele satisfies $\mathfrak{d}_E^{-1} = \delta_0 j \bar\delta_0$.
+
+For a finite index set $n$ and a sign vector $s : n \to \{\pm 1\}$, a Hermitian space $W$ of rank $|n|$ and signature $s$ over $E$ carries a nondegenerate Hermitian form $J_W \in GL_n(E)$, an adelic frame $g_W \in GL_n(\mathbb{A}_E)$ satisfying $g_W^* J_W g_W = J_s$ (where $J_s = \operatorname{diag}(s)$ at $\infty$ and $J_s = 1_n$ at all finite places), its adelic unitary group $G_s = U(W)(\mathbb{A}_E) = G_{\infty,s} \times G_{f,n}$, rational subgroup $\Gamma_W \subset G_s$, quotient $[U(W)] = \Gamma_W \backslash G_s$ equipped with the Tamagawa-normalized quotient measure $dh$, and standard open compact level subgroup $K_0(n) \subset G_{f,n}$ stabilizing $\widehat{\mathcal{O}}_E^n$. Write $q_-(s) = |\{i \in n : s(i) = -1\}|$ for the number of negative signs of $s$, and $q_+(s) = q_-(-s) = |n| - q_-(s)$ for the number of positive signs. For two Hermitian spaces $W$ (index set $n$, signs $s$) and $V$ (index set $a$, signs $t$), write $\mathcal{F}(s,t)$ for the archimedean Fock space of $\operatorname{Hom}(W,V)_\infty$, equipped with the weighted $L^1$-moments
+\[
+M_N(v) = \int_{\mathbb{C}^{\Sigma_\infty(E) \times a \times n}} (1 + \|z\|_\infty)^N |v(z)|\,dz \qquad (N \in \N).
+\]
+A vector $v \in \mathcal{F}(s,t)$ is called a \emph{Schwartz vector} if $M_N(v) < \infty$ for all $N \in \N$. The real Weil representation $\omega^{\mathrm{real}}_{\gamma,\gamma'}$ of $G_{\infty,s} \times G_{\infty,t}$ on $\mathcal{F}(s,t)$ with weight exponents $\gamma, \gamma' : \Sigma_\infty(E) \to \Z$ twists the standard Fock action by $\prod_{w \mid \infty} (\det y_w)^{\gamma_w} (\det x_w)^{-\gamma'_w}$. For automorphic characters $\alpha, \beta$ of $[U(1)]$, we write $\alpha_{[m]}(x) = \alpha(x/\bar x)\upsilon(x)^{-m}$ for the associated Hecke character of $\mathbb{A}_E^\times / E^\times$ in rank $m$, and $\gamma_n(\alpha) = \alpha \upsilon^{\lfloor |n|/2 \rfloor}$ for the rank-twisted character of $[U(1)]$.
+
+\begin{definition}\label{def:ex-split-tame}
+Let $\mu : \Sigma_\infty(E) \to \Z$ satisfy $\mu_w > 0$ for all $w \mid \infty$. A \emph{split tame character} of weight $\mu$ is an automorphic character $\nu$ of $[U(1)]$ of archimedean weight $\mu$ whose finite tame ramification locus is a nonempty finite set $S$ of finite places of $E$ disjoint from its conjugate $\bar S$ (so every place $w \in S$ splits over $E^+$). Write $F_S = \prod_{w \in S} E_w$ for the associated semilocal field, $\mathcal{O}_S = \prod_{w \in S} \mathcal{O}_{E,w}$ for its compact open ring of integers, $\varpi \in \mathcal{O}_S \cap F_S^\times$ for a uniformizer, and $\chi : F_S \to \C$ for the semilocal multiplicative character $\chi(t) = \nu(t/\bar t)$ on $F_S^\times$ (extended by $0$ off $F_S^\times$). For any integer $m$, define the character $\chi_m(t) = \nu(t/\bar t)|t|_S^{m/2}$ of $F_S^\times$.
+\end{definition}
+
+For a split tame character $\nu$ with ramified set $S$, Hermitian spaces $W$ (rank $|n|$ even, signs $s$), $V$ (rank $|a|$, signs $t$), and $V'$ (rank $|b|$, signs $t'$), and a Schwartz vector $v \in \mathcal{F}(s,t)$ (respectively $v' \in \mathcal{F}(s,t')$), denote by $v \otimes \Phi_S$ the adelic Schwartz--Bruhat datum on $\operatorname{Hom}(W,V)$ equal to $v$ at $\infty$, to $\Phi : M_{a \times n}(F_S) \to \C$ at $S$, and to the standard vacuum elsewhere; similarly denote by $v' \otimes \Psi_{\bar S}^T$ the datum on $\operatorname{Hom}(W,V')$ equal to $v'$ at $\infty$, to $y \mapsto \Psi(y^T)$ at $\bar S$ (read via complex conjugation into $F_S$), and to the vacuum elsewhere. Putting $\gamma = \gamma_n(\nu^{-1}) = \nu^{-1}\upsilon^{|n|/2}$, we compare the two theta integrals on $G_s$:
+\begin{align*}
+\theta_{\mathrm{L}}(v,\Phi)(g)
+  &= \int_{[U(V)]} \theta_{W,V}^{\gamma,\gamma}(v \otimes \Phi_S)(g,h)\,dh, \\
+\theta_{\mathrm{S}}(v',\Psi)(g)
+  &= \int_{[U(V')]} \theta_{W,V'}^{\gamma_n(\nu),\,\upsilon^{|b|}}(v' \otimes \Psi_{\bar S}^T)(g,h)\,dh.
+\end{align*}
+For a nonnegative integer $e \in \N$, define the partial $L$-value product
+\[
+L_*(e) = L_*(\nu, S, e) = \Bigl(\prod_{w \in S} q_w\Bigr)^{e^2} \prod_{i=1}^{e} |L^S(i,\nu)|^2,
+\]
+where $q_w = |\mathcal{O}_{E,w}/\varpi_w \mathcal{O}_{E,w}|$ and $L^S(s,\nu)$ is the partial Hecke $L$-function of the base change $\tilde\nu(x) = \nu(x/\bar x)$ outside $S \cup \bar S$. Extend $L_*$ to all integers by setting $L_*(-e) = L_*(e)^{-1}$. Note that $L_*(e) > 0$ for all $e \in \Z$ since $L^S(i,\nu) \neq 0$ for $i \ge 1$. For any Hermitian space $X$ of rank $|m|$ and $v \in \mathcal{F}(r,r)$, the \emph{equal-rank theta ratio} is
+\[
+\mathcal{R}_X(\nu; v)
+  = \frac{|\theta_{\mathrm{L}}(v, \Psi^{\mathrm{col}}_{1})(1)|^2}{L_*(\lfloor |m|/2 \rfloor)},
+\]
+where $\Psi^{\mathrm{col}}_{1}$ is the standard column datum for the identity matrix defined below.
+
+\begin{definition}\label{def:ex-std-data}
+Let $F$ be a semilocal field with ring of integers $\mathcal{O}$, $\chi : F \to \C$ a multiplicative character, and $\sigma : b \sqcup a \xrightarrow{\sim} n$ a bijection of finite index sets. For any matrix $z \in M_{b \times n}(\mathcal{O})$, define:
+\begin{enumerate}[label=(\alph*)]
+\item the \emph{standard column datum} $\Psi^{\mathrm{col}}_{\chi,z} : M_{n \times b}(F) \to \C$ by
+\[
+\Psi^{\mathrm{col}}_{\chi,z}(y) =
+\begin{cases}
+\chi(\det(zy))^{-1} & \text{if } y \in M_{n \times b}(\mathcal{O}) \text{ and } \det(zy) \in \mathcal{O}^\times, \\
+0 & \text{otherwise};
+\end{cases}
+\]
+\item the \emph{standard row datum} $\Phi^{\mathrm{row}}_{\sigma,\chi,z} : M_{a \times n}(F) \to \C$ by
+\[
+\Phi^{\mathrm{row}}_{\sigma,\chi,z}(x) =
+\begin{cases}
+\chi(\det\binom{z}{x}_\sigma)^{-1} & \text{if } x \in M_{a \times n}(\mathcal{O}) \text{ and } \det\binom{z}{x}_\sigma \in \mathcal{O}^\times, \\
+0 & \text{otherwise},
+\end{cases}
+\]
+where $\binom{z}{x}_\sigma \in M_{n \times n}(F)$ denotes the square matrix with $b$-rows given by $z$ and $a$-rows given by $x$, ordered by $\sigma$.
+\end{enumerate}
+When $\sigma$ and $\chi$ are clear from context, we abbreviate these as $\Psi^{\mathrm{col}}_z$ and $\Phi^{\mathrm{row}}_z$.
+\end{definition}
+
+\begin{definition}\label{def:ex-rowcol}
+Let $W, V, V'$ be Hermitian spaces with index sets $n, a, b$, let $\sigma : b \sqcup a \xrightarrow{\sim} n$, let $\mu : \Sigma_\infty(E) \to \Z$, and let $\ell$ be a real-valued function on split tame characters of weight $\mu$. The \emph{row--column exchange identity} holds for $(W,V,V',\sigma)$ at $(v,y)$ with weight $\ell$ if $v \in \mathcal{F}(s,t)$ and $y \in \mathcal{F}(s,t')$ are Schwartz vectors and there exists a constant $C \in \R$ such that for every split tame character $\nu$ of weight $\mu$ there is $c \in \C$ satisfying
+\begin{align*}
+C |c|^2 &= L_*\bigl(|a| - \lfloor |n|/2 \rfloor\bigr)\,\ell(\nu), \\
+\theta_{\mathrm{L}}(v, \Phi^{\mathrm{row}}_z) &= c\,\theta_{\mathrm{S}}(y, \Psi^{\mathrm{col}}_z)
+  \qquad \text{for all } z \in M_{b \times n}(\mathcal{O}_S).
+\end{align*}
+\end{definition}
+
+\subsection{Matched functions, coset sections, and same-section pairs}
+
+Throughout this subsection, $R$ denotes a commutative ring (or a semilocal field $F$ with compact open ring of integers $\mathcal{O}$, uniformizer $\varpi \in \mathcal{O} \cap F^\times$, and valuation-pair property, meaning every left-invertible matrix $y \in M_{n \times b}(F)$ admits $u \in GL_b(F)$ making $yu$ primitive over $\mathcal{O}$). Given $\sigma : b \sqcup a \xrightarrow{\sim} n$ and $k \in GL_n(R)$, write $y_k \in M_{n \times b}(R)$ for the block of $b$-columns of $k$ (ordered by $\sigma$) and $x_k \in M_{a \times n}(R)$ for the block of $a$-rows of $k^{-1}$ (ordered by $\sigma$). A matrix $y \in M_{n \times b}(F)$ is \emph{primitive} over $\mathcal{O}$ if $y \in M_{n \times b}(\mathcal{O})$ and $y$ admits a left inverse in $M_{b \times n}(\mathcal{O})$.
+
+\begin{definition}\label{def:ex-matched}
+Let $\mathcal{O} \subseteq R$ be a subring and $\chi : R \to \C$ a multiplicative character. Functions $\Phi : M_{a \times n}(R) \to \C$ and $\Psi : M_{n \times b}(R) \to \C$ are \emph{matched} for $(\mathcal{O}, \sigma, \chi)$ if:
+\begin{enumerate}[label=(\roman*)]
+\item $\Phi(x) = 0$ unless $x = x_k$ for some $k \in GL_n(\mathcal{O})$;
+\item $\Psi(y) = 0$ unless $y = y_k$ for some $k \in GL_n(\mathcal{O})$;
+\item $\Phi(x_k) = \chi(\det k)\,\Psi(y_k)$ for all $k \in GL_n(\mathcal{O})$.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[Block determinant matching]\label{lem:ex-block-match}
+Let $R$ be a commutative ring, $\sigma : b \sqcup a \xrightarrow{\sim} n$, $\chi : R \to \C$ a multiplicative character, and $f : M_{a \times b}(R) \to \C$ any function. Split $x \in M_{a \times n}(R)$ along $\sigma$ into blocks $(x_1, x_2)$ with $x_2 \in M_{a \times a}(R)$, and split $y \in M_{n \times b}(R)$ along $\sigma$ into blocks $\binom{y_1}{y_2}$ with $y_1 \in M_{b \times b}(R)$. Define
+\[
+\Phi_f^{\mathrm{blk}}(x) = \chi^{-1}(\det x_2)\,f(x_2^{-1} x_1), \qquad
+\Psi_f^{\mathrm{blk}}(y) = \chi^{-1}(\det y_1)\,f(-y_2 y_1^{-1}),
+\]
+understood as $0$ whenever $\det x_2 \notin R^\times$ or $\det y_1 \notin R^\times$. Then $\Phi_f^{\mathrm{blk}}$ and $\Psi_f^{\mathrm{blk}}$ are matched for $(R, \sigma, \chi)$.
+\end{lemma}
+\begin{proof}
+Relabeling along $\sigma$, we may assume $n = b \sqcup a$ and $\sigma = \mathrm{id}$. If $\Phi_f^{\mathrm{blk}}(x) \neq 0$, then $\det x_2 \in R^\times$, so the block lower-triangular matrix $k_0 = \begin{pmatrix} 1_b & 0 \\ x_1 & x_2 \end{pmatrix}$ lies in $GL_n(R)$ and $x = x_{k_0^{-1}}$. Similarly, if $\Psi_f^{\mathrm{blk}}(y) \neq 0$, then $\det y_1 \in R^\times$, so $k_1 = \begin{pmatrix} y_1 & 0 \\ y_2 & 1_a \end{pmatrix} \in GL_n(R)$ satisfies $y = y_{k_1}$.
+
+Now let $k \in GL_n(R)$ and set $x = x_k = (x_1, x_2)$, $y = y_k = \binom{y_1}{y_2}$. With $s = (1_b, 0) \in M_{b \times n}(R)$, the block multiplication $\binom{s}{x} k = \begin{pmatrix} y_1 & * \\ 0 & 1_a \end{pmatrix}$ yields Jacobi's complementary minor identity
+\[
+(\det x_2)(\det k) = \det\binom{s}{x}\,\det k = \det(sy) = \det y_1.
+\]
+Furthermore, $xy = x_k y_k = 0$ gives $x_1 y_1 + x_2 y_2 = 0$. If $\det x_2 \notin R^\times$, then $\det y_1 = (\det x_2)(\det k) \notin R^\times$ and both sides vanish. If $\det x_2 \in R^\times$, then $\det y_1 \in R^\times$ and $y_2 = -x_2^{-1} x_1 y_1$, so $x_2^{-1} x_1 = -y_2 y_1^{-1}$. Since $\chi(\det k)\chi^{-1}(\det k) = 1$, we conclude that
+\[
+\Phi_f^{\mathrm{blk}}(x_k)
+  = \chi^{-1}(\det x_2)\,f(x_2^{-1} x_1)
+  = \chi(\det k)\,\chi^{-1}(\det y_1)\,f(-y_2 y_1^{-1})
+  = \chi(\det k)\,\Psi_f^{\mathrm{blk}}(y_k). \qedhere
+\]
+\end{proof}
+
+We now construct the coset-section functionals over a semilocal field $F$ with ring of integers $\mathcal{O}$ and uniformizer $\varpi$.
+
+\begin{lemma}[Common coset representatives and topology of primitive matrices]\label{lem:ex-coset-top}
+Let $F$ be a semilocal field with compact open ring of integers $\mathcal{O}$ and uniformizer $\varpi \in \mathcal{O} \cap F^\times$.
+\begin{enumerate}[label=(\alph*)]
+\item For every $t \in \mathcal{O}$, the element $1 - \varpi t$ is a unit of $\mathcal{O}$; consequently $\mathcal{O}^\times$ is open in $F$, and the set $\mathrm{Prim}_{n \times a}(\mathcal{O})$ of primitive $n \times a$ matrices is clopen in $M_{n \times a}(F)$. Moreover, $x \in M_{a \times n}(F)$ equals $x_k$ for some $k \in GL_n(\mathcal{O})$ if and only if $x^T \in \mathrm{Prim}_{n \times a}(\mathcal{O})$.
+\item There exist coset representatives $r : GL_b(F)/GL_b(\mathcal{O}) \to GL_b(F)$ and a $\C$-linear functional $\Lambda_{\mathrm{cos}} : \C^{GL_b(F)} \to \C$ such that:
+\begin{enumerate}[label=(\roman*)]
+\item $\Lambda_{\mathrm{cos}}(f) = \sum_{q \in t} f(r_q)$ whenever $f(r_q) = 0$ for all $q \notin t$ ($t$ finite);
+\item for every $y \in M_{n \times b}(F)$ with a left inverse, there is a unique coset $q$ with $y r_q \in \mathrm{Prim}_{n \times b}(\mathcal{O})$, and a unique coset $q'$ with $y r_{q'}^{-1} \in \mathrm{Prim}_{n \times b}(\mathcal{O})$.
+\end{enumerate}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Set $x = \varpi t \in \mathcal{O}$. Because $\mathcal{O}$ is compact, the image $\mathcal{O}(1 - x)$ is closed in $F$. For every $k \in \N$, $1 - x^k = (\sum_{i=0}^{k-1} x^i)(1 - x) \in \mathcal{O}(1 - x)$. Since $\varpi^k \to 0$ and $t^k \in \mathcal{O}$ remains in a compact set, $x^k \to 0$, hence $1 = \lim_{k \to \infty}(1 - x^k) \in \mathcal{O}(1 - x)$, so $1 - \varpi t \in \mathcal{O}^\times$. If $s \in \mathcal{O}$ satisfies $sx = 1$, then for $z \in \mathcal{O}$ sufficiently close to $x$ we have $\varpi^{-1}(1 - sz) \in \mathcal{O}$, so $sz \in \mathcal{O}^\times$ and hence $z \in \mathcal{O}^\times$; thus $\mathcal{O}^\times$ is open.
+
+For $\mathrm{Prim}_{n \times a}(\mathcal{O})$, compactness of $K = \{(y,L) \in M_{n \times a}(\mathcal{O}) \times M_{a \times n}(\mathcal{O}) : Ly = 1_a\}$ implies that its projection $\mathrm{Prim}_{n \times a}(\mathcal{O})$ is closed. Conversely, if $y \in \mathrm{Prim}_{n \times a}(\mathcal{O})$ with $Ly = 1_a$ ($L$ integral), then for $z \in M_{n \times a}(\mathcal{O})$ near $y$ we have $\det(Lz) \in \mathcal{O}^\times$ by openness of $\mathcal{O}^\times$, so $Lz \in GL_a(\mathcal{O})$ and $(Lz)^{-1} L$ is an integral left inverse of $z$; thus $\mathrm{Prim}_{n \times a}(\mathcal{O})$ is open. Finally, $x = x_k$ for $k \in GL_n(\mathcal{O})$ holds if and only if $x^T = y_{(k^{-1})^T}$, which by the valuation-pair property holds if and only if $x^T \in \mathrm{Prim}_{n \times a}(\mathcal{O})$.
+
+(b) By Smith normal form over the semilocal valuation-pair ring $\mathcal{O}$, every $u \in GL_b(F)$ factors as $u = p D w$ with $p, w \in GL_b(\mathcal{O})$ and $D \in GL_b(F)$ diagonal. Setting $k = w^{-1} p^T \in GL_b(\mathcal{O})$, we have $u^T = w^T D p^T = (k^{-1})^T p D w k = (k^{-1})^T u k$, and therefore $r_q = uk = p D p^T$ represents the coset $q = u GL_b(\mathcal{O})$ and is symmetric: $r_q^T = r_q$, equivalently $((r_q^{-1})^T)^{-1} = r_q$. Extend the finite-sum functional on finitely supported functions on $GL_b(F)/GL_b(\mathcal{O})$ to a linear functional on all complex functions via a Hamel basis, and pull back along $q \mapsto r_q$ to obtain $\Lambda_{\mathrm{cos}}$ satisfying (i). Given $y \in M_{n \times b}(F)$ with a left inverse, there exists $u \in GL_b(F)$ with $yu$ primitive; then $yg$ is primitive if and only if $u^{-1} g \in GL_b(\mathcal{O})$, i.e., $g \in u GL_b(\mathcal{O})$. Thus $q = u GL_b(\mathcal{O})$ is the unique coset with $y r_q$ primitive. Applying the involution $g \mapsto (g^{-1})^T$ (which preserves $GL_b(\mathcal{O})$ and satisfies $(r_q^{-1})^T = r_q^{-1}$), $u^{-1} r_q^{-1} \in GL_b(\mathcal{O})$ holds if and only if $u^T r_q \in GL_b(\mathcal{O})$, i.e., $q = (u^{-1})^T GL_b(\mathcal{O})$, proving uniqueness for $y r_q^{-1}$ as well.
+\end{proof}
+
+For a character $\chi : F \to \C$ and $y \in M_{n \times b}(F)$, define the linear \emph{local section functional}
+\[
+\mathcal{S}_\chi(y; \Psi) = \Lambda_{\mathrm{cos}}\bigl(g \mapsto \chi(\det g)\,\Psi(yg)\bigr).
+\]
+Whenever $\Psi(y r_q) = 0$ for all $q$ outside a finite set $t$, we have $\mathcal{S}_\chi(y; \Psi) = \sum_{q \in t} \chi(\det r_q)\,\Psi(y r_q)$. In particular, if $\Psi$ vanishes off $\mathrm{Prim}_{n \times b}(\mathcal{O})$ and $y$ has a left inverse, then by Lemma~\ref{lem:ex-coset-top}(b) there is a unique $g = r_q \in GL_b(F)$ making $yg$ primitive, and $\mathcal{S}_\chi(y; \Psi) = \chi(\det g)\,\Psi(yg)$.
+
+\begin{definition}\label{def:ex-same-section}
+For a character $\chi : F \to \C$ and $\sigma : b \sqcup a \xrightarrow{\sim} n$, let $\mathcal{P}_{\chi,\sigma}$ be the $\C$-vector space of \emph{same-section pairs} $(\Phi, \Psi)$, where $\Phi \in \mathcal{S}(M_{a \times n}(F))$ is locally constant and compactly supported inside $\{x : x^T \text{ has a left inverse}\}$, $\Psi \in \mathcal{S}(M_{n \times b}(F))$ is locally constant and compactly supported inside $\{y : y \text{ has a left inverse}\}$, and for every $k \in GL_n(F)$,
+\[
+\mathcal{S}_\chi\bigl(x_k^T;\, y \mapsto \Phi(y^T)\bigr) = \chi(\det k)\,\mathcal{S}_\chi(y_k; \Psi).
+\]
+\end{definition}
+
+\begin{lemma}[Properties of same-section pairs]\label{lem:ex-same-section-props}
+Let $\chi : F \to \C$ be a multiplicative character and $\sigma : b \sqcup a \xrightarrow{\sim} n$.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{($GL_n(F)$-stability.)} If $(\Phi, \Psi) \in \mathcal{P}_{\chi,\sigma}$ and $g \in GL_n(F)$, then the translated pair
+\[
+\bigl(x \mapsto \chi(\det g)\,\Phi(xg),\;\; y \mapsto \Psi(g^{-1} y)\bigr)
+\]
+belongs to $\mathcal{P}_{\chi,\sigma}$.
+\item \emph{(Factorization through $\Psi$.)} Let $X$ be any set and $\Lambda : \C^{M_{a \times n}(F)} \to \C^X$ a $\C$-linear map such that $\chi(\det g)\,\Lambda(x \mapsto \Phi(gx)) = \Lambda(\Phi)$ for all $g \in GL_a(F)$ and all $\Phi \in \mathcal{S}(M_{a \times n}(F))$ supported where $x^T$ has a left inverse. Then there exists a $\C$-linear map $T : \C^{M_{n \times b}(F)} \to \C^X$ such that $T(\Psi) = \Lambda(\Phi)$ for all $(\Phi, \Psi) \in \mathcal{P}_{\chi,\sigma}$.
+\item \emph{(Matched functions are same-section pairs.)} Suppose $\chi$ is tame (i.e., there exist a finite ring $R$, a surjection $\pi : \mathcal{O} \to R$ with kernel $\varpi\mathcal{O}$, and a primitive multiplicative character $\eta : R \to \C$ such that $\eta \circ \pi = \chi^{-1}$ on $\mathcal{O}^\times$ and $0$ on $\mathcal{O} \setminus \mathcal{O}^\times$). If $(\Phi, \Psi)$ are matched for $(\mathcal{O}, \sigma, \chi)$ and $\Psi$ is locally constant, then $y \mapsto \Phi(y^T)$ is locally constant and $(\Phi, \Psi) \in \mathcal{P}_{\chi,\sigma}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Right-multiplying $x$ by $g$ preserves left-invertibility of $x^T$, and left-multiplying $y$ by $g^{-1}$ preserves left-invertibility of $y$, so both translates remain Schwartz--Bruhat on their respective open sets. For any $k \in GL_n(F)$, we have $x_{g^{-1}k} = x_k g$ and $y_{g^{-1}k} = g^{-1} y_k$, so
+\begin{align*}
+\mathcal{S}_\chi\bigl(x_k^T;\, y \mapsto \chi(\det g)\Phi(y^T g)\bigr)
+  &= \chi(\det g)\,\mathcal{S}_\chi\bigl(x_{g^{-1}k}^T;\, y \mapsto \Phi(y^T)\bigr) \\
+  &= \chi(\det g)\chi(\det(g^{-1}k))\,\mathcal{S}_\chi(y_{g^{-1}k}; \Psi) \\
+  &= \chi(\det k)\,\mathcal{S}_\chi\bigl(y_k;\, y \mapsto \Psi(g^{-1} y)\bigr).
+\end{align*}
+
+(b) For each $x \in M_{a \times n}(F)$ with $x^T \in \mathrm{Prim}_{n \times a}(\mathcal{O})$, choose $k(x) \in GL_n(\mathcal{O})$ with $x = x_{k(x)}$ (Lemma~\ref{lem:ex-coset-top}(a)), and define the linear recovery map $\mathcal{R} : \C^{M_{n \times b}(F)} \to \C^{M_{a \times n}(F)}$ by
+\[
+(\mathcal{R}\Psi)(x) =
+\begin{cases}
+\chi(\det k(x))\,\mathcal{S}_\chi(y_{k(x)}; \Psi) & \text{if } x^T \in \mathrm{Prim}_{n \times a}(\mathcal{O}), \\
+0 & \text{otherwise}.
+\end{cases}
+\]
+We set $T = \Lambda \circ \mathcal{R}$. Given $(\Phi, \Psi) \in \mathcal{P}_{\chi,\sigma}$, the support $\operatorname{supp}(\Phi)$ is compact (since $\Phi$ is locally constant with compact support) and is covered by the clopen sets $U_q = \{x : x^T r_q^{-1} \in \mathrm{Prim}_{n \times a}(\mathcal{O})\}$ as $q$ runs over $GL_a(F)/GL_a(\mathcal{O})$ (Lemma~\ref{lem:ex-coset-top}). Extract a finite subcover $t$. By uniqueness of the coset $q$, the sets $U_q$ are pairwise disjoint on $\operatorname{supp}(\Phi)$, so $\Phi = \sum_{q \in t} \Phi_q$, where $\Phi_q = \Phi \cdot \mathbf{1}_{U_q}$ is Schwartz--Bruhat and supported where $x^T$ has a left inverse. For any $x$ with $x^T$ primitive, if $\Phi(r_q^T x) \neq 0$ then $(r_q^T x)^T r_{q'}^{-1} = x^T r_q r_{q'}^{-1}$ is primitive for some $q' \in t$; since $x^T$ is primitive, uniqueness gives $q' = q \in t$. Hence
+\[
+(\mathcal{R}\Psi)(x)
+  = \mathcal{S}_\chi\bigl(x^T;\, y \mapsto \Phi(y^T)\bigr)
+  = \sum_{q \in t} \chi(\det r_q)\,\Phi(r_q^T x)
+  = \sum_{q \in t} \chi(\det r_q^T)\,\Phi_q(r_q^T x)
+\]
+for $x^T$ primitive, and both sides vanish otherwise. Applying $\Lambda$ and using its $GL_a(F)$-equivariance yields
+\[
+T(\Psi) = \Lambda(\mathcal{R}\Psi)
+  = \sum_{q \in t} \chi(\det r_q^T)\,\Lambda\bigl(x \mapsto \Phi_q(r_q^T x)\bigr)
+  = \sum_{q \in t} \Lambda(\Phi_q) = \Lambda(\Phi).
+\]
+
+(c) First, we show $y \mapsto \Phi(y^T)$ is locally constant. Because $\chi$ is tame, the function $\chi^{-1} \cdot \mathbf{1}_{\mathcal{O}^\times} = \eta \circ \pi$ is locally constant on $\mathcal{O}$, so $G(k) = \Psi(y_k) / (\chi^{-1} \cdot \mathbf{1}_{\mathcal{O}^\times})(\det k)$ is locally constant on $GL_n(\mathcal{O})$ and agrees with $\Phi(x_k)$ there. For any subset $A \subseteq \C$, set $U = \mathrm{Prim}_{n \times a}(\mathcal{O}) \cup \{y : 0 \in A\}$ (open by Lemma~\ref{lem:ex-coset-top}(a)) and $C = \{x_k^T : k \in GL_n(\mathcal{O}) \setminus G^{-1}(A)\}$, which is compact (hence closed) as the continuous image of the compact set $GL_n(\mathcal{O}) \setminus G^{-1}(A)$. Since $\Phi(y^T) = 0$ off $\mathrm{Prim}_{n \times a}(\mathcal{O})$, the preimage $\{y : \Phi(y^T) \in A\}$ equals $U \setminus C$, which is open. Because $\mathrm{Prim}_{n \times a}(\mathcal{O})$ and $\mathrm{Prim}_{n \times b}(\mathcal{O})$ are compact subsets of matrices with left inverses, both $\Phi$ and $\Psi$ are Schwartz--Bruhat on the required sets.
+
+It remains to check the section identity for any $k \in GL_n(F)$. By Lemma~\ref{lem:ex-coset-top}(b), there exist unique $g \in GL_a(F)$ and $u \in GL_b(F)$ such that $x_k^T g$ and $y_k u$ are primitive, giving
+\[
+\mathcal{S}_\chi\bigl(x_k^T;\, y \mapsto \Phi(y^T)\bigr) = \chi(\det g)\,\Phi(g^T x_k), \qquad
+\mathcal{S}_\chi(y_k; \Psi) = \chi(\det u)\,\Psi(y_k u).
+\]
+Choose $j \in GL_n(F)$ whose $b$-columns are $y_j = y_k u$ and whose $a$-rows of $j^{-1}$ are $x_j = g^T x_k$, with $(\det j)(\det g^T) = (\det k)(\det u)$ (obtained by multiplying $k$ on the right by $\operatorname{diag}(u, (g^{-1})^T)$ in the $\sigma$-basis). Since $x_j^T = x_k^T g$ is primitive, Lemma~\ref{lem:ex-coset-top}(a) gives $i \in GL_n(\mathcal{O})$ with $x_j = x_i$. Both $y_j$ and $y_i$ are primitive bases of $\ker(x_i)$, so $y_j h = y_i$ for a unique $h \in GL_b(\mathcal{O})$, and Jacobi's identity gives $\det i = (\det j)(\det h)$. Using matching for $i \in GL_n(\mathcal{O})$ and the right-multiplication law $\Psi(y_j h)\chi(\det h) = \Psi(y_j)$, we obtain $\Phi(x_j) = \chi(\det j)\,\Psi(y_j)$, whence
+\begin{align*}
+\mathcal{S}_\chi\bigl(x_k^T;\, y \mapsto \Phi(y^T)\bigr)
+  &= \chi(\det g)\,\Phi(x_j)
+   = \chi(\det j \det g^T)\,\Psi(y_j) \\
+  &= \chi(\det k)\chi(\det u)\,\Psi(y_k u)
+   = \chi(\det k)\,\mathcal{S}_\chi(y_k; \Psi). \qedhere
+\end{align*}
+\end{proof}
+
+\subsection{The equivariant difference lift}
+
+We now show that the difference $\theta_{\mathrm{L}}(v,\Phi) - c\,\theta_{\mathrm{S}}(v',\Psi)$ factors through $\Psi$ alone as an equivariant lift on a $GL_n(F_S)$-stable space.
+
+\begin{definition}\label{def:ex-equiv-lift}
+Let $\nu$ be a split tame character of weight $\mu$ with ramified set $S$, $W$ a Hermitian space of rank $|n|$ (signs $s$), and $b$ a finite index set. A pair $(M, \mathcal{D})$, consisting of a $\C$-subspace $M \subseteq \mathcal{S}(M_{n \times b}(F_S))$ supported on left-invertible matrices and a $\C$-linear map $\mathcal{D} : \C^{M_{n \times b}(F_S)} \to \C^{G_s}$, is an \emph{equivariant lift} if for every $\Psi \in M$:
+\begin{enumerate}[label=(\roman*)]
+\item $\mathcal{D}(\Psi)$ is a continuous automorphic function on $G_s$ (left $\Gamma_W$-invariant);
+\item for every finite adelic point $g \in G_{f,n}$ supported on $S \cup \bar S$ (with component $g_S \in GL_n(F_S)$ at $S$), the translate $y \mapsto \Psi(g_S y)$ lies in $M$ and
+\[
+\mathcal{D}\bigl(y \mapsto \Psi(g_S y)\bigr)\bigl(x \cdot (1, g)\bigr)
+  = \bigl((\upsilon|\cdot|^{1/2})(\det g_S)\bigr)^{-|b|}\,\mathcal{D}(\Psi)(x)
+  \qquad (x \in G_s);
+\]
+\item $\mathcal{D}(\Psi)$ is right-invariant under all $k \in K_0(n)$ that are trivial at $S$.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[Equivariant difference lift]\label{lem:ex-diff}
+Let $\nu$ be a split tame character of weight $\mu$ with ramified set $S$, let $W, V, V'$ have index sets $n, a, b$ with $\sigma : b \sqcup a \xrightarrow{\sim} n$ and $|n|$ even, let $v \in \mathcal{F}(s,t)$ and $v' \in \mathcal{F}(s,t')$ be Schwartz vectors, and let $c \in \C$. Then there exist a $GL_n(F_S)$-stable subspace $M \subseteq \mathcal{S}(M_{n \times b}(F_S))$ supported on left-invertible matrices and a $\C$-linear map $\mathcal{D} : \C^{M_{n \times b}(F_S)} \to \C^{G_s}$ such that:
+\begin{enumerate}[label=(\alph*)]
+\item $(M, \mathcal{D})$ is an equivariant lift in the sense of Definition~\ref{def:ex-equiv-lift};
+\item for every matched pair $(\Phi, \Psi)$ for $(\mathcal{O}_S, \sigma, \chi)$ with $\Psi$ locally constant, we have $\Psi \in M$ and
+\[
+\mathcal{D}(\Psi) = \theta_{\mathrm{L}}(v, \Phi) - c\,\theta_{\mathrm{S}}(v', \Psi).
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Set $\chi_{|n|}(t) = \nu(t/\bar t)|t|_S^{|n|/2}$ on $F_S^\times$ and let $M$ be the projection of $\mathcal{P}_{\chi_{|n|},\sigma}$ onto the second coordinate $\Psi$. By Definition~\ref{def:ex-same-section} and Lemma~\ref{lem:ex-same-section-props}(a), $M$ is $GL_n(F_S)$-stable and consists of Schwartz--Bruhat functions supported on left-invertible matrices.
+
+In the Weil representation $\omega_{W,V}^{\alpha,\beta}$ of $G_s \times G_t$ \cite{Weil}, a finite adelic pair $(g, h)$ supported on $A \cup \bar A$ (where $A$ is disjoint from $\bar A$) acts on a local datum $v \otimes \varphi_A$ by
+\begin{equation}\label{eq:ex-weil-supported}
+\omega_{W,V}^{\alpha,\beta}\bigl((1,g), (1,h)\bigr)(v \otimes \varphi_A)
+  = \frac{\alpha_{[|n|]}(\det_A h)\,|\det_A g|_A^{|a|/2}}{\beta_{[|a|]}(\det_A g)\,|\det_A h|_A^{|n|/2}}
+    \bigl(v \otimes (x \mapsto \varphi(h_A^{-1} x g_A))_A\bigr).
+\end{equation}
+For the large side $\theta_{\mathrm{L}}$ we have $\alpha = \beta = \gamma = \nu^{-1}\upsilon^{|n|/2}$ and $A = S$. Because $|n|$ is even, $\gamma_{[|n|]}(u) = \nu(u/\bar u)^{-1}$ on $\mathbb{A}_E^\times$, so taking $g = 1$ and replacing $h$ by $k^{-1}$ in \eqref{eq:ex-weil-supported} gives
+\[
+\omega_{W,V}^{\gamma,\gamma}\bigl(1, (1, k^{-1})\bigr)(v \otimes \Phi_S)
+  = \chi_{|n|}(\det k_S)\,\bigl(v \otimes (x \mapsto \Phi(k_S x))_S\bigr)
+\]
+for every $k \in G_{f,a}$ supported on $S \cup \bar S$. Since $v$ is a Schwartz vector and $\Phi_S$ is Schwartz--Bruhat, the theta kernel $\Theta_{W,V}^{\gamma,\gamma}(v \otimes \Phi_S)(g,h)$ is uniformly bounded in $h \in U(V)(\mathbb{A}_E)$ with polynomial growth in the target variable $g \in U(W)(\mathbb{A}_E)$, i.e., $|\Theta_{W,V}^{\gamma,\gamma}(v \otimes \Phi_S)(g,h)| \le C\|g\|_{U(W)}^B$ uniformly in $h$ (a bound preserved under right $U(V)(\mathbb{A}_E)$-translation of the datum). Because the automorphic quotient $[U(V)] = U(V)(E)\backslash U(V)(\mathbb{A}_E)$ has finite invariant Tamagawa volume \cite{Weil}, the integral $\Lambda_{\mathrm{L}}(\Phi)(g) = \int_{[U(V)]}\Theta_{W,V}^{\gamma,\gamma}(v \otimes \Phi_S)(g,h)\,dh$ converges absolutely for every $g \in U(W)(\mathbb{A}_E)$; hence $\Lambda_{\mathrm{L}}$ is linear on Schwartz--Bruhat $\Phi$ and invariant under the $U(V)(\mathbb{A}_E)$-action on the datum. Thus $\chi_{|n|}(\det k_S)\,\Lambda_{\mathrm{L}}(x \mapsto \Phi(k_S x)) = \Lambda_{\mathrm{L}}(\Phi)$ for all $k_S \in GL_a(F_S)$. By Lemma~\ref{lem:ex-same-section-props}(b), there exists a linear map $T_{\mathrm{L}}$ such that $T_{\mathrm{L}}(\Psi) = \theta_{\mathrm{L}}(v,\Phi)$ for all $(\Phi, \Psi) \in \mathcal{P}_{\chi_{|n|},\sigma}$.
+
+Similarly, on the small side $\theta_{\mathrm{S}}$, the theta kernel of $v' \otimes \Psi_{\bar S}^T$ is uniformly bounded on $U(V')(\mathbb{A}_E)$ (with polynomial growth in $U(W)(\mathbb{A}_E)$) whenever $\Psi$ is Schwartz--Bruhat on left-invertible matrices, so it is absolutely integrable over the finite-volume quotient $[U(V')]$ \cite{Weil} and $\Psi \mapsto \theta_{\mathrm{S}}(v',\Psi)$ extends to a linear map $T_{\mathrm{S}}$. Set $\mathcal{D} = T_{\mathrm{L}} - c\,T_{\mathrm{S}}$. For every $(\Phi,\Psi) \in \mathcal{P}_{\chi_{|n|},\sigma}$, both $\theta_{\mathrm{L}}(v,\Phi)$ and $\theta_{\mathrm{S}}(v',\Psi)$ are continuous automorphic functions on $G_s$, so $\mathcal{D}(\Psi)$ is automorphic.
+
+For the $S$-equivariance law (ii), let $g \in G_{f,n}$ be supported on $S \cup \bar S$ and set $d = \det_S g \in \mathbb{A}_E^\times$. By Lemma~\ref{lem:ex-same-section-props}(a), the pair $(\Phi', \Psi') = (\chi_{|n|}(\det g_S^{-1})\,\Phi(\cdot\, g_S^{-1}),\, \Psi(g_S\,\cdot))$ lies in $\mathcal{P}_{\chi_{|n|},\sigma}$. On the large side, $\gamma_{[|a|]} = \tilde\nu^{-1}\upsilon^{|b|}$ (since $|n| = |a| + |b|$ is even), so applying \eqref{eq:ex-weil-supported} to $(g, 1)$ multiplies $\theta_{\mathrm{L}}(v, \Phi')(x \cdot (1,g))$ by
+\[
+\gamma_{[|a|]}(d)^{-1} |d|_S^{|a|/2} \chi_{|n|}(\det g_S^{-1})
+  = \tilde\nu(d)\upsilon(d)^{-|b|}|d|_S^{|a|/2} \cdot \tilde\nu(d)^{-1}|d|_S^{-|n|/2}
+  = \bigl(\upsilon(d)|d|_S^{1/2}\bigr)^{-|b|}.
+\]
+On the small side, we apply \eqref{eq:ex-weil-supported} at $A = \bar S$ with $\beta = \upsilon^{|b|}$, so $\beta_{[|b|]}(u) = \upsilon(u/\bar u)^{|b|} \upsilon(u)^{-|b|} = \upsilon(\bar u)^{-|b|}$, and $\det_{\bar S} g = \bar d^{-1}$. Thus $\beta_{[|b|]}(\bar d^{-1})^{-1} |\bar d^{-1}|_{\bar S}^{|b|/2} = \upsilon(d)^{-|b|} |d|_S^{-|b|/2} = (\upsilon(d)|d|_S^{1/2})^{-|b|}$. Subtracting $c$ times the small side from the large side yields (ii). For (iii), if $k \in K_0(n)$ is trivial at $S$, then $k_S = 1$ and $k_{\bar S} = 1$, and the characters $\gamma, \gamma_n(\nu), \upsilon^{|b|}$ are unramified off $S$, so \eqref{eq:ex-weil-supported} and standard level invariance of the vacuum imply $\theta_{\mathrm{L}}(v,\Phi)(x(1,k)) = \theta_{\mathrm{L}}(v,\Phi)(x)$ and $\theta_{\mathrm{S}}(v',\Psi)(x(1,k)) = \theta_{\mathrm{S}}(v',\Psi)(x)$.
+
+Finally, for (b), if $(\Phi, \Psi)$ are matched for $(\mathcal{O}_S, \sigma, \chi)$ with $\Psi$ locally constant, then on $k \in GL_n(\mathcal{O}_S)$ we have $|\det k|_S = 1$ and hence $\chi_{|n|}(\det k) = \chi(\det k)$. Therefore $(\Phi, \Psi)$ are also matched for $(\mathcal{O}_S, \sigma, \chi_{|n|})$, and Lemma~\ref{lem:ex-same-section-props}(c) gives $(\Phi, \Psi) \in \mathcal{P}_{\chi_{|n|},\sigma}$, so $\Psi \in M$ and $\mathcal{D}(\Psi) = \theta_{\mathrm{L}}(v,\Phi) - c\,\theta_{\mathrm{S}}(v',\Psi)$.
+\end{proof}
+
+\subsection{Stable spaces, matrix Gauss sums, and reduction to self-dual lattices}
+
+Let $F$ be a semilocal field with ring of integers $\mathcal{O}$, uniformizer $\varpi \in \mathcal{O} \cap F^\times$, and a tame multiplicative character $\chi : F \to \C$ (with residue reduction $\pi : \mathcal{O} \to R = \mathcal{O}/\varpi\mathcal{O}$ and primitive residue character $\eta : R \to \C$).
+
+\begin{lemma}[Uniform translation invariance and pointwise cancellation]\label{lem:ex-pointwise-cancel}
+Let $(\Phi, \Psi)$ be matched for $(\mathcal{O}, \sigma, \chi)$ with $\Psi$ locally constant.
+\begin{enumerate}[label=(\alph*)]
+\item There exists $c \in \N$ such that $\Psi(\varpi^c t + y) = \Psi(y)$ for all $t \in M_{n \times b}(\mathcal{O})$ and $y \in M_{n \times b}(F)$.
+\item Let $s \in M_{b \times n}(\mathcal{O})$ and $x \in M_{n \times b}(\mathcal{O})$ satisfy $sx = 1_b$, let $r : M_{n \times b}(F) \to \N$, and set $p(y) = r(y)\,\Psi^{\mathrm{col}}_{\chi,s}(y)$. With $c$ as in (a), put $d = \varpi^{-c}(1_n - x(s - \varpi^c s)) \in GL_n(F)$. Then for every $k \in GL_n(\mathcal{O})$ and $y \in M_{n \times b}(F)$,
+\[
+\Psi(k^{-1} x)\,p(dky) = |p(dky)|\,\Psi(y).
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) By Lemma~\ref{lem:ex-same-section-props}(c), $\Psi$ is locally constant with compact support, so the stabilizer $\{t \in M_{n \times b}(F) : \Psi(t + \cdot) = \Psi\}$ is an open neighborhood of $0$. Since $M_{n \times b}(\mathcal{O})$ is compact and $\varpi^c \to 0$ as $c \to \infty$, there exists $c \in \N$ such that $\varpi^c M_{n \times b}(\mathcal{O})$ lies inside this stabilizer.
+
+(b) Note first that $\det(1_n - x(s - \varpi^c s)) = \det(1_b - (1 - \varpi^c)sx) = \varpi^{c|b|} \neq 0$, so $d \in GL_n(F)$. Set $z = dky$. If $\Psi^{\mathrm{col}}_{\chi,s}(z) = 0$, both sides vanish. Otherwise $z \in M_{n \times b}(\mathcal{O})$ and $g = sz \in GL_b(\mathcal{O})$. Expanding $d$ using $sx = 1_b$ gives
+\[
+\varpi^c k^{-1}(z - xg) + k^{-1} xg
+  = k^{-1}\bigl(\varpi^c z + (1 - \varpi^c)xsz\bigr)
+  = k^{-1}\bigl(\varpi^c d + (1 - \varpi^c)xs d\bigr)ky = y,
+\]
+since $(\varpi^c + (1 - \varpi^c)xs)d = (1_n - (1 - \varpi^c)xs + (1 - \varpi^c)xs) = 1_n$ (using $s d = s$). Because $k^{-1}(z - xg)$ is integral, part (a) and the matching transformation law $\Psi(k^{-1} xg) = \chi(\det g)^{-1}\Psi(k^{-1} x)$ yield $\Psi(y) = \Psi(k^{-1} xg) = \chi(\det g)^{-1}\Psi(k^{-1} x)$, i.e., $\Psi(k^{-1} x) = \chi(\det g)\Psi(y)$. On the other hand, $p(z) = r(z)\chi(\det g)^{-1}$ with $r(z) \in \N$ and $|\chi(\det g)| = 1$, so $|p(z)| = r(z)$ and hence
+\[
+\Psi(k^{-1} x)\,p(z) = \chi(\det g)\Psi(y) \cdot r(z)\chi(\det g)^{-1} = r(z)\Psi(y) = |p(z)|\,\Psi(y). \qedhere
+\]
+\end{proof}
+
+\begin{proposition}[Stable spaces containing a standard datum]\label{prop:ex-stable}
+Let $P \subseteq \mathcal{S}(M_{n \times b}(F))$ be a $GL_n(F)$-stable subspace. Suppose $P$ contains a function $p(y) = r(y)\,\Psi^{\mathrm{col}}_{\chi,s}(y)$, where $s \in M_{b \times n}(\mathcal{O})$, $r : M_{n \times b}(F) \to \N$, and $r(x) \neq 0$ at some $x \in M_{n \times b}(\mathcal{O})$ with $sx = 1_b$. Then $P$ contains every locally constant $\Psi$ that has a matched function $\Phi$ for $(\mathcal{O}, \sigma, \chi)$.
+\end{proposition}
+\begin{proof}
+Choose $c \in \N$ and $d = \varpi^{-c}(1_n - x(s - \varpi^c s)) \in GL_n(F)$ as in Lemma~\ref{lem:ex-pointwise-cancel}. Equip the compact group $K = GL_n(\mathcal{O})$ with its Haar measure $dk$. Because $p$ is locally constant with compact support, the map $k \mapsto (y \mapsto p(dky))$ is locally constant on $K$, hence takes finitely many values. Consequently the Haar integral
+\[
+F(y) = \int_K \Psi(k^{-1} x)\,p(dky)\,dk
+\]
+is a finite linear combination of $GL_n(F)$-translates of $p$, so $F \in P$. By Lemma~\ref{lem:ex-pointwise-cancel}(b),
+\[
+F(y) = \Bigl(\int_K |p(dky)|\,dk\Bigr)\,\Psi(y) = I(y)\,\Psi(y), \qquad I(y) = \int_K |p(dky)|\,dk.
+\]
+If $\Psi(y) \neq 0$, then $y = y_l$ for some $l \in K$. Moreover, $x \in M_{n \times b}(\mathcal{O})$ has integral left inverse $s$, so $x$ is primitive and $x = y_j$ for some $j \in K$ (Lemma~\ref{lem:ex-coset-top}(a)). Substituting $k \mapsto k(jl^{-1})$ in the right-invariant Haar integral gives $I(y) = I(y_l) = I(y_j) = I(x)$. At $k = 1$ we have $dx = x$ and $sx = 1_b$, so $p(dx) = r(x)\chi(1)^{-1} = r(x) > 0$. Since $k \mapsto |p(dkx)|$ is continuous, nonnegative, and nonzero at $k = 1$, we have $I(x) > 0$. Therefore $F = I(x)\,\Psi$, whence $\Psi = I(x)^{-1} F \in P$.
+\end{proof}
+
+An \emph{integral frame} $A$ of $F^n$ is an integral basis $A \in GL_n(\mathcal{O})$ partitioned into column blocks $(K_A, I_A, L_A)$ with $K_A, L_A \in M_{n \times b}(\mathcal{O})$ and $I_A \in M_{n \times m}(\mathcal{O})$, whose integral inverse $A^{-1} \in GL_n(\mathcal{O})$ has corresponding row blocks $(K_A^*, I_A^*, L_A^*)$ satisfying $K_A^* K_A = L_A^* L_A = 1_b$, $I_A^* I_A = 1_m$, and all cross products $0$. For any function $G$ on $M_{(b \sqcup m) \times (b \sqcup m)}(F)$, define the frame datum $D_A(G)(x) = G(x \cdot (K_A \mid I_A))$ for $x$ integral and $0$ otherwise.
+
+\begin{lemma}[Frame relations and matrix Gauss sums]\label{lem:ex-frame-gauss}
+Let $A = (K_A, I_A, L_A)$ be an integral frame of $F^n$, and let $\chi$ be tame with residue reduction $\pi : \mathcal{O} \to R$ and primitive residue character $\eta : R \to \C$.
+\begin{enumerate}[label=(\alph*)]
+\item For any $\sigma : b \sqcup (b \sqcup m) \xrightarrow{\sim} n$, there exists $\varepsilon \in \C$ with $|\varepsilon| = 1$ such that $\Phi^{\mathrm{row}}_{\sigma,\chi,L_A^*} = D_A\bigl(x \mapsto \varepsilon\,(\chi^{-1} \cdot \mathbf{1}_{\mathcal{O}^\times})(\det x)\bigr)$.
+\item For every $z \in M_{b \times b}(\mathcal{O})$, the shear $y \mapsto y + L_A z K_A^* y$ fixes $\Psi^{\mathrm{col}}_{\chi, K_A^*}$.
+\item For every $r \in M_{b \times b}(\mathcal{O})$ and $x \in M_{n \times b}(\mathcal{O})$,
+\[
+\Psi^{\mathrm{col}}_{\chi, L_A^*}\bigl(L_A r K_A^* x - \varpi x\bigr)
+  = \eta\bigl(\det \pi(r)\bigr)\,\Psi^{\mathrm{col}}_{\chi, K_A^*}(x).
+\]
+\item \emph{(Finite-ring matrix Gauss-sum identity.)} Let $R_0$ be any finite commutative ring, $T_0$ a finite index set, $\varphi : R_0 \to \C^\times$ a primitive additive character, and $\eta : R_0 \to \C$ a primitive multiplicative character (extended by $0$ off $R_0^\times$). Then there exists $G \in \C$ with $|G|^2 = |R_0|^{|T_0|^2}$ such that for every function $S : M_{T_0 \times T_0}(R_0) \to \C$ satisfying $S(g d) = \eta(\det g) S(d)$ for all $g \in GL_{T_0}(R_0)$ and every $y \in M_{T_0 \times T_0}(R_0)$,
+\[
+\widehat{S}_\varphi(y) := \sum_{d \in M_{T_0 \times T_0}(R_0)} S(d)\,\varphi(\operatorname{tr}(y d)) = G\,\eta^{-1}(\det y)\,S(1_{T_0}).
+\]
+In particular, when $R_0 = R$, $T_0 = b$, $\psi : F \to \C^\times$ has conductor $\mathcal{O}$ with $\varphi(\pi(x)) = \psi(\varpi^{-1}x)$ for $x \in \mathcal{O}$, $l : M_{b \times b}(R) \to M_{b \times b}(\mathcal{O})$ is any section of $\pi$, and $T \in M_{b \times b}(\mathcal{O})$ satisfies $\eta(\det \pi(T)) = 0$, we have $\sum_{r \in M_{b \times b}(R)} \eta(\det r)\,\psi\bigl(\varpi^{-1}\operatorname{tr}(T \cdot l(r))\bigr) = 0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Form the integral matrix $P = (L_A \mid K_A \mid I_A)$ (columns ordered by $\sigma$) and its integral inverse $Q = (L_A^*; K_A^*; I_A^*)$ (rows ordered by $\sigma$). Then $\det P \in \mathcal{O}^\times$, so $\varepsilon = \chi(\det P)$ has $|\varepsilon| = 1$. Since $L_A^* \in M_{b \times n}(\mathcal{O})$, the stacked matrix $\binom{L_A^*}{x}_\sigma$ is integral if and only if $x$ is integral; moreover, $\binom{L_A^*}{x}_\sigma P = \begin{pmatrix} 1_b & 0 \\ x L_A & x(K_A \mid I_A) \end{pmatrix}$, so $\det\binom{L_A^*}{x}_\sigma \cdot \det P = \det(x(K_A \mid I_A))$, giving the identity.
+
+(b) Because $K_A^* L_A = 0$, we have $K_A^*(y + L_A z K_A^* y) = K_A^* y$. Furthermore, $L_A z K_A^* v$ is integral whenever $v$ is integral, so $y + L_A z K_A^* y$ is integral if and only if $y$ is integral. Hence $\Psi^{\mathrm{col}}_{\chi, K_A^*}$ is unchanged.
+
+(c) Set $y = L_A r K_A^* x - \varpi x \in M_{n \times b}(\mathcal{O})$. Writing $k = K_A^* x$ and $u = L_A^* x$ (both integral), we have $L_A^* y = rk - \varpi u$ since $L_A^* L_A = 1_b$. Reducing modulo $\varpi$ kills $\varpi u$, so $\pi(L_A^* y) = \pi(r)\pi(k)$. Because $(\chi^{-1} \cdot \mathbf{1}_{\mathcal{O}^\times})(\det N) = \eta(\det \pi(N))$ for every $N \in M_{b \times b}(\mathcal{O})$, we get
+\[
+\Psi^{\mathrm{col}}_{\chi, L_A^*}(y)
+  = \eta(\det \pi(r)\det \pi(k))
+  = \eta(\det \pi(r))\,\Psi^{\mathrm{col}}_{\chi, K_A^*}(x).
+\]
+
+(d) We first show that any $S : M_{T_0 \times T_0}(R_0) \to \C$ with $S(gd) = \eta(\det g)S(d)$ ($g \in GL_{T_0}(R_0)$) vanishes off $GL_{T_0}(R_0)$ (and hence equals $\eta(\det d)S(1_{T_0})$). Decomposing the finite commutative ring $R_0 \cong \prod_i R_i$ into finite local rings $(R_i, \mathfrak{m}_i)$ (with $\eta = \prod_i \eta_i$ primitive on each factor), if $d \notin GL_{T_0}(R_0)$ then its component $d_i$ in some local factor $R_i$ is non-invertible, so there exists a nonzero row vector $w \in R_i^{T_0}$ with $w d_i \equiv 0 \pmod{\mathfrak{m}_i}$ and a nonzero $a \in R_i$ in the socle ($a\mathfrak{m}_i = 0$); lifting $w$ and choosing $v \in R_i^{T_0}$ with $w v = 1$, for every $c \in R_i$ the matrix $g_c = 1 + c a v w \in GL_{T_0}(R_i)$ satisfies $g_c d_i = d_i$ and $\det g_c = 1 + ca$. Because $\eta_i$ is primitive on $R_i$, there exists $c \in R_i$ with $\eta_i(1 + ca) \neq 1$; extending $g_c$ by $1$ on the other factors gives $S(d) = S(g_c d) = \eta_i(1 + ca)S(d)$, forcing $S(d) = 0$.
+
+Now let $G = \sum_{d \in GL_{T_0}(R_0)} \eta(\det d)\,\varphi(\operatorname{tr} d)$. For $y \in GL_{T_0}(R_0)$, substituting $d \mapsto y^{-1}d$ gives $\widehat{S}_\varphi(y) = G\,\eta^{-1}(\det y)\,S(1_{T_0})$. Moreover, $\widehat{S}_\varphi(yg) = \eta^{-1}(\det g)\,\widehat{S}_\varphi(y)$ for all $g \in GL_{T_0}(R_0)$, so applying the vanishing step to $y \mapsto \widehat{S}_\varphi(y^T)$ with $\eta^{-1}$ shows $\widehat{S}_\varphi(y) = 0$ for $y \notin GL_{T_0}(R_0)$. Finally, applying Plancherel on the finite abelian group $M_{T_0 \times T_0}(R_0)$ to $S(d) = \eta(\det d)$ yields
+\begin{align*}
+|GL_{T_0}(R_0)|\,|G|^2
+  &= \sum_{y \in M_{T_0 \times T_0}(R_0)} |\widehat{S}_\varphi(y)|^2 \\
+  &= |M_{T_0 \times T_0}(R_0)| \sum_{d \in M_{T_0 \times T_0}(R_0)} |S(d)|^2
+   = |R_0|^{|T_0|^2} |GL_{T_0}(R_0)|,
+\end{align*}
+whence $|G|^2 = |R_0|^{|T_0|^2}$. Specializing to $S(r) = \eta(\det r)$ at $y = \pi(T)$ gives the final vanishing statement.
+\end{proof}
+
+\begin{lemma}[Gauss-sum criterion for stable spaces]\label{lem:ex-gauss-criterion}
+Let $P \subseteq \mathcal{S}(M_{n \times b}(F))$ be a $GL_n(F)$-stable subspace, $A = (K_A, I_A, L_A)$ an integral frame, $\psi : F \to \C^\times$ an additive character of conductor $\mathcal{O}$, and $M \subseteq \C^{M_{n \times b}(F)}$ a subspace containing every shear $S_z(y) = \Psi^{\mathrm{col}}_{\chi, K_A^*}(y + L_A z K_A^* y)$ ($z \in M_{b \times b}(F)$). Suppose $P$ contains every $f \in M$ that is annihilated by all linear functionals $\Lambda : \C^{M_{n \times b}(F)} \to \C$ for which there exists $T \in M_{b \times b}(F)$ satisfying:
+\begin{enumerate}[label=(\roman*)]
+\item $\Lambda(S_z) = \psi(\operatorname{tr}(Tz))\,\Lambda(S_0)$ for all $z \in M_{b \times b}(F)$;
+\item $\Lambda(S_0) = 0$ whenever $T \in GL_b(\mathcal{O})$.
+\end{enumerate}
+Then $P$ contains every locally constant $\Psi$ that has a matched function $\Phi$ for $(\mathcal{O}, \sigma, \chi)$.
+\end{lemma}
+\begin{proof}
+Let $\pi : \mathcal{O} \to R$ and $\eta : R \to \C$ be the residue data of $\chi$, let $\varphi$ be the primitive additive character $\varphi(\pi(x)) = \psi(\varpi^{-1} x)$, and choose a section $l : M_{b \times b}(R) \to M_{b \times b}(\mathcal{O})$ with $l(1) = 1$. Define $f_r = \eta(\det r)\,S_{\varpi^{-1} l(r)} \in M$ and set $f = \sum_{r \in M_{b \times b}(R)} f_r \in M$.
+
+We claim $f \in P$. Let $(T, \Lambda)$ satisfy (i)--(ii), and suppose for contradiction that $\Lambda(f) \neq 0$. Expanding via (i),
+\[
+\Lambda(f) = \Bigl(\sum_{r \in M_{b \times b}(R)} \eta(\det r)\,\psi\bigl(\varpi^{-1}\operatorname{tr}(T \cdot l(r))\bigr)\Bigr)\,\Lambda(S_0) \neq 0,
+\]
+so both factors are nonzero. For any $a \in \mathcal{O}$ and elementary matrix $E_{ji}$, Lemma~\ref{lem:ex-frame-gauss}(b) gives $S_{a E_{ji}} = S_0$, so (i) yields $\psi(a T_{ij})\Lambda(S_0) = \Lambda(S_0)$, hence $\psi(a T_{ij}) = 1$ for all $a \in \mathcal{O}$. Since $\psi$ has conductor $\mathcal{O}$, this forces $T \in M_{b \times b}(\mathcal{O})$. By (ii), since $\Lambda(S_0) \neq 0$, we cannot have $T \in GL_b(\mathcal{O})$, so $\det T \notin \mathcal{O}^\times$ and therefore $\eta(\det \pi(T)) = 0$. Lemma~\ref{lem:ex-frame-gauss}(d) then implies that the Gauss sum vanishes, a contradiction. Thus $f \in P$.
+
+Now set $g = -\varpi^{-1} 1_n \in GL_n(F)$, so $p(y) = f(gy)$ belongs to $P$ by $GL_n(F)$-stability. For any $y \in M_{n \times b}(F)$ and $r \in M_{b \times b}(R)$ with $f_r(gy) \neq 0$, set $x = gy + L_A(\varpi^{-1} l(r)) K_A^*(gy)$. Then $x \in M_{n \times b}(\mathcal{O})$ (since $S_0(x) \neq 0$), and $K_A^* L_A = 0$ gives $K_A^* x = K_A^*(gy)$, whence $y = L_A l(r) K_A^* x - \varpi x$. By Lemma~\ref{lem:ex-frame-gauss}(c),
+\[
+f_r(gy) = \eta(\det r)\,\Psi^{\mathrm{col}}_{\chi, K_A^*}(x) = \Psi^{\mathrm{col}}_{\chi, L_A^*}(y).
+\]
+Summing over $r$, we obtain $p(y) = r_0(y)\,\Psi^{\mathrm{col}}_{\chi, L_A^*}(y)$ where $r_0(y) = |\{r \in M_{b \times b}(R) : f_r(gy) \neq 0\}| \in \N$. At $x_0 = L_A - \varpi K_A \in M_{n \times b}(\mathcal{O})$, we have $L_A^* x_0 = 1_b$, and the term $r = 1$ evaluates to $f_1(g x_0) = \Psi^{\mathrm{col}}_{\chi, K_A^*}(K_A) = 1 \neq 0$, so $r_0(x_0) \ge 1$. Applying Proposition~\ref{prop:ex-stable} completes the proof.
+\end{proof}
+
+We now pass to the global setting of an equivariant lift $(M, \mathcal{D})$ for a split tame character $\nu$ (ramified set $S$) and an adapted splitting $D$ of $X = W_1 \oplus H^{|b|}$ (meaning its adelic frame is orthonormal at $\infty$ and integral at all finite places). Write $W_{D,T}(f; x)$ for the $T$-th Fourier coefficient of an automorphic function $f$ on $U(X)$ along the center $Z_D$ of the unipotent radical $N_D$ of the parabolic subgroup $P_D$ of $D$, and write $n_D(c,z) m_D(q,g) \in P_D(\mathbb{A}_E)$ for a general parabolic element ($q \in GL_b(\mathbb{A}_E)$, $g \in U(W_1)(\mathbb{A}_E)$).
+
+\begin{definition}\label{def:ex-selfdual-pair}
+Let $V'$ be a Hermitian space of rank $|b|$ with form $J_{V'}$, signs $t'$, and adelic frame $g_{V'}$. A pair $(T, q) \in M_{b \times b}(E) \times GL_b(\mathbb{A}_E)$ is a \emph{self-dual test pair} for $V'$ if either:
+\begin{enumerate}[label=(\alph*)]
+\item $T = J_{V'}$ and $q = \delta_0 g_{V'} Y$ for some $Y \in GL_b(\mathbb{A}_E)$ whose finite part $Y_f$ satisfies $Y_f k \in U(1_b)(\mathbb{A}_{E,f})$ for some $k \in GL_b(\widehat{\mathcal{O}}_E)$ (so the columns of $g_{V'} Y$ span a lattice self-dual for $T$); or
+\item $T \in GL_b(E)$ and $T$ is not represented by $J_{t'}$ at some infinite place (i.e., there exists $w \mid \infty$ such that $T_w$ is not of the form $a^* J_{t'} a$ for any $a \in M_{b \times b}(\C)$).
+\end{enumerate}
+A function $f$ on $U(X)$ \emph{vanishes at self-dual lattices} along $D$ for $V'$ if $W_{D, jT}(f; n_D(c,z) m_D(q,g)) = 0$ for every self-dual test pair $(T, q)$ and all $c, z, g$.
+\end{definition}
+
+\begin{proposition}[Self-dual lattices suffice]\label{prop:ex-selfdual}
+Let $(M, \mathcal{D})$ be an equivariant lift for $(X, \nu, b)$, and let $D : X = W_1 \oplus H^{|b|}$ and $D_1 : W_1 = W \oplus H$ be adapted splittings. Let $\Psi_0 = \Psi^{\mathrm{col}}_{\chi, L_D^*} \in M$ be the standard column datum of the dual block $L_D^*$ of the adapted frame of $D$ at $S$. Suppose $f = \mathcal{D}(\Psi_0)$ vanishes at self-dual lattices along $D$ for $V'$. Then $\mathcal{D}(\Psi) = 0$ for every locally constant $\Psi$ that has a matched function $\Phi$ for $(\mathcal{O}_S, \sigma, \chi)$.
+\end{proposition}
+\begin{proof}
+We establish the proposition in three steps.
+
+\emph{Step 1: Reduction to unimodular skew-Hermitian Fourier coefficients.}
+We claim that $\mathcal{D}(\Psi) = 0$ once $W_{D, T}(f; (1, g)) = 0$ for all skew-Hermitian $T \in M_{b \times b}(E)$ ($T^* = -T$) such that $(\mathfrak{d}_E^{-1} T)_S \in GL_b(\mathcal{O}_S)$ and all $g \in G_{f,m}$ trivial at $S$. Set $P = M \cap \ker\mathcal{D}$, which is $GL_m(F_S)$-stable by Definition~\ref{def:ex-equiv-lift}(ii). Applying Lemma~\ref{lem:ex-gauss-criterion} to $P$ and the opposite adapted frame $D^{\mathrm{opp}}$ (which exchanges $K_D$ and $L_D$, so $K_{D^{\mathrm{opp}}}^* = L_D^*$), the shears of $\Psi_0$ lie in $M$ by $GL_m(F_S)$-stability. Let $f_0 \in M$ satisfy the annihilation hypothesis of Lemma~\ref{lem:ex-gauss-criterion}. By weak approximation on $U(X)$ away from the finite set $S$ and continuity and automorphy of $\mathcal{D}(f_0)$, it suffices to show $\mathcal{D}(f_0)(1, g) = 0$ for every $g \in G_{f,m}$ trivial at $S$. Expanding $\mathcal{D}(f_0)(z_D(Z)(1,g))$ in Fourier series along the center $Z_D$, Hermitian matrices are periods of $z_D$, so only skew-Hermitian indices $T$ occur. For each skew-Hermitian $T$, the functional $\Lambda_{T,g}(h) = W_{D,T}(\mathcal{D}(h); (1,g))$ on $M$ satisfies $\Lambda_{T,g}(S_w) = \psi_S(\operatorname{tr}((\mathfrak{d}_E^{-1} T)_S w))\,\Lambda_{T,g}(\Psi_0)$ because $(1,g)$ is trivial at $S$ and $\mathcal{D}$ is equivariant at $S$. Since $\Lambda_{T,g}(\Psi_0) = W_{D,T}(f; (1,g)) = 0$ whenever $(\mathfrak{d}_E^{-1} T)_S \in GL_b(\mathcal{O}_S)$, the hypothesis of Lemma~\ref{lem:ex-gauss-criterion} forces $\Lambda_{T,g}(f_0) = 0$ for all skew-Hermitian $T$, hence $\mathcal{D}(f_0)(1,g) = 0$.
+
+\emph{Step 2: Shear invariance of partial means.}
+Regroup the composite splitting $D \circ D_1$ to split off the extra isotropic line first: let $A : X = (H^{|b|} \oplus W) \oplus H$ be an adapted splitting such that the isotropic frame of $D$ is the image under $A$ of the tautological frame $B$ of $H^{|b|} \oplus W$. For any $T$, let $\mathcal{M}_{A,B,D}(T, h)(x)$ be the partial mean of $W_{D,T}(h; \cdot)$ over shifts along the isotropic line of $A$. For any $x \in G_r$, the map $h \mapsto \mathcal{M}_{A,B,D}(T, \mathcal{D}(h))(x)$ extends to a linear functional $L$ on $\C^{M_{m \times b}(F_S)}$. For any row $w \in M_{1 \times b}(F_S)$, lifting $w$ to an adelic row $N$ supported at $S$ yields a unipotent line-shift $\nu \in U(X)(\mathbb{A}_E)$ equal to $1 + u_A N L_D$ at $S$ (where $u_A$ is the isotropic vector of $A$ and $L_D$ the dual coordinate of $D$). By equivariance of $\mathcal{D}$, $\nu$ acts on $h \in M$ by the shear $y \mapsto y + (x^{-1} u_A)_S w (L_D x)_S y$, while left-multiplying by $\nu^{-1}$ fixes the partial mean; hence $L$ is invariant under all such shears. For any $g \in G_r$ fixing the frame of $D$ outside $S^{\mathrm{c}} = (S \cup \bar S)^{\mathrm{c}}$ and any local shear $\nu$ equal to $1 + u_A c$ at $S$ (with $c u_A = 0$) and trivial outside $S \cup \bar S$, neither $g$ nor $\nu$ changes the coordinate $L_D^*$ at $S$. Because $L_D^*$ and $c(\nu g)$ both annihilate $((\nu g)^{-1} u_A)_S$, invariance of $L$ under $L_D^*$-shears implies $L(\Psi_0 \circ \nu) = L(\Psi_0)$, whence $\mathcal{M}_{A,B,D}(T, f)(\nu g) = \mathcal{M}_{A,B,D}(T, f)(g)$ (and the same for $A^{\mathrm{opp}}$).
+
+\emph{Step 3: Gluing Hermitian matrices and Landherr's theorem.}
+Fix a skew-Hermitian $T$ with $\tau_S = (\mathfrak{d}_E^{-1} T)_S \in GL_b(\mathcal{O}_S)$ and $g_0 \in G_{f,m}$ trivial at $S$. Since $\det \tau_S \in \mathcal{O}_S^\times$, we have $\det T \neq 0$. By the shear-invariance reduction for automorphic functions of standard level on $S^{\mathrm{c}}$ (Step~2), $W_{D,T}(f; (1, g_0)) = 0$ follows once we show $W_{D,T}(f; x) = 0$ for every parabolic point $x = n_D(l,z) m_D(q_0, g)$ whose Siegel Gram matrix $Q = \mathfrak{d}_E^{-1} q_0^* T q_0$ agrees with a unimodular Hermitian matrix $C$ on $S^{\mathrm{c}}$ and with $\tau = \mathfrak{d}_E^{-1} T$ on $S \cup \bar S$. Because $T^* = -T$ and $\overline{\mathfrak{d}_E^{-1}} = -\mathfrak{d}_E^{-1}$, the matrix $\tau$ is Hermitian, so its entries at $\bar S$ are the conjugates of its entries at $S$; hence gluing $C$ on $S^{\mathrm{c}}$ with $\tau$ on $S \cup \bar S$ produces a Hermitian matrix $Q_f$ unimodular over $\widehat{\mathcal{O}}_E$ (its inverse glues $C^{-1}$ with $\tau^{-1}$). Because $E/E^+$ is unramified at all finite places, every unimodular Hermitian matrix over $\widehat{\mathcal{O}}_E$ admits an integral orthonormal basis $k \in GL_b(\widehat{\mathcal{O}}_E)$ with $k^* Q_f k = 1_b$.
+
+Write $T = j \beta$ ($\beta \in GL_b(E)$) and $q_0 = \delta_0 q$ ($q \in GL_b(\mathbb{A}_E)$). Since $\delta_0 j \bar\delta_0 = \mathfrak{d}_E^{-1}$, the identity $k^* Q_f k = 1_b$ reads $k^* (q_f^* \beta q_f) k = 1_b$. If $\beta$ is not represented by $J_{t'}$ at $\infty$, then $(\beta, q_0)$ is a self-dual test pair of type~(b) and $W_{D, j\beta}(f; x) = 0$ by hypothesis. Otherwise $\beta$ has signature $t'$ at $\infty$ and an orthonormal frame $q_f k$ at all finite places; by Landherr's theorem (the Hasse principle for Hermitian spaces over $E$), there exist $c \in GL_b(E)$ and $w \in U(V')(\mathbb{A}_E)$ such that $\beta = c^* J_{V'} c$ and $c q k = g_{V'} w$ at all finite places. Conjugating by the rational Levi element $m_D(c, 1) \in \Gamma_X$ moves $c$ from the index $j c^* J_{V'} c$ to the point $n_D(l', z') m_D(\delta_0 c q, g)$, where $Y = g_{V'}^{-1} c q$ satisfies $Y_f k = w_f \in U(1_b)(\mathbb{A}_{E,f})$. Thus $(J_{V'}, \delta_0 c q)$ is a self-dual test pair of type~(a), so $W_{D,T}(f; x) = 0$ by hypothesis. By Step~1, $\mathcal{D}(\Psi) = 0$.
+\end{proof}
+
+\subsection{Vanishing of Fourier coefficients off negative definite forms}
+
+We prove that under a weight bound, Fourier coefficients of a theta integral vanish at invertible indices that fail to be negative definite at some real place.
+
+\begin{lemma}[Compact-group averaging on a Banach space]\label{lem:ex-banach-avg}
+Let $C$ be a compact Hausdorff topological group acting by bounded linear operators $\rho(g)$ on a complex Banach space $\mathcal{B}$, and let $W_0 \subseteq \mathcal{B}$ be a finite-dimensional $\rho(C)$-stable subspace in which $0$ is the only $\rho(C)$-fixed vector. If $l \in \mathcal{B}^*$ is $\rho(C)$-invariant, then $l(v) = 0$ for every $v \in W_0$ whose orbit $g \mapsto \rho(g) v$ is continuous.
+\end{lemma}
+\begin{proof}
+Let $\kappa$ be the normalized Haar probability measure on $C$, and form the Bochner integral $w = \int_C \rho(g) v\,d\kappa(g)$. Since $W_0$ is finite-dimensional, it is closed and convex, so $w \in W_0$. Left-invariance of $\kappa$ implies $\rho(k) w = \int_C \rho(kg) v\,d\kappa(g) = w$ for every $k \in C$, so $w$ is fixed by $\rho(C)$ and hence $w = 0$. By continuity and $\rho(C)$-invariance of $l$,
+\[
+l(v) = \int_C l(\rho(g) v)\,d\kappa(g) = l(w) = 0. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Negative-supported rotations in the Fock model]\label{lem:ex-fock-rotation}
+Let $s : n \to \{\pm 1\}$ and $t : a \to \{\pm 1\}$ be sign vectors, $\tau \in \Sigma_\infty(E)$, and $\mu : \Sigma_\infty(E) \to \Z$ with $\mu_\tau < q_+(t)$. Suppose $s(i) = 1$ for some $i \in n$ and $|b| + q_-(t) = q_-(s)$. Let $x \in M_{n \times b}(\C)$ be a matrix whose Gram matrix $x^* J_s x$ is not negative semidefinite (i.e., not of the form $-c^* c$). Then there exists $u \in U(J_s)$ such that every continuous linear functional $l$ on $\mathcal{F}(t, s)$ invariant under $\omega^{\mathrm{real}}_{\mu, 0}(1, \iota_\tau(c))$ for all $c$ in the compact stabilizer $C_0 = \{c \in K_\infty(s) : c(ux) = ux\}$ vanishes identically.
+\end{lemma}
+\begin{proof}
+Since $x^* J_s x$ is Hermitian and not negative semidefinite, there exists $v \in \C^b$ satisfying $(xv)^* J_s (xv) = 1$. Both $xv$ and the basis vector $e_i$ (where $s(i) = 1$) have $J_s$-norm $1$, so by Witt's theorem there exists $u \in U(J_s)$ with $(ux) v = e_i$. Replacing $x$ by $ux$, we assume $xv = e_i$.
+
+Fix a homogeneous polynomial $P$ of degree $d$ in the Fock coordinates $(w, k, j) \in \Sigma_\infty(E) \times n \times a$, and let $W_d \subset \mathcal{F}(t, s)$ be the finite-dimensional subspace spanned by the Fock vectors of homogeneous polynomials of degree $d$. Every $c \in K_\infty(s)$ is block-diagonal for $s$ and acts on $W_d$ by a scalar times a linear change of variables, so $W_d$ is $C_0$-stable. We claim that $0$ is the only $C_0$-fixed vector in $W_d$. Suppose the Fock vector of $P$ is $C_0$-fixed, and let $z \in \C^{\Sigma_\infty(E) \times n \times a}$ be arbitrary. Consider the linear map
+\[
+\Phi_z : \C^n \to \C^b \times \C^{\{j \in a : t(j) = -1\}} \times \C^{\{k \in n : s(k) \neq -1\}}
+\]
+sending $r \in \C^n$ to $\bigl(r^T x,\, (\sum_k r_k \overline{z_{\tau,k,j}})_{t(j) = -1},\, (r_k)_{s(k) \neq -1}\bigr)$. Since $|b| + q_-(t) = q_-(s)$, the target has dimension $|b| + q_-(t) + (|n| - q_-(s)) = |n|$. If $\Phi_z$ were injective, it would be surjective, so some $r$ would satisfy $\Phi_z(r) = (0, 0, \mathbf{1})$; then $r^T x = 0$ and $r_i = 1$ (since $s(i) = 1$), contradicting $r_i = r^T e_i = r^T x v = 0$. Hence $\ker \Phi_z \neq 0$, so there exists a unit vector $r \in \C^n$ ($r \cdot \bar r = 1$) supported on $\{k : s(k) = -1\}$ such that $r^T x = 0$ and $\sum_k \overline{r_k} z_{\tau,k,j} = 0$ whenever $t(j) = -1$.
+
+For every $\eta \in S^1$, set $P_r = \bar r r^T$ and $c_\eta = 1_n + (\bar\eta - 1) P_r$. Since $P_r^* = P_r = P_r^2$ and $J_s P_r = P_r J_s = -P_r$, we have $c_\eta \in K_\infty(s)$, and $r^T x = 0$ gives $c_\eta x = x$, so $c_\eta \in C_0$. Moreover, $c_\eta$ has positive-block determinant $1$ and negative-block determinant $\eta^{-1}$. Writing $N = q_+(t) - \mu_\tau \ge 1$, the Fock action of $\omega^{\mathrm{real}}_{\mu,0}(1, \iota_\tau(c_\eta))$ on $P$ multiplies by the vacuum character $\eta^N$ and substitutes
+\[
+X_{\tau,k,j} \longmapsto
+\begin{cases}
+X_{\tau,k,j} + (\bar\eta - 1) r_k \sum_{i'} \overline{r_{i'}} X_{\tau,i',j} & \text{if } t(j) = -1, \\
+X_{\tau,k,j} + (\eta - 1) \overline{r_k} \sum_{i'} r_{i'} X_{\tau,i',j} & \text{if } t(j) = 1,
+\end{cases}
+\]
+leaving variables at $w \neq \tau$ fixed. Evaluating the $C_0$-invariance identity at $z$, the terms for $t(j) = -1$ vanish by choice of $r$, leaving $g(\eta) = \eta^N P(z + (\eta - 1) z') = P(z)$ for all $\eta \in S^1$, where $z'$ is independent of $\eta$. Since $g$ is a holomorphic polynomial in $\eta$ with $g(0) = 0$ (as $N \ge 1$), the mean-value theorem on $S^1$ yields $P(z) = \frac{1}{2\pi} \int_0^{2\pi} g(e^{i\theta})\,d\theta = g(0) = 0$. Thus $P = 0$.
+
+Applying Lemma~\ref{lem:ex-banach-avg} to $C_0$ acting on $W_d$ gives $l(W_d) = 0$ for every $d \ge 0$. Since polynomial vectors are dense in $\mathcal{F}(t,s)$ and $l$ is continuous, $l = 0$.
+\end{proof}
+
+\begin{proposition}[Vanishing off negative definite forms]\label{prop:ex-neg}
+Let $D : X = Z \oplus H^{|b|}$ be a splitting of Hermitian spaces, let $Y$ be a Hermitian space of signs $s$, and let $\nu, \delta$ be characters of $[U(1)]$ with $\nu$ of weight $\mu$ and $\delta = \nu \upsilon^{|b|}$. Suppose that:
+\begin{enumerate}[label=(\roman*)]
+\item $\mu_\tau < q_+(t)$ for all $\tau \mid \infty$, where $t$ are the signs of $Z$;
+\item $Y$ has at least one positive sign and $q_-(s) = q_-(t) + |b|$;
+\item $T \in GL_b(E)$ is not negative definite at some infinite place $\tau$;
+\item the unfolded terms of the theta integral $\theta_{X,Y}^{\delta,\delta}(f)$ along $D$ at $g \in U(X)(\mathbb{A}_E)$ are integrable.
+\end{enumerate}
+Then the Fourier coefficient $W_{D, jT}\bigl(\int_{[U(Y)]} \theta_{X,Y}^{\delta,\delta}(f)(\cdot, h)\,dh;\, g\bigr)$ vanishes.
+\end{proposition}
+\begin{proof}
+If no rational matrix $x \in M_{n \times b}(E)$ satisfies $x^* J_Y x = T$, the unfolded Fourier coefficient is an empty sum and vanishes. Otherwise pick one such $x$, let $x' = g_Y^{-1} x \in M_{n \times b}(\mathbb{A}_E)$, and let $S_x = \operatorname{Stab}_{U(Y)(\mathbb{A}_E)}(x')$. By unfolding along the rational orbit of $x$ (see \cite{Weil}, \cite{KR}), the Fourier coefficient equals the integral over $\Gamma_{Y,x} \backslash U(Y)(\mathbb{A}_E)$ of the theta term $\theta(\operatorname{sl}_{D,x'}(\omega_{X,Y}^{\delta,\delta}(g, h) f))$, where $\Gamma_{Y,x} = \Gamma_Y \cap S_x$.
+
+Choose $\tau \mid \infty$ where $T_\tau = x_\tau'^* J_s x_\tau'$ is not negative definite, and let $u \in U(J_s)$ be the isometry supplied by Lemma~\ref{lem:ex-fock-rotation}. Put $w = (\iota_\tau(u^{-1}), 1) \in U(Y)(\mathbb{A}_E)$ and form the compact subgroup $C = S_x \cap (w K_Y w^{-1})$ of $S_x$, where $K_Y$ is the maximal compact subgroup of $U(Y)(\mathbb{A}_E)$, equipped with its normalized Haar probability measure $\kappa$. Because $C$ is compact, right translation by any $c \in C$ preserves the left Haar measure of the locally compact group $S_x$ (the modular character is trivial on compact subgroups).
+
+For any $k \in S_x$ and $h \in U(Y)(\mathbb{A}_E)$, the slice along $D$ commutes with $S_x$ via
+\[
+\operatorname{sl}_{D,x'}\bigl(\omega_{X,Y}^{\delta,\delta}(g, kch) f\bigr) = \omega_{Z,Y}^{\nu,\delta}(1, kc)\,\operatorname{sl}_{D,x'}\bigl(\omega_{X,Y}^{\delta,\delta}(g, h) f\bigr)
+\]
+because $\delta = \nu\upsilon^{|b|}$. Averaging $\theta(\omega_{Z,Y}^{\nu,\delta}(1, kcw)(\cdot))$ over $c \in C$ produces a bounded linear functional on $\mathcal{S}(\operatorname{Hom}(Z,Y))$. For any fixed finite vector $f_0$, its restriction to the archimedean Fock space $\mathcal{F}(t,s)$ is invariant under $\omega^{\mathrm{real}}_{\mu,0}(1, \iota_\tau(c_0))$ for every $c_0 \in K_\infty(s)$ fixing $u x'_\tau$ (since $w \iota_\tau(c_0) w^{-1} \in C$ and $\kappa$ is right-invariant), so it vanishes identically by Lemma~\ref{lem:ex-fock-rotation}. Because pure tensors $v \otimes f_0$ span a dense subspace of $\mathcal{S}(\operatorname{Hom}(Z,Y))$, the average of the theta term over $kC$ vanishes identically for every $k \in S_x$ and $h \in U(Y)(\mathbb{A}_E)$. Integrating over $\Gamma_{Y,x} \backslash U(Y)(\mathbb{A}_E)$ via the quotient measure therefore yields $0$.
+\end{proof}
+
+\subsection{Parabolic unfolding, equal-rank constancy, and the large triple}
+
+Let $D : X = W_1 \oplus H^{|b|}$ be an adapted splitting with $W_1$ of even rank $|n|$ (signs $s$), and suppose $W_1$ admits an adapted splitting $D_1 : W_1 = W \oplus H$. Let $V'$ be a Hermitian space of rank $|b|$ (signs $t'$), and set $V = V' \oplus W_1$. For any finite vector $F \in \mathcal{S}(\operatorname{Hom}(W_1, V))$, adelic matrix $x \in M_{a \times n}(\mathbb{A}_E)$, and $p \in G_s \times G_t$, define the continuous linear functional $\Theta_{W_1,V}^{\alpha,\gamma}(F, x, p; \cdot)$ on $\mathcal{F}(s,t)$ by
+\[
+\Theta_{W_1,V}^{\alpha,\gamma}(F, x, p; \varphi)
+  = \theta_{W_1,V}\bigl(\varrho(x)\,\omega_{W_1,V}^{\alpha,\gamma}(p)(\varphi \otimes F)\bigr),
+\]
+where $\varrho(x)$ is the Heisenberg translation by $x$. For a vector $v \in \mathcal{F}(r, t)$ and an adelic matrix $y \in M_{a \times b}(\mathbb{A}_E)$, write $\mathrm{sl}_{D,y}(v) \in \mathcal{F}(s, t)$ for its real slice at $y$ in the mixed Schr\"odinger--Fock model attached to $D$. We say that \emph{slices of $v$ vanish outside the real class of $V'$} if whenever $\mathrm{sl}_{D,y}(v) \neq 0$, the Gram matrix $y^* J_t y$ is represented by $J_{t'}$ at every infinite place.
+
+\begin{lemma}[Parabolic theta terms for standard frame data]\label{lem:ex-parabolic-term}
+Let $D : X = W_1 \oplus H^{|b|}$ be an adapted splitting, let $A$ be a finite set of places disjoint from $\bar A$ with local ring $\mathcal{O}_A$ and adapted local frame $(K_D, I_D, L_D)$, and let $\Phi(y) = \varepsilon\,\mathbf{1}_{\mathcal{O}_A}(y)\,(\chi^{-1} \cdot \mathbf{1}_{\mathcal{O}_A^\times})(\det(y(K_D \mid I_D) N))$ be a Schwartz--Bruhat datum for a scalar $\varepsilon \in \C$, a character $\chi$, and a matrix $N \in M_{(b \sqcup n) \times a}(F_A)$. Let $v \in \mathcal{F}(r, t)$ be a Schwartz vector, put $\beta' = \beta\upsilon^{|b|}$, and set $p = n_D(c,z) m_D(q, g) \in P_D(\mathbb{A}_E)$.
+\begin{enumerate}[label=(\alph*)]
+\item The unfolded terms of the theta kernel of $v \otimes \Phi_A$ along $D$ at $p$ are integrable over $[U(V)]$.
+\item For any rational $x \in M_{a \times b}(E)$ with standard coordinates $x' = g_V^{-1} x$ satisfying $x' q = \delta_0 Y$, and any $k \in G_t$, let $y_f = (k^{-1} Y)_f \in M_{a \times b}(\mathbb{A}_{E,f})$. Then the $x$-term of the theta kernel at $(p, k)$ is
+\begin{align*}
+T_D(x; p, k)
+  &= \psi_E\bigl(\tfrac{1}{2}\operatorname{tr}(z x^* J_V x)\bigr)
+     \gamma_{[|a|]}(\det q)^{-1} |\det q|^{|a|/2}
+     \cdot \mathbf{1}_{M_{a \times b}(\widehat{\mathcal{O}}_E)}(y_f)\,c_{\mathrm{vac}}(D,V) \\
+  &\quad \times \Theta_{W_1,V}^{\beta,\gamma}\bigl(F_{y_f}, x' c^* J_s, (g,k);\, \mathrm{sl}_{D, k^{-1} Y}(v)\bigr),
+\end{align*}
+where $c_{\mathrm{vac}}(D,V) \neq 0$ is the vacuum slice constant and $F_{y_f}$ is the finite datum equal at $A$ to $y' \mapsto \varepsilon\,\mathbf{1}_{\mathcal{O}_A}(y')(\chi^{-1}\cdot\mathbf{1}_{\mathcal{O}_A^\times})(\det((y_{f,A} \mid y')N))$ and to the vacuum elsewhere.
+\item If slices of $v$ vanish outside the real class of $V'$ and $T \in M_{b \times b}(E)$ is not represented by $J_{t'}$ at $\infty$, then $W_{D, jT}\bigl(\int_{[U(V)]} \theta_{X,V}^{\beta',\gamma}(v \otimes \Phi_A)(\cdot, k)\,dk;\, p\bigr) = 0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) At $p = n_D(c,z) m_D(q,g)$, the coordinates $p^{-1} g_X^{-1} (k_D \mid i_D)$ satisfy
+\[
+p^{-1} g_X^{-1} (k_D \mid i_D)
+\begin{pmatrix} q & c^* J_s g \\ 0 & g_{W_1} g \end{pmatrix}
+  = (K_D^{\mathrm{ad}} \mid I_D^{\mathrm{ad}}).
+\]
+Whenever $\Phi(y) \neq 0$, the matrix $M = y_A (K_D \mid I_D) N$ has unit determinant in $\mathcal{O}_A$, hence is invertible; multiplying on the right by the block-triangular factor shows that $y_A (p^{-1} g_X^{-1} (k_D \mid i_D))_A$ is right-invertible. Since $v$ is Schwartz, the standard criterion for integrability of unfolded theta terms \cite{Weil}, \cite{KR} applies.
+
+(b) Factor $(p, k) = (n_D(c,z), 1)(m_D(q,g), k)$ in $G_r \times G_t$. In the mixed model of $D$, the unipotent element $n_D(c,z)$ acts on the slice at $x'$ by $\psi_E(\frac{1}{2}\operatorname{tr}(z x^* J_V x))$ times the Heisenberg shift $\varrho(x' c^* J_s)$, while the Levi element $(m_D(q,g), k)$ extracts the factor $\gamma_{[|a|]}(\det q)^{-1} |\det q|^{|a|/2}$ and moves the slice point to $k^{-1} x' q = \delta_0 k^{-1} Y$. Evaluating the slice of the pure tensor $v \otimes \Phi_A$ at $\delta_0 k^{-1} Y$ separates into the real slice $\mathrm{sl}_{D, k^{-1} Y}(v)$ and the finite slice $\mathbf{1}_{M_{a \times b}(\widehat{\mathcal{O}}_E)}(y_f)\,c_{\mathrm{vac}}(D,V)\,F_{y_f}$.
+
+(c) By (a), the Fourier coefficient at $jT$ unfolds as $\sum_{x^* J_V x = T} \int_{[U(V)]} T_D(x; p, k)\,dk$. For any $x$ with $x^* J_V x = T$, write $q = \delta_0 q'$ and $Y = x' q'$. Then $(k^{-1} Y)^* J_t (k^{-1} Y) = q'^* T q'$. If $\mathrm{sl}_{D, k^{-1} Y}(v) \neq 0$, then $q'^* T q'$ is represented by $J_{t'}$ at $\infty$, and multiplying on the right by $q'^{-1}$ implies $T$ is represented by $J_{t'}$ at $\infty$, contradicting the hypothesis. Hence $\mathrm{sl}_{D, k^{-1} Y}(v) = 0$ for every $x$ and $k$, so every term $T_D(x; p, k)$ vanishes by (b).
+\end{proof}
+
+\begin{lemma}[Product factorization and equal-rank constancy]\label{lem:ex-box}\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item On a product datum $f \boxtimes F$ for $(W_1, V') \times (W_1, W_1)$ and a product of Fock vectors $\varphi \boxtimes v \in \mathcal{F}(s, t') \boxtimes \mathcal{F}(s, s)$, we have
+\begin{align*}
+\Theta_{W_1, V' \oplus W_1}^{\alpha, \alpha\beta}\bigl(f \boxtimes F,\, \tbinom{c}{0},\, (g, u \oplus l);\, \varphi \boxtimes v\bigr)
+  &= \Theta_{W_1, V'}^{\alpha, \beta}\bigl(f, c, (g, u);\, \varphi\bigr) \\
+  &\quad \times \theta_{W_1, W_1}^{\alpha, \alpha}(v \otimes F)(g, l).
+\end{align*}
+\item Suppose $W_1$ has even rank $|n|$ and admits an adapted splitting $D_1 : W_1 = W \oplus H$. Then for every split tame character $\nu$ and every Schwartz vector $v \in \mathcal{F}(s, s)$, the equal-rank theta integral $g \mapsto \theta_{\mathrm{L}}(v, \Psi^{\mathrm{col}}_1)(g)$ is constant on $U(W_1)(\mathbb{A}_E)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Along the orthogonal decomposition $V' \oplus W_1$, the Weil representation $\omega_{W_1, V' \oplus W_1}^{\alpha, \alpha\beta}(g, u \oplus l)$, the Heisenberg operator $\varrho(\binom{c}{0})$ (which is $\varrho(c)$ on the first factor and $\varrho(0) = \mathrm{id}$ on the second), and the theta distribution $\theta_{W_1, V' \oplus W_1}$ all factor as the product of their actions on $\operatorname{Hom}(W_1, V')$ and $\operatorname{Hom}(W_1, W_1)$.
+
+(b) Set $F(g) = \theta_{\mathrm{L}}(v, \Psi^{\mathrm{col}}_1)(g) = \theta_{\mathrm{L}}(v, \Phi^{\mathrm{row}}_{\sigma_0, \chi, 0})(g)$, where $\sigma_0 : \emptyset \sqcup n \xrightarrow{\sim} n$. Applying Lemma~\ref{lem:ex-diff} with $V' = 0$ and $c = 0$ gives an equivariant lift $(M, \mathcal{D})$ with $\Psi^{\mathrm{col}}_0 \in M$ and $\mathcal{D}(\Psi^{\mathrm{col}}_0) = F$. Thus $F$ is automorphic and right-invariant under $K_0(n)$ trivial at $S$. At $S$, matrices with $0$ columns are unique, so Definition~\ref{def:ex-equiv-lift}(ii) with $|b| = 0$ yields $F(x(1,k)) = F(x)$ for all $k \in G_{f,n}$ supported on $S \cup \bar S$. Moreover, by the constant-term unfolding along the hyperbolic plane $D_1$ \cite{KR} (applied to $W_1 = W \oplus H$ with $|n|$ even and $b = \emptyset$), the constant term of $F$ along $D_1$ at $m_{D_1}(u, x)$ is independent of $u \in \mathbb{A}_E^\times$. By strong approximation on $U(W_1)$ at the split places $S$, an automorphic function right-invariant under $G_{f,n}(S)$ and standard level off $S$ is left-invariant under the unipotent radical of $D_1$ (hence equals its constant term along $D_1$); since that constant term is independent of $u$, $F$ is constant on $U(W_1)(\mathbb{A}_E)$.
+\end{proof}
+
+\begin{definition}\label{def:ex-period-id}
+Let $D : X = W_1 \oplus H^{|b|}$ be adapted, $V = V' \oplus W_1$, $\nu$ a split tame character of weight $\mu$ with ramified set $S$, $\gamma = \gamma_n(\nu^{-1})$, and let $\rho : G_{\infty, t' \oplus s} \to \R$ and $I_0 \in \C$. Two Fock vectors $v \in \mathcal{F}(r, t' \oplus s)$ and $v' \in \mathcal{F}(r, t')$ satisfy the \emph{period identity} with weight $\rho$ and period $I_0$ if for every $h \in G_{\infty, t' \oplus s}$ there exists $p \in G_{t'} \times G_s$ such that for all $B \in GL_b(\mathbb{A}_E)$, all $\beta$, all $f \in \mathcal{S}(\operatorname{Hom}(W_1, V'))$, all $x \in M_{b \times n}(\mathbb{A}_E)$, and all $(g, y) \in G_s \times G_{t'}$,
+\begin{multline*}
+\int_{[U(W_1)]} \Theta_{W_1, V' \oplus W_1}^{\gamma, \gamma\beta}\Bigl(f \boxtimes F_1,\, \tbinom{x}{0},\, (g, y \oplus u);\,
+  \omega^{\mathrm{real}}_{\lfloor |n|/2 \rfloor - \mu,\, 0}(1, p_\infty h)\,\mathrm{sl}_{D, (p_\infty h, 1)^{-1}\binom{B}{0}}(v)\Bigr)\,du \\
+  = \frac{\rho(h)\,I_0}{\tilde\nu(z_B)\,|z_B|^{|n|/2}}\,\Theta_{W_1, V'}^{\gamma, \beta}\bigl(f, x, (g, y);\, \mathrm{sl}_{D, B}(v')\bigr),
+\end{multline*}
+where $F_1$ is the finite datum equal to $\Psi^{\mathrm{col}}_1$ at $S$ and the vacuum elsewhere, and $z_B \in \mathbb{A}_E^\times$ is the idele equal to $\det B_\infty$ at $\infty$ and $1$ at all finite places.
+\end{definition}
+
+\begin{proposition}[Exchange identity for the large triple from periods]\label{prop:ex-periods}
+Let $D : X = W_1 \oplus H^{|b|}$ and $D_1 : W_1 = W \oplus H$ be adapted splittings with $|n| = \mathrm{rk}\,W_1$ even, and let $V = V' \oplus W_1$ with $\sigma' : b \sqcup (b \sqcup n) \xrightarrow{\sim} m$. Let $v \in \mathcal{F}(r, t' \oplus s)$ and $v' \in \mathcal{F}(r, t')$ be Schwartz vectors, and let $\rho : G_{\infty, t' \oplus s} \to \R_{\ge 0}$ be nonzero in a neighborhood of $1$. Suppose that either:
+\begin{enumerate}[label=(\roman*)]
+\item slices of $v$ vanish outside the real class of $V'$; or
+\item $V'$ is negative definite ($t' = -1$) and $W_1$ has at least one positive sign with $2 q_-(s) \le |n|$.
+\end{enumerate}
+If for every split tame character $\nu$ of weight $\mu$ the period identity (Definition~\ref{def:ex-period-id}) holds with weight $\rho$ and period $I_0(\nu)$, then the row--column exchange identity (Definition~\ref{def:ex-rowcol}) holds for $(X, V' \oplus W_1, V', \sigma')$ at $(v, v')$ with weight $\ell(\nu) = |I_0(\nu)|^2 / L_*(|n|/2)$.
+\end{proposition}
+\begin{proof}
+We first show that there is a constant $K > 0$ (independent of $\nu$) such that for each $\nu$ there exists $C \in \C$ with $|C| = K |I_0(\nu)|$ for which the $jT$-Fourier coefficients along $D$ of $\theta_{\mathrm{L}}(v, \Phi^{\mathrm{row}}_{L_D^*})$ and $C\,\theta_{\mathrm{S}}(v', \Psi^{\mathrm{col}}_{L_D^*})$ agree at every self-dual test pair $(T, q)$ for $V'$ and every $p = n_D(c,z) m_D(q, g)$.
+
+Define the cutoff weight $\rho' : G_{t' \oplus s} \to \C$ by $\rho'(h, u) = \rho(h)$ if there exists $u_0 \in G_{f,b} \times G_{f,n}$ with $(u_0) u \in K_0(b \sqcup n)$, and $\rho'(h,u) = 0$ otherwise. Then $\re\rho' \ge 0$ and $\re\rho' \neq 0$ near $1$, so unfolding integrals over $\Gamma_{W_1} \backslash G_{t' \oplus s}$ in stages through $G_{t'} \times [U(W_1)]$ with weight $\rho'$ yields a nonzero constant $R \in \C$ (depending only on the spaces and $\rho$). Put $d_0 = \det(\delta_0 g_{V'}) \in \mathbb{A}_E^\times$ and $\kappa_0 = (c_{\mathrm{vac}}(D, V)/c_{\mathrm{vac}}(D, V'))\,|d_0|^{|n|/2} \neq 0$, and set $K = |R \kappa_0| > 0$. By Lemma~\ref{lem:ex-frame-gauss}(a), $\Phi^{\mathrm{row}}_{L_D^*}$ equals $\varepsilon$ times the frame datum $D_D(\chi^{-1}\circ\det)$ for a constant $\varepsilon$ with $|\varepsilon| = 1$. Set $C = R \kappa_0 \varepsilon \tilde\nu(d_0) I_0(\nu)$, so $|C| = K |I_0(\nu)|$.
+
+Let $(T, q)$ be a self-dual test pair for $V'$. We treat the two cases of Definition~\ref{def:ex-selfdual-pair}.
+
+\emph{Case (a): $T = J_{V'}$ and $q = \delta_0 g_{V'} Y$ with $Y_f k \in U(1_b)(\mathbb{A}_{E,f})$ for some $k \in GL_b(\widehat{\mathcal{O}}_E)$.}
+The large Fourier coefficient unfolds to the integral over $\Gamma_{W_1} \backslash G_{t' \oplus s}$ of the term $T_D^{\mathrm{L}}(\binom{1_b}{0}; p, \cdot)$ (whose rational stabilizer is $\Gamma_{W_1}$), while the small Fourier coefficient unfolds to the integral over $G_{t'}$ of $T_D^{\mathrm{S}}(1_b; p, \cdot)$ (whose rational stabilizer is trivial). Applying the staged unfolding with weight $\rho'$, it suffices to show that for every $(h, u) \in G_{t' \oplus s}$ there exists $k' \in G_{t'} \times G_s$ such that
+\[
+\int_{G_{t'}} \int_{[U(W_1)]} T_D^{\mathrm{L}}\Bigl(\tbinom{1_b}{0};\, p,\, (y \oplus y') k' (h,u)\Bigr)\,dy'\,dy
+  = \rho'(h,u)\,\kappa_0 \varepsilon \tilde\nu(d_0) I_0(\nu) \int_{G_{t'}} T_D^{\mathrm{S}}(1_b; p, y)\,dy.
+\]
+If $\rho'(h, u) = 0$, then no block-diagonal translate of $u$ lies in $K_0(b \sqcup n)$. By Witt's theorem over $\widehat{\mathcal{O}}_E$, whenever $((y \oplus y')(h,u))^{-1}\binom{Y}{0}$ has integral finite part, its orthonormal $b$-columns can be moved to $\binom{1_b}{0}$ by an element of $K_0(b \sqcup n)$, forcing $u$ to have a block-diagonal translate in $K_0(b \sqcup n)$; hence the integrality indicator in Lemma~\ref{lem:ex-parabolic-term}(b) vanishes identically and both sides are $0$.
+
+If $\rho'(h, u) \neq 0$, choose $u_0 = (u_1, u_2) \in G_{f,b} \times G_{f,n}$ with $(u_1 \oplus u_2) u \in K_0(b \sqcup n)$, choose $(\delta_1, \delta_2) \in G_{t'} \times G_s$ from Definition~\ref{def:ex-period-id} for $h$, and set $k' = ((\delta_{1,\infty}, u_1), (\delta_{2,\infty}, u_2))$. Because $\Phi^{\mathrm{row}}_{L_D^*}$ is $K_0(b \sqcup n)$-invariant, the finite part $(u_1 \oplus u_2)u$ drops out of $T_D^{\mathrm{L}}$. At each $y \in G_{t'}$, set $B = y^{-1} Y \in GL_b(\mathbb{A}_E)$ and $x = B_f \in GL_b(\mathbb{A}_{E,f})$. Both $T_D^{\mathrm{L}}$ and $T_D^{\mathrm{S}}$ vanish unless $x$ is integral over $\widehat{\mathcal{O}}_E$; when $x$ is integral, $x k \in U(1_b)(\mathbb{A}_{E,f})$ forces $\det x \in \widehat{\mathcal{O}}_E^\times$. By block-triangular determinant factorization, the finite slice $F_{(x;0)}$ on the large side equals $\varepsilon\chi^{-1}(\det x_S)\,(F_{\mathrm{vac}} \boxtimes F_1)$, while on the small side the finite slice at $\bar S$ equals $\chi^{-1}(\det \bar x_S)\,F_{\mathrm{vac}}$. Applying Definition~\ref{def:ex-period-id} to the inner $[U(W_1)]$-integral, using $|z_B| = |\det Y|$ (since $|\det y| = |\det x| = 1$), $\chi^{-1}(\det x_S)\,\tilde\nu_f(\det x) = \chi^{-1}(\det \bar x_S)$, and $\Theta_{W_1, V'}^{\gamma_n(\nu), \upsilon^{|b|}} = \nu(\det y)^2 \Theta_{W_1, V'}^{\gamma_n(\nu^{-1}), \upsilon^{|b|}}$, all remaining factors cancel identically and yield the claimed identity.
+
+\emph{Case (b): $T \in GL_b(E)$ is not represented by $J_{t'}$ at $\infty$.}
+The small Fourier coefficient vanishes by Lemma~\ref{lem:ex-parabolic-term}(c) (since every frame in $V'$ has Gram matrix represented by $J_{t'}$). On the large side, under hypothesis~(i) the coefficient vanishes directly by Lemma~\ref{lem:ex-parabolic-term}(c). Under hypothesis~(ii), we have $t' = -1$, $q_-(t' \oplus s) = |b| + q_-(s)$, $s(i) = 1$ for some $i$, and $|n|/2 - \mu_\tau < q_+(s)$ (since $2q_-(s) \le |n| = q_+(s) + q_-(s)$ and $\mu_\tau > 0$); hence the large coefficient vanishes by Proposition~\ref{prop:ex-neg}.
+
+Having matched the Fourier coefficients at all self-dual test pairs, let $(M, \mathcal{D})$ be the equivariant difference lift for $(v, v', C)$ from Lemma~\ref{lem:ex-diff}. Then $\mathcal{D}(\Psi^{\mathrm{col}}_{L_D^*})$ vanishes at self-dual lattices along $D$ for $V'$, so Proposition~\ref{prop:ex-selfdual} implies $\mathcal{D}(\Psi^{\mathrm{col}}_z) = 0$ for every integral $z$, i.e., $\theta_{\mathrm{L}}(v, \Phi^{\mathrm{row}}_z) = C\,\theta_{\mathrm{S}}(v', \Psi^{\mathrm{col}}_z)$. Finally, $\mathrm{rk}\,V - \mathrm{rk}\,X/2 = |n|/2$, so $K^{-2} |C|^2 = |I_0(\nu)|^2 = L_*(|n|/2)\,\ell(\nu)$.
+\end{proof}
+
+\subsection{The smooth local Witt theorem and real Schwartz sections}
+
+To supply Schwartz vectors $(v, v')$ satisfying the period identity of Proposition~\ref{prop:ex-periods}, we establish a smooth local Witt theorem for frames and construct mixed-model sections with prescribed slices.
+
+\begin{lemma}[Surjectivity of the zero slice on Schwartz vectors]\label{lem:ex-slice-surj}
+Let $D : X = W_1 \oplus H^{|b|}$ be an adapted splitting, let $V'$ have signs $t'$, and let $\tau \in C_c^\infty(\C^{\Sigma_\infty(E) \times a \times b}, \R_{\ge 0})$ be nonzero at some point $y_0$. Then for every Schwartz vector $v \in \mathcal{F}(s, t')$ there exist $\kappa \in \C$ and a Schwartz vector $\Lambda \in \mathcal{F}(r, t')$ such that $\mathrm{sl}_{D^{\mathrm{opp}}, 0}(\Lambda) = v$ and $\mathrm{sl}_{D, x}(\Lambda) = (\tau(x)\kappa)\,\omega^{\mathrm{real}}_{0,0}(1) v$ for all $x$. In particular, for every adapted splitting $A$, the zero slice $\mathrm{sl}_{A, 0}$ is surjective on Schwartz vectors.
+\end{lemma}
+\begin{proof}
+Since $\tau \ge 0$ is smooth, compactly supported, and nonzero at $y_0$, we have $\int \tau(x)\,dx > 0$. Choose $\kappa \in \C$ so that $\kappa \int \tau(x)\,dx = \int \mathrm{sl}_{D, x}(v_{\mathrm{vac}})(0)\,dx$. Because $\tau\kappa$ is smooth and compactly supported and $v$ is Schwartz, the mixed-model inversion produces a Schwartz vector $\Lambda \in \mathcal{F}(r, t')$ with slices $\mathrm{sl}_{D,x}(\Lambda) = \tau(x)\kappa\,v$. By Fourier inversion between the dual isotropic frames of $D$ and $D^{\mathrm{opp}}$, for any finite vector $f$ the zero term along $D^{\mathrm{opp}}$ of $\Lambda \otimes f$ equals $\int \operatorname{sl}_{D,x}(\Lambda \otimes f)\,dx$. Applying Fubini's theorem to separate the real and finite integrals and using $\kappa \int \tau(x)\,dx = \int \mathrm{sl}_{D,x}(v_{\mathrm{vac}})(0)\,dx$ identifies this zero term with $v \otimes \operatorname{sl}_{D^{\mathrm{opp}}, 0}(v_{\mathrm{vac}} \otimes f)$, whence $\mathrm{sl}_{D^{\mathrm{opp}}, 0}(\Lambda) = v$. Taking $\tau$ to be a standard smooth bump function nonzero at $0$ and applying this to $A^{\mathrm{opp}}$ gives surjectivity of $\mathrm{sl}_{A,0}$.
+\end{proof}
+
+\begin{lemma}[Smooth local Witt theorem]\label{lem:ex-smooth-witt}
+Let $J \in M_{m \times m}(\C)$ be Hermitian ($J^* = J$) and let $x \in M_{m \times b}(\C)$ satisfy $\det(x^* J x) \neq 0$. Then there exists a map $k : M_{m \times b}(\C) \to U(J)$ such that $y \mapsto k(y) \in M_{m \times m}(\C)$ is $C^\infty$ and, for all $y$ in a neighborhood of $x$, there exists $c \in M_{b \times b}(\C)$ with $k(y) x c = y$.
+\end{lemma}
+\begin{proof}
+Put $w = (x^* J x)^{-1} x^* \in M_{b \times m}(\C)$, so $y w J x = y$ for every $y \in M_{m \times b}(\C)$. Define the $\R$-linear map $L : M_{m \times m}(\C) \to M_{m \times m}(\C)$ by $L(a) = (a x w - x w a^*) J$. Since $J^* = J$ and $(w^* x^* J)^* = J x w$, we compute
+\[
+L(a)^* J + J L(a) = J(w^* x^* a^* - a w^* x^*) J + J(a x w - x w a^*) J = 0
+\]
+because $w^* x^* J = x (x^* J x)^{-1} x^* J$ and $J x w = J x (x^* J x)^{-1} x^*$, so $L(a) \in \mathfrak{u}(J)$ for all $a$. Moreover, $(a - L(a)) x = a x - (a x w J x - x w a^* J x) = x (w a^* J x)$ preserves the column span of $x$. Consider the real-analytic map $T(a) = \exp(L(a))(a - L(a))$ on $M_{m \times m}(\C)$. Since $L(1) = 0$, we have $T(1) = 1$, and by the product rule its Fr\'echet derivative at $1$ is
+\[
+dT_1(h) = L(h) \cdot 1 + 1 \cdot (h - L(h)) = h,
+\]
+i.e., $dT_1 = \mathrm{id}$. By the inverse function theorem, $T$ admits a smooth local inverse $A$ on $M_{m \times m}(\C)$ satisfying $T(A(z)) = z$ for all $z$ near $1$. Set $z(y) = 1 - (x - y) w J$, which is smooth with $z(x) = 1$ and $z(y) x = y$. Defining $k(y) = \exp(L(A(z(y)))) \in U(J)$ gives a $C^\infty$ map into $U(J)$ such that, for all $y$ near $x$, setting $c(y) = w A(z(y))^* J x$ yields
+\[
+k(y) x c(y) = \exp(L(A(z(y)))) (A(z(y)) - L(A(z(y)))) x = T(A(z(y))) x = z(y) x = y. \qedhere
+\]
+\end{proof}
+
+\begin{proposition}[Real vectors for the large triple]\label{prop:ex-witt}
+Let $D : X = W_1 \oplus H^{|b|}$ and $D_1 : W_1 = W \oplus H$ be adapted splittings with $|n| = \mathrm{rk}\,W_1 = 2j$ even, let $V'$ have rank $|b|$ and signs $t'$, and let $\sigma' : b \sqcup (b \sqcup n) \xrightarrow{\sim} m$. For any Schwartz vectors $v \in \mathcal{F}(s, t')$ and $v_1 \in \mathcal{F}(s, s)$, there exist Schwartz vectors $\Phi \in \mathcal{F}(r, t' \oplus s)$ and $\Lambda \in \mathcal{F}(r, t')$ such that $\mathrm{sl}_{D^{\mathrm{opp}}, 0}(\Lambda) = v$ and the row--column exchange identity holds for $(X, V' \oplus W_1, V', \sigma')$ at $(\Phi, \Lambda)$ with weight $\ell(\nu) = \mathcal{R}_{W_1}(\nu; v_1)$.
+\end{proposition}
+\begin{proof}
+Let $J = J_{t' \oplus s}$ and $x_0 = \binom{1_b}{0} \in M_{(b \sqcup n) \times b}(\C)$, so $x_0^* J x_0 = J_{t'}$ is invertible. By Lemma~\ref{lem:ex-smooth-witt} and smoothness of matrix inversion near $J_{t'}$, there exist $C^\infty$ maps $\gamma : M_{b \times b}(\C) \to M_{b \times b}(\C)$ and $k : M_{(b \sqcup n) \times b}(\C) \to U(J)$, together with a bump function $\sigma \in C_c^\infty((\Sigma_\infty(E) \to M_{(b \sqcup n) \times b}(\C)), \R_{\ge 0})$ satisfying $\sigma(x_0) = 1$, such that whenever $\sigma(y) \neq 0$, at every $w \mid \infty$ the Gram matrix $y_w^* J y_w$ is invertible with inverse $\gamma(y_w^* J y_w)$ and $y_w = k(y_w) x_0 c_w$ for some $c_w \in M_{b \times b}(\C)$. Define the smooth projection map $z(x) = x \gamma(x^* J x) x^* J x_0$; wherever $\gamma$ inverts the Gram matrix of $x$, $z(x)$ is the $J$-orthogonal projection of $x_0$ onto $\operatorname{im}(x)$ and is invariant under right multiplication $x \mapsto x C$ ($C \in GL_b(\C)$).
+
+Let $M_w = \max(\mu_w, 0) \in \N$. Applying Lemma~\ref{lem:ex-slice-surj} to the compactly supported nonnegative smooth function $\tau(x) = \sigma(\binom{x}{0}) |\prod_w (\det x_w)^{j + M_w}|^2$ (nonzero at $x = 1_b$) yields $\kappa \in \C$ and a Schwartz vector $\Lambda \in \mathcal{F}(r, t')$ with $\mathrm{sl}_{D^{\mathrm{opp}}, 0}(\Lambda) = v$ and
+\[
+\mathrm{sl}_{D, x}(\Lambda) = \sigma\bigl(\tbinom{x_\infty}{0}\bigr) \Bigl|\prod_{w \mid \infty} (\det x_w)^{j + M_w}\Bigr|^2 \kappa\,v.
+\]
+Next, note that the external product $v \boxtimes v_1 \in \mathcal{F}(s, t' \oplus s)$ is a Schwartz vector: writing it as an iterated integral of coherent states against $v$ and $v_1$ gives $M_N(v \boxtimes v_1) \le M_N(v_{\mathrm{vac}}) M_N(v_1) M_N(v) < \infty$. For $y, x \in (\Sigma_\infty(E) \to M_{(b \sqcup n) \times b}(\C))$, write $x'_w = k(y_w)^{-1} x_w$ and $(x'_w)_1$ for its upper $b \times b$ block, and define the section
+\[
+\mathcal{E}(y, x) = \sigma(y)\sigma(x') \Bigl(\prod_{w \mid \infty} \overline{\det(x'_w)_1}^{2 M_w}\Bigr)\kappa \cdot \omega^{\mathrm{real}}_{j - M,\, 0}(1, k \circ y)(v \boxtimes v_1).
+\]
+Setting $y = z \circ x_\infty$, the scalar coefficient (including the determinant twist of $\omega^{\mathrm{real}}_{j-M, 0}$) is smooth and compactly supported in $x_\infty$ (since $x_w = k(y_w) x'_w$ with both $y$ and $x'$ in the compact support of $\sigma$), and $x_\infty \mapsto k(z(x_\infty))$ is smooth into $U(J)$; hence mixed-model inversion produces a Schwartz vector $\Phi \in \mathcal{F}(r, t' \oplus s)$ with $\mathrm{sl}_{D, x}(\Phi) = \mathcal{E}(z \circ x_\infty, x_\infty)$.
+
+Wherever $\mathrm{sl}_{D, x}(\Phi) \neq 0$, we have $\sigma(z \circ x_\infty) \neq 0$, so $z(x_w) = k(z(x_w)) x_0 c_w$ has invertible Gram matrix, whence $x_w = k(z(x_w)) x_0 c'_w$ and $x_w^* J x_w = c_w'^* J_{t'} c'_w$. Thus slices of $\Phi$ vanish outside the real class of $V'$.
+
+We verify the period identity for every split tame character $\nu$ of weight $\mu$ ($\mu_w = M_w > 0$) with weight $\rho(h) = \sigma(z \circ (h^{-1} x_0))$ and period $I_0(\nu) = \theta_{\mathrm{L}}(v_1, \Psi^{\mathrm{col}}_1)(1)$. Note that $\rho \ge 0$ and $\rho(1) = \sigma(x_0) = 1$, so $\rho \neq 0$ near $1$. Fix $h \in G_{\infty, t' \oplus s}$ and set $x_{1,w} = h_w^{-1} x_0$ and $y_w = z(x_{1,w})$. If $\sigma(y) \neq 0$, then $k(y_w) x_0 u_w = h_w^{-1} x_0$ with $u_w^* J_{t'} u_w = J_{t'}$, so $u_w \in U(J_{t'})$ and $h_w k(y_w) \operatorname{diag}(u_w, 1) = \operatorname{diag}(1, q_w)$ for a unique $q_w \in U(J_s)$, giving $\operatorname{diag}(u_w, q_w^{-1}) h_w k(y_w) = 1$. Taking $p = ((u, 1), (q^{-1}, 1)) \in G_{t'} \times G_s$, for any $B \in GL_b(\mathbb{A}_E)$ the matrix $(p_\infty h)^{-1}\binom{B}{0}$ has archimedean component $x_{1,w} u_w^{-1} B_w$, whose $J$-orthogonal projection is $y_w$ (by right-$GL_b$ invariance of $z$), and whose unitary-moved frame is $k(y_w)^{-1} x_{1,w} u_w^{-1} B_w = \binom{B_w}{0}$. Because $p_\infty h (k \circ y) = 1$, the Weil operator $\omega^{\mathrm{real}}_{j-\mu, 0}(1, p_\infty h)$ cancels $\omega^{\mathrm{real}}_{j-\mu, 0}(1, k \circ y)$, leaving
+\[
+\omega^{\mathrm{real}}_{j-\mu, 0}(1, p_\infty h)\,\mathrm{sl}_{D, (p_\infty h, 1)^{-1}\binom{B}{0}}(\Phi)
+  = \rho(h)\,\sigma\bigl(\tbinom{B_\infty}{0}\bigr) \Bigl(\prod_{w \mid \infty} \overline{\det B_w}^{2\mu_w}\Bigr)\kappa\,(v \boxtimes v_1).
+\]
+For any idele $z_B$ equal to $\zeta_w = \det B_w$ at $\infty$ and $1$ finitely, we have $\tilde\nu(z_B) = Q^2 / |Q|^2$ (where $Q = \prod_w \zeta_w^{\mu_w}$) and $|z_B|^{1/2} = \prod_w |\zeta_w|$, giving the elementary identity
+\[
+\prod_{w \mid \infty} \overline{\zeta_w}^{2\mu_w}
+  = \frac{\bigl|\prod_{w \mid \infty} \zeta_w^{j + \mu_w}\bigr|^2}{\tilde\nu(z_B)\,|z_B|^j}.
+\]
+Applying Lemma~\ref{lem:ex-box}(a) and integrating over $u \in [U(W_1)]$ pulls out $\theta_{\mathrm{L}}(v_1, \Psi^{\mathrm{col}}_1)(g)$, which equals $I_0(\nu)$ by Lemma~\ref{lem:ex-box}(b). This proves the period identity, and Proposition~\ref{prop:ex-periods} yields the row--column exchange identity with weight $|I_0(\nu)|^2 / L_*(j) = \mathcal{R}_{W_1}(\nu; v_1)$.
+\end{proof}
+
+\subsection{Surjectivity of the cone integral}
+
+Let $A : W' = W \oplus H$ and $X : V' = V \oplus H$ be adapted splittings of Hermitian spaces with $|n| = \mathrm{rk}\,W$ even, and let $x_{B,w} \in \C^{r'}$ be the component at $w \mid \infty$ of the adelic isotropic line vector $x_B$ of $X$. Then $x_{B,w} \neq 0$ and $x_{B,w}^* J_{t'} x_{B,w} = 0$ at every $w \mid \infty$. For $(\kappa, a) \in K_{V'} \times (\Sigma_\infty(E) \to \C^\times)$ (where $K_{V'}$ is the maximal compact subgroup of $U(V')(\mathbb{A}_E)$), define the isotropic cone point $c_X(\kappa, a)_w = \kappa_w^{-1} (a_w x_{B,w})$. For $z > 0$, the \emph{cone integral} $\mathcal{C}_{A,X,\mu,z}(v') \in \mathcal{F}(s, t)$ (respectively the \emph{dual cone integral} $\mathcal{C}^*_{A,X,\mu,z}(v')$) is the integral over $(\kappa, a) \in K_{V'} \times (\Sigma_\infty(E) \to \C^\times)$ of the cone integrand $\mathcal{K}^\pm_{A,X,\mu,z}(v'; \kappa, a)$ arising from the constant-term unfolding along a hyperbolic plane \cite{KR}.
+
+\begin{lemma}[Surjectivity of the cone integral]\label{lem:ex-cone}
+Let $A : W' = W \oplus H$ and $X : V' = V \oplus H$ be adapted splittings with $|n| = \mathrm{rk}\,W$ even, let $\sigma : b \sqcup r \xrightarrow{\sim} n$, and let $\mu : \Sigma_\infty(E) \to \Z$.
+\begin{enumerate}[label=(\alph*)]
+\item There exists a real-analytic function $B : \R \to \R_{> 0}$ (extending analytically to a neighborhood of $\R$ in $\C$) such that for every Schwartz vector $v \in \mathcal{F}(s, t)$ there is a Schwartz vector $v' \in \mathcal{F}(s', t')$ satisfying
+\[
+\theta_{\mathrm{L}}\bigl(\mathcal{C}_{A,X,\mu,z}(v'),\, \Phi^{\mathrm{row}}_y\bigr)(g)
+  = B(z)\,\theta_{\mathrm{L}}\bigl(v,\, \Phi^{\mathrm{row}}_y\bigr)(g)
+\]
+for all $z > 0$, all split tame characters $\nu$ of weight $\mu$, all $y \in M_{b \times n}(F_S)$, and all $g \in G_s$.
+\item Consequently, for any fixed $z > 0$ and any Schwartz vector $v \in \mathcal{F}(s, t)$, there exists a Schwartz vector $v' \in \mathcal{F}(s', t')$ such that $\theta_{\mathrm{L}}(\mathcal{C}_{A,X,\mu,z}(v'), \Phi^{\mathrm{row}}_y) = \theta_{\mathrm{L}}(v, \Phi^{\mathrm{row}}_y)$ for all $\nu, y$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Since $x_{B,w} \neq 0$ is isotropic for $J_{t'}$, the smooth local Witt theorem for isotropic vectors gives, at each $w \mid \infty$, a $C^\infty$ map $k_w : \C^{r'} \to U(J_{t'})$ such that $k_w(y) x_{B,w} = y$ for all isotropic $y$ in a neighborhood of $x_{B,w}$. Choose a smooth bump function $\beta \in C_c^\infty(\C^{\Sigma_\infty(E) \times r'}, [0, 1])$ with $\beta(x_B) = 1$, supported in the open set where $k_w(y_w) x_{B,w} = y_w$ for isotropic $y_w$ and where $\|y_w\|_2^2 \in [\frac{1}{2}\|x_{B,w}\|_2^2,\, 2\|x_{B,w}\|_2^2]$ at every $w \mid \infty$.
+
+Because $\kappa_w \in K_\infty(t')$ is Euclidean unitary, $\|c_X(\kappa, a)_w\|_2^2 = |a_w|^2 \|x_{B,w}\|_2^2$. Hence $\rho_0(\kappa, a) = \beta(c_X(\kappa, a))$ vanishes unless $|a_w|^2 \in [\frac{1}{2}, 2]$ for all $w \mid \infty$, so $\rho_0$ is continuous, nonnegative, compactly supported on $K_{V'} \times (\Sigma_\infty(E) \to \C^\times)$, and equal to $1$ at $(1, 1)$. Setting $\rho(\kappa, a) = \rho_0(\kappa, a)\,|a|_\infty^{|n|/2}$, the Mellin transform
+\[
+B(z) = \int_{K_{V'} \times (\Sigma_\infty(E) \to \C^\times)} \rho(\kappa, a)\,|a|_\infty^z\,d\kappa\,d^\times a
+\]
+converges absolutely for all $z \in \R$, satisfies $B(z) > 0$, and is real-analytic on all of $\R$ (in fact entire in $z \in \C$ by Morera's theorem, since $\rho$ has compact support in $a$ away from $0$).
+
+Given a Schwartz vector $v \in \mathcal{F}(s, t)$, choose a Schwartz vector $v^B \in \mathcal{F}(s, t')$ whose target zero term along $\operatorname{Hom}(W, B)$ equals $v$ (by surjectivity of the target zero term). Set $\gamma_w = |n|/2 - \mu_w$. Prescribing the slices of $v'$ along $A$ to be $\mathrm{sl}_{A, x}(v') = \beta(x)\,\omega^{\mathrm{real}}_{\gamma, 0}(1, k(x)) v^B$ (absorbing the smooth determinant powers $(\det k_w(x))^{\gamma_w}$ into $\beta$) yields a Schwartz vector $v' \in \mathcal{F}(s', t')$. For any $(\kappa, a)$, set $x = c_X(\kappa, a)$. The line term of $\omega^{\mathrm{real}}_{\gamma+1, 0}(1, \kappa_\infty) v'$ at $a$ equals $\beta(x)$ times the target zero term of $\omega^{\mathrm{real}}_{\gamma, 0}(1, \kappa_\infty k(x)) v^B$. Whenever $\beta(x) \neq 0$, the vector $x_w$ is isotropic and in the support of $\beta$, so $\kappa_w k_w(x_w) x_{B,w} = a_w x_{B,w}$; hence $\kappa_\infty k(x)$ acts under the target zero term as $\prod_w (a_w/|a_w|)^{-2\mu_w} |a|_\infty^{|n|/2}\,\omega^{\mathrm{real}}_{\gamma, 0}(1, h)$ for some $h \in G_{\infty, t}$. The phase $\prod_w (a_w/|a_w|)^{-2\mu_w}$ cancels the phase $\prod_w (a_w/|a_w|)^{2\mu_w}$ in the cone integrand, giving
+\[
+\mathcal{K}^+_{A,X,\mu,z}(v'; \kappa, a)
+  = \bigl(\rho(\kappa, a)\,|a|_\infty^z\bigr)\,\omega^{\mathrm{real}}_{\gamma, 0}(1, h) v.
+\]
+Because the theta integral $\theta_{\mathrm{L}}(v, \Phi^{\mathrm{row}}_y)(g)$ is invariant under $\omega^{\mathrm{real}}_{\gamma, 0}(1, h)$ (by right-invariance of the Haar measure on $[U(V)]$), exchanging the cone integral with the $[U(V)]$-integral via Fubini's theorem yields $\theta_{\mathrm{L}}(\mathcal{C}_{A,X,\mu,z}(v'), \Phi^{\mathrm{row}}_y)(g) = B(z)\,\theta_{\mathrm{L}}(v, \Phi^{\mathrm{row}}_y)(g)$.
+
+(b) Apply (a) to the Schwartz vector $B(z)^{-1} v$.
+\end{proof}
+
+\subsection{Change of space and descent by removing hyperbolic planes}
+
+We record the behavior of theta integrals under change of Hermitian space with fixed signature and under passage to opposite signs, and then descend the row--column exchange identity along hyperbolic planes.
+
+\begin{lemma}[Change of sign and change of space]\label{lem:ex-change-space}\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Let $W$ (signs $s$) and $S$ (signs $-s$) be Hermitian spaces such that the identity map on matrices $G_s \to G_{-s}$ carries $\Gamma_W$ onto $\Gamma_S$. Then automorphic forms of type $l$ on $S$ correspond bijectively to forms of type $l$ on $W$ under pull-back, and integrals over $[U(S)]$ and $[U(W)]$ coincide.
+\item Let $(W, V, V')$ and $(W_1, V_1, V'_1)$ be triples of Hermitian spaces having the same respective signatures $(s, t, t')$. Then there exists $\gamma \in G_s$ such that for every split tame character $\nu$ there exist $u, u' \in S^1$ satisfying
+\begin{align*}
+\theta_{\mathrm{L}}^{W_1, V_1}(v, \Phi)(g) &= u\,\theta_{\mathrm{L}}^{W, V}(v, \Phi)(\gamma g), \\
+\theta_{\mathrm{S}}^{W_1, V'_1}(v', \Psi)(g) &= u'\,\theta_{\mathrm{S}}^{W, V'}(v', \Psi)(\gamma g)
+\end{align*}
+for all $v, v', \Phi, \Psi, g$. In particular, the row--column exchange identity depends on $V$ only through its signature $t$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The unitary subgroups $U(J_s)$ and $U(J_{-s}) = U(-J_s)$ coincide identically as subgroups of $GL_n(\C)$ with the same Haar measure, and the sign-equality relation $s(i) = s(j)$ is unchanged upon replacing $s$ by $-s$. Since $\Gamma_W$ and $\Gamma_S$ coincide, the quotient measures and discrete-series kernels coincide identically.
+
+(b) By Landherr's theorem, there exist $c \in GL_n(E)$ and $\gamma \in G_s$ with $g_{W_1} = c^{-1} g_W \gamma$, and similarly $c' \in GL_a(E)$ and $k' \in G_t$ with $g_{V_1} = c'^{-1} g_V k'$ and $\Gamma_{V_1} = k' \Gamma_V k'^{-1}$. The map $x \mapsto c' x c^{-1}$ carries rational vectors of $\operatorname{Hom}(W_1, V_1)$ onto those of $\operatorname{Hom}(W_{\gamma}, V_{k'})$, so the theta kernels satisfy $\theta_{W_1, V_1}^{\alpha, \beta}(v \otimes \Phi_A)(g, h) = u\,\theta_{W, V}^{\alpha, \beta}(v \otimes \Phi_A)(\gamma g, k' h)$ with $u = \beta(\det \gamma)\alpha(\det k')^{-1} \in S^1$. Left translation by $k'$ is measure-preserving from $[U(V_1)]$ to $[U(V)]$, yielding the formula for $\theta_{\mathrm{L}}$ and identically for $\theta_{\mathrm{S}}$.
+\end{proof}
+
+\begin{lemma}[Constant term of the small side]\label{lem:ex-small-ct}
+Let $A : W' = W \oplus H$ be an adapted splitting, let $U$ be a Hermitian space of rank $|b|$, let $y \in \mathcal{F}(s', u)$ be a Schwartz vector, and let $z \in M_{b \times n}(\mathcal{O}_S)$. Let $I_A^*$ be the projection block to $W$ in the adapted frame of $A$ at $S$. Then the constant term along $A$ at $m_A(1, g)$ of $\theta_{\mathrm{S}}^{W', U}(y, \Psi^{\mathrm{col}}_{z I_A^*})$ equals
+\[
+\int_{N_A(\mathbb{A}_E)/N_A(E)} \theta_{\mathrm{S}}^{W', U}\bigl(y,\, \Psi^{\mathrm{col}}_{z I_A^*}\bigr)\bigl(n \cdot m_A(1, g)\bigr)\,dn
+  = c_{\mathrm{vac}}(A, U)\,\theta_{\mathrm{S}}^{W, U}\bigl(\mathrm{sl}_{A, 0}(y),\, \Psi^{\mathrm{col}}_z\bigr)(g).
+\]
+\end{lemma}
+\begin{proof}
+Because $y$ is Schwartz and $\Psi^{\mathrm{col}}_{z I_A^*}$ is Schwartz--Bruhat on left-invertible matrices, the theta kernel is uniformly bounded in $U(U)(\mathbb{A}_E)$ (with polynomial growth in $U(W)(\mathbb{A}_E)$) and hence absolutely integrable over the finite-volume quotient $[U(U)]$; by Fubini's theorem, the constant term along $A$ unfolds inside the $[U(U)]$-integral as a sum over rational vectors $x \in U(E)$ of the line constant terms, with only isotropic $x$ contributing \cite{Weil}, \cite{KR}.
+
+At the adapted frame of $A$, the projection $I_A^*$ at $S$ equals the transpose of the inclusion $I_A$ at $\bar S$. Hence for any $x_0 \in M_{b \times 1}(\mathbb{A}_E)$, the slice along $A$ at $\delta_0 x_0$ of $y \otimes (\Psi^{\mathrm{col}}_{z I_A^*})^T_{\bar S}$ vanishes unless $x_{0,f}$ is integral, in which case it equals $c_{\mathrm{vac}}(A, U)$ times $\mathrm{sl}_{A, x_0}(y) \otimes (\Psi^{\mathrm{col}}_z)^T_{\bar S}$. For $x = 0$, this yields $c_{\mathrm{vac}}(A, U)\,\theta_{W, U}^{\gamma_n(\nu), \upsilon^{|b|}}(\mathrm{sl}_{A, 0}(y) \otimes (\Psi^{\mathrm{col}}_z)^T_{\bar S})(g, h)$, whose integral over $h \in [U(U)]$ is the right-hand side.
+
+For any nonzero isotropic vector $x \in U(E)$, extend $x$ to a splitting $X : U = U_0 \oplus H$ with isotropic line $E x$. The $x$-term at $h \in U(U)(\mathbb{A}_E)$ is a scalar multiple of $\theta_{W, U_0}(\mathrm{zt}_X(\omega_{W,U}(g,h)(v \otimes (\Psi^{\mathrm{col}}_z)^T_{\bar S})))$, where $\mathrm{zt}_X$ is the zero term along $X$. The linear functional $f \mapsto \theta_{W, U_0}(\mathrm{zt}_X(\omega_{W,U}(g,h) f))$ is invariant under Heisenberg translations along $h^{-1} x_X$, where $x_X \neq 0$ is the adelic vector of $x$. On the other hand, every matrix $w$ in the support of $(\Psi^{\mathrm{col}}_z)^T$ has full row rank (a left inverse for $w^T$), so $(h^{-1} x_X)_f^* w \neq 0$. A translation-invariant functional along $h^{-1} x_X$ annihilates any Schr\"odinger datum supported on matrices that do not annihilate $h^{-1} x_X$, so every nonzero isotropic term vanishes identically.
+\end{proof}
+
+\begin{proposition}[One-plane descent]\label{prop:ex-cone}
+Let $A : W' = W \oplus H$ and $X : V' = V \oplus H$ be adapted splittings with $|n| = \mathrm{rk}\,W$ even, let $\sigma : b \sqcup r \xrightarrow{\sim} n$ and $\sigma' : b \sqcup r' \xrightarrow{\sim} n'$, and set $e = \mathrm{rk}\,V - \mathrm{rk}\,W/2 \in \Z$. Suppose the row--column exchange identity holds for $(W', V', U, \sigma')$ at $(x, y)$ with weight $\ell$. Then the row--column exchange identity holds for $(W, V, U, \sigma)$ at $(x_0, \mathrm{sl}_{A, 0}(y))$ with the same weight $\ell$, where:
+\begin{enumerate}[label=(\alph*)]
+\item if $e \ge 0$, then $x_0 = \mathcal{C}_{A, X, \mu, e+1}(x)$ is the cone integral with exponent $e + 1$;
+\item if $e < 0$, writing $e = -(z + 1)$ with $z \in \N$, then $x_0 = \mathcal{C}^*_{A, X, \mu, z+1}(x)$ is the dual cone integral with exponent $z + 1$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Let $L^\sharp(\nu, S, z) = |L^S(z, \nu)| \prod_{w \in S} q_w^{z - 1/2}$ for $z \ge 1$. By the constant-term unfolding of a theta integral along a hyperbolic plane into Tate's integral \cite{KR} (on the positive side of Poisson's formula when $e \ge 0$, and on the dual side when $e < 0$), there exists a constant $C_1 > 0$ (independent of $\nu$) such that for every split tame character $\nu$ of weight $\mu$ there is $\gamma \in \C^\times$ with $|\gamma| = C_1 L^\sharp(\nu, S, z_0)$ (where $z_0 = e + 1$ if $e \ge 0$, and $z_0 = -e$ if $e < 0$) satisfying
+\[
+\int_{N_A(\mathbb{A}_E)/N_A(E)} \theta_{\mathrm{L}}^{W', V'}\bigl(x,\, \Phi^{\mathrm{row}}_{w I_A^*}\bigr)\bigl(n \cdot m_A(1, g)\bigr)\,dn
+  = \gamma\,\theta_{\mathrm{L}}^{W, V}(x_0, \Phi^{\mathrm{row}}_w)(g)
+\]
+for all $w \in M_{b \times n}(\mathcal{O}_S)$ and $g \in G_s$.
+
+Notice that for $e \ge 0$ we have $L_*(e + 1) / L_*(e) = (\prod_{w \in S} q_w)^{2e+1} |L^S(e+1, \nu)|^2 = L^\sharp(\nu, S, e+1)^2$, while for $e = -(z+1) < 0$ we have $L_*(-z) / L_*(-(z+1)) = L_*(z+1)/L_*(z) = L^\sharp(\nu, S, z+1)^2$. In both cases,
+\[
+|\gamma|^2 L_*(e) = C_1^2 L_*(e + 1).
+\]
+Now let $D \in \R$ be the constant in the row--column exchange identity for $(W', V', U)$ at $(x, y)$, and set $\kappa = c_{\mathrm{vac}}(A, U) \neq 0$. Both $x_0$ and $\mathrm{sl}_{A, 0}(y)$ are Schwartz vectors. For a given $\nu$, let $c \in \C$ satisfy $D|c|^2 = L_*(\mathrm{rk}\,V' - \mathrm{rk}\,W'/2)\,\ell(\nu) = L_*(e+1)\,\ell(\nu)$ and $\theta_{\mathrm{L}}^{W', V'}(x, \Phi^{\mathrm{row}}_{z'}) = c\,\theta_{\mathrm{S}}^{W', U}(y, \Psi^{\mathrm{col}}_{z'})$ for all integral $z'$. Taking $z' = w I_A^*$ and integrating over $N_A(\mathbb{A}_E)/N_A(E)$ at $m_A(1, g)$ yields, by Lemma~\ref{lem:ex-small-ct},
+\[
+\gamma\,\theta_{\mathrm{L}}^{W, V}(x_0, \Phi^{\mathrm{row}}_w)(g)
+  = c \kappa\,\theta_{\mathrm{S}}^{W, U}\bigl(\mathrm{sl}_{A, 0}(y),\, \Psi^{\mathrm{col}}_w\bigr)(g).
+\]
+Dividing by $\gamma \neq 0$ gives the exchange identity with constant $c' = c \kappa / \gamma$, and with $D' = D C_1^2 / |\kappa|^2$ we compute
+\[
+D' |c'|^2 = \frac{D C_1^2}{|\kappa|^2} \cdot \frac{|c|^2 |\kappa|^2}{|\gamma|^2}
+  = \frac{C_1^2 L_*(e + 1)\,\ell(\nu)}{|\gamma|^2}
+  = L_*(e)\,\ell(\nu). \qedhere
+\]
+\end{proof}
+
+\begin{corollary}[Removing $p \ge 1$ hyperbolic planes]\label{cor:ex-planes}
+Let $A : W' = W \oplus H^p$ be an adapted splitting with $p \ge 1$ and $\mathrm{rk}\,W$ even. Let $V, V', U$ be Hermitian spaces with $\mathrm{rk}\,U + \mathrm{rk}\,V = \mathrm{rk}\,W$, $\mathrm{rk}\,U + \mathrm{rk}\,V' = \mathrm{rk}\,W'$, and $q_-(V') = q_-(V) + p$. If the row--column exchange identity holds for $(W', V', U, \sigma')$ at $(x, y)$ with weight $\ell$, then there exists a Schwartz vector $x_0$ for $(W, V)$ such that the row--column exchange identity holds for $(W, V, U, \sigma)$ at $(x_0, \mathrm{sl}_{A, 0}(y))$ with the same weight $\ell$.
+\end{corollary}
+\begin{proof}
+We proceed by strong induction on $p \ge 1$. For $p = 1$, since $\mathrm{rk}\,V' = \mathrm{rk}\,V + 2$ and $q_-(V') = q_-(V) + 1$, there exists a Hermitian space $V_1$ with the same signature as $V'$ admitting an adapted splitting $X : V_1 = V \oplus H$. Replacing $V'$ by $V_1$ via Lemma~\ref{lem:ex-change-space}(b) and applying Proposition~\ref{prop:ex-cone} (case (a) if $\mathrm{rk}\,V \ge \mathrm{rk}\,W/2$, case (b) otherwise) yields the result.
+
+For $p = d + 2 \ge 2$, factor $A$ as a composite $B \circ A_1$ of adapted splittings, where $B : W' = (W \oplus H) \oplus H^{d+1}$ removes $d + 1$ planes and $A_1 : W \oplus H = W \oplus H$ removes the last plane (up to reindexing the isotropic frame, which preserves the zero slice). Set $Y = V \oplus H$; then $q_-(Y) = q_-(V) + 1$ and $q_-(V') = q_-(Y) + (d + 1)$, while $\mathrm{rk}(W \oplus H)$ is even. By the inductive hypothesis for $d + 1$ planes, there exists $x_1$ for $(W \oplus H, Y)$ satisfying the row--column exchange identity for $(W \oplus H, Y, U)$ at $(x_1, \mathrm{sl}_{B, 0}(y))$. Because zero slices compose ($\mathrm{sl}_{A, 0}(y) = \mathrm{sl}_{A_1, 0}(\mathrm{sl}_{B, 0}(y))$), applying the inductive hypothesis for $1$ plane to $(W \oplus H, Y, U)$ completes the induction.
+\end{proof}
+
+\subsection{Descent of vanishing along hyperbolic planes}
+
+\begin{proposition}[Vanishing descends]\label{prop:ex-vanish}
+Let $\nu$ be a split tame character of weight $\mu$, let $k \in \N$ satisfy $k \le \mu_w$ for all $w \mid \infty$, and let $W, V$ be Hermitian spaces with $\mathrm{rk}\,W$ even and $-k \le \mathrm{rk}\,V - \mathrm{rk}\,W/2$.
+\begin{enumerate}[label=(\alph*)]
+\item Let $A : W' = W \oplus H$ and $X : V' = V \oplus H$ be adapted splittings. If $\theta_{\mathrm{L}}^{W', V'}(v', \Phi^{\mathrm{row}}_{y'}) = 0$ for every Schwartz vector $v'$ and every integral matrix $y'$ at $S$, then $\theta_{\mathrm{L}}^{W, V}(v, \Phi^{\mathrm{row}}_y) = 0$ for every Schwartz vector $v$ and every integral matrix $y$ at $S$.
+\item More generally, if $W'$ has the rank and negative-sign count of $W \oplus H^j$ and $V'$ has the rank and negative-sign count of $V \oplus H^j$ for some $j \ge 1$, and $\theta_{\mathrm{L}}^{W', V'}$ vanishes on all Schwartz vectors and standard row data, then $\theta_{\mathrm{L}}^{W, V}$ vanishes on all Schwartz vectors and standard row data.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Fix a Schwartz vector $v$ for $(W, V)$, an integral $y \in M_{b \times n}(\mathcal{O}_S)$, and $g \in G_s$, and set $I = \theta_{\mathrm{L}}^{W, V}(v, \Phi^{\mathrm{row}}_y)(g)$. Choose the positive real-analytic function $B : \R \to \R_{> 0}$ and the Schwartz vector $v'$ for $(W', V')$ from Lemma~\ref{lem:ex-cone}(a), so that $\theta_{\mathrm{L}}^{W, V}(\mathcal{C}_{A,X,\mu,x}(v'), \Phi^{\mathrm{row}}_y)(g) = B(x)\,I$ for all $x > 0$.
+
+We claim that the meromorphic continuation $\Lambda(x)$ of $L^S(x, \nu)$ is analytic on $(-k, \infty)$, agrees with $L^S(x, \nu)$ for $x \ge 1$, and satisfies $\Lambda(m) \neq 0$ for every integer $m > -k$. Indeed, since $\mu_w > 0$ for all $w \mid \infty$, the base-change Hecke character $\tilde\nu(x) = \nu(x/\bar x)$ is nontrivial and unitary, with archimedean component $\tilde\nu_w(z) = (z/\bar z)^{\mu_w} = (z/|z|)^{2\mu_w}$ at each complex place $w \mid \infty$; hence its completed Hecke $L$-function
+\[
+\Lambda_{\mathrm{comp}}(s, \tilde\nu) = \Bigl(\prod_{w \mid \infty} \Gamma_\C(s + \mu_w)\Bigr) L(s, \tilde\nu)
+\]
+is entire. Moreover, because $S$ is the ramification locus of $\nu$ and $S \cap \bar S = \emptyset$, $\tilde\nu$ is ramified at every $w \in S \cup \bar S$, so the local Euler factors at $S \cup \bar S$ are identically $1$ and $L^S(s, \nu) = L(s, \tilde\nu)$. For every real $x > -k$, we have $x + \mu_w > -k + k = 0$, so $\Gamma_\C(x + \mu_w) = 2(2\pi)^{-(x+\mu_w)}\Gamma(x+\mu_w)$ is analytic and nonvanishing on $(-k, \infty)$; thus $\Lambda(x) = \Lambda_{\mathrm{comp}}(x, \tilde\nu) / \prod_{w \mid \infty} \Gamma_\C(x + \mu_w)$ is analytic on $(-k, \infty)$ and agrees with $L^S(x, \nu)$ for $x \ge 1$. Now let $m > -k$ be an integer:
+\begin{itemize}
+\item If $m \ge 1$, then $\Lambda(m) = L^S(m, \nu) = L(m, \tilde\nu) \neq 0$, directly from the absolutely convergent Euler product for $m > 1$ and from the nonvanishing of Hecke $L$-functions on $\re s = 1$ for $m = 1$ (since $\tilde\nu$ is nontrivial).
+\item If $-k < m \le 0$, then $1 - m \ge 1$, so $L^S(1 - m, \nu^{-1}) = L(1 - m, \tilde\nu^{-1}) \neq 0$ by the first case applied to $\nu^{-1}$. By the functional equation of the completed Hecke $L$-function~\cite{Weil}, $\Lambda_{\mathrm{comp}}(m, \tilde\nu) = \varepsilon(m, \tilde\nu)\,\Lambda_{\mathrm{comp}}(1 - m, \tilde\nu^{-1})$ with a nonzero root-number and conductor factor $\varepsilon(m, \tilde\nu) \neq 0$, whence
+\[
+\Lambda(m) = \varepsilon(m, \tilde\nu)\,\Bigl(\prod_{w \mid \infty} \frac{\Gamma_\C(1 - m + \mu_w)}{\Gamma_\C(m + \mu_w)}\Bigr)\,L^S(1 - m, \nu^{-1}).
+\]
+Since $m > -k$ and $\mu_w \ge k$, both $m + \mu_w \ge 1$ and $1 - m + \mu_w \ge 2$ are positive integers, so each Gamma factor is finite and nonzero; consequently $\Lambda(m) \neq 0$.
+\end{itemize}
+
+Put $e = \mathrm{rk}\,V - \mathrm{rk}\,W/2$ and $P(x) = |\delta_0|^x \prod_{w \in S} q_w^{x - 1/2}$. By the unfolding of the constant term along $A$ into Tate's zeta integral \cite{KR}, there exist an entire function $\mathcal{Z} : \R \to \C$ and a nonzero constant $\varepsilon_+ \in \C^\times$ such that:
+\begin{enumerate}[label=(\roman*)]
+\item $\mathcal{Z}(e + 1)$ equals the constant term along $A$ at $m_A(1, g)$ of $\theta_{\mathrm{L}}^{W', V'}(v', \Phi^{\mathrm{row}}_{y I_A^*})$;
+\item for all $x \ge 1$, $\mathcal{Z}(x) = \varepsilon_+ P(x)\,L^S(x, \nu)\,\theta_{\mathrm{L}}^{W, V}(\mathcal{C}_{A,X,\mu,x}(v'), \Phi^{\mathrm{row}}_y)(g)$.
+\end{enumerate}
+For $x \ge 1$, property~(ii) and Lemma~\ref{lem:ex-cone}(a) give $\mathcal{Z}(x) = \varepsilon_+ P(x)\,\Lambda(x)\,B(x)\,I$. Both sides are analytic on the connected open interval $(-k, \infty)$ and agree on $[1, \infty)$, so by the identity theorem they agree on all of $(-k, \infty)$. Since $-k \le e$, we have $e + 1 > -k$. By hypothesis $\theta_{\mathrm{L}}^{W', V'}(v', \Phi^{\mathrm{row}}_{y I_A^*}) = 0$, so its constant term $\mathcal{Z}(e + 1)$ vanishes. Hence
+\[
+0 = \mathcal{Z}(e + 1) = \varepsilon_+ P(e + 1)\,\Lambda(e + 1)\,B(e + 1)\,I.
+\]
+Every factor $\varepsilon_+$, $P(e+1) > 0$, $\Lambda(e+1) \neq 0$, and $B(e+1) > 0$ is nonzero, forcing $I = 0$.
+
+(b) We induct on $j \ge 1$. For $j = 1$, choose spaces $W_1, V_1$ of the same signatures as $W', V'$ admitting adapted splittings over $W, V$; Lemma~\ref{lem:ex-change-space}(b) transfers vanishing from $(W', V')$ to $(W_1, V_1)$, and part~(a) descends it to $(W, V)$. For $j + 1$, apply the inductive hypothesis to descend from $(W', V')$ to $(W \oplus H, V \oplus H)$ (which satisfies $\mathrm{rk}(V \oplus H) - \mathrm{rk}(W \oplus H)/2 = (\mathrm{rk}\,V + 2) - (\mathrm{rk}\,W + 2)/2 = \mathrm{rk}\,V - \mathrm{rk}\,W/2 + 1 > \mathrm{rk}\,V - \mathrm{rk}\,W/2 \ge -k$), and then apply part~(a) to remove the final plane.
+\end{proof}
+
+\subsection{The equal-rank ratio and proof of the exchange theorem}
+
+We first pass from standard data to all matched functions, then establish the even-rank exchange identity with weight given by the equal-rank theta ratio, prove that this ratio is a nonzero constant independent of $\nu$ for a suitable Schwartz vector, and deduce Theorem~\ref{thm:exchange}.
+
+\begin{proposition}[From standard data to all matched functions]\label{prop:ex-std-to-all}
+Let $|n| = |b| + |r|$ be even ($\sigma : b \sqcup r \xrightarrow{\sim} n$), let $v \in \mathcal{F}(s, t)$ and $y \in \mathcal{F}(s, u)$ be Schwartz vectors, and let $c \in \C$. If $\theta_{\mathrm{L}}^{W, V}(v, \Phi^{\mathrm{row}}_z) = c\,\theta_{\mathrm{S}}^{W, U}(y, \Psi^{\mathrm{col}}_z)$ for every integral $z \in M_{b \times n}(\mathcal{O}_S)$, then for every matched pair $(\Phi, \Psi)$ for $(\mathcal{O}_S, \sigma, \chi)$ with $\Psi$ locally constant, $\Psi$ is Schwartz--Bruhat on left-invertible matrices and
+\[
+\theta_{\mathrm{L}}^{W, V}(v, \Phi) = c\,\theta_{\mathrm{S}}^{W, U}(y, \Psi).
+\]
+\end{proposition}
+\begin{proof}
+Let $(M, \mathcal{D})$ be the equivariant difference lift of Lemma~\ref{lem:ex-diff} for $(v, y, c)$, and set $P = M \cap \ker\mathcal{D}$. By Definition~\ref{def:ex-equiv-lift}(ii), $P$ is $GL_n(F_S)$-stable and contained in $\mathcal{S}(M_{n \times b}(F_S))$ supported on left-invertible matrices. Let $x = y_{1_n} \in M_{n \times b}(\mathcal{O}_S)$ be the $b$-columns of $1_n$, which is primitive with integral left inverse $z \in M_{b \times n}(\mathcal{O}_S)$ ($zx = 1_b$). Because $(\Phi^{\mathrm{row}}_z, \Psi^{\mathrm{col}}_z)$ are matched for $(\mathcal{O}_S, \sigma, \chi)$ and $\Psi^{\mathrm{col}}_z$ is locally constant, Lemma~\ref{lem:ex-diff}(b) gives $\Psi^{\mathrm{col}}_z \in M$ and $\mathcal{D}(\Psi^{\mathrm{col}}_z) = \theta_{\mathrm{L}}^{W, V}(v, \Phi^{\mathrm{row}}_z) - c\,\theta_{\mathrm{S}}^{W, U}(y, \Psi^{\mathrm{col}}_z) = 0$, so $\Psi^{\mathrm{col}}_z \in P$. Applying Proposition~\ref{prop:ex-stable} with multiplicity function $r \equiv 1$ yields $\Psi \in P \subseteq M \cap \ker\mathcal{D}$. Hence $\Psi$ is Schwartz--Bruhat on left-invertible matrices and $\mathcal{D}(\Psi) = 0$, which by Lemma~\ref{lem:ex-diff}(b) is the desired identity.
+\end{proof}
+
+\begin{theorem}[Even-rank exchange identity]\label{thm:ex-even}
+Let $W, V, U$ be Hermitian spaces with $\mathrm{rk}\,W = \mathrm{rk}\,U + \mathrm{rk}\,V$ even ($\sigma : b \sqcup r \xrightarrow{\sim} n$) and $q_-(W) = q_-(V) + q_-(U^-)$ (equivalently $q_-(U) + q_-(W) = \mathrm{rk}\,U + q_-(V)$), and set $W_0 = H \oplus W$. For any Schwartz vectors $z$ for $(W_0, W_0)$ and $y$ for $(W, U)$, there exists a Schwartz vector $v$ for $(W, V)$ such that the row--column exchange identity holds for $(W, V, U, \sigma)$ at $(v, y)$ with weight $\ell(\nu) = \mathcal{R}_{W_0}(\nu; z)$.
+\end{theorem}
+\begin{proof}
+Consider the tower $W \subset W_0 = H \oplus W \subset X = W_0 \oplus H^{\mathrm{rk}\,U}$, with tautological adapted splittings $A : W_0 = W \oplus H$ and $B : X = W_0 \oplus H^{\mathrm{rk}\,U}$. By Lemma~\ref{lem:ex-slice-surj}, there exists a Schwartz vector $w$ for $(W_0, U)$ with $\mathrm{sl}_{A, 0}(w) = y$. Since $\mathrm{rk}\,W_0 = \mathrm{rk}\,W + 2$ is even, Proposition~\ref{prop:ex-witt} applied to $(X, U \oplus W_0, U)$ with $v_1 = z$ and $v = w$ yields Schwartz vectors $x$ for $(X, U \oplus W_0)$ and $x'$ for $(X, U)$ such that $\mathrm{sl}_{B^{\mathrm{opp}}, 0}(x') = w$ and the row--column exchange identity holds for $(X, U \oplus W_0, U)$ at $(x, x')$ with weight $\mathcal{R}_{W_0}(\nu; z)$.
+
+For the composite adapted splitting $B^{\mathrm{opp}} \circ A : X = W \oplus H^{\mathrm{rk}\,U + 1}$, we have $\mathrm{sl}_{B^{\mathrm{opp}} \circ A, 0}(x') = \mathrm{sl}_{A, 0}(\mathrm{sl}_{B^{\mathrm{opp}}, 0}(x')) = \mathrm{sl}_{A, 0}(w) = y$. Moreover, $q_-(U \oplus W_0) = q_-(U) + 1 + q_-(W) = (\mathrm{rk}\,U + 1) + q_-(V)$. Applying Corollary~\ref{cor:ex-planes} to remove the $\mathrm{rk}\,U + 1$ hyperbolic planes produces a Schwartz vector $v$ for $(W, V)$ satisfying the row--column exchange identity for $(W, V, U, \sigma)$ at $(v, y)$ with weight $\mathcal{R}_{W_0}(\nu; z)$.
+\end{proof}
+
+\begin{lemma}[Exchange for matched functions via adjoint flip]\label{lem:ex-matches-core}
+Let $W, V, U$ be Hermitian spaces with $\mathrm{rk}\,W = \mathrm{rk}\,U + \mathrm{rk}\,V$ even ($\sigma : b \sqcup r \xrightarrow{\sim} n$) and $q_-(W) = q_-(V) + q_-(U)$, and set $W_0 = H \oplus W$. For any Schwartz vectors $z$ for $(W_0, W_0)$ and $y$ for $(U, W)$, there exist $C \in \R$ and a Schwartz vector $v$ for $(W, V)$ such that every split tame character $\nu$ of weight $\mu$ admits $c \in \C$ satisfying:
+\begin{enumerate}[label=(\alph*)]
+\item $C|c|^2 = L_*(\mathrm{rk}\,V - \mathrm{rk}\,W/2)\,\mathcal{R}_{W_0}(\nu; z)$;
+\item for all matched $(\Phi, \Psi)$ for $(\mathcal{O}_S, \sigma, \chi)$ with $\Psi$ locally constant and all $g \in G_s$, with $\gamma = \gamma_n(\nu^{-1})$,
+\[
+\int_{[U(V)]} \theta_{W, V}^{\gamma, 1}(v \otimes \Phi_S)(g, h)\,dh
+  = c \int_{[U(U)]} \theta_{U, W}^{\gamma, \gamma}(y \otimes \Psi_S)(h, g)\,dh.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $U^-$ be the opposite Hermitian space of $U$ (signs $-u$). Passing to adjoint maps from $(U, W)$ to $(W, U^-)$ is an isometric coordinate change on the archimedean Fock spaces preserving all weighted Fock moments, so the adjoint vector $y^{\mathrm{ad}} \in \mathcal{F}(s, -u)$ is Schwartz. On finite adeles, the adjoint flip transposes matrices and scales them by an integral unit $\varepsilon_0 \in \widehat{\mathcal{O}}_E^\times$ of norm $-1$. For any matched pair $(\Phi, \Psi)$, scaling $\Psi$ by $\varepsilon_{0, S}$ divides $\Psi$ by $\chi(\varepsilon_{0,S})^{|b|}$ (a constant $a$ of modulus $1$), so $y^{\mathrm{ad}} \otimes \Psi_{\bar S}^T$ equals $a$ times the adjoint image of $y \otimes \Psi_S$. Applying Lemma~\ref{lem:ex-change-space}(a) to identify $[U(U^-)]$ with $[U(U)]$ and comparing the pair characters in even rank $|n|$ yields a constant $d$ with $|d| = 1$ such that
+\[
+\gamma(\det g)\,\theta_{\mathrm{S}}^{W, U^-}(y^{\mathrm{ad}}, \Psi)(g)
+  = d \int_{[U(U)]} \theta_{U, W}^{\gamma, \gamma}(y \otimes \Psi_S)(h, g)\,dh
+\]
+for all matched $(\Phi, \Psi)$ with $\Psi$ Schwartz--Bruhat on left-invertible matrices.
+
+Since $q_-(W) = q_-(V) + q_-(U)$, we have $q_-(U^-) + q_-(W) = \mathrm{rk}\,U + q_-(V)$. Theorem~\ref{thm:ex-even} applied to $(W, V, U^-)$ with $(z, y^{\mathrm{ad}})$ gives $C \in \R$ and a Schwartz vector $v$ for $(W, V)$ satisfying the row--column exchange identity with weight $\mathcal{R}_{W_0}(\nu; z)$. For each $\nu$, let $c_0 \in \C$ be the resulting proportionality constant, and set $c = c_0 d$ (so $|c| = |c_0|$). By Proposition~\ref{prop:ex-std-to-all}, $\theta_{\mathrm{L}}^{W, V}(v, \Phi) = c_0\,\theta_{\mathrm{S}}^{W, U^-}(y^{\mathrm{ad}}, \Psi)$ for all matched $(\Phi, \Psi)$ with $\Psi$ locally constant. In $\theta_{\mathrm{L}}^{W, V}$, the second character $\gamma$ enters as $\gamma(\det g)^{-1}$, so multiplying by $\gamma(\det g)$ gives
+\begin{align*}
+\int_{[U(V)]} \theta_{W, V}^{\gamma, 1}(v \otimes \Phi_S)(g, h)\,dh
+  &= \gamma(\det g)\,\theta_{\mathrm{L}}^{W, V}(v, \Phi)(g) \\
+  &= c_0\,\gamma(\det g)\,\theta_{\mathrm{S}}^{W, U^-}(y^{\mathrm{ad}}, \Psi)(g)
+   = c \int_{[U(U)]} \theta_{U, W}^{\gamma, \gamma}(y \otimes \Psi_S)(h, g)\,dh. \qedhere
+\end{align*}
+\end{proof}
+
+We now prove that the equal-rank theta ratio can be made a nonzero constant independent of $\nu$.
+
+\begin{theorem}[Constancy and nonvanishing of the equal-rank ratio]\label{thm:ex-ratio}
+Let $W$ be a Hermitian space of rank $2k + 2q$ with $q = q_-(W)$ negative signs, and let $\mu : \Sigma_\infty(E) \to \Z$ satisfy $k \le \mu_w$ for all $w \mid \infty$. Then there exist a Schwartz vector $v$ for $(H \oplus W, H \oplus W)$ and a nonzero real constant $C \neq 0$ such that
+\[
+\mathcal{R}_{H \oplus W}(\nu; v) = C
+\]
+for every split tame character $\nu$ of weight $\mu$.
+\end{theorem}
+\begin{proof}
+We establish the theorem in four steps.
+
+\emph{Step 1: Nonvanishing on the first floor.}
+Let $J = I_{2k}$ be the standard positive definite space of rank $2k$, and put $Y = H \oplus J$. Fix a split tame character $\nu$ of weight $\mu$, and suppose for contradiction that $\mathcal{R}_Y(\nu; v) = 0$ for every Schwartz vector $v$ for $(Y, Y)$. By Lemma~\ref{lem:ex-box}(b), $\theta_{\mathrm{L}}^{Y, Y}(v, \Psi^{\mathrm{col}}_1)(g) = 0$ identically for all Schwartz $v$. For any Schwartz vector $w$ for $(Y, J^- \oplus Y)$, expanding $w$ into coherent states $u \mapsto w(u)\,(\varphi_{1,u} \boxtimes \varphi_{2,u})$ and applying Lemma~\ref{lem:ex-box}(a) expresses $\int_{[U(Y)]} \Theta_{Y, J^- \oplus Y}^{\gamma, \gamma\beta}(f \boxtimes F_1, \binom{x}{0}, (g, y \oplus l); w)\,dl$ as $\theta_{\mathrm{L}}^{Y, Y}(w_0, \Psi^{\mathrm{col}}_1)(g)$ for a Schwartz vector $w_0$ for $(Y, Y)$, which vanishes. Thus every Schwartz vector $v$ for $(H^{2k} \oplus Y, J^- \oplus Y)$ satisfies the period identity with weight $\rho \equiv 1$ and period $I_0 = 0$ against the vacuum vector of $(H^{2k} \oplus Y, J^-)$. Since $J^-$ is negative definite and $Y = H \oplus J$ has at least one positive sign with $2 q_-(Y) = 2 \le 2k + 2 = \mathrm{rk}\,Y$, Proposition~\ref{prop:ex-periods} (under hypothesis~(ii)) implies $\theta_{\mathrm{L}}^{H^{2k} \oplus Y, J^- \oplus Y}(v, \Phi^{\mathrm{row}}_z) = 0$ for all Schwartz $v$ and all integral $z$.
+
+Applying Proposition~\ref{prop:ex-vanish}(b) to remove the $2k + 1$ hyperbolic planes descends this vanishing to $(J, 0)$ (since $\mathrm{rk}(0) - \mathrm{rk}(J)/2 = -k \ge -k$ and $k \le \mu_w$). Evaluating at the vacuum vector $v_{\mathrm{vac}}$ and $z = 1_{2k}$ at $g = 1$ yields $\operatorname{vol}([U(0)]) = 0$, contradicting $\operatorname{vol}([U(0)]) > 0$. Hence there exists a Schwartz vector $v$ for $(Y, Y)$ with $\mathcal{R}_Y(\nu; v) \neq 0$.
+
+\emph{Step 2: Constant square on the first floor.}
+Fix any Schwartz vector $v$ for $(Y, Y)$, and set $V_0 = \operatorname{vol}([U(0)]) > 0$. Applying Lemma~\ref{lem:ex-matches-core} first to $(W, V, U) = (J, J, 0)$ with $(z, y) = (v, v_{\mathrm{vac}})$ yields $B \in \R$ and a Schwartz vector $y$ for $(J, J)$ such that for every $\nu$ there is $c_1 \in \C$ with $B |c_1|^2 = L_*(k)\,\mathcal{R}_Y(\nu; v)$ and $\theta_{\mathrm{L}}^{J, J}(y, \Psi^{\mathrm{col}}_1)(g) = c_1 V_0$ for all $g \in G_1$ (since $\theta_{0, J}^{\gamma, \gamma}(v_{\mathrm{vac}} \otimes \Psi^{\mathrm{col}}_0)(h, g) = \gamma(\det g)$).
+
+Next, applying Lemma~\ref{lem:ex-matches-core} to $(W, V, U) = (J, 0, J)$ with $(z, y) = (v, y)$ yields $C_1 \in \R$ and a Schwartz vector $x$ for $(J, 0)$ (with scalar value $\xi = \theta_{J, 0}(x \otimes v_{\mathrm{vac}}) \in \C$, independent of $\nu$) such that for every $\nu$ there is $c_2 \in \C$ with $C_1 |c_2|^2 = L_*(-k)\,\mathcal{R}_Y(\nu; v)$ and
+\[
+V_0 \xi = c_2 \int_{[U(J)]} \theta_{J, J}^{\gamma, \gamma}\bigl(y \otimes (\Psi^{\mathrm{col}}_1)_S\bigr)(h, g)\,dh
+\]
+for all $g \in G_1$. Integrating this equation over $g \in [U(J)]$ and applying Fubini's theorem (valid because $J$ is positive definite, so the constant function $1$ is of rapid decay on $U(J)$) gives
+\[
+\operatorname{vol}([U(J)])\,V_0 \xi = c_2 \int_{[U(J)]} (c_1 V_0)\,dh = \operatorname{vol}([U(J)])\,c_2 c_1 V_0,
+\]
+whence $\xi = c_1 c_2$. Since $L_*(k) L_*(-k) = 1$, we obtain
+\[
+\mathcal{R}_Y(\nu; v)^2 = \bigl(L_*(k)\,\mathcal{R}_Y(\nu; v)\bigr)\bigl(L_*(-k)\,\mathcal{R}_Y(\nu; v)\bigr)
+  = B |c_1|^2 \cdot C_1 |c_2|^2 = B C_1 |\xi|^2,
+\]
+which is a constant $D$ independent of $\nu$.
+
+\emph{Step 3: Constancy on the first floor.}
+If no split tame character of weight $\mu$ exists, the claim is vacuous. Otherwise pick one such $\nu_0$ and choose $v$ from Step~1 with $\mathcal{R}_Y(\nu_0; v) \neq 0$. Because $\mathcal{R}_Y(\nu; v) \ge 0$ for every $\nu$ and $\mathcal{R}_Y(\nu; v)^2 = D = \mathcal{R}_Y(\nu_0; v)^2$ by Step~2, we have $\mathcal{R}_Y(\nu; v) = \mathcal{R}_Y(\nu_0; v) \neq 0$ for all $\nu$.
+
+\emph{Step 4: Climbing one hyperbolic plane at a time.}
+Let $A : X' = X \oplus H$ be an adapted splitting with $\mathrm{rk}\,X = 2d$ even. Given a Schwartz vector $v$ for $(X, X)$, choose $v'$ for $(X', X')$ by Lemma~\ref{lem:ex-cone}(b) (at $z = d + 1$) so that $\theta_{\mathrm{L}}^{X, X}(\mathcal{C}_{A, A, \mu, d+1}(v'), \Psi^{\mathrm{col}}_1)(1) = \theta_{\mathrm{L}}^{X, X}(v, \Psi^{\mathrm{col}}_1)(1)$. By Lemma~\ref{lem:ex-box}(b), $\theta_{\mathrm{L}}^{X', X'}(v', \Psi^{\mathrm{col}}_1)$ is constant on $U(X')(\mathbb{A}_E)$, so its value at $1$ equals its constant term along $A$ at $m_A(1, 1)$, which by the plane constant-term formula \cite{KR} equals $\kappa\,\theta_{\mathrm{L}}^{X, X}(\mathcal{C}_{A,A,\mu,d+1}(v'), \Psi^{\mathrm{col}}_1)(1) = \kappa\,\theta_{\mathrm{L}}^{X, X}(v, \Psi^{\mathrm{col}}_1)(1)$ with $|\kappa| = C_2 L^\sharp(\nu, S, d+1)$ ($C_2 > 0$ independent of $\nu$). Since $L_*(d+1) = L^\sharp(\nu, S, d+1)^2 L_*(d)$, we obtain
+\[
+\mathcal{R}_{X'}(\nu; v') = C_2^2\,\mathcal{R}_X(\nu; v).
+\]
+Furthermore, by Lemma~\ref{lem:ex-change-space}(b) and Lemma~\ref{lem:ex-box}(b), $\mathcal{R}_Y(\nu; v)$ depends on $Y$ only through its signature whenever $Y$ splits off a hyperbolic plane. Since $H \oplus W$ has the same signature as $I_{2k} \oplus H^{q+1}$, induction on $q = q_-(W)$ starting from Step~3 completes the proof.
+\end{proof}
+
+We now lift matched functions modulo a modulus $\mathfrak{m}$ to the completions at the primes of $\mathfrak{m}$ and complete the proof of Theorem~\ref{thm:exchange} together with its general splitting-character form.
+
+By a \emph{modulus} $\mathfrak{m}$ of $E$ we mean a nonzero ideal of $\mathcal{O}_E$ coprime to $\bar{\mathfrak{m}}$ (so its prime set $S = \{w : w \mid \mathfrak{m}\}$ is disjoint from $\bar S$). Given a modulus $\mathfrak{m} \neq (1)$ and a character $\chi : (\mathcal{O}_E/\mathfrak{m})^\times \to \C^\times$ (extended by $0$ off units), an automorphic character $\nu$ of $[U(1)]$ is \emph{tame for $(\mathfrak{m}, \chi)$} if $\nu$ is unramified outside $S \cup \bar S$, tamely ramified with nontrivial local tame component at every $w \in S$, and satisfies $\nu(u/\bar u) = \chi(u \bmod \mathfrak{m})$ for all $u \in \mathcal{O}_S^\times$.
+
+\begin{lemma}[Lifting matched functions modulo $\mathfrak{m}$]\label{lem:ex-lift-mod}
+Let $\mathfrak{m}$ be a modulus of $E$ with prime set $S$, and let $\nu$ be a split tame character of weight $\mu$ ramified exactly at $S$, with residue character $\chi_{\mathfrak{m}}$ on $\mathcal{O}_E / \mathfrak{m}$. For any matched pair $(\Phi, \Psi)$ for $(\mathcal{O}_E/\mathfrak{m}, \sigma, \chi_{\mathfrak{m}})$, there exist functions $\Phi', \Psi'$ on matrices over $F_S$, matched for $(\mathcal{O}_S, \sigma, \chi)$ with $\Psi'$ locally constant, such that the adelic data of $(\Phi, x)$ on $(W, V)$ and $(\Psi, v)$ on $(V', W)$ coincide with $x \otimes \Phi'_S$ and $v \otimes \Psi'_S$ for every $x \in \mathcal{F}(s, t)$ and $v \in \mathcal{F}(t', s)$.
+\end{lemma}
+\begin{proof}
+The reduction $\widehat{\mathcal{O}}_E \to \mathcal{O}_E/\mathfrak{m}$ factors through the projection $\widehat{\mathcal{O}}_E \to \mathcal{O}_S$, giving a surjective local ring homomorphism $\pi : \mathcal{O}_S \to \mathcal{O}_E/\mathfrak{m}$ compatible with residue maps at every $w \in S$ (so $u \in \mathcal{O}_S$ is a unit if and only if $\pi(u) \in (\mathcal{O}_E/\mathfrak{m})^\times$). On units $u \in \mathcal{O}_S^\times$, because $\nu$ is tame for $(\mathfrak{m}, \chi_{\mathfrak{m}})$, we have $\chi(u) = \nu(u/\bar u) = \chi_{\mathfrak{m}}(\pi(u))$. Pulling $\Phi$ and $\Psi$ back along $\pi$ on integral matrices (and extending by $0$ off integral matrices) yields $\Phi', \Psi'$ matched for $(\mathcal{O}_S, \sigma, \chi)$ with $\Psi'$ locally constant (as $\mathcal{O}_E/\mathfrak{m}$ is finite and $\mathcal{O}_S$ is open), inducing the exact same adelic Schwartz--Bruhat data at $S$.
+\end{proof}
+
+\begin{theorem}[Exchange theorem]\label{thm:exchange}
+Let $W$, $V$, and $V'$ be Hermitian spaces over $E$ with index sets $n, a, b$, a bijection $\sigma : b \sqcup a \xrightarrow{\sim} n$, and $|a| = |b| + 2e$ ($e \in \N$). Suppose $q_-(W) = q_-(V) + q_-(V')$ and $2q_-(W) + 2 \le |n| \le 2\mu_w + 2q_-(W)$ for every $w \in \Sigma_\infty(E)$, and let $v \in \mathcal{F}(t', s)$ be a Schwartz vector for $(V', W)$. Then there exist a real constant $C > 0$ and a Schwartz vector $x \in \mathcal{F}(s, t)$ for $(W, V)$ such that for every modulus $\mathfrak{m} \neq (1)$ (coprime to $\bar{\mathfrak{m}}$) with prime set $S$ and every automorphic character $\nu$ of $[U(1)]$ of weight $\mu$ tame for $(\mathfrak{m}, \chi)$, there exists $c \in \C^\times$ with $|c|^2 = C\,L_*(\nu, S, e)$ such that for all pairs $(\Phi, \Psi)$ matched modulo $\mathfrak{m}$ with respect to $(\sigma, \chi)$ and all $g \in G_s$,
+\[
+\int_{[U(V)]} \theta_{W, V}^{\gamma, 1}(x \otimes \Phi_{\mathfrak{m}})(g, h)\,dh
+  = c \int_{[U(V')]} \theta_{V', W}^{\gamma, \gamma}(v \otimes \Psi_{\mathfrak{m}})(h, g)\,dh,
+\]
+where $\gamma = \gamma_n(\nu^{-1}) = \nu^{-1}\upsilon^{|n|/2}$.
+\end{theorem}
+
+\begin{proof}
+We have $|n| = |b| + |a|$ with $|a| = |b| + 2e$, so $|n| = 2|b| + 2e$ is even. Set $q = q_-(W) = q_-(V) + q_-(V')$ and $k = |n|/2 - q \in \N$. The hypotheses $2q + 2 \le |n| \le 2\mu_\tau + 2q$ give $k \ge 1$ and $k \le \mu_\tau$ for all $\tau \mid \infty$, as well as $\mu_\tau > 0$.
+
+By Theorem~\ref{thm:ex-ratio}, there exist a Schwartz vector $z$ for $(H \oplus W, H \oplus W)$ and a real constant $C_0 \neq 0$ such that $\mathcal{R}_{H \oplus W}(\nu; z) = C_0$ for all split tame characters $\nu$ of weight $\mu$. Applying Lemma~\ref{lem:ex-matches-core} to $(W, V, V')$ with $(z, v)$ gives a constant $C_1 \in \R$ and a Schwartz vector $x$ for $(W, V)$ such that every split tame character $\nu$ of weight $\mu$ admits $c \in \C$ with
+\[
+C_1 |c|^2 = L_*(\mathrm{rk}\,V - \mathrm{rk}\,W/2)\,\mathcal{R}_{H \oplus W}(\nu; z) = L_*(e)\,C_0
+\]
+and the matched-function exchange identity at $S$.
+
+Now let $\nu$ be any character of $[U(1)]$ of weight $\mu$, tame for $(\mathfrak{m}, \chi_{\mathfrak{m}})$. Then $\nu$ defines a split tame character of weight $\mu$ with ramified set $S = \{w : w \mid \mathfrak{m}\}$. Since $L_*(e) > 0$ (as $L^S(i, \nu) \neq 0$ for $i \ge 1$) and $C_0 \neq 0$, the product $L_*(e) C_0$ is nonzero, so $C_1 \neq 0$ and $c \neq 0$, with $|c|^2 = (C_0/C_1)\,L_*(e)$. Setting $C = C_0 / C_1$ (noting $C > 0$ whenever any tame character exists; if none exists, any $C > 0$ works vacuously), Lemma~\ref{lem:ex-lift-mod} lifts any matched pair $(\Phi, \Psi)$ modulo $\mathfrak{m}$ to matched locally constant $(\Phi', \Psi')$ over $F_S$ with the same adelic data, so Lemma~\ref{lem:ex-matches-core}(b) gives
+\[
+\int_{[U(V)]} \theta_{W, V}^{\gamma, 1}(x \otimes \Phi_{\mathfrak{m}})(g, h)\,dh
+  = c \int_{[U(V')]} \theta_{V', W}^{\gamma, \gamma}(v \otimes \Psi_{\mathfrak{m}})(h, g)\,dh
+\]
+for all $g \in G_s$, where $\gamma = \gamma_n(\nu^{-1}) = \nu^{-1}\upsilon^{|n|/2}$.
+\end{proof}
+
+\begin{corollary}[General splitting characters in the exchange theorem]\label{cor:ex-general-chars}
+Under the hypotheses of Theorem~\ref{thm:exchange}, there exist $C > 0$ and a Schwartz vector $x$ for $(W, V)$ such that for every $(\mathfrak{m}, \nu, \chi)$ with $\mathfrak{m} \neq (1)$ coprime to $\bar{\mathfrak{m}}$ and $\nu$ of weight $\mu$ tame for $(\mathfrak{m}, \chi)$ there is $c \in \C^\times$ with $|c|^2 = C\,L_*(\nu, S, e) \neq 0$ such that, for all characters $\alpha, \alpha'$ of $[U(1)]$ satisfying $\alpha_{[|a|]} \alpha'_{[|b|]} = \tilde\nu^{-1}$, all matched $(\Phi, \Psi)$ modulo $\mathfrak{m}$, and all $g \in G_s$,
+\[
+\int_{[U(V)]} \theta_{W, V}^{\gamma, \alpha}(x \otimes \Phi_{\mathfrak{m}})(g, h)\,dh
+  = c \int_{[U(V')]} \theta_{V', W}^{\alpha', \gamma}(v \otimes \Psi_{\mathfrak{m}})(h, g)\,dh,
+\]
+where $\gamma = \gamma_n(\nu^{-1})$.
+\end{corollary}
+\begin{proof}
+Since $|n| = |a| + |b|$ is even, $\alpha_{[|a|]} \alpha'_{[|b|]} = (\alpha\alpha')_{[|n|]}$ equals $\tilde\nu^{-1} = \gamma_{[|n|]}$ if and only if $\alpha\alpha' = \gamma$, i.e., $\alpha' = \gamma\alpha^{-1}$. Twisting the second character of $\theta_{W,V}^{\gamma, 1}$ by $\alpha$ multiplies the kernel by $\alpha(\det g)^{-1}$, and twisting the first character of $\theta_{V',W}^{\gamma,\gamma}$ by $\alpha^{-1}$ multiplies that kernel by the exact same factor $\alpha(\det g)^{-1}$. Multiplying Theorem~\ref{thm:exchange} by $\alpha(\det g)^{-1}$ yields the identity.
+\end{proof}
+
+\subsection{One square: exchanging lifts and transposed lifts}
+
+We now read Corollary~\ref{cor:ex-general-chars} for a direct sum $W = U_1 \oplus U_2$ as a statement on compositions of theta lifts and transposed lifts across a dual-pair square. Let $A', A, U_1, U_2$ be Hermitian spaces with index sets $n, n', n_1, n_2$ and signatures $s, s', s_1, s_2$, and let $\sigma : n \sqcup n' \xrightarrow{\sim} n_1 \sqcup n_2$. Given archimedean form types $e', e, e_1, e_2$ on $G_{\infty, s}, G_{\infty, s'}, G_{\infty, s_1}, G_{\infty, s_2}$, write $\mathcal{A}(U_1, e_1)$ for the space of automorphic forms of type $e_1$ on $U_1$. For a family indexed by a set $I$ with characters $(a_1(i), b_1(i))$ on $(U_1, A)$, $(a_2(i), b_2(i))$ on $(U_2, A)$, $(b'_1(i), a'_1(i))$ on $(A', U_1)$, and $(b'_2(i), a'_2(i))$ on $(A', U_2)$, and Fock polynomials $P_1, P_2, P'_1, P'_2$, we say the family forms a \emph{dual-pair square} of step $t \in \N$, weight $\mu$, moduli $\mathfrak{m}(i) \neq 1$, and tame characters $(\nu(i), \chi(i))$ if:
+\begin{enumerate}[label=(\roman*)]
+\item $q_-(s_1 \oplus s_2) = q_-(s') + q_-(s)$, $|n'| = |n| + 2t$, and $2 q_-(s_1 \oplus s_2) + 2 \le |n_1 \sqcup n_2| \le 2\mu_\tau + 2 q_-(s_1 \oplus s_2)$ for all $\tau \mid \infty$;
+\item each $\nu(i)$ is tame of weight $\mu$ for $(\mathfrak{m}(i), \chi(i))$;
+\item the four pairs are archimedean lift edges $e_1 \to e$, $\bar e_2 \to \bar e$, $\bar e' \to \bar e_1$, and $e' \to e_2$ (with fixed character weights independent of $i$, lifting forms of the source type to forms of the target type via the theta kernels of $P_1, P_2, P'_1, P'_2$);
+\item at every $i \in I$, the four space-character products satisfy
+\begin{align*}
+a_1(i)_{[|n_1|]} a_2(i)_{[|n_2|]} &= a'_1(i)_{[|n_1|]} a'_2(i)_{[|n_2|]} = \widetilde{\nu(i)}^{-1}, \\
+b_1(i)_{[|n'|]} b'_1(i)_{[|n|]} &= b_2(i)_{[|n'|]} b'_2(i)_{[|n|]} = \widetilde{\nu(i)}^{-1}.
+\end{align*}
+\end{enumerate}
+For $x \in M_{n' \times (n_1 \sqcup n_2)}(\mathcal{O}_E/\mathfrak{m}(i))$ with column blocks $(x_1, x_2)$, let $\Theta_i(x) : \mathcal{A}(U_1, e_1) \to \mathcal{A}(U_2, e_2)$ be the theta lift from $U_1$ to $A$ (with indicator datum $\delta_{x_1}$ and polynomial $P_1$) followed by the transposed lift from $A$ to $U_2$ (with $\delta_{x_2}$ and $P_2$). Similarly, for $y \in M_{(n_1 \sqcup n_2) \times n}(\mathcal{O}_E/\mathfrak{m}(i))$ with row blocks $\binom{y_1}{y_2}$, let $\Theta'_i(y) : \mathcal{A}(U_1, e_1) \to \mathcal{A}(U_2, e_2)$ be the transposed lift from $U_1$ to $A'$ ($\delta_{y_1}, P'_1$) followed by the lift from $A'$ to $U_2$ ($\delta_{y_2}, P'_2$).
+
+\begin{lemma}[Kernel factorization and Schwartz Lipschitz approximation]\label{lem:ex-square-aux}\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Let $b_2 \nu_0 = b_1$ (respectively $b_1 \nu_0 = b_2$). For indicator data $\delta_x$ on $M_{n' \times (n_1 \sqcup n_2)}(\mathcal{O}_E/\mathfrak{m})$ (respectively $\delta_y$ on $M_{(n_1 \sqcup n_2) \times n}(\mathcal{O}_E/\mathfrak{m})$) and product polynomials $P_1 P_2$ on the two blocks, we have
+\begin{align*}
+\nu_0(\det g_2)\,\theta_{U_1 \oplus U_2, A}^{a_1 a_2, b_1}(\delta_x, P_1 P_2)(g_1 \oplus g_2, h)
+  &= \theta_{U_1, A}^{a_1, b_1}(\delta_{x_1}, P_1)(g_1, h)\,\theta_{U_2, A}^{a_2, b_2}(\delta_{x_2}, P_2)(g_2, h), \\
+\nu_0(\det g_2)\,\theta_{A', U_1 \oplus U_2}^{b_1, a_1 a_2}(\delta_y, P_1 P_2)(h, g_1 \oplus g_2)
+  &= \theta_{A', U_1}^{b_1, a_1}(\delta_{y_1}, P_1)(h, g_1)\,\theta_{A', U_2}^{b_2, a_2}(\delta_{y_2}, P_2)(h, g_2).
+\end{align*}
+\item Let $x$ have full row rank modulo $\mathfrak{m} \neq 1$, and let $f_1, f_2$ be rapidly decreasing automorphic functions on $U_1, U_2$. Then the integrand
+\[
+F_x(w)\bigl((g_1, g_2), h\bigr) = f_1(g_1) f_2(g_2) \nu_0(\det g_2)\,\theta_{U_1 \oplus U_2, A}^{\gamma, b}(\delta_x, w)(g_1 \oplus g_2, h)
+\]
+is integrable on $([U(U_1)] \times [U(U_2)]) \times [U(A)]$ for every Schwartz vector $w$, and there exist $N \in \N$ and $D \in \R$ such that $|\int F_x(v) - \int F_x(v')| \le D\,M_N(v' - v)$ whenever $v, v', v' - v$ have finite $N$-th Fock moment. The analogous integrability holds for $F'_y(w)$ whenever $y$ is left-invertible modulo $\mathfrak{m}$.
+\item If a family of functionals $\Lambda_j$ on $\mathcal{F}$ is Lipschitz in some Fock moment $M_{N_j}$ for each $j$, and for every Fock polynomial $P$ there is $r \in \C$ with $\Lambda_j(v_P) = r \rho_j$ for all $j$, then for every Schwartz vector $w$ there is $\kappa \in \C$ with $\Lambda_j(w) = \kappa \rho_j$ for all $j$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Since $\delta_x(z) = \delta_{x_1}(z_1)\delta_{x_2}(z_2)$ and $P_1 P_2$ separates variables across $U_1 \oplus U_2$, the theta kernel on $U_1 \oplus U_2$ factors as the product of the kernels on $U_1$ and $U_2$ with character $b_1$ on both. Twisting $b_1$ to $b_2 = b_1 \nu_0^{-1}$ on the second factor introduces $\nu_0(\det g_2)$, matching the factor on the left-hand side. The second identity is identical.
+
+(b) Because $x^T$ has a left inverse modulo $\mathfrak{m} \neq 1$, the theta kernel is bounded by $C\,M_N(w)\,\operatorname{ht}(g_1 \oplus g_2)^B \le C\,M_N(w)\,(\operatorname{ht}(g_1)\operatorname{ht}(g_2))^B$ uniformly in $h \in U(A)$ (cf.\ \cite{PaperII}). Since $f_1, f_2$ are of rapid decay, $|f_1(g_1)|\operatorname{ht}(g_1)^B$ and $|f_2(g_2)|\operatorname{ht}(g_2)^B$ are bounded, so $F_x(w)$ is continuous and bounded by $D_0 M_N(w)$, hence integrable over the finite-volume product quotient. Linearity in $w$ yields the Lipschitz bound with $D = D_0 \operatorname{vol}([U(U_1)] \times [U(U_2)] \times [U(A)])$.
+
+(c) Choose a sequence of polynomials $P_m$ with $M_N(w - v_{P_m}) \to 0$ for every $N \in \N$. Then $\Lambda_j(v_{P_m}) \to \Lambda_j(w)$ for every $j$. Since the one-dimensional subspace $\C\rho$ is closed in the product topology on $\C^J$, the limit $(\Lambda_j(w))_j$ lies in $\C\rho$.
+\end{proof}
+
+\begin{theorem}[One-square exchange law]\label{thm:ex-one-square}
+For any dual-pair square as above:
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Equivariance.)} For every $i \in I$, $\Theta_i(gx) = \chi(i)(\det g)\,\Theta_i(x)$ for all $g \in GL_{n'}(\mathcal{O}_E/\mathfrak{m}(i))$, and $\Theta'_i(yg) = \chi(i)(\det g)\,\Theta'_i(y)$ for all $g \in GL_n(\mathcal{O}_E/\mathfrak{m}(i))$.
+\item \emph{(Exchange of paths.)} There exist $C > 0$ and $\kappa \in \C$ (independent of $i$) such that for every $i \in I$ there is $c \in \C^\times$ satisfying $|c|^2 = C\,L_*(\nu(i), S(i), t) \neq 0$ and
+\[
+\sum_y \Psi'(y)\,\Theta'_i(y) = \frac{\kappa}{c} \sum_x \Psi(x)\,\Theta_i(x)
+\]
+for every matched pair $(\Psi, \Psi')$ for $(\mathcal{O}_E/\mathfrak{m}(i), \sigma, \chi(i))$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) By hypothesis~(iv), $(a_1(i) a_2(i))^{-1} = \gamma_{n_1 \sqcup n_2}(\nu(i)^{-1})^{-1}$ is tame for $(\mathfrak{m}(i), \chi(i))$. Lifting $g \in GL_{n'}(\mathcal{O}_E/\mathfrak{m}(i))$ to an integral finite point $k \in K_0(n')$ of $U(A)$, the Weil action of $k^{-1}$ carries $\delta_{g x_1}$ to $a_1(i)(\det k)^{-1}\delta_{x_1}$ and $\delta_{g x_2}$ to $a_2(i)(\det k)^{-1}\delta_{x_2}$. Translating the intermediate form on $A$ by $k^{-1}$ in the composition $\Theta_i(gx)$ therefore extracts the factor $a_1(i)(\det k)^{-1} a_2(i)(\det k)^{-1} = \chi(i)(\det g)$. The right-equivariance of $\Theta'_i(yg)$ follows identically by lifting $g \in GL_n(\mathcal{O}_E/\mathfrak{m}(i))$ to $K_0(n) \subset U(A')$.
+
+(b) Set $\nu_0(i) = b_1(i)/b_2(i)$. By hypothesis~(iv), $b_1(i) b'_1(i) = b_2(i) b'_2(i)$, so $b_2(i) \nu_0(i) = b_1(i)$ and $b'_1(i) \nu_0(i) = b'_2(i)$. Let $v$ be the Fock vector of the product polynomial $P'_1 P'_2$ on $(A', U_1 \oplus U_2)$, which is Schwartz. Applying Corollary~\ref{cor:ex-general-chars} to $(U_1 \oplus U_2, A, A', \sigma)$ with $v$ yields $C > 0$, a Schwartz vector $w$ for $(U_1 \oplus U_2, A)$, and for each $i \in I$ a nonzero $c \in \C^\times$ with $|c|^2 = C\,L_*(\nu(i), S(i), t) \neq 0$.
+
+For any polynomial $Q = \sum Q_1 Q_2$ on $(U_1 \oplus U_2, A)$, each summand $Q_1 Q_2$ factors by Lemma~\ref{lem:ex-square-aux}(a), and the theta lifts with $Q_1, Q_2$ are archimedean convolutions of the edge lifts for $P_1, P_2$; integrating their product over $[U(A)]$ multiplies the pairing $\int_{[U(A)]} \operatorname{lift}_{P_1}(f_1) \operatorname{lift}_{P_2}(f_2)\,dh$ by a scalar $r$ depending only on $(Q_1, Q_2)$ and the real data. By Lemma~\ref{lem:ex-square-aux}(b)--(c) and adjointness of the transposed lift, there exists $\kappa \in \C$ (independent of $i, x, f_1, f_2$) such that for all $i \in I$, all onto $x$, and all $f_1 \in \mathcal{A}(U_1, e_1)$, $f_2 \in \mathcal{A}(U_2, \bar e_2)$,
+\[
+\int_{[U(U_1)] \times [U(U_2)] \times [U(A)]} F_{x,i}(w) = \kappa \int_{[U(U_2)]} f_2(g)\,\bigl(\Theta_i(x) f_1\bigr)(g)\,dg.
+\]
+Similarly, on the $A'$-side, Lemma~\ref{lem:ex-square-aux}(a)--(b) and adjointness give
+\[
+\int_{[U(U_1)] \times [U(U_2)] \times [U(A')]} F'_{y,i}(v) = \int_{[U(U_2)]} f_2(g)\,\bigl(\Theta'_i(y) f_1\bigr)(g)\,dg
+\]
+for every left-invertible $y$. Now take any matched pair $(\Psi, \Psi')$ modulo $\mathfrak{m}(i)$; then $\Psi$ is supported on onto matrices and $\Psi'$ on left-invertible matrices. Multiplying the exchange identity of Corollary~\ref{cor:ex-general-chars} at $g_1 \oplus g_2$ by $f_1(g_1) f_2(g_2) \nu_0(i)(\det g_2)$, expanding in point data $\delta_x$ and $\delta_y$, and integrating over $[U(U_1)] \times [U(U_2)]$ yields
+\[
+\kappa \sum_x \Psi(x) \langle z, \Theta_i(x) f_1 \rangle = c \sum_y \Psi'(y) \langle z, \Theta'_i(y) f_1 \rangle
+\]
+for every $z \in \mathcal{A}(U_2, e_2)$ (taking $f_2 = \bar z$). Dividing by $c \neq 0$ and using nondegeneracy of the inner product on $\mathcal{A}(U_2, e_2)$ gives $\sum_y \Psi'(y)\Theta'_i(y) = (\kappa/c) \sum_x \Psi(x)\Theta_i(x)$.
+\end{proof}
+
+\subsection{Explicit archimedean matching for products of determinants}
+
+Finally, we specialize Corollary~\ref{cor:ex-general-chars} to a positive definite standard space $V = I_a$ (signs $+1$ on $a$) and make the archimedean Fock vectors completely explicit as products of determinants. Let $f : p \sqcup l \xrightarrow{\sim} b$, $j : m \sqcup l \xrightarrow{\sim} n$, $e : p \sqcup a \xrightarrow{\sim} m$, and $\sigma : b \sqcup a \xrightarrow{\sim} n$ be bijections of finite sets with $a \neq \emptyset$. Give $V'$ (rank $|b|$) and $W$ (rank $|n|$) the block signatures equal to $+1$ on $p, m$ and $-1$ on $l$, so both have $|l|$ negative signs, and let $\iota_\tau$ be a finite index set at each $\tau \mid \infty$. Write $\iota_j : G_{\infty, 1_m} \hookrightarrow G_{\infty, s}$ for the embedding of $\prod_{\tau \mid \infty} U(m)$ into the positive block of $U(W)_\infty$.
+
+For a family of matrices $\eta = (\eta_{\tau, i})_{\tau \mid \infty,\, i \in \iota_\tau}$ with $\eta_{\tau, i} \in M_{p \times m}(\C)$, define two polynomials:
+\begin{enumerate}[label=(\roman*)]
+\item the \emph{stacked determinant product} $P^{\mathrm{stk}}_e(\eta)$ in variables $X_{\tau} \in M_{a \times m}$ (read into $M_{a \times n}$ via the positive block $j_{\mathrm{pos}}$ of $j$), given by
+\[
+P^{\mathrm{stk}}_e(\eta)(X) = \prod_{\tau \mid \infty} \prod_{i \in \iota_\tau} \det\binom{\eta_{\tau, i}}{X_\tau}_e;
+\]
+\item the \emph{matched determinant polynomial} $P^{\mathrm{mat}}_{f, j}(\eta)$ in variables $Y_\tau \in M_{n \times b}$ (with negative-block $l \times l$ minor $Y_\tau^-$ and positive-block $m \times p$ submatrix $Y_\tau^+$), given by
+\[
+P^{\mathrm{mat}}_{f, j}(\eta)(Y)
+  = \Bigl(\prod_{\tau \mid \infty} (\det Y_\tau^-)^{|\iota_\tau| + |n| - 2|l|}\Bigr)
+    \prod_{\tau \mid \infty} \prod_{i \in \iota_\tau} \det(\eta_{\tau, i} Y_\tau^+).
+\]
+\end{enumerate}
+
+\begin{lemma}[Archimedean Weil laws and circle-mean polarisation]\label{lem:ex-det-polarisation}
+Put $\gamma_\tau = |l| - |\iota_\tau|$ for $\tau \mid \infty$.
+\begin{enumerate}[label=(\alph*)]
+\item For every $k \in G_{\infty, 1_m}$ and $u \in G_{\infty, 1_a}$, the Fock vectors of $P^{\mathrm{stk}}_e(\eta)$ (embedded in $\mathcal{F}(s, 1_a)$ via $j_{\mathrm{pos}}$) and $P^{\mathrm{mat}}_{f,j}(\eta) \in \mathcal{F}(t', s)$ satisfy
+\begin{align*}
+\omega^{\mathrm{real}}_{\gamma, 0}(\iota_j(k), u)\,v\bigl(P^{\mathrm{stk}}_e(\eta (k^T)^{-1})\bigr)
+  &= \Bigl(\prod_{\tau \mid \infty} (\det k_\tau)^{-|\iota_\tau|}\Bigr)\,v\bigl(P^{\mathrm{stk}}_e(\eta)\bigr), \\
+\omega^{\mathrm{real}}_{\gamma, 0}(1, \iota_j(k))\,v\bigl(P^{\mathrm{mat}}_{f,j}(\eta)\bigr)
+  &= \Bigl(\prod_{\tau \mid \infty} (\det k_\tau)^{-|\iota_\tau|}\Bigr)\,v\bigl(P^{\mathrm{mat}}_{f,j}(\eta k^T)\bigr).
+\end{align*}
+\item Let $\eta_0 = (1_p \mid 0) \in M_{p \times m}(\C)$ be the standard frame along $e$, and put $Q_0 = P^{\mathrm{mat}}_{f, j}(\eta_0)$. Then for every Fock vector $v \in \mathcal{F}(s, 1_a)$ there exists $\kappa \in \C$ with the following property: for every family of continuous linear functionals $\ell_g \in \mathcal{F}(s, 1_a)^*$ ($g \in G_{\infty, s}$) satisfying $\ell_g(\omega^{\mathrm{real}}_{\gamma, 0}(x_1, x_2) w) = \ell_{g x_1}(w)$ and every linear form $\ell'$ on polynomials in $Y$ such that $\ell_x(v) = \ell'(Q)$ whenever $\omega^{\mathrm{real}}_{\gamma, 0}(1, x)\,v(Q_0) = v(Q)$, we have
+\[
+\kappa\,\ell_1\bigl(v(P^{\mathrm{stk}}_e(\eta))\bigr) = \ell'\bigl(P^{\mathrm{mat}}_{f, j}(\eta)\bigr)
+  \qquad \text{for all families } \eta.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Since $\iota_j(k)$ is block-diagonal with positive-block determinant $\det k_\tau$ and negative-block determinant $1$, the vacuum character of $\omega^{\mathrm{real}}_{\gamma, 0}(\iota_j(k), u)$ on $\mathcal{F}(s, 1_a)$ contributes $(\det u_\tau)^{\gamma_\tau - |l|}$, which equals $(\det u_\tau)^{-|\iota_\tau|}$. Meanwhile, the matrix substitution multiplies each stacked determinant by $(\det u_\tau)(\det k_\tau)^{-1}$, which cancels $\det u_\tau$ and leaves $(\det k_\tau)^{-|\iota_\tau|}$. Similarly, on $\mathcal{F}(t', s)$, $\iota_j(k)$ fixes $Y_\tau^-$, multiplies $Y_\tau^+$ on the left by $k_\tau^T$, and brings out $(\det k_\tau)^{\gamma_\tau - |l|} = (\det k_\tau)^{-|\iota_\tau|}$.
+
+(b) For $z \in S^1$, let $t_e(z) \in G_{\infty, 1_m}$ be the diagonal matrix with entries $z^{-2}$ on $p$ and $z^{-1}$ on $a$ at every $\tau \mid \infty$, and define $\Omega_v(z) = z^{-|a|\sum_\tau |\iota_\tau|}\,\omega^{\mathrm{real}}_{\gamma, 0}(\iota_j(t_e(z)), z^{-1} 1_a) v$. For any Fock polynomial $P$ on $(s, 1_a)$, $\Omega_{v(P)}(z)$ scales all variables outside the $a \times a$ block $j_{\mathrm{pos}} \circ e_{\mathrm{inr}}$ by $z$ and fixes that block, so $z \mapsto \ell(\Omega_{v(P)}(z))$ is a holomorphic polynomial in $z$ whose circle average $(2\pi)^{-1} \int_0^{2\pi} \ell(\Omega_{v(P)}(e^{i\theta}))\,d\theta$ equals its value at $z = 0$ (setting variables outside the $a \times a$ block to $0$). Averaging over $u \in G_{\infty, 1_a}$ against $\prod_\tau (\det u_\tau)^{-|\iota_\tau|}$ projects this $a \times a$-block polynomial onto a scalar multiple $\kappa_P$ of $\prod_\tau (\det X_\tau^{\mathrm{blk}})^{|\iota_\tau|} = P^{\mathrm{stk}}_e(\eta_0)$. By density of polynomial vectors and closedness of one-dimensional subspaces, for every $v \in \mathcal{F}(s, 1_a)$ there exists $\kappa \in \C$ such that
+\[
+\kappa\,\ell\bigl(v(P^{\mathrm{stk}}_e(\eta_0))\bigr)
+  = \frac{1}{2\pi} \int_0^{2\pi} \ell(\Omega_v(e^{i\theta}))\,d\theta
+\]
+for every $G_{\infty, 1_a}$-invariant functional $\ell \in \mathcal{F}(s, 1_a)^*$.
+
+Now let $k \in G_{\infty, 1_m}$ and set $\xi_{\tau, i} = \eta_0 k_\tau^T$. Applying the circle-average identity to the $G_{\infty, 1_a}$-invariant functional $\ell = (\prod_\tau (\det k_\tau)^{|\iota_\tau|})\,\ell_{\iota_j(k)}$ and using part~(a) on both sides shows that $\ell(\Omega_v(z))$ is independent of $z \in S^1$ (all powers of $z$ and $\det k_\tau$ cancel) and equals $\ell'(P^{\mathrm{mat}}_{f, j}(\xi))$, giving $\kappa\,\ell_1(v(P^{\mathrm{stk}}_e(\xi))) = \ell'(P^{\mathrm{mat}}_{f, j}(\xi))$. Finally, because $|p| < |m|$ (as $a \neq \emptyset$), the Schur module of paired determinant products is irreducible under $\prod_\tau U(m)$ \cite{PaperI}, so for any family $\eta$ there exists a finite linear combination $\sum_k c_k (\eta_0 k^T)$ expressing both $P^{\mathrm{stk}}_e(\eta)$ and $P^{\mathrm{mat}}_{f, j}(\eta)$ with the exact same coefficients $c_k$ (for $P^{\mathrm{stk}}_e$, evaluating at any point $X$ factors $\det\binom{\zeta}{X_\tau}_e = d_\tau(X)\det(\zeta Y_\tau(X))$ linearly in $\zeta$). By linearity, the identity extends from unitary translates $\eta_0 k^T$ to all families $\eta$.
+\end{proof}
+
+\begin{theorem}[Explicit exchange for determinant polynomials and class sums]\label{thm:ex-explicit-det}
+Let $W$ (rank $|n|$) and $V'$ (rank $|b|$) both have $|l|$ negative signs (split by $j : m \sqcup l \xrightarrow{\sim} n$ and $f : p \sqcup l \xrightarrow{\sim} b$), let $I_a$ be the positive definite standard space of rank $|a|$, and assume $|n| = |b| + |a|$ ($\sigma : b \sqcup a \xrightarrow{\sim} n$), $|a| = |b| + 2d$ ($d \in \N$), and $2|l| + 2 \le |n|$. Let $e : p \sqcup a \xrightarrow{\sim} m$ and let $\iota_\tau$ be finite index sets for $\tau \mid \infty$. Then there exists $C \in \R$ (possibly $0$) such that for every modulus $\mathfrak{m} \neq (1)$ (coprime to $\bar{\mathfrak{m}}$), every automorphic character $\alpha$ of $[U(1)]$ of weight $|l| - |\iota_\tau|$ tame for $(\mathfrak{m}, \chi)$ admits $c \in \C$ satisfying:
+\begin{enumerate}[label=(\alph*)]
+\item $|c|^2 = C / L_*(\alpha^{-1}\upsilon^{|b|+d},\, S,\, d)$ (with nonzero denominator);
+\item for every family $\eta$, every matched pair $(\Phi, \Psi)$ for $(\mathcal{O}_E/\mathfrak{m}, \sigma, \chi^{-1})$, every character $\beta$ of $[U(1)]$, and every $g \in G_s$,
+\begin{multline*}
+c \sum_{[h] \in \Gamma_{I_a, f} \backslash G_{f, a} / K_0(a)} \frac{1}{|\Gamma_h|}\,
+  \theta_{W, I_a}^{\alpha, \beta}\bigl(\Phi,\, P^{\mathrm{stk}}_e(\eta)\bigr)(g, (1, h)) \\
+  = \int_{[U(V')]} \theta_{V', W}^{\alpha/\beta, \alpha}\bigl(\Psi,\, P^{\mathrm{mat}}_{f, j}(\eta)\bigr)(x, g)\,dx,
+\end{multline*}
+where the class sum runs over double cosets for $K_0(a)$ weighted by automorphism counts $|\Gamma_h|$ as in \cite{Gross}.
+\end{enumerate}
+Moreover, when $b = \emptyset$ (so $V' = 0$, $p = l = \emptyset$, and $\sigma : a \xrightarrow{\sim} n$), the functions $x \mapsto \chi(\det x)$ and $1$ are matched for $\chi^{-1}$ (by Lemma~\ref{lem:ex-block-match}), $P^{\mathrm{mat}}_{f, j}(\eta) = 1$, and the right-hand integral evaluates to $(\alpha/\beta)(\det g)$ (in particular, $\alpha(\det g)$ for $\beta = 1$, or $1$ for $\beta = \alpha$).
+\end{theorem}
+\begin{proof}
+Set $s_0 = |b| + d - |l| = |n|/2 - |l| \ge 1$. Since $|n| = 2|b| + 2d \ge 2|l| + 2$, we have $a \neq \emptyset$. Choose $Q_0 = P^{\mathrm{mat}}_{f, j}(\eta_0)$ from Lemma~\ref{lem:ex-det-polarisation}(b). Applying Corollary~\ref{cor:ex-general-chars} to $(W, I_a, V', \sigma)$ with weight $\mu_\tau = |\iota_\tau| + s_0$ (which satisfies $|n| = 2s_0 + 2|l| \le 2\mu_\tau + 2|l|$) and Schwartz vector $v(Q_0)$ yields $C_0 > 0$ and a Schwartz vector $v_0 \in \mathcal{F}(s, 1_a)$. Lemma~\ref{lem:ex-det-polarisation}(b) applied to $v_0$ then gives a constant $c' \in \C$.
+
+Now let $\alpha$ have weight $|l| - |\iota_\tau|$ and be tame for $(\mathfrak{m}, \chi)$, and set $\alpha_0 = \alpha \upsilon^{-|l|}$ (of weight $-|\iota_\tau|$) and $\nu = \alpha_0 \upsilon^{-s_0}$. Then $\nu^{-1}$ has weight $|\iota_\tau| + s_0$ and is tame for $(\mathfrak{m}, \chi^{-1})$, with $\gamma_n(\nu) = \nu \upsilon^{|n|/2} = \alpha_0 \upsilon^{|l|} = \alpha$. By Corollary~\ref{cor:ex-general-chars} applied to $\nu^{-1}$ (with $\alpha_1 = 1$ on $I_a$ and $\alpha'_1 = \alpha$ on $V'$, whose space characters multiply to $\tilde\nu$), there exists $c_0 \in \C^\times$ with $|c_0|^2 = C_0 L_*(\nu^{-1}, S, d) \neq 0$ such that
+\[
+\int_{[U(I_a)]} \theta_{W, I_a}^{\alpha, 1}(\Phi, v_0)(y, h)\,dh
+  = c_0 \int_{[U(V')]} \theta_{V', W}^{\alpha, \alpha}(\Psi, Q_0)(x, y)\,dx
+\]
+for all $y \in G_s$. Because $I_a$ is positive definite, the left-hand side at $y = g(y_\infty, 1)$ defines a continuous linear functional $\ell_{y_\infty}$ on $\mathcal{F}(s, 1_a)$ satisfying the equivariance condition of Lemma~\ref{lem:ex-det-polarisation}(b), while the right-hand side is $c_0$ times a linear functional $\ell'$ on polynomials in $Y$ (well-defined because $\Psi$ is supported on left-invertible matrices, making the kernel rapidly decreasing). Hence Lemma~\ref{lem:ex-det-polarisation}(b) transfers the identity from $(v_0, Q_0)$ to $(P^{\mathrm{stk}}_e(\eta), P^{\mathrm{mat}}_{f, j}(\eta))$ with factor $c'$:
+\[
+c' \int_{[U(I_a)]} \theta_{W, I_a}^{\alpha, 1}\bigl(\Phi,\, P^{\mathrm{stk}}_e(\eta)\bigr)(g, h)\,dh
+  = c_0 \int_{[U(V')]} \theta_{V', W}^{\alpha, \alpha}\bigl(\Psi,\, P^{\mathrm{mat}}_{f, j}(\eta)\bigr)(x, g)\,dx.
+\]
+By Lemma~\ref{lem:ex-det-polarisation}(a), the kernel $\theta_{W, I_a}^{\alpha, 1}(\Phi, P^{\mathrm{stk}}_e(\eta))(g, h)$ is right-invariant under $U(I_a)(\R)$ and under $K_0(a)$ (since $\alpha(\det k) = \chi(\det k)$ cancels $\Phi(k^{-1} y) = \chi(\det k)^{-1}\Phi(y)$ for $k \in K_0(a)$), so its integral over $[U(I_a)]$ equals the finite class sum over $\Gamma_{I_a, f} \backslash G_{f, a} / K_0(a)$ \cite{Gross}. Finally, twisting the second character of $\theta_{W, I_a}^{\alpha, 1}$ by $\beta$ and the first character of $\theta_{V', W}^{\alpha, \alpha}$ by $\beta^{-1}$ multiplies both sides by $\beta(\det g)^{-1}$. Dividing by $c_0 \neq 0$ and setting $c = c' / c_0$ and $C = |c'|^2 / C_0$ gives $|c|^2 = C / L_*(\nu^{-1}, S, d)$ with $\nu^{-1} = \alpha^{-1} \upsilon^{|l| + s_0} = \alpha^{-1} \upsilon^{|b| + d}$, proving (a) and (b).
+
+In the rank-zero case $b = \emptyset$, $\operatorname{vol}([U(0)]) = 1$ (one double coset with trivial automorphism group), $P^{\mathrm{mat}}_{f, j}(\eta) = 1$ as a product of empty determinants, and the theta series over the zero space has only the zero vector, so $\theta_{0, W}^{\alpha/\beta, \alpha}(1, 1)(1, g) = (\alpha/\beta)(\det g)$, completing the proof.
+\end{proof}

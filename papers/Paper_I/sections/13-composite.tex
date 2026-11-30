@@ -1,0 +1,85 @@
+\section{Divisibility of the composite lift}\label{sec:composite}
+
+\subsection{The statements}
+Recall from Section~\ref{subsec:atN} that a \emph{chain datum} $\Psi$ for a twist $\vartheta$ is a finitely supported coefficient function on tuples of
+translations of the integral vacuum, invariant and admissible, defining the composite lift $B_{\vartheta,\Psi}$ from source forms
+on $X_0$ to forms on $Y_m$; its values are combinations of jets of theta functions of standard data
+(Section~\ref{sec:standard}). The \emph{valuation} of a form is $\ge v$ if its $p$-adic gauge at the base point is $\le p^{-v}$.
+
+\begin{theorem}[Divisibility at one prime]\label{thm:comp-div-p}
+For every prime $p$ and embedding $\iota_p$ there are $l\le{\mathcal{L}_{\mathrm{all}}}_p\cdot\dim\mathcal S_{\rm all}$ and a module $S$ of source forms
+whose integral members have index dividing $p^l$ in the integral source forms, such that for every twist $\vartheta$ of level prime to
+$p$ and every chain datum $\Psi$, $B_{\vartheta,\Psi}\phi$ has valuation $\ge\mathrm{gain}_p-{\mathcal{L}_{\mathrm{all}}}_p$ for every ramified $\phi\in S$.
+\end{theorem}
+
+\begin{lemma}[Integrality]\label{lem:case-int}
+Let $p\ne N,d$ be a prime with $\gcd(p,\mathrm{Nm}\,Q(\vartheta))=1$, and let $\Psi$ be a chain datum (or weak chain datum) for $\vartheta$. Then the chain $B_{\vartheta,\Psi}$ sends integral source forms to integral forms at every $p$-adic embedding $\iota_p$.
+\end{lemma}
+\begin{proof}
+Let $x$ be in the support of $\Psi$. The support condition of a weak chain datum says that $x$ is integral up to the factor $\bar\pi_M$ at the places prime
+to $N\cdot\mathrm{Nm}(\vartheta)$; since every place above $p$ is such a place, the $j$-th translated datum is standard of level $\delta=\bar\pi_M$ at $p$. The $j$-th lift kernel has scale $c=\bar\delta\cdot\lambda_{\mathrm{jet}}$, so by Theorem~\ref{thm:std-int}
+every entry of the jet matrix of such a datum has valuation $\ge L\cdot v(\bar\delta/(\bar\delta d))=-L\,v(d)=0$, as $p\ne d$ ($L$ the number of boxes of the
+diagram). By Proposition~\ref{prop:raises-entries} with $u=1$ each translated datum raises gauges by $p^0$, and
+Lemma~\ref{lem:chain-mult} with all $r_j=0$ gives gauge $\le1$ for the chain on $X_m$. Restricting to $Y_m$ evaluates the form at points integral above $p$ and does
+not increase gauges.
+\end{proof}
+
+\begin{lemma}[Non-exceptional primes]\label{lem:case-nonexc}
+For non-split $p<x_1$ prime to the level of $\vartheta$ and integral $\phi$, $B\phi$ has valuation $\ge\mathrm{gain}_p-\mathrm{loss}_p-m\cdot{\Sigma_{\mathrm{coll}}}_p$,
+where ${\Sigma_{\mathrm{coll}}}_p=\sum_{(\tau,e)\text{ collision}}a/p^e$. If $p$ is not exceptional, $m\cdot{\Sigma_{\mathrm{coll}}}_p\le\mathrm{loss}_p$.
+\end{lemma}
+\begin{proof}
+For a weak chain datum of a twist of level prime to $p$, the $j$-th translated data are standard of level one for every $\delta$, because $p$ does not
+divide the product $M=p_0p_1$ of the level primes ($p<x_1<p_0,p_1$). By Lemmas~\ref{lem:one-lift} and~\ref{lem:chain-mult} the chain has valuation
+$\ge\sum_{j<m}\mathrm{db}(p,j,\emptyset)$, and by Lemma~\ref{lem:only-collisions} with $S=\emptyset$ this is $\ge\mathrm{gain}_p-m\,{\Sigma_{\mathrm{coll}}}_p(\emptyset)-fL^2a/p
+\ge\mathrm{gain}_p-\mathrm{loss}_p-m\,{\Sigma_{\mathrm{coll}}}_p(\emptyset)$. The second claim is Lemma~\ref{lem:collision-loss}.
+\end{proof}
+
+\begin{lemma}[Exceptional primes]\label{lem:case-exc}
+Let $p<x_1$ be exceptional and prime to the level of $\vartheta$, $\Lambda$ a full mark (one prime from each conjugate pair induced by the $a$-places), $Y$ the product over
+$\mathfrak l\in\Lambda$ of the Hecke operators at $\mathfrak l$ of index $\lceil\log_pm\rceil$ scaled by $p^{A_{\mathfrak l}}$, $A_{\mathfrak l}=a\cdot\#\{\tau\in\Phi_a:\tau\text{ induces }\mathfrak l\}$, and
+$j_p=\lceil2mfa/p\rceil$. Then: (i) for integral $\phi$, $B(Y^m\phi)$ has valuation $\ge\mathrm{gain}_p-2\,\mathrm{loss}_p$; (ii) $B(p^{j_p}\phi)$ has valuation
+$\ge\mathrm{gain}_p-\mathrm{loss}_p$; (iii) $Y^m$ preserves the module $M$ of integral source forms and $[M:Y^mM+p^{j_p}M]$ divides $p^c$ with
+$c\le\mathrm{loss}_p\dim$.
+\end{lemma}
+\begin{proof}
+Parts~(i) and~(iii) are Theorem~\ref{thm:exc-val} and Theorem~\ref{thm:elem-div}, respectively. Part~(ii) is the crude bound: by the first part of Lemma~\ref{lem:case-nonexc} (valid for every non-split $p<x_1$), $B(p^{j_p}\phi)$ has valuation $\ge j_p+\mathrm{gain}_p-\mathrm{loss}_p-m\,{\Sigma_{\mathrm{coll}}}_p$, and every collision has $e\ge1$, so $m\,{\Sigma_{\mathrm{coll}}}_p\le m\cdot2fa/p\le j_p$.
+\end{proof}
+
+\begin{lemma}[The level]\label{lem:case-N}
+At $p=N$ the bound of Theorem~\ref{thm:comp-div-p} holds with allowed loss $2mfb$ on a module of colength $\le 2mfb\dim$.
+\end{lemma}
+\begin{proof}
+Take $S=\mathcal A'\cap\mathcal A_\iota$ among the integral ramified source forms. Its colength divides $N^e$ with $e\le mfbD_X\le2mfb\dim$ by Theorem~\ref{thm:colength-N}. Since $N\ge x_1$,
+$\mathrm{gain}_N=0$ (Lemma~\ref{lem:sfin-sp}), and by Theorem~\ref{thm:val-N} every $B_{\vartheta,\Psi}\varphi$, $\varphi\in S$, has valuation $\ge-2mfb=\mathrm{gain}_N-{\mathcal{L}_{\mathrm{all}}}_N$
+(case $p=N$).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:comp-div-p} from the lemmas]
+If $p\ne N$ and ($p$ splits or $p\ge x_1$), then $\mathrm{gain}_p=0={\mathcal{L}_{\mathrm{all}}}_p$ (Lemma~\ref{lem:sfin-sp}); take $S$ the integral forms,
+$l=0$, and use Lemma~\ref{lem:case-int} (for $p=d$ split is impossible, and $d$ is non-split and $<x_1$). If $p<x_1$ is non-split and not
+exceptional, take $S$ the integral forms and Lemma~\ref{lem:case-nonexc}: valuation $\ge\mathrm{gain}_p-2\,\mathrm{loss}_p$. If $p$ is exceptional, take
+$S=Y^mM+p^{j_p}M$; Lemma~\ref{lem:case-exc}(iii) bounds the colength and (i),(ii) give valuation $\ge\mathrm{gain}_p-2\,\mathrm{loss}_p$ on the
+generators, hence on $S$ (valuations of sums). If $p=N$, Lemma~\ref{lem:case-N}.
+\end{proof}
+
+\begin{theorem}[Divisibility of the composite lift]\label{thm:comp-div}
+There are $\mathrm{err}_p\ge0$ with $\mathrm{err}_p=0$ for $p\ne N$ split or $\ge x_1$, $\sum_{p\in U}\mathrm{err}_p\log p\le faL^3$ for every finite $U$, and the
+conclusion of Theorem~\ref{thm:comp-div-p} with ${\mathcal{L}_{\mathrm{all}}}_p$ replaced by $\mathrm{err}_p$.
+\end{theorem}
+\begin{proof}
+Take $\mathrm{err}_p={\mathcal{L}_{\mathrm{all}}}_p$; the vanishing holds by definition. For the sum
+ let $T=4fL^2a\log x_1$. A non-split $p<x_1$ contributes $2fL^2a\log p\cdot\frac1p$ or, if
+$p=mc\pm1$, $2fL^2a\log p\cdot\frac mp\le2fL^2a\log p\cdot\frac2c$; in both cases at most $T/c$ for some integer $1\le c\le x_1$
+($c=p$, resp.\ $p=mc\pm1$). The level contributes $2mfb\log N\le60m^2fbL\le240faL\le T$ (as $m^2\le4x$, $a=xb$), which we assign to
+$c=1$. Each $c$ is assigned to at most the four numbers $N,\ mc-1,\ c,\ mc+1$, so the sum is at most
+$4T\sum_{c\le x_1}\frac1c\le4T(1+\log x_1)=16faL^2\log x_1(1+\log x_1)\le faL^3$, using $(\log x_1)^6\le L$ and $L$ large.
+\end{proof}
+
+\begin{remark}
+Lemma~\ref{lem:case-nonexc} is where the count of Section~\ref{sec:jets} is used: each single lift of the chain is a Schur
+matrix of jets of standard data (Corollary~\ref{cor:schur}), and the predicted divisibility of its diagram, summed over the $m$
+lifts, is $\mathrm{gain}_p$ less the deductions, which are the collisions. Lemma~\ref{lem:case-exc}(iii) is a Stepanov-type statement:
+the elementary divisors of the scaled Hecke operators are controlled by Gauss filtrations and a root count
+(after Bombieri \cite[pp.~234--241]{Bombieri}).
+\end{remark}

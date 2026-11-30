@@ -1,0 +1,83 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{array,booktabs,longtable}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{notation}[theorem]{Notation}
+
+\newcommand{\lean}[1]{{\ttfamily\small\def\_{\textunderscore\allowbreak}#1}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\hgt}{\operatorname{ht}}
+\newcommand{\rem}{\mathrm{rem}}
+\newcommand{\main}{\mathrm{main}}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+
+\title[Paper V: Theorem C and Deduction of GRH and RH]{The Riemann Hypothesis via the Alp\"oge--Claude Method,\\Paper~V: Proof of Theorem~C and Deduction of GRH and RH}
+\author{Joowon Seo}
+\date{29 November 2026}
+\subjclass[2020]{11M26, 11F27, 11F70, 11G50}
+\thanks{Prepared in collaboration with Claude Opus 5.5 and Gemini 4 Neon. This five-paper monograph series provides a human-readable mathematical exposition of the Alp\"oge--Claude proof of the Generalized Riemann Hypothesis and the Riemann Hypothesis~\cite{Alpoge}, corresponding to the Lean~4 formalization \texttt{grh-lean} by L.~Sernau et al.\ (Anthropic) and Claude~\cite{GRHLean} (commit \texttt{72fead10}, Lean~v4.35.0, Mathlib commit \texttt{56a00585}), released under the Apache License~2.0 (Copyright~2026 Anthropic, PBC)}
+
+\raggedbottom
+\begin{document}
+\sloppy
+\begin{abstract}
+Paper~V (the finale of the strictly acyclic five-paper monograph series) proves Theorem~C and completes the unconditional deduction of the Generalized Riemann Hypothesis ($\mathrm{GRH}$) for all Dirichlet $L$-functions and the Riemann Hypothesis ($\mathrm{RH}$). Part~I establishes Theorem~C in strict bottom-up order, relying on Papers~I--IV (admissible data and jet sharpness, discrete-series Laplace asymptotics, global harmonic analysis, and regular families of twists): we first establish the adelic height calculus, product formula, and twisted-lattice comparison theorem, then prove the equivariant exchange theorem, factor the chain Gram determinant, establish deep-level Poincar\'e period vanishing and spanning auxiliary forms, construct the three-exchange comparison operator on glued lattices, prove vanishing of false-lift periods, bound rank-one Hecke $L$-value heights, and derive the single-lift determinant height bound. Part~II develops the passage to the critical line, the weighted prime remainder, Landau's singularity lemma, and the one-sided zero-free criterion, combining Theorems~A (Paper~I), B (Paper~III), and~C (Part~I) to establish the main height inequality, the unconditional one-sided bound $R_{q_0}(y) \le y^{-1/2+\varepsilon}$, $\mathrm{GRH}$, and $\mathrm{RH}$.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\part{Complete Bottom-Up Proof of Theorem~C}
+\input{sections/intro}
+\input{sections/04-heights}
+\input{sections/44-exchange}
+\input{sections/40-chaininputs}
+\input{sections/26-chaindet}
+\input{sections/deeplevel}
+\input{sections/41-auxinputs}
+\input{sections/27-aux}
+\input{sections/51a-false-lifts}
+\input{sections/56-onelift-full}
+\input{sections/51b-hecke-values}
+\input{sections/42-oneliftinputs}
+\input{sections/28-onelift}
+\input{sections/18-thmC}
+
+\part{Deduction of GRH and RH from Theorems~A, B, and~C}
+\input{sections/01-statements}
+\input{sections/02-primesum}
+\input{sections/03-landau}
+\input{sections/06-main}
+\input{sections/07-onesided}
+\input{sections/08-ABC}
+
+\appendix
+\input{sections/appendix_lean}
+
+\def\sectionname{}
+\input{sections/refs}
+\end{document}

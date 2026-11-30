@@ -1,0 +1,88 @@
+\section{Introduction}\label{sec:pIII-intro}
+
+This paper is the third in a strictly acyclic monograph series developing the Alp\"oge--Claude method~\cite{Alpoge} for the Generalized Riemann Hypothesis. Taking as input the admissible data, definite unitary spaces, theta lifts, and grid objects constructed in Paper~I~\cite{PaperI}, together with the local archimedean and non-archimedean harmonic analysis of discrete-series matrix coefficients, real Bessel systems, and floor-and-shell sieves established in Paper~II~\cite{PaperII}, we prove \textbf{Theorem~B}: a small number of level translates of the normalized Poincar\'e map from ramified source forms span almost the entire space of good target forms of principal level. The present paper gives a self-contained classical exposition of the global harmonic-analytic arguments recorded in~\cite{GRHLean}.
+
+\subsection{Context and motivation}
+
+In the framework of Paper~I~\cite{PaperI}, one starts from admissible data $D$ over a CM field $E$ with totally real subfield $E^+$ of degree $f = [E^+:\Q]$, equipped with an indefinite hermitian space $Y_0$ of rank $r = 2\varrho + k + 1$ (having signature $(k+\varrho, \varrho+1)$ at each infinite place, isomorphic over $\mathbb{A}_f$ to $V = H^\varrho \oplus X_0 \oplus Ez$) and an auxiliary definite hermitian subspace $X_0$ of rank $k$. The level structure is governed by a principal level prime $N$ and two auxiliary split primes $p_0, p_1$ of product $M = p_0 p_1$, with a chosen set $\mathcal{W}_i$ of $f$ places of $E$ above $p_i$ (one from each conjugate pair) for $i \in \{0,1\}$. The finite residue group
+\[
+\bar{G} = \bar{G}_0 \times \bar{G}_1, \qquad
+\bar{G}_i = \prod_{w \in \mathcal{W}_i} \mathrm{GL}_r(\mathbb{F}_w),
+\]
+acts unitarily by $\rho$ on the finite-dimensional space $\mathcal{M}(Y_0)$ of automorphic forms of principal level $J_M$ and discrete-series type (determined by the doubled Harish-Chandra parameter $2\boldsymbol{\varsigma}$) on $U(Y_0)$. Inside $\C[\bar{G}]$ lies a central idempotent $e_0 = g_0 \otimes g_1$ cutting out the subspace $\mathcal{T} = e_0 \mathcal{M}(Y_0)$ of \emph{good target forms} of dimension $d_T = \dim_{\C}\mathcal{T}$, defined via Green's character theory of $\mathrm{GL}_r(\mathbb{F}_q)$~\cite{Green} by requiring a primitive regular-semisimple type at each level prime.
+
+Paper~I~\cite{PaperI} constructs the Poincar\'e map $\mathcal{P} : \mathcal{S}_{\mathrm{all}} \to \mathcal{M}(Y_0)$ from the space $\mathcal{S}_{\mathrm{all}}$ of all source forms (of dimension $D_X$) and defines its normalized level translates
+\[
+\mathfrak{p}_s = c_B\, c_{\mathrm{ss}}^{-1}\, (\#\bar{G})\, e_0 \rho(s) \mathcal{P}\big|_{\mathcal{S}} : \mathcal{S} \longrightarrow \mathcal{T}
+\qquad (s \in \bar{G}),
+\]
+restricted to the subspace $\mathcal{S} \subset \mathcal{S}_{\mathrm{all}}$ of ramified source forms. Here $c_{\mathrm{ss}} \in \C^\times$ is the non-zero constant of the seesaw identity~\cite{PaperI} and $c_B \in \Q_{>0}$ is the explicit inverse gain factor assembled from the local divisibility gains at small non-split primes and at $N$. Paper~I proved Theorem~A, which controls the archimedean sizes and $p$-adic denominators of the theta lifts of $\mathfrak{p}_s(\varphi)$ for integral $\varphi \in \mathcal{S}$. What remains on the harmonic-analytic side is to show that $\mathcal{T}$ is non-zero and that a controlled number of translates $\mathfrak{p}_s(\mathcal{S})$ already span almost all of $\mathcal{T}$.
+
+The mechanism is a quantitative second-moment method for linear maps into unitary representations. If $P : \mathcal{S}_{\mathrm{all}} \to \mathcal{M}(Y_0)$ is a suitably rescaled version of $\mathcal{P}$ and $P_s = P^* \rho(s) P$, then two global estimates suffice:
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Near isometry of the good projection:} $e_0 P$ is almost an isometry from below in Hilbert--Schmidt norm, meaning $\|e_0 P\,\mathrm{pr}_U\|^2 \ge \dim_{\C} U - \varepsilon D_X$ for every subspace $U \subset \mathcal{S}_{\mathrm{all}}$, with $\varepsilon = (8b^2)^{-1}$;
+\item \emph{Sharp second moment over $\bar{G}$:} the mean of $\|P_s\|^2$ over $s \in \bar{G}$ nearly attains the Welch--Cauchy--Schwarz lower bound $D_X^2 / d_T$, namely
+\[
+d_T \cdot \frac{1}{\#\bar{G}} \sum_{s \in \bar{G}} \|P^* \rho(s) P\|^2 \le (1 + \varepsilon)\, D_X^2.
+\]
+\end{enumerate}
+By Cauchy--Schwarz in the Hilbert--Schmidt space, (i) and (ii) imply that for every proper subspace $F \subset \mathcal{T}$ of relative dimension $\alpha = \dim_{\C} F / d_T$, some translate $e_0 \rho(s) P$ has preimage of $F$ of dimension at most $\bigl(\frac{1+\alpha}{2} + \frac{3}{2}\varepsilon\bigr) D_X$. A greedy covering argument then produces a small set $t \subset \bar{G}$ whose translates span all but a share $16\varepsilon = 2b^{-2}$ of $\mathcal{T}$, and passing from $\mathcal{S}_{\mathrm{all}}$ to the ramified subspace $\mathcal{S}$ costs at most an additional $2b^{-2}$ share because $\mathrm{codim}_{\mathcal{S}_{\mathrm{all}}}\mathcal{S} \le \frac{f}{N-1} D_X$ is tiny.
+
+\subsection{Main result: Theorem~B}
+
+We now state the main theorem of this paper in complete, self-contained form. All objects, parameters, and normalizations are those of Paper~I~\cite{PaperI} (summarized in Subsection~\ref{subsec:pIII-notation}).
+
+\begin{theoremB}[Enough forms]\label{thm:B}
+Let $P$ be admissible parameters and let $D$ be admissible data over a CM field $E$ containing a primitive $5040$-th root of unity and carrying Weil data, in the sense of Paper~I~\cite{PaperI}. Let $b = e^{\log b} \ge 1000$ be the archimedean weight parameter at the $b$-places of $D$, let $\bar{G} = \prod_{i \in \{0,1\}} \prod_{w \in \mathcal{W}_i} \mathrm{GL}_r(\mathbb{F}_w)$ be the finite level group above the two auxiliary level primes $p_0, p_1$, let $\mathcal{T} = e_0 \mathcal{M}(Y_0)$ be the space of good target forms of principal level on $Y_0$ with dimension $d_T = \dim_{\C}\mathcal{T}$, let $\mathcal{S} \subset \mathcal{S}_{\mathrm{all}}$ be the space of ramified source forms, and for $s \in \bar{G}$ let
+\[
+\mathfrak{p}_s = c_B\, c_{\mathrm{ss}}^{-1}\, (\#\bar{G})\, e_0 \rho(s) \mathcal{P}\big|_{\mathcal{S}} : \mathcal{S} \longrightarrow \mathcal{T}
+\]
+be the $s$-translate of the normalized Poincar\'e map. Then:
+\begin{enumerate}[label=(\arabic*)]
+\item $d_T \ge 1$; and
+\item there exists a finite subset $t \subset \bar{G}$ such that
+\begin{align*}
+(\# t)\, \dim_{\C}\mathcal{S} &\le 5\, d_T \log(1 + 2b^2), \\
+\dim_{\C}\!\left(\sum_{s \in t} \mathfrak{p}_s(\mathcal{S})\right) &\ge \left(1 - \frac{4}{b^2}\right) d_T.
+\end{align*}
+\end{enumerate}
+\end{theoremB}
+
+The proof of Theorem~B is completed in Section~\ref{sec:thmB}, assembling the global second-moment estimates of Section~\ref{sec:secondmoment}, the analytic inputs and near-isometry theorem of Section~\ref{sec:spanning}, and the abstract spreading and greedy-covering lemmas of Section~\ref{sec:thmB}.
+
+\subsection{Architecture and roadmap of the paper}
+
+The paper is organized in strict bottom-up order into two parts.
+
+\emph{Part~I (Sections~\ref{sec:unfolding-inputs}--\ref{sec:remaining-terms}): Unfolding, bad types, main term, and remaining terms.}
+\begin{itemize}
+\item \textbf{Section~\ref{sec:unfolding-inputs}} establishes the equality of Hecke multiplicities between good forms on $Y_0$ and good forms on the definite space $W_m$ (via the theta correspondence~\cite{Weil,Rallis,KR} and trace comparisons~\cite{Labesse,Shin}), yielding the mass-formula bound (B4), together with the unfolding inputs (U1)--(U3) and the square-expansion inputs (E1a)--(E1b).
+\item \textbf{Section~\ref{sec:unfolding}} constructs the Poincar\'e series attached to admissible filling data $S$ and proves the Petersson unfolding theorem (Theorem~\ref{thm:petersson-poincare}), expressing the matrix blocks of $P_s = P^* \rho(s) P$ as normalized amplitude sums over rational elements $\gamma$ lying over $(c,s,c')$.
+\item \textbf{Section~\ref{sec:positivetype}} develops the finite-group harmonic analysis of functions of positive type on finite groups acting on $\mathbb{F}_q^n$, proving the singular-minor bound (Theorem~\ref{thm:singular-minor}) used to show that non-open elements carry negligible second-moment mass.
+\item \textbf{Section~\ref{sec:badtypes}} applies Green's character theory of $\mathrm{GL}_r(\mathbb{F}_q)$~\cite{Green} to count allowed and primitive polynomials of degree $r$, proving that the central idempotent $g_i \in \C[\bar{G}_i]$ of good types satisfies $\re(1 - g_i)(1) \le \frac{1}{2}b^{-8}$ (Theorem~\ref{thm:bad-share} and Proposition~\ref{prop:B3}).
+\item \textbf{Sections~\ref{sec:mainterm-inputs} and~\ref{sec:mainterm}} establish the Kloosterman unfolding, Siegel's step (E2), and the global one-sided Poisson sieve (E3)--(E4) built on the local floor-and-shell sieves of Paper~II~\cite{PaperII}, bounding the link second moment on open elements (Theorem~\ref{thm:link-bound}).
+\item \textbf{Sections~\ref{sec:remaining-inputs} and~\ref{sec:remaining-terms}} treat the off-diagonal remaining terms via Schur's test and orbit bounds (RT1), the three-step link gain (RT2), and Siegel's lemma for sublattice and pair counts (RT3), establishing Estimates~(E1c) and~(E5).
+\end{itemize}
+
+\emph{Part~II (Sections~\ref{sec:secondmoment}--\ref{sec:thmB}): Second moments, spanning theorem, and final assembly of Theorem~B.}
+\begin{itemize}
+\item \textbf{Section~\ref{sec:secondmoment}} introduces the amplitude-block framework and the unitary Bessel translation representation $r_\psi$ of the reduced Bessel subgroup $\bar{R}_0 \subset \bar{G}$ (Lemma~\ref{lem:rpsi}). Assembling the square-expansion estimate~(E1) (Proposition~\ref{prop:e1-square-expansion}) and the near-Bessel bound~(M4) (Lemma~\ref{lem:m4}) from Part~I, it deduces the near-Bessel second-moment bound (B2)(a) and the near-isometry defect $\|P^*P - 1\|^2 \le b^{-12} D_X$ (B2)(b), whence $\|P^*P\|^2 \le 2 D_X$. Combining positive type (Lemma~\ref{lem:positive-type}), scalar-coset counting, the fixer estimates (M1)--(M3), and the non-open bound (Lemma~\ref{lem:not-open}) via a maximizer over fixer subgroups, it proves the global second-moment bound $\sum_{s \in \bar{G}} \|P_s\|^2 \le (1 + 9b^{-4}) \mathcal{D}_{\mathrm{main}}$ (Theorem~\ref{thm:second-moment}, i.e.\ (B2)(c)).
+\item \textbf{Section~\ref{sec:spanning}} deduces the dimension bound $d_T \le \#\bar{G} \cdot \mathrm{deg} \cdot \mathrm{mass}_r$ (Lemma~\ref{lem:dT-mass}), bounds the contribution of bad types $\|(1-e_0)P\|^2 \le 4b^{-4} D_X$ (Lemma~\ref{lem:bad-part}) by combining a convolution contraction on $\bar{G}$ with an $L^2$-estimate for the conjugate-averaged unipotent character $\psi_U^\natural$, proves that $e_0 P$ is a near isometry with error $5b^{-4}$ (Theorem~\ref{thm:near-isometry}), and establishes Proposition~\ref{prop:spanning-inputs}.
+\item \textbf{Section~\ref{sec:thmB}} develops the self-contained finite-dimensional Hilbert--Schmidt theory of near isometries and spreading maps: the one-translate lemma (Lemma~\ref{lem:onetranslate}), the greedy covering lemma (Lemma~\ref{lem:fewmaps}), and the subspace restriction estimate. Applying them to Proposition~\ref{prop:spanning-inputs} and passing from $\mathcal{S}_{\mathrm{all}}$ to $\mathcal{S}$ completes the proof of Theorem~B.
+\end{itemize}
+
+\subsection{Notation and conventions imported from Papers~I and~II}\label{subsec:pIII-notation}
+
+Throughout Paper~III we adhere to the conventions of~\cite{PaperI,PaperII}.
+\begin{itemize}
+\item \emph{Field, shape, and scale parameters.} $E$ is a CM field with totally real subfield $E^+$ of degree $f = [E^+:\Q]$ and CM type $\Phi$; $E$ contains a primitive $5040$-th root of unity and carries Weil data. The hermitian shape has parameters $\varrho \ge 10^5$, $n = \varrho + 1$, $k \ge 1000(2\varrho+2)^9 = 512\,000\,n^9$ (in particular $k \ge n + 2 \cdot 10^9 n^4$ and $k f \ge 40$), and total rank $r = 2\varrho + k + 1$. The large scale parameter is $b \ge 1000$.
+\item \emph{Level primes and residue groups.} The principal level prime is $N$ and the two auxiliary split primes are $p_0, p_1$ with $b^{10} \le p_i \le b^{11}$ and $M = p_0 p_1 \le b^{23}$. For each $i \in \{0,1\}$, $\mathcal{W}_i$ is a set of $f$ places of $E$ above $p_i$, each with residue field $\mathbb{F}_w$ of cardinality $p_i$. We set $\bar{G}_i = \prod_{w \in \mathcal{W}_i} \mathrm{GL}_r(\mathbb{F}_w)$ and $\bar{G} = \bar{G}_0 \times \bar{G}_1$.
+\item \emph{Filling data, classes, and Bessel coordinates.} Associated to admissible data $D$ is an admissible filling $S$ of shape $(\varrho, k)$ with finite set of classes $\mathcal{C}$ (double cosets of the definite unitary group $U(X_0)$ at the chosen level, with representatives $h_c$) and finite set of archimedean Bessel coordinates $\mathcal{I}$. The source Hilbert space is $\C^{\mathcal{C} \times \mathcal{I}}$ of dimension $D_X = (\#\mathcal{C})(\#\mathcal{I}) = \dim_{\C}\mathcal{S}_{\mathrm{all}}$, equipped with its standard orthonormal basis $\{e_{(c,i)}\}$.
+\item \emph{Bessel subgroup, covolume, and second-moment scales.} Let $R_0 \subset G(E)$ be the rational Bessel subgroup (semidirect product of the block unitriangular unipotent radical $U$ and $U(X_0)$), and let $\bar{R}_0 \subset \bar{G}$ be the reduction of the integral points of $R_0$. Let $\nu > 0$ be the common covolume of the rational unipotent lattices $U_c$, $\mathrm{deg} > 0$ the product over $v \in \Phi$ of the local Bessel formal degrees (from Paper~II~\cite{PaperII}), and $\mathrm{mass}_r > 0$ the mass of the genus of the standard hermitian lattice of rank $r$. We write
+\[
+\mathcal{D}_{\mathrm{id}} = (\#\bar{R}_0)\, D_X, \qquad
+\mathcal{D}_{\mathrm{main}} = \frac{D_X^2}{\mathrm{deg} \cdot \mathrm{mass}_r}.
+\]
+Admissibility of $S$ includes the scale inequality $b^{11kf}\mathcal{D}_{\mathrm{id}} \le \mathcal{D}_{\mathrm{main}}$.
+\item \emph{Hilbert--Schmidt norm.} For any linear map $A : S \to T$ between finite-dimensional complex Hilbert spaces, $\|A\|$ denotes its Hilbert--Schmidt norm, $\|A\|^2 = \mathrm{tr}(A^* A)$, and $\langle A, B\rangle_{\mathrm{HS}} = \mathrm{tr}(A^* B)$ denotes the Hilbert--Schmidt inner product.
+\end{itemize}

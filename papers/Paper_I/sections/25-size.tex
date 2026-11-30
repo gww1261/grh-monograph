@@ -1,0 +1,115 @@
+\section{Sizes: short forms, the archimedean size of the chain, good parts}\label{sec:size}
+
+\subsection{Prime sums prime by prime}
+For a prime $p$, $y\ge0$ and $\sigma\in\Phi$ let $s_p(y,\sigma)=v(\pi_p)\sum_{e\in I_p}\pos{y/p^e-\kappa(-p^e\sigma)}$, and
+$\mathrm{gain}_p=m\bigl(\sum_{\tau\in\Phi_a}s_p(a,\tau)+k\sum_\sigma s_p(\kappa(\sigma),\sigma)\bigr)$.
+
+\begin{lemma}\label{lem:gain-identity}
+(i) $s_{\rm fin}(y,\tau)=2\sum_{p<x_1,\ \chi_K(p)\ne1}\log p\cdot s_p(y,\tau)$ for $y\in\{a\}\cup\{\kappa(\sigma)\}$. (ii) Hence
+$2\sum_p\mathrm{gain}_p\log p=m\sum_{\tau\in\Phi_a}s_{\rm fin}(a,\tau)+mk\sum_\tau s_{\rm fin}(\kappa(\tau),\tau)$, and
+\[
+\main-m\,\rem+2\sum_p\mathrm{gain}_p\log p=m\,\#\Phi_a\,s_{\rm main}+mk\sum_\tau s_\infty(\kappa(\tau)).
+\]
+\end{lemma}
+\begin{proof}
+(i) Group $\sum_{n\le a}\Lambda_K(n)\pos{y/n-\kappa(-n\tau)}$ by the prime $p$ of which $n=p^e$ is a power: $\Lambda_K(p^e)=\log p\,(1-\chi_K(p^e))$, which is $0$ for split $p$, $2\log p$ for odd
+$e$ and $0$ for even $e$ if $p$ is inert, and $\log p$ if $p=d$; by the definitions of $I_p$ and $v(\pi_p)$ this is $2\log p\cdot v(\pi_p)\mathbf 1[e\in I_p]$. Terms with $n\ge x_1$ vanish, since
+$\kappa\ge a/x_1\ge y/n$. (ii) The first identity is (i) summed with the weights of $\mathrm{gain}_p$. For the second insert $\main=mk\sum_\tau(s_\infty(\kappa(\tau))-s_{\rm fin}(\kappa(\tau),\tau))$ and
+$\rem=\sum_{\tau\in\Phi_a}(s_{\rm fin}(a,\tau)-s_{\rm main})$ (Definition~\ref{def:amounts}); the prime sums cancel.
+\end{proof}
+
+\begin{lemma}\label{lem:excess}
+We have $s_\infty(a)-s_{\rm main}\le a\log(\bar\kappa M\,\mathrm{rd}_E/2\pi)+1+\frac12\log a$, and
+\[
+\#\Phi_a\bigl[m(s_\infty(a)-s_{\rm main})-a\log N\bigr]\;\le\;32fa\log b.
+\]
+\end{lemma}
+\begin{proof}
+Stirling: $\log a!\le a\log a-a+\frac12\log a+1$. With $s_\infty(a)=\log a!+a\log(M/\Omega)$, $s_{\rm main}=a(\log(a/\bar\kappa)+c_1)$, and $\log\Omega=-1-c_1+\log(2\pi/\mathrm{rd}_E)$ (Chowla--Selberg normalisation of $\Omega$ with $c_1=-\gamma-1+\re(L'/L(1,\chi_K))$, Definition~\ref{def:amounts}), the
+terms in $a\log a$, $a$, and $c_1$ cancel and the first bound follows. By Definition~\ref{def:data}, the level satisfies
+$\log N\ge m\log\bar\kappa+(m-1)\log(M\,\mathrm{rd}_E/2\pi)-\frac{15}2\log b$. Hence
+\[
+m(s_\infty(a)-s_{\rm main})-a\log N\;\le\;a\log\frac{M\,\mathrm{rd}_E}{2\pi}+\frac{15}2a\log b+m\Bigl(\frac12\log a+1\Bigr).
+\]
+Using $\log(M\,\mathrm{rd}_E/2\pi)\le23\log b$ (Proposition~\ref{prop:scale-ledger}(c)) and $m(\frac12\log a+1)\le a\log b$ gives $m(s_\infty(a)-s_{\rm main})-a\log N\le\frac{63}2a\log b\le32a\log b$; multiplying by $\#\Phi_a\le f$ yields the claimed inequality.
+\end{proof}
+
+\subsection{The size of the chain}
+Recall from Section~\ref{sec:sizeinputs} that for lift $j$, ${S_{\mathrm{row}}}_j=\sum_\tau\sum_{i<n_j}s_\infty(\lambda_{\tau,i})$ is the sum of $s_\infty$ over the row lengths of its diagram, and $S_{\mathrm{ch}}=m\bigl(\#\Phi_a\,s_\infty(a)+k\sum_\tau s_\infty(\kappa(\tau))\bigr)$.
+
+\begin{itemize}
+\item[(Z1)] (\emph{One kernel}; proved as Proposition~\ref{prop:Z1}.) For $j<m$, a translation $t$, finite points $g,g'$ and
+$\sigma\in\mathrm{Aut}(\C)$, the jet map of $\omega(g,g')\Phi_{\mathrm{tr}}(t,j)$ multiplies the norms $\sqrt{\mathcal{N}_{W}}$ of $\sigma$-conjugates by at most
+$\exp(x^{50}+\frac12{S_{\mathrm{row}}}_j)$. Idea: $\sigma$ acts on jets through a $\sigma$-semilinear map $L$ of the Weil representation at a scale $t$ with $|t|^2=1/\Omega$; the conjugated jets are Gaussian integrals of a polynomial against the moved vacuum, whose values are bounded by
+$\exp(c(q_1n+1)^2)$; a homogeneous Schur entry of degree $\lambda$ contributes $\log\lambda!+\lambda\log(M/\Omega)=s_\infty(\lambda)$ row by row.
+\item[(Z3)] (\emph{Restriction}; proved as Proposition~\ref{prop:Z3}.) Restricting from $X_m$ to $Y_m$ saves $a\log N$ at each $a$-place: the long rows of length $a$
+at the $a$-places are read on the last coordinate, which the restriction divides by the normalising power of $N$.
+\end{itemize}
+
+\begin{lemma}\label{lem:chainsize}
+$\sum_{j<m}{S_{\mathrm{row}}}_j\le S_{\mathrm{ch}}+\frac12faL^3$, and
+$S_{\mathrm{ch}}-\#\Phi_a\,a\log N\le\main-m\,\rem+2\sum_p\mathrm{gain}_p\log p+32fa\log b$.
+\end{lemma}
+\begin{proof}
+First (proved in full as Lemma~\ref{lem:rowsize}): row $0$ has main length $a$ at the $a$-places, rows $0<i<k$ have main length $\kappa(\tau)$, the others $0$; the excess of a row over its main length
+(its \emph{slack}) adds up to at most $b+a/x_1+n_j r^{16}$ per place, and each box of slack costs at most $25\log b$ since rows have length
+$\le2a$; over the $mf$ pairs $(j,\tau)$ this is $O(mfb\log b)\le\frac12faL^3$. Second: by Lemma~\ref{lem:gain-identity},
+$S_{\mathrm{ch}}=\bigl(\main-m\rem+2\sum\mathrm{gain}_p\log p\bigr)+m\#\Phi_a(s_\infty(a)-s_{\rm main})$, and Lemma~\ref{lem:excess} bounds the last term minus $\#\Phi_aa\log N$.
+\end{proof}
+
+\begin{theorem}\label{thm:chain-size}
+Let $\Psi$ be a chain datum of the trivial twist, $\sigma\in\mathrm{Aut}(\C)$, and $\varphi$ a source form whose values have $\|\sigma\varphi(g)\|^2\le e^B$. Then the values of $\sigma(B_{1,\Psi}\varphi)$ have squared norm $\le\exp\bigl(B+\main-m\,\rem+2\sum_p\mathrm{gain}_p\log p+faL^3\bigr)$ (and the same bound holds for the restricted un-glued chain whenever $\Psi$ is a weak chain datum of the trivial twist).
+\end{theorem}
+\begin{proof}
+A composite lift is a restricted chain of the expansion of its glued tensor. A value of the chain at $\mathrm{diag}(y,1)$ is a
+sum over $m$-tuples of classes (at most $\exp(x^{30})$ classes per stage at levels containing the principal level, hence at most $\exp(mx^{30})$ tuples) and over $t$ of $\Psi(t)$ times products of $m$ kernels; $\sum_t\|\sigma\Psi(t)\|\le e^{x^{60}}$. By
+(Z1) each product multiplies norms by $\le\exp(mx^{50}+\frac12\sum_j{S_{\mathrm{row}}}_j)$, while (Z3) multiplies squared norms by $\le\exp\bigl(x^{70}-(\#\Phi_aa-\frac12fm\Delta)\log N\bigr)$.
+Squaring and using Lemma~\ref{lem:chainsize}, the exponent is $\le B+\main-m\rem+2\sum\mathrm{gain}_p\log p+\frac12faL^3+32fa\log b+x^{70}+\frac12fm\Delta\log N+2(mx^{30}+x^{60}+mx^{50})$, and all terms after $2\sum\mathrm{gain}_p\log p$ sum to at most $faL^3$.
+\end{proof}
+
+\subsection{Short forms}
+A form is \emph{$B$-short} if its values are integral for Weyl's lattice at every $p$-adic embedding and all their $\mathrm{Aut}(\C)$-conjugates have squared norm $\le B$.
+\begin{itemize}
+\item[(Z2)] (proved as Proposition~\ref{prop:Z2}.) At a free level $K\subset J^\circ$ (trivial stabilisers), the forms of weight $(\kappa,e)$ are spanned by the $B$-short ones once
+$B\ge C^{6M'}$, $C=6N_0(fn)^2$, $N_0\in\mathfrak d_E\cap\N$, $M'\ge nf+\#\mathrm{boxes}$. Idea: a form is a sum of delta forms at the classes; at a class $c$ take a short basis $Y_c$ of the
+lattice of $c$ and the vectors $Y_c\cdot\mathrm{ev}_{W}(y)$, $y$ with root-of-unity entries; they are integral, short, and span.
+\end{itemize}
+
+\begin{lemma}\label{lem:ramified-range}
+For each $w\mid\pi_N$ let $z_w$ be a scaling at $w$ of order $N-1$ modulo $w$ and $T_w$ its action on source forms. Then the ramified source forms are the image of $\prod_{w\mid\pi_N}(1-T_w)$.
+\end{lemma}
+\begin{proof}
+$T_w^{N-1}=1$ on source forms (a power $z_w^i\in\mathrm{level}(X_0)$ forces $N-1\mid i$). With $r=N-1$, $r-\sum_{i<r}T_w^i=\sum_{i<r}(1-T_w^i)$ is divisible by $1-T_w$ in the commutative group algebra,
+and it acts as $r$ on forms of mean zero; so a form of mean zero for every $w$ lies in the image. Conversely $\sum_iT_w^i(1-T_w)=1-T_w^r=0$.
+\end{proof}
+
+\begin{proposition}[Short source forms and the size of the chain]\label{prop:size}
+The ramified source forms are spanned by \emph{short} forms $\phi$: integral at every $\iota$, and such that for every chain datum $\Psi$ of the
+trivial twist, every $\sigma\in\mathrm{Aut}(\C)$ and every finite adelic point $g$ of $U(Y_m)$, the squared Weyl norm of $\sigma(B_{1,\Psi}\phi(g))$ is at most
+$\exp\bigl(\main-m\,\rem+2\sum_{l}\mathrm{gain}_l\log l+2faL^3\bigr)$, the sum over the non-split primes $l<x_1$.
+\end{proposition}
+
+\begin{proof}[Proof of Proposition~\ref{prop:size}]
+The level of $X_0$ is free (F2). By (Z2) with $N_0=q_1d$ and $M'\le kf+fa$, the source forms are spanned by $Z$-short forms with $\log Z\le faL^3/2$. By
+Lemma~\ref{lem:ramified-range}, the images under $\prod_w(1-T_w)$ span the ramified forms; a right translate preserves integrality and norms, so these images are $4^fZ$-short.
+Theorem~\ref{thm:chain-size} with $B=\log(4^fZ)\le faL^3$ gives the bound $\exp(\main-m\rem+2\sum\mathrm{gain}_l\log l+2faL^3)$.
+\end{proof}
+
+\subsection{Good parts}
+Let $\bar G=\prod_wGL_r(\mathbb F_w)$ over the chosen places and $e_0\in\C[\bar G]$ the central idempotent of the good representations.
+
+For a form $F\in\mathcal F(Y_m)$, write $\|F\|_\sigma^2:=\sum_c \mathcal N_W(\sigma(F(c)))$ for the global squared Weyl norm summed over the finite double-coset classes $c$ of $U(Y_m)$ at the standard level.
+
+\begin{proposition}[Passage to target forms]\label{prop:goodproj}
+For $z=c_{\rm ss}^{-1}\mathcal P\phi$ and $g\in\bar G$, the target form $y=\#\bar G\cdot e_0\,g\,z$ satisfies: if every value of $\sigma\Theta_1z$ has squared
+Weyl norm $\le e^{B}$, then $\|\Theta_1y\|_\sigma^2\le e^{x^{99}+B}$; and $\Theta_\vartheta y$ is a combination, with the coefficients of $\#\bar G e_0$ (integral),
+of right translates of $\Theta_\vartheta z$, so integrality of (a multiple of) $\Theta_\vartheta z$ passes to $\Theta_\vartheta y$.
+\end{proposition}
+
+\begin{proof}[Proof of Proposition~\ref{prop:goodproj}]
+\emph{Formula}: expanding $e_0=\sum_te_0(t)t$, the lower chain commutes with $\bar G$ acting by right translations through
+$\iota_{1}$, so $\Theta(\#\bar G e_0sz)(g)=\sum_{t\in\bar G}\#\bar Ge_0(t)\,\Theta z(g\cdot\iota_{1}(ts))$.
+\emph{Integrality}: $\#\bar Ge_0(t)$ is a sum of products of character values, an algebraic integer; the translates are by integral points,
+which preserve gauges; gauges are ultrametric. \emph{Size}: $\#\bar G\,\sigma(e_0)(t)$ is the character of a representation of dimension $\le\#\bar G$,
+so $|\sigma e_0(t)|\le1$; each value is a sum of $\#\bar G$ terms of norm $\le\#\bar G e^{B/2}$, and the class sum has at most $e^{x^{30}}$ classes, while $4\log\#\bar G+x^{30}<x^{99}$. Hence $\|\Theta_1y\|_\sigma^2\le e^{x^{99}+B}$.
+\end{proof}

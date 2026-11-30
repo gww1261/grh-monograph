@@ -1,0 +1,648 @@
+\section{Deep-level vanishing (A4)}\label{sec:deeplevel-and-gaps}
+
+In this section we establish input~(A4) of the auxiliary-form construction: at a sufficiently deep principal congruence level $J(\mathfrak{b})$ on $\tilde{Y}_0^0 = Y_0 \oplus E\tilde{e}$, there exists an archimedean point $g \in U(\tilde{Y}_0^0)(F_\infty)$ such that any automorphic form of level $J_M$ on $Y_0$ orthogonal to the restrictions to $U(Y_0)$ of all $g$-translates of forms of level $J(\mathfrak{b})$ on $\tilde{Y}_0^0$ vanishes identically. Related nonvanishing arguments via Poincar\'e series of deep level and restriction to subgroups of Burger--Sarnak type are well known in the literature on periods of automorphic forms.
+
+Throughout this section, $E$ is the CM field of admissible data as in \cite{PaperI}, with totally real subfield $F$, set of infinite places $\Phi$ of cardinality $f = |\Phi|$, and ring of integers $\mathcal{O}_E$. We assume $E$ contains a primitive $5040$-th root of unity. For each infinite place $w \in \Phi$, we write $|\cdot|_w$ for the corresponding complex absolute value on $E$ and $\iota_w : E \hookrightarrow \C$ for the complex embedding. Given a finite index set $n$ and a sign tuple $s : n \to \{\pm 1\}$, we denote by $U(s) = U(\operatorname{diag}(s))$ the real unitary group of signature $s$, by $G_\infty(E,s) = \prod_{w \in \Phi} U(s)$ its product over the infinite places, by $G_f(E,n)$ the finite adelic unitary group, and by $G(E,s) = G_\infty(E,s) \times G_f(E,n)$ the full adelic group. For a Hermitian space $V$ over $E$ of index set $n$ and signature $s$, we write $\Gamma_V \subset G(E,s)$ for its group of rational points, $[U(V)] = \Gamma_V \backslash G(E,s)$ with quotient Haar measure $dh$, and $K_V(a) \subset G_f(E,n)$ for the principal congruence subgroup of integral finite points congruent to $1$ modulo a nonzero integer $a \in \mathcal{O}_E$.
+
+For an integer vector $\lambda : n \to \Z$ representing twice a Harish-Chandra parameter on $U(s)$, we say that $\lambda$ has \emph{large gap for $B \in \N$} if its entries are distinct, have the parity of $|n| - 1$, and any two entries of opposite signs differ by at least $2(500|n|^3 + B)$. We write $\phi_\lambda : U(s) \to \C$ for the Flensted-Jensen discrete-series matrix coefficient of \cite{PaperII}, $d(\lambda) > 0$ for its formal degree, and $e_\lambda(g) = d(\lambda)\overline{\phi_\lambda(g)}$ for the local type kernel; globally, for a family $\ell = (\ell_w)_{w \in \Phi}$, we set
+\[
+  e_\ell(g) = \prod_{w \in \Phi} e_{\ell_w}(g_w)
+  = \prod_{w \in \Phi} d(\ell_w)\,\overline{\phi_{\ell_w}(g_w)}
+  \qquad (g \in G_\infty(E,s)).
+\]
+Right convolution of a function $F$ on $G(E,s)$ by an integrable function $\psi$ on $G_\infty(E,s)$ is defined by
+\[
+  (\psi * F)(x) = \int_{G_\infty(E,s)} \psi(r)\,F(x(r,1))\,dr.
+\]
+For a point $x \in G(E,s)$, we write $V_x$ for the Hermitian space $V$ with its adelic frame shifted by $x$, $L(V_x)$ for its base lattice, $v_{x,\infty} \in \C^{\Phi \times n}$ for the archimedean coordinate vector of a rational vector $v \in V(E)$ at $x$ (equipped with the Euclidean norm $\|\cdot\|_2$), and $\lambda_1(V_x) = \min\bigl(1, \inf_{0 \neq v \in L(V_x)} \|v_{x,\infty}\|_2\bigr)$ for the first minimum of $V_x$ cut off at $1$.
+
+\subsection{Input (A4): deep-level vanishing on \texorpdfstring{$\tilde{Y}_0^0$}{Y-tilde}}\label{subsec:a4-deeplevel}
+
+\subsubsection{Steepness of the discrete-series parameters}
+
+Let $Y_0$ be the base Hermitian space of rank $r$ with $\varrho$ hyperbolic planes, and let $\tilde{Y}_0^0 = Y_0 \oplus E\tilde{e}$ be its orthogonal sum with the standard positive line of rank $1$. We index the two spaces by $z \in \{0,1\}$, with $z=0$ for $Y_0$ and $z=1$ for $\tilde{Y}_0^0$, so the rank is $N = r + z$. Let $k$ be the rank of the source space $X_0$, let $\Delta$ be the gap parameter of the admissible data, and let $\kappa_j(\tau) = \kappa(\tau) + (j + \tfrac{1}{2})\Delta$ be the $j$-th lift weight at an infinite place $\tau \in \Phi$, with $B_\tau = \kappa_0(\tau)$. Let $\ell_{z,\tau}$ be twice the Harish-Chandra parameter at node $(0,0)$ of grid $z$ and place $\tau$, and let $\mu_{z,\tau}$ denote the highest weight of its lowest $K$-type.
+
+\begin{lemma}[Signed count for the lowest $K$-type]\label{lem:steep-signed-count}
+Fix $z \in \{0,1\}$ and $\tau \in \Phi$, and let $\nu : I_z \xrightarrow{\sim} \{0,1,\dots,N-1\}$ be a numbering of the basis index set $I_z$ of $Y_0$ ($z=0$) or $\tilde{Y}_0^0$ ($z=1$), where $N = r + z$. Suppose that for every $x \in I_z$, the sign $s_z(x) \in \{\pm 1\}$ is $+1$ if $\nu(x) + 1 < k$ and $(-1)^{\nu(x)+1-k}$ otherwise, and that
+\[
+  \ell_{z,\tau}(x) = 2\lambda^{\mathrm{tgt}}_\tau(\nu(x)) + z,
+\]
+where $\lambda^{\mathrm{tgt}}_\tau(i)$ denotes the $i$-th target parameter at $\tau$. For any $y \in I_z$, set
+\[
+  L(y) = 2\lambda^{\mathrm{tgt}}_\tau(\nu(y)) + z - 2\mu_{z,\tau}(y) \in \Z.
+\]
+Then $|L(y)| \le N$, and whenever $\nu(y) + 1 < k$ (a near index),
+\[
+  L(y) + N = N + \min(N,k) - 1 - 2\nu(y) - \bigl((N - k)_+ \bmod 2\bigr),
+\]
+where $u_+ = \max(u, 0)$.
+\end{lemma}
+
+\begin{proof}
+Recall from \cite{PaperII} that for any regular parameter $\ell$ with signs $s$, twice the lowest $K$-type weight satisfies $2\mu(y) = \ell(y) - 2\rho_c(y) + 2\rho_n(y)$, where $2\rho_c(y)$ (respectively $2\rho_n(y)$) is the number of indices $x$ with $s(x) = s(y)$ (respectively $s(x) \neq s(y)$) and $\ell(x) < \ell(y)$ minus the number with $\ell(x) > \ell(y)$. Transporting along the bijection $\nu : I_z \xrightarrow{\sim} \{0,\dots,N-1\}$ and noting that $s_z(x) = s_z(y)$ holds if and only if $(\nu(x) + 1 - k)_+ \equiv (\nu(y) + 1 - k)_+ \pmod{2}$ (where $u_+ = \max(u,0)$), we obtain
+\[
+  L(y) = \sum_{i=0}^{N-1} c(\nu(y), i),
+\]
+where for $a, i \in \N$,
+\[
+  c(a,i) = \operatorname{sgn}\bigl(\lambda^{\mathrm{tgt}}_\tau(a) - \lambda^{\mathrm{tgt}}_\tau(i)\bigr)
+  \cdot (-1)^{(i+1-k)_+ + (a+1-k)_+}.
+\]
+Note that $|c(a,i)| \le 1$ for all $a, i$. We prove by induction on $M \in \N$ that for every $a \in \N$,
+\[
+  \Bigl|\sum_{i=0}^{M-1} c(a,i)\Bigr| \le M
+\]
+and that whenever $a + 1 < k$ (writing $u_+ = \max(u, 0)$),
+\[
+  \sum_{i=0}^{M-1} c(a,i) + M = \bigl(M + \min(M,k) - 1 - 2a - ((M - k)_+ \bmod 2)\bigr)_+.
+\]
+For $M = 0$, both sides vanish (since $-1 - 2a < 0$). Now assume the claim for $M$. In passing from $M$ to $M+1$, we add $c(a,M)$, whose absolute value is at most $1$, so $|\sum_{i=0}^{M} c(a,i)| \le M + 1$ immediately by the triangle inequality.
+
+For the exact evaluation when $a + 1 < k$, we have $(a+1-k)_+ = 0$, and the admissible data satisfy $\Delta^2 \le \kappa_0(\tau)$ \cite{PaperI}. Consequently, every far target parameter ($i + 1 \ge k$, of the form $\Delta/2 - \kappa_j(\tau)$ with $1 \le j \le \Delta$) is strictly smaller than every near target parameter ($a + 1 < k$), while the near parameters are strictly decreasing in $a$. Thus:
+\begin{itemize}
+\item If $M < a$, then $\lambda^{\mathrm{tgt}}_\tau(M) > \lambda^{\mathrm{tgt}}_\tau(a)$ and $(M+1-k)_+ = 0$, so $c(a,M) = -1$, and adding $c(a,M) + 1 = 0$ matches the fact that $M + \min(M,k) - 1 - 2a$ increases by $2$ while still $\le 0$ for $M < a$ (or, for $M = a$, $c(a,a) = 0$ and the expression jumps from $0$ to $1$).
+\item If $a < M < k-1$, then $\lambda^{\mathrm{tgt}}_\tau(M) < \lambda^{\mathrm{tgt}}_\tau(a)$ and $(M+1-k)_+ = 0$, so $c(a,M) = +1$, increasing the sum plus $M$ by $2$, matching the increase of $M + \min(M,k)$ by $2$.
+\item If $M \ge k - 1$, then $\lambda^{\mathrm{tgt}}_\tau(M) < \lambda^{\mathrm{tgt}}_\tau(a)$ and $(M+1-k)_+ = M + 1 - k$, so $c(a,M) = (-1)^{M+1-k}$. Adding $c(a,M) + 1$ adds $2$ when $M + 1 - k$ is even and $0$ when $M + 1 - k$ is odd, which matches the change in $M - ((M-k)_+ \bmod 2)$ when $M$ increases by $1$ (with $\min(M,k)$ fixed at $k$ for $M \ge k$, and increasing from $k-1$ to $k$ at $M = k-1$ where $c(a,k-1) = +1$).
+\end{itemize}
+Evaluating at $M = N = r + z \ge k > a$ (so no truncation occurs, as $N + k - 1 - 2a - ((N-k) \bmod 2) \ge 0$) yields the claimed formula.
+\end{proof}
+
+\begin{definition}[Steep parameters]\label{def:steep}
+Let $I$ be a finite index set with signs $s : I \to \{\pm 1\}$, let $B > 0$, and let $e : I_0 \sqcup \{0,1,\dots,d-1\} \xrightarrow{\sim} I$ be a bijection. A doubled Harish-Chandra parameter $\ell : I \to \Z$ is called \emph{steep} with scale $B$ relative to $e$ if:
+\begin{enumerate}[label=(\roman*)]
+\item $s(e(x)) = +1$ and $\mu_\ell(e(x)) = 0$ for all $x \in I_0$;
+\item $s(e(i)) = (-1)^i$ for all $0 \le i < d$;
+\item $\mu_\ell(e(i')) < \mu_\ell(e(i))$ whenever $0 \le i < i' < d$;
+\item $\mu_\ell(e(i)) \in [-3B, -B]$ for all $0 \le i < d$.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[Steepness at $Y_0$ and $\tilde{Y}_0^0$]\label{prop:exists-isSteep}
+For each $z \in \{0,1\}$, let $I_0$ be the set of initial basis indices of $X_0$ other than the last, of cardinality $k - 1 = r - (2\varrho + 2)$. There exists a bijection
+\[
+  e_z : I_0 \sqcup \{0,1,\dots,2\varrho + 1 + z\} \xrightarrow{\sim} I_z
+\]
+such that at every infinite place $\tau \in \Phi$, the doubled parameter $\ell_{z,\tau}$ is steep with scale $B_\tau = \kappa_0(\tau)$ relative to $e_z$.
+\end{proposition}
+
+\begin{proof}
+Let $\nu : I_z \xrightarrow{\sim} \{0,\dots,N-1\}$ be the canonical numbering of the basis indices of node $(0,0)$ in grid $z$, where $N = r + z = (k - 1) + (2\varrho + 2 + z)$. Define $e_z$ by sending $x \in I_0 \cong \{0,\dots,k-2\}$ to $\nu^{-1}(x)$ and $i \in \{0,\dots,2\varrho+1+z\}$ to $\nu^{-1}(k - 1 + i)$. By definition of the grid signs and parameters \cite{PaperI}, for every $y \in I_z$ the hypotheses of Lemma~\ref{lem:steep-signed-count} hold at every $\tau \in \Phi$.
+
+Properties~(i) and~(ii) for the signs follow immediately from $s_z(y) = (-1)^{(\nu(y)+1-k)_+}$: for $y = e_z(x)$ we have $\nu(y) + 1 < k$, so $s_z(y) = +1$; for $y = e_z(i)$ we have $\nu(y) + 1 - k = i$, so $s_z(y) = (-1)^i$.
+
+For the near indices $y = e_z(x)$ ($x < k - 1$), the target parameter satisfies
+\[
+  2\lambda^{\mathrm{tgt}}_\tau(x) + z = k - 1 - 2x - \bigl((N - k) \bmod 2\bigr),
+\]
+which by Lemma~\ref{lem:steep-signed-count} equals $L(y) = 2\lambda^{\mathrm{tgt}}_\tau(x) + z - 2\mu_{z,\tau}(y)$ (since $\min(N,k) = k$). Hence $2\mu_{z,\tau}(e_z(x)) = 0$, verifying~(i).
+
+For the far indices $y = e_z(i)$ ($0 \le i < 2\varrho + 2 + z$), the target parameters are of the form $\lambda^{\mathrm{tgt}}_\tau(k-1+i) = \Delta/2 - \kappa_{j(i)}(\tau)$ with strictly increasing indices $1 \le j(0) < j(1) < \cdots \le \Delta$. Since consecutive $\kappa_j(\tau)$ differ by $\Delta$ and $|L(y)| \le N \ll \Delta$, we obtain
+\[
+  2\mu_{z,\tau}(e_z(i')) - 2\mu_{z,\tau}(e_z(i))
+  = 2\bigl(\kappa_{j(i)}(\tau) - \kappa_{j(i')}(\tau)\bigr) + L(e_z(i)) - L(e_z(i'))
+  \le -2\Delta + 2N < 0
+\]
+for $i < i'$, proving~(iii). Finally, using $\Delta^2 \le \kappa_0(\tau) = B_\tau$ and $\kappa_\Delta(\tau) \le 2B_\tau$, we have
+\begin{align*}
+  -3B_\tau &\le -2B_\tau - \frac{N + 1}{2} \le \mu_{z,\tau}(e_z(i))
+  = \frac{\Delta}{2} - \kappa_{j(i)}(\tau) + \frac{z - L(e_z(i))}{2} \\
+  &\le \frac{\Delta}{2} - (B_\tau + \Delta) + \frac{N + 1}{2} \le -B_\tau,
+\end{align*}
+since $j(i) \ge 1$ gives $\kappa_{j(i)}(\tau) \ge B_\tau + \Delta$ and $\Delta/2 + (N+1)/2 \le \Delta$ for the admissible parameters. This establishes~(iv).
+\end{proof}
+
+\subsubsection{Unfolding, real slices, and separation of last columns}
+
+We now work with a general Hermitian space $V$ over $E$ of index set $n$ and signature $s$, and its orthogonal sum $\tilde{V} = V \oplus \langle 1 \rangle$ with the standard positive line $\langle 1 \rangle$ (index set $n \sqcup \{\ast\}$ and signature $\tilde{s} = s \oplus 1$). Let $\iota : G(E,s) \hookrightarrow G(E,\tilde{s})$ denote the block embedding $h \mapsto \operatorname{diag}(h,1)$, and denote its archimedean component at each place by $\iota : U(s) \hookrightarrow U(\tilde{s})$.
+
+\begin{lemma}[Adelic unfolding]\label{lem:unfolding}
+Let $f \in L^1(G(E,s), \C)$. Then for every $\delta \in \Gamma_V$, the translate $h \mapsto f(\delta h)$ is integrable on $[U(V)]$, and
+\[
+  \sum_{\delta \in \Gamma_V} \int_{[U(V)]} f(\delta h)\,dh = \int_{G(E,s)} f(g)\,dg.
+\]
+\end{lemma}
+
+\begin{proof}
+The orbit map $\Gamma_V \times [U(V)] \to G(E,s)$, $(\delta, h) \mapsto \delta h$, is measure-preserving from the product of counting measure on $\Gamma_V$ and the quotient measure $dh$ on $[U(V)]$ to Haar measure $dg$ on $G(E,s)$. Applying Tonelli--Fubini to $f \in L^1(G(E,s))$ gives integrability of $h \mapsto f(\delta h)$ for every $\delta \in \Gamma_V$ and the stated sum-integral identity.
+\end{proof}
+
+\begin{definition}[Translated matrix coefficients and slice constant]\label{def:translated-coeff}
+For doubled Harish-Chandra parameters $\ell' = (\ell'_w)_{w \in \Phi}$ on $U(\tilde{s})$ and archimedean points $\alpha, \omega \in G_\infty(E,\tilde{s})$, define the translated matrix coefficient on $G_\infty(E,\tilde{s})$ by
+\[
+  c_{\ell',\alpha,\omega}(g) = \prod_{w \in \Phi} \overline{\phi_{\ell'_w}(\alpha_w^{-1} g_w \omega_w)}.
+\]
+For $A \in \N$, define the slice constant
+\[
+  C_{\mathrm{sl}}(A,\alpha,\omega)
+  = \prod_{w \in \Phi} \Bigl(\bigl(2(\|\alpha_w\|\,\|\omega_w\|)^2\bigr)^A
+    \cdot 16^A \operatorname{vol}\bigl(\{r \in U(s) : \|r - I\| \le 1\}\bigr)\Bigr),
+\]
+where $\|\cdot\|$ denotes the $\ell^2$-operator norm on complex matrices.
+\end{definition}
+
+\begin{lemma}[Decay of translated matrix coefficients]\label{lem:ds-translate-decay}
+Let $m$ be a nonempty finite index set, $s : m \to \{\pm 1\}$, $A \in \N$, and let $\lambda$ be a doubled parameter on $U(s)$ with large gap for $2A$. Then for all $\alpha, x, \omega \in U(s)$,
+\[
+  |\phi_\lambda(\alpha^{-1} x \omega)|
+  \le \bigl(2(\|\alpha\|\,\|\omega\|)^2\bigr)^A \left(\frac{2}{\|x\|}\right)^A \|x\|^{-A}.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $x = \alpha(\alpha^{-1}x\omega)\omega^{-1}$ and $\|\omega^{-1}\| = \|\omega\|$ in $U(s)$, submultiplicativity of the operator norm gives $\|x\| \le \|\alpha\|\,\|\alpha^{-1}x\omega\|\,\|\omega\|$. Dividing by $\|x\|\,\|\alpha^{-1}x\omega\| > 0$ yields
+\[
+  \frac{2}{\|\alpha^{-1}x\omega\|} \le \frac{2\|\alpha\|\,\|\omega\|}{\|x\|}.
+\]
+By the matrix-coefficient decay bound of \cite{PaperII} for large gap $2A$, we have
+\[
+  |\phi_\lambda(\alpha^{-1}x\omega)| \le \left(\frac{2}{\|\alpha^{-1}x\omega\|}\right)^{2A}.
+\] Substituting the preceding inequality and regrouping the square gives
+\[
+  |\phi_\lambda(\alpha^{-1}x\omega)|
+  \le \left(\frac{2\|\alpha\|\,\|\omega\|}{\|x\|}\right)^{2A}
+  = \bigl(2(\|\alpha\|\,\|\omega\|)^2\bigr)^A \left(\frac{2}{\|x\|}\right)^A \|x\|^{-A}. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Integrability and $L^1$-bound on real slices]\label{lem:slice-l1}
+Let $A \in \N$ satisfy $A > 8(|n| + 1)^2$, and let $\ell' = (\ell'_w)_{w \in \Phi}$ have large gap for $2A$ at every $w \in \Phi$. Let $\alpha, \omega, g \in G_\infty(E,\tilde{s})$, and suppose $t > 0$ satisfies
+\[
+  t \le \prod_{w \in \Phi} \|g_w \iota(r_w)\|
+  \qquad \text{for all } r \in G_\infty(E,s).
+\]
+Then the slice $r \mapsto c_{\ell',\alpha,\omega}(g\iota(r))$ is integrable on $G_\infty(E,s)$ and satisfies
+\[
+  \int_{G_\infty(E,s)} |c_{\ell',\alpha,\omega}(g\iota(r))|\,dr
+  \le C_{\mathrm{sl}}(A,\alpha,\omega)\,t^{-A}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $B_w = (2(\|\alpha_w\|\,\|\omega_w\|)^2)^A$ and $D_w(r_w) = (2/\|\iota(r_w)g_w^{-1}\|)^A$ for $r_w \in U(s)$. Since $\iota(r_w^{-1})g_w^{-1} = (g_w\iota(r_w))^{-1}$ has the same operator norm as $g_w\iota(r_w)$ in $U(\tilde{s})$, Lemma~\ref{lem:ds-translate-decay} applied at each place $w \in \Phi$ and multiplied over $w \in \Phi$ gives, for every $r \in G_\infty(E,s)$,
+\begin{align*}
+  |c_{\ell',\alpha,\omega}(g\iota(r))|
+  &\le \prod_{w \in \Phi} \left(B_w D_w(r_w^{-1}) \|g_w\iota(r_w)\|^{-A}\right) \\
+  &\le \left(\prod_{w \in \Phi} B_w D_w(r_w^{-1})\right) t^{-A}.
+\end{align*}
+Because $A > 8(|n|+1)^2$ and $\iota : U(s) \hookrightarrow U(\tilde{s})$ is a proper homomorphism, the local integral decay bound of \cite{PaperII} ensures that each $D_w$ is integrable on $U(s)$ with
+\begin{align*}
+  \int_{U(s)} D_w(r_w)\,dr_w
+  &\le 16^A \operatorname{vol}\bigl(\{r_w \in U(s) : \|\iota(r_w) - I\| \le 1\}\bigr) \\
+  &= 16^A \operatorname{vol}\bigl(\{r_w \in U(s) : \|r_w - I\| \le 1\}\bigr),
+\end{align*}
+using $\|\operatorname{diag}(r_w - I, 0)\| = \|r_w - I\|$. Since $r \mapsto c_{\ell',\alpha,\omega}(g\iota(r))$ is continuous and dominated by the integrable product majorant $t^{-A}\prod_w B_w D_w(r_w^{-1})$, it is integrable on $G_\infty(E,s)$. Integrating over $G_\infty(E,s) = \prod_w U(s)$ and using unimodularity ($r_w \mapsto r_w^{-1}$) yields the stated bound.
+\end{proof}
+
+\begin{lemma}[Block congruence and last columns]\label{lem:last-column-basic}\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item For any $a \in \mathcal{O}_E$ and $h \in G(E,s)$, we have $\iota(h)_f \in K_{\tilde{V}}(a)$ if and only if $h_f \in K_V(a)$.
+\item Call a rational vector $y \in \tilde{V}(E)$ a \emph{last column} of $\gamma \in G(E,\tilde{s})$ if for all $k \in G(E,s)$ and $u \in G(E,\tilde{s})$, the adelic coordinate vector of $y$ at $\tilde{V}_u$ equals the last column of the adelic matrix of $u^{-1}\gamma\iota(k)$. Every $\gamma \in \Gamma_{\tilde{V}}$ admits a last column $y \in \tilde{V}(E)$.
+\item If $\gamma, \gamma' \in G(E,\tilde{s})$ share a common last column $y$, then $\gamma^{-1}\gamma' \in \iota(G(E,s))$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(a) is immediate from the block-diagonal structure $\operatorname{diag}(h_f,1) - I = \operatorname{diag}(h_f - I, 0)$, since $0$ is divisible by $a$ in $\widehat{\mathcal{O}}_E$.
+
+For~(b), write $\gamma \in \Gamma_{\tilde{V}}$ as the image of a rational unitary matrix $g \in U(\tilde{V})(E)$ and set $y = g(0 \oplus 1) \in \tilde{V}(E)$. The vector $0 \oplus 1$ has adelic coordinates equal to the last standard basis vector $e_\ast$, which is fixed by $\iota(k)$ for every $k \in G(E,s)$. Shifting the frame by $u$ multiplies coordinates on the left by $u^{-1}$, so the coordinates of $y$ at $\tilde{V}_u$ are $u^{-1}\gamma\iota(k)e_\ast$.
+
+For~(c), applying the last-column property of $\gamma$ and $\gamma'$ at $k = 1$ and $u = \gamma$ shows that $(\gamma^{-1}\gamma')e_\ast = (\gamma^{-1}\gamma)e_\ast = e_\ast$. Since $\gamma^{-1}\gamma'$ preserves the Hermitian form on $\tilde{V} = V \oplus \langle 1 \rangle$ and fixes the last basis vector $e_\ast$, it preserves the orthogonal complement $V$ and acts as $1$ on $\langle 1 \rangle$; hence $\gamma^{-1}\gamma' = \iota(g)$ for a unique $g \in G(E,s)$.
+\end{proof}
+
+\begin{lemma}[Separation and length bounds for last columns]\label{lem:last-column-sep}
+Let $a \in \mathcal{O}_E \setminus \{0\}$ satisfy $|a|_w \ge R \ge 0$ for all $w \in \Phi$, and let $x \in G(E,s)$.
+\begin{enumerate}[label=(\alph*)]
+\item Suppose $y \neq y'$ are last columns of $\gamma, \gamma' \in G(E,\tilde{s})$, and there exist $k, k' \in G(E,s)$ such that $(\iota(x)^{-1}\gamma\iota(k))_f$ and $(\iota(x)^{-1}\gamma'\iota(k'))_f$ both lie in $K_{\tilde{V}}(a)$. Then
+\[
+  R\,\lambda_1(V_x) \le \|(y - y')_{\iota(x),\infty}\|_2.
+\]
+\item If $y_0$ is the last column of $1 \in G(E,\tilde{s})$, then $\|(y_0)_{\iota(x),\infty}\|_2 \le f$.
+\item If $y$ is a last column of $\gamma \in G(E,\tilde{s})$, then for every $k \in G(E,s)$,
+\[
+  \|y_{\iota(x),\infty}\|_2 \le f \prod_{w \in \Phi} \|(\iota(x)^{-1}\gamma\iota(k))_w\|.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Set $Z_x = \tilde{V}_{\iota(x)}$ and $w = a^{-1}(y - y') \in \tilde{V}(E) \setminus \{0\}$. At each coordinate $i \in n \sqcup \{\ast\}$, the congruence hypothesis $(\iota(x)^{-1}\gamma\iota(k))_f, (\iota(x)^{-1}\gamma'\iota(k'))_f \in K_{\tilde{V}}(a)$ gives finite integral adeles $t_i, t'_i \in \widehat{\mathcal{O}}_E$ such that the $(i,\ast)$ entries equal $\delta_{i,\ast} + a t_i$ and $\delta_{i,\ast} + a t'_i$. Subtracting and cancelling the unit $a \in \mathbb{A}_{E,f}^\times$ shows that the finite adelic coordinate of $w$ at $i$ is $t_i - t'_i \in \widehat{\mathcal{O}}_E$. Thus $w \in L(Z_x)$ is a nonzero lattice vector.
+
+Since $\langle 1 \rangle$ is positive definite of standard lattice norm $\ge 1$, its first minimum is $1$, and hence $\lambda_1(V_x) \le \min(\lambda_1(V_x), 1) \le \lambda_1(Z_x) \le \|w_{\iota(x),\infty}\|_2$. At each infinite place $w_0 \in \Phi$, multiplying by $a$ scales the coordinates by $|a|_{w_0} \ge R \ge 0$, so
+\[
+  R\,\lambda_1(V_x) \le R\,\|w_{\iota(x),\infty}\|_2 \le \|(aw)_{\iota(x),\infty}\|_2 = \|(y - y')_{\iota(x),\infty}\|_2.
+\]
+
+(b) At $\iota(x)$, the last column $y_0$ of $1$ has coordinates $\iota(x)^{-1}\iota(x)e_\ast = e_\ast$, which has $f$ entries equal to $1$ (one at each place $w \in \Phi$) and all other entries $0$. Thus $\|(y_0)_{\iota(x),\infty}\|_2 = \sqrt{f} \le f$.
+
+(c) Set $g = \iota(x)^{-1}\gamma\iota(k)$ and let $y_0$ be the last column of $1$. By definition of last columns, the adelic coordinate vector of $y$ at $Z_x$ equals $g$ applied to that of $y_0$. Taking the archimedean Euclidean norm and using the operator-norm bound at each place $w \in \Phi$ together with part~(b) gives
+\[
+  \|y_{\iota(x),\infty}\|_2
+  \le \left(\prod_{w \in \Phi} \|g_w\|\right) \|(y_0)_{\iota(x),\infty}\|_2
+  \le f \prod_{w \in \Phi} \|g_w\|. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Coset decomposition and countable unfolding]\label{lem:coset-unfold}\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Let $C \subset \Gamma_{\tilde{V}}$ be a complete set of left coset representatives for $\Gamma_{\tilde{V}} / (\Gamma_{\tilde{V}} \cap \iota(G(E,s)))$. If $p : G(E,\tilde{s}) \to \C$ and $W \subseteq C$ satisfy that $p(\sigma\iota(h)) \neq 0$ implies $\sigma \in W$ for all $\sigma \in C$ and $h \in G(E,s)$, then
+\[
+  \sum_{\gamma \in \Gamma_{\tilde{V}}} p(\gamma) = \sum_{(\sigma,\delta) \in W \times \Gamma_V} p(\sigma\iota(\delta)).
+\]
+\item Let $I$ be a countable index set and let $(P_i)_{i \in I}$ be a family of integrable functions in $L^1(G(E,s),\C)$ such that $\sum_{i \in I} \int_{G(E,s)} |P_i(h)|\,dh < \infty$. Then
+\[
+  \sum_{i \in I} \int_{G(E,s)} P_i(h)\,dh
+  = \int_{[U(V)]} \sum_{(i,\delta) \in I \times \Gamma_V} P_i(\delta h)\,dh.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The map $(\sigma,\delta) \mapsto \sigma\iota(\delta)$ from $W \times \Gamma_V$ to $\Gamma_{\tilde{V}}$ is injective because $C$ is a system of left coset representatives and $\iota$ is injective. If $\gamma \in \Gamma_{\tilde{V}}$ has $p(\gamma) \neq 0$, write $\gamma = \sigma\iota(h)$ with $\sigma \in C$ and $h \in G(E,s)$. Since $\gamma, \sigma \in \Gamma_{\tilde{V}}$, we have $\iota(h) \in \Gamma_{\tilde{V}}$, whence $h \in \Gamma_V$; by hypothesis $p(\sigma\iota(h)) \neq 0$ forces $\sigma \in W$. Hence the support of $p|_{\Gamma_{\tilde{V}}}$ is contained in the image of $W \times \Gamma_V$, and reindexing gives the identity.
+
+(b) By Lemma~\ref{lem:unfolding}, for each $i \in I$ we have $\sum_{\delta \in \Gamma_V} \int_{[U(V)]} |P_i(\delta h)|\,dh = \int_{G(E,s)} |P_i(h)|\,dh$. Summing over $i \in I$ gives $\sum_{(i,\delta) \in I \times \Gamma_V} \int_{[U(V)]} |P_i(\delta h)|\,dh < \infty$. By dominated convergence (Fubini's theorem for $L^1$-summable series), we may interchange the sum over $I \times \Gamma_V$ with the integral over $[U(V)]$, and then sum fiberwise over $\delta \in \Gamma_V$ using Lemma~\ref{lem:unfolding} again to obtain $\sum_{i \in I} \int_{G(E,s)} P_i(h)\,dh$.
+\end{proof}
+
+\begin{definition}[Poincar\'e kernel]\label{def:poincare-kernel}
+For a function $\varphi : G_\infty(E,s) \to \C$ and a level subgroup $K \subset G_f(E,n)$, define the \emph{Poincar\'e kernel} on $G(E,s)$ by
+\[
+  P_{\varphi,K}(g) = \varphi(g_\infty)\,\mathbf{1}_K(g_f).
+\]
+\end{definition}
+
+\begin{lemma}[Factorization and $L^1$-bound for one coset term]\label{lem:poincare-kernel-l1}
+Let $a \in \mathcal{O}_E \setminus \{0\}$.
+\begin{enumerate}[label=(\alph*)]
+\item If $\psi \in L^1(G_\infty(E,s),\C)$, then $h \mapsto \psi(h_\infty)\mathbf{1}_{K_V(a)}(h_f)$ is integrable on $G(E,s)$ with $L^1$-norm $\operatorname{vol}(K_V(a))\int_{G_\infty(E,s)} |\psi(r)|\,dr$. Moreover, if $F : G(E,s) \to \C$ is right $K_V(a)$-invariant, then for every $x \in G(E,s)$,
+\[
+  \int_{G(E,s)} \psi(h_\infty)\mathbf{1}_{K_V(a)}(h_f)\,F(xh)\,dh
+  = \operatorname{vol}(K_V(a))\,(\psi * F)(x).
+\]
+\item For any $\varphi : G_\infty(E,\tilde{s}) \to \C$, $g \in G(E,\tilde{s})$ with $g_f \in K_{\tilde{V}}(a)$, and $h \in G(E,s)$,
+\[
+  P_{\varphi,K_{\tilde{V}}(a)}(g\iota(h))
+  = \varphi(g_\infty\iota(h_\infty))\,\mathbf{1}_{K_V(a)}(h_f).
+\]
+\item Assume $A > 8(|n|+1)^2$ and each $\ell'_w$ has large gap for $2A$. Let $\alpha,\omega \in G_\infty(E,\tilde{s})$, $g \in G(E,\tilde{s})$, and suppose there exists $k \in G(E,s)$ with $(g\iota(k))_f \in K_{\tilde{V}}(a)$ and $t > 0$ with $t \le \prod_{w \in \Phi} \|(g\iota(h))_w\|$ for all $h \in G(E,s)$. Then $h \mapsto P_{c_{\ell',\alpha,\omega},K_{\tilde{V}}(a)}(g\iota(h))$ is integrable on $G(E,s)$ and
+\[
+  \int_{G(E,s)} |P_{c_{\ell',\alpha,\omega},K_{\tilde{V}}(a)}(g\iota(h))|\,dh
+  \le \operatorname{vol}(K_V(a))\,C_{\mathrm{sl}}(A,\alpha,\omega)\,t^{-A}.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since $K_V(a)$ is open and compact inside the standard maximal compact subgroup, $\mathbf{1}_{K_V(a)}$ is integrable on $G_f(E,n)$ with integral $\operatorname{vol}(K_V(a))$. Product integration on $G(E,s) = G_\infty(E,s) \times G_f(E,n)$ yields the first two claims. For the third, when $h_f \in K_V(a)$ we have $F(xh) = F(x(h_\infty,1))$ by right $K_V(a)$-invariance, so the integrand factors as $\psi(h_\infty)F(x(h_\infty,1)) \cdot \mathbf{1}_{K_V(a)}(h_f)$, and integrating over $G_f(E,n)$ extracts $\operatorname{vol}(K_V(a))$.
+
+(b) Since $g_f \in K_{\tilde{V}}(a)$, we have $g_f\iota(h)_f \in K_{\tilde{V}}(a)$ if and only if $\iota(h)_f \in K_{\tilde{V}}(a)$, which by Lemma~\ref{lem:last-column-basic}(a) holds if and only if $h_f \in K_V(a)$.
+
+(c) Left-translating $h$ by $k$ replaces $g\iota(h)$ by $(g\iota(k))\iota(h)$. Applying~(b) to $g\iota(k)$ expresses the shifted kernel as $\psi(h_\infty)\mathbf{1}_{K_V(a)}(h_f)$ where $\psi(r) = c_{\ell',\alpha,\omega}((g\iota(k))_\infty\iota(r))$. For every $r \in G_\infty(E,s)$, setting $h = k(r,1)$ gives $t \le \prod_w \|(g\iota(k))_w \iota(r_w)\|$. Hence Lemma~\ref{lem:slice-l1} yields $\psi \in L^1(G_\infty(E,s))$ with $\|\psi\|_{L^1} \le C_{\mathrm{sl}}(A,\alpha,\omega) t^{-A}$. Combining with~(a) and left-invariance of Haar measure on $G(E,s)$ gives the result.
+\end{proof}
+
+\begin{lemma}[Packing bound for separated points]\label{lem:packing-separated}
+Let $X$ be a finite-dimensional real normed space, $A \in \N$ with $\dim_\R X + 2 \le A$, and $d \ge 10$. Let $(v_i)_{i \in I}$ be a family of points in $X$ with a distinguished index $i_0 \in I$ such that $\|v_{i_0}\| \le d$ and $\|v_i - v_j\| \ge d^2$ for all $i \neq j$. Then
+\[
+  \sum_{i \in I \setminus \{i_0\}} \left(\frac{d}{\|v_i\|}\right)^A \le \frac{10}{d}.
+\]
+\end{lemma}
+
+\begin{proof}
+For every $i \neq i_0$, the reverse triangle inequality and $d \ge 10$ yield
+\[
+  \|v_i\| \ge \|v_i - v_{i_0}\| - \|v_{i_0}\| \ge d^2 - d \ge \frac{d^2}{2},
+\]
+and for all distinct $i, j \neq i_0$ we have $\|v_i - v_j\| \ge d^2 \ge d^2/2$. By the standard sphere-packing bound in $X$ for radius $\rho = d^2/2$ and exponent $A \ge \dim_\R X + 2$ \cite{PaperII}, the series $\sum_{i \neq i_0} \|v_i\|^{-A}$ converges and is bounded by $(5/\rho)^A = (10/d^2)^A$. Multiplying by $d^A$ and using $10/d \le 1$ and $A \ge 2 \ge 1$, we obtain
+\[
+  \sum_{i \in I \setminus \{i_0\}} \left(\frac{d}{\|v_i\|}\right)^A
+  \le \left(d \cdot \frac{10}{d^2}\right)^A = \left(\frac{10}{d}\right)^A \le \frac{10}{d}. \qedhere
+\]
+\end{proof}
+
+\begin{proposition}[Identity-coset approximation of the deep-level Poincar\'e period]\label{prop:poincare-period-approx}
+Let $F : G(E,s) \to \C$ be an automorphic function on $V$ of level $K_V(a)$ ($a \in \mathcal{O}_E \setminus \{0\}$) satisfying $|F(g)| \le S$ for all $g \in G(E,s)$. Let $R \ge 0$ satisfy $|a|_w \ge R$ for all $w \in \Phi$, let $A \in \N$ satisfy
+\[
+  A \ge 2f(|n| + 1) + 2 \qquad \text{and} \qquad A > 8(|n| + 1)^2,
+\]
+and let $\ell' = (\ell'_w)_{w \in \Phi}$ have large gap for $2A$ at every $w \in \Phi$. Fix $x \in G(E,s)$, $\alpha, \omega \in G_\infty(E,\tilde{s})$, and $d \ge \max(f, 10)$ such that $d^2 \le R\,\lambda_1(V_x)$. Then the slice $\psi(r) = c_{\ell',\alpha,\omega}(\iota(r))$ is integrable on $G_\infty(E,s)$, and
+\begin{multline*}
+  \left|\int_{[U(V)]} \sum_{\gamma \in \Gamma_{\tilde{V}}}
+    P_{c_{\ell',\alpha,\omega},K_{\tilde{V}}(a)}\bigl(\iota(x)^{-1}\gamma\iota(h)\bigr)\,F(h)\,dh
+    - \operatorname{vol}(K_V(a))\,(\psi * F)(x)\right| \\
+  \le \operatorname{vol}(K_V(a))\,C_{\mathrm{sl}}(A,\alpha,\omega)\,S \cdot \frac{10}{d}.
+\end{multline*}
+\end{proposition}
+
+\begin{proof}
+Since every $r \in G_\infty(E,s)$ satisfies $\prod_w \|\iota(r_w)\| \ge 1$, Lemma~\ref{lem:slice-l1} with $g = 1$ and $t = 1$ shows that $\psi \in L^1(G_\infty(E,s))$. Note that $S \ge |F(x)| \ge 0$.
+
+Choose a complete set $C \subset \Gamma_{\tilde{V}}$ of left coset representatives for $\Gamma_{\tilde{V}} / (\Gamma_{\tilde{V}} \cap \iota(G(E,s)))$ containing $1$. Let
+\[
+  W = \bigl\{\sigma \in C : \exists k_\sigma \in G(E,s) \text{ with } (\iota(x)^{-1}\sigma\iota(k_\sigma))_f \in K_{\tilde{V}}(a)\bigr\}.
+\]
+Clearly $1 \in W$ (with $k_1 = x$). For each $\sigma \in W$, fix a last column $y_\sigma \in \tilde{V}(E)$ of $\sigma$ by Lemma~\ref{lem:last-column-basic}(b), and set $v_\sigma = (y_\sigma)_{\iota(x),\infty} \in \C^{\Phi \times (n \sqcup \{\ast\})}$. If $\sigma \neq \sigma'$ in $W$, then $y_\sigma \neq y_{\sigma'}$ by Lemma~\ref{lem:last-column-basic}(c), and therefore Lemma~\ref{lem:last-column-sep}(a) together with $d^2 \le R\,\lambda_1(V_x)$ yields
+\[
+  \|v_\sigma - v_{\sigma'}\|_2 \ge R\,\lambda_1(V_x) \ge d^2.
+\]
+Moreover, $\|v_1\|_2 \le f \le d$ by Lemma~\ref{lem:last-column-sep}(b). Since $\dim_\R(\C^{\Phi \times (n \sqcup \{\ast\})}) = 2f(|n|+1) \le A - 2$, Lemma~\ref{lem:packing-separated} gives
+\[
+  \sum_{\sigma \in W \setminus \{1\}} \left(\frac{d}{\|v_\sigma\|_2}\right)^A \le \frac{10}{d}.
+\]
+Set $T_\sigma(h) = P_{c_{\ell',\alpha,\omega},K_{\tilde{V}}(a)}(\iota(x)^{-1}\sigma\iota(h))\,F(h)$. For every $\sigma \in W$, Lemma~\ref{lem:poincare-kernel-l1}(c) (with $t = 1$) shows that $h \mapsto P_{c_{\ell',\alpha,\omega},K_{\tilde{V}}(a)}(\iota(x)^{-1}\sigma\iota(h))$ is integrable on $G(E,s)$, and since $F$ is measurable and bounded by $S$, $T_\sigma \in L^1(G(E,s))$. For $\sigma \in W \setminus \{1\}$, we have $\|v_\sigma\|_2 \ge d^2/2 > 0$, and Lemma~\ref{lem:last-column-sep}(c) gives, for all $h \in G(E,s)$,
+\[
+  \frac{\|v_\sigma\|_2}{d} \le \frac{\|v_\sigma\|_2}{f}
+  \le \prod_{w \in \Phi} \|(\iota(x)^{-1}\sigma\iota(h))_w\|.
+\]
+Applying Lemma~\ref{lem:poincare-kernel-l1}(c) with $t = \|v_\sigma\|_2 / d$ and bounding $|F(h)| \le S$ yields
+\[
+  \int_{G(E,s)} |T_\sigma(h)|\,dh
+  \le \operatorname{vol}(K_V(a))\,C_{\mathrm{sl}}(A,\alpha,\omega)\,S\left(\frac{d}{\|v_\sigma\|_2}\right)^A.
+\]
+In particular, $\sum_{\sigma \in W} \int_{G(E,s)} |T_\sigma(h)|\,dh < \infty$. For each $h \in G(E,s)$, Lemma~\ref{lem:coset-unfold}(a) and left $\Gamma_V$-invariance of $F$ give
+\[
+  \sum_{\gamma \in \Gamma_{\tilde{V}}} T_\gamma(h)
+  = \sum_{(\sigma,\delta) \in W \times \Gamma_V} T_\sigma(\delta h).
+\]
+By Lemma~\ref{lem:coset-unfold}(b), the period integral equals $\sum_{\sigma \in W} \int_{G(E,s)} T_\sigma(h)\,dh$. For the identity coset $\sigma = 1$, substituting $h \mapsto xh$ and applying Lemma~\ref{lem:poincare-kernel-l1}(a)--(b) gives
+\[
+  \int_{G(E,s)} T_1(h)\,dh
+  = \int_{G(E,s)} \psi(h_\infty)\mathbf{1}_{K_V(a)}(h_f)\,F(xh)\,dh
+  = \operatorname{vol}(K_V(a))\,(\psi * F)(x).
+\]
+Subtracting this main term and bounding the remaining sum over $\sigma \in W \setminus \{1\}$ by the triangle inequality yields
+\begin{align*}
+  \left|\sum_{\sigma \in W \setminus \{1\}} \int_{G(E,s)} T_\sigma(h)\,dh\right|
+  &\le \operatorname{vol}(K_V(a))\,C_{\mathrm{sl}}(A,\alpha,\omega)\,S
+    \sum_{\sigma \in W \setminus \{1\}} \left(\frac{d}{\|v_\sigma\|_2}\right)^A \\
+  &\le \operatorname{vol}(K_V(a))\,C_{\mathrm{sl}}(A,\alpha,\omega)\,S \cdot \frac{10}{d}. \qedhere
+\end{align*}
+\end{proof}
+
+\subsubsection{The vanishing criterion and proof of Theorem~\ref{thm:a4-deeplevel}}
+
+We next assemble the five analytic steps of the halving argument (Lipschitz bound, cusp bound, vanishing Poincar\'e period, convolution bound, and undoing the smoothing) under explicit deep-level size inequalities.
+
+\begin{lemma}[Lipschitz bound for the global matrix coefficient]\label{lem:global-lipschitz}
+Let $n$ be nonempty, $A, L \in \N$, and let $\ell = (\ell_w)_{w \in \Phi}$ be doubled parameters on $U(s)$ with large gap for $4A$ and $|\ell_w(i)| \le L$ for all $w \in \Phi$, $i \in n$. Suppose $\beta \ge \max\bigl(2000(|n| + L + 1)^6, f\bigr)$. Then for all $u, z \in G_\infty(E,s)$ with $\operatorname{dist}(u,1) \le \delta$,
+\[
+  \left|\prod_{w \in \Phi} \overline{\phi_{\ell_w}((u^{-1}z)_w)} - \prod_{w \in \Phi} \overline{\phi_{\ell_w}(z_w)}\right|
+  \le \beta^2 \delta.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $c_w(g) = \overline{\phi_{\ell_w}(g_w)}$. Since $\overline{\phi_{\ell_w}(g_w)} = \phi_{\ell_w}(g_w^{-1})$ and the local matrix coefficient is Lipschitz under right translation with constant $100(|n|+L+1)^5 \le \beta$ \cite{PaperII}, we have at each place $w \in \Phi$:
+\[
+  |c_w(u^{-1}z) - c_w(z)|
+  = |\phi_{\ell_w}(z_w^{-1} u_w) - \phi_{\ell_w}(z_w^{-1})|
+  \le 100(|n| + L + 1)^5 \|u_w - I\|
+  \le \beta \delta.
+\]
+Moreover, $|c_w(g)| \le 1$ for all $g$ and $w$. The $f$-linear product map $\C^\Phi \to \C$ has operator norm $1$, so by the multilinear difference bound on the unit ball,
+\[
+  \left|\prod_{w \in \Phi} c_w(u^{-1}z) - \prod_{w \in \Phi} c_w(z)\right|
+  \le f \cdot 1^{f-1} \cdot \max_{w \in \Phi} |c_w(u^{-1}z) - c_w(z)|
+  \le \beta \cdot (\beta\delta) = \beta^2 \delta. \qedhere
+\]
+\end{proof}
+
+\begin{definition}[Deep-level size conditions]\label{def:deep-level-sizes}
+Fix the admissible data with scale $b \in \Z_{\ge 1}$, level $M$, deep-level exponent $b_0 := b$ and generator $a_{\mathfrak{b}} = \pi_M^{b_0}$, cyclotomic conductor $q_{\mathrm{cyc}}$ in the different of $E$, and cusp constant $c_{\mathrm{cusp}} = c_{\mathrm{cusp}}(E, n, q_{\mathrm{cyc}}) \ge 1$ from \cite{PaperII}. We say that $(A, L, N, \beta, m_0) \in \N^3 \times \R^2$ satisfies the \emph{deep-level size conditions} for index set $n$ if:
+\begin{enumerate}[label=(S\arabic*)]
+\item $8(|n| + 1)^2 < A$;
+\item $N < A$;
+\item $2f(|n| + 1) + 2 \le A$;
+\item $M c_{\mathrm{cusp}}^2 \le \beta$;
+\item $2000(|n| + L + 1)^6 \le \beta$;
+\item $f \le \beta$;
+\item $\beta^{20 A (f + 1)} \le m_0$;
+\item $m_0^{3|n| + 2} \le |a_{\mathfrak{b}}|_w$ for all $w \in \Phi$.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[Consequences of the deep-level size conditions]\label{lem:deep-sizes-conseq}
+Suppose $(A,L,N,\beta,m_0)$ satisfies Definition~\ref{def:deep-level-sizes}. Then:
+\begin{enumerate}[label=(\alph*)]
+\item $16 \le \beta \le m_0$.
+\item The local integral bound satisfies
+\[
+  \Bigl(8\bigl(2000(|n| + L + 1)^6\bigr)^{2|n|^2} 2^{2A}\Bigr)^f
+  \le \frac{m_0}{16\beta\,\bigl(\beta^N (2\beta)^{3A}\bigr)^f}.
+\]
+\item Whenever $x \in G(E,s)$ satisfies $\lambda_1(V_x) \ge \bigl(m_0^{-2}/(M c_{\mathrm{cusp}}^2)\bigr)^{|n|}$, we have $m_0^2 \le m_0^{3|n|+2} \lambda_1(V_x)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By (S5), $\beta \ge 2000 \ge 16 > 1$. Since $A > N \ge 0$ by (S2), we have $20A(f+1) \ge 1$, so $\beta \le \beta^{20A(f+1)} \le m_0$ by (S7).
+
+(b) Using $8 \le \beta$, $2 \le \beta$, $16 \le \beta$, and (S5), we bound the product of the left-hand side and the denominator of the right-hand side by
+\begin{align*}
+  &\Bigl(8\bigl(2000(|n|+L+1)^6\bigr)^{2|n|^2} 2^{2A}\Bigr)^f
+    \cdot \bigl(\beta^N (2\beta)^{3A}\bigr)^f \cdot (16\beta) \\
+  &\qquad \le \bigl(\beta \cdot \beta^{2|n|^2} \cdot \beta^{2A}\bigr)^f
+    \cdot \bigl(\beta^N \cdot (\beta^2)^{3A}\bigr)^f \cdot \beta^2 \\
+  &\qquad = \beta^{\bigl(1 + 2|n|^2 + 2A + N + 6A\bigr)f + 2}.
+\end{align*}
+Since $8(|n|+1)^2 < A$ by (S1) and $N < A$ by (S2), we have $1 + 2|n|^2 + 8A + N \le 20A$, and hence $(1 + 2|n|^2 + 8A + N)f + 2 \le 20A(f+1)$. By (S7), the right-hand side is at most $m_0$, proving~(b).
+
+(c) By (S4) and part~(a), $0 < M c_{\mathrm{cusp}}^2 \le \beta \le m_0$. Therefore
+\[
+  m_0^2 = m_0^{3|n|+2}\left(\frac{m_0^{-2}}{m_0}\right)^{|n|}
+  \le m_0^{3|n|+2}\left(\frac{m_0^{-2}}{M c_{\mathrm{cusp}}^2}\right)^{|n|}
+  \le m_0^{3|n|+2} \lambda_1(V_x). \qedhere
+\]
+\end{proof}
+
+\begin{definition}[Type kernel majorant]\label{def:type-majorant}
+For doubled parameters $\ell = (\ell_w)_{w \in \Phi}$ on $U(s)$ and $A \in \N$, define
+\[
+  M_{\ell,A}(u) = \prod_{w \in \Phi} d(\ell_w)\left(\frac{2}{\|u_w\|}\right)^{2A}
+  \qquad (u \in G_\infty(E,s)).
+\]
+\end{definition}
+
+\begin{lemma}[Integrability and slow variation of the type kernel]\label{lem:type-kernel-bounds}
+Assume $(A,L,N,\beta,m_0)$ satisfies Definition~\ref{def:deep-level-sizes} with $n$ nonempty, and let $\ell = (\ell_w)_{w \in \Phi}$ have large gap for $4A$ and $|\ell_w(i)| \le L$ for all $w,i$. Then:
+\begin{enumerate}[label=(\alph*)]
+\item $M_{\ell,A}$ is integrable on $G_\infty(E,s)$ and satisfies
+\[
+  \int_{G_\infty(E,s)} M_{\ell,A}(u)\,du
+  \le \frac{m_0}{16\beta\,\bigl(\beta^N (2\beta)^{3A}\bigr)^f}.
+\]
+\item For all $u, z \in G_\infty(E,s)$ with $\operatorname{dist}(u,1) \le m_0^{-2}$,
+\[
+  |e_\ell(u^{-1}z) - e_\ell(z)| \le \bigl(M_{\ell,A}(u^{-1}z) + M_{\ell,A}(z)\bigr)\,\frac{\beta}{m_0}.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) At each place $w \in \Phi$, since $2A > 8|n|^2$ by (S1), the local tail-integral bound of \cite{PaperII} gives that $g \mapsto d(\ell_w)(2/\|g\|)^{2A}$ is integrable on $U(s)$ with integral at most $C_{\mathrm{loc}} = 8(2000(|n|+L+1)^6)^{2|n|^2} 2^{2A}$. Integrating the product over $G_\infty(E,s) = \prod_w U(s)$ bounds the integral by $C_{\mathrm{loc}}^f$, and Lemma~\ref{lem:deep-sizes-conseq}(b) yields~(a).
+
+(b) Set $D = \prod_{w \in \Phi} d(\ell_w) > 0$, $\psi(g) = \prod_{w \in \Phi} \overline{\phi_{\ell_w}(g_w)}$, and $\delta(g) = \prod_{w \in \Phi} (2/\|g_w\|)^{2A}$, so that $e_\ell(g) = D\psi(g)$ and $M_{\ell,A}(g) = D\delta(g)$. By the $4A$-decay of $\phi_{\ell_w}$ \cite{PaperII}, we have $|\psi(g)| \le \delta(g)^2$ for every $g$. By Lemma~\ref{lem:global-lipschitz} with $\delta = m_0^{-2}$, we have $|\psi(u^{-1}z) - \psi(z)| \le \beta^2 m_0^{-2}$. Taking the geometric mean of this Lipschitz bound and the triangle bound $|\psi(u^{-1}z) - \psi(z)| \le \delta(u^{-1}z)^2 + \delta(z)^2 \le (\delta(u^{-1}z) + \delta(z))^2$ yields
+\[
+  |\psi(u^{-1}z) - \psi(z)|^2
+  \le \frac{\beta^2}{m_0^2}\bigl(\delta(u^{-1}z) + \delta(z)\bigr)^2,
+\]
+and taking square roots and multiplying by $D$ gives~(b).
+\end{proof}
+
+\begin{lemma}[Cusp halving bound]\label{lem:cusp-half}
+Under the hypotheses of Lemma~\ref{lem:type-kernel-bounds}, let $y$ be an automorphic form on $V$ of type $e_\ell$ and level $K_V(M)$ satisfying $|y(g)| \le S$ for all $g \in G(E,s)$. If $x \in G(E,s)$ satisfies
+\[
+  \lambda_1(V_x) < \left(\frac{m_0^{-2}}{M c_{\mathrm{cusp}}^2}\right)^{|n|},
+\]
+then $|y(x)| \le S/2$.
+\end{lemma}
+
+\begin{proof}
+By the cusp estimate of \cite{PaperII} for cuspidal forms of level $K_V(M)$ and radius $\delta = m_0^{-2} \le 1$, it suffices to show that $|y(x(u,1)) - y(x)| \le S/2$ for every $u \in G_\infty(E,s)$ with $\operatorname{dist}(u,1) \le m_0^{-2}$. Since $y$ is reproduced by right convolution with $e_\ell$, changing variables $z \mapsto u^{-1}z$ in the first integral gives
+\begin{align*}
+  |y(x(u,1)) - y(x)|
+  &= \left|\int_{G_\infty(E,s)} \bigl(e_\ell(u^{-1}z) - e_\ell(z)\bigr)\,y(x(z,1))\,dz\right| \\
+  &\le \int_{G_\infty(E,s)} \bigl(M_{\ell,A}(u^{-1}z) + M_{\ell,A}(z)\bigr)\,\frac{\beta}{m_0}\,S\,dz
+\end{align*}
+by Lemma~\ref{lem:type-kernel-bounds}(b). By left-invariance of Haar measure and Lemma~\ref{lem:type-kernel-bounds}(a) (using $\beta^N (2\beta)^{3A} \ge 1$), this is bounded by
+\[
+  2\left(\int_{G_\infty(E,s)} M_{\ell,A}(z)\,dz\right)\frac{\beta}{m_0}\,S
+  \le 2 \cdot \frac{m_0}{16\beta} \cdot \frac{\beta}{m_0}\,S
+  = \frac{S}{8} \le \frac{S}{2}. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Vanishing of the Poincar\'e period and smallness of the convolution]\label{lem:poincare-zero-and-conv}
+Let $A > 8(|n|+1)^2$, let $\ell' = (\ell'_w)_{w \in \Phi}$ have large gap for $2A$, and fix $\omega \in G_\infty(E,\tilde{s})$. Let $y : G(E,s) \to \C$ be orthogonal (in the Petersson inner product on $[U(V)]$) to $h \mapsto \varphi(\iota(h)(\omega,1))$ for every automorphic form $\varphi$ on $\tilde{V}$ of type $e_{\ell'}$ and level $K \subset G_f(E,n \sqcup \{\ast\})$.
+\begin{enumerate}[label=(\alph*)]
+\item For every $x \in G(E,s)$ and $\alpha \in G_\infty(E,\tilde{s})$,
+\[
+  \int_{[U(V)]} \sum_{\gamma \in \Gamma_{\tilde{V}}}
+    P_{c_{\ell',\alpha,\omega},K}\bigl(\iota(x)^{-1}\gamma\iota(h)\bigr)\,y(h)\,dh = 0.
+\]
+\item Suppose in addition that $(A,L,N,\beta,m_0)$ satisfies Definition~\ref{def:deep-level-sizes}, $K = K_{\tilde{V}}(a_{\mathfrak{b}})$, and $y$ is automorphic on $V$ of level $K_V(a_{\mathfrak{b}})$ bounded by $S$. Then at every $x \in G(E,s)$ with $m_0^2 \le m_0^{3|n|+2}\lambda_1(V_x)$ and every $\alpha \in G_\infty(E,\tilde{s})$, the slice $\psi_\alpha(r) = c_{\ell',\alpha,\omega}(\iota(r))$ is integrable and
+\[
+  |(\psi_\alpha * y)(x)| \le C_{\mathrm{sl}}(A,\alpha,\omega)\,S \cdot \frac{10}{m_0}.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since $2A > 8(|n|+1)^2$, the Poincar\'e series construction of \cite{PaperII} applied with centre $c_0 = \iota(x)(\alpha,1)$ produces an automorphic form $Q$ on $\tilde{V}$ of type $e_{\ell'}$ and level $K$ such that for all $g \in G(E,\tilde{s})$,
+\[
+  \overline{Q(g)} = \sum_{\gamma \in \Gamma_{\tilde{V}}} e_{\ell'}\bigl((c_0^{-1}\gamma g)_\infty\bigr)\,\mathbf{1}_K\bigl((c_0^{-1}\gamma g)_f\bigr).
+\]
+Setting $D' = \prod_{w \in \Phi} d(\ell'_w) \neq 0$, we have $e_{\ell'}((\alpha^{-1}g_\infty\omega)) = D' c_{\ell',\alpha,\omega}(g_\infty)$ and $(c_0^{-1}\gamma\iota(h)(\omega,1))_f = (\iota(x)^{-1}\gamma\iota(h))_f$, so
+\[
+  \overline{Q(\iota(h)(\omega,1))}
+  = D' \sum_{\gamma \in \Gamma_{\tilde{V}}} P_{c_{\ell',\alpha,\omega},K}\bigl(\iota(x)^{-1}\gamma\iota(h)\bigr).
+\]
+Integrating against $y(h)$ over $[U(V)]$ gives $D'$ times the desired period on the right, and the conjugate of the Petersson pairing $\langle y, h \mapsto Q(\iota(h)(\omega,1))\rangle = 0$ on the left. Cancelling $D' \neq 0$ yields~(a).
+
+(b) By (S3), (S6), (S8), and Lemma~\ref{lem:deep-sizes-conseq}(a), we have $m_0 \ge \max(f, 10)$, $A \ge 2f(|n|+1)+2$, $A > 8(|n|+1)^2$, and $|a_{\mathfrak{b}}|_w \ge R := m_0^{3|n|+2}$ for all $w \in \Phi$. Applying Proposition~\ref{prop:poincare-period-approx} with $a = a_{\mathfrak{b}}$, $R = m_0^{3|n|+2}$, and $d = m_0$, substituting part~(a), and dividing by $\operatorname{vol}(K_V(a_{\mathfrak{b}})) > 0$ gives~(b).
+\end{proof}
+
+\begin{lemma}[Kernel absorption, pairing factorization, and shift identity]\label{lem:undo-helpers}\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Let $\lambda$ be a doubled parameter on $U(s)$ with large gap for $4A$, let $\beta \ge 16$, and let $\omega_0 \in U(\tilde{s})$ satisfy $\|\omega_0\|^2 \le \beta$. Then for all $r \in U(s)$,
+\[
+  |e_\lambda(r)| \cdot \bigl(2(\|\iota(r)\omega_0\|\,\|\omega_0\|)^2\bigr)^A \cdot 16^A
+  \le d(\lambda)\left(\frac{2}{\|r\|}\right)^{2A} (2\beta)^{3A}.
+\]
+\item Let $\ell = (\ell_w)_{w \in \Phi}$ have large gap for $4A$ and $\omega \in G_\infty(E,\tilde{s})$. Then
+\begin{multline*}
+  \int_{G_\infty(E,s)} c_{\ell',\omega,\omega}(\iota(z))\,\frac{\overline{e_\ell(z)}}{e_\ell(1)}\,dz \\
+  = \prod_{w \in \Phi} \int_{U(s)} \phi_{\ell_w}(r)\,\overline{\phi_{\ell'_w}(\omega_w^{-1}\iota(r)\omega_w)}\,dr.
+\end{multline*}
+\item For all $\alpha,\omega \in G_\infty(E,\tilde{s})$, $y : G(E,s) \to \C$, $x \in G(E,s)$, and $u \in G_\infty(E,s)$,
+\[
+  (\psi_\alpha * y)(x(u,1)) = (\psi_{\iota(u)\alpha} * y)(x),
+\]
+where $\psi_\alpha(r) = c_{\ell',\alpha,\omega}(\iota(r))$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Set $\rho = \|r\| \ge 1$ and $\sigma = \|\omega_0\|$. Since $|e_\lambda(r)| \le d(\lambda)(2/\rho)^{4A}$, $\|\iota(r)\omega_0\| \le \rho\sigma$, $\sigma^2 \le \beta$, and $16 \le \beta$, we have
+\begin{align*}
+  |e_\lambda(r)|\,\bigl(2(\|\iota(r)\omega_0\|\sigma)^2\bigr)^A 16^A
+  &\le d(\lambda)\left(\frac{2}{\rho}\right)^{4A} \bigl(2\rho^2\beta^2\bigr)^A \beta^A \\
+  &= d(\lambda)\left(\frac{2}{\rho}\right)^{2A} \left(\frac{4}{\rho^2} \cdot 2\rho^2\beta^3\right)^A
+  = d(\lambda)\left(\frac{2}{\rho}\right)^{2A} (2\beta)^{3A}.
+\end{align*}
+
+(b) Since $\phi_{\ell_w}(1) = 1$, we have $e_\ell(1) = \prod_w d(\ell_w) > 0$, so the formal degrees cancel in $\overline{e_\ell(z)}/e_\ell(1) = \prod_w \phi_{\ell_w}(z_w)$, and Fubini on $G_\infty(E,s) = \prod_w U(s)$ gives~(b).
+
+(c) Changing variables $z = u r$ in $(\psi_\alpha * y)(x(u,1)) = \int \psi_\alpha(r) y(x(ur,1))\,dr$ replaces $\alpha_w^{-1}\iota(r_w)\omega_w$ by $(\iota(u_w)\alpha_w)^{-1}\iota(z_w)\omega_w$, giving~(c).
+\end{proof}
+
+\begin{lemma}[Bulk halving bound]\label{lem:bulk-half}
+Assume $(A,L,N,\beta,m_0)$ satisfies Definition~\ref{def:deep-level-sizes} with $n$ nonempty, $\ell = (\ell_w)_{w \in \Phi}$ has large gap for $4A$ with $|\ell_w(i)| \le L$, and $\ell' = (\ell'_w)_{w \in \Phi}$ has large gap for $2A$. Let $\omega \in G_\infty(E,\tilde{s})$ satisfy $\|\omega_w\|^2 \le \beta$ and
+\[
+  v_0 \le \beta^N \left|\int_{U(s)} \phi_{\ell_w}(r)\,\overline{\phi_{\ell'_w}(\omega_w^{-1}\iota(r)\omega_w)}\,dr\right|
+  \qquad \text{for all } w \in \Phi,
+\]
+where $v_0 = \operatorname{vol}(\{r \in U(s) : \|r - I\| \le 1\}) > 0$. Let $y$ be a form on $V$ of type $e_\ell$ and level $K_V(a_{\mathfrak{b}})$, bounded by $S$, and orthogonal to $h \mapsto \varphi(\iota(h)(\omega,1))$ for all forms $\varphi$ on $\tilde{V}$ of type $e_{\ell'}$ and level $K_{\tilde{V}}(a_{\mathfrak{b}})$. Then at every $x \in G(E,s)$ with $\lambda_1(V_x) \ge (m_0^{-2}/(M c_{\mathrm{cusp}}^2))^{|n|}$, we have $|y(x)| \le S/2$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:deep-sizes-conseq}(c), $m_0^2 \le m_0^{3|n|+2}\lambda_1(V_x)$, so Lemma~\ref{lem:poincare-zero-and-conv}(b) applies at $x$ for every $\alpha \in G_\infty(E,\tilde{s})$. Set
+\[
+  \eta = \int_{G_\infty(E,s)} \psi_\omega(z)\,\frac{\overline{e_\ell(z)}}{e_\ell(1)}\,dz.
+\]
+By Lemma~\ref{lem:undo-helpers}(b) and the local pairing lower bound, $|\eta| \ge (v_0/\beta^N)^f$. Using the reproducing property of the rank-one projection $e_\ell$ \cite{PaperII} and Fubini's theorem,
+\[
+  \int_{G_\infty(E,s)} e_\ell(u)\,(\psi_\omega * y)(x(u,1))\,du = \eta\,y(x).
+\]
+On the other hand, by Lemma~\ref{lem:undo-helpers}(c), Lemma~\ref{lem:poincare-zero-and-conv}(b) with $\alpha = \iota(u)\omega$, and Lemma~\ref{lem:undo-helpers}(a) at each place $w \in \Phi$, the integrand is bounded pointwise by
+\begin{align*}
+  |e_\ell(u)\,(\psi_\omega * y)(x(u,1))|
+  &\le |e_\ell(u)|\,C_{\mathrm{sl}}(A,\iota(u)\omega,\omega)\,S \cdot \frac{10}{m_0} \\
+  &\le M_{\ell,A}(u)\,\frac{\bigl((2\beta)^{3A} v_0\bigr)^f \cdot 10 S}{m_0}.
+\end{align*}
+Integrating over $u \in G_\infty(E,s)$ and applying Lemma~\ref{lem:type-kernel-bounds}(a) yields
+\[
+  \left(\frac{v_0}{\beta^N}\right)^f |y(x)|
+  \le |\eta\,y(x)|
+  \le \frac{m_0}{16\beta\,(\beta^N (2\beta)^{3A})^f} \cdot \frac{((2\beta)^{3A} v_0)^f \cdot 10 S}{m_0}.
+\]
+Cancelling the positive factors $v_0^f$, $\beta^{Nf}$, $(2\beta)^{3Af}$, and $m_0$ gives $16\beta|y(x)| \le 10S$. Since $\beta \ge 16$ by Lemma~\ref{lem:deep-sizes-conseq}(a), we obtain $|y(x)| \le \frac{10}{256}S \le \frac{S}{2}$.
+\end{proof}
+
+\begin{proposition}[Deep-level vanishing criterion]\label{prop:deep-vanishing-criterion}
+Assume $(A,L,N,\beta,m_0)$ satisfies Definition~\ref{def:deep-level-sizes} with $n$ nonempty, $\ell = (\ell_w)_{w \in \Phi}$ has large gap for $4A$ with $|\ell_w(i)| \le L$, and $\ell' = (\ell'_w)_{w \in \Phi}$ has large gap for $2A$. Suppose that at each place $w \in \Phi$ there exists $\omega_w \in U(\tilde{s})$ with $\|\omega_w\|^2 \le \beta$ and
+\[
+  v_0 \le \beta^N \left|\int_{U(s)} \phi_{\ell_w}(r)\,\overline{\phi_{\ell'_w}(\omega_w^{-1}\iota(r)\omega_w)}\,dr\right|.
+\]
+Set $\omega = (\omega_w)_{w \in \Phi} \in G_\infty(E,\tilde{s})$. Then any automorphic form $y$ on $V$ of type $e_\ell$ and level $J_M$ that is orthogonal to $h \mapsto \varphi(\iota(h)(\omega,1))$ for every form $\varphi$ on $\tilde{V}$ of type $e_{\ell'}$ and level $K_{\tilde{V}}(a_{\mathfrak{b}})$ vanishes identically.
+\end{proposition}
+
+\begin{proof}
+Since $\pi_M \mid M$ and $\pi_M \mid a_{\mathfrak{b}}$, the principal congruence subgroups $K_V(M)$ and $K_V(a_{\mathfrak{b}})$ are both contained in $J_M$, so $y$ has both level $K_V(M)$ and level $K_V(a_{\mathfrak{b}})$. Let $S \ge 0$ be any uniform bound with $|y(g)| \le S$ for all $g \in G(E,s)$. For any $x \in G(E,s)$, either $\lambda_1(V_x) < (m_0^{-2}/(M c_{\mathrm{cusp}}^2))^{|n|}$, in which case $|y(x)| \le S/2$ by Lemma~\ref{lem:cusp-half}, or $\lambda_1(V_x) \ge (m_0^{-2}/(M c_{\mathrm{cusp}}^2))^{|n|}$, in which case $|y(x)| \le S/2$ by Lemma~\ref{lem:bulk-half}. Since $y$ is bounded by some $C_0 \ge 0$, iterating $S \mapsto S/2$ gives $|y(x)| \le 2^{-k} C_0$ for all $k \in \N$, whence $y(x) = 0$ for all $x \in G(E,s)$.
+\end{proof}
+
+\begin{theorem}[Deep-level vanishing (A4)]\label{thm:a4-deeplevel}
+Let $V = Y_0$ and $\tilde{V} = \tilde{Y}_0^0 = Y_0 \oplus E\tilde{e}$, with deep-level congruence subgroup $J(\mathfrak{b}) = K_{\tilde{V}}(a_{\mathfrak{b}})$ where $a_{\mathfrak{b}} = \pi_M^{b_0}$. Then there exists an archimedean point $g \in U(\tilde{Y}_0^0)(F_\infty)$ such that every automorphic form $y$ of level $J_M$ on $Y_0$ orthogonal to $x \mapsto \varphi((x \oplus 1)g)$ for all forms $\varphi$ of level $J(\mathfrak{b})$ on $\tilde{Y}_0^0$ vanishes identically.
+\end{theorem}
+
+\begin{proof}
+First, at every infinite place $w \in \Phi$, the relation $\pi_M \overline{\pi_M} = M$ implies $|\pi_M|_w^2 = M$, so
+\[
+  |a_{\mathfrak{b}}|_w = |\pi_M|_w^{b_0} = M^{b_0/2}.
+\]
+By Proposition~\ref{prop:exists-isSteep}, there exist numberings $e_0$ and $e_1$ such that at every $w \in \Phi$, the doubled parameter $\ell_w = \ell_{0,w}$ of $Y_0$ and the negated doubled parameter $-\ell'_w = \ell_{1,w}$ of $\tilde{Y}_0^0$ (where forms on $\tilde{Y}_0^0$ carry the opposite parameter $\ell'_w = -\ell_{1,w}$) are steep with scale $B_w = \kappa_0(w)$. Choose the size parameters
+\[
+  \beta = M^{\lceil x \rceil / 2}, \qquad A = r^4, \qquad L = \lceil 20 b \rceil, \qquad N = 20(2r + 1)^2, \qquad m_0 = \beta^{20A(f+1)}.
+\]
+By the logarithmic size bounds of the admissible data \cite{PaperI}, all entries of $\ell_w$ and $\ell'_w$ satisfy $|\ell_w(i)|, |\ell'_w(j)| \le L = \lceil 20 b \rceil$, and all eight conditions (S1)--(S8) of Definition~\ref{def:deep-level-sizes} hold:
+\begin{itemize}
+\item (S1) $8(r+1)^2 < r^4 = A$; (S2) $N = 20(2r+1)^2 < r^4 = A$; (S3) $2f(r+1) + 2 \le r^4 = A$;
+\item (S4)--(S6) $M c_{\mathrm{cusp}}^2 \le \beta$, $2000(r + L + 1)^6 \le \beta$, and $f \le \beta$ (since $\log \beta \asymp x \log M$ dominates all polynomial quantities in $r, b, f, c_{\mathrm{cusp}}$);
+\item (S7) holds with equality by definition of $m_0$;
+\item (S8) $m_0^{3r+2} = M^{\frac{1}{2}\lceil x \rceil \cdot 20 A(f+1)(3r+2)} \le M^{b_0/2} = |a_{\mathfrak{b}}|_w$, because $b_0 = b$ dominates $20\lceil x \rceil r^4 (f+1)(3r+2)$ by the scale ledger of \cite{PaperI}.
+\end{itemize}
+Moreover, the gap $\Delta$ of the admissible data dominates $500(r+1)^3 + 4A$, so $\ell_w$ has large gap for $4A$ and $\ell'_w$ has large gap for $2A$.
+
+Finally, at each infinite place $w \in \Phi$, since $2\varrho + 2$ is even, $(r+1)^4 (6B_w)^{4\varrho+6} \le M^{(2\varrho+5)} \le \beta$, and $10^{30}((2r+1)^2 \log \beta)^3 \le r^7$, the steep-parameter discrete-series pairing lower bound of \cite{PaperII} produces $\omega_w \in U(\tilde{Y}_0^0)_w$ satisfying $\|\omega_w\|^2 \le \beta$ and
+\[
+  v_0 \le \beta^N \left|\int_{U(Y_0)_w} \phi_{\ell_w}(r)\,\overline{\phi_{\ell'_w}(\omega_w^{-1}\iota(r)\omega_w)}\,dr\right|.
+\]
+Applying Proposition~\ref{prop:deep-vanishing-criterion} with $g = (\omega_w)_{w \in \Phi}$ completes the proof.
+\end{proof}

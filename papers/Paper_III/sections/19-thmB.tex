@@ -1,0 +1,268 @@
+\section{Theorem~B: enough forms}\label{sec:thmB}
+
+In this section we develop the finite-dimensional Hilbert--Schmidt argument showing that a near isometry with a sharp second moment spreads across any proper subspace of the target, and that a logarithmic number of translates therefore span almost the entire target. Combining these results with Proposition~\ref{prop:spanning-inputs} of Section~\ref{sec:spanning} and passing from all source forms to the ramified subspace completes the proof of \hyperref[thm:B]{Theorem~B}.
+
+\subsection{Hilbert--Schmidt operators, near isometries, and spreading}
+
+Let $S, T, T'$ be finite-dimensional complex Hilbert spaces. For a linear map $A : S \to T$, its \emph{Hilbert--Schmidt norm} is $\|A\| = \bigl(\mathrm{tr}(A^* A)\bigr)^{1/2} = \bigl(\sum_i \|A b_i\|^2\bigr)^{1/2}$ for any orthonormal basis $\{b_i\}$ of $S$, associated to the Hilbert--Schmidt inner product $\langle A, B\rangle_{\mathrm{HS}} = \mathrm{tr}(A^* B)$. For a subspace $U \subset S$, let $\mathrm{pr}_U \in \mathrm{End}_{\C}(S)$ denote the orthogonal projection onto $U$. Recall from Definition~\ref{def:near-isometry} (Section~\ref{sec:spanning}) that $A : S \to T$ is a \emph{near isometry with error $\varepsilon \in \R$} if $\|A\, \mathrm{pr}_U\|^2 \ge \dim_{\C} U - \varepsilon\, \dim_{\C} S$ for every subspace $U \subset S$.
+
+\begin{definition}[Spreading]\label{def:near-isom-spread}
+Let $V, W$ be finite-dimensional complex vector spaces and let $(B_s)_{s \in \Theta}$ be a family of linear maps $B_s : V \to W$. We say that $(B_s)_{s \in \Theta}$ \emph{spreads with error $\eta \in \R$} if for every subspace $F \subset W$ of relative dimension $\alpha = \dim_{\C} F / \dim_{\C} W$ (taken to be $0$ if $W = 0$), there exists $s \in \Theta$ such that
+\[
+\dim_{\C}\bigl(B_s^{-1}(F)\bigr) \le \left(\frac{1 + \alpha}{2} + \eta\right) \dim_{\C} V.
+\]
+\end{definition}
+
+We collect the basic Hilbert--Schmidt identities used in the one-translate lemma.
+
+\begin{lemma}[Hilbert--Schmidt identities]\label{lem:hs-basics}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+\item $\|A^*\| = \|A\|$; if $\|A x\| \le \|B x\|$ for all $x \in S$, then $\|A\| \le \|B\|$.
+\item For any subspace $U \subset S$, $\mathrm{pr}_U^* = \mathrm{pr}_U = \mathrm{pr}_U^2$, $\|\mathrm{pr}_U\|^2 = \dim_{\C} U$, and $\|A\, \mathrm{pr}_U\| \le \|A\|$.
+\item For any subspace $W \subset T$ and any linear map $A : S \to T$,
+\[
+\|\mathrm{pr}_W A\|^2 = \re\,\langle \mathrm{pr}_W,\, A A^*\rangle_{\mathrm{HS}}.
+\]
+\item Let $\Gamma$ be a finite group acting unitarily on $T$ by $\rho$. Then for any linear map $B : S \to T$ and any subspace $W \subset T$,
+\[
+\left(\sum_{s \in \Gamma} \|\mathrm{pr}_W \rho(s) B\|^2\right)^2
+\le (\dim_{\C} W) \cdot (\#\Gamma) \sum_{s \in \Gamma} \|B^* \rho(s) B\|^2.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) By cyclicity of the trace, $\|A^*\|^2 = \mathrm{tr}(A A^*) = \mathrm{tr}(A^* A) = \|A\|^2$. If $\|A x\| \le \|B x\|$ for all $x$, summing over an orthonormal basis $\{b_i\}$ of $S$ gives $\|A\|^2 = \sum_i \|A b_i\|^2 \le \sum_i \|B b_i\|^2 = \|B\|^2$.
+
+(ii) Orthogonal projections are self-adjoint and idempotent, so $\|\mathrm{pr}_U\|^2 = \mathrm{tr}(\mathrm{pr}_U^* \mathrm{pr}_U) = \mathrm{tr}(\mathrm{pr}_U) = \dim_{\C} U$. Since $\|\mathrm{pr}_U y\| \le \|y\|$ for all $y$, part~(i) gives $\|A\, \mathrm{pr}_U\| = \|\mathrm{pr}_U A^*\| \le \|A^*\| = \|A\|$.
+
+(iii) Since $\mathrm{pr}_W^* = \mathrm{pr}_W = \mathrm{pr}_W^2$, cyclicity of the trace gives
+\[
+\|\mathrm{pr}_W A\|^2
+= \mathrm{tr}\bigl((\mathrm{pr}_W A)^* (\mathrm{pr}_W A)\bigr)
+= \mathrm{tr}(A^* \mathrm{pr}_W A)
+= \mathrm{tr}(\mathrm{pr}_W A A^*)
+= \re\,\langle \mathrm{pr}_W,\, A A^*\rangle_{\mathrm{HS}}.
+\]
+
+(iv) Put $u(s) = (\rho(s) B)(\rho(s) B)^* \in \mathrm{End}_{\C}(T)$ and $Z = \sum_{s \in \Gamma} u(s)$. As in Lemma~\ref{lem:positive-type}, since $\rho(s)^* = \rho(s^{-1})$, cyclicity of the trace gives $\langle u(s), u(t)\rangle_{\mathrm{HS}} = \|B^* \rho(s^{-1} t) B\|^2$ for all $s, t \in \Gamma$. Summing over $s, t \in \Gamma$ and reindexing $g = s^{-1} t$ yields
+\[
+\|Z\|^2
+= \sum_{s, t \in \Gamma} \|B^* \rho(s^{-1} t) B\|^2
+= (\#\Gamma) \sum_{g \in \Gamma} \|B^* \rho(g) B\|^2.
+\]
+On the other hand, applying part~(iii) with $A = \rho(s) B$ and summing over $s \in \Gamma$ gives
+\[
+\sum_{s \in \Gamma} \|\mathrm{pr}_W \rho(s) B\|^2
+= \re\,\langle \mathrm{pr}_W,\, Z\rangle_{\mathrm{HS}}
+\le \|\mathrm{pr}_W\|\, \|Z\|.
+\]
+Squaring and substituting $\|\mathrm{pr}_W\|^2 = \dim_{\C} W$ (by part~(ii)) and the formula for $\|Z\|^2$ gives the claimed inequality.
+\end{proof}
+
+\begin{lemma}[One translate]\label{lem:onetranslate}
+Let $\Gamma$ be a finite group acting unitarily on a finite-dimensional complex Hilbert space $T$ by $\rho$, let $\mathrm{pr}_0 \in \mathrm{End}_{\C}(T)$ be the orthogonal projection onto a $\Gamma$-stable subspace $T_0 \subset T$ (so $\mathrm{pr}_0 \rho(s) = \rho(s) \mathrm{pr}_0$ for all $s \in \Gamma$), and let $B : S \to T$ be linear from a finite-dimensional complex Hilbert space $S$. Suppose that $\varepsilon \ge 0$, that $\mathrm{pr}_0 B$ is a near isometry with error $\varepsilon$, and that
+\begin{equation}\label{eq:one-translate-moment}
+(\dim_{\C} T_0) \sum_{s \in \Gamma} \|B^* \rho(s) B\|^2
+\le (\#\Gamma)\, (1 + \varepsilon)\, (\dim_{\C} S)^2.
+\end{equation}
+Then the family of maps $\mathrm{pr}_0 \rho(s) B : S \to T_0$ ($s \in \Gamma$) spreads with error $\frac{3}{2}\varepsilon$.
+\end{lemma}
+
+\begin{proof}
+Let $W_0 \subset T_0$ be any subspace and let $W \subset T$ be its image in $T$. If $\dim_{\C} T_0 = 0$, then $W_0 = 0$ (share $\alpha = 0$) and $\mathrm{pr}_0 B = 0$; by the near-isometry hypothesis with $U = S$, $(1 - \varepsilon)\dim_{\C} S \le 0$, so either $\dim_{\C} S = 0$ or $\varepsilon \ge 1$, and in either case $\dim_{\C}(\mathrm{pr}_0 \rho(s) B)^{-1}(W_0) = \dim_{\C} S \le \bigl(\frac{1 + 0}{2} + \frac{3}{2}\varepsilon\bigr)\dim_{\C} S$. Assume henceforth that $\dim_{\C} T_0 > 0$, and put $\alpha = \dim_{\C} W_0 / \dim_{\C} T_0 \ge 0$, so that $\dim_{\C} W = \alpha \dim_{\C} T_0$. Writing $M_2 = \sum_{s \in \Gamma} \|B^* \rho(s) B\|^2$, Lemma~\ref{lem:hs-basics}(iv), \eqref{eq:one-translate-moment}, and the arithmetic-geometric mean inequality $\alpha(1 + \varepsilon) \le \bigl(\frac{\alpha + 1 + \varepsilon}{2}\bigr)^2$ give
+\begin{align*}
+\left(\sum_{s \in \Gamma} \|\mathrm{pr}_W \rho(s) B\|^2\right)^2
+&\le (\dim_{\C} W)\, (\#\Gamma)\, M_2
+= \alpha\, (\#\Gamma)\, (\dim_{\C} T_0)\, M_2 \\
+&\le \alpha\, (1 + \varepsilon)\, \bigl((\#\Gamma)\, \dim_{\C} S\bigr)^2 \\
+&\le \left(\frac{\alpha + 1 + \varepsilon}{2}\, (\#\Gamma)\, \dim_{\C} S\right)^2.
+\end{align*}
+Taking square roots, the average of $\|\mathrm{pr}_W \rho(s) B\|^2$ over $s \in \Gamma$ is at most $\frac{\alpha + 1 + \varepsilon}{2} \dim_{\C} S$. Hence there exists $s \in \Gamma$ such that
+\begin{equation}\label{eq:good-s-proj}
+\|\mathrm{pr}_W \rho(s) B\|^2 \le \frac{\alpha + 1 + \varepsilon}{2}\, \dim_{\C} S.
+\end{equation}
+
+Let $U = (\mathrm{pr}_0 \rho(s) B)^{-1}(W_0) \subset S$. We claim that for every $x \in U$,
+\[
+\rho(s)\, \mathrm{pr}_0 B x = \mathrm{pr}_W \rho(s) B x.
+\]
+Indeed, since $\mathrm{pr}_0$ commutes with $\rho(s)$, we have $\rho(s) \mathrm{pr}_0 B x = \mathrm{pr}_0 \rho(s) B x \in W$. Moreover, for every $w \in W \subset T_0 = \mathrm{range}(\mathrm{pr}_0)$, orthogonality of $\mathrm{pr}_0$ gives $\langle \rho(s) B x - \mathrm{pr}_0 \rho(s) B x,\, w\rangle = 0$. By the characterization of the orthogonal projection $\mathrm{pr}_W$, it follows that $\mathrm{pr}_W \rho(s) B x = \mathrm{pr}_0 \rho(s) B x = \rho(s) \mathrm{pr}_0 B x$.
+
+Now for any $y \in S$, since $\mathrm{pr}_U y \in U$ and $\rho(s)$ is unitary,
+\[
+\|\mathrm{pr}_0 B\, \mathrm{pr}_U y\|
+= \|\rho(s)\, \mathrm{pr}_0 B\, \mathrm{pr}_U y\|
+= \|\mathrm{pr}_W \rho(s) B\, \mathrm{pr}_U y\|.
+\]
+By Lemma~\ref{lem:hs-basics}(i) and~(ii), $\|\mathrm{pr}_0 B\, \mathrm{pr}_U\| = \|\mathrm{pr}_W \rho(s) B\, \mathrm{pr}_U\| \le \|\mathrm{pr}_W \rho(s) B\|$. Combining this with the near-isometry hypothesis on $\mathrm{pr}_0 B$ and~\eqref{eq:good-s-proj} yields
+\[
+\dim_{\C} U - \varepsilon\, \dim_{\C} S
+\le \|\mathrm{pr}_0 B\, \mathrm{pr}_U\|^2
+\le \|\mathrm{pr}_W \rho(s) B\|^2
+\le \frac{\alpha + 1 + \varepsilon}{2}\, \dim_{\C} S,
+\]
+and therefore $\dim_{\C} U \le \bigl(\frac{1 + \alpha}{2} + \frac{3}{2}\varepsilon\bigr) \dim_{\C} S$.
+\end{proof}
+
+\subsection{Greedy covering and subspace restriction}
+
+\begin{lemma}[Dimension increment and greedy step]\label{lem:greedy-step}
+Let $V, W$ be finite-dimensional complex vector spaces with $\dim_{\C} W > 0$, and let $(B_s)_{s \in \Theta}$ be a family of linear maps $V \to W$ spreading with error $\frac{3}{2}\varepsilon$.
+\begin{enumerate}[label=(\roman*)]
+\item For any linear map $A : V \to W$ and subspace $F \subset W$,
+\[
+\dim_{\C}(F + A(V)) + \dim_{\C}(A^{-1}(F)) = \dim_{\C} F + \dim_{\C} V.
+\]
+\item Set $r_0 = \frac{2 \dim_{\C} V}{5 \dim_{\C} W}$. If $F \subset W$ satisfies $\dim_{\C} W - \dim_{\C} F > 16\varepsilon \dim_{\C} W$, then there exists $s \in \Theta$ such that
+\[
+\dim_{\C} W - \dim_{\C}(F + B_s(V)) \le (1 - r_0)\, (\dim_{\C} W - \dim_{\C} F).
+\]
+\item For every integer $l \ge 0$, there exists a finite subset $t \subset \Theta$ with $\#t \le l$ such that
+\[
+\dim_{\C} W - \dim_{\C}\!\left(\sum_{s \in t} B_s(V)\right)
+\le \max\bigl(16\varepsilon,\, e^{-l r_0}\bigr)\, \dim_{\C} W.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Restricting $A$ to $A^{-1}(F)$ has image $F \cap A(V)$ and kernel $\ker A$, so rank--nullity gives $\dim_{\C}(F \cap A(V)) + \dim_{\C}(\ker A) = \dim_{\C}(A^{-1}(F))$. Combining this with $\dim_{\C}(F + A(V)) + \dim_{\C}(F \cap A(V)) = \dim_{\C} F + \dim_{\C} A(V)$ and $\dim_{\C} A(V) + \dim_{\C}(\ker A) = \dim_{\C} V$ yields the identity.
+
+(ii) Set $\alpha = \dim_{\C} F / \dim_{\C} W \in [0,1]$, so $1 - \alpha > 16\varepsilon$ by hypothesis. By spreading, choose $s \in \Theta$ with $\dim_{\C}(B_s^{-1}(F)) \le \bigl(\frac{1 + \alpha}{2} + \frac{3}{2}\varepsilon\bigr) \dim_{\C} V$. Since $\frac{3}{2}\varepsilon < \frac{3}{32}(1 - \alpha)$ and $\frac{1}{2} - \frac{3}{32} = \frac{13}{32} \ge \frac{2}{5}$, we have
+\[
+\frac{1 + \alpha}{2} + \frac{3}{2}\varepsilon
+= 1 - \frac{1 - \alpha}{2} + \frac{3}{2}\varepsilon
+\le 1 - \frac{2}{5}(1 - \alpha).
+\]
+By part~(i), $\dim_{\C}(F + B_s(V)) - \dim_{\C} F = \dim_{\C} V - \dim_{\C}(B_s^{-1}(F)) \ge \frac{2}{5}(1 - \alpha) \dim_{\C} V$, and therefore
+\begin{align*}
+\dim_{\C} W - \dim_{\C}(F + B_s(V))
+&\le \dim_{\C} W - \dim_{\C} F - \frac{2}{5}(1 - \alpha)\, \dim_{\C} V \\
+&= (1 - r_0)\, (\dim_{\C} W - \dim_{\C} F).
+\end{align*}
+
+(iii) We induct on $l$. For $l = 0$, $t = \emptyset$ has $\#t = 0$ and $\dim_{\C} W - 0 = e^0 \dim_{\C} W \le \max(16\varepsilon, 1) \dim_{\C} W$. For the inductive step from $l$ to $l + 1$, let $t$ be given by the induction hypothesis and put $F = \sum_{s \in t} B_s(V)$. If $\dim_{\C} W - \dim_{\C} F \le 16\varepsilon \dim_{\C} W$, then $t$ itself already satisfies $\#t \le l + 1$ and the desired bound. Otherwise $\dim_{\C} W - \dim_{\C} F > 16\varepsilon \dim_{\C} W$, so the induction hypothesis forces $\dim_{\C} W - \dim_{\C} F \le e^{-l r_0} \dim_{\C} W$. Choosing $s \in \Theta$ by part~(ii) and setting $t' = t \cup \{s\}$ (so $\#t' \le l + 1$), we use $1 - r_0 \le e^{-r_0}$ to get
+\begin{align*}
+\dim_{\C} W - \dim_{\C}\!\left(\sum_{u \in t'} B_u(V)\right)
+&\le (1 - r_0)\, (\dim_{\C} W - \dim_{\C} F) \\
+&\le e^{-r_0}\, e^{-l r_0}\, \dim_{\C} W
+= e^{-(l+1) r_0}\, \dim_{\C} W \\
+&\le \max\bigl(16\varepsilon,\, e^{-(l+1) r_0}\bigr)\, \dim_{\C} W. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{lemma}[Few maps span almost everything]\label{lem:fewmaps}
+Let $V, W$ be non-zero finite-dimensional complex vector spaces, let $0 < \varepsilon < \frac{1}{16}$, and suppose the family $(B_s)_{s \in \Theta}$ of linear maps $V \to W$ spreads with error $\frac{3}{2}\varepsilon$. Then there exists a finite subset $t \subset \Theta$ such that
+\[
+(\#t)\, \dim_{\C} V \le \frac{5}{2}\left(1 + \log\frac{1}{16\varepsilon}\right) \dim_{\C} W
+\qquad\text{and}\qquad
+\dim_{\C}\!\left(\sum_{s \in t} B_s(V)\right) \ge (1 - 16\varepsilon)\, \dim_{\C} W.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $r_0 = \frac{2 \dim_{\C} V}{5 \dim_{\C} W} > 0$. Applying Lemma~\ref{lem:greedy-step}(ii) to $F = \{0\}$ (valid since $16\varepsilon < 1$) gives an index $s$ with $0 \le \dim_{\C} W - \dim_{\C} B_s(V) \le (1 - r_0) \dim_{\C} W$, whence $r_0 \le 1$.
+
+Since $16\varepsilon \in (0, 1)$, we have $\log\frac{1}{16\varepsilon} > 0$. Let
+\[
+l = \left\lceil \frac{1}{r_0} \log\frac{1}{16\varepsilon} \right\rceil \in \N.
+\]
+Then $l r_0 \ge \log\frac{1}{16\varepsilon}$, so $e^{-l r_0} \le 16\varepsilon$, and because $r_0 \le 1$,
+\[
+l r_0 \le \left(\frac{1}{r_0}\log\frac{1}{16\varepsilon} + 1\right) r_0
+= \log\frac{1}{16\varepsilon} + r_0
+\le 1 + \log\frac{1}{16\varepsilon}.
+\]
+By Lemma~\ref{lem:greedy-step}(iii), there exists a finite subset $t \subset \Theta$ with $\#t \le l$ and
+\[
+\dim_{\C} W - \dim_{\C}\!\left(\sum_{s \in t} B_s(V)\right)
+\le \max(16\varepsilon,\, e^{-l r_0})\, \dim_{\C} W
+= 16\varepsilon\, \dim_{\C} W,
+\]
+which gives the second inequality. For the first,
+\[
+(\#t)\, \dim_{\C} V
+\le l\, \dim_{\C} V
+= \frac{5}{2}\, (l r_0)\, \dim_{\C} W
+\le \frac{5}{2}\left(1 + \log\frac{1}{16\varepsilon}\right) \dim_{\C} W. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Restriction to a subspace]\label{lem:restrict-subspace}
+For any finite collection $(B_s)_{s \in t}$ of linear maps $V \to W$ between finite-dimensional complex vector spaces and any subspace $U \subset V$,
+\[
+\dim_{\C}\!\left(\sum_{s \in t} B_s(V)\right)
+\le \dim_{\C}\!\left(\sum_{s \in t} B_s(U)\right) + (\#t)\, (\dim_{\C} V - \dim_{\C} U).
+\]
+\end{lemma}
+
+\begin{proof}
+Choose a complementary subspace $C \subset V$ with $V = U \oplus C$, so $\dim_{\C} C = \dim_{\C} V - \dim_{\C} U$. Then $\sum_{s \in t} B_s(V) = \sum_{s \in t} B_s(U) + \sum_{s \in t} B_s(C)$, and by subadditivity of dimension,
+\[
+\dim_{\C}\!\left(\sum_{s \in t} B_s(C)\right)
+\le \sum_{s \in t} \dim_{\C} B_s(C)
+\le (\#t)\, \dim_{\C} C
+= (\#t)\, (\dim_{\C} V - \dim_{\C} U). \qedhere
+\]
+\end{proof}
+
+\subsection{Spreading of Poincar\'e translates and proof of Theorem~B}
+
+We now apply the analytic inputs of Proposition~\ref{prop:spanning-inputs} (Section~\ref{sec:spanning}) to deduce Theorem~B. For each $s \in \bar{G}$, define the good Poincar\'e translate $\widetilde{\mathcal{P}}_s = (\#\bar{G})\, e_0 \rho(s) \mathcal{P} : \mathcal{S}_{\mathrm{all}} \to \mathcal{T}$.
+
+\begin{corollary}[Spreading of the good Poincar\'e translates]\label{cor:spread-poincare}
+The family $(\widetilde{\mathcal{P}}_s)_{s \in \bar{G}}$ spreads with error $\frac{3}{2}\varepsilon$, where $\varepsilon = (8b^2)^{-1}$.
+\end{corollary}
+
+\begin{proof}
+Since $e_0 \in \C[\bar{G}]$ is a central idempotent and $\rho$ is unitary, $e_0$ acts as an orthogonal projection commuting with $\rho(s)$ for every $s \in \bar{G}$. By Proposition~\ref{prop:spanning-inputs} (Section~\ref{sec:spanning}) and Lemma~\ref{lem:onetranslate}, the family $(e_0 \rho(s) P)_{s \in \bar{G}}$ spreads with error $\frac{3}{2}\varepsilon$. For each $s \in \bar{G}$, the maps $e_0 \rho(s) P$ and $\widetilde{\mathcal{P}}_s$ differ only by the non-zero scalar factor $c_{\mathrm{sc}}^{-1} (\#\bar{G})$ (since $c_{\mathrm{sc}} > 0$ and $\#\bar{G} \ge 1$), so they have identical preimages for every subspace $F \subset \mathcal{T}$. Thus $(\widetilde{\mathcal{P}}_s)_{s \in \bar{G}}$ also spreads with error $\frac{3}{2}\varepsilon$.
+\end{proof}
+
+\begin{proof}[Proof of {\hyperref[thm:B]{Theorem~B}}]
+Part~(1), namely $d_T \ge 1$, is Proposition~\ref{prop:spanning-inputs}(1) of Section~\ref{sec:spanning}.
+
+For part~(2), put $\varepsilon = (8b^2)^{-1}$. Since $b \ge 1000$, we have $0 < \varepsilon < \frac{1}{16}$, and $\mathcal{S}_{\mathrm{all}}$ is non-zero. By Corollary~\ref{cor:spread-poincare} and Lemma~\ref{lem:fewmaps} applied to $(\widetilde{\mathcal{P}}_s)_{s \in \bar{G}} : \mathcal{S}_{\mathrm{all}} \to \mathcal{T}$, there exists a finite subset $t \subset \bar{G}$ such that
+\begin{align}
+(\#t)\, \dim_{\C}\mathcal{S}_{\mathrm{all}}
+&\le \frac{5}{2}\left(1 + \log\frac{1}{16\varepsilon}\right) d_T, \label{eq:thmB-count} \\
+\dim_{\C}\!\left(\sum_{s \in t} \widetilde{\mathcal{P}}_s(\mathcal{S}_{\mathrm{all}})\right)
+&\ge (1 - 16\varepsilon)\, d_T = \left(1 - \frac{2}{b^2}\right) d_T. \label{eq:thmB-span-all}
+\end{align}
+We first simplify the logarithmic factor in~\eqref{eq:thmB-count}. Since $b^2 \ge 2$, we have $1 + 2b^2 \ge 5 > e$, so $1 \le \log(1 + 2b^2)$. Moreover, $(16\varepsilon)^{-1} = \frac{b^2}{2} \le 1 + 2b^2$, so $\log\frac{1}{16\varepsilon} \le \log(1 + 2b^2)$. Adding the two inequalities yields
+\[
+\frac{5}{2}\left(1 + \log\frac{1}{16\varepsilon}\right) \le 5 \log(1 + 2b^2),
+\]
+and therefore~\eqref{eq:thmB-count} gives
+\begin{equation}\label{eq:thmB-count-all}
+(\#t)\, \dim_{\C}\mathcal{S}_{\mathrm{all}} \le 5\, d_T \log(1 + 2b^2).
+\end{equation}
+Since $\mathcal{S} \subset \mathcal{S}_{\mathrm{all}}$, we immediately obtain $(\#t)\, \dim_{\C}\mathcal{S} \le (\#t)\, \dim_{\C}\mathcal{S}_{\mathrm{all}} \le 5\, d_T \log(1 + 2b^2)$, which is the first inequality of Theorem~B(2).
+
+It remains to pass from $\mathcal{S}_{\mathrm{all}}$ to the ramified subspace $\mathcal{S}$. Recall from Paper~I~\cite{PaperI} that for each $s \in \bar{G}$,
+\[
+\mathfrak{p}_s = c_B\, c_{\mathrm{ss}}^{-1}\, \widetilde{\mathcal{P}}_s\big|_{\mathcal{S}} : \mathcal{S} \longrightarrow \mathcal{T},
+\]
+where $c_B > 0$ and $c_{\mathrm{ss}} \in \C^\times$ are non-zero scalars; hence $\mathfrak{p}_s(\mathcal{S}) = \widetilde{\mathcal{P}}_s(\mathcal{S})$. By the ramified-codimension bound of Paper~I~\cite{PaperI} and admissibility of the level prime $N$,
+\[
+\dim_{\C}\mathcal{S}_{\mathrm{all}} - \dim_{\C}\mathcal{S}
+\le \frac{f}{N - 1}\, \dim_{\C}\mathcal{S}_{\mathrm{all}}
+\le b^{-8}\, \dim_{\C}\mathcal{S}_{\mathrm{all}}.
+\]
+Multiplying by $\#t$ and using~\eqref{eq:thmB-count-all} together with $5 b^{-8} \log(1 + 2b^2) \le 2 b^{-2}$ (valid for all $b \ge 1000$), we find
+\[
+(\#t)\, (\dim_{\C}\mathcal{S}_{\mathrm{all}} - \dim_{\C}\mathcal{S})
+\le b^{-8} \cdot 5\, d_T \log(1 + 2b^2)
+\le \frac{2}{b^2}\, d_T.
+\]
+Finally, applying Lemma~\ref{lem:restrict-subspace} to $(\widetilde{\mathcal{P}}_s)_{s \in t}$ and $\mathcal{S} \subset \mathcal{S}_{\mathrm{all}}$, and combining with~\eqref{eq:thmB-span-all}, we conclude that
+\begin{align*}
+\dim_{\C}\!\left(\sum_{s \in t} \mathfrak{p}_s(\mathcal{S})\right)
+&= \dim_{\C}\!\left(\sum_{s \in t} \widetilde{\mathcal{P}}_s(\mathcal{S})\right) \\
+&\ge \dim_{\C}\!\left(\sum_{s \in t} \widetilde{\mathcal{P}}_s(\mathcal{S}_{\mathrm{all}})\right)
+- (\#t)\, (\dim_{\C}\mathcal{S}_{\mathrm{all}} - \dim_{\C}\mathcal{S}) \\
+&\ge \left(1 - \frac{2}{b^2}\right) d_T - \frac{2}{b^2}\, d_T
+= \left(1 - \frac{4}{b^2}\right) d_T. \qedhere
+\end{align*}
+\end{proof}

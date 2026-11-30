@@ -1,0 +1,505 @@
+\section{Discrete-series matrix coefficients, stationary positions, and Laplace periods}\label{sec:ds-appendix-II}
+
+This section establishes the quantitative Laplace lower bound for periods of discrete-series matrix coefficients on indefinite unitary groups, together with its application to restriction periods for $U(\varepsilon)\hookrightarrow U(\varepsilon\oplus 1)$. Throughout, $n$ and $m$ denote finite nonempty index sets, $\varepsilon:n\to\{\pm 1\}$ and $\eta:m\to\{\pm 1\}$ are sign vectors with diagonal matrices $J_\varepsilon=\operatorname{diag}(\varepsilon)$ and $J_\eta=\operatorname{diag}(\eta)$, and $U(\varepsilon)=\{g\in\mathrm{GL}_n(\C):g^* J_\varepsilon g=J_\varepsilon\}$ is the associated indefinite unitary group, with maximal compact subgroup $K_\varepsilon=U(\varepsilon)\cap U(n)$ equipped with its probability Haar measure $dk$, and Lie algebra $\mathfrak{u}(\varepsilon)=\{Z\in M_n(\C):Z^* J_\varepsilon+J_\varepsilon Z=0\}$. On $M_n(\C)$ we denote the Frobenius norm by $\|A\|_F=(\operatorname{tr}(A^*A))^{1/2}$ and the $L^2$-operator norm by $\|A\|_{\mathrm{op}}$. For $S\subseteq n$, let $P_S\in M_n(\C)$ be the orthogonal coordinate projection onto $S$ and $\det_S(X)=\det(1+P_S(X-1))$ the principal minor on $S\times S$.
+
+A doubled Harish-Chandra parameter for $U(\varepsilon)$ is a map $l=2\lambda:n\to\Z$ whose entries are pairwise distinct and congruent to $|n|-1\pmod{2}$; it has \emph{gap} $A\ge 0$ if $|\lambda_i-\lambda_j|\ge A$ whenever $\varepsilon_i\neq\varepsilon_j$, and \emph{large gap} $h\in\N$ if it has gap $500|n|^3+h$. Let $\rho$ and $\rho_c$ be the half-sums of the $l$-positive roots and $l$-positive compact roots ($\varepsilon_i=\varepsilon_j$), and set $\lambda^\rho=\lambda+\rho$ and $\mu=\lambda+\rho-2\rho_c$ (the highest weight of the lowest $K_\varepsilon$-type). For any integer weight $w:n\to\Z$, setting $M=\sum_{j\in n}|w_j|$, define the minor product
+\[
+\Delta_w(g) = \det(g)^{-M}\prod_{t=-M+1}^{M}\det_{\{i\in n\,:\,w_i\ge t\}}(g)
+\]
+and the $K_\varepsilon$-type norm squared $\|\Delta_\mu\|_K^2=\int_{K_\varepsilon}|\Delta_\mu(k)|^2\,dk>0$. For $g,z\in\mathrm{GL}_n(\C)$ with $z$ accretive, Flensted-Jensen's normalized integral is
+\[
+\mathcal{F}_l(g,z) = \frac{1}{\|\Delta_\mu\|_K^2}\int_{K_\varepsilon}\frac{\Delta_\mu(gk)\,\overline{\Delta_\mu(k)}}{\Delta_{-\lambda^\rho}(k^* z k)}\,dk,
+\]
+and the lowest $K_\varepsilon$-type discrete-series matrix coefficient is $c_l(g)=\mathcal{F}_l(g_c,g_c^{-1}g)$ for $g\in U(\varepsilon)$, where $g_c=\frac12(g+J_\varepsilon g J_\varepsilon)$ is the $\varepsilon$-block-diagonal (Cartan-even) projection of $g$ and $g_{\mathrm{nc}}=\frac12(g-J_\varepsilon g J_\varepsilon)=g-g_c$ is the complementary off-block-diagonal projection. Since $g\in U(\varepsilon)$ satisfies $g^* J_\varepsilon g = J_\varepsilon$, we have $g^*(J_\varepsilon g J_\varepsilon)=1$ and hence $g_c^* g_c = 1 + g_{\mathrm{nc}}^* g_{\mathrm{nc}} \ge 1$; in particular, with $p=|\{i\in n:\varepsilon_i=1\}|$ and $q=|\{i\in n:\varepsilon_i=-1\}|$, the projection $g_c\in \mathrm{GL}_p(\C)\times \mathrm{GL}_q(\C)\subset \mathrm{GL}_n(\C)$ is invertible (though not unitary when $g_{\mathrm{nc}}\neq 0$, and not to be confused with the unitary compact factor in the polar decomposition $g=k_g p_g$), $g_c^{-1}g = 1 + g_c^{-1}g_{\mathrm{nc}}$ is accretive, and $g_c=g$ when $g\in K_\varepsilon$. In particular, $c_l(1)=1$, $c_l(k)=\Delta_\mu(k)$ for $k\in K_\varepsilon$, and $c_{-l}(g)=\overline{c_l(g)}$.
+
+\begin{proposition}[Large-gap decay of discrete-series matrix coefficients]\label{ds:prop-large-gap-decay}
+Let $l=2\lambda$ be a doubled Harish-Chandra parameter for $U(\varepsilon)$ with large gap $h\in\N$ (i.e., gap $500|n|^3+h$). Then for every $g\in U(\varepsilon)$:
+\begin{enumerate}[label=(\alph*)]
+\item $|c_l(g)|\le 1$ and $|c_l(g)|^2\le |\det g_c|^{-2(h+9|n|^2)}$ (in particular, $|c_l(g)|^2\le |\det g_c|^{-h}$);
+\item for every $c\in[0, h+9|n|^2]$, $|c_l(g)|\le (2/\|g\|_{\mathrm{op}})^c$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Unitarity of the discrete-series representation realizing $c_l(g)=\langle v_0,\pi_l(g)v_0\rangle$ with $\|v_0\|=1$ gives $|c_l(g)|\le 1$; the determinant decay $|c_l(g)|^2\le |\det g_c|^{-2(h+9|n|^2)}$ is the Flensted-Jensen / Harish-Chandra large-gap decay for gap $500|n|^3+h$ (established in \cite{GRHLean}, \lean{New/Appendix/DiscreteSeries}).
+
+(b) From $g_c^*g_c=1+g_{\mathrm{nc}}^*g_{\mathrm{nc}}\ge 1$, every singular value of $g_c$ is at least $1$ and $\|g_{\mathrm{nc}}\|_{\mathrm{op}}\le\|g_c\|_{\mathrm{op}}$. Hence $\|g\|_{\mathrm{op}}\le\|g_c\|_{\mathrm{op}}+\|g_{\mathrm{nc}}\|_{\mathrm{op}}\le 2\|g_c\|_{\mathrm{op}}\le 2|\det g_c|$, so $|\det g_c|^{-1}\le 2/\|g\|_{\mathrm{op}}$. Combining this with (a) and $|c_l(g)|\le 1$ gives $|c_l(g)|\le |\det g_c|^{-(h+9|n|^2)}\le |\det g_c|^{-c}\le (2/\|g\|_{\mathrm{op}})^c$ for all $c\in[0,h+9|n|^2]$.
+\end{proof}
+
+\subsection{First- and second-order estimates for one principal minor}\label{ds:subsec-minors}
+
+\begin{lemma}[Gaussian decay of one principal minor]\label{ds:lem-one-minor}
+Let $k\in U(n)$ satisfy $k^*k=1$, and let $P=P_S$ be the orthogonal coordinate projection onto $S\subseteq n$. Then $|\det_S(k)|^2\le\exp(-\frac12\|[P,k]\|_F^2)$.
+\end{lemma}
+\begin{proof}
+Set $M=(1-P)kP$ and $Y=1-P+PkP=1+P(k-1)P$. Because $P^2=P$, Sylvester's identity $\det(1+AB)=\det(1+BA)$ gives $\det_S(k)=\det(1+P(k-1))=\det(1+P(k-1)P)=\det Y$. Using $P^*=P=P^2$ and $k^*k=1$, we expand
+\[
+M^*M = Pk^*(1-P)kP = P - Pk^*PkP, \qquad Y^*Y = (1-P)+Pk^*PkP = 1 - M^*M.
+\]
+Direct expansion also gives $[P,k]^*[P,k]=k^*Pk-k^*PkP-Pk^*Pk+P$. By cyclicity of the trace and $kk^*=1$, we have $\operatorname{tr}(k^*Pk)=\operatorname{tr}(P)$ and $\operatorname{tr}(k^*PkP)=\operatorname{tr}(Pk^*Pk)=\operatorname{tr}(Pk^*PkP)$, so
+\[
+\|[P,k]\|_F^2 = \operatorname{tr}\bigl([P,k]^*[P,k]\bigr) = 2\operatorname{tr}(P-Pk^*PkP) = 2\operatorname{tr}(M^*M) = 2\|M\|_F^2.
+\]
+Finally, $Y^*Y$ is positive semidefinite with eigenvalues $\alpha_i\ge 0$. Applying $x\le e^{x-1}$ to each $\alpha_i$ yields
+\begin{align*}
+|\det_S(k)|^2 = \det(Y^*Y) = \prod_{i\in n}\alpha_i
+&\le \prod_{i\in n}\exp(\alpha_i-1) = \exp\bigl(\operatorname{tr}(Y^*Y-1)\bigr)\\
+&= \exp(-\|M\|_F^2) = \exp\Bigl(-\frac12\|[P,k]\|_F^2\Bigr). \qedhere
+\end{align*}
+\end{proof}
+
+For $M\in M_n(\C)$ with $\|M\|_F\le\frac12$, we use the integral matrix logarithm $\log(1+M)=\int_0^1 (1+sM)^{-1}M\,ds$, which satisfies $\det(1+M)=\exp(\operatorname{tr}\log(1+M))$.
+
+\begin{lemma}[Second-order logarithm and determinant expansion]\label{ds:lem-second-order}
+Let $Q\in M_n(\C)$ be an orthogonal projection ($Q^*=Q=Q^2$).
+\begin{enumerate}[label=(\alph*)]
+\item For every $M\in M_n(\C)$ with $\|M\|_F\le\frac12$, $|\operatorname{tr}\log(1+M)-(\operatorname{tr}M-\frac12\operatorname{tr}(M^2))|\le 2\|M\|_F^3$.
+\item Say that $Y\in M_n(\C)$ admits a \emph{$Q$-expansion} $(L,S)$ at scale $\rho\ge 0$ if $\|L\|_F\le\rho$, $\|Y-L\|_F\le\rho^2$, and $|\operatorname{tr}(Q(Y-L-S))|\le\rho^3$. If $\rho\le\frac13$, then there exists $r\in\C$ with $|r|\le 8\rho^3$ such that
+\[
+\det(1+QY) = \exp\Bigl(\operatorname{tr}(QL) + \operatorname{tr}(QS) - \frac12\operatorname{tr}\bigl((QL)^2\bigr) + r\Bigr).
+\]
+\item If $\|A\|_F\le\rho\le\frac12$, then $e^A-1$ admits the $Q$-expansion $(A,\frac12 A^2)$ at scale $\rho$. Moreover, if $Y-1$ and $Y'-1$ admit $Q$-expansions $(L,S)$ and $(L',S')$ at scales $\rho,\rho'\le\frac13$, then $YY'-1$ admits the $Q$-expansion $(L+L',\, S+S'+LL')$ at scale $\rho+\rho'$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) For $s\in[0,1]$, set $N=sM$ and $V=(1+N)^{-1}$. Since $\|N\|_F\le\|M\|_F\le\frac12$, the geometric series gives $\|V-1\|_F\le 1$, whence $\|VM\|_F\le\|M\|_F+\|V-1\|_F\|M\|_F\le 2\|M\|_F$. From $(1+N)V=1$ we obtain $VM-(M-NM)=(1-N)((1+N)V-1)M+N^2 VM=N^2 VM$. By Cauchy--Schwarz for the Frobenius inner product, $|\operatorname{tr}(XY)|\le\|X\|_F\|Y\|_F$, so
+\[
+\bigl|\operatorname{tr}(VM) - \bigl(\operatorname{tr}M - s\operatorname{tr}(M^2)\bigr)\bigr| = |\operatorname{tr}(N^2 VM)| \le \|N\|_F^2 \|VM\|_F \le 2\|M\|_F^3.
+\]
+Integrating over $s\in[0,1]$ yields (a).
+
+(b) Since $\|Y\|_F\le\|L\|_F+\|Y-L\|_F\le\rho+\rho^2\le\frac43\rho$ for $\rho\le\frac13$, and left multiplication by $Q$ does not increase $\|\cdot\|_F$, we have $\|QY\|_F\le\frac43\rho\le\frac49<\frac12$. Applying (a) to $M=QY$ gives $\det(1+QY)=\exp(\operatorname{tr}(QY)-\frac12\operatorname{tr}((QY)^2)+r_{\log})$ with $|r_{\log}|\le 2(\frac43\rho)^3$. Writing
+\[
+r_{\mathrm{sq}} := \operatorname{tr}\bigl((QY)^2\bigr) - \operatorname{tr}\bigl((QL)^2\bigr) = \operatorname{tr}\bigl(Q(Y-L)QY\bigr) + \operatorname{tr}\bigl(QLQ(Y-L)\bigr),
+\]
+we have $|r_{\mathrm{sq}}|\le\rho^2(\frac43\rho)+\rho\cdot\rho^2=\frac73\rho^3$. Setting $r=r_{\log}+\operatorname{tr}(Q(Y-L-S))-\frac12 r_{\mathrm{sq}}$ produces the stated exponent with $|r|\le 2(\frac43)^3\rho^3+\rho^3+\frac76\rho^3=\frac{373}{54}\rho^3\le 8\rho^3$.
+
+(c) For $\|A\|_F\le\frac12$, write $e^A-1-A-\frac12 A^2=AR$ with $R=\sum_{m=0}^\infty \frac{1}{(m+3)!}A^{m+2}$. Using $(m+3)!\ge 2\cdot 2^m$ and $\|A\|_F^m\le 2^{-m}$, we obtain $\|R\|_F\le\sum_{m=0}^\infty \frac12 2^{-m}\|A\|_F^2=\|A\|_F^2\le\rho^2$. Hence $\|e^A-1-A\|_F\le\frac12\rho^2+\frac12\rho^2=\rho^2$ and $|\operatorname{tr}(QAR)|\le\|QA\|_F\|R\|_F\le\rho^3$. For products, note $\|Y-1\|_F\le\frac43\rho$, $\|Y'-1\|_F\le\frac43\rho'$, and
+\begin{align*}
+YY'-1-(L+L') &= (Y-1-L) + (Y'-1-L') + (Y-1)(Y'-1),\\
+Q\bigl(YY'-1-(L+L')-(S+S'+LL')\bigr)
+&= Q(Y-1-L-S) + Q(Y'-1-L'-S')\\
+&\quad + Q(Y-1-L)(Y'-1) + QL(Y'-1-L').
+\end{align*}
+Taking Frobenius norms in the first identity gives $\rho^2+\rho'^2+\frac{16}{9}\rho\rho'\le(\rho+\rho')^2$, and taking traces in the second gives $\rho^3+\rho'^3+\frac43\rho^2\rho'+\rho\rho'^2\le(\rho+\rho')^3$.
+\end{proof}
+
+For an orthogonal projection $Q$ and $A,B,A_1,A_2,A_3\in M_n(\C)$, define the crossing trace $C_Q(A,B)=\operatorname{tr}(QA(1-Q)B)=\operatorname{tr}(QAB)-\operatorname{tr}(QAQB)$ and the symmetric sum
+\[
+\Sigma_Q(A_1,A_2,A_3) = \frac12\sum_{i=1}^3 C_Q(A_i,A_i) + \sum_{1\le i<j\le 3} C_Q(A_i,A_j).
+\]
+
+\begin{proposition}[Three-exponential minor via Schwarz's lemma]\label{ds:prop-three-exp}
+Let $Q\in M_n(\C)$ be an orthogonal projection, $\delta\le\frac{1}{20}$, $\zeta\ge 0$, and $A_1,A_2,A_3\in M_n(\C)$ satisfy $\|A_i\|_F\le\delta$ and $\|[Q,A_i]\|_F\le\zeta$ for $i=1,2,3$. Then there exists $r\in\C$ with $|r|\le 10^4\delta\zeta^2$ such that
+\[
+\det\bigl(1 + Q(e^{A_1}e^{A_2}e^{A_3}-1)\bigr) = \exp\Bigl(\operatorname{tr}\bigl(Q(A_1+A_2+A_3)\bigr) + \Sigma_Q(A_1,A_2,A_3) + r\Bigr).
+\]
+\end{proposition}
+\begin{proof}
+Set $E(A_1,A_2,A_3)=\det(1+Q(e^{A_1}e^{A_2}e^{A_3}-1))$, $q_2(A_1,A_2,A_3)=\operatorname{tr}(Q(A_1+A_2+A_3))+\Sigma_Q(A_1,A_2,A_3)$, and $\Psi(A_1,A_2,A_3)=\log(E(A_1,A_2,A_3)e^{-q_2(A_1,A_2,A_3)})$ (principal branch of $\log$).
+
+First suppose $\|A_i\|_F\le\rho\le\frac{1}{10}$. Applying Lemma~\ref{ds:lem-second-order}(c) twice shows that $e^{A_1}e^{A_2}e^{A_3}-1$ admits the $Q$-expansion $(L,S)$ at scale $3\rho\le\frac{3}{10}<\frac13$, where $L=A_1+A_2+A_3$ and $S=\frac12(A_1^2+A_2^2+A_3^2)+A_1A_2+(A_1+A_2)A_3$. By cyclicity of the trace, $\operatorname{tr}(QL)+\operatorname{tr}(QS)-\frac12\operatorname{tr}((QL)^2)=q_2(A_1,A_2,A_3)$, so Lemma~\ref{ds:lem-second-order}(b) yields $r_0\in\C$ with $E=e^{q_2+r_0}$ and $|r_0|\le 8(3\rho)^3=216\rho^3$. Since $216(1/10)^3=0.216<\pi$ and $|e^{r_0}-1|\le 2|r_0|<1$, the quotient $E e^{-q_2}=e^{r_0}$ lies in the slit plane $\C\setminus(-\infty,0]$ and $\Psi(A_1,A_2,A_3)=r_0$, giving $|\Psi(A_1,A_2,A_3)|\le 216\rho^3$ and $E=\exp(q_2+\Psi)$.
+
+Now assume $\|A_i\|_F\le\delta\le\frac{1}{20}$ and $\|[Q,A_i]\|_F\le\zeta$. If $\zeta\ge\delta$, then $|\Psi(A_1,A_2,A_3)|\le 216\delta^3\le 10^4\delta\zeta^2$. If $\zeta=0$, then $Q$ commutes with each $A_i$; then $1+Q(e^{A_i}-1)=e^{QA_i}$ (checking separately on $\operatorname{im}Q$ and $\ker Q$), $1+Q(XY-1)=(1+Q(X-1))(1+Q(Y-1))$ whenever $[Q,X]=0$, and $C_Q(A_i,A_j)=0$, so $E=e^{\operatorname{tr}(Q(A_1+A_2+A_3))}=e^{q_2}$ and $\Psi=0$.
+
+Assume therefore $0<\zeta<\delta$. For any $A\in M_n(\C)$, define its crossing part $A_{\mathrm{cr}}=QA(1-Q)+(1-Q)AQ$ and set $A(\tau)=A-A_{\mathrm{cr}}+\tau A_{\mathrm{cr}}$ for $\tau\in\C$. Since $U=2Q-1$ is a unitary involution commuting with $Q$, we have $A_{\mathrm{cr}}=U[Q,A]$, hence $\|A_{\mathrm{cr}}\|_F=\|[Q,A]\|_F$, and $2(A-A_{\mathrm{cr}})=A+UAU$, hence $\|A-A_{\mathrm{cr}}\|_F\le\|A\|_F$. Thus for $|\tau|<\delta/\zeta$,
+\[
+\|A_i(\tau)\|_F \le \|A_i\|_F + |\tau|\|[Q,A_i]\|_F \le 2\delta \le \frac{1}{10}.
+\]
+Consequently, $f(\tau)=\Psi(A_1(\tau),A_2(\tau),A_3(\tau))$ is holomorphic on the disc $|\tau|<\delta/\zeta$ (as the principal logarithm of a holomorphic function into the slit plane) and satisfies $|f(\tau)|\le 216(2\delta)^3$ there. At $\tau=0$, each $A_i(0)=QA_iQ+(1-Q)A_i(1-Q)$ commutes with $Q$, so $f(0)=0$. Moreover, $U A_i(\tau) U = A_i(-\tau)$ (since $U(A-A_{\mathrm{cr}})U=A-A_{\mathrm{cr}}$ and $U A_{\mathrm{cr}} U=-A_{\mathrm{cr}}$); because conjugating all $A_i$ by an involution commuting with $Q$ leaves $E$ and $q_2$ unchanged, $f(-\tau)=f(\tau)$ is even, so $f'(0)=0$. Applying Schwarz's lemma to $f(\tau)/\tau^2$ on $|\tau|<\delta/\zeta$ at $\tau=1$ gives
+\[
+|\Psi(A_1,A_2,A_3)| = |f(1)| \le 216(2\delta)^3\Bigl(\frac{\zeta}{\delta}\Bigr)^2 = 1728\,\delta\zeta^2 \le 10^4\delta\zeta^2. \qedhere
+\]
+\end{proof}
+
+For $o:n\to\Z$ and $Z\in M_n(\C)$, let $u_-(Z)$ and $u_+(Z)$ be the $\varepsilon$-block-diagonal matrices keeping the entries $Z_{ij}$ with $\varepsilon_i=\varepsilon_j$ and $o_i<o_j$ (respectively $o_j<o_i$), and setting all other entries to $0$. Define the \emph{reduced exponential} $\hat{g}=\exp_{\mathrm{red}}(\varepsilon,o,Z)=e^{-u_-(Z)}e^Z e^{-u_+(Z)}$. Since $u_\pm(Z)$ are strictly triangular for $\pm o$, they are nilpotent of trace $0$, so $\det\hat{g}=e^{\operatorname{tr}Z}$ and $e^{-u_\pm(Z)}$ are unipotent $\varepsilon$-block-diagonal triangular matrices.
+
+\begin{proposition}[Flensted-Jensen invariance and conjugated minor of $\hat{g}$]\label{ds:prop-reduced-exp}
+Let $o:n\to\Z$ be injective and let $Z\in\mathfrak{u}(\varepsilon)$ satisfy $\|Z\|_F\le\delta\le\frac{1}{20}$.
+\begin{enumerate}[label=(\alph*)]
+\item If $l$ is a doubled Harish-Chandra parameter for $U(\varepsilon)$ of gap $h$ and $o=l$, then $\mathcal{F}_l(1,\hat{g})=\mathcal{F}_l(1,e^Z)$.
+\item Let $S\subseteq n$ satisfy $o_i<o_j$ whenever $i\in S$ and $j\notin S$, and set $P=P_S$. Then for every $k\in K_\varepsilon$, there exists $r\in\C$ with $|r|\le 10^5\delta(\|[P,Z]\|_F^2+\|[P,k]\|_F^2)$ such that
+\[
+\det_S(k^*\hat{g}k) = \exp\Bigl(\operatorname{tr}(PZ) + \frac14\|[P,Z]\|_F^2 + r\Bigr).
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) For any matrix $A$ with $\|A\|_F\le\frac{1}{20}$, $\|e^A-1\|_F\le 2\|A\|_F\le\frac{1}{10}$. Using $\|XY-1\|_F\le\|X-1\|_F\|Y-1\|_F+\|X-1\|_F+\|Y-1\|_F$ twice on $\hat{g}=b'e^Z b$ (with $b'=e^{-u_-(Z)}$, $b=e^{-u_+(Z)}$), we get $\|b'e^Z-1\|_F\le\frac{21}{100}<\frac14$ and $\|\hat{g}-1\|_F\le\frac{1}{40}+\frac14+\frac{1}{10}<\frac12$. Thus both $e^Z$ and $\hat{g}$ are accretive. Let $N_c^+, N_c^- \subset K_{\varepsilon,\C}$ be the $\varepsilon$-block-diagonal unipotent subgroups whose nonzero off-diagonal entries $(i,j)$ satisfy $l_i > l_j$ and $l_i < l_j$, respectively, so that $b' = e^{-u_-(Z)} \in N_c^-$ and $b = e^{-u_+(Z)} \in N_c^+$. Inside each $\varepsilon$-block, $\mu = \lambda + \rho - 2\rho_c$ is weakly increasing with $l$, so for every $S = \{i \in n : \mu_i \ge t\}$, any matrix in $N_c^-$ is block lower-unitriangular for $(S, S^c)$ and any matrix in $N_c^+$ is block upper-unitriangular for $(S, S^c)$; hence $\Delta_\mu(u_- k) = \Delta_\mu(k)$ for all $u_- \in N_c^-$ and $\Delta_\mu(k^* u_+) = \Delta_\mu(k^*) = \overline{\Delta_\mu(k)}$ for all $u_+ \in N_c^+$. Consider the connected open neighborhood $U = \{h \in K_{\varepsilon,\C} : \|h - 1\|_F < \frac16\}$ of $1$ in $K_{\varepsilon,\C}$, which contains $b'$, $(b')^{-1}$, $b$, and $b^{-1}$ (since $\|e^{\pm u_\pm(Z)} - 1\|_F \le \frac{1}{10} < \frac16$). For any matrix $z \in \mathrm{GL}_n(\C)$ with $\|z - 1\|_F \le \frac14$ and any $h \in U$, we have $\|h^{-1} - 1\|_F < \frac15$ and hence $\|h^{-1}z - 1\|_F, \|zh^{-1} - 1\|_F < \frac12$, so $h^{-1}z$ and $zh^{-1}$ are accretive. Thus the two functions
+\[
+\Phi_{L,z}(h) = \mathcal{F}_l(h, h^{-1}z), \qquad
+\Phi_{R,z}(h) = \frac{1}{\|\Delta_\mu\|_K^2}\int_{K_\varepsilon}\frac{\Delta_\mu(k)\,\Delta_\mu(k^* h)}{\Delta_{-\lambda^\rho}(k^* z h^{-1} k)}\,dk
+\]
+are holomorphic on $U$. For every $u \in K_\varepsilon \cap U$, $K_\varepsilon$-equivariance of the Flensted-Jensen integral gives $\Phi_{L,z}(u) = \mathcal{F}_l(u, u^{-1}z) = \mathcal{F}_l(1, z)$, and substituting $k \mapsto u k$ in $\Phi_{R,z}(u)$ (using $(uk)^* u = k^*$ and $\Delta_\mu(k^*) = \overline{\Delta_\mu(k)}$) gives $\Phi_{R,z}(u) = \Phi_{L,z}(u) = \mathcal{F}_l(1, z)$. Since $K_\varepsilon$ is a totally real form of $K_{\varepsilon,\C}$ ($\mathfrak{k}_{\varepsilon,\C} = \mathfrak{k}_\varepsilon \oplus i\mathfrak{k}_\varepsilon$), the identity principle forces $\Phi_{L,z}(h) = \Phi_{R,z}(h) = \mathcal{F}_l(1, z)$ for all $h \in U$. Taking $z = e^Z$ and $h = (b')^{-1} \in N_c^- \cap U$ gives $\mathcal{F}_l(1, b' e^Z) = \Phi_{L, e^Z}((b')^{-1}) = \mathcal{F}_l(1, e^Z)$, and then taking $z = b' e^Z$ (which satisfies $\|b' e^Z - 1\|_F < \frac14$) and $h = b^{-1} \in N_c^+ \cap U$ gives $\mathcal{F}_l(1, \hat{g}) = \mathcal{F}_l(1, b' e^Z b) = \Phi_{R, b' e^Z}(b^{-1}) = \mathcal{F}_l(1, b' e^Z) = \mathcal{F}_l(1, e^Z)$.
+
+(b) Set $Q=kPk^*$, $x=\|[P,Z]\|_F$, $\kappa=\|[P,k]\|_F$, $\zeta=x+2\delta\kappa$, $A_1=-u_-(Z)$, $A_2=Z$, and $A_3=-u_+(Z)$. Then $Q$ is an orthogonal projection and $Q-P=-k[P,k]^*=-[P,k]k^*$, so $\|Q-P\|_F=\kappa$. Since $\|A_i\|_F\le\|Z\|_F\le\delta$, we have $\|[P,A_i]\|_F\le x$ (masking commutes with $[P,\cdot]$) and $\|[Q,A_i]\|_F\le\|[P,A_i]\|_F+\|[Q-P,A_i]\|_F\le x+2\delta\kappa=\zeta\le x+\kappa$. Using $\det_S(k^*\hat{g}k)=\det(1+Q(\hat{g}-1))$, Proposition~\ref{ds:prop-three-exp} gives
+\[
+\det_S(k^*\hat{g}k) = \exp\bigl(\operatorname{tr}(Q(A_1+Z+A_3)) + \Sigma_Q(A_1,Z,A_3) + r_1\bigr), \qquad |r_1|\le 10^4\delta\zeta^2.
+\]
+We compare the first- and second-order terms at $Q$ with those at $P$. Since $k\in K_\varepsilon$ is $\varepsilon$-block-diagonal, so is $Q$. Inside each $\varepsilon$-block, $W=Z-u_-(Z)-u_+(Z)$ is diagonal (as $o$ is injective), so $Q_{ab}W_{ba}=0$ whenever $a\neq b$. Hence $\operatorname{tr}(QW)=\sum_a Q_{aa}Z_{aa}$. From $Q-P=-[P,k]k^*$ and $|[P,k]_{ab}k^*_{ba}|=|[P,k]_{ab}|^2$, we have $\sum_a |(Q-P)_{aa}|\le\|[P,k]\|_F^2=\kappa^2$, yielding $|\operatorname{tr}(QW)-\operatorname{tr}(PZ)|=|\sum_{a\in n}(Q-P)_{aa}Z_{aa}|\le\delta\kappa^2$.
+
+Next, for any $A,B$ with $\|A\|_F,\|B\|_F\le\delta$ and $\|[P,A]\|_F,\|[Q,B]\|_F\le\zeta$, we have $\|PA(1-P)\|_F=\|P[P,A]\|_F\le\zeta$, $\|(1-Q)BQ\|_F\le\zeta$, and $\|QA(1-Q)-PA(1-P)\|_F=\|(Q-P)A(1-Q)-PA(Q-P)\|_F\le 2\delta\kappa$. Rewriting $C_R(A,B)=\operatorname{tr}(RA(1-R)(1-R)BR)$ gives $|C_Q(A,B)-C_P(A,B)|\le 4\delta\kappa\zeta$. Summing over the six terms of $\Sigma_Q-\Sigma_P$ with weights $\frac12,\frac12,\frac12,1,1,1$ gives $|\Sigma_Q(A_1,Z,A_3)-\Sigma_P(A_1,Z,A_3)|\le\frac92(4\delta\kappa\zeta)=18\delta\kappa\zeta$.
+
+To evaluate $\Sigma_P(A_1,Z,A_3)$, note that $C_P(A,B)=\sum_{i\in S,\,j\notin S} A_{ij}B_{ji}$. Because $Z\in\mathfrak{u}(\varepsilon)$, we have $Z_{ij}=-\overline{Z_{ji}}$ when $\varepsilon_i=\varepsilon_j$ and $Z_{ij}=\overline{Z_{ji}}$ when $\varepsilon_i\neq\varepsilon_j$, so $Z_{ij}Z_{ji}=-|Z_{ji}|^2$ (compact) or $+|Z_{ji}|^2$ (noncompact). Write $C$ and $N$ for the sums of $|Z_{ji}|^2$ over $i\in S$, $j\notin S$ with $\varepsilon_i=\varepsilon_j$ and $\varepsilon_i\neq\varepsilon_j$ respectively; then $\|[P,Z]\|_F^2=2(C+N)$. Since $o_i<o_j$ for $i\in S$, $j\notin S$, direct inspection of the masks yields $C_P(A_1,A_1)=C_P(A_3,A_3)=0$, $C_P(Z,Z)=-C+N$, $C_P(A_1,Z)=C_P(Z,A_3)=C$, and $C_P(A_1,A_3)=-C$. Therefore $\Sigma_P(A_1,Z,A_3)=\frac12(-C+N)+C-C+C=\frac12(C+N)=\frac14\|[P,Z]\|_F^2$. Setting $r=(\operatorname{tr}(QW)-\operatorname{tr}(PZ))+(\Sigma_Q-\Sigma_P)+r_1$ and using $\zeta\le x+\kappa$ gives
+\[
+|r| \le \delta\kappa^2 + 18\delta\kappa(x+\kappa) + 10^4\delta(x+\kappa)^2 \le 10^5\delta(x^2+\kappa^2). \qedhere
+\]
+\end{proof}
+
+\subsection{Gaussian shape of discrete-series matrix coefficients}\label{ds:subsec-gaussian}
+
+\begin{definition}[Gap-weighted quadratic form]\label{ds:def-qw}
+For an integer weight $w:n\to\Z$ and $X\in M_n(\C)$, define $Q_w(X)=\sum_{i,j\in n}|w_i-w_j|\,|X_{ij}|^2$. If $a\le w_i\le b$ for all $i\in n$, then for each pair $(i,j)$ exactly $|w_i-w_j|$ integers $t\in(a,b]$ separate $w_i$ from $w_j$, and for each $i$ exactly $w_i-a$ integers $t\in(a,b]$ satisfy $t\le w_i$. Hence
+\begin{align*}
+\sum_{t=a+1}^{b}\|[P_{\{w\ge t\}},X]\|_F^2 &= Q_w(X),\\
+\sum_{t=a+1}^{b}\operatorname{tr}(P_{\{w\ge t\}}X) &= \operatorname{tr}(\operatorname{diag}(w)X) - a\operatorname{tr}(X).
+\end{align*}
+\end{definition}
+
+\begin{lemma}[Lowest $K_\varepsilon$-type norm and minor products]\label{ds:lem-ktype-minors}
+Let $l=2\lambda$ be a doubled Harish-Chandra parameter for $U(\varepsilon)$ with lowest $K_\varepsilon$-type weight $\mu=\lambda^\rho-2\rho_c$.
+\begin{enumerate}[label=(\alph*)]
+\item If $l$ has large gap $A$, $|l_i|\le L$ for all $i\in n$, and $T\ge\max(1,|n|^2,|n|^2\log(|n|+L+1))$, then $\|\Delta_\mu\|_K^2\ge e^{-5000T}$.
+\item For every integer weight $w:n\to\Z$ and every $k\in K_\varepsilon$, $|\Delta_w(k)|^2\le\exp(-\frac12 Q_w(k))$.
+\item If $l$ has gap $h$, $Z\in\mathfrak{u}(\varepsilon)$ satisfies $\|Z\|_F\le\delta\le\frac{1}{20}$, $q=\frac14 Q_{-\lambda^\rho}(Z)$, and $\hat{g}=\exp_{\mathrm{red}}(\varepsilon,l,Z)$, then for every $k\in K_\varepsilon$ there exists $r\in\C$ with $|r|\le 5\cdot 10^5\delta(q+Q_\mu(k)+|n|^2)$ such that
+\[
+\Delta_{-\lambda^\rho}(k^*\hat{g}k) = \exp\bigl(q - \operatorname{tr}(\operatorname{diag}(\mu)Z) - r\bigr).
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Every $k\in K_\varepsilon$ lies in the unit operator-norm ball $\|k\|_{\mathrm{op}}\le 1$, where $c_l(k)=\Delta_\mu(k)$. Since $|\lambda_i|\le L/2$ and $|(\rho-2\rho_c)_i|\le(|n|-1)/2$, we have $|\mu_i|\le |n|+L+1$ and $M=\sum_{j\in n}|\mu_j|\le |n|(|n|+L+1)$. Set $\delta=(100|n|^2(|n|+L+1))^{-1}\le\frac{1}{200}$ and $B_\delta=\{k\in K_\varepsilon:\|k-1\|_{\mathrm{op}}\le\delta\}$. For any $k\in B_\delta$ and $S\subseteq n$, the eigenvalues $\alpha_j$ of $P_S k P_S$ satisfy $|\alpha_j-1|\le\delta\le\frac12$, so $|\log\det_S(k)|\le 2|n|\delta$ and $|\log\det(k)|\le 2|n|\delta$. As $\Delta_\mu(k)$ is a product of $3M$ such factors, $|\log\Delta_\mu(k)|\le 6M|n|\delta\le\frac{6}{100}<\frac14$, giving $|\Delta_\mu(k)|^2\ge e^{-1/2}\ge\frac14$ on $B_\delta$. Choosing a maximal $\delta$-separated subset $\mathcal{M}\subseteq K_\varepsilon$ in $\|\cdot\|_{\mathrm{op}}$, the open balls of radius $\delta/2$ around $\mathcal{M}$ in $M_n(\C)\cong\R^{2|n|^2}$ are disjoint and contained in the ball of radius $1+\delta/2\le 2$, so $|\mathcal{M}|\le(4/\delta)^{2|n|^2}\le(2000(|n|+L+1)^6)^{2|n|^2}$. Since $K_\varepsilon=\bigcup_{m\in\mathcal{M}} B_\delta m$, right-invariance of $dk$ gives $1\le|\mathcal{M}|\operatorname{vol}(B_\delta)\le(2000(|n|+L+1)^6)^{2|n|^2}\cdot 4\|\Delta_\mu\|_K^2$. Taking logarithms and using $\log 2000\le 2000$ and $\log 4\le 4$ yields
+\[
+\log\|\Delta_\mu\|_K^2 \ge -2|n|^2\bigl(2000+6\log(|n|+L+1)\bigr)-4 \ge -4000T - 12T - 4T \ge -5000T.
+\]
+
+(b) Put $M=\sum_{j\in n}|w_j|$. Since $k\in K_\varepsilon$ has $|\det k|=1$, multiplying Lemma~\ref{ds:lem-one-minor} over $t\in(-M,M]$ and applying Definition~\ref{ds:def-qw} gives
+\begin{align*}
+|\Delta_w(k)|^2 &= \prod_{t=-M+1}^{M}\bigl|\det_{\{w\ge t\}}(k)\bigr|^2\\
+&\le \exp\Bigl(-\frac12\sum_{t=-M+1}^{M}\|[P_{\{w\ge t\}},k]\|_F^2\Bigr) = \exp\Bigl(-\frac12 Q_w(k)\Bigr).
+\end{align*}
+
+(c) Set $w=-\lambda^\rho$; since $l$ has gap $h$, $w_j<w_i$ implies $l_i<l_j$. Applying Proposition~\ref{ds:prop-reduced-exp}(b) to each $S_t=\{i:w_i\ge t\}$ for $t\in(-M,M]$, multiplying over $t$, and using $\det(k^*\hat{g}k)=e^{\operatorname{tr}Z}$ and Definition~\ref{ds:def-qw} produces $r_0=\sum_t r_t$ with
+\[
+\Delta_w(k^*\hat{g}k) = \exp\Bigl(\operatorname{tr}(\operatorname{diag}(w)Z) + \frac14 Q_w(Z) + r_0\Bigr), \qquad |r_0|\le 10^5\delta\bigl(Q_w(Z)+Q_w(k)\bigr).
+\]
+Since $\lambda^\rho-\mu=2\rho_c$ has entries bounded in modulus by $|n|$, we have $|\operatorname{tr}(\operatorname{diag}(\lambda^\rho-\mu)Z)|\le|n|^2\|Z\|_F\le|n|^2\delta$. Moreover, $|w_i-w_j|\le|\mu_i-\mu_j|+2|n|$ and $\|k\|_F^2=|n|$ give $Q_w(k)\le Q_\mu(k)+2|n|^2$. Setting $r=\operatorname{tr}(\operatorname{diag}(\lambda^\rho-\mu)Z)-r_0$ and $Q_w(Z)=4q$ yields $\Delta_w(k^*\hat{g}k)=\exp(q-\operatorname{tr}(\operatorname{diag}(\mu)Z)-r)$ with
+\[
+|r| \le |n|^2\delta + 10^5\delta\bigl(4q + Q_\mu(k) + 2|n|^2\bigr) \le 5\cdot 10^5\delta\bigl(q + Q_\mu(k) + |n|^2\bigr). \qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Gaussian shape of discrete-series coefficients]\label{ds:thm-gaussian-shape}
+Let $l$ have large gap $A$ with $|l_i|\le L$, let $T\ge\max(1,|n|^2,|n|^2\log(|n|+L+1))$, and let $\delta T\le 10^{-12}$. For every $g\in U(\varepsilon)$ with $\|g-1\|_F\le\delta$, putting $Z=\log(1+(g-1))\in\mathfrak{u}(\varepsilon)$ and $\varrho=\exp(-\frac14 Q_{-\lambda^\rho}(Z))\in[0,1]$, we have
+\[
+\left|\frac{c_l(g)}{\exp(\operatorname{tr}(\operatorname{diag}(\mu)Z))} - \varrho\right| \le \frac{\varrho}{10} + e^{-100T}.
+\]
+\end{theorem}
+\begin{proof}
+Since $T\ge 1$, we have $\delta\le 10^{-12}<\frac12$, so $Z=\log(1+(g-1))\in\mathfrak{u}(\varepsilon)$ is well defined, satisfies $e^Z=g$ and $\|Z\|_F\le 2\delta\le\frac{1}{20}$, and $g$ is accretive. Set $q=\frac14 Q_{-\lambda^\rho}(Z)\ge 0$ and $\varrho=e^{-q}\in[0,1]$. We first verify that $c_l(g)=\mathcal{F}_l(g_c,g_c^{-1}g)=\mathcal{F}_l(1,g)=\mathcal{F}_l(1,e^Z)$. Consider the open neighborhood $U=\{h\in K_{\varepsilon,\C}:\|h-1\|_F<\frac14\}$ of $1$ in the complexification $K_{\varepsilon,\C}=\{h\in\mathrm{GL}_n(\C):hJ_\varepsilon=J_\varepsilon h\}$ of $K_\varepsilon$. Since $\|g-1\|_F\le\delta\le 10^{-12}$, every $h\in U$ satisfies $\|h^{-1}g-1\|_F<\frac12$, so $h^{-1}g$ is accretive and $\Delta_{-\lambda^\rho}(k^*h^{-1}gk)\neq 0$ for all $k\in K_\varepsilon$. Hence $\Phi(h)=\mathcal{F}_l(h,h^{-1}g)$ is holomorphic on the connected neighborhood $U$. For every $u\in K_\varepsilon\cap U$, $K_\varepsilon$-equivariance of the Flensted-Jensen integral gives $\Phi(u)=\mathcal{F}_l(u,u^{-1}g)=\mathcal{F}_l(1,g)$. Because $K_\varepsilon$ is a totally real form of $K_{\varepsilon,\C}$ ($\mathfrak{k}_{\varepsilon,\C}=\mathfrak{k}_\varepsilon\oplus i\mathfrak{k}_\varepsilon$), the identity principle for holomorphic functions forces $\Phi(h)=\Phi(1)=\mathcal{F}_l(1,g)$ for all $h\in U$. As $\|g_c-1\|_F\le\|g-1\|_F\le\delta<\frac14$, we have $g_c\in U$, and therefore $c_l(g)=\mathcal{F}_l(g_c,g_c^{-1}g)=\Phi(g_c)=\mathcal{F}_l(1,g)=\mathcal{F}_l(1,e^Z)$. Applying Proposition~\ref{ds:prop-reduced-exp}(a) then gives $c_l(g)=\mathcal{F}_l(1,e^Z)=\mathcal{F}_l(1,\hat{g})$. Applying Lemma~\ref{ds:lem-ktype-minors}(c) with $2\delta$ in place of $\delta$ gives, for each $k\in K_\varepsilon$, a complex number $r(k)$ with $|r(k)|\le 10^6\delta(q+Q_\mu(k)+|n|^2)$ and $\Delta_{-\lambda^\rho}(k^*\hat{g}k)=\exp(q-\operatorname{tr}(\operatorname{diag}(\mu)Z)-r(k))$. Substituting into $\mathcal{F}_l(1,\hat{g})$ yields
+\[
+\frac{c_l(g)}{\exp(\operatorname{tr}(\operatorname{diag}(\mu)Z))} - e^{-q} = \frac{1}{\|\Delta_\mu\|_K^2}\int_{K_\varepsilon} |\Delta_\mu(k)|^2 e^{-q}\bigl(e^{r(k)}-1\bigr)\,dk.
+\]
+Fix $k\in K_\varepsilon$ and set $m=|\Delta_\mu(k)|^2$, $Q=Q_\mu(k)$, and $s=q+Q+|n|^2$. We claim $m e^{-q}|e^{r(k)}-1|\le\frac{1}{10}e^{-q}m+e^{-5100T}$. If $s\le 50000T$, then $|r(k)|\le 10^6\cdot 50000\,\delta T\le\frac{1}{20}$, so $|e^{r(k)}-1|\le 2|r(k)|\le\frac{1}{10}$, giving $m e^{-q}|e^{r(k)}-1|\le\frac{1}{10}e^{-q}m$. If instead $s>50000T$, then $\delta\le 10^{-12}$ implies $|r(k)|\le 10^{-6}s\le s/4$, while Lemma~\ref{ds:lem-ktype-minors}(b) gives $m\le e^{-Q/2}$; using $|e^{r(k)}-1|\le e^{|r(k)|}-1<e^{s/4}$ and $|n|^2\le T$, we find
+\[
+m e^{-q}|e^{r(k)}-1| \le \exp\Bigl(-\frac{Q}{2}-q+\frac{q+Q+|n|^2}{4}\Bigr) \le \exp\Bigl(-\frac{s}{4}+\frac{T}{2}\Bigr) \le e^{-5100T}.
+\]
+Integrating over $K_\varepsilon$ and dividing by $\|\Delta_\mu\|_K^2\ge e^{-5000T}$ (Lemma~\ref{ds:lem-ktype-minors}(a)) yields
+\[
+\left|\frac{c_l(g)}{\exp(\operatorname{tr}(\operatorname{diag}(\mu)Z))} - e^{-q}\right| \le \frac{e^{-q}}{10} + \frac{e^{-5100T}}{\|\Delta_\mu\|_K^2} \le \frac{\varrho}{10} + e^{-100T}. \qedhere
+\]
+\end{proof}
+
+\subsection{Steep parameters, Laplace data, and localization near \texorpdfstring{$K_\varepsilon$}{K\_epsilon}}\label{ds:subsec-localization}
+
+\begin{definition}[Steep parameters and Laplace data]\label{ds:def-steep-laplace}
+Let $X$ be a finite set, $M\in\N$, $B\in\R$, and $e:X\sqcup\{0,\dots,M-1\}\xrightarrow{\sim} n$ a bijection. A doubled Harish-Chandra parameter $l$ for $U(\varepsilon)$ with lowest $K_\varepsilon$-type weight $\mu$ is \emph{$B$-steep} with respect to $e$ if $\varepsilon_{e(x)}=1$ and $\mu_{e(x)}=0$ for all $x\in X$, while $\varepsilon_{e(i)}=(-1)^i$ for $0\le i<M$ and $i\mapsto\mu_{e(i)}$ is strictly decreasing in $[-3B,-B]$.
+
+Given a second parameter $k$ for $U(\eta)$ with lowest $K_\eta$-type weight $\mu'$, define the phase difference $\Phi(Y,Y')=\operatorname{tr}(\operatorname{diag}(\mu)Y)-\operatorname{tr}(\operatorname{diag}(\mu')Y')$. For a group $S$, a homomorphism $j:S\to U(\varepsilon)\times U(\eta)$ (written $j(s)=(j(s)_1,j(s)_2)$), a map $\tau:X\to m$, and $\phi:S\to\C$, the tuple $(l,k,j,\tau,B,e,\phi)$ is a \emph{Laplace datum} if $l$ is $B$-steep with respect to $e$ and:
+\begin{enumerate}[label=(\roman*)]
+\item $\Phi(j(s)_1-1,\,j(s)_2-1)=\phi(s)$ and $\operatorname{tr}(j(s)_1-1)=\operatorname{tr}(j(s)_2-1)$ for all $s\in S$;
+\item $\phi(st)=\phi(s)+\phi(t)$ and $\re\phi(s)=0$ for all $s,t\in S$;
+\item $\eta_{\tau(x)}=1$ and $\mu'_{\tau(x)}=0$ for all $x\in X$;
+\item $\mu'_i\ge 0$ for all $i\in m$, and $\mu'_i\le 3B$ whenever there exists $i'\in m$ with $\eta_i\neq\eta_{i'}$;
+\item for every $u\in U(X)$, there exists $s\in S$ with $j(s)_1-1=\iota_1(u-1)\iota_1^*$ and $j(s)_2-1=\iota_2(u-1)\iota_2^*$, where $\iota_1\in M_{n\times X}(\C)$ and $\iota_2\in M_{m\times X}(\C)$ are the coordinate inclusion matrices for $e|_X$ and $\tau$.
+\end{enumerate}
+The associated \emph{Laplace integrand} on $S$ is $\theta(s)=c_l(j(s)_1)\,\overline{c_k(j(s)_2)}\,e^{-\phi(s)}$.
+\end{definition}
+
+Recall that for $g\in U(\varepsilon)$, $g_c=\frac12(g+J_\varepsilon g J_\varepsilon)$ is the $\varepsilon$-block-diagonal (Cartan-even) projection and $g_{\mathrm{nc}}=\frac12(g-J_\varepsilon g J_\varepsilon)=g-g_c$ is its off-block-diagonal (noncompact) part (entries $g_{ij}$ with $\varepsilon_i\neq\varepsilon_j$).
+
+\begin{lemma}[Row identities, noncompact decay, and logarithmic phase]\label{ds:lem-row-decay-phase}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item For $g\in U(\varepsilon)$, setting $x=g-1$ and $y=g_{\mathrm{nc}}$, every row $i\in n$ satisfies $2\re x_{ii}=2\sum_{j\in n}|y_{ij}|^2-\sum_{j\in n}|x_{ij}|^2$, and hence $\|x\|_F^2=2\|y\|_F^2-2\re\operatorname{tr}(x)$. Moreover, if $v,w:n\to\Z$ and $a,C\in\R$ satisfy $a v_i^2\le w_i$ for all $i\in n$ and $w_i\le C$ whenever $\varepsilon_i\neq\varepsilon_j$ for some $j\in n$, then
+\[
+a\|\operatorname{diag}(v)x\|_F^2 + 2\re\operatorname{tr}(\operatorname{diag}(w)x) \le 2C\|y\|_F^2.
+\]
+\item If $l$ has large gap $h$, then $|c_l(g)|^4\le(1+\|g_{\mathrm{nc}}\|_F^2)^{-h}$ for all $g\in U(\varepsilon)$.
+\item For a Laplace datum $(l,k,j,\tau,B,e,\phi)$ and $s\in S$ with $\|j(s)_1-1\|_F,\|j(s)_2-1\|_F\le\frac12$, we have $\Phi(\log j(s)_1,\,\log j(s)_2)=\phi(s)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Since $g^{-1}=J_\varepsilon g^* J_\varepsilon$, the $(i,i)$-entry of $g g^{-1}=1$ reads $\sum_j \varepsilon_i\varepsilon_j|g_{ij}|^2=1$, that is, $\sum_j(|g_{ij}|^2-2|y_{ij}|^2)=1$. Substituting $|x_{ij}|^2=|g_{ij}|^2+\delta_{ij}(1-2\re g_{ii})$ and $\re g_{ii}=1+\re x_{ii}$ gives the row identity. Summing over $i\in n$ yields $\|x\|_F^2=2\|y\|_F^2-2\re\operatorname{tr}(x)$. Multiplying the $i$-th row identity by $w_i$, summing over $i$, and using $a v_i^2\le w_i$ together with $w_i|y_{ij}|^2\le C|y_{ij}|^2$ (since $y_{ij}=0$ when $\varepsilon_i=\varepsilon_j$) proves the weighted inequality.
+
+(b) Put $g'=J_\varepsilon g J_\varepsilon$, so $g_c=\frac12(g+g')$, $g_{\mathrm{nc}}=\frac12(g-g')$, and $g^*g'=g'^*g=1$. Expanding gives $g_c^*g_c=1+g_{\mathrm{nc}}^*g_{\mathrm{nc}}$. If $\alpha_i\ge 0$ are the eigenvalues of $g_{\mathrm{nc}}^*g_{\mathrm{nc}}$, then $1+\|g_{\mathrm{nc}}\|_F^2=1+\sum_i\alpha_i\le\prod_i(1+\alpha_i)=\det(1+g_{\mathrm{nc}}^*g_{\mathrm{nc}})=|\det g_c|^2$. Combining this with Proposition~\ref{ds:prop-large-gap-decay}(a) ($|c_l(g)|^2\le|\det g_c|^{-h}$) yields $|c_l(g)|^4\le|\det g_c|^{-2h}\le(1+\|g_{\mathrm{nc}}\|_F^2)^{-h}$.
+
+(c) Set $x=(x_1,x_2)=(j(s)_1-1,j(s)_2-1)$ and $y(t)=(j(t)_1-1,j(t)_2-1)$ for $t\in S$; then $x(1+y(t))=y(st)-y(t)$. We prove $\Phi(x^{i+1}(1+y(t)))=0^i\phi(s)$ for all $i\ge 0$ and $t\in S$ by induction on $i$. For $i=0$, $\Phi(y(st)-y(t))=\phi(st)-\phi(t)=\phi(s)$. For $i+1$, $x^{i+2}(1+y(t))=x^{i+1}(1+y(st))-x^{i+1}(1+y(t))$, so by induction its image under $\Phi$ is $0^i\phi(s)-0^i\phi(s)=0$. Setting $t=1$ (where $y(1)=0$) gives $\Phi(x^{i+1})=0^i\phi(s)$. For every $r\in[0,1]$, $\|rx_1\|_F,\|rx_2\|_F\le\frac12<1$, so expanding $(1+rx_\alpha)^{-1}x_\alpha=\sum_{i=0}^\infty (-r)^i x_\alpha^{i+1}$ and tracing term by term gives
+\begin{align*}
+\operatorname{tr}\bigl(\operatorname{diag}(\mu)(1+rx_1)^{-1}x_1\bigr)
+&- \operatorname{tr}\bigl(\operatorname{diag}(\mu')(1+rx_2)^{-1}x_2\bigr)\\
+&= \sum_{i=0}^\infty (-r)^i\cdot 0^i\phi(s) = \phi(s).
+\end{align*}
+Integrating over $r\in[0,1]$ yields $\Phi(\log j(s)_1,\log j(s)_2)=\phi(s)$.
+\end{proof}
+
+\begin{proposition}[Localization near the identity]\label{ds:prop-localization}
+Let $(l,k,j,\tau,B,e,\phi)$ be a Laplace datum with $B\ge 1$, and let $0<r\le\frac16$. If $s\in S$ satisfies $\|j(s)_{1,\mathrm{nc}}\|_F^2+\|j(s)_{2,\mathrm{nc}}\|_F^2\le r^2$, then there exists $t\in S$ such that
+\[
+\theta(s)=\theta(t), \qquad \|j(t)_1-1\|_F\le 4r, \qquad \|j(t)_2-1\|_F\le 4r.
+\]
+\end{proposition}
+\begin{proof}
+Let $\chi:n\to\{0,1\}$ be the indicator of $n\setminus e(X)$, and for $A\in M_n(\C)$ let $A_X\in M_X(\C)$ be the principal submatrix on $e(X)\times e(X)$. Applying Lemma~\ref{ds:lem-row-decay-phase}(a) to $j(s)_1$ with $(a,C,v,w)=(B,3B,\chi,-\mu)$ and to $j(s)_2$ with $(0,3B,0,\mu')$, adding, and cancelling the real traces via $\re\phi(s)=0$ gives, after dividing by $B\ge 1$,
+\[
+\|\operatorname{diag}(\chi)(j(s)_1-1)\|_F^2 \le 6\bigl(\|j(s)_{1,\mathrm{nc}}\|_F^2 + \|j(s)_{2,\mathrm{nc}}\|_F^2\bigr).
+\]
+Applying this bound to $s^{-1}$ and using $g^{-1}=J_\varepsilon g^* J_\varepsilon$ and $\|g^{-1}_{\mathrm{nc}}\|_F=\|g_{\mathrm{nc}}\|_F$ yields the same bound for $\|(j(s)_1-1)\operatorname{diag}(\chi)\|_F^2$.
+
+Set $a=(j(s)_1)_X$ and $W=\operatorname{diag}(\chi)(j(s)_1-1)$. Because $\varepsilon=1$ on $e(X)$, the $X\times X$ block of $j(s)_1^* J_\varepsilon j(s)_1=J_\varepsilon$ reads $a^*a+(W^*J_\varepsilon W)_X=1$, so $\|a^*a-1\|_F\le\|W^* J_\varepsilon W\|_F\le\|W\|_F^2\le 6r^2\le r\le\frac16<1$. Hence $a^*a$ and $a$ are invertible. Let $z_1=(a^*a)^{1/2}\ge 0$ and $k_1=a z_1^{-1}\in U(X)$ be the polar decomposition $a=k_1 z_1$. Since $(z_1-1)^*(z_1^2+2z_1)(z_1-1)=(z_1^2-1)^*(z_1^2-1)-(z_1-1)^*(z_1-1)\ge 0$, taking traces gives $\|z_1-1\|_F\le\|z_1^2-1\|_F=\|a^*a-1\|_F\le r$.
+
+By property (v) of Definition~\ref{ds:def-steep-laplace}, choose $s_0\in S$ realizing the diagonal copy of $k_1^*\in U(X)$, and put $t=s_0 s$. Because $j(s_0)_1-1$ is supported on $e(X)\times e(X)$, where $\varepsilon=1$ and $\mu=0$, the matrix $j(s_0)_1$ is $\varepsilon$-block-diagonal, preserves every minor $\det_{\{\mu\ge c\}}$ up to $\det(j(s_0)_1)$ for $c\le 0$ (hence preserves $\Delta_\mu$), preserves $c_l$ on left multiplication, and preserves $\|g_{\mathrm{nc}}\|_F$; the identical argument applies to $j(s_0)_2$ and $c_k$, and $\phi(s_0)=0$. Thus $\theta(t)=\theta(s)$, $\|j(t)_{1,\mathrm{nc}}\|_F=\|j(s)_{1,\mathrm{nc}}\|_F$, $\|j(t)_{2,\mathrm{nc}}\|_F=\|j(s)_{2,\mathrm{nc}}\|_F$, and $(j(t)_1-1)_X=k_1^* a-1=z_1-1$. Decomposing $\|j(t)_1-1\|_F^2$ into off-$X$ rows, off-$X$ columns, and the $X\times X$ block gives $\|j(t)_1-1\|_F^2\le 6r^2+6r^2+r^2=13r^2$. Finally, Lemma~\ref{ds:lem-row-decay-phase}(a) and $\operatorname{tr}(j(t)_1-1)=\operatorname{tr}(j(t)_2-1)$ give
+\[
+\|j(t)_2-1\|_F^2 = \|j(t)_1-1\|_F^2 - 2\|j(t)_{1,\mathrm{nc}}\|_F^2 + 2\|j(t)_{2,\mathrm{nc}}\|_F^2 \le 13r^2 + 2r^2 = 15r^2,
+\]
+so $\|j(t)_1-1\|_F,\|j(t)_2-1\|_F\le\sqrt{15}\,r\le 4r$.
+\end{proof}
+
+\subsection{Positions, two traces, and stationary positions via nodal polynomials}\label{ds:subsec-stationary}
+
+\begin{definition}[Positions, flag-lowering maps, and stationary positions]\label{ds:def-positions}
+For $A\in M_{n\times m}(\C)$, define its form adjoint $A^\dagger=J_\eta A^* J_\varepsilon\in M_{m\times n}(\C)$, so $(AA')^\dagger=A'^\dagger A^\dagger$ and $g^\dagger=g^{-1}$ for $g\in U(\varepsilon)$. Let $d\in\N$, $v=(v_1,\dots,v_{d+1})\in M_{n\times(d+1)}(\C)$, and $i_0\in M_{n\times m}(\C)$, and write $v_{\le d}=(v_1,\dots,v_d)$ for the first $d$ columns of $v$.
+\begin{enumerate}[label=(\roman*)]
+\item The pair $(v,i_0)$ is a \emph{position} of $U(\eta)$ in $U(\varepsilon)$ of depth $d$ if $|n|=|m|+2d+1$, the columns of $v$ are linearly independent, $(v^* J_\varepsilon v)_{ab}=0$ unless $a=b=d+1$ where $(v^* J_\varepsilon v)_{d+1,d+1}\in\{\pm 1\}$, $i_0^* J_\varepsilon i_0=J_\eta$ (so $i_0^\dagger i_0=1$), and $i_0^* J_\varepsilon v=0$.
+\item A matrix $Y\in M_n(\C)$ \emph{lowers the flag} of $v$ with sum $\sigma\in\C$, written $\mathcal{L}_d(v,Y,\sigma)$, if there exists $N\in M_{d\times(d+1)}(\C)$ with $N_{ab}=0$ for $b\le a$, $Yv=v_{\le d}N$, and $\sum_{a=1}^d N_{a,a+1}=\sigma$.
+\item A matrix $Y\in M_n(\C)$ \emph{induces} $Y'\in M_m(\C)$ on $i_0$ modulo $v_{\le d}$ if $Yi_0=i_0 Y'+v_{\le d}C$ for some $C\in M_{d\times m}(\C)$.
+\item Given doubled parameters $l,k$ with lowest $K$-type weights $\mu,\mu'$ and bijections $e:X\sqcup\{0,\dots,L-1\}\xrightarrow{\sim} n$, $e':X\sqcup\{0,\dots,L'-1\}\xrightarrow{\sim} m$, a position $(v,i_0)$ is \emph{stationary} for $(l,k,e,e')$ if $\operatorname{diag}(\mu)v_{\le d}=(v_2,\dots,v_{d+1})$, $i_0^\dagger\operatorname{diag}(\mu)i_0=\operatorname{diag}(\mu')$, and the column $e'(x)$ of $i_0$ is the standard basis vector at $e(x)$ for every $x\in X$.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[The two-traces identity and flag-lowering products]\label{ds:lem-two-traces}
+Let $(v,i_0)$ be a position of $U(\eta)$ in $U(\varepsilon)$ of depth $d$, and let $Y\in M_n(\C)$, $Y'\in M_m(\C)$, $\sigma,\sigma'\in\C$.
+\begin{enumerate}[label=(\alph*)]
+\item If $\mathcal{L}_d(v,Y,\sigma)$ and $\mathcal{L}_d(v,Y^\dagger,\sigma')$ hold and $Y$ induces $Y'$ on $i_0$ modulo $v_{\le d}$, then $\operatorname{tr}(Y)=\operatorname{tr}(Y')$. If moreover $(v,i_0)$ is stationary for $(l,k,e,e')$, then $\operatorname{tr}(\operatorname{diag}(\mu)Y)-\operatorname{tr}(\operatorname{diag}(\mu')Y')=\sigma+\overline{\sigma'}$.
+\item If $\mathcal{L}_d(v,g_1-1,\sigma_1)$ and $\mathcal{L}_d(v,g_2-1,\sigma_2)$ hold for $g_1,g_2\in M_n(\C)$, then $\mathcal{L}_d(v,g_1 g_2-1,\sigma_1+\sigma_2)$ holds.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Because the columns of $v$ are linearly independent, $v$ has a left inverse $T$; setting $\tilde{Z}=T(1-i_0 i_0^\dagger)$ gives $\tilde{Z}i_0=0$ and $\tilde{Z}v=1$, and restricting to the first $d$ rows gives $Z\in M_{d\times n}(\C)$ with $Z i_0=0$ and $Z v_{\le d}=1$. The block matrix $(i_0,v)$ has left inverse $\binom{i_0^\dagger}{\tilde{Z}}$, so $\dim\operatorname{im}(i_0,v)=|m|+d+1$. On the other hand, $v_{\le d}^* J_\varepsilon(J_\varepsilon Z^*)=1$ shows $v_{\le d}^* J_\varepsilon:\C^n\to\C^d$ is surjective, so $\dim\ker(v_{\le d}^* J_\varepsilon)=|n|-d=|m|+d+1$. Since $v_{\le d}^* J_\varepsilon(i_0,v)=0$, we have $\operatorname{im}(i_0,v)=\ker(v_{\le d}^* J_\varepsilon)$.
+
+Now let $D\in M_n(\C)$ satisfy $D^\dagger=D$ and $D v_{\le d}=(v_{t(1)},\dots,v_{t(d)})$ for some $t:\{1,\dots,d\}\to\{1,\dots,d+1\}$, and let $Yv=v_{\le d}N$, $Y^\dagger v=v_{\le d}N'$, $Yi_0=i_0 Y'+v_{\le d}C$. Put $D_1=D v_{\le d}Z$ and $M=D-D_1-D_1^\dagger$. Since $v^* J_\varepsilon v_{\le d}=0$ and $v^* J_\varepsilon i_0=0$, we have $D_1^\dagger v_{\le d}=0$ and $D_1^\dagger i_0=0$, whence $M^\dagger=M$, $M v_{\le d}=0$, $v_{\le d}^* J_\varepsilon M=0$, and $M i_0=D i_0$. Because $\operatorname{im} M\subseteq\ker(v_{\le d}^* J_\varepsilon)=\operatorname{im}(i_0,v)$, we can write $M=(i_0,v)\binom{T_1}{T_2}$. Multiplying on the left by $i_0^\dagger$ gives $T_1=i_0^\dagger M$, and $M v_{\le d}=0$ gives $T_1 v_{\le d}=0$ and $T_2 v_{\le d}=0$. Therefore $\binom{T_1}{T_2}Y(i_0,v)=(\binom{T_1}{T_2}i_0 Y',\,0)$, and cyclicity of the trace yields
+\[
+\operatorname{tr}(MY) = \operatorname{tr}\Bigl(\binom{T_1}{T_2}Y(i_0,v)\Bigr) = \operatorname{tr}(T_1 i_0 Y') = \operatorname{tr}(i_0^\dagger D i_0 Y').
+\]
+Writing $(N_{\cdot,t})_{ab}=N_{a,t(b)}$, we have $Y D v_{\le d}=v_{\le d}N_{\cdot,t}$, whence
+\[
+\operatorname{tr}(D_1 Y) = \operatorname{tr}(Y D v_{\le d}Z) = \operatorname{tr}(N_{\cdot,t}Z v_{\le d}) = \sum_{a=1}^d N_{a,t(a)},
+\]
+and taking adjoints via $\operatorname{tr}(X^\dagger)=\overline{\operatorname{tr}(X)}$ gives $\operatorname{tr}(D_1^\dagger Y)=\overline{\operatorname{tr}(D_1 Y^\dagger)}=\overline{\sum_{a=1}^d N'_{a,t(a)}}$. Hence
+\[
+\operatorname{tr}(DY) = \operatorname{tr}(i_0^\dagger D i_0 Y') + \sum_{a=1}^d N_{a,t(a)} + \overline{\sum_{a=1}^d N'_{a,t(a)}}.
+\]
+Taking $D=1$ ($t(a)=a$, where $N_{aa}=N'_{aa}=0$ by strict triangularity) gives $\operatorname{tr}(Y)=\operatorname{tr}(Y')$. Taking $D=\operatorname{diag}(\mu)$ ($t(a)=a+1$) gives $\operatorname{tr}(\operatorname{diag}(\mu)Y)-\operatorname{tr}(\operatorname{diag}(\mu')Y')=\sigma+\overline{\sigma'}$.
+
+(b) Write $Y_r=g_r-1$ with $Y_r v=v_{\le d}N_r$, so $g_1 g_2-1=Y_1+Y_2+Y_1 Y_2$ maps $v$ to $v_{\le d}(N_1+N_2+N_{1,\le d}N_2)$. For $b\le a+1$, every term $(N_{1,\le d})_{ac}(N_2)_{cb}$ vanishes (if $c\le a$, the first factor vanishes; if $c\ge a+1\ge b$, the second vanishes). Thus $N_1+N_2+N_{1,\le d}N_2$ is strictly upper triangular and has superdiagonal sum $\sigma_1+\sigma_2$.
+\end{proof}
+
+\begin{lemma}[Nodal polynomials and residue pairings]\label{ds:lem-nodal-residues}
+Let $\mu_0>\cdots>\mu_{L-1}$ and $\mu'_0<\cdots<\mu'_{L'-1}$ be real numbers satisfying $\mu_i<\mu'_j$ for all $i,j$, with $L=L'+2d+1$. Set $p(t)=\prod_{i=0}^{L-1}(t-\mu_i)$, $q(t)=\prod_{j=0}^{L'-1}(t-\mu'_j)$, and $q_j(t)=q(t)/(t-\mu'_j)$. For $F\in\R[t]$, define $[F]\in\R^L$ and $s_j>0$ by
+\[
+[F]_i = \frac{F(\mu_i)}{|p'(\mu_i)q(\mu_i)|^{1/2}}, \qquad s_j = \left|\frac{p(\mu'_j)}{q'(\mu'_j)}\right|^{1/2},
+\]
+and equip $\R^L$ with the alternating form $\langle x,y\rangle_{\mathrm{alt}}=\sum_{i=0}^{L-1}(-1)^i x_i y_i$. Then:
+\begin{enumerate}[label=(\alph*)]
+\item $\langle [t^a q],[t^b q]\rangle_{\mathrm{alt}} = (-1)^{L'}\delta_{a+b,2d}$ for all $a,b\in\N$ with $a+b\le 2d$;
+\item $\langle [q_j],[t^a q]\rangle_{\mathrm{alt}} = 0$ for all $0\le j<L'$ and $a\le 2d$;
+\item $s_j s_{j'}\langle [q_j],[q_{j'}]\rangle_{\mathrm{alt}} = (-1)^j\delta_{j,j'}$ for all $0\le j,j'<L'$;
+\item if all $L+L'$ nodes are pairwise separated by at least $1$ and $|\mu_i|,|\mu_i-\mu'_j|\le D$ with $D\ge 1$, then $|[t^a q]_i|\le D^L$ for all $a\le 2d$ and $|s_j[q_j]_i|\le D^L$ for all $i,j$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Because $\mu_i<\mu'_j$, we have $(-1)^{L'}q(\mu_i)=\prod_j(\mu'_j-\mu_i)>0$ and $p(\mu'_j)=\prod_i(\mu'_j-\mu_i)>0$. Because the $\mu_i$ decrease strictly, $(-1)^i p'(\mu_i)>0$, so $|p'(\mu_i)q(\mu_i)|=(-1)^{i+L'}p'(\mu_i)q(\mu_i)$ and
+\[
+\langle [F_1],[F_2]\rangle_{\mathrm{alt}} = (-1)^{L'}\sum_{i=0}^{L-1}\frac{F_1(\mu_i)F_2(\mu_i)}{p'(\mu_i)q(\mu_i)}.
+\]
+By Lagrange interpolation (the residue theorem at $\infty$), every monic polynomial $H\in\R[t]$ of degree $<L$ satisfies $\sum_{i=0}^{L-1} H(\mu_i)/p'(\mu_i)=\delta_{\deg H,\,L-1}$.
+
+(a) Taking $F_1=t^a q$ and $F_2=t^b q$ cancels $q(\mu_i)$ and leaves $H=t^{a+b}q$, monic of degree $a+b+L'\le 2d+L'=L-1$, with equality iff $a+b=2d$.
+
+(b) Taking $F_1=q_j$ and $F_2=t^a q$ leaves $H=t^a q_j$, monic of degree $a+L'-1\le L-2<L-1$, so the sum vanishes.
+
+(c) For $F_1=q_j$ and $F_2=q_{j'}$, using $q(\mu_i)=(\mu_i-\mu'_{j'})q_{j'}(\mu_i)$ gives
+\[
+\langle [q_j],[q_{j'}]\rangle_{\mathrm{alt}} = (-1)^{L'}\sum_{i=0}^{L-1}\frac{q_j(\mu_i)}{(\mu_i-\mu'_{j'})p'(\mu_i)} = (-1)^{L'+1}\frac{q_j(\mu'_{j'})}{p(\mu'_{j'})},
+\]
+by the residue theorem for $q_j(t)/((t-\mu'_{j'})p(t))$ (since $\deg q_j=L'-1<L$). For $j\neq j'$, $q_j(\mu'_{j'})=0$. For $j=j'$, $q_j(\mu'_j)=q'(\mu'_j)$; since the $\mu'_j$ increase strictly, $(-1)^{L'-1-j}q'(\mu'_j)>0$, so $s_j^2=(-1)^{L'-1-j}p(\mu'_j)/q'(\mu'_j)$, and thus $s_j^2\langle[q_j],[q_j]\rangle_{\mathrm{alt}}=(-1)^{L'-1-j}(-1)^{L'+1}=(-1)^j$.
+
+(d) Pairwise separation by at least $1$ yields $|p'(\mu_i)|\ge 1$, $|q'(\mu'_j)|\ge 1$, and $|q_j(\mu_i)|\le|q(\mu_i)|$. Hence for $a\le 2d$, $[t^a q]_i^2=\mu_i^{2a}|q(\mu_i)|/|p'(\mu_i)|\le D^{2a+L'}\le D^{2L}$, while $s_j^2\le|p(\mu'_j)|\le D^L$ and $[q_j]_i^2\le|q_j(\mu_i)|\le D^{L'-1}\le D^L$ give $(s_j[q_j]_i)^2\le D^{2L}$.
+\end{proof}
+
+\begin{theorem}[Existence of a stationary position]\label{ds:thm-stationary}
+Let $l$ be $B$-steep for $(X,L,B)$ with $B\ge 1$ and bijection $e:X\sqcup\{0,\dots,L-1\}\xrightarrow{\sim} n$. Let $k$ be a doubled Harish-Chandra parameter for $U(\eta)$ with bijection $e':X\sqcup\{0,\dots,L'-1\}\xrightarrow{\sim} m$ such that $\eta_{e'(x)}=1$ and $\mu'_{e'(x)}=0$ on $X$, $\eta_{e'(j)}=(-1)^j$ for $0\le j<L'$, and $j\mapsto\mu'_{e'(j)}$ is strictly increasing in $[0,B']$ ($B'\ge 0$). If $L=L'+2d+1$, then there exists a stationary position $(v,i_0)$ of depth $d$ for $(l,k,e,e')$ such that $(v^* J_\varepsilon v)_{d+1,d+1}=(-1)^{L'}$ and all entries of $v$, $i_0$, and $\operatorname{diag}(\mu)^a v_1$ ($0\le a\le 2d$) have modulus at most $(3B+B')^L$.
+\end{theorem}
+\begin{proof}
+Write $\mu_i=\mu_{e(i)}\in[-3B,-B]$ and $\mu'_j=\mu'_{e'(j)}\in[0,B']$. Since these are distinct integers with $\mu_i\le -B<0\le\mu'_j$, they satisfy the hypotheses of Lemma~\ref{ds:lem-nodal-residues} with $D=3B+B'\ge 1$. Define $v\in M_{n\times(d+1)}(\C)$ to vanish on $e(X)$ and have entries $v_{e(i),a+1}=[t^a q]_i$ ($0\le a\le d$). Define $i_0\in M_{n\times m}(\C)$ to be the identity on $e(X)\times e'(X)$, to vanish on $e(X)\times e'(\{0,\dots,L'-1\})$ and $e(\{0,\dots,L-1\})\times e'(X)$, and to have entries $(i_0)_{e(i),e'(j)}=s_j[q_j]_i$.
+
+Because $[q]_i\neq 0$ for all $i$ and the $\mu_i$ are distinct, any linear relation $\sum_{a=0}^d c_a v_{a+1}=0$ gives $\sum_{a=0}^d c_a \mu_i^a=0$ for $0\le i\le d$, forcing $c_a=0$ by Vandermonde nonsingularity; thus the columns of $v$ are linearly independent. Since $\varepsilon=1$ on $e(X)$ and $\varepsilon_{e(i)}=(-1)^i$ off $X$, the form $J_\varepsilon$ restricts to $\langle\cdot,\cdot\rangle_{\mathrm{alt}}$ on vectors supported off $X$. Lemma~\ref{ds:lem-nodal-residues}(a)--(c) therefore verify all Gram, isometry, and orthogonality conditions of a position, with $(v^* J_\varepsilon v)_{d+1,d+1}=(-1)^{L'}$.
+
+Since $\mu_i[F]_i=[tF]_i$, we have $\operatorname{diag}(\mu)v_{\le d}=(v_2,\dots,v_{d+1})$. From $t q_j(t)=\mu'_j q_j(t)+q(t)$ we obtain $\mu_i(s_j[q_j]_i)=\mu'_j(s_j[q_j]_i)+s_j[q]_i$, which in matrix form reads $\operatorname{diag}(\mu)i_0=i_0\operatorname{diag}(\mu')+vC$ (with $C$ supported on its first row). Multiplying on the left by $i_0^\dagger$ and using $i_0^\dagger i_0=1$ and $i_0^\dagger v=0$ yields $i_0^\dagger\operatorname{diag}(\mu)i_0=\operatorname{diag}(\mu')$. Thus $(v,i_0)$ is stationary. Finally, $(\operatorname{diag}(\mu)^a v_1)_{e(i)}=[t^a q]_i$, so Lemma~\ref{ds:lem-nodal-residues}(d) gives the entry bound $(3B+B')^L$ for $v$, $i_0$, and $\operatorname{diag}(\mu)^a v_1$ ($a\le 2d$).
+\end{proof}
+
+\subsection{Laplace's method, position groups, and restriction periods}\label{ds:subsec-laplace-periods}
+
+\begin{lemma}[Cone bound with decaying error]\label{ds:lem-cone-decay}
+Let $(l,k,j,\tau,B,e,\phi)$ be a Laplace datum with $B\ge 1$. Assume $|l_a|,|k_b|\le L$, $\beta\ge 3$, $|n|+|m|+L\le\beta$, $N=(|n|+|m|)^2$, and that both $l$ and $k$ have large gap $h\ge 10^{30}(N\log\beta)^3$. For every $s\in S$, put $G(s)=(2/\|j(s)_1\oplus j(s)_2\|_{\mathrm{op}})^{9N}$. Then $|\theta(s)|\le G(s)$ and $|\theta(s)|\le 2\re\theta(s)+6\beta^{-50N}G(s)$.
+\end{lemma}
+\begin{proof}
+Since $\beta\ge 3>e$, we have $\log\beta\ge 1$, so $T=N\log\beta\ge 1$. Put $\rho=10^{-13}T^{-1}\le 10^{-2}$. We first show $|\theta(s)|\le 2\re\theta(s)+12 e^{-100T}$.
+
+Case 1: $\|j(s)_{1,\mathrm{nc}}\|_F^2+\|j(s)_{2,\mathrm{nc}}\|_F^2\le\rho^2$. Since $\rho\le\frac16$, Proposition~\ref{ds:prop-localization} yields $t\in S$ with $\theta(s)=\theta(t)$ and $\|j(t)_1-1\|_F,\|j(t)_2-1\|_F\le 4\rho$, where $\delta=4\rho$ satisfies $\delta T=4\cdot 10^{-13}\le 10^{-12}$. By Lemma~\ref{ds:lem-row-decay-phase}(c) and $\overline{c_k(g')}=c_{-k}(g')$ (with lowest $K_\eta$-type weight $-\mu'$), writing $Z_1=\log j(t)_1$ and $Z_2=\log j(t)_2$ gives $\theta(t)=uv$, where
+\[
+u = \frac{c_l(j(t)_1)}{\exp(\operatorname{tr}(\operatorname{diag}(\mu)Z_1))}, \qquad v = \frac{c_{-k}(j(t)_2)}{\exp(\operatorname{tr}(\operatorname{diag}(-\mu')Z_2))}.
+\]
+Because $|n|^2\le N\le T$, $|n|^2\log(|n|+L+1)\le N\log\beta=T$, $|m|^2\le N\le T$, and $|m|^2\log(|m|+L+1)\le N\log\beta=T$, Theorem~\ref{ds:thm-gaussian-shape} applied to $l$ and $-k$ yields $a,c\in[0,1]$ with $|u-a|\le\frac{a}{10}+e^{-100T}$ and $|v-c|\le\frac{c}{10}+e^{-100T}$. Expanding $uv-ac=a(v-c)+(u-a)c+(u-a)(v-c)$ and using $a,c,e^{-100T}\in[0,1]$ gives
+\[
+|uv-ac| \le \Bigl(\frac{1}{10}+\frac{1}{10}+\frac{1}{100}\Bigr)ac + \Bigl(1+1+\frac{1}{10}+\frac{1}{10}+1\Bigr)e^{-100T} \le 0.21\,ac + 4e^{-100T}.
+\]
+From $|uv|\le ac+|uv-ac|$ and $\re(uv)\ge ac-|uv-ac|$, we deduce $|uv|-2\re(uv)\le -ac+3|uv-ac|\le(-1+0.63)ac+12e^{-100T}\le 12e^{-100T}$.
+
+Case 2: $\|j(s)_{1,\mathrm{nc}}\|_F^2+\|j(s)_{2,\mathrm{nc}}\|_F^2>\rho^2$. Since $\re\phi(s)=0$, $|\theta(s)|=|c_l(j(s)_1)|\,|c_k(j(s)_2)|$. Applying Lemma~\ref{ds:lem-row-decay-phase}(b) to both factors and using $(1+y^2)(1+y'^2)\ge 1+y^2+y'^2\ge 1+\rho^2$ gives $|\theta(s)|^4\le(1+\rho^2)^{-h}$. By $\log(1+\rho^2)\ge 2\rho^2/(\rho^2+2)$, $h\ge 10^{30}T^3$, and $T^2\rho^2=10^{-26}$,
+\[
+h\log(1+\rho^2) \ge 10^{30}T^3\cdot\frac{2\cdot 10^{-26}T^{-2}}{2+10^{-4}} = \frac{2\cdot 10^4}{2.0001}T > 400T.
+\]
+Hence $|\theta(s)|\le e^{-100T}$, so $|\theta(s)|-2\re\theta(s)\le 3|\theta(s)|\le 3e^{-100T}\le 12e^{-100T}$.
+
+Finally, $h\ge 10^{30}T^3\ge 18N$. Using Proposition~\ref{ds:prop-large-gap-decay}(a)--(b) ($|c_l(g)|\le 1$, $|c_k(g')|\le 1$, and $|c_l(g)|\le(2/\|g\|_{\mathrm{op}})^c$ for $c\le h$) on the component realizing $\|j(s)_1\oplus j(s)_2\|_{\mathrm{op}}=\max(\|j(s)_1\|_{\mathrm{op}},\|j(s)_2\|_{\mathrm{op}})$, we obtain $|\theta(s)|\le G(s)$ (for $c=9N$) and $|\theta(s)|\le G(s)^2$ (for $c=18N$). Since $e^{-100T}=(\beta^{-50N})^2$, the quantity $|\theta(s)|-2\re\theta(s)$ is bounded both by $12(\beta^{-50N})^2$ and by $3|\theta(s)|\le 3G(s)^2$; taking the geometric mean gives $|\theta(s)|-2\re\theta(s)\le 6\beta^{-50N}G(s)$.
+\end{proof}
+
+\begin{lemma}[Covering and decay-integral bounds for proper homomorphisms]\label{ds:lem-covering-decay}
+Let $J\in M_q(\C)$ be a Hermitian involution ($J^*=J$, $J^2=1$, $q\ge 1$), let $j:S\to U(J)$ be a group homomorphism from a measurable group $S$ equipped with a right-invariant Borel measure $\nu$, and write $N=q^2$.
+\begin{enumerate}[label=(\alph*)]
+\item For all $y\in U(J)$ and $D,R,K\ge 1$ with $3DR^2\le K$,
+\[
+\nu\bigl(\{s\in S : \|j(s)y\|_{\mathrm{op}}\le R\}\bigr)
+\;\le\;
+K^{2N}\,\nu\bigl(\{s\in S : \|j(s)-1\|_{\mathrm{op}}\le D^{-1}\}\bigr).
+\]
+\item Suppose in addition that $S$ is a topological group, $\nu$ is finite on compact sets, $j$ is proper, and $c\in\N$ satisfies $c>8N$. Then for every $y\in U(J)$, the function $s\mapsto (2/\|j(s)y\|_{\mathrm{op}})^c$ lies in $L^1(S,\nu)$ and
+\[
+\int_S \left(\frac{2}{\|j(s)y\|_{\mathrm{op}}}\right)^c d\nu(s)
+\;\le\;
+16^c\,\nu\bigl(\{s\in S : \|j(s)-1\|_{\mathrm{op}}\le 1\}\bigr).
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Write $f(s)=j(s)y\in U(J)$ and $B=\{s\in S:\|j(s)-1\|_{\mathrm{op}}\le D^{-1}\}$. Let $M\subseteq\{s\in S:\|f(s)\|_{\mathrm{op}}\le R\}$ be a maximal subset whose images under $f$ are $(D^{-1}/R)$-separated in operator norm: $\|f(s)-f(t)\|_{\mathrm{op}}\ge D^{-1}/R$ for distinct $s,t\in M$. Viewing $M_q(\C)\cong\R^{2N}$ with the operator norm, the open balls of radius $\frac{1}{2}D^{-1}/R$ centered at $f(s)$ ($s\in M$) are pairwise disjoint and contained in the ball of radius $R+\frac{1}{2}D^{-1}/R$ around $0$. Comparing $2N$-dimensional Euclidean volumes gives
+\[
+|M|\;\le\;\left(\frac{R+\frac{1}{2}D^{-1}/R}{\frac{1}{2}D^{-1}/R}\right)^{2N}
+=\bigl(1+2DR^2\bigr)^{2N}\;\le\;K^{2N},
+\]
+since $1\le DR^2$ and $3DR^2\le K$. In particular $M$ is finite. For any $g\in S$ with $\|f(g)\|_{\mathrm{op}}\le R$, maximality of $M$ yields some $k\in M$ with $\|f(g)-f(k)\|_{\mathrm{op}}<D^{-1}/R$. Because every $u\in U(J)$ satisfies $u^{-1}=Ju^*J$ and hence $\|u^{-1}\|_{\mathrm{op}}=\|u\|_{\mathrm{op}}$, we have
+\[
+\|j(gk^{-1})-1\|_{\mathrm{op}}
+=\|(f(g)-f(k))\,f(k)^{-1}\|_{\mathrm{op}}
+\le \|f(g)-f(k)\|_{\mathrm{op}}\,\|f(k)\|_{\mathrm{op}}
+< \frac{D^{-1}}{R}\cdot R = D^{-1},
+\]
+so $gk^{-1}\in B$. Thus $\{s\in S:\|f(s)\|_{\mathrm{op}}\le R\}\subseteq\bigcup_{k\in M}Bk$, and right-invariance of $\nu$ gives $\nu(\{s:\|f(s)\|_{\mathrm{op}}\le R\})\le |M|\,\nu(B)\le K^{2N}\nu(B)$.
+
+(b) Write $\Omega_1=\{s\in S:\|j(s)-1\|_{\mathrm{op}}\le 1\}$; because $j$ is proper and the closed unit ball in $M_q(\C)$ is compact, $\nu(\Omega_1)<\infty$. Every $u\in U(J)$ satisfies $1=\|u^{-1}u\|_{\mathrm{op}}\le\|u\|_{\mathrm{op}}^2$, hence $\|j(s)y\|_{\mathrm{op}}\ge 1$. Applying (a) with $D=1$ and $K=3R^2$ gives $\nu(\{s:\|j(s)y\|_{\mathrm{op}}\le R\})\le 3^{2N}R^{4N}\nu(\Omega_1)$ for all $R\ge 1$. Since $c>8N$, we have $c-4N>\frac{1}{2}c$ and hence $\frac{c}{c-4N}<2<3$. By layer-cake integration,
+\begin{align*}
+\int_S \|j(s)y\|_{\mathrm{op}}^{-c}\,d\nu(s)
+&= c\int_1^\infty t^{-c-1}\,\nu\bigl(\{s\in S:\|j(s)y\|_{\mathrm{op}}\le t\}\bigr)\,dt \\
+&\le c\cdot 3^{2N}\nu(\Omega_1)\int_1^\infty t^{4N-c-1}\,dt
+= \frac{c}{c-4N}\,3^{2N}\,\nu(\Omega_1)
+\le 3^{2N+1}\nu(\Omega_1).
+\end{align*}
+Multiplying by $2^c$ and noting $2N+1\le c$ (as $c>8N\ge 2N+1$) gives $\int_S(2/\|j(s)y\|_{\mathrm{op}})^c\,d\nu\le 2^c 3^c\nu(\Omega_1)\le 16^c\nu(\Omega_1)$.
+\end{proof}
+
+\begin{theorem}[Laplace lower bound for discrete-series periods]\label{ds:thm-laplace-method}
+Under the hypotheses of Lemma~\ref{ds:lem-cone-decay}, assume further that $\beta\ge 10^{12}$, that $S$ is a topological group equipped with a right-invariant Borel measure $\nu$ finite on compact sets, that $s\mapsto j(s)_1$ is proper, and that $s\mapsto j(s)_2$ is continuous. Then $\theta\in L^1(S,\nu)$ and
+\[
+\nu\bigl(\{s\in S : \|j(s)_1\|_{\mathrm{op}},\,\|j(s)_2\|_{\mathrm{op}}\le\beta+1\}\bigr) \le \beta^{20N}\left|\int_S \theta(s)\,d\nu(s)\right|.
+\]
+\end{theorem}
+\begin{proof}
+Set $J(s)=j(s)_1\oplus j(s)_2\in U(\varepsilon\oplus\eta)$. Because projection to the upper-left block recovers the proper map $s\mapsto j(s)_1$, $J$ is proper. Define $\Omega_{\mathrm{lg}}=\{s\in S:\|J(s)\|_{\mathrm{op}}\le\beta+1\}$, $\Omega_1=\{s\in S:\|J(s)-1\|_{\mathrm{op}}\le 1\}$, and $\Omega_{\mathrm{sm}}=\{s\in S:\|J(s)-1\|_{\mathrm{op}}\le(200\beta^5)^{-1}\}$, and write $V=\nu(\Omega_{\mathrm{lg}})$, $W=\nu(\Omega_{\mathrm{sm}})$, and $I=|\int_S\theta\,d\nu|$. Note $\Omega_1\subseteq\Omega_{\mathrm{lg}}$. For $G(s)=(2/\|J(s)\|_{\mathrm{op}})^{9N}$, Lemma~\ref{ds:lem-covering-decay}(b) applied to $J$ with $y=1$ and $c=9N>8N$ gives $G\in L^1(S,\nu)$ and $\int_S G\,d\nu\le 16^{9N}\nu(\Omega_1)\le 16^{9N}V$. Since $\theta$ is continuous and $|\theta|\le G$ by Lemma~\ref{ds:lem-cone-decay}, we have $\theta\in L^1(S,\nu)$.
+
+On $\Omega_{\mathrm{sm}}$, each component $g\in\{j(s)_1,j(s)_2\}$ satisfies $\|g-1\|_F\le\sqrt{\beta}\,(200\beta^5)^{-1}=(200\beta^{9/2})^{-1}=:\delta$, so $\delta T\le (200\beta^{9/2})^{-1}\beta^2\log\beta\le 10^{-12}$ (as $\beta\ge 10^{12}$). For $Z=\log g\in\mathfrak{u}(\varepsilon)$, the diagonal entries of $Z$ are purely imaginary, hence $|\exp(\operatorname{tr}(\operatorname{diag}(\mu)Z))|=1$; moreover, $\|Z\|_F\le 2\delta$ and $|(\lambda^\rho)_i-(\lambda^\rho)_j|\le L+|n|\le\beta$ give $q=\frac14 Q_{-\lambda^\rho}(Z)\le\beta\delta^2\le 10^{-4}$, so $\varrho=e^{-q}\ge\frac{9}{10}$. Theorem~\ref{ds:thm-gaussian-shape} therefore yields $|c_l(j(s)_1)|,|c_k(j(s)_2)|\ge\frac{9}{10}\varrho-e^{-100T}\ge\frac12$, whence $|\theta(s)|\ge\frac14$. Integrating $|\theta|\le 2\re\theta+6\beta^{-50N}G$ gives
+\begin{align*}
+\frac{W}{4} \le \int_S |\theta(s)|\,d\nu(s)
+&\le 2\re\int_S\theta(s)\,d\nu(s) + 6\beta^{-50N}\int_S G(s)\,d\nu(s)\\
+&\le 2I + 6\beta^{-50N}16^{9N}V.
+\end{align*}
+Since $\beta\ge 10^{12}$, we have $3(200\beta^5)(\beta+1)^2\le\beta^8$, so Lemma~\ref{ds:lem-covering-decay}(a) applied to $J$ with $y=1$, $D=200\beta^5$, $R=\beta+1$, and $K=\beta^8$ gives $V\le (\beta^8)^{2N}W=\beta^{16N}W<\infty$. Moreover, $\beta\ge 16$ and $N\ge 1$ imply $48\beta^{16N}16^{9N}\le\beta^2\beta^{16N}\beta^{9N}\le\beta^{50N}$, hence $\beta^{16N}(24\beta^{-50N}16^{9N})\le\frac12$. Combining the bounds yields
+\[
+V \le \beta^{16N}\bigl(8I + 24\beta^{-50N}16^{9N}V\bigr) \le 8\beta^{16N}I + \frac12 V.
+\]
+Subtracting $\frac12 V$ gives $V\le 16\beta^{16N}I\le\beta^{20N}I$ (since $16\le\beta\le\beta^{4N}$).
+\end{proof}
+
+\begin{proposition}[The position group and its Laplace datum]\label{ds:prop-position-group}
+Let $(v,i_0)$ be a position of $U(\eta)$ in $U(\varepsilon)$ of depth $d$, and let $R=\{g\in U(\varepsilon):\exists\,\sigma\in\C,\ \mathcal{L}_d(v,g-1,\sigma)\}$.
+\begin{enumerate}[label=(\alph*)]
+\item $R$ is a closed subgroup of $U(\varepsilon)$, the sum $\sigma(g)$ is uniquely determined and satisfies $\sigma(g_1 g_2)=\sigma(g_1)+\sigma(g_2)$, and $\pi(g)=i_0^\dagger g i_0$ defines a continuous surjective homomorphism $\pi:R\to U(\eta)$ such that $g-1$ induces $\pi(g)-1$ on $i_0$ modulo $v_{\le d}$.
+\item If $(v,i_0)$ is stationary for $(l,k,e,e')$, $l$ is $B$-steep with respect to $e$, $\eta_{e'(x)}=1$ and $\mu'_{e'(x)}=0$ on $X$, $\mu'_i\ge 0$ for all $i\in m$, and $\mu'_i\le 3B$ whenever $\eta_i\neq\eta_{i'}$ for some $i'$, then $(l,k,\iota\times\pi,e'|_X,B,e,\sigma-\overline{\sigma})$ is a Laplace datum on $R$ (where $\iota:R\hookrightarrow U(\varepsilon)$ is inclusion).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Closure of $R$ under multiplication and additivity of $\sigma$ follow from Lemma~\ref{ds:lem-two-traces}(b) and uniqueness of $N=Z(g-1)v$ (with $Z v_{\le d}=1$, $Z i_0=0$ from the proof of Lemma~\ref{ds:lem-two-traces}(a)). For $g\in R$, $g v_{\le d}=v_{\le d}T$ with $T=1+N_{\le d}$ unipotent upper triangular, so $(g^{-1}-1)v=-v_{\le d}(T^{-1}N)$ lowers the flag, giving $g^{-1}\in R$. Since $g\in R$ iff $N(g)=Z(g-1)v$ is strictly upper triangular and $(g-1)v=v_{\le d}N(g)$, $R$ is closed in $U(\varepsilon)$.
+
+For $g\in R$, $(g-1)^\dagger=g^{-1}-1$ lowers the flag, so $v^* J_\varepsilon(g-1)i_0=((g^{-1}-1)v)^* J_\varepsilon i_0=0$. Since $\operatorname{im}(i_0,v)=\ker(v_{\le d}^* J_\varepsilon)$, we write $(g-1)i_0=i_0 T_1+vT_2$. Multiplying by $i_0^\dagger$ gives $T_1=i_0^\dagger g i_0-1$; multiplying by $v^* J_\varepsilon$ and reading row $d+1$ gives $(v^* J_\varepsilon v)_{d+1,d+1}(T_2)_{d+1,\cdot}=0$, so the last row of $T_2$ vanishes and $g-1$ induces $i_0^\dagger g i_0-1$ on $i_0$ modulo $v_{\le d}$. Because $i_0^\dagger g_1 v_{\le d}=i_0^\dagger v_{\le d}T(g_1)=0$ (where $T(g_1)=1+N(g_1)_{\le d}$), we obtain $\pi(g_1 g_2)=\pi(g_1)\pi(g_2)$, and $\pi(g)^\dagger\pi(g)=\pi(g^{-1})\pi(g)=1$ shows $\pi(g)\in U(\eta)$. For surjectivity, any $y\in U(\eta)$ lifts to $A(y)=1+i_0(y-1)i_0^\dagger\in R$ (checking $A(y)^\dagger=A(y^{-1})$, $A(y^{-1})A(y)=1$, $(A(y)-1)v=0$, and $\pi(A(y))=y$).
+
+(b) For $g\in R$, $\sigma(g^{-1})=-\sigma(g)$ gives $\mathcal{L}_d(v,(g-1)^\dagger,-\sigma(g))$, so Lemma~\ref{ds:lem-two-traces}(a) yields $\operatorname{tr}(g-1)=\operatorname{tr}(\pi(g)-1)$ and $\Phi(g-1,\pi(g)-1)=\sigma(g)-\overline{\sigma(g)}$, which is additive and purely imaginary. For $u\in U(X)$, extending $u$ by $1$ on $m\setminus e'(X)$ produces $y\in U(\eta)$ with $y-1=\iota_2(u-1)\iota_2^*$; since $i_0\iota_2=\iota_1$ and $\iota_2^* i_0^\dagger=\iota_1^*$, its lift $A(y)\in R$ satisfies $A(y)-1=\iota_1(u-1)\iota_1^*$.
+\end{proof}
+
+\begin{theorem}[Periods over position groups and their proper covers]\label{ds:thm-position-period}
+Assume the hypotheses of Proposition~\ref{ds:prop-position-group}(b) with $B\ge 1$, $|l_a|,|k_b|\le L$, $\beta\ge 10^{12}$, $|n|+|m|+L\le\beta$, $N=(|n|+|m|)^2$, and $l,k$ having large gap $h\ge 10^{30}(N\log\beta)^3$. Let $S$ be a topological group with a right-invariant Borel measure $\nu$ finite on compact sets, $j:S\to U(\varepsilon)\times U(\eta)$ a homomorphism, and $\sigma_S:S\to\C$ a function such that $s\mapsto j(s)_1$ is proper and maps onto $R$, $\mathcal{L}_d(v,j(s)_1-1,\sigma_S(s))$ holds, and $j(s)_1-1$ induces $j(s)_2-1$ on $i_0$ modulo $v_{\le d}$ for all $s\in S$. Then
+\begin{align*}
+\nu\bigl(\{s\in S : \|j(s)_1\|_{\mathrm{op}},\,\|j(s)_2\|_{\mathrm{op}}\le\beta+1\}\bigr)
+&\le \beta^{20N}\left|\int_S c_l(j(s)_1)\,\overline{c_k(j(s)_2)}\,e^{\overline{\sigma_S(s)}-\sigma_S(s)}\,d\nu(s)\right|.
+\end{align*}
+\end{theorem}
+\begin{proof}
+First apply Theorem~\ref{ds:thm-laplace-method} directly to $R$ using Proposition~\ref{ds:prop-position-group}(b): since $R$ is closed in $U(\varepsilon)$, the inclusion $\iota:R\hookrightarrow U(\varepsilon)$ is proper, and $\pi:R\to U(\eta)$ is continuous. Thus for any right-invariant Borel measure $\nu_R$ on $R$ finite on compact sets, the period integrand $\theta_R(g)=c_l(g)\overline{c_k(\pi(g))}e^{\overline{\sigma(g)}-\sigma(g)}$ is $\nu_R$-integrable and
+\[
+\nu_R\bigl(\{g\in R : \|g\|_{\mathrm{op}},\|\pi(g)\|_{\mathrm{op}}\le\beta+1\}\bigr) \le \beta^{20N}\left|\int_R \theta_R(g)\,d\nu_R(g)\right|.
+\]
+Now let $f:S\to R$ be $f(s)=j(s)_1$. Because $f$ is continuous, proper, and surjective, the pushforward $\nu_R=f_*\nu$ is right-invariant and finite on compact sets. For every $s\in S$, uniqueness of the flag-lowering sum gives $\sigma(f(s))=\sigma_S(s)$, and multiplying $(j(s)_1-1)i_0=i_0(j(s)_2-1)+v_{\le d}C$ on the left by $i_0^\dagger$ gives $\pi(f(s))=j(s)_2$. Hence $\theta_R\circ f$ is the integrand on $S$, and changing variables via $\nu_R=f_*\nu$ yields the desired bound.
+\end{proof}
+
+\begin{theorem}[Restriction period lower bound for $U(\varepsilon)\hookrightarrow U(\varepsilon\oplus 1)$]\label{ds:thm-restriction}
+Let $l$ be a doubled Harish-Chandra parameter for $U(\varepsilon)$ that is $B$-steep with respect to $e:X\sqcup\{0,\dots,M-1\}\xrightarrow{\sim} n$ with $M$ even and $B\ge 1$. Let $l'$ be a doubled parameter for $U(\varepsilon\oplus 1)$ such that $-l'$ is $B$-steep with respect to $e':X\sqcup\{0,\dots,M\}\xrightarrow{\sim} n\sqcup\{*\}$. Assume $l$ and $l'$ have large gap $h$ and entries bounded by $L$, and let $\beta\ge 10^{12}$ satisfy
+\[
+2|n|+1+L \le \beta, \qquad (|n|+1)^4(6B)^{2M+2} \le \beta, \qquad 10^{30}\bigl((2|n|+1)^2\log\beta\bigr)^3 \le h.
+\]
+Then there exists $y\in U(\varepsilon\oplus 1)$ with $\|y\|_{\mathrm{op}}^2\le\beta$ such that, for the Haar measure $\operatorname{vol}$ on $U(\varepsilon)$,
+\begin{align*}
+\operatorname{vol}\bigl(\{g\in U(\varepsilon) : \|g-1\|_{\mathrm{op}}\le 1\}\bigr)
+&\le \beta^{20(2|n|+1)^2}\left|\int_{U(\varepsilon)} c_l(g)\,\overline{c_{l'}\bigl(y^{-1}(g\oplus 1)y\bigr)}\,dg\right|.
+\end{align*}
+\end{theorem}
+\begin{proof}
+Because $l$ is $B$-steep, the lowest $K_\varepsilon$-type weight of $-l$ vanishes on $e(X)$ and increases strictly in $[0,3B]$ on $e(\{0,\dots,M-1\})$. Applying Theorem~\ref{ds:thm-stationary} with $d=0$ and $B'=3B$ to $(-l',-l)$ produces a stationary position $(v,i_0)$ of depth $0$ with $v\in M_{(n\sqcup\{*\})\times 1}(\C)$, $i_0\in M_{(n\sqcup\{*\})\times n}(\C)$, $(v^* J_{\varepsilon\oplus 1}v)_{1,1}=(-1)^M=1$ (as $M$ is even), and all entries of $v$ and $i_0$ bounded in modulus by $(3B+3B)^{M+1}=(6B)^{M+1}$.
+
+Form the square matrix $w=(i_0,v)\in M_{n\sqcup\{*\}}(\C)$. Because $i_0$ is an isometry into $v^\perp$ and $v^* J_{\varepsilon\oplus 1}v=1$, we have $w^* J_{\varepsilon\oplus 1}w=J_{\varepsilon\oplus 1}$, so $w\in U(\varepsilon\oplus 1)$, and $\|w\|_{\mathrm{op}}^2\le((|n|+1)^2(6B)^{M+1})^2=(|n|+1)^4(6B)^{2M+2}\le\beta$. Define $j:U(\varepsilon)\to U(\varepsilon\oplus 1)\times U(\varepsilon)$ by $j(g)=(w(g\oplus 1)w^{-1},g)$. Conjugation by $w$ is a homeomorphism and $g\mapsto g\oplus 1$ is proper, so $g\mapsto j(g)_1$ is proper. From $(j(g)_1-1)w=w((g-1)\oplus 0)$, reading the two column blocks shows $(j(g)_1-1)v=0$ (so $\mathcal{L}_0(v,j(g)_1-1,0)$ holds) and $(j(g)_1-1)i_0=i_0(g-1)$ (so $j(g)_1-1$ induces $g-1$ on $i_0$). Conversely, if $h\in R$ stabilizes $v$, then setting $g=i_0^\dagger h i_0\in U(\varepsilon)$ gives $(h-1)w=w((g-1)\oplus 0)$, hence $h=w(g\oplus 1)w^{-1}$; thus $g\mapsto j(g)_1$ maps onto $R$.
+
+Applying Theorem~\ref{ds:thm-position-period} to $(-l',-l)$, $j$, $\sigma_S\equiv 0$, and $\operatorname{vol}$ on $U(\varepsilon)$, and using $c_{-l}(g)=\overline{c_l(g)}$ and $\overline{c_{-l'}(h)}=c_{l'}(h)$ (taking complex conjugates inside the modulus), we obtain
+\begin{align*}
+\operatorname{vol}\bigl(\{g\in U(\varepsilon) : \|w(g\oplus 1)w^{-1}\|_{\mathrm{op}},\,\|g\|_{\mathrm{op}}\le\beta+1\}\bigr)
+&\le \beta^{20(2|n|+1)^2}\\
+&\quad\times\left|\int_{U(\varepsilon)} c_l(g)\,\overline{c_{l'}\bigl(w(g\oplus 1)w^{-1}\bigr)}\,dg\right|.
+\end{align*}
+For every $g\in U(\varepsilon)$ with $\|g-1\|_{\mathrm{op}}\le 1$, we have $\|g\|_{\mathrm{op}}\le 2\le\beta+1$ and, using $\|w^{-1}\|_{\mathrm{op}}=\|w\|_{\mathrm{op}}$, $\|w(g\oplus 1)w^{-1}\|_{\mathrm{op}}=\|1+w((g-1)\oplus 0)w^{-1}\|_{\mathrm{op}}\le 1+\|w\|_{\mathrm{op}}^2\le\beta+1$. Setting $y=w^{-1}$ (which satisfies $\|y\|_{\mathrm{op}}^2=\|w\|_{\mathrm{op}}^2\le\beta$ and $y^{-1}(g\oplus 1)y=w(g\oplus 1)w^{-1}$) completes the proof.
+\end{proof}
